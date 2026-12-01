@@ -1,5 +1,5 @@
 # Data-quality metrics
-_generated 2026-12-01 08:18 ET_
+_generated 2026-12-01 08:23 ET_
 
 ## M1 · Lead coverage by source
 
@@ -36,24 +36,24 @@ _generated 2026-12-01 08:18 ET_
 
 ## M2 · Events
 
-- resolved events (next 21 days): 493 at 29 venues (29% of venues)
-- source records: 496 · by tier: {1: 119, 3: 377}
-- events confirmed by ≥2 sources: 0 · cancelled: 0 · recurring: 61
+- resolved events (next 21 days): 345 at 29 venues (29% of venues)
+- source records: 497 · by tier: {1: 120, 3: 377}
+- events confirmed by ≥2 sources: 83 · cancelled: 0 · recurring: 31
 
 | field | completeness |
 |---|---|
 | starts_at | 99% |
-| doors_at | 3% |
-| ends_at | 8% |
-| price_min | 23% |
-| is_free | 23% |
+| doors_at | 5% |
+| ends_at | 10% |
+| price_min | 24% |
+| is_free | 24% |
 | ticket_url | 60% |
-| age_restriction | 3% |
-| room_id | 2% |
+| age_restriction | 2% |
+| room_id | 3% |
 
-- venue-site parsers: 17/90 venues parsed · methods: {'jsonld': 9, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
+- venue-site parsers: 18/90 venues parsed · methods: {'jsonld': 10, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
 
-- artists: 543 · MusicBrainz-linked 136 (25%) · with website 28
+- artists: 486 · MusicBrainz-linked 128 (26%) · with website 26
 
 ## M3 · Walking times
 

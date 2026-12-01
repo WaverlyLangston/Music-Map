@@ -1,17 +1,15 @@
 # Venue health
-_checked 2026-12-01 08:18 ET_
+_checked 2026-12-01 08:23 ET_
 
-101 venues · 29 with upcoming events (14 days) · 88 flagged
+101 venues · 29 with upcoming events (14 days) · 87 flagged
 
 | venue | upcoming | flag | detail |
 |---|---|---|---|
-| Bowery Palace | 0 | dropped_to_zero | tw_wordpress (12 kept) |
 | Joe's Pub | 13 | parser_failed | no events page (0 kept) |
-| Irving Plaza | 18 | parser_failed | no events parsed (0 kept) |
-| Pianos | 10 | parser_failed | no events parsed (0 kept) |
-| Webster Hall | 25 | parser_failed | no events parsed (0 kept) |
+| Irving Plaza | 10 | parser_failed | no events parsed (0 kept) |
+| Pianos | 8 | parser_failed | no events parsed (0 kept) |
+| Webster Hall | 13 | parser_failed | no events parsed (0 kept) |
 | Virgo New York | 1 | parser_failed | no events parsed (0 kept) |
-| KGB Bar | 2 | parser_failed | no events page (0 kept) |
 | The Delancey | 2 | parser_failed | no events parsed (0 kept) |
 | Parkside Lounge | 3 | parser_failed | no events page (0 kept) |
 | Arlene's Grocery | 14 | parser_failed | no events parsed (0 kept) |
@@ -22,6 +20,7 @@ _checked 2026-12-01 08:18 ET_
 | Silver Lining Lounge | 1 | parser_failed | no events parsed (0 kept) |
 | Beverlys | 1 | parser_failed | no events parsed (0 kept) |
 | Goodside Studios | 1 | parser_failed | no events parsed (0 kept) |
+| Bowery Palace | 0 | zero_upcoming | tw_wordpress (12 kept) |
 | Solas Bar | 0 | zero_upcoming | jsonld (5 kept) |
 | Club Cumming | 0 | zero_upcoming | jsonld (1 kept) |
 | d.b.a. | 0 | zero_upcoming | nan |
@@ -81,7 +80,7 @@ _checked 2026-12-01 08:18 ET_
 | Abrons Arts Center | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Sixth Street Community Center | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | The Headless Horseman | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
-| max fish | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
+| max fish | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Under St Marks Theater | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
 | Fig 19 | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Excuse My French | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
