@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110f">
+  <meta name="description" content="Live music within a 30-minute walk — LES & East Village pilot">
+  <title>Music Map · LES / East Village pilot</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="bar">
+    <form id="search" autocomplete="off">
+      <input id="q" type="search" inputmode="search" placeholder="Enter an address (e.g. 85 Avenue A)" aria-label="Address">
+      <button type="button" id="locate" title="Use my location" aria-label="Use my location">◎</button>
+    </form>
+    <ul id="suggest" role="listbox" hidden></ul>
+    <div id="status" role="status">Live music within a 30-minute walk, next 24 hours · pilot: LES / East Village</div>
+  </header>
+  <div id="map"></div>
+  <section id="sheet" aria-live="polite" hidden>
+    <div class="grab" id="grab"></div>
+    <div id="sheet-body"></div>
+  </section>
+  <div id="legend"><span class="d d10"></span>≤10 <span class="d d20"></span>≤20 <span class="d d30"></span>≤30 min walk</div>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
