@@ -95,7 +95,7 @@ def nextjs_events(nd: dict, page_url: str) -> list[dict]:
 
 # ------------------------------------------------------------------ sources --
 NEAR_PILOT_HOODS = re.compile(r"(east village|lower east side|alphabet|gramercy|union square|noho|bowery|chinatown|"
-                              r"nolita|little italy|two bridges|stuyvesant|kips bay|greenwich|soho|lower manhattan|flatiron)", re.I)
+                              r"nolita|little italy|two bridges|stuyvesant town|stuy town|kips bay|greenwich|soho|lower manhattan|flatiron)", re.I)
 
 
 def pilot_names() -> list[str]:
@@ -165,12 +165,16 @@ def src_donyc(f: Fetcher, days=14, max_pages=12):
                 break
             for c in cards:
                 a = c.select_one("a.card-link")
-                ps = [x.get_text(" ", strip=True) for x in c.select(".details p")]
-                if not a or len(ps) < 2:
+                dp = c.select_one(".details p.date")
+                others = [x.get_text(" ", strip=True) for x in c.select(".details p")
+                          if "date" not in x.get("class", []) and "enrichment" not in x.get("class", [])]
+                if not a or dp is None or not others:
                     continue
-                when = ps[0].split("|")[-1].strip() if "|" in ps[0] else ""
-                venue = ps[1]
-                enrich = next((x for x in ps if "•" in x or "â¢" in x), "")
+                dtxt = dp.get_text(" ", strip=True)
+                when = dtxt.split("|")[-1].strip() if "|" in dtxt else ""
+                others = [o for o in others if not re.search(r"\bpresent(s|ed)?\b", o, re.I)] or others
+                venue = others[-1]
+                enrich = (c.select_one(".details p.enrichment").get_text(" ", strip=True) if c.select_one(".details p.enrichment") else "")
                 hood = re.split(r"\s*(?:•|â¢)\s*", enrich)[1] if len(re.split(r"\s*(?:•|â¢)\s*", enrich)) > 1 else ""
                 m = re.search(r"/events/(\d{4})/(\d{1,2})/(\d{1,2})/", a["href"])
                 day = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else str(d)
@@ -178,7 +182,7 @@ def src_donyc(f: Fetcher, days=14, max_pages=12):
                       "start": f"{day} {when}".strip(), "artists": [], "venue_name": venue, "neighborhood": hood,
                       "event_url": urljoin(p.url, a["href"]), "source_url": p.url, "source": "donyc",
                       "fetched_at": p.fetched_at, "venue_url": None, "venue_address": {}}
-                if NEAR_PILOT_HOODS.search(hood):
+                if NEAR_PILOT_HOODS.search(hood) and not re.search(r"bed(ford)?-?stuy", hood, re.I):
                     venue_pages.setdefault(venue, None)
                     events.append(ev)
     # venue pages for address + phone (slug = slugified venue name)

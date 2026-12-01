@@ -82,6 +82,6 @@ def domain(url: str | None) -> str:
         url = "http://" + url
     host = urlsplit(url).netloc.lower().split(":")[0]
     host = re.sub(r"^(www\d?|m)\.", "", host)
-    if any(host.endswith(h) for h in SOCIAL_HOSTS + TICKET_HOSTS):
+    if host.endswith(".gov") or host.endswith(".gov.uk") or any(host.endswith(h) for h in SOCIAL_HOSTS + TICKET_HOSTS):
         return ""  # not a venue-owned domain
     return host

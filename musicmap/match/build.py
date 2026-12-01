@@ -25,6 +25,7 @@ from .records import load_records
 DET_MIN = 0.80
 SPLINK_ACCEPT = 0.95
 SPLINK_REVIEW = 0.50
+SPLINK_MIN_NAME_SIM = 60
 ID_REGISTRY = config.DATA / "venue_id_registry.json"   # (source|source_id) -> venue_id, never reused
 ROOM_RX = re.compile(r"\b(stage\s*\d+|room\s*\d+|upstairs|downstairs|showroom|back\s*room|front\s*room|"
                      r"rooftop|basement|studio|map room|cellar|mezzanine|main\s*(?:room|stage)|"
@@ -86,13 +87,18 @@ def run() -> dict:
     uid_name = dict(zip(R["unique_id"], R["name"]))
     P["uid_l"] = P["k"].map(lambda k: k[0]); P["uid_r"] = P["k"].map(lambda k: k[1])
     P["name_l"] = P["uid_l"].map(uid_name); P["name_r"] = P["uid_r"].map(uid_name)
+    # name similarity for every pair (Splink-only pairs were never scored by the rules)
+    Rn = R.set_index("unique_id")
+    miss = P["name_sim"].isna()
+    P.loc[miss, "name_sim"] = [deterministic.name_sim(Rn.loc[l], Rn.loc[r]) for l, r in zip(P.loc[miss, "uid_l"], P.loc[miss, "uid_r"])]
     P["det_conf"] = P["det_conf"].fillna(0.0)
     P["match_probability"] = P["match_probability"].fillna(0.0)
-    P["accept"] = (P["det_conf"] >= DET_MIN) | (P["match_probability"] >= SPLINK_ACCEPT)
+    # E2: Splink alone over-trusts shared BIN (mixed-use buildings) -> require name evidence
+    splink_ok_pair = (P["match_probability"] >= SPLINK_ACCEPT) & (P["name_sim"] >= SPLINK_MIN_NAME_SIM)
+    P["accept"] = (P["det_conf"] >= DET_MIN) | splink_ok_pair
     P["borderline"] = ~P["accept"] & (P["match_probability"] >= SPLINK_REVIEW)
     P["confidence"] = P[["det_conf", "match_probability"]].max(axis=1)
-    P["method"] = P["det_method"].where(P["det_conf"] >= DET_MIN,
-                                        P["match_probability"].map(lambda p: "splink" if p >= SPLINK_ACCEPT else None))
+    P["method"] = P["det_method"].where(P["det_conf"] >= DET_MIN, splink_ok_pair.map(lambda x: "splink" if x else None))
     P.drop(columns=["k"]).to_parquet(config.DATA / "match_pairs.parquet", index=False)
 
     # ---- clustering: leads first, then attach each ref record to its best lead cluster
@@ -146,25 +152,27 @@ def run() -> dict:
         for u in (r.uid_l, r.uid_r):
             if r.confidence > conf_of.get(u, (0, None))[0]:
                 conf_of[u] = (r.confidence, r.method)
-    for root, mem in clusters.items():
+    used_now: set[str] = set()
+    for root, mem in sorted(clusters.items(), key=lambda kv: -len(kv[1])):  # bigger cluster keeps a contested ID
         prior = Counter(registry[m] for m in mem if m in registry)
-        vid = prior.most_common(1)[0][0] if prior else _vid(sorted(mem)[0], taken)
-        taken.add(vid)
+        vid = next((v for v, _ in prior.most_common() if v not in used_now), None) or _vid(sorted(mem)[0], taken | used_now)
+        taken.add(vid); used_now.add(vid)
         M = Rx.loc[mem]
         leads_m = M[M["kind"] == "lead"]
         lead_names = [split_room(n)[0] for n in leads_m["name"]]
         name = Counter(lead_names).most_common(1)[0][0]
         geo = M[M["bin"].notna()]
         g0 = (geo[geo["kind"] == "lead"] if (geo["kind"] == "lead").any() else geo).iloc[0] if len(geo) else M.iloc[0]
+        from rapidfuzz import fuzz as _fz
+        Mn = M[[(_fz.token_set_ratio(norm_name(n), norm_name(name)) >= 70) for n in M["name"]]]
         def first(col, prefer=("overture", "osm", "dohmh", "nysla")):
-            for src in list(prefer) + list(M["source"].unique()):
-                v = M[(M["source"] == src) & M[col].notna() & (M[col] != "")][col]
+            for src in list(prefer) + list(Mn["source"].unique()):
+                v = Mn[(Mn["source"] == src) & Mn[col].notna() & (Mn[col] != "")][col]
                 if len(v):
                     return v.iloc[0]
             return None
-        website = first("website", ("osm", "overture"))
-        if website and not first("domain"):
-            website = None  # only venue-owned domains
+        from .normalize import domain as _dom
+        website = next((w for w in [first("website", ("osm", "overture"))] if w and _dom(w)), None)  # venue-owned only
         seen, aliases = {norm_name(name)}, []
         for n in pd.concat([M["name"], M["alt_name"]]).dropna().astype(str):
             if n.strip() and norm_name(n) not in seen:
@@ -206,6 +214,7 @@ def run() -> dict:
 
     # ---- compare approaches (lead-involving pairs)
     a_yes, b_yes = P["det_conf"] >= DET_MIN, P["match_probability"] >= SPLINK_ACCEPT
+    stats_extra = {"splink_only_rejected_low_name_sim": int((b_yes & ~a_yes & ~splink_ok_pair).sum())}
     stats = {
         "records": int(len(R)), "leads_in_pilot": int(len(lead_ix)),
         "records_by_source": R["source"].value_counts().to_dict(),
@@ -218,7 +227,7 @@ def run() -> dict:
         "venues_with_bin": int(V["bin"].notna().sum()), "venues_with_website": int(V["website"].notna().sum()),
         "venues_with_phone": int(V["phone"].notna().sum()),
         "venues_by_n_lead_sources": V["n_lead_sources"].value_counts().sort_index().to_dict(),
-        "ref_records_attached": int(len(best_ref)),
+        "ref_records_attached": int(len(best_ref)), **stats_extra,
     }
     (config.DATA / "match_stats.json").write_text(json.dumps(stats, indent=1, default=str))
     return stats

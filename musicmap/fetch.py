@@ -42,6 +42,16 @@ class Page:
         return json.loads(self.body)
 
 
+def fix_mojibake(body: str) -> str:
+    """UTF-8 bytes decoded as Latin-1 (server sent no charset) -> repair."""
+    if "\u00e2\u0080" in body or "\u00c3" in body:
+        try:
+            return body.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            return body
+    return body
+
+
 def _key(url: str) -> str:
     return hashlib.sha1(url.encode()).hexdigest()
 
@@ -71,7 +81,7 @@ class Fetcher:
         if not p.exists():
             return None
         d = json.loads(gzip.decompress(p.read_bytes()))
-        return Page(d["url"], d["status"], d["body"], d["fetched_at"], True, d.get("content_type", ""))
+        return Page(d["url"], d["status"], fix_mojibake(d["body"]), d["fetched_at"], True, d.get("content_type", ""))
 
     def _store(self, page: Page) -> None:
         p = self._path(page.url)
@@ -139,7 +149,9 @@ class Fetcher:
         now = datetime.now(timezone.utc).isoformat()
         try:
             r = self.s.get(url, timeout=45, headers=headers or {})
-            page = Page(url, r.status_code, r.text, now, False, r.headers.get("content-type", ""))
+            if "charset" not in r.headers.get("content-type", "").lower():
+                r.encoding = "utf-8"
+            page = Page(url, r.status_code, fix_mojibake(r.text), now, False, r.headers.get("content-type", ""))
         except requests.RequestException as e:
             self.stats["errors"] += 1
             return Page(url, -1, str(e), now, False)

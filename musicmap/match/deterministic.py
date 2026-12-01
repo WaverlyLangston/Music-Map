@@ -75,18 +75,20 @@ def candidate_pairs(R: pd.DataFrame) -> set[tuple[int, int]]:
 
 
 def score_pairs(R: pd.DataFrame, pairs) -> pd.DataFrame:
+    R = R.astype(object).where(R.notna(), None)  # plain None instead of pd.NA for safe comparisons
     phone_ct = R["phone"].replace("", None).value_counts()
     dom_ct = R["domain"].replace("", None).value_counts()
     out = []
     for i, j in pairs:
         a, b = R.loc[i], R.loc[j]
+        a_lat, b_lat = a["lat"], b["lat"]
         if a["source"] == b["source"] and a["kind"] == "ref" and b["kind"] == "ref":
             continue
         d = haversine_m(a["lat"], a["lon"], b["lat"], b["lon"])
         ns = name_sim(a, b)
-        same_bin = bool(a["bin"]) and a["bin"] == b["bin"] and pd.notna(a["bin"])
+        same_bin = isinstance(a["bin"], str) and bool(a["bin"]) and a["bin"] == b["bin"]
         method = None
-        if a["source_url"] and a["source_url"] == b["source_url"]:
+        if isinstance(a["source_url"], str) and a["source_url"] == b["source_url"]:
             method = "same_source_url"
         elif same_bin and ns >= 90:
             method = "bin+name"

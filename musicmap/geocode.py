@@ -6,6 +6,7 @@ cached by query string so reruns are free.
 from __future__ import annotations
 
 import json
+import re
 
 import pandas as pd
 from shapely.geometry import Point, shape
@@ -39,12 +40,25 @@ class Geocoder:
     def __init__(self):
         self.f = Fetcher("geosearch", min_interval=0.15)
 
+    def _q(self, q):
+        return _feat(self.f.get(GEOSEARCH, params={"text": q, "size": 1}, check_robots=False))
+
     def search(self, text: str) -> dict | None:
-        if not text or not house_number(text):
+        if not isinstance(text, str) or not house_number(text):
             return None
+        text = re.sub(r"\s*[\n\r]+\s*", ", ", text).strip(", ")
         q = text if any(b in text.lower() for b in ("new york", "manhattan", "brooklyn", "queens", "bronx", "staten")) \
             else f"{text}, New York, NY"
-        return _feat(self.f.get(GEOSEARCH, params={"text": q, "size": 1}, check_robots=False))
+        res = self._q(q)
+        hn = house_number(text)
+        if res and res.get("g_housenumber") and house_number(res["g_housenumber"]) != hn:
+            street_only = re.split(r",", text)[0]
+            res2 = self._q(f"{street_only}, Manhattan, NY")
+            if res2 and house_number(res2.get("g_housenumber") or "") == hn:
+                return res2
+            res["g_match_type"] = "housenumber_mismatch"
+            res["bin"] = res["bbl"] = None  # don't block on a building we're not sure of
+        return res
 
     def reverse(self, lat: float, lon: float) -> dict | None:
         return _feat(self.f.get(REVERSE, params={"point.lat": round(lat, 6), "point.lon": round(lon, 6), "size": 1},
