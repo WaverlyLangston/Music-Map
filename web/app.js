@@ -167,14 +167,28 @@
 
   // ---------- search (NYC GeoSearch autocomplete)
   let timer, items = [], sel = -1;
+  // Bias to the pilot: Pelias focus point, then rank by distance; if nothing lands near the pilot,
+  // retry with ", Manhattan" ("85 Avenue A" otherwise autocompletes to "85 Avenue U, Brooklyn").
+  const CENTER = { lat: 40.7245, lon: -73.9845 };
+  const dist2 = (it) => (it.lat - CENTER.lat) ** 2 + ((it.lon - CENTER.lon) * 0.76) ** 2;
+  const feats2items = (r) => (r.features || []).map((f) => ({ label: f.properties.label, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
+  async function suggestNear(q) {
+    const focus = `&focus.point.lat=${CENTER.lat}&focus.point.lon=${CENTER.lon}`;
+    let its = feats2items(await fetch(`${GEOSEARCH}/autocomplete?text=${encodeURIComponent(q)}&size=8${focus}`).then((x) => x.json()));
+    if (!its.some((it) => dist2(it) < 0.03 ** 2) && !/manhattan|brooklyn|queens|bronx|staten/i.test(q)) {
+      const more = feats2items(await fetch(`${GEOSEARCH}/autocomplete?text=${encodeURIComponent(q + ", Manhattan")}&size=6${focus}`).then((x) => x.json()));
+      its = more.concat(its);
+    }
+    const seen = new Set();
+    return its.filter((it) => !seen.has(it.label) && seen.add(it.label)).sort((a, b) => dist2(a) - dist2(b)).slice(0, 6);
+  }
   $("q").addEventListener("input", () => {
     clearTimeout(timer);
     const q = $("q").value.trim();
     if (q.length < 3) return hideSuggest();
     timer = setTimeout(async () => {
       try {
-        const r = await fetch(`${GEOSEARCH}/autocomplete?text=${encodeURIComponent(q)}&size=6`).then((x) => x.json());
-        items = (r.features || []).map((f) => ({ label: f.properties.label, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
+        items = await suggestNear(q);
         showSuggest();
       } catch { hideSuggest(); }
     }, 220);
@@ -189,10 +203,9 @@
     if (sel >= 0 && items[sel]) return choose(items[sel]);
     const q = $("q").value.trim(); if (!q) return;
     try {
-      const r = await fetch(`${GEOSEARCH}/search?text=${encodeURIComponent(q)}&size=1`).then((x) => x.json());
-      const f = r.features?.[0];
-      if (!f) return setStatus("Address not found in NYC. Try a street address.", true);
-      choose({ label: f.properties.label, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] });
+      const its = await suggestNear(q);
+      if (!its.length) return setStatus("Address not found in NYC. Try a street address.", true);
+      choose(its[0]);
     } catch { setStatus("Address lookup failed. Check your connection.", true); }
   });
   function showSuggest() {
