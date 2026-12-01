@@ -153,7 +153,10 @@ def _performers(node: dict) -> list[str]:
         p = [p]
     names = []
     for x in p if isinstance(p, list) else [p]:
-        n = _text(x)
+        n = x.get("name") if isinstance(x, dict) else _text(x)
+        n = htmlmod.unescape(str(n)).strip() if n else None
+        if n and re.match(r"https?://", n):  # performer given only as a URL/@id -> not a name
+            continue
         if n and n not in names:
             names.append(n)
     return names

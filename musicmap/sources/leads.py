@@ -80,7 +80,15 @@ def nextjs_events(nd: dict, page_url: str) -> list[dict]:
         start = d.get("startTime") or d.get("date")
         if isinstance(d.get("dates"), dict):
             start = d["dates"].get("event_start_date") or start
-        out.append({
+        price = {}
+        pr = d.get("price")
+        if isinstance(pr, dict) and pr.get("currency", "USD") == "USD":
+            amt = pr.get("amount") if pr.get("amount") is not None else pr.get("amount_from")
+            if isinstance(amt, (int, float)):
+                price = {"price_min": amt / 100, "is_free": amt == 0}
+                if pr.get("amount_from") is not None and pr.get("amount") is None:
+                    price["price_note"] = "from"
+        out.append({**price,
             "parser": "nextjs", "title": d.get("name") or d.get("title"), "start": start,
             "end": d.get("endTime"), "doors": None, "status": d.get("status"),
             "artists": [a.get("name") for a in (d.get("artists") or d.get("lineup") or []) if isinstance(a, dict) and a.get("name")],
@@ -203,6 +211,64 @@ def src_donyc(f: Fetcher, days=14, max_pages=12):
                       "website": None, "phone": phone, "event_url": None})
     for e in events:
         e["venue_url"] = venue_pages.get(e["venue_name"])
+    l2, e2 = donyc_venue_sweep(f, done={(u or "").rsplit("/", 1)[-1] for u in venue_pages.values()})
+    return leads + l2, events + e2
+
+
+DONYC_ADDR = re.compile(r"\|\s*(\d+[\w\-]*\s[^|]{2,40}?\b(?:st|street|ave|avenue|av|pl|place|blvd|bowery|broadway|rd|road|sq|square|way|ln|lane|dr)\b\.?[^|]{0,15}?)\s*\|\s*([A-Za-z /&\.]+)\s*\|\s*(\d{3}[.\-\s]\d{3}[.\-\s]\d{4})?", re.I)
+SWEEP_OSM = {"bar", "pub", "nightclub", "theatre", "arts_centre", "music_venue", "events_venue", "community_centre", "biergarten"}
+SWEEP_SLA = re.compile(r"club|additional bar|theater|food & beverage", re.I)
+
+
+def _slug(name: str) -> str:
+    n = re.sub(r"\s*\(.*?\)", "", name).lower().replace("'", "").replace("’", "").replace("&", "and")
+    return re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+
+
+def donyc_venue_sweep(f: Fetcher, done: set, cap: int = 900):
+    """Targeted discovery: DoNYC venue pages (/venues/<slug>) for bar/club/theatre-type places already known
+    to sit in the pilot (OSM + SLA). A page that exists = a place DoNYC lists events for."""
+    names = []
+    p = config.REF / "osm_pois.parquet"
+    if p.exists():
+        O = pd.read_parquet(p)
+        names += O.loc[O["amenity"].isin(SWEEP_OSM) | (O["live_music"] == "yes"), "name"].dropna().tolist()
+    p = config.REF / "sla_licenses.parquet"
+    if p.exists():
+        S = pd.read_parquet(p)
+        S = S[S["description"].astype(str).str.contains(SWEEP_SLA)]
+        names += S["dba"].dropna().tolist()
+    slugs = []
+    for n in names:
+        sl = _slug(n)
+        if len(sl) >= 3 and sl not in done and sl not in slugs:
+            slugs.append(sl)
+    leads, events = [], []
+    for sl in slugs[:cap]:
+        u = f"https://donyc.com/venues/{sl}"
+        pg = f.get(u, max_age_h=24 * 30)
+        if not pg.ok:
+            continue
+        soup = BeautifulSoup(pg.body, "lxml")
+        txt = soup.get_text(" | ", strip=True)
+        m = DONYC_ADDR.search(txt)
+        h1 = soup.find("h1")
+        name = h1.get_text(" ", strip=True) if h1 else sl.replace("-", " ").title()
+        leads.append({"source": "donyc", "source_venue_id": u, "name": name,
+                      "address": f"{m.group(1).strip()}, New York, NY" if m else None, "street": m.group(1).strip() if m else None,
+                      "postal_code": None, "lat": None, "lon": None, "source_venue_url": u, "website": None,
+                      "phone": m.group(3) if m else None, "event_url": None})
+        for c in soup.select(".standard-card[data-card-kind=event]"):
+            a = c.select_one("a.card-link")
+            dp = c.select_one(".details p.date")
+            mm = re.search(r"/events/(\d{4})/(\d{1,2})/(\d{1,2})/", a["href"]) if a else None
+            if not (a and dp and mm):
+                continue
+            when = dp.get_text(" ", strip=True).split("|")[-1].strip()
+            events.append({"parser": "donyc_venue_card", "title": c.select_one("h3").get_text(" ", strip=True) if c.select_one("h3") else None,
+                           "start": f"{mm.group(1)}-{int(mm.group(2)):02d}-{int(mm.group(3)):02d} {when}", "artists": [],
+                           "venue_name": name, "venue_url": u, "venue_address": {}, "event_url": urljoin(u, a["href"]),
+                           "source_url": u, "source": "donyc", "fetched_at": pg.fetched_at})
     return leads, events
 
 

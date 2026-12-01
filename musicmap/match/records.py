@@ -64,7 +64,8 @@ def load_records() -> pd.DataFrame:
     S = pd.read_parquet(config.REF / "sla_geocoded.parquet")
     S = S[S["zcta"].notna()].copy()
     cols = S.columns
-    serial = next((c for c in cols if "serial" in c), None) or next(c for c in cols if "license" in c and "number" in c)
+    serial = next((c for c in ("licensepermitid", "license_permit_id") if c in cols), None) or \
+        next((c for c in cols if "serial" in c), None)
     dba = next((c for c in cols if "dba" in c or "doing_business" in c or "trade" in c), None)
     legal = next((c for c in cols if "legal" in c or ("premise" in c and "name" in c)), None)
     S["source_id"] = S[serial].astype(str)
