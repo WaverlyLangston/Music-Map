@@ -196,6 +196,14 @@ def jsonld_events(html: str, page_url: str) -> list[dict]:
                 "source_url": page_url,
             }
             ev.update(_offers(node))
+            # facts from the full description (we keep only the excerpt)
+            full = excerpt(node.get("description"), 10_000) or ""
+            for k, v in price_from_text(full).items():
+                if ev.get(k) is None:
+                    ev[k] = v
+            if not ev.get("doors"):
+                m = DOORS_RX.search(full)
+                ev["doors_text"] = m.group(1) if m else None
             out.append(ev)
     return out
 
@@ -224,7 +232,7 @@ def walk_dicts(node: Any) -> Iterable[dict]:
 # --------------------------------------------------------------- text bits ---
 PRICE_RX = re.compile(r"\$\s?(\d{1,4}(?:\.\d{2})?)")
 FREE_RX = re.compile(r"\b(free|no cover)\b", re.I)
-AGE_RX = re.compile(r"\b(all ages|(?:18|21)\s?\+|(?:18|21) and over)\b", re.I)
+AGE_RX = re.compile(r"\b(all ages|(?:18|21)\s?\+|(?:18|21) and over)(?!\w)", re.I)
 DOORS_RX = re.compile(r"doors?\s*(?:open)?\s*(?:at|@|:)?\s*(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)", re.I)
 SHOW_RX = re.compile(r"(?:show|music|set)\s*(?:starts?)?\s*(?:at|@|:)?\s*(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)", re.I)
 

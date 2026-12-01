@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import gzip
+import os
 import hashlib
 import json
 import time
@@ -47,12 +48,12 @@ def _key(url: str) -> str:
 
 class Fetcher:
     def __init__(self, source: str, min_interval: float | None = None,
-                 raw_dir: Path | None = None, offline: bool = False):
+                 raw_dir: Path | None = None, offline: bool | None = None):
         self.source = source
         self.min_interval = config.DEFAULT_MIN_INTERVAL_S if min_interval is None else min_interval
         self.raw_dir = (raw_dir or config.RAW) / source
         self.raw_dir.mkdir(parents=True, exist_ok=True)
-        self.offline = offline
+        self.offline = (os.environ.get("MUSICMAP_OFFLINE") == "1") if offline is None else offline
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": config.USER_AGENT,
                                "Accept-Language": "en-US,en;q=0.8"})
