@@ -36,6 +36,8 @@ WIDGET_PATTERNS = {
     "opendate": re.compile(r"app\.opendate\.io", re.I),
     "prekindle": re.compile(r"prekindle\.com", re.I),
     "resident_advisor": re.compile(r"ra\.co/events/\d+", re.I),
+    "tw_wordpress": re.compile(r'class="tw-section"', re.I),
+    "wp_featured_cards": re.compile(r'class="event-date[^"]*"[^>]*>[^<]{3,40}</p>\s*<h\d', re.I),
 }
 
 

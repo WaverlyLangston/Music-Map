@@ -125,3 +125,64 @@ def ticketweb(f: Fetcher, url: str, html: str) -> list[dict]:
 
 HANDLERS = {"squarespace": squarespace, "eventbrite": eventbrite_org, "dice": dice, "tixr": tixr,
             "seetickets": seetickets, "ticketweb": ticketweb}
+
+
+def tw_wordpress(f: Fetcher, url: str, html: str) -> list[dict]:
+    """Ticketing WordPress plugin with `tw-*` markup (Mercury East / many indie venues)."""
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for sec in soup.select(".tw-section"):
+        t = lambda sel: (sec.select_one(sel).get_text(" ", strip=True) if sec.select_one(sel) else None)
+        name, day, tm = t(".tw-name"), t(".tw-event-date"), t(".tw-event-time")
+        if not (name and day):
+            continue
+        day = re.sub(r"(\w{3}) (\w{3}), (\d{1,2}) (\d{4})", r"\1 \2 \3 \4", day)  # "Tue Dec, 1 2026"
+        venue = None
+        for v in sec.select(".tw-venue-name"):
+            if "tw-venue-address" not in v.get("class", []):
+                venue = v.get_text(" ", strip=True); break
+        addr = t(".tw-venue-address")
+        link = sec.select_one(".tw-name a")
+        tix = sec.select_one("a.ticket-link, .tw-btn-container a, a[href*='ticketmaster.com']")
+        doors = re.search(r"doors?\s*:?\s*(\d{1,2}(?::\d{2})?\s*[ap]m)", sec.get_text(" ", strip=True), re.I)
+        ev = _base(parser="tw_wordpress", title=name, start=f"{day} {tm or ''}".strip(),
+                   event_url=urljoin(url, link["href"]) if link else url,
+                   ticket_url=tix["href"] if tix else None, venue_name=venue,
+                   venue_address={"full": re.sub(r"\s+", " ", addr) if addr else None}, source_url=url,
+                   doors_text=doors.group(1) if doors else None,
+                   artists=[a.strip() for a in re.split(r",\s*", name) if a.strip()] if "," in name else [])
+        ev.update(price_from_text(t(".tw-price") or ""))
+        st = sec.get_text(" ", strip=True).lower()
+        if "cancelled" in st or "canceled" in st:
+            ev["status"] = "cancelled"
+        elif "postponed" in st:
+            ev["status"] = "postponed"
+        out.append(ev)
+    return out
+
+
+def wp_featured_cards(f: Fetcher, url: str, html: str) -> list[dict]:
+    """Common WordPress theme cards: <p class=event-date>Tue, Dec 1 - Doors: 7:00 PM</p><h5><a>Title</a></h5> (Drom style)."""
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for p in soup.select("p.event-date"):
+        box = p.parent
+        a = box.select_one("h5 a, h4 a, h3 a, .featured-title a")
+        if not a:
+            continue
+        txt = p.get_text(" ", strip=True)
+        m = re.match(r"(\w{3},?\s+\w{3}\s+\d{1,2})(?:\s*-\s*(?:doors:?)?\s*(\d{1,2}:\d{2}\s*[AP]M))?", txt, re.I)
+        if not m:
+            continue
+        ev = _base(parser="wp_featured_cards", title=a.get_text(" ", strip=True), start=f"{m.group(1)} {m.group(2) or ''}".strip(),
+                   event_url=urljoin(url, a["href"]), source_url=url,
+                   description_excerpt=excerpt(box.select_one(".event-text").get_text(" ", strip=True)) if box.select_one(".event-text") else None)
+        if m.group(2) and "door" in txt.lower():
+            ev["doors"] = None; ev["doors_text"] = m.group(2)
+        tix = box.find("a", string=re.compile("ticket", re.I))
+        ev["ticket_url"] = tix["href"] if tix else None
+        out.append(ev)
+    return out
+
+
+HANDLERS.update({"tw_wordpress": tw_wordpress, "wp_featured_cards": wp_featured_cards})

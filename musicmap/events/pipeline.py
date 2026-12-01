@@ -28,6 +28,8 @@ STATUS_RANK = {"cancelled": 4, "postponed": 3, "rescheduled": 2, "moved_online":
 FIELDS = ["title", "doors_at", "starts_at", "ends_at", "price_min", "price_max", "price_advance", "price_door",
           "is_free", "ticket_url", "age_restriction", "description_excerpt", "room_id"]
 HORIZON_DAYS = 21
+SKIP_TITLE = re.compile(r"\b(private event|closed for|venue closed|private party|buyout)\b", re.I)
+SOLD_RX = re.compile(r"\*?\s*(sold\s*out|low tickets)\s*!?\*?", re.I)
 
 
 # ------------------------------------------------------------------ time ----
@@ -44,6 +46,8 @@ def parse_dt(s, ref_day: date | None = None) -> tuple[datetime | None, bool]:
     except (ValueError, OverflowError):
         return None, False
     dt = dt.replace(tzinfo=config.TZ) if dt.tzinfo is None else dt.astimezone(config.TZ)
+    if not re.search(r"\b(19|20)\d\d\b", s) and dt.date() < (ref_day or date.today()) - timedelta(days=60):
+        dt = dt.replace(year=dt.year + 1)  # "Tue, Jan 3" seen in December
     return dt, True
 
 
@@ -210,6 +214,13 @@ def normalize(recs: list[dict]) -> pd.DataFrame:
     rows = []
     now = datetime.now(config.TZ)
     for e in recs:
+        title = (e.get("title") or "")
+        if SKIP_TITLE.search(title):
+            continue
+        m = SOLD_RX.search(title)
+        if m:
+            e["title"] = SOLD_RX.sub("", title).strip(" -:|")
+            e.setdefault("availability", "SoldOut")
         st, known = parse_dt(e.get("start"))
         if st is None:
             continue
