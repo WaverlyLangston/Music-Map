@@ -52,6 +52,11 @@ def analyze_site(f: Fetcher, website: str) -> dict:
             continue
         evs = jsonld_events(p.body, u)
         pl = detect_platforms(p.body)
+        from .platforms import tw_wordpress, wp_featured_cards
+        if "tw_wordpress" in pl:
+            evs += tw_wordpress(f, u, p.body)
+        if "wp_featured_cards" in pl:
+            evs += wp_featured_cards(f, u, p.body)
         platforms.update(pl)
         if len(evs) > best["n"] or (best["n"] == 0 and pl and not best["platforms"]):
             best = {"url": u, "n": len(evs), "platforms": pl}
