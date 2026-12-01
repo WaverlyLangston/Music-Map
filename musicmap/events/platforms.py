@@ -186,3 +186,50 @@ def wp_featured_cards(f: Fetcher, url: str, html: str) -> list[dict]:
 
 
 HANDLERS.update({"tw_wordpress": tw_wordpress, "wp_featured_cards": wp_featured_cards})
+
+
+VP_QUERY = """query ($accountIds: [Int!]!, $startDate: String!, $endDate: String, $search: String, $searchScope: String, $page: Int) {
+  paginatedEvents(arguments: {accountIds: $accountIds, startDate: $startDate, endDate: $endDate, search: $search, searchScope: $searchScope, page: $page}) {
+    collection { id name date doorTime startTime endTime minimumAge status ticketsUrl
+                 announceArtists { name } venue { name } }
+    metadata { currentPage totalPages }
+  }
+}"""
+VP_ERRORS: list = []
+
+
+def venuepilot(f: Fetcher, url: str, html: str) -> list[dict]:
+    """VenuePilot widget -> its public GraphQL (the same call the widget makes in the browser)."""
+    from datetime import date
+    ids = sorted({int(x) for x in re.findall(r"accountIds\s*:\s*\[(\d+)", html)})
+    out = []
+    for acc in ids:
+        for page in range(1, 6):
+            payload = {"query": VP_QUERY, "variables": {"accountIds": [acc], "startDate": date.today().isoformat(),
+                                                        "endDate": None, "search": "", "searchScope": "", "page": page}}
+            p = f.post_json("https://www.venuepilot.co/graphql", payload)
+            if not p.ok:
+                VP_ERRORS.append({"account": acc, "status": p.status, "body": p.body[:300]}); break
+            data = json.loads(p.body)
+            if data.get("errors"):
+                VP_ERRORS.append({"account": acc, "errors": data["errors"][:3]}); break
+            pe = (data.get("data") or {}).get("paginatedEvents") or {}
+            for e in pe.get("collection", []):
+                day = e.get("date")
+                st = e.get("startTime") or e.get("doorTime")
+                ev = _base(parser="venuepilot", title=e.get("name"), start=f"{day} {st or ''}".strip(),
+                           end=f"{day} {e['endTime']}" if e.get("endTime") else None,
+                           doors_text=e.get("doorTime"), ticket_url=e.get("ticketsUrl"),
+                           artists=[a["name"] for a in e.get("announceArtists") or [] if a.get("name")],
+                           venue_name=(e.get("venue") or {}).get("name"), source_url=url,
+                           event_url=e.get("ticketsUrl") or url,
+                           age_restriction=f"{e['minimumAge']}+" if e.get("minimumAge") else None,
+                           status="cancelled" if str(e.get("status", "")).lower() in ("cancelled", "canceled") else None)
+                out.append(ev)
+            meta = pe.get("metadata") or {}
+            if not meta or meta.get("currentPage", 1) >= meta.get("totalPages", 1):
+                break
+    return out
+
+
+HANDLERS["venuepilot"] = venuepilot

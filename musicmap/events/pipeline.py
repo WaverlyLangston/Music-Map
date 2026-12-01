@@ -139,6 +139,9 @@ def collect_venue_sites(vi: VenueIndex) -> list[dict]:
             recs.append(e); n_kept += 1
         parser_log.append({"venue_id": s["venue_id"], "ok": bool(evs), "n": n_kept, "why": ",".join(used) or "no events parsed"})
     pd.DataFrame(parser_log).to_parquet(config.DATA / "parser_log.parquet", index=False)
+    from .platforms import VP_ERRORS
+    if VP_ERRORS:
+        (config.DATA / "platform_errors.json").write_text(json.dumps(VP_ERRORS, indent=1, default=str))
     return recs
 
 

@@ -129,6 +129,33 @@ class Fetcher:
             time.sleep(wait)
         self._last[host] = time.time()
 
+    def post_json(self, url: str, payload: dict, max_age_h: float | None = 12) -> Page:
+        """Cached JSON POST (public APIs that ticketing widgets call). Cache key = url + body."""
+        key_url = url + "#" + json.dumps(payload, sort_keys=True)
+        c = self.cached(key_url)
+        if c is not None:
+            age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(c.fetched_at)).total_seconds() / 3600
+            if self.offline or max_age_h is None or age_h <= max_age_h:
+                self.stats["cache_hits"] += 1
+                return c
+        if self.offline:
+            return Page(key_url, 0, "", "", False)
+        if not self.allowed(url):
+            self.stats["robots_blocked"] += 1
+            return Page(key_url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
+        self._throttle(url)
+        now = datetime.now(timezone.utc).isoformat()
+        try:
+            r = self.s.post(url, json=payload, timeout=45)
+        except requests.RequestException as e:
+            self.stats["errors"] += 1
+            return Page(key_url, -1, str(e), now, False)
+        page = Page(key_url, r.status_code, r.text, now, False, r.headers.get("content-type", ""))
+        self.stats["fetched"] += 1
+        if r.status_code < 500:
+            self._store(page)
+        return page
+
     # ---------- main ----------
     def get(self, url: str, max_age_h: float | None = None, params: dict | None = None,
             headers: dict | None = None, check_robots: bool = True) -> Page:
