@@ -1,5 +1,5 @@
 # Data-quality metrics
-_generated 2026-12-01 08:48 ET_
+_generated 2026-12-01 08:51 ET_
 
 ## M1 · Lead coverage by source
 

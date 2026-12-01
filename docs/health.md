@@ -1,5 +1,5 @@
 # Venue health
-_checked 2026-12-01 08:29 ET_
+_checked 2026-12-01 08:51 ET_
 
 116 venues · 29 with upcoming events (14 days) · 102 flagged
 
@@ -56,7 +56,7 @@ _checked 2026-12-01 08:29 ET_
 | Champagne Problems | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Standings | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
 | Burp Castle | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
-| Clockwork Bar | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
+| Clockwork Bar | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Subject | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Black Crescent | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Blind Barber | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
