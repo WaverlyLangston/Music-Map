@@ -96,9 +96,16 @@ def run() -> dict:
     # E2: Splink alone over-trusts shared BIN (mixed-use buildings) -> require name evidence
     splink_ok_pair = (P["match_probability"] >= SPLINK_ACCEPT) & (P["name_sim"] >= SPLINK_MIN_NAME_SIM)
     P["accept"] = (P["det_conf"] >= DET_MIN) | splink_ok_pair
-    P["borderline"] = ~P["accept"] & (P["match_probability"] >= SPLINK_REVIEW)
+    P["borderline"] = ~P["accept"] & ((P["match_probability"] >= SPLINK_REVIEW) |
+                                      ((P["name_sim"] >= 75) & (P["dist_m"].fillna(1e9) <= 150)))
+    from . import llm  # optional third stage; no-op without ANTHROPIC_API_KEY
+    P = llm.adjudicate(P, R)
+    llm_yes = (P["llm_same"] == True) & (P["llm_conf"].fillna(0) >= 0.8)
+    P.loc[llm_yes, "accept"] = True
     P["confidence"] = P[["det_conf", "match_probability"]].max(axis=1)
     P["method"] = P["det_method"].where(P["det_conf"] >= DET_MIN, splink_ok_pair.map(lambda x: "splink" if x else None))
+    P.loc[llm_yes & P["method"].isna(), "method"] = "llm"
+    P.loc[llm_yes & (P["confidence"] < P["llm_conf"]), "confidence"] = P["llm_conf"]
     P.drop(columns=["k"]).to_parquet(config.DATA / "match_pairs.parquet", index=False)
 
     # ---- clustering: leads first, then attach each ref record to its best lead cluster
@@ -228,6 +235,7 @@ def run() -> dict:
         "venues_with_phone": int(V["phone"].notna().sum()),
         "venues_by_n_lead_sources": V["n_lead_sources"].value_counts().sort_index().to_dict(),
         "ref_records_attached": int(len(best_ref)), **stats_extra,
+        "llm_adjudicated": int(P["llm_same"].notna().sum()), "llm_accepted": int(llm_yes.sum()),
     }
     (config.DATA / "match_stats.json").write_text(json.dumps(stats, indent=1, default=str))
     return stats
