@@ -1,12 +1,12 @@
 {
  "method": "r5py",
  "cells": 464,
- "cells_with_any_venue": 196,
- "pairs_le_30": 5684,
- "venues": 54,
+ "cells_with_any_venue": 203,
+ "pairs_le_30": 12207,
+ "venues": 116,
  "detour_ratio_p50_p95": [
   1.24,
-  1.44
+  1.43
  ],
  "sanity_checks": [
   {
@@ -24,8 +24,8 @@
   {
    "route": "Tompkins Sq Park center -> Mercury Lounge",
    "minutes": 8,
-   "expected": "9-17",
-   "ok": false
+   "expected": "5-11",
+   "ok": true
   },
   {
    "route": "Union Sq -> Irving Plaza",

@@ -1,42 +1,44 @@
 {
- "records": 22866,
- "leads_in_pilot": 137,
+ "records": 22884,
+ "leads_in_pilot": 155,
  "records_by_source": {
   "overture": 17325,
   "osm": 2249,
   "dohmh": 1808,
   "nysla": 1347,
-  "donyc": 67,
+  "donyc": 85,
   "dice": 42,
   "songkick": 15,
   "ohmyrockness": 13
  },
- "candidate_pairs": 97930,
+ "candidate_pairs": 111371,
  "splink_ok": true,
- "accepted_pairs": 544,
- "borderline_pairs": 461,
+ "accepted_pairs": 604,
+ "borderline_pairs": 573,
  "approach_agreement": {
-  "both": 489,
-  "det_only": 20,
-  "splink_only": 299
+  "both": 544,
+  "det_only": 23,
+  "splink_only": 320
  },
  "det_methods": {
-  "bin+name": 452,
-  "name_key+near": 27,
+  "bin+name": 507,
+  "name_key+near": 28,
   "bin+name_fuzzy": 15,
   "fuzzy_name+near": 14,
-  "phone": 1
+  "phone": 3
  },
- "venues": 101,
+ "venues": 116,
  "multi_room_venues": 4,
- "venues_with_bin": 100,
- "venues_with_website": 90,
- "venues_with_phone": 89,
+ "venues_with_bin": 115,
+ "venues_with_website": 102,
+ "venues_with_phone": 102,
  "venues_by_n_lead_sources": {
-  "1": 79,
-  "2": 12,
+  "1": 91,
+  "2": 15,
   "3": 10
  },
- "ref_records_attached": 344,
- "splink_only_rejected_low_name_sim": 264
+ "ref_records_attached": 388,
+ "splink_only_rejected_low_name_sim": 283,
+ "llm_adjudicated": 0,
+ "llm_accepted": 0
 }

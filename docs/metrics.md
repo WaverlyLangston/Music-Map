@@ -1,5 +1,5 @@
 # Data-quality metrics
-_generated 2026-12-01 08:23 ET_
+_generated 2026-12-01 08:48 ET_
 
 ## M1 · Lead coverage by source
 
@@ -17,26 +17,26 @@ _generated 2026-12-01 08:23 ET_
 
 ## M1 · Matching
 
-- records in pilot: 22866 (137 event-source leads) · candidate pairs 97930
-- accepted pairs 544 · borderline (review/LLM queue) 461
-- approaches: both agree 489 · rules only 20 · Splink only 299
-- **venues: 101** · multi-room 4 · with BIN 100 · website 90 · phone 89 · email 29
-- venues by # of independent event sources: {'1': 79, '2': 12, '3': 10}
+- records in pilot: 22884 (155 event-source leads) · candidate pairs 111371
+- accepted pairs 604 · borderline (review/LLM queue) 573
+- approaches: both agree 544 · rules only 23 · Splink only 320
+- **venues: 116** · multi-room 4 · with BIN 115 · website 102 · phone 102 · email 33
+- venues by # of independent event sources: {'1': 91, '2': 15, '3': 10}
 
 | source | records linked | venues covered | share of venues |
 |---|---|---|---|
-| dice | 42 | 41 | 41% |
-| dohmh | 68 | 65 | 64% |
-| donyc | 67 | 65 | 64% |
-| nysla | 92 | 66 | 65% |
-| ohmyrockness | 13 | 13 | 13% |
-| osm | 78 | 75 | 74% |
-| overture | 106 | 93 | 92% |
-| songkick | 15 | 14 | 14% |
+| dice | 42 | 41 | 35% |
+| dohmh | 76 | 73 | 63% |
+| donyc | 85 | 83 | 72% |
+| nysla | 103 | 76 | 66% |
+| ohmyrockness | 13 | 13 | 11% |
+| osm | 91 | 88 | 76% |
+| overture | 118 | 105 | 91% |
+| songkick | 15 | 14 | 12% |
 
 ## M2 · Events
 
-- resolved events (next 21 days): 345 at 29 venues (29% of venues)
+- resolved events (next 21 days): 345 at 29 venues (25% of venues)
 - source records: 497 · by tier: {1: 120, 3: 377}
 - events confirmed by ≥2 sources: 83 · cancelled: 0 · recurring: 31
 
@@ -51,20 +51,20 @@ _generated 2026-12-01 08:23 ET_
 | age_restriction | 2% |
 | room_id | 3% |
 
-- venue-site parsers: 18/90 venues parsed · methods: {'jsonld': 10, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
+- venue-site parsers: 19/102 venues parsed · methods: {'jsonld': 11, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
 
 - artists: 486 · MusicBrainz-linked 128 (26%) · with website 26
 
 ## M3 · Walking times
 
-- method: r5py at 4.8 km/h · grid cells 464 · cells with ≥1 venue in 30 min 196 · pairs 5684
-- detour ratio network/crow-fly p50, p95: [1.24, 1.44]
+- method: r5py at 4.8 km/h · grid cells 464 · cells with ≥1 venue in 30 min 203 · pairs 12207
+- detour ratio network/crow-fly p50, p95: [1.24, 1.43]
 
 | sanity route | minutes | expected | ok |
 |---|---|---|---|
 | Astor Pl 6 train -> Webster Hall | 4 | 4-10 | True |
 | Delancey/Essex F -> Bowery Ballroom | 7 | 4-10 | True |
-| Tompkins Sq Park center -> Mercury Lounge | 8 | 9-17 | False |
+| Tompkins Sq Park center -> Mercury Lounge | 8 | 5-11 | True |
 | Union Sq -> Irving Plaza | 5 | 2-7 | True |
 | Grand St (Chrystie) -> Nublu | 26 | 18-30 | True |
 
