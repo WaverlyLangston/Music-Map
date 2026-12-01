@@ -79,3 +79,17 @@ and tries an outside-pilot address; screenshots land in `docs/screens/`.
 (2) "85 Avenue A" autocompleted to "85 Avenue U, Brooklyn" → focus point at the pilot, distance ranking, and a
 ", Manhattan" retry; (3) basemap failure left a blank page → plain-background fallback keeps dots/lists usable.
 MapLibre and h3-js are vendored (no CDN dependency; better offline behaviour).
+
+## E6 — Coverage push: targeted DoNYC venue sweep (2026-12-01)
+**Problem:** major pilot venues (Rockwood Music Hall, Nuyorican Poets Cafe, Club Cumming…) were absent — the
+citywide listing feeds only reach a fraction of venues.
+**Tried:** for every bar/pub/nightclub/theatre/arts-centre in OSM and every club/bar/theatre/F&B SLA licensee already
+known to be in the pilot, request DoNYC's `/venues/<slug>` page (≤ 900 slugs, cached 30 days).
+**Result:** 291 DoNYC venue pages found citywide → pilot leads 81 → 155, **venues 54 → 116** (website for 102).
+Also fixed: DoNYC address parse required a neighborhood+phone (Rockwood's page has neither); NaN room ids made
+identical shows look like different rooms (duplicate event ids).
+**VenuePilot** (Close Up, Baker Falls): handler mirrors the widget's own GraphQL call (`paginatedEvents`, fallback
+`publicEvents`, endpoint `server + /graphql`, read from the widget bundle). Both accounts currently return 0 events,
+so these venues rely on listing sources for now.
+**Events:** 345 resolved events at 29 venues; most of the newly found venues are bars/lounges whose sites post no
+machine-readable calendar — that is the main coverage gap for M2 (see README "Known gaps").

@@ -40,7 +40,9 @@ jobs:
         id: steps
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then S="${{ github.event.inputs.steps }}";
-          elif [ "${{ github.event_name }}" = "schedule" ]; then S="events health export";
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            S="leads geocode match websites events health export metrics"
+            [ "$(date -u +%u)" = "1" ] && S="leads geocode match websites events health walk export metrics"  # walk weekly (Mon)
           else S="$(head -n1 triggers/run.txt)"; fi
           echo "steps=$S" >> "$GITHUB_OUTPUT"; echo "Steps: $S"
 
