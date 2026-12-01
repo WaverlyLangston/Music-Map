@@ -47,3 +47,4 @@ html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink
 @media (min-width: 720px) {
   #bar { max-width: 480px; } #sheet { left: auto; right: 12px; bottom: 12px; width: 420px; border-radius: 18px; max-height: 80vh; }
 }
+.vhead .sub a, .show .meta a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }

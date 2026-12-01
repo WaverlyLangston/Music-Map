@@ -12,6 +12,29 @@ from . import config
 SHIP_DAYS = 3
 
 
+def _clean(o):
+    """NaN/NaT/numpy -> JSON-safe (browsers reject NaN)."""
+    import math
+    import numpy as np
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple, np.ndarray)):
+        return [_clean(v) for v in o]
+    if isinstance(o, (np.floating, float)):
+        return None if math.isnan(o) else float(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.bool_):
+        return bool(o)
+    if o is pd.NaT:
+        return None
+    return o
+
+
+def _dump(path, obj):
+    path.write_text(json.dumps(_clean(obj), separators=(",", ":"), allow_nan=False, default=str))
+
+
 def _iso(x):
     return None if x is None or pd.isna(x) else pd.Timestamp(x).tz_convert(config.TZ).isoformat()
 
@@ -33,8 +56,12 @@ def run() -> dict:
     art = EA.merge(A[["artist_id", "name", "website", "mbid"]], on="artist_id").sort_values("billing_order")
     art_by_ev = {k: g[["name", "website"]].to_dict("records") for k, g in art.groupby("event_id")}
     vidx = {v: i for i, v in enumerate(V["venue_id"])}
-    venues = [{"id": v.venue_id, "name": v.name, "addr": (v.address or "").replace(", Manhattan, New York, NY, USA", ""),
-               "lat": round(v.lat, 6), "lon": round(v.lon, 6), "web": v.website,
+    def addr(a):
+        import re
+        a = re.sub(r",?\s*(Manhattan,\s*)?New York,\s*NY,?\s*(USA)?$", "", a or "").strip(" ,")
+        return re.sub(r"\b([A-Za-z])([A-Za-z]*)\b", lambda m: m.group(1).upper() + m.group(2).lower(), a)
+    venues = [{"id": v.venue_id, "name": v.name, "addr": addr(v.address),
+               "lat": round(v.lat, 6), "lon": round(v.lon, 6), "web": v.website if isinstance(v.website, str) else None,
                "rooms": RM[RM["venue_id"] == v.venue_id]["name"].tolist() or None} for v in V.itertuples()]
     events = []
     for e in E.itertuples():
@@ -55,10 +82,10 @@ def run() -> dict:
     zctas = json.loads((config.REF / "pilot_zctas.geojson").read_text())
     for f in zctas["features"]:
         f["properties"] = {"zcta": f["properties"].get("modzcta")}
-    (out / "venues.json").write_text(json.dumps(venues, separators=(",", ":")))
-    (out / "events.json").write_text(json.dumps(events, separators=(",", ":"), default=str))
-    (out / "walk.json").write_text(json.dumps(walk, separators=(",", ":")))
-    (out / "pilot.geojson").write_text(json.dumps(zctas, separators=(",", ":")))
+    _dump(out / "venues.json", venues)
+    _dump(out / "events.json", events)
+    _dump(out / "walk.json", walk)
+    _dump(out / "pilot.geojson", zctas)
     m = {"generated_at": now.isoformat(), "venues": len(venues), "events": len(events), "cells": len(walk),
          "h3_res": config.H3_RES, "max_walk_min": config.MAX_WALK_MIN, "pilot_zctas": list(config.PILOT_ZCTAS)}
     (out / "meta.json").write_text(json.dumps(m))

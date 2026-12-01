@@ -1,8 +1,7 @@
 // App shell: cache-first. Data: network-first (fresh listings), fall back to cache offline.
-const VERSION = "mm-v1";
+const VERSION = "mm-v2";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
-  "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js", "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css",
-  "https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js"];
+  "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "vendor/h3-js.umd.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

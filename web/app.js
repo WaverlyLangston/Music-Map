@@ -14,10 +14,16 @@
     .catch(() => setStatus("Couldn't load data. Check your connection.", true));
 
   // ---------- map
-  const map = new maplibregl.Map({ container: "map", style: STYLE, center: [-73.985, 40.7235], zoom: 14.2,
-    attributionControl: { compact: true } });
+  const map = (window.__mm = new maplibregl.Map({ container: "map", style: STYLE, center: [-73.985, 40.7235], zoom: 14.2,
+    attributionControl: { compact: true } }));
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
   const youMarker = new maplibregl.Marker({ color: "#14110f" });
+  // If the basemap can't load (offline, tile outage), keep the app usable on a plain background.
+  const FALLBACK = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#efe9df" } }] };
+  let fellBack = false;
+  map.on("error", (e) => {
+    if (!fellBack && !map.isStyleLoaded()) { fellBack = true; console.warn("basemap failed, using fallback", e?.error?.message); map.setStyle(FALLBACK); }
+  });
   map.on("load", async () => {
     await ready;
     map.addSource("pilot", { type: "geojson", data: state.pilot });
@@ -26,7 +32,7 @@
     map.addLayer({ id: "venue-halo", type: "circle", source: "venues", paint: { "circle-radius": 14, "circle-color": ["get", "color"], "circle-opacity": 0.18 } });
     map.addLayer({ id: "venue-dot", type: "circle", source: "venues",
       paint: { "circle-radius": 7.5, "circle-color": ["get", "color"], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
-    map.addLayer({ id: "venue-label", type: "symbol", source: "venues", minzoom: 14.5,
+    if (!fellBack) map.addLayer({ id: "venue-label", type: "symbol", source: "venues", minzoom: 14.5,
       layout: { "text-field": ["get", "name"], "text-size": 12, "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
       paint: { "text-color": "#14110f", "text-halo-color": "#fff", "text-halo-width": 1.5 } });
     map.on("click", "venue-dot", (ev) => openVenue(ev.features[0].properties.i));
@@ -131,7 +137,8 @@
       const doors = e.doors ? ` · doors ${fmtTime(e.doors)}` : "";
       const arts = (e.artists || []).map((a) => a.website ? `<a href="${attr(a.website)}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name));
       const title = e.t || arts.join(", ");
-      const showArtists = arts.length && !(e.t && arts.length === 1 && (e.artists[0].name || "").toLowerCase() === e.t.toLowerCase());
+      const tl = (e.t || "").toLowerCase();
+      const showArtists = arts.length && !(e.t && e.artists.every((a) => tl.includes((a.name || "").toLowerCase())));
       html.push(`<div class="show ${e.status === "cancelled" ? "cancelled" : ""}">
         <div class="when">${when}${doors}${e.status && e.status !== "scheduled" ? `<span class="badge">${esc(e.status)}</span>` : ""}${e.room ? `<span class="badge">${esc(e.room)}</span>` : ""}</div>
         <div class="title">${esc(title)}</div>
