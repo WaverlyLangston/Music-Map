@@ -48,3 +48,5 @@ html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink
   #bar { max-width: 480px; } #sheet { left: auto; right: 12px; bottom: 12px; width: 420px; border-radius: 18px; max-height: 80vh; }
 }
 .vhead .sub a, .show .meta a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.you { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #14110f; background: rgba(255,255,255,.6);
+       box-shadow: 0 0 0 3px rgba(255,255,255,.8); pointer-events: none; }

@@ -1,5 +1,5 @@
 // App shell: cache-first. Data: network-first (fresh listings), fall back to cache offline.
-const VERSION = "mm-v3";
+const VERSION = "mm-v4";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "vendor/h3-js.umd.js"];
 

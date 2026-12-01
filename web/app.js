@@ -17,7 +17,8 @@
   const map = (window.__mm = new maplibregl.Map({ container: "map", style: STYLE, center: [-73.985, 40.7235], zoom: 14.2,
     attributionControl: { compact: true } }));
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
-  const youMarker = new maplibregl.Marker({ color: "#14110f" });
+  const youEl = document.createElement("div"); youEl.className = "you";
+  const youMarker = new maplibregl.Marker({ element: youEl });
   // If the basemap can't load (offline, tile outage), keep the app usable on a plain background.
   const FALLBACK = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#efe9df" } }] };
   let fellBack = false;

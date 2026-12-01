@@ -140,6 +140,9 @@ def artist_rows(n=50, seed=3) -> pd.DataFrame:
 def run() -> dict:
     VET.mkdir(parents=True, exist_ok=True)
     rnd = 1 + len(list(VET.glob("round*_venue_match.csv")))
+    prev = rnd - 1
+    if prev >= 1 and not (VET / f"round{prev}_labeled").exists():
+        return {"skipped": f"round {prev} not labeled yet (create data/vetting/round{prev}_labeled after ingesting)"}
     out = {"round": rnd}
     for kind, fn in (("venue_match", venue_match_rows), ("event", event_rows), ("artist_link", artist_rows)):
         try:
