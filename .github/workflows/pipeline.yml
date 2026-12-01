@@ -1,0 +1,88 @@
+name: pipeline
+
+# Runs pipeline steps where the network is open (the dev workspace can't reach most sites).
+# Trigger: Actions tab -> "Run workflow" with a step list, or push a change to triggers/run.txt
+# (first line = space-separated steps). Results are committed back to main;
+# raw fetch cache is kept on the `raw-cache` branch so parsers can be re-run offline.
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Space-separated steps (e.g. 'probe', 'reference leads geocode match events walk export')"
+        required: true
+        default: "probe"
+  push:
+    branches: [main]
+    paths: ["triggers/run.txt"]
+  schedule:
+    - cron: "17 10 * * *"   # daily ~5-6am NYC: refresh events + export
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      MUSICMAP_RAW: ${{ github.workspace }}/raw
+      TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+
+      - name: Pick steps
+        id: steps
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then S="${{ github.event.inputs.steps }}";
+          elif [ "${{ github.event_name }}" = "schedule" ]; then S="events health export";
+          else S="$(head -n1 triggers/run.txt)"; fi
+          echo "steps=$S" >> "$GITHUB_OUTPUT"; echo "Steps: $S"
+
+      - name: Restore raw cache branch
+        run: |
+          git fetch --depth=1 origin raw-cache && git worktree add raw origin/raw-cache \
+            || { mkdir -p raw; echo "no raw-cache branch yet"; }
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-java@v4
+        if: contains(steps.steps.outputs.steps, 'walk')
+        with: { distribution: temurin, java-version: "21" }
+      - run: pip install -r requirements.txt
+
+      - name: Run
+        run: python -m musicmap ${{ steps.steps.outputs.steps }} 2>&1 | tee data/last_run.log
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A data web/data docs 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "data: ${{ steps.steps.outputs.steps }} (run ${{ github.run_id }})"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done
+
+      - name: Push raw cache
+        if: always()
+        run: |
+          cd raw
+          if [ ! -d .git ] && [ ! -f .git ]; then git init -q -b raw-cache; fi
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -B raw-cache 2>/dev/null || true
+          git add -A; git diff --cached --quiet || git commit -qm "raw cache (run ${{ github.run_id }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:raw-cache || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: run-log, path: data/last_run.log, retention-days: 30 }
+
+  pages:
+    needs: run
+    if: always()
+    uses: ./.github/workflows/pages.yml
+    permissions: { pages: write, id-token: write, contents: read }

@@ -1,0 +1,148 @@
+"""Polite, cached HTTP fetcher.
+
+* identifies itself with a clear User-Agent
+* checks robots.txt per host (and refuses disallowed URLs)
+* rate-limits per host (min interval, honours Crawl-delay if larger)
+* caches every raw response gzipped with its fetch timestamp, so parsers can be
+  re-run without refetching (cache lives on the `raw-cache` branch in Actions)
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import time
+import urllib.robotparser
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import requests
+
+from . import config
+
+
+@dataclass
+class Page:
+    url: str
+    status: int
+    body: str
+    fetched_at: str
+    from_cache: bool
+    content_type: str = ""
+    blocked_by_robots: bool = False
+
+    @property
+    def ok(self) -> bool:
+        return 200 <= self.status < 300 and not self.blocked_by_robots
+
+    def json(self):
+        return json.loads(self.body)
+
+
+def _key(url: str) -> str:
+    return hashlib.sha1(url.encode()).hexdigest()
+
+
+class Fetcher:
+    def __init__(self, source: str, min_interval: float | None = None,
+                 raw_dir: Path | None = None, offline: bool = False):
+        self.source = source
+        self.min_interval = config.DEFAULT_MIN_INTERVAL_S if min_interval is None else min_interval
+        self.raw_dir = (raw_dir or config.RAW) / source
+        self.raw_dir.mkdir(parents=True, exist_ok=True)
+        self.offline = offline
+        self.s = requests.Session()
+        self.s.headers.update({"User-Agent": config.USER_AGENT,
+                               "Accept-Language": "en-US,en;q=0.8"})
+        self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._last: dict[str, float] = {}
+        self.stats = {"fetched": 0, "cache_hits": 0, "robots_blocked": 0, "errors": 0}
+
+    # ---------- cache ----------
+    def _path(self, url: str) -> Path:
+        k = _key(url)
+        return self.raw_dir / k[:2] / f"{k}.json.gz"
+
+    def cached(self, url: str) -> Page | None:
+        p = self._path(url)
+        if not p.exists():
+            return None
+        d = json.loads(gzip.decompress(p.read_bytes()))
+        return Page(d["url"], d["status"], d["body"], d["fetched_at"], True, d.get("content_type", ""))
+
+    def _store(self, page: Page) -> None:
+        p = self._path(page.url)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        rec = {"url": page.url, "status": page.status, "fetched_at": page.fetched_at,
+               "content_type": page.content_type, "source": self.source, "body": page.body}
+        p.write_bytes(gzip.compress(json.dumps(rec).encode(), 6))
+        with open(self.raw_dir / "index.jsonl", "a") as f:
+            f.write(json.dumps({"url": page.url, "status": page.status,
+                                "fetched_at": page.fetched_at, "file": str(p.relative_to(self.raw_dir))}) + "\n")
+
+    # ---------- robots ----------
+    def _robots_for(self, url: str):
+        parts = urlsplit(url)
+        host = f"{parts.scheme}://{parts.netloc}"
+        if host not in self._robots:
+            rp = urllib.robotparser.RobotFileParser()
+            try:
+                r = self.s.get(host + "/robots.txt", timeout=20)
+                if r.status_code in (401, 403):
+                    rp.disallow_all = True
+                elif r.status_code >= 400:
+                    rp.allow_all = True
+                else:
+                    rp.parse(r.text.splitlines())
+            except requests.RequestException:
+                rp = None  # robots unreachable: be conservative only if site unreachable anyway
+            self._robots[host] = rp
+        return self._robots[host]
+
+    def allowed(self, url: str) -> bool:
+        rp = self._robots_for(url)
+        return True if rp is None else rp.can_fetch(config.USER_AGENT, url)
+
+    def _throttle(self, url: str) -> None:
+        host = urlsplit(url).netloc
+        rp = self._robots.get(f"{urlsplit(url).scheme}://{host}")
+        delay = self.min_interval
+        if rp is not None:
+            cd = rp.crawl_delay(config.USER_AGENT)
+            if cd:
+                delay = max(delay, float(cd))
+        wait = self._last.get(host, 0) + delay - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        self._last[host] = time.time()
+
+    # ---------- main ----------
+    def get(self, url: str, max_age_h: float | None = None, params: dict | None = None,
+            headers: dict | None = None, check_robots: bool = True) -> Page:
+        if params:
+            url = requests.Request("GET", url, params=params).prepare().url
+        c = self.cached(url)
+        if c is not None:
+            age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(c.fetched_at)).total_seconds() / 3600
+            if self.offline or max_age_h is None or age_h <= max_age_h:
+                self.stats["cache_hits"] += 1
+                return c
+        if self.offline:
+            return Page(url, 0, "", "", False)
+        if check_robots and not self.allowed(url):
+            self.stats["robots_blocked"] += 1
+            return Page(url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
+        self._throttle(url)
+        now = datetime.now(timezone.utc).isoformat()
+        try:
+            r = self.s.get(url, timeout=45, headers=headers or {})
+            page = Page(url, r.status_code, r.text, now, False, r.headers.get("content-type", ""))
+        except requests.RequestException as e:
+            self.stats["errors"] += 1
+            return Page(url, -1, str(e), now, False)
+        self.stats["fetched"] += 1
+        if r.status_code < 500:
+            self._store(page)
+        return page
