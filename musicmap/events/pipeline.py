@@ -24,6 +24,7 @@ from .parsers import DOORS_RX, detect_platforms, jsonld_events
 from .platforms import HANDLERS
 
 TIER = {"venue_site": 1, "band_site": 2}
+LEGAL_RX = re.compile(r"\b(llc|inc|corp|ltd|l\.l\.c|restaurant corp|management|holdings|addl bar)\b", re.I)
 STATUS_RANK = {"cancelled": 4, "postponed": 3, "rescheduled": 2, "moved_online": 1, "scheduled": 0, None: -1}
 FIELDS = ["title", "doors_at", "starts_at", "ends_at", "price_min", "price_max", "price_advance", "price_door",
           "is_free", "ticket_url", "age_restriction", "description_excerpt", "room_id"]
@@ -76,9 +77,13 @@ class VenueIndex:
         self.names, self.vids = [], []
         for _, v in V.iterrows():
             for n in [v["name"], *(list(v["aliases"]) if v["aliases"] is not None else [])]:
-                nn = norm_name(n)
-                if nn:
-                    self.names.append(nn); self.vids.append(v["venue_id"])
+                # licence records pack several DBAs into one string ("CONEY ISLAND BABY; LOLA; HEAVEN CAN WAIT")
+                for part in re.split(r"\s*[;/]\s*|,\s+(?=[A-Z])", str(n)):
+                    if LEGAL_RX.search(part):
+                        continue  # legal-entity names are not what listings call a venue
+                    nn = norm_name(part)
+                    if nn and (nn, v["venue_id"]) not in zip(self.names, self.vids):
+                        self.names.append(nn); self.vids.append(v["venue_id"])
         self.xw = {(r.source, str(r.source_id)): (r.venue_id, r.room_id) for r in X.itertuples()}
         self.rooms = RM
 
@@ -89,7 +94,8 @@ class VenueIndex:
         nn = norm_name(name)
         if not nn or not self.names:
             return None
-        hit = process.extractOne(nn, self.names, scorer=fuzz.token_set_ratio)
+        # strict whole-name similarity: token_set_ratio let "heaven" match "coney island baby lola heaven can wait"
+        hit = process.extractOne(nn, self.names, scorer=fuzz.ratio)
         if hit and hit[1] >= min_score and len(nn) >= 4:
             return self.vids[hit[2]]
         return None
@@ -138,11 +144,62 @@ def collect_venue_sites(vi: VenueIndex) -> list[dict]:
                      fetched_at=p.fetched_at, source_url=e.get("source_url") or p.url)
             recs.append(e); n_kept += 1
         parser_log.append({"venue_id": s["venue_id"], "ok": bool(evs), "n": n_kept, "why": ",".join(used) or "no events parsed"})
+    enrich_details(f, recs)
     pd.DataFrame(parser_log).to_parquet(config.DATA / "parser_log.parquet", index=False)
     from .platforms import VP_ERRORS
     if VP_ERRORS:
         (config.DATA / "platform_errors.json").write_text(json.dumps(VP_ERRORS, indent=1, default=str))
     return recs
+
+
+DETAIL_CAP = 200
+
+
+def enrich_details(f: Fetcher, recs: list[dict]) -> None:
+    """Venue-site events missing cover/doors/age: read the event's own page on the venue's site.
+    JSON-LD first; otherwise only the text window around the show's title (sidebars list other shows' prices)."""
+    from urllib.parse import urlsplit
+    from bs4 import BeautifulSoup
+    from .parsers import AGE_RX, price_from_text
+    n = 0
+    for e in recs:
+        if n >= DETAIL_CAP:
+            break
+        u, src = e.get("event_url"), e.get("source_url")
+        if not (isinstance(u, str) and isinstance(src, str)) or u.rstrip("/") == src.rstrip("/"):
+            continue
+        if urlsplit(u).netloc.replace("www.", "") != urlsplit(src).netloc.replace("www.", ""):
+            continue  # only the venue's own pages, not ticketing sites
+        if e.get("price_min") is not None and (e.get("doors") or e.get("doors_text")):
+            continue
+        p = f.get(u, max_age_h=24)
+        n += 1
+        if not p.ok:
+            continue
+        got = {}
+        ld = [x for x in jsonld_events(p.body, u) if x.get("start")]
+        if ld:
+            x = ld[0]
+            got = {k: x.get(k) for k in ("price_min", "price_max", "is_free", "ticket_url", "age_restriction", "doors")
+                   if x.get(k) is not None}
+            if x.get("doors_text"):
+                got["doors_text"] = x["doors_text"]
+        else:
+            text = BeautifulSoup(p.body, "lxml").get_text(" ", strip=True)
+            i = text.lower().find((e.get("title") or "")[:25].lower()) if e.get("title") else -1
+            if i >= 0:
+                win = text[i: i + 1500]
+                got = price_from_text(win)
+                m = DOORS_RX.search(win)
+                if m:
+                    got["doors_text"] = m.group(1)
+        filled = 0
+        for k, v in got.items():
+            if e.get(k) is None and v is not None:
+                e[k] = v; filled += 1
+        if filled:
+            QLOG["detail_pages_filled"] += 1
+    QLOG["detail_pages_fetched"] += n
 
 
 def collect_listings(vi: VenueIndex) -> list[dict]:
@@ -156,6 +213,9 @@ def collect_listings(vi: VenueIndex) -> list[dict]:
         hit = vi.by_source(e["source"], sid)
         vid, room = hit if hit else (vi.by_name(e.get("venue_name"), 92), None)
         if not vid:
+            continue
+        if not hit and address_elsewhere(e.get("venue_address")):
+            QLOG["listing_name_link_rejected"] += 1  # name matched, but the listing's own address is outside the pilot
             continue
         for k in ("artists", "venue_address"):
             if isinstance(e.get(k), str):
@@ -212,7 +272,46 @@ def recurring_records() -> list[dict]:
     return out
 
 
+# ------------------------------------------------------------ quality -------
+from collections import Counter as _Counter
+QLOG: _Counter = _Counter()
+EARLY_OK = re.compile(r"brunch|morning|breakfast|kids|family|yoga|\brun\b|matinee|sunrise", re.I)
+
+
+def address_elsewhere(addr) -> bool:
+    if isinstance(addr, str):
+        try:
+            addr = json.loads(addr)
+        except json.JSONDecodeError:
+            addr = {"full": addr}
+    if not isinstance(addr, dict):
+        return False
+    z = str(addr.get("postal_code") or "")
+    full = str(addr.get("full") or "")
+    if z[:5].isdigit() and z[:5] not in config.PILOT_ZCTAS:
+        return True
+    return bool(re.search(r"\b(london|brooklyn|queens|bronx|staten island|jersey|los angeles|chicago|berlin, germany)\b", full, re.I))
+
+
+def clean_title(title: str | None, venue_names: list[str]) -> str | None:
+    """Strip venue name / address / ticket noise that listing sites append to titles."""
+    if not title:
+        return title
+    t = re.sub(r"\s+", " ", title).strip()
+    for v in sorted({v for v in venue_names if v and len(v) >= 3}, key=len, reverse=True):
+        t = re.sub(rf"\s*(?:@|\||[–—-]|\bat\b)\s*(?:the\s+)?{re.escape(v)}\b.*$", "", t, flags=re.I)
+    t = re.sub(r"\s+tickets?$", "", t, flags=re.I)
+    t = re.sub(r"\s*[–—]\s*[^–—]{0,30}\bat\s+\d+\s+\w+.*$", "", t)        # "— Studio at 217 Bowery"
+    t = re.sub(r"^[A-Z][\w ]{2,20}\s+Room:\s*", "", t)                       # "Cabaret Room: ..."
+    t = re.sub(r",\s*\d{1,2}(:\d{2})?\s*[ap]\.?m\.?\b.*$", "", t, flags=re.I)  # ", 7:00pm, cash cover"
+    t = t.strip(" -–—:|,")
+    return t or title
+
+
 # ------------------------------------------------------------ normalize -----
+VENUE_NAMES: dict[str, list[str]] = {}
+
+
 def normalize(recs: list[dict]) -> pd.DataFrame:
     rows = []
     now = datetime.now(config.TZ)
@@ -221,6 +320,10 @@ def normalize(recs: list[dict]) -> pd.DataFrame:
         title = (e.get("title") or "")
         if SKIP_TITLE.search(title):
             continue
+        ct = clean_title(title, VENUE_NAMES.get(e.get("venue_id"), []))
+        if norm_name(ct) != norm_name(title):
+            QLOG["titles_cleaned"] += 1
+            e["title"] = title = ct
         m = SOLD_RX.search(title)
         if m:
             e["title"] = SOLD_RX.sub("", title).strip(" -:|")
@@ -243,6 +346,7 @@ def normalize(recs: list[dict]) -> pd.DataFrame:
             "title": (e.get("title") or "").strip() or None,
             "starts_at": st if known else None, "start_day_only": None if known else st.date(),
             "time_known": known, "event_day": event_day(st, known),
+            "early": bool(known and 5 <= st.hour <= 10 and not EARLY_OK.search(title)),
             "doors_at": doors, "ends_at": en, "status": e.get("status"),
             "artists": list(artists),
             "price_min": e.get("price_min"), "price_max": e.get("price_max"),
@@ -301,7 +405,9 @@ def resolve(D: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         for fld in FIELDS:
             cand = g[g[fld].notna()] if fld in g else g.iloc[0:0]
             if fld == "starts_at":
-                cand = g[g["time_known"]]
+                cand = g[g["time_known"] & ~g["early"]]
+                if cand.empty and (g["time_known"] & g["early"]).any():
+                    QLOG["start_time_quarantined"] += 1   # only an implausible a.m. time -> show as TBA, don't guess
             if len(cand):
                 ev[fld] = cand.iloc[0][fld]
                 fsrc[fld] = f"{cand.iloc[0]['source']}"
@@ -312,12 +418,12 @@ def resolve(D: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         ev["status"] = st or "scheduled"
         fsrc["status"] = g["source"].iloc[stats_.index(st)] if st else "default"
         arts = next((a for a in g.sort_values("tier")["artists"] if len(a)), [])
-        if not arts and ev["title"]:
-            arts = artists_mod.split_title(ev["title"])
+        ev["artists_from"] = "structured" if arts else "title"
+        arts = artists_mod.clean_list(arts) if arts else artists_mod.split_title(ev["title"] or "")
         ev.update(venue_id=g["venue_id"].iloc[0], event_day=g["event_day"].iloc[0],
                   source_url=g.iloc[0]["source_url"], field_sources=json.dumps(fsrc),
                   is_recurring=bool(g["is_recurring"].any()), n_sources=g["source"].nunique(),
-                  sources=sorted(g["source"].unique()), time_known=bool(g["time_known"].any()),
+                  sources=sorted(g["source"].unique()), time_known=ev["starts_at"] is not None,
                   updated_at=datetime.now(config.TZ))
         key = f"{ev['venue_id']}|{ev['event_day']}|{(ev['starts_at'] or '')}|{norm_name(ev['title'])[:40]}"
         ev["event_id"] = "e_" + hashlib.sha1(key.encode()).hexdigest()[:12]
@@ -325,9 +431,29 @@ def resolve(D: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         ev["artists"] = arts
         out.append(ev)
     E = pd.DataFrame(out)
+    # same title at the same minute at two venues = one show linked to the wrong venue somewhere.
+    if len(E):
+        E["_tn"] = E["title"].map(norm_name)
+        E["_st"] = E["starts_at"].astype(str)
+        drop = []
+        for _, g in E[E["starts_at"].notna() & (E["_tn"].str.len() > 3)].groupby(["_tn", "_st"]):
+            if g["venue_id"].nunique() < 2:
+                continue
+            def score(r):
+                in_title = any(norm_name(n) and norm_name(n) in r["_tn"] for n in VENUE_NAMES.get(r["venue_id"], []))
+                return (in_title, "venue_site" in r["sources"], r["n_sources"])
+            keep = max(g.index, key=lambda i: score(E.loc[i]))
+            for i in g.index:
+                if i != keep:
+                    drop.append(i)
+                    D.loc[D["event_id"] == E.at[i, "event_id"], "event_id"] = E.at[keep, "event_id"]  # keep every raw record
+        QLOG["cross_venue_duplicates_dropped"] += len(drop)
+        E = E.drop(index=drop).drop(columns=["_tn", "_st"])
     # safety net: clusters that resolve to the same id are the same show -> keep the better one
     if len(E) and E["event_id"].duplicated().any():
         E = E.sort_values(["n_sources", "time_known"], ascending=False).drop_duplicates("event_id").sort_index()
+    if len(E):
+        D = D[D["event_id"].isin(set(E["event_id"]))]  # a record whose event was dropped as private/out-of-window
     return E, D
 
 
@@ -347,6 +473,11 @@ def run() -> dict:
     X = pd.read_parquet(config.DATA / "venue_source_ids.parquet")
     RM = pd.read_parquet(config.DATA / "rooms.parquet")
     vi = VenueIndex(V, X, RM)
+    QLOG.clear()
+    VENUE_NAMES.clear()
+    for v in V.itertuples():
+        VENUE_NAMES[v.venue_id] = [v.name] + (list(v.aliases) if v.aliases is not None else []) + \
+            RM.loc[RM["venue_id"] == v.venue_id, "name"].tolist()
     recs = collect_venue_sites(vi) + collect_listings(vi) + recurring_records()
     D = normalize(recs)
     D = dedupe(D)
@@ -361,7 +492,8 @@ def run() -> dict:
         A, EA = artists_mod.build(E)
     E = mark_recurring(E)
     # persist
-    E_out = E.drop(columns=["artists", "sources", "n_sources", "time_known"]).copy()
+    (config.DATA / "events_quality_log.json").write_text(json.dumps(dict(QLOG), indent=1))
+    E_out = E.drop(columns=["artists", "sources", "n_sources", "time_known", "artists_from"], errors="ignore").copy()
     for c in ("doors_at", "starts_at", "ends_at"):
         E_out[c] = pd.to_datetime(E_out[c], utc=True)
     E_out.to_parquet(config.DATA / "events.parquet", index=False)
@@ -387,4 +519,4 @@ def run() -> dict:
             "cancelled": int((E_out["status"] == "cancelled").sum()) if len(E_out) else 0,
             "recurring": int(E_out["is_recurring"].sum()) if len(E_out) else 0,
             "field_completeness": comp, "artists": int(len(A)),
-            "artists_with_mbid": int(A["mbid"].notna().sum()) if len(A) else 0}
+            "artists_with_mbid": int(A["mbid"].notna().sum()) if len(A) else 0, "quality_log": dict(QLOG)}

@@ -1,0 +1,283 @@
+{
+ "checked_at": "2026-12-01T09:55:43.149348-05:00",
+ "totals": {
+  "venues": 116,
+  "events": 347,
+  "artists": 486
+ },
+ "checks": {
+  "venue_phone_non_nyc": {
+   "label": "Venue phone with a non-NYC area code",
+   "step": "match",
+   "count": 7,
+   "examples": [
+    [
+     "St. Marks Comedy Club",
+     "+13153033250"
+    ],
+    [
+     "Webster Hall",
+     "+17138978265"
+    ],
+    [
+     "169 Bar",
+     "+15169867938"
+    ],
+    [
+     "Apartment 5",
+     "+14045807126"
+    ],
+    [
+     "Hidden Lane",
+     "+12017491876"
+    ],
+    [
+     "Waiting On A Friend",
+     "+19108183381"
+    ]
+   ]
+  },
+  "venue_website_unrelated": {
+   "label": "Venue website whose domain shares nothing with the venue name",
+   "step": "match",
+   "count": 8,
+   "examples": [
+    [
+     "Joe's Pub",
+     "https://thepublic.nyc/JoesPubSpring"
+    ],
+    [
+     "Bowery Ballroom",
+     "https://mercuryeastpresents.com/boweryballroom/"
+    ],
+    [
+     "W New York Union Square",
+     "https://www.nycgovparks.org/parks/union-square-park"
+    ],
+    [
+     "Apartment 5",
+     "http://apt5ny.com/"
+    ],
+    [
+     "Kraine Theater",
+     "https://www.frigid.nyc/"
+    ],
+    [
+     "Upright Citizens Brigade Theatre",
+     "https://ucbcomedy.com/ny-theater/"
+    ]
+   ]
+  },
+  "venue_website_blocked_host": {
+   "label": "Venue website on a government / parks / directory host",
+   "step": "match",
+   "count": 1,
+   "examples": [
+    [
+     "W New York Union Square",
+     "https://www.nycgovparks.org/parks/union-square-park"
+    ]
+   ]
+  },
+  "venue_name_case": {
+   "label": "Venue name in ALL CAPS",
+   "step": "match",
+   "count": 1,
+   "examples": [
+    [
+     "RESOBOX"
+    ]
+   ]
+  },
+  "venue_duplicate_name": {
+   "label": "Two venues with the same name key",
+   "step": "match",
+   "count": 2,
+   "examples": [
+    [
+     "Downtown Social",
+     "149 2 AVENUE, New York, NY, USA"
+    ],
+    [
+     "Downtown Social",
+     "194 2 AVENUE, New York, NY, USA"
+    ]
+   ]
+  },
+  "venue_no_bin": {
+   "label": "Venue without a BIN",
+   "step": "geocode",
+   "count": 1,
+   "examples": [
+    [
+     "Plug Uglies",
+     "256 3 AVENUE, New York, NY, USA"
+    ]
+   ]
+  },
+  "event_title_has_venue": {
+   "label": "Event title still carries the venue name ('X @ Venue')",
+   "step": "events",
+   "count": 7,
+   "examples": [
+    [
+     "Webster Hall",
+     "Hunxho @ Webster Hall"
+    ],
+    [
+     "Webster Hall",
+     "Amtrac @ Webster Hall"
+    ],
+    [
+     "Lucinda's",
+     "Allison Kelly @ Lucinda's"
+    ],
+    [
+     "Maison Nur",
+     "JEROME \u2014 Maison Nur at 217 Bowery"
+    ],
+    [
+     "Nublu",
+     "Jerry, Jeff at Nublu Tickets"
+    ],
+    [
+     "Mercury Lounge",
+     "Streetlamp @ Mercury Lounge"
+    ]
+   ]
+  },
+  "event_start_implausible": {
+   "label": "Event starting 5-11 a.m. (likely an a.m./p.m. error)",
+   "step": "events",
+   "count": 2,
+   "examples": [
+    [
+     "The Boiler Room",
+     "Gamer's Lounge"
+    ],
+    [
+     "DROM",
+     "Nuci Nebieridze Georgian Jazz Project"
+    ]
+   ]
+  },
+  "event_time_tba": {
+   "label": "Event with no start time",
+   "step": "events",
+   "count": 4,
+   "examples": [
+    [
+     "Maison Nur",
+     "JEROME \u2014 Maison Nur at 217 Bowery"
+    ],
+    [
+     "Maison Nur",
+     "SOFIA D'ANGELO \u2014 Studio at 217 Bowery"
+    ],
+    [
+     "Maison Nur",
+     "HARKNESS \u2014 Studio at 217 Bowery"
+    ],
+    [
+     "Maison Nur",
+     "KIEREN TAYLOR \u2014 Studio at 217 Bowery"
+    ]
+   ]
+  },
+  "event_cross_venue_duplicate": {
+   "label": "Same title at the same time at two venues",
+   "step": "events",
+   "count": 2,
+   "examples": [
+    [
+     "Deluxx Fluxx",
+     "Rich-Rich x Goodside NY"
+    ],
+    [
+     "Goodside Studios",
+     "Rich-Rich x Goodside NY"
+    ]
+   ]
+  },
+  "event_price_outlier": {
+   "label": "Price above $300 or min > max",
+   "step": "events",
+   "count": 0,
+   "examples": []
+  },
+  "event_past_shipped": {
+   "label": "Event already over but still in the export window",
+   "step": "export",
+   "count": 0,
+   "examples": []
+  },
+  "artist_eventy_name": {
+   "label": "Artist name that looks like an event title",
+   "step": "artists",
+   "count": 26,
+   "examples": [
+    [
+     "Cabaret Room: Pangea Jazz Series: JSERAFINA MARINO"
+    ],
+    [
+     "CD Release"
+    ],
+    [
+     "Cabaret Room: Yuka Mito Holiday \u2013 Jazz"
+    ],
+    [
+     "Holiday Magic"
+    ],
+    [
+     "Cabaret Room: Shinhae Trio Holiday 2026"
+    ],
+    [
+     "Cabaret Room: Pangea Jazz Series: STEPHANIE NAKASIAN TRIO"
+    ]
+   ]
+  },
+  "artist_stopword": {
+   "label": "Placeholder used as an artist (TBD, special guests...)",
+   "step": "artists",
+   "count": 3,
+   "examples": [
+    [
+     "Special Guest"
+    ],
+    [
+     "TBD"
+    ],
+    [
+     "FRIENDS"
+    ]
+   ]
+  },
+  "artist_risky_mbid": {
+   "label": "MusicBrainz link on a very short or event-like name",
+   "step": "artists",
+   "count": 5,
+   "examples": [
+    [
+     "Glom",
+     "17cde238-cfd7-4ec3-9bf9-69e9daf9840a"
+    ],
+    [
+     "EJAE",
+     "0f0a0c02-0aa6-4fc0-aad0-bb2e9d5bcbbb"
+    ],
+    [
+     "TBD",
+     "43a5e3a8-3ef8-498e-9014-fe3be9c404d9"
+    ],
+    [
+     "Draw",
+     "55ccd18d-6734-44fe-b064-20e1eac2c5ab"
+    ],
+    [
+     "Milk",
+     "67bb73ee-e70c-4bfd-9bf1-e7a09768f9a9"
+    ]
+   ]
+  }
+ }
+}

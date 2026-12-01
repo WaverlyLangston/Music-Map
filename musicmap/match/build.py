@@ -19,7 +19,7 @@ import pandas as pd
 
 from .. import config
 from . import deterministic, probabilistic
-from .normalize import norm_name
+from .normalize import domain, name_key, norm_name, norm_phone
 from .records import load_records
 
 DET_MIN = 0.80
@@ -63,6 +63,51 @@ def split_room(name: str) -> tuple[str, str | None]:
     base = (name[: m.start()] + name[m.end():]).strip(" -–:@|,")
     base = re.sub(r"\s+(at|@)$", "", base).strip()
     return (base or name), m.group(0).strip().title()
+
+
+NYC_AREA = {"212", "646", "332", "917", "718", "347", "929"}
+BLOCKED_HOSTS = ("nycgovparks.org", "yelp.com", "tripadvisor.com", "google.com", "facebook.com", "instagram.com")
+SRC_RANK = {"osm": 0, "overture": 1, "dohmh": 2, "nysla": 3}
+
+
+def pick_phone(Mn: pd.DataFrame) -> str | None:
+    """Vote across sources; ties go to NYC area codes. A lone non-NYC number loses to any NYC one."""
+    ph = [p for p in Mn["phone"].dropna() if p]
+    if not ph:
+        return None
+    c = Counter(ph)
+    best = max(c, key=lambda p: (c[p], p[2:5] in NYC_AREA))
+    if best[2:5] not in NYC_AREA and c[best] < 2:
+        return None  # a single-source out-of-area number is more often wrong than right; unknown beats wrong
+    return best
+
+
+def pick_website(Mn: pd.DataFrame, name: str) -> str | None:
+    """Venue-owned sites only; rank by (domain resembles name, # sources agreeing on the domain, source rank)."""
+    from ..quality import domain_matches_name
+    cands = []
+    for src, w in zip(Mn["source"], Mn["website"]):
+        if not isinstance(w, str) or not w.strip():
+            continue
+        d = domain(w)
+        if not d or any(h in w for h in BLOCKED_HOSTS):
+            continue
+        cands.append((d, w, src))
+    if not cands:
+        return None
+    dc = Counter(d for d, _, _ in cands)
+    best = max(cands, key=lambda t: (domain_matches_name(name, t[0]), dc[t[0]], -SRC_RANK.get(t[2], 9)))
+    return best[1]
+
+
+def fix_case(name: str, variants: list) -> str:
+    """ALL-CAPS names (from licence/inspection records) -> a mixed-case spelling from another source if one exists."""
+    if not (isinstance(name, str) and name.isupper() and len(name) > 4):
+        return name
+    for v in variants:
+        if isinstance(v, str) and norm_name(v) == norm_name(name) and not v.isupper():
+            return v
+    return name.title()
 
 
 def run() -> dict:
@@ -149,6 +194,22 @@ def run() -> dict:
                 merged[r] = roots[0]
     for r, tgt in merged.items():
         clusters[tgt] += clusters.pop(r)
+    # E7: same venue name within 400 m -> one venue (a mistyped address in one source split it, e.g. 194 vs 149 2nd Ave)
+    def centroid(mem):
+        g = Rx.loc[mem]; g = g[g["kind"] == "lead"] if (g["kind"] == "lead").any() else g
+        return g["lat"].median(), g["lon"].median()
+    keys = {}
+    for root, mem in list(clusters.items()):
+        k = name_key(base_of(mem))
+        if len(k) >= 5:
+            keys.setdefault(k, []).append(root)
+    name_merges = 0
+    for k, roots in keys.items():
+        roots = sorted(roots, key=lambda r: -len(clusters[r]))
+        for r in roots[1:]:
+            (a1, o1), (a2, o2) = centroid(clusters[roots[0]]), centroid(clusters[r])
+            if deterministic.haversine_m(a1, o1, a2, o2) <= 400:
+                clusters[roots[0]] += clusters.pop(r); name_merges += 1
 
     # ---- permanent IDs
     registry = json.loads(ID_REGISTRY.read_text()) if ID_REGISTRY.exists() else {}
@@ -178,8 +239,9 @@ def run() -> dict:
                 if len(v):
                     return v.iloc[0]
             return None
-        from .normalize import domain as _dom
-        website = next((w for w in [first("website", ("osm", "overture"))] if w and _dom(w)), None)  # venue-owned only
+        website = pick_website(Mn, name)
+        phone = pick_phone(Mn)
+        name = fix_case(name, list(leads_m["name"]) + list(M["name"].dropna()))
         seen, aliases = {norm_name(name)}, []
         for n in pd.concat([M["name"], M["alt_name"]]).dropna().astype(str):
             if n.strip() and norm_name(n) not in seen:
@@ -191,7 +253,7 @@ def run() -> dict:
                 socials.setdefault(host.split(".")[0], u)
         venues.append({"venue_id": vid, "name": name, "aliases": aliases, "address": g0["address"],
                        "zcta": g0["zcta"], "bin": g0["bin"], "bbl": g0["bbl"], "lat": g0["lat"], "lon": g0["lon"],
-                       "website": website, "phone": first("phone", ("overture", "osm", "dohmh")), "email": None,
+                       "website": website, "phone": phone, "email": None,
                        "socials": json.dumps(socials) if socials else None, "is_active": True,
                        "created_at": now, "updated_at": now, "n_sources": M["source"].nunique(),
                        "n_lead_sources": leads_m["source"].nunique()})
@@ -234,7 +296,7 @@ def run() -> dict:
         "venues_with_bin": int(V["bin"].notna().sum()), "venues_with_website": int(V["website"].notna().sum()),
         "venues_with_phone": int(V["phone"].notna().sum()),
         "venues_by_n_lead_sources": V["n_lead_sources"].value_counts().sort_index().to_dict(),
-        "ref_records_attached": int(len(best_ref)), **stats_extra,
+        "ref_records_attached": int(len(best_ref)), **stats_extra, "same_name_merges": name_merges,
         "llm_adjudicated": int(P["llm_same"].notna().sum()), "llm_accepted": int(llm_yes.sum()),
     }
     (config.DATA / "match_stats.json").write_text(json.dumps(stats, indent=1, default=str))

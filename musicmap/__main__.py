@@ -12,6 +12,7 @@ Steps (run in order given):
   walk        H3 grid + r5py walking matrix (<= 30 min)
   export      static JSON for the PWA (web/data)
   vet         draw stratified vetting samples (+ read back any labels)
+  quality     rule-based data-quality checks -> docs/quality.md (before/after per run)
   metrics     data-quality metrics report -> docs/metrics.md
 """
 import json
@@ -76,6 +77,8 @@ def run_step(s: str):
         from . import export; return export.run()
     if s == "vet":
         from . import vetting; return vetting.run()
+    if s == "quality":
+        from . import quality; return quality.run()
     if s == "metrics":
         from . import metrics; return metrics.run()
     raise SystemExit(f"unknown step {s}")
