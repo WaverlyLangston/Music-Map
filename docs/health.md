@@ -1,10 +1,11 @@
 # Venue health
-_checked 2026-12-01 09:00 ET_
+_checked 2026-12-01 10:11 ET_
 
-116 venues · 29 with upcoming events (14 days) · 102 flagged
+115 venues · 29 with upcoming events (14 days) · 100 flagged
 
 | venue | upcoming | flag | detail |
 |---|---|---|---|
+| Goodside Studios | 0 | dropped_to_zero,parser_failed | no events parsed (0 kept) |
 | Joe's Pub | 13 | parser_failed | no events page (0 kept) |
 | Irving Plaza | 10 | parser_failed | no events parsed (0 kept) |
 | Pianos | 8 | parser_failed | no events parsed (0 kept) |
@@ -19,18 +20,14 @@ _checked 2026-12-01 09:00 ET_
 | The Slipper Room | 10 | parser_failed | no events parsed (0 kept) |
 | Silver Lining Lounge | 1 | parser_failed | no events parsed (0 kept) |
 | Beverlys | 1 | parser_failed | no events parsed (0 kept) |
-| Goodside Studios | 1 | parser_failed | no events parsed (0 kept) |
-| Bowery Palace | 0 | zero_upcoming | tw_wordpress (12 kept) |
 | Solas Bar | 0 | zero_upcoming | jsonld (5 kept) |
 | Club Cumming | 0 | zero_upcoming | jsonld (1 kept) |
 | Phoenix Bar | 0 | zero_upcoming | jsonld (1 kept) |
-| d.b.a. | 0 | zero_upcoming | nan |
 | Nurse Bettie | 0 | zero_upcoming | jsonld (3 kept) |
-| Ukrainian East Village Restaurant | 0 | zero_upcoming | nan |
 | After Eden | 0 | zero_upcoming | nan |
 | Nublu Classic | 0 | zero_upcoming | dice (1 kept) |
 | Waiting On A Friend | 0 | zero_upcoming | nan |
-| RESOBOX | 0 | zero_upcoming | nan |
+| Resobox | 0 | zero_upcoming | nan |
 | Five Spot Jazz | 0 | zero_upcoming | nan |
 | East Village | 0 | zero_upcoming | jsonld (1 kept) |
 | 13th Step | 0 | zero_upcoming | nan |
@@ -38,9 +35,8 @@ _checked 2026-12-01 09:00 ET_
 | Proletariat | 0 | zero_upcoming | nan |
 | Plug Uglies | 0 | zero_upcoming | nan |
 | The Hard Swallow | 0 | zero_upcoming | nan |
-| Downtown Social | 0 | zero_upcoming | nan |
 | Mr. Purple | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
-| W New York Union Square | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
+| W New York Union Square | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | One and One | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
 | The Box | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Hotel on Rivington | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
@@ -48,6 +44,7 @@ _checked 2026-12-01 09:00 ET_
 | Sugar Mouse, NYC | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Beauty Bar | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
 | Hair of the Dog | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
+| Downtown Social | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Home Sweet Home | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
 | Sour Mouse | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | The Flower Shop | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
@@ -59,6 +56,7 @@ _checked 2026-12-01 09:00 ET_
 | Clockwork Bar | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Subject | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Black Crescent | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
+| d.b.a. | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Blind Barber | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Verlaine | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Kingston Hall | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
@@ -69,7 +67,6 @@ _checked 2026-12-01 09:00 ET_
 | Juke Bar | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | The Stand | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | 11th Street Bar | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
-| Downtown Social | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Holiday Cocktail Lounge | 0 | zero_upcoming,parser_failed | no events page (0 kept) |
 | Baker Falls | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Bonnie Vee | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
@@ -79,6 +76,7 @@ _checked 2026-12-01 09:00 ET_
 | Bar Belly | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Good Night Sonny | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Grey Lady | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
+| Ukrainian East Village Restaurant | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | B Scene | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Kraine Theater | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Whiskey Town | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |

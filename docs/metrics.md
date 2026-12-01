@@ -1,5 +1,5 @@
 # Data-quality metrics
-_generated 2026-12-01 09:00 ET_
+_generated 2026-12-01 10:11 ET_
 
 ## M1 · Lead coverage by source
 
@@ -20,40 +20,40 @@ _generated 2026-12-01 09:00 ET_
 - records in pilot: 22884 (155 event-source leads) · candidate pairs 111371
 - accepted pairs 604 · borderline (review/LLM queue) 573
 - approaches: both agree 544 · rules only 23 · Splink only 320
-- **venues: 116** · multi-room 4 · with BIN 115 · website 102 · phone 102 · email 33
-- venues by # of independent event sources: {'1': 91, '2': 15, '3': 10}
+- **venues: 115** · multi-room 4 · with BIN 114 · website 104 · phone 98 · email 32
+- venues by # of independent event sources: {'1': 89, '2': 16, '3': 10}
 
 | source | records linked | venues covered | share of venues |
 |---|---|---|---|
-| dice | 42 | 41 | 35% |
+| dice | 42 | 41 | 36% |
 | dohmh | 76 | 73 | 63% |
 | donyc | 85 | 83 | 72% |
 | nysla | 103 | 76 | 66% |
 | ohmyrockness | 13 | 13 | 11% |
-| osm | 91 | 88 | 76% |
+| osm | 91 | 88 | 77% |
 | overture | 118 | 105 | 91% |
 | songkick | 15 | 14 | 12% |
 
 ## M2 · Events
 
 - resolved events (next 21 days): 345 at 29 venues (25% of venues)
-- source records: 497 · by tier: {1: 120, 3: 377}
+- source records: 496 · by tier: {1: 120, 3: 376}
 - events confirmed by ≥2 sources: 83 · cancelled: 0 · recurring: 31
 
 | field | completeness |
 |---|---|
-| starts_at | 99% |
+| starts_at | 98% |
 | doors_at | 5% |
 | ends_at | 10% |
-| price_min | 24% |
-| is_free | 24% |
+| price_min | 28% |
+| is_free | 27% |
 | ticket_url | 60% |
-| age_restriction | 2% |
+| age_restriction | 7% |
 | room_id | 3% |
 
-- venue-site parsers: 19/102 venues parsed · methods: {'jsonld': 11, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
+- venue-site parsers: 19/104 venues parsed · methods: {'jsonld': 11, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
 
-- artists: 486 · MusicBrainz-linked 128 (26%) · with website 26
+- artists: 455 · MusicBrainz-linked 107 (24%) · with website 24
 
 ## M3 · Walking times
 
