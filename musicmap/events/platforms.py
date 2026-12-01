@@ -205,8 +205,10 @@ def venuepilot(f: Fetcher, url: str, html: str) -> list[dict]:
     out = []
     for acc in ids:
         for page in range(1, 6):
+            from datetime import timedelta
             payload = {"query": VP_QUERY, "variables": {"accountIds": [acc], "startDate": date.today().isoformat(),
-                                                        "endDate": None, "search": "", "searchScope": "", "page": page}}
+                                                        "endDate": (date.today() + timedelta(days=60)).isoformat(),
+                                                        "search": "", "searchScope": "", "page": page}}
             p = f.post_json("https://www.venuepilot.co/graphql", payload)
             if not p.ok:
                 VP_ERRORS.append({"account": acc, "status": p.status, "body": p.body[:300]}); break
