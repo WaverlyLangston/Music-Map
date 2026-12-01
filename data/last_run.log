@@ -1,9 +1,620 @@
 
+===== leads =====
+songkick {'events': 1761, 'lead_rows': 1761, 'distinct_venues': 193, 'venues_with_pilot_zip': 15, 'pilot_zip_rows': 196, 'fetch': {'fetched': 0, 'cache_hits': 49, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+eventbrite {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 0, 'cache_hits': 3, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+donyc {'events': 462, 'lead_rows': 296, 'distinct_venues': 291, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 751, 'cache_hits': 127, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+dice {'events': 1108, 'lead_rows': 1108, 'distinct_venues': 113, 'venues_with_pilot_zip': 42, 'pilot_zip_rows': 336, 'fetch': {'fetched': 0, 'cache_hits': 138, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+resident_advisor {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 0, 'cache_hits': 1, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+ohmyrockness {'events': 305, 'lead_rows': 305, 'distinct_venues': 17, 'venues_with_pilot_zip': 12, 'pilot_zip_rows': 283, 'fetch': {'fetched': 0, 'cache_hits': 163, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+bandsintown {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 0, 'cache_hits': 1, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+ticketmaster {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 0, 'cache_hits': 0, 'robots_blocked': 1, 'errors': 0}, 'error': None}
+jazz {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 0, 'cache_hits': 1, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+{
+ "songkick": {
+  "events": 1761,
+  "lead_rows": 1761,
+  "distinct_venues": 193,
+  "venues_with_pilot_zip": 15,
+  "pilot_zip_rows": 196,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 49,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "eventbrite": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 3,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "donyc": {
+  "events": 462,
+  "lead_rows": 296,
+  "distinct_venues": 291,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 751,
+   "cache_hits": 127,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "dice": {
+  "events": 1108,
+  "lead_rows": 1108,
+  "distinct_venues": 113,
+  "venues_with_pilot_zip": 42,
+  "pilot_zip_rows": 336,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 138,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "resident_advisor": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 1,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "ohmyrockness": {
+  "events": 305,
+  "lead_rows": 305,
+  "distinct_venues": 17,
+  "venues_with_pilot_zip": 12,
+  "pilot_zip_rows": 283,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 163,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "bandsintown": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 1,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "ticketmaster": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 0,
+   "robots_blocked": 1,
+   "errors": 0
+  },
+  "error": null
+ },
+ "jazz": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 1,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ }
+}
+----- leads done in 1522s
+
+===== geocode =====
+{
+ "leads_considered": 274,
+ "leads_geocoded": 234,
+ "leads_in_pilot": 137,
+ "sla_geocoded": "1258/1375",
+ "osm_in_pilot": 2252,
+ "osm_geocoded": 105,
+ "overture_in_pilot": 17391,
+ "overture_geocoded": 323,
+ "geosearch_fetch": {
+  "fetched": 225,
+  "cache_hits": 1973,
+  "robots_blocked": 0,
+  "errors": 0
+ }
+}
+----- geocode done in 37s
+
+===== match =====
+----- Estimating u probabilities using random sampling -----
+Estimating u with: max_pairs = 2,000,000, min_count_per_level = 100, num_chunks = 10
+
+Estimating u for: name_norm (Comparison 1 of 7)
+  Running probe chunk (~1.00% of max_pairs)
+  Min u_count: 0 for comparison level Jaro-Winkler distance of name_norm >= 0.88 (cvv=2)
+  Probe did not converge; restarting with normal chunking
+
+  Running chunk 1/10
+  Count of 0 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 2/10
+  Count of 1 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 3/10
+  Count of 2 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 4/10
+  Count of 2 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 5/10
+  Count of 2 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 6/10
+  Count of 2 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 7/10
+  Count of 2 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 8/10
+  Count of 3 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 9/10
+  Count of 4 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 10/10
+  Count of 4 for level Jaro-Winkler distance of name_norm >= 0.95 (cvv=3). Chunk took 0.1 seconds.
+  Min u_count not hit, continuing.
+
+Estimating u for: bin (Comparison 2 of 7)
+  Running probe chunk (~1.00% of max_pairs)
+  Min u_count: 2 for comparison level Exact match on bin (cvv=1)
+  Probe did not converge; restarting with normal chunking
+
+  Running chunk 1/10
+  Count of 5 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 2/10
+  Count of 10 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 3/10
+  Count of 13 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 4/10
+  Count of 16 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 5/10
+  Count of 18 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 6/10
+  Count of 24 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 7/10
+  Count of 26 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 8/10
+  Count of 31 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 9/10
+  Count of 33 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 10/10
+  Count of 34 for level Exact match on bin (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+
+Estimating u for: house (Comparison 3 of 7)
+  Running probe chunk (~1.00% of max_pairs)
+  Min u_count: 3 for comparison level Exact match on house (cvv=1)
+  Probe did not converge; restarting with normal chunking
+
+  Running chunk 1/10
+  Count of 21 for level Exact match on house (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 2/10
+  Count of 32 for level Exact match on house (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 3/10
+  Count of 51 for level Exact match on house (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 4/10
+  Count of 68 for level Exact match on house (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 5/10
+  Count of 85 for level Exact match on house (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 6/10
+  Count of 112 for level Exact match on house (cvv=1). Chunk took 0.0 seconds.
+  Exiting early since min count of 112 exceeds min_count_per_level = 100
+
+Estimating u for: street_norm (Comparison 4 of 7)
+  Running probe chunk (~1.00% of max_pairs)
+  Min u_count: 26 for comparison level Jaro-Winkler distance of street_norm >= 0.92 (cvv=1)
+  Probe did not converge; restarting with normal chunking
+
+  Running chunk 1/10
+  Count of 199 for level Jaro-Winkler distance of street_norm >= 0.92 (cvv=1). Chunk took 0.0 seconds.
+  Exiting early since min count of 199 exceeds min_count_per_level = 100
+
+Estimating u for: phone (Comparison 5 of 7)
+  Running probe chunk (~1.00% of max_pairs)
+  Min u_count: 0 for comparison level Exact match on phone (cvv=1)
+  Probe did not converge; restarting with normal chunking
+
+  Running chunk 1/10
+  Count of 2 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 2/10
+  Count of 9 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 3/10
+  Count of 19 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 4/10
+  Count of 27 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 5/10
+  Count of 37 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 6/10
+  Count of 41 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 7/10
+  Count of 45 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 8/10
+  Count of 51 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 9/10
+  Count of 57 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 10/10
+  Count of 65 for level Exact match on phone (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+
+Estimating u for: domain (Comparison 6 of 7)
+  Running probe chunk (~1.00% of max_pairs)
+  Min u_count: 2 for comparison level Exact match on domain (cvv=1)
+  Probe did not converge; restarting with normal chunking
+
+  Running chunk 1/10
+  Count of 11 for level Exact match on domain (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 2/10
+  Count of 16 for level Exact match on domain (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 3/10
+  Count of 48 for level Exact match on domain (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 4/10
+  Count of 66 for level Exact match on domain (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 5/10
+  Count of 96 for level Exact match on domain (cvv=1). Chunk took 0.0 seconds.
+  Min u_count not hit, continuing.
+  Running chunk 6/10
+  Count of 120 for level Exact match on domain (cvv=1). Chunk took 0.0 seconds.
+  Exiting early since min count of 120 exceeds min_count_per_level = 100
+
+Estimating u for: lat_lon (Comparison 7 of 7)
+  Running probe chunk (~1.00% of max_pairs)
+  Min u_count: 29 for comparison level Distance less than 0.03km (cvv=3)
+  Probe did not converge; restarting with normal chunking
+
+  Running chunk 1/10
+  Count of 311 for level Distance less than 0.03km (cvv=3). Chunk took 0.1 seconds.
+  Exiting early since min count of 311 exceeds min_count_per_level = 100
+
+Estimated u probabilities using random sampling
+
+Your model is not yet fully trained. Missing estimates for:
+    - name_norm (no m values are trained).
+    - bin (no m values are trained).
+    - house (no m values are trained).
+    - street_norm (no m values are trained).
+    - phone (no m values are trained).
+    - domain (no m values are trained).
+    - lat_lon (no m values are trained).
+
+----- Starting EM training session -----
+
+[EM sampling] max_pairs is None — no sampling will be applied
+Estimating the m probabilities of the model by blocking on:
+l."bin" = r."bin"
+
+Parameter estimates will be made for the following comparison(s):
+    - name_norm
+    - house
+    - street_norm
+    - phone
+    - domain
+    - lat_lon
+
+Parameter estimates cannot be made for the following comparison(s) since they are used in the blocking rules: 
+    - bin
+
+WARNING:
+Level All other comparisons on comparison lat_lon not observed in dataset, unable to train m value
+
+Iteration 1: Largest change in params was -0.873 in the m_probability of phone, level `Exact match on phone`
+Iteration 2: Largest change in params was 0.123 in probability_two_random_records_match
+Iteration 3: Largest change in params was 0.0628 in probability_two_random_records_match
+Iteration 4: Largest change in params was 0.0105 in probability_two_random_records_match
+Iteration 5: Largest change in params was 0.000717 in probability_two_random_records_match
+Iteration 6: Largest change in params was 0.000159 in probability_two_random_records_match
+Iteration 7: Largest change in params was 0.000124 in probability_two_random_records_match
+Iteration 8: Largest change in params was 0.000114 in probability_two_random_records_match
+Iteration 9: Largest change in params was 0.000105 in probability_two_random_records_match
+Iteration 10: Largest change in params was 9.78e-05 in probability_two_random_records_match
+
+EM converged after 10 iterations
+m probability not trained for lat_lon - All other comparisons (comparison vector value: 0). This usually means the comparison level was never observed in the training data.
+
+Your model is not yet fully trained. Missing estimates for:
+    - bin (no m values are trained).
+    - lat_lon (some m values are not trained).
+
+----- Starting EM training session -----
+
+[EM sampling] max_pairs is None — no sampling will be applied
+Estimating the m probabilities of the model by blocking on:
+(l."zcta" = r."zcta") AND (l."name_prefix" = r."name_prefix")
+
+Parameter estimates will be made for the following comparison(s):
+    - name_norm
+    - bin
+    - house
+    - street_norm
+    - phone
+    - domain
+    - lat_lon
+
+Parameter estimates cannot be made for the following comparison(s) since they are used in the blocking rules: 
+
+Iteration 1: Largest change in params was -0.702 in the m_probability of name_norm, level `All other comparisons`
+Iteration 2: Largest change in params was -0.4 in the m_probability of lat_lon, level `Distance less than 0.03km`
+Iteration 3: Largest change in params was -0.296 in the m_probability of bin, level `Exact match on bin`
+Iteration 4: Largest change in params was 0.073 in the m_probability of bin, level `All other comparisons`
+Iteration 5: Largest change in params was 0.0258 in the m_probability of name_norm, level `All other comparisons`
+Iteration 6: Largest change in params was 0.0247 in the m_probability of name_norm, level `All other comparisons`
+Iteration 7: Largest change in params was 0.0234 in the m_probability of name_norm, level `All other comparisons`
+Iteration 8: Largest change in params was 0.0221 in the m_probability of name_norm, level `All other comparisons`
+Iteration 9: Largest change in params was 0.0207 in the m_probability of name_norm, level `All other comparisons`
+Iteration 10: Largest change in params was 0.0194 in the m_probability of name_norm, level `All other comparisons`
+Iteration 11: Largest change in params was 0.018 in the m_probability of name_norm, level `All other comparisons`
+Iteration 12: Largest change in params was 0.0166 in the m_probability of name_norm, level `All other comparisons`
+Iteration 13: Largest change in params was 0.0152 in the m_probability of name_norm, level `All other comparisons`
+Iteration 14: Largest change in params was 0.0138 in the m_probability of name_norm, level `All other comparisons`
+Iteration 15: Largest change in params was 0.0125 in the m_probability of name_norm, level `All other comparisons`
+Iteration 16: Largest change in params was 0.0112 in the m_probability of name_norm, level `All other comparisons`
+Iteration 17: Largest change in params was 0.01 in the m_probability of name_norm, level `All other comparisons`
+Iteration 18: Largest change in params was 0.00889 in the m_probability of name_norm, level `All other comparisons`
+Iteration 19: Largest change in params was 0.00787 in the m_probability of name_norm, level `All other comparisons`
+Iteration 20: Largest change in params was 0.00695 in the m_probability of name_norm, level `All other comparisons`
+Iteration 21: Largest change in params was 0.00612 in the m_probability of name_norm, level `All other comparisons`
+Iteration 22: Largest change in params was 0.00538 in the m_probability of name_norm, level `All other comparisons`
+Iteration 23: Largest change in params was 0.00472 in the m_probability of name_norm, level `All other comparisons`
+Iteration 24: Largest change in params was 0.00414 in the m_probability of name_norm, level `All other comparisons`
+Iteration 25: Largest change in params was 0.00362 in the m_probability of name_norm, level `All other comparisons`
+
+EM converged after 25 iterations
+
+Your model is fully trained. All comparisons have at least one estimate for their m and u values
+Blocking time: 0.52 seconds
+Predict time (post-blocking): 2.63 seconds
+{
+ "records": 22866,
+ "leads_in_pilot": 137,
+ "records_by_source": {
+  "overture": 17325,
+  "osm": 2249,
+  "dohmh": 1808,
+  "nysla": 1347,
+  "donyc": 67,
+  "dice": 42,
+  "songkick": 15,
+  "ohmyrockness": 13
+ },
+ "candidate_pairs": 97930,
+ "splink_ok": true,
+ "accepted_pairs": 544,
+ "borderline_pairs": 461,
+ "approach_agreement": {
+  "both": 489,
+  "det_only": 20,
+  "splink_only": 299
+ },
+ "det_methods": {
+  "bin+name": 452,
+  "name_key+near": 27,
+  "bin+name_fuzzy": 15,
+  "fuzzy_name+near": 14,
+  "phone": 1
+ },
+ "venues": 101,
+ "multi_room_venues": 4,
+ "venues_with_bin": 100,
+ "venues_with_website": 90,
+ "venues_with_phone": 89,
+ "venues_by_n_lead_sources": {
+  "1": 79,
+  "2": 12,
+  "3": 10
+ },
+ "ref_records_attached": 344,
+ "splink_only_rejected_low_name_sim": 264
+}
+----- match done in 24s
+
+===== websites =====
+Joe's Pub {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Bowery Ballroom {'events_url': 'https://mercuryeastpresents.com/boweryballroom/', 'jsonld_events_on_best': 20, 'platforms': ['ticketmaster', 'tw_wordpress']}
+Bowery Palace {'events_url': 'https://www.bowerypalace.com/', 'jsonld_events_on_best': 12, 'platforms': ['ticketweb', 'tw_wordpress']}
+Nublu {'events_url': 'https://www.nublu.net/pastshows151', 'jsonld_events_on_best': 0, 'platforms': ['dice']}
+Irving Plaza {'events_url': 'http://venue.irvingplaza.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Mercury Lounge {'events_url': 'https://www.mercuryloungenyc.com/', 'jsonld_events_on_best': 20, 'platforms': ['ticketmaster', 'tw_wordpress']}
+Pianos {'events_url': 'http://pianosnyc.com/shows', 'jsonld_events_on_best': 0, 'platforms': ['dice']}
+W New York Union Square {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+DROM {'events_url': 'https://dromnyc.com/events/', 'jsonld_events_on_best': 37, 'platforms': ['dice', 'wp_featured_cards']}
+St. Marks Comedy Club {'events_url': 'https://www.stmarkscomedyclub.com/calendar', 'jsonld_events_on_best': 49, 'platforms': ['tixr']}
+One and One {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+The Box {'events_url': 'https://theboxnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Mr. Purple {'events_url': 'https://www.mrpurplenyc.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Hotel on Rivington {'events_url': 'https://www.hotelonrivington.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Webster Hall {'events_url': 'https://www.websterhall.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Lucinda's {'events_url': 'https://www.ticketweb.com/event/very-special-guests-drivin-n-lucindas-tickets/14267444?REFID=clientsitewp', 'jsonld_events_on_best': 1, 'platforms': ['ticketweb', 'tw_wordpress']}
+Close Up {'events_url': 'http://closeupnyc.com/', 'jsonld_events_on_best': 0, 'platforms': ['venuepilot', 'wix']}
+Virgo New York {'events_url': 'https://virgonewyork.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Sugar Mouse, NYC {'events_url': 'https://www.sugarmousenyc.com', 'jsonld_events_on_best': 0, 'platforms': ['wix']}
+KGB Bar {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Hair of the Dog {'events_url': 'https://www.hairofthedognyc.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Solas Bar {'events_url': 'https://www.solasbar.com/events/', 'jsonld_events_on_best': 5, 'platforms': []}
+Home Sweet Home {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+The Flower Shop {'events_url': 'https://www.theflowershopnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+The High Note {'events_url': 'http://www.thehighnoteny.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+The Delancey {'events_url': 'https://www.thedelancey.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Hotel Chantelle {'events_url': 'https://www.hotelchantellenyc.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Parkside Lounge {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Champagne Problems {'events_url': 'https://champagneproblemsnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Night Club 101 {'events_url': 'http://nightclub101.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace', 'ticketweb']}
+Berlin Under A {'events_url': 'https://berlin.nyc/tm-event/poorly-cast-levita-chewey-blues/', 'jsonld_events_on_best': 1, 'platforms': ['ticketweb', 'tw_wordpress']}
+Arlene's Grocery {'events_url': 'https://arlenesgrocery.net/', 'jsonld_events_on_best': 0, 'platforms': []}
+Club Cumming {'events_url': 'https://clubcummingnyc.com/schedule/2026/11/29/the-canadian-thanksgiving-comedy-show', 'jsonld_events_on_best': 1, 'platforms': ['eventbrite', 'squarespace']}
+The DL {'events_url': 'https://www.thedl-nyc.com/upcomingevents', 'jsonld_events_on_best': 18, 'platforms': []}
+Standings {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Burp Castle {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Clockwork Bar {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Subject {'events_url': 'https://www.subject-les.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Blind Barber {'events_url': 'https://blindbarber.com/pages/east-village', 'jsonld_events_on_best': 0, 'platforms': []}
+Kingston Hall {'events_url': 'https://www.kingstonhall.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+The Magician {'events_url': 'http://themagiciannewyork.gastrobars.com', 'jsonld_events_on_best': 0, 'platforms': []}
+169 Bar {'events_url': 'https://169barnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Juke Bar {'events_url': 'https://jukebarnyc.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+The Stand {'events_url': 'https://thestandnyc.com/shows', 'jsonld_events_on_best': 0, 'platforms': ['tixr']}
+11th Street Bar {'events_url': 'https://11thstbar.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Downtown Social {'events_url': 'https://www.downtownsocialnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Holiday Cocktail Lounge {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Nurse Bettie {'events_url': 'https://www.nursebettie.com/entertainment/', 'jsonld_events_on_best': 3, 'platforms': ['eventbrite']}
+Pangea {'events_url': 'http://www.pangeanyc.com/music/', 'jsonld_events_on_best': 33, 'platforms': []}
+Baker Falls {'events_url': 'https://bakerfalls.com/calendar/', 'jsonld_events_on_best': 0, 'platforms': ['venuepilot']}
+Apartment 5 {'events_url': 'http://apt5ny.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Pier 36 {'events_url': 'https://pier36nyc.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Bar Belly {'events_url': 'https://www.barbellynyc.com', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Good Night Sonny {'events_url': 'https://www.goodnightsonnynyc.com', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Sour Mouse {'events_url': 'https://www.sourmousenyc.com/', 'jsonld_events_on_best': 0, 'platforms': ['wix']}
+Grey Lady {'events_url': 'https://www.greyladynyc.com', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+B Scene {'events_url': 'https://www.bscenenyc.com/', 'jsonld_events_on_best': 0, 'platforms': ['dice', 'eventbrite', 'squarespace']}
+The Boiler Room {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Caveat {'events_url': 'https://caveat.nyc/', 'jsonld_events_on_best': 0, 'platforms': []}
+Kraine Theater {'events_url': 'https://www.frigid.nyc/', 'jsonld_events_on_best': 0, 'platforms': []}
+Whiskey Town {'events_url': 'http://www.whiskeytownbar.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Nuyorican Poets Cafe {'events_url': 'https://nuyoricanpoets.tumblr.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Henry Street Settlement {'events_url': 'http://henrystreet.org/neighborhoodcenter', 'jsonld_events_on_best': 0, 'platforms': []}
+Hidden Lane {'events_url': 'https://www.hiddenlanebar.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Nublu Classic {'events_url': 'http://www.nublu.net/pastshows151', 'jsonld_events_on_best': 0, 'platforms': ['dice']}
+La Caverna {'events_url': 'https://lacavernanyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Niagara {'events_url': 'https://www.niagaranyc.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Maison Nur {'events_url': 'https://maisonnur.nyc/', 'jsonld_events_on_best': 4, 'platforms': ['wix']}
+Rebel {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+RUMPUS ROOM {'events_url': 'http://www.rumpusroomnyc.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Abrons Arts Center {'events_url': 'https://www.abronsartscenter.org/', 'jsonld_events_on_best': 0, 'platforms': []}
+Sixth Street Community Center {'events_url': 'http://sixthstreetcenter.org/', 'jsonld_events_on_best': 0, 'platforms': []}
+The Headless Horseman {'events_url': 'http://headlesshorsemannyc.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+The Slipper Room {'events_url': 'http://slipperroom.com/', 'jsonld_events_on_best': 0, 'platforms': ['wix']}
+max fish {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Under St Marks Theater {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Fig 19 {'events_url': 'https://www.figurenineteen.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Excuse My French {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+The Gray Mare {'events_url': None, 'jsonld_events_on_best': None, 'platforms': None}
+Whiskey {'events_url': 'https://www.whiskeycellarnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Café Colmado {'events_url': 'http://colmadocoffee.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Silver Lining Lounge {'events_url': 'https://taogroup.com/venues/silver-lining-lounge-new-york/', 'jsonld_events_on_best': 0, 'platforms': []}
+Sistem {'events_url': 'https://sistemnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Ding-a-Ling {'events_url': 'http://www.dingalingnyc.com', 'jsonld_events_on_best': 0, 'platforms': []}
+Beverlys {'events_url': 'http://www.beverlys.nyc/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Old Flings {'events_url': 'https://oldflingsnyc.com', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+East Village {'events_url': 'https://events.humanitix.com/romeo-x-juliet?utm_id=97760_v0_s00_e0_tv3', 'jsonld_events_on_best': 1, 'platforms': ['squarespace']}
+Saint Restaurant Bar & Speakeasy {'events_url': 'https://www.saintny.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+AVA Galerie {'events_url': 'http://avagalerie.com/', 'jsonld_events_on_best': 0, 'platforms': []}
+Goodside Studios {'events_url': 'http://www.goodside-studios.com/', 'jsonld_events_on_best': 0, 'platforms': ['squarespace']}
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/__main__.py", line 30, in main
+    out = run_step(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/__main__.py", line 68, in run_step
+    from .events import websites; return websites.run()
+                                         ^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/events/websites.py", line 87, in run
+    plat = pd.Series([p for ps in S.get("platforms", []) for p in (ps if isinstance(ps, (list, tuple)) else list(ps))]).value_counts().to_dict() if len(S) else {}
+                                                                                                            ^^^^^^^^
+TypeError: 'float' object is not iterable
+----- websites done in 312s
+
+===== events =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/__main__.py", line 30, in main
+    out = run_step(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/__main__.py", line 70, in run_step
+    from .events import pipeline; return pipeline.run()
+                                         ^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/events/pipeline.py", line 373, in run
+    db.rebuild()
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/db.py", line 34, in rebuild
+    con.execute(f"INSERT INTO {t} SELECT {sel} FROM read_parquet('{p}')")
+_duckdb.ConstraintException: Constraint Error: PRIMARY KEY or UNIQUE constraint violation: duplicate key "e_47874284a031"
+----- events done in 203s
+
+===== health =====
+{
+ "venues": 101,
+ "with_upcoming": 29,
+ "flags": {
+  "zero_upcoming,parser_failed": 57,
+  "parser_failed": 16,
+  "zero_upcoming": 14,
+  "ok": 13,
+  "dropped_to_zero": 1
+ }
+}
+----- health done in 0s
+
 ===== export =====
 {
- "generated_at": "2026-12-01T07:38:52.811329-05:00",
- "venues": 54,
- "events": 59,
+ "generated_at": "2026-12-01T08:18:27.966940-05:00",
+ "venues": 101,
+ "events": 173,
  "cells": 196,
  "h3_res": 9,
  "max_walk_min": 30,
@@ -13,10 +624,41 @@
   "10009"
  ]
 }
------ export done in 1s
+----- export done in 0s
+
+===== vet =====
+{
+ "round": 2,
+ "venue_match": {
+  "rows": 50,
+  "bands": {
+   "B accepted, weaker (0.80-0.95)": 13,
+   "C rejected, models disagree": 13,
+   "A accepted, strong (>=0.95)": 12,
+   "D rejected, similar names": 12
+  }
+ },
+ "event": {
+  "rows": 50,
+  "bands": {
+   "borderline (0.50-0.80)": 28,
+   "mid (0.80-0.95)": 20,
+   "low (<0.50)": 2
+  }
+ },
+ "artist_link": {
+  "rows": 50,
+  "bands": {
+   "high (>=0.95)": 30,
+   "low (<0.50)": 20
+  }
+ }
+}
+----- vet done in 0s
 
 ===== metrics =====
 {
  "lines": 74
 }
 ----- metrics done in 0s
+FAILED steps: ['websites', 'events']

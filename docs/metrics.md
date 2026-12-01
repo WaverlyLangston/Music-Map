@@ -1,5 +1,5 @@
 # Data-quality metrics
-_generated 2026-12-01 07:38 ET_
+_generated 2026-12-01 08:18 ET_
 
 ## M1 · Lead coverage by source
 
@@ -7,7 +7,7 @@ _generated 2026-12-01 07:38 ET_
 |---|---|---|---|---|---|---|
 | songkick | 1761 | 1761 | 193 | 15 | 0 |  |
 | eventbrite | 0 | 0 | 0 | 0 | 0 |  |
-| donyc | 304 | 32 | 32 | 0 | 0 |  |
+| donyc | 462 | 296 | 291 | 0 | 0 |  |
 | dice | 1108 | 1108 | 113 | 42 | 0 |  |
 | resident_advisor | 0 | 0 | 0 | 0 | 0 |  |
 | ohmyrockness | 305 | 305 | 17 | 12 | 0 |  |
@@ -17,43 +17,43 @@ _generated 2026-12-01 07:38 ET_
 
 ## M1 · Matching
 
-- records in pilot: 22810 (81 event-source leads) · candidate pairs 54810
-- accepted pairs 332 · borderline (review/LLM queue) 283
-- approaches: both agree 296 · rules only 11 · Splink only 197
-- **venues: 54** · multi-room 0 · with BIN 54 · website 47 · phone 47 · email 0
-- venues by # of independent event sources: {'1': 38, '2': 7, '3': 9}
+- records in pilot: 22866 (137 event-source leads) · candidate pairs 97930
+- accepted pairs 544 · borderline (review/LLM queue) 461
+- approaches: both agree 489 · rules only 20 · Splink only 299
+- **venues: 101** · multi-room 4 · with BIN 100 · website 90 · phone 89 · email 29
+- venues by # of independent event sources: {'1': 79, '2': 12, '3': 10}
 
 | source | records linked | venues covered | share of venues |
 |---|---|---|---|
-| dice | 42 | 41 | 76% |
-| dohmh | 36 | 35 | 65% |
-| donyc | 11 | 11 | 20% |
-| nysla | 56 | 36 | 67% |
-| ohmyrockness | 13 | 13 | 24% |
-| osm | 36 | 33 | 61% |
-| overture | 61 | 50 | 93% |
-| songkick | 15 | 14 | 26% |
+| dice | 42 | 41 | 41% |
+| dohmh | 68 | 65 | 64% |
+| donyc | 67 | 65 | 64% |
+| nysla | 92 | 66 | 65% |
+| ohmyrockness | 13 | 13 | 13% |
+| osm | 78 | 75 | 74% |
+| overture | 106 | 93 | 92% |
+| songkick | 15 | 14 | 14% |
 
 ## M2 · Events
 
-- resolved events (next 21 days): 255 at 23 venues (43% of venues)
-- source records: 405 · by tier: {1: 93, 3: 312}
-- events confirmed by ≥2 sources: 83 · cancelled: 0 · recurring: 25
+- resolved events (next 21 days): 493 at 29 venues (29% of venues)
+- source records: 496 · by tier: {1: 119, 3: 377}
+- events confirmed by ≥2 sources: 0 · cancelled: 0 · recurring: 61
 
 | field | completeness |
 |---|---|
-| starts_at | 98% |
-| doors_at | 6% |
-| ends_at | 4% |
-| price_min | 10% |
-| is_free | 10% |
-| ticket_url | 70% |
+| starts_at | 99% |
+| doors_at | 3% |
+| ends_at | 8% |
+| price_min | 23% |
+| is_free | 23% |
+| ticket_url | 60% |
 | age_restriction | 3% |
-| room_id | 0% |
+| room_id | 2% |
 
-- venue-site parsers: 13/47 venues parsed · methods: {'jsonld': 5, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
+- venue-site parsers: 17/90 venues parsed · methods: {'jsonld': 9, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
 
-- artists: 406 · MusicBrainz-linked 120 (30%) · with website 24
+- artists: 543 · MusicBrainz-linked 136 (25%) · with website 28
 
 ## M3 · Walking times
 
