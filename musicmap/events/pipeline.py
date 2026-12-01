@@ -184,15 +184,16 @@ def enrich_details(f: Fetcher, recs: list[dict]) -> None:
                    if x.get(k) is not None}
             if x.get("doors_text"):
                 got["doors_text"] = x["doors_text"]
-        else:
-            text = BeautifulSoup(p.body, "lxml").get_text(" ", strip=True)
-            i = text.lower().find((e.get("title") or "")[:25].lower()) if e.get("title") else -1
-            if i >= 0:
-                win = text[i: i + 1500]
-                got = price_from_text(win)
-                m = DOORS_RX.search(win)
-                if m:
-                    got["doors_text"] = m.group(1)
+        # visible text around the title fills what JSON-LD lacks (doors are often only in the page text)
+        text = BeautifulSoup(p.body, "lxml").get_text(" ", strip=True)
+        i = text.lower().find((e.get("title") or "")[:25].lower()) if e.get("title") else -1
+        if i >= 0:
+            win = text[i: i + 1500]
+            for k, v in price_from_text(win).items():
+                got.setdefault(k, v)
+            m = DOORS_RX.search(win)
+            if m and not got.get("doors"):
+                got.setdefault("doors_text", m.group(1))
         filled = 0
         for k, v in got.items():
             if e.get(k) is None and v is not None:

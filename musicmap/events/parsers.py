@@ -249,8 +249,10 @@ def price_from_text(text: str) -> dict:
     prices = [float(p) for p in PRICE_RX.findall(text)]
     if prices:
         out["price_min"], out["price_max"] = min(prices), max(prices)
-        adv = re.search(r"\$\s?(\d+)\s*(?:adv|advance)", text, re.I)
-        door = re.search(r"\$\s?(\d+)\s*(?:dos|door|day of)", text, re.I)
+        adv = re.search(r"\$\s?(\d+)\s*(?:adv|advance)", text, re.I) or \
+            re.search(r"(?:in\s+)?advance\s*:?\s*\$\s?(\d+)", text, re.I)
+        door = re.search(r"\$\s?(\d+)\s*(?:dos|door|day of)", text, re.I) or \
+            re.search(r"(?:at\s+(?:the\s+)?doors?|day of show)\s*:?\s*\$\s?(\d+)", text, re.I)
         if adv:
             out["price_advance"] = float(adv.group(1))
         if door:
