@@ -49,25 +49,44 @@ def _already(kind: str) -> set:
     return set(G.loc[G["kind"] == kind, "key"])
 
 
+def _maplink(name, addr):
+    from urllib.parse import quote_plus
+    return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(f"{name or ''} {addr or ''}".strip())
+
+
+def _s(v):
+    return "" if v is None or (isinstance(v, float) and v != v) else str(v)
+
+
 def venue_match_rows(n=50, seed=1) -> pd.DataFrame:
+    """Bands describe the DECISION: strong accepts, weaker accepts, disagreements (Splink yes / rules no,
+    or Splink borderline), and plausible misses (similar names, rejected)."""
     P = pd.read_parquet(config.DATA / "match_pairs.parquet")
     R = pd.read_parquet(config.DATA / "match_records.parquet").set_index("unique_id")
     P = P[(P["confidence"] > 0) | (P["name_sim"].fillna(0) >= 60)].copy()
-    P["band"] = P["confidence"].map(_band)
+    def band(r):
+        if r.accept:
+            return "A accepted, strong (>=0.95)" if r.confidence >= .95 else "B accepted, weaker (0.80-0.95)"
+        if r.match_probability >= .5:
+            return "C rejected, models disagree"
+        return "D rejected, similar names"
+    P["band"] = [band(r) for r in P.itertuples()]
     P["key"] = P["uid_l"] + " || " + P["uid_r"]
     P = P[~P["key"].isin(_already("venue_match"))]
-    S = _sample(P, n, {"high (>=0.95)": 12, "mid (0.80-0.95)": 14, "borderline (0.50-0.80)": 12, "low (<0.50)": 12}, seed)
+    S = _sample(P, n, {"A accepted, strong (>=0.95)": 12, "B accepted, weaker (0.80-0.95)": 13,
+                       "C rejected, models disagree": 13, "D rejected, similar names": 12}, seed)
     rows = []
     for r in S.itertuples():
         a, b = R.loc[r.uid_l], R.loc[r.uid_r]
         rows.append({"kind": "venue_match", "key": r.key, "band": r.band, "split": split_of(r.key),
-                     "proposed": "same place" if r.accept else "different", "confidence": round(r.confidence, 3),
-                     "method": r.method or ("splink" if r.match_probability else "rules: none"),
-                     "A_source": a["source"], "A_name": a["name"], "A_address": a["address"], "A_phone": a["phone"],
-                     "A_link": a["source_url"] or a["source_id"],
-                     "B_source": b["source"], "B_name": b["name"], "B_address": b["address"], "B_phone": b["phone"],
-                     "B_link": b["source_url"] or b["source_id"],
-                     "detail": f"name_sim={r.name_sim:.0f} dist_m={r.dist_m} same_bin={r.same_bin} splink_p={r.match_probability:.2f}"})
+                     "proposed": "same place" if r.accept else "different places",
+                     "confidence": round(r.confidence if r.accept else 1 - min(r.match_probability, .99), 2),
+                     "method": r.method or "none",
+                     "A_source": a["source"], "A_name": _s(a["name"]), "A_address": _s(a["address"]), "A_phone": _s(a["phone"]),
+                     "A_link": _s(a["source_url"]) or _maplink(a["name"], a["address"]),
+                     "B_source": b["source"], "B_name": _s(b["name"]), "B_address": _s(b["address"]), "B_phone": _s(b["phone"]),
+                     "B_link": _s(b["source_url"]) or _maplink(b["name"], b["address"]),
+                     "detail": f"name_sim={r.name_sim:.0f} dist_m={r.dist_m} same_building={r.same_bin} splink_p={r.match_probability:.2f}"})
     return pd.DataFrame(rows)
 
 
@@ -78,7 +97,9 @@ def event_rows(n=50, seed=2) -> pd.DataFrame:
     V = pd.read_parquet(config.DATA / "venues.parquet").set_index("venue_id")
     M = pd.read_parquet(config.DATA / "event_meta.parquet")
     E = E.merge(M, on="event_id")
+    # confidence proxy: independent sources agreeing (tier-1 venue site counts as strong)
     E["conf"] = E["n_sources"].clip(upper=3).map({1: .6, 2: .85, 3: .97})
+    E.loc[E["sources"].map(lambda x: "venue_site" in list(x)) & (E["n_sources"] == 1), "conf"] = .82
     E.loc[~E["time_known"], "conf"] -= .2
     E["band"] = E["conf"].map(_band)
     E["key"] = E["event_id"]
@@ -88,7 +109,7 @@ def event_rows(n=50, seed=2) -> pd.DataFrame:
     for e in S.itertuples():
         recs = SR[SR["event_id"] == e.event_id]
         raw = " ;; ".join(f"[{r.source}] {json.loads(r.payload).get('title')} @ {json.loads(r.payload).get('starts_at') or json.loads(r.payload).get('start_day_only')}"
-                          f" ${json.loads(r.payload).get('price_min')}" for r in recs.itertuples())[:600]
+                          + (f" ${json.loads(r.payload).get('price_min')}" if json.loads(r.payload).get('price_min') not in (None, 'nan', 'None') else "") for r in recs.itertuples())[:600]
         st = pd.Timestamp(e.starts_at).tz_convert(config.TZ) if pd.notna(e.starts_at) else None
         rows.append({"kind": "event", "key": e.key, "band": e.band, "split": split_of(e.key),
                      "venue": V.loc[e.venue_id, "name"], "title": e.title,
