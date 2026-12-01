@@ -80,6 +80,34 @@ def geocode_frame(df: pd.DataFrame, addr_col: str, g: Geocoder, polys, lat_col=N
     return out
 
 
+class Candidates:
+    def __init__(self, leads: pd.DataFrame):
+        from .match.normalize import domain, norm_name, norm_phone
+        L = leads[leads["zcta"].notna()]
+        self.names = sorted({norm_name(n) for n in L["name"] if isinstance(n, str) and len(norm_name(n)) >= 3})
+        self.phones = {norm_phone(x) for x in L.get("phone", []) if norm_phone(x)}
+        self.domains = {domain(x) for x in L.get("website", []) if domain(x)}
+
+    def __call__(self, name, phone=None, website=None) -> bool:
+        from rapidfuzz import fuzz, process
+        from .match.normalize import domain, norm_name, norm_phone
+        if norm_phone(phone) in self.phones or (domain(website) and domain(website) in self.domains):
+            return True
+        nn = norm_name(name)
+        return bool(nn) and process.extractOne(nn, self.names, scorer=fuzz.token_set_ratio, score_cutoff=80) is not None
+
+
+def selective(df: pd.DataFrame, addr_col: str, g, polys, cand) -> pd.DataFrame:
+    df = df.copy()
+    df["zcta"] = [zcta_of(a, b, polys) for a, b in zip(df["lat"], df["lon"])]
+    df = df[df["zcta"].notna()].copy()
+    is_c = [cand(r.get("name"), r.get("phone"), r.get("website")) for r in df.to_dict("records")]
+    C = geocode_frame(df[is_c].drop(columns=["zcta"]), addr_col, g, polys, "lat", "lon")
+    C["zcta"] = C["zcta"].fillna(df.loc[C.index, "zcta"])
+    out = pd.concat([C, df[[not x for x in is_c]]])
+    return out
+
+
 def run() -> dict:
     g, polys = Geocoder(), pilot_polygons()
     stats = {}
@@ -104,16 +132,19 @@ def run() -> dict:
     S = geocode_frame(S, "address", g, polys)
     S.to_parquet(config.REF / "sla_geocoded.parquet", index=False)
     stats["sla_geocoded"] = f"{int(S['bin'].notna().sum())}/{len(S)}"
+    # OSM + Overture are large: point-in-polygon for all; GeoSearch (BIN/BBL) only for candidates
+    # whose name / phone / domain resembles a pilot lead.
+    cand = Candidates(U)
     O = pd.read_parquet(config.REF / "osm_pois.parquet")
     O["address"] = (O["housenumber"].fillna("") + " " + O["street"].fillna("")).str.strip()
     O.loc[O["housenumber"].isna(), "address"] = None
-    O = geocode_frame(O, "address", g, polys, "lat", "lon")
+    O = selective(O, "address", g, polys, cand)
     O.to_parquet(config.REF / "osm_geocoded.parquet", index=False)
-    stats["osm_in_pilot"] = int(O["zcta"].notna().sum())
+    stats["osm_in_pilot"] = int(O["zcta"].notna().sum()); stats["osm_geocoded"] = int(O["bin"].notna().sum())
     V = pd.read_parquet(config.REF / "overture_places.parquet")
-    V = geocode_frame(V, "street", g, polys, "lat", "lon")
+    V = selective(V, "street", g, polys, cand)
     V.to_parquet(config.REF / "overture_geocoded.parquet", index=False)
-    stats["overture_in_pilot"] = int(V["zcta"].notna().sum())
+    stats["overture_in_pilot"] = int(V["zcta"].notna().sum()); stats["overture_geocoded"] = int(V["bin"].notna().sum())
     D = pd.read_parquet(config.REF / "dohmh_places.parquet")
     D["lat"] = pd.to_numeric(D["latitude"], errors="coerce").replace(0, None)
     D["lon"] = pd.to_numeric(D["longitude"], errors="coerce").replace(0, None)

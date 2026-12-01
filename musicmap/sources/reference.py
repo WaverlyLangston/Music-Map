@@ -129,13 +129,17 @@ def overture_places() -> dict:
     import duckdb
     con = duckdb.connect()
     con.execute("INSTALL spatial; LOAD spatial;")
+    cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{out}')").fetchall()}
+    cat = "basic_category" if "basic_category" in cols else ("categories.primary" if "categories" in cols else "NULL")
+    status = "operating_status" if "operating_status" in cols else "NULL"
+    emails = "emails[1]" if "emails" in cols else "NULL"
     df = con.execute(f"""
-      SELECT id AS overture_id, names.primary AS name,
-             categories.primary AS category,
+      SELECT id AS overture_id, names."primary" AS name, {cat} AS category, {status} AS operating_status,
              addresses[1].freeform AS street, addresses[1].postcode AS postcode,
-             websites[1] AS website, phones[1] AS phone, socials AS socials,
+             websites[1] AS website, phones[1] AS phone, {emails} AS email, socials AS socials,
              confidence, ST_Y(geometry) AS lat, ST_X(geometry) AS lon
-      FROM read_parquet('{out}')""").df()
+      FROM read_parquet('{out}')
+      WHERE coalesce({status}, 'open') NOT IN ('permanently_closed', 'closed')""").df()
     df.to_parquet(out, index=False)
     return {"overture_places": len(df)}
 
