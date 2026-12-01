@@ -54,6 +54,12 @@ def run_step(s: str):
         from .sources import leads
         only = s.split(":", 1)[1].split(",") if ":" in s else None
         return leads.run(only)
+    if s == "explore":  # cache URLs listed in triggers/urls.txt (robots respected) for offline inspection
+        from . import config
+        from .fetch import Fetcher
+        f = Fetcher("explore", min_interval=2)
+        urls = [u.strip() for u in (config.ROOT / "triggers" / "urls.txt").read_text().splitlines() if u.strip() and not u.startswith("#")]
+        return {u: (f.get(u, max_age_h=6).status, ) for u in urls}
     if s == "geocode":
         from . import geocode; return geocode.run()
     if s == "match":
