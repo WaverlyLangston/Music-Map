@@ -188,8 +188,13 @@ def wp_featured_cards(f: Fetcher, url: str, html: str) -> list[dict]:
 HANDLERS.update({"tw_wordpress": tw_wordpress, "wp_featured_cards": wp_featured_cards})
 
 
-VP_QUERY = """query ($accountIds: [Int!]!, $startDate: String!, $endDate: String, $search: String, $searchScope: String, $page: Int) {
-  paginatedEvents(arguments: {accountIds: $accountIds, startDate: $startDate, endDate: $endDate, search: $search, searchScope: $searchScope, page: $page}) {
+VP_PUBLIC = """query ($accountIds: [Int!]!, $startDate: String!, $endDate: String, $search: String, $searchScope: String, $limit: Int) {
+  publicEvents(accountIds: $accountIds, startDate: $startDate, endDate: $endDate, search: $search, searchScope: $searchScope, limit: $limit) {
+    id name date doorTime startTime endTime minimumAge status ticketsUrl announceArtists { name } venue { name }
+  }
+}"""
+VP_QUERY = """query ($accountIds: [Int!]!, $startDate: String!, $endDate: String, $search: String, $searchScope: String, $limit: Int, $page: Int) {
+  paginatedEvents(arguments: {accountIds: $accountIds, startDate: $startDate, endDate: $endDate, search: $search, searchScope: $searchScope, limit: $limit, page: $page}) {
     collection { id name date doorTime startTime endTime minimumAge status ticketsUrl
                  announceArtists { name } venue { name } }
     metadata { currentPage totalPages }
@@ -208,7 +213,7 @@ def venuepilot(f: Fetcher, url: str, html: str) -> list[dict]:
             from datetime import timedelta
             payload = {"query": VP_QUERY, "variables": {"accountIds": [acc], "startDate": date.today().isoformat(),
                                                         "endDate": (date.today() + timedelta(days=60)).isoformat(),
-                                                        "search": "", "searchScope": "", "page": page}}
+                                                        "search": "", "searchScope": "", "limit": 50, "page": page}}
             p = f.post_json("https://www.venuepilot.co/graphql", payload)
             if not p.ok:
                 VP_ERRORS.append({"account": acc, "status": p.status, "body": p.body[:300]}); break
@@ -216,7 +221,17 @@ def venuepilot(f: Fetcher, url: str, html: str) -> list[dict]:
             if data.get("errors"):
                 VP_ERRORS.append({"account": acc, "errors": data["errors"][:3]}); break
             pe = (data.get("data") or {}).get("paginatedEvents") or {}
-            for e in pe.get("collection", []):
+            coll = pe.get("collection", [])
+            if not coll and page == 1:  # widget's other query
+                v2 = dict(payload["variables"]); v2.pop("page"); v2["limit"] = 200
+                p2 = f.post_json("https://www.venuepilot.co/graphql", {"query": VP_PUBLIC, "variables": v2})
+                d2 = json.loads(p2.body) if p2.ok else {}
+                if d2.get("errors"):
+                    VP_ERRORS.append({"account": acc, "errors": d2["errors"][:3]})
+                coll = (d2.get("data") or {}).get("publicEvents") or []
+                pe = {}
+                VP_ERRORS.append({"account": acc, "note": f"paginated empty; publicEvents returned {len(coll)}"})
+            for e in coll:
                 day = e.get("date")
                 st = e.get("startTime") or e.get("doorTime")
                 ev = _base(parser="venuepilot", title=e.get("name"), start=f"{day} {st or ''}".strip(),
