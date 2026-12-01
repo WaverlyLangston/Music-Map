@@ -84,7 +84,7 @@ def run() -> dict:
         V["socials"] = [(json.dumps({**json.loads(a if isinstance(a, str) else "{}"), **json.loads(b)}) if isinstance(b, str) else a)
                         for a, b in zip(V["socials"], V["venue_id"].map(m.get("socials", pd.Series(dtype=object))))]
         V.to_parquet(config.DATA / "venues.parquet", index=False)
-    plat = pd.Series([p for ps in S.get("platforms", []) for p in (ps if isinstance(ps, (list, tuple)) else list(ps))]).value_counts().to_dict() if len(S) else {}
+    plat = pd.Series([p for ps in S.get("platforms", []) if ps is not None and not isinstance(ps, float) for p in list(ps)]).value_counts().to_dict() if len(S) else {}
     return {"venues_with_website": int(len(S)), "home_ok": int((S["home_status"] == 200).sum()) if len(S) else 0,
             "with_jsonld_events": int((S.get("jsonld_events_on_best", pd.Series(dtype=int)).fillna(0) > 0).sum()) if len(S) else 0,
             "platforms": plat, "robots_blocked": int(S["robots_blocked"].sum()) if len(S) else 0}

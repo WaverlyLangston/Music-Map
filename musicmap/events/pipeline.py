@@ -262,7 +262,9 @@ def normalize(recs: list[dict]) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- dedup -----
 def same_event(a, b) -> bool:
-    if a.room_id and b.room_id and a.room_id != b.room_id:
+    ra = a.room_id if isinstance(a.room_id, str) else None
+    rb = b.room_id if isinstance(b.room_id, str) else None
+    if ra and rb and ra != rb:
         return False
     sim = fuzz.token_set_ratio(a.match_text, b.match_text) if a.match_text and b.match_text else 0
     if a.time_known and b.time_known:
@@ -320,6 +322,9 @@ def resolve(D: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         ev["artists"] = arts
         out.append(ev)
     E = pd.DataFrame(out)
+    # safety net: clusters that resolve to the same id are the same show -> keep the better one
+    if len(E) and E["event_id"].duplicated().any():
+        E = E.sort_values(["n_sources", "time_known"], ascending=False).drop_duplicates("event_id").sort_index()
     return E, D
 
 
