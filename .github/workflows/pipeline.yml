@@ -57,13 +57,15 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Run
-        run: python -m musicmap ${{ steps.steps.outputs.steps }} 2>&1 | tee data/last_run.log
+        run: |
+          set -o pipefail
+          python -m musicmap ${{ steps.steps.outputs.steps }} 2>&1 | tee data/last_run.log
 
       - name: Commit results
         if: always()
         run: |
           git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
-          git add -A data web/data docs 2>/dev/null || true
+          for p in data web/data docs; do [ -e "$p" ] && git add -A "$p"; done
           git diff --cached --quiet || git commit -m "data: ${{ steps.steps.outputs.steps }} (run ${{ github.run_id }})"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done
 
