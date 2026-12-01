@@ -1,0 +1,41 @@
+{
+ "records": 22810,
+ "leads_in_pilot": 81,
+ "records_by_source": {
+  "overture": 17325,
+  "osm": 2249,
+  "dohmh": 1808,
+  "nysla": 1347,
+  "dice": 42,
+  "songkick": 15,
+  "ohmyrockness": 13,
+  "donyc": 11
+ },
+ "candidate_pairs": 54810,
+ "splink_ok": true,
+ "accepted_pairs": 332,
+ "borderline_pairs": 283,
+ "approach_agreement": {
+  "both": 296,
+  "det_only": 11,
+  "splink_only": 197
+ },
+ "det_methods": {
+  "bin+name": 277,
+  "bin+name_fuzzy": 11,
+  "fuzzy_name+near": 10,
+  "name_key+near": 9
+ },
+ "venues": 54,
+ "multi_room_venues": 0,
+ "venues_with_bin": 54,
+ "venues_with_website": 47,
+ "venues_with_phone": 47,
+ "venues_by_n_lead_sources": {
+  "1": 38,
+  "2": 7,
+  "3": 9
+ },
+ "ref_records_attached": 189,
+ "splink_only_rejected_low_name_sim": 172
+}

@@ -1,0 +1,44 @@
+{
+ "method": "r5py",
+ "cells": 464,
+ "cells_with_any_venue": 196,
+ "pairs_le_30": 5684,
+ "venues": 54,
+ "detour_ratio_p50_p95": [
+  1.24,
+  1.44
+ ],
+ "sanity_checks": [
+  {
+   "route": "Astor Pl 6 train -> Webster Hall",
+   "minutes": 4,
+   "expected": "4-10",
+   "ok": true
+  },
+  {
+   "route": "Delancey/Essex F -> Bowery Ballroom",
+   "minutes": 7,
+   "expected": "4-10",
+   "ok": true
+  },
+  {
+   "route": "Tompkins Sq Park center -> Mercury Lounge",
+   "minutes": 8,
+   "expected": "9-17",
+   "ok": false
+  },
+  {
+   "route": "Union Sq -> Irving Plaza",
+   "minutes": 5,
+   "expected": "2-7",
+   "ok": true
+  },
+  {
+   "route": "Grand St (Chrystie) -> Nublu",
+   "minutes": 26,
+   "expected": "18-30",
+   "ok": true
+  }
+ ],
+ "walk_kmh": 4.8
+}
