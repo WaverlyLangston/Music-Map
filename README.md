@@ -49,3 +49,38 @@ Stores facts only (names, dates, times, prices, URLs) plus ≤200-char excerpts 
 
 ## Setup (one time)
 Settings → Pages → Source: **GitHub Actions**.
+
+## Pilot status (2026-12-01)
+
+**Live:** https://waverlylangston.github.io/Music-Map/ — verified on a 390×844 phone viewport after every deploy
+(`check-live` workflow; screenshots in `docs/screens/`). From 85 Avenue A: 16 venues, 21 shows in the next 24 h.
+
+| | |
+|---|---|
+| Venues (pilot ZCTAs) | **116** · BIN 115 · website 102 · phone 102 · email 33 · multi-room 4 |
+| Lead sources working | Songkick, Dice, DoNYC (listings + targeted venue pages), Oh My Rockness (targeted) |
+| Blocked / need keys | Eventbrite 405, Resident Advisor 403, Bandsintown 403, Ticketmaster (robots → Discovery API key) |
+| Matching | rules ∧ Splink agree on 544 pairs; Splink-only links now need name evidence (E2); 573 borderline → vetting / LLM queue |
+| Events (next 21 days) | **345** at 29 venues · 83 confirmed by ≥2 sources · starts 99% · ticket link 60% · cover 24% · doors 5% |
+| Artists | 486 · MusicBrainz-linked 26% |
+| Walking | r5py, 4.8 km/h, H3 res 9 (464 cells); 5/5 sanity routes in range; detour p50 1.24 |
+| Labeled accuracy | pending — vetting round 1 (150 rows) in the shared sheet |
+
+Full numbers: `docs/metrics.md` · venue health: `docs/health.md` · decisions: `EXPERIMENTS.md`.
+
+### Known gaps
+- **Event coverage:** 87 of 116 venues have no upcoming events in the data. Most are bars/lounges whose sites publish
+  no machine-readable calendar (or block bots: Webster Hall, Joe's Pub); their nights are mostly on Instagram (out of scope).
+- **Cover / doors / age** are sparse because listing sites rarely carry them; venue sites are the main source.
+- Ticketmaster-ticketed rooms (Irving Plaza, Webster Hall, Bowery Ballroom detail) need the Discovery API key.
+- No Place-of-Assembly dataset is published on NYC Open Data; DOHMH inspections are used instead.
+- Hot House Jazz is JS-rendered; jazz comes via venue sites / Songkick / DoNYC only.
+- Labeled precision/recall not yet measured (awaiting round-1 labels).
+
+### Next steps for scaling
+1. **Add the Ticketmaster Discovery key** (free) — biggest single gain for large rooms; hook is ready (`TICKETMASTER_API_KEY` secret).
+2. **Label round 1**, then tune thresholds on `tune` rows; report on `holdout`.
+3. **LLM key** once borderline volume justifies it: 573 queued pairs ≈ a few dollars per full pass (`ANTHROPIC_API_KEY` secret).
+4. **Scale geography by ZCTA batches**, not citywide crawls: the targeted-directory pattern (reference places → DoNYC/OMR/Dice venue pages) generalizes; Overture+SLA give the candidate list for any ZCTA.
+5. **Move to Postgres/PostGIS** when >1 borough: `schema.sql` ports as-is (+ geometry columns); keep parquet as the interchange format.
+6. **Walking matrix** per borough with r5py; at citywide scale switch to H3 res 9 → venue isochrones (per-venue 30-min reach) to keep files small.
