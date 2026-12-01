@@ -93,3 +93,30 @@ identical shows look like different rooms (duplicate event ids).
 so these venues rely on listing sources for now.
 **Events:** 345 resolved events at 29 venues; most of the newly found venues are bars/lounges whose sites post no
 machine-readable calendar — that is the main coverage gap for M2 (see README "Known gaps").
+
+## E7 — Data-quality pass (2026-12-01)
+**Added:** a `quality` step (15 rule-based checks, `docs/quality.md`, previous-run column) run on every pipeline run.
+Baseline = the published data before this pass.
+
+| check | before | after | fix |
+|---|---|---|---|
+| Venue phone with non-NYC area code | 7 | 2 | phone chosen by vote across sources; a single-source out-of-area number is dropped (the 2 left are confirmed by 2 sources) |
+| Website on gov/parks/directory host | 1 | 0 | blocked hosts; candidates ranked by name↔domain match, then source agreement |
+| ALL-CAPS venue name | 1 | 0 | mixed-case spelling from another source |
+| Same venue split in two | 2 | 0 | same name within 400 m → one venue (Dice had 194 for 149 2nd Ave) |
+| Title carries venue name ("X @ Venue") | 7 | 0 | title cleanup (302 listing titles changed) |
+| Implausible 5–11 a.m. start | 2 | 0 | prefer a plausible time from another source; else show "time TBA" rather than guess |
+| Same show at two venues | 2 | 0 | keep the venue named in the title / with a venue-site record; raw records re-pointed |
+| Artist that is an event title | 26 | 0 | conservative billing split; event words and placeholders are never artists |
+| Placeholder artist (TBD…) | 3 | 0 | stop-list |
+| Risky MusicBrainz link | 5 | 1 | MB only for performer lists or distinctive names; 79 old links cleared |
+
+**Bug found while checking a counter:** name-only listing links used token-set similarity, so "Heaven" (a London club
+on Dice) matched Lucinda's licence alias "CONEY ISLAND BABY; LOLA; HEAVEN CAN WAIT" — 26 such events, plus Brooklyn's
+"Basement" → Bowery Palace (12). Fix: split multi-DBA aliases, drop legal-entity names from the name index, strict
+whole-name ratio ≥ 92, and reject a name-only link when the listing's own address is outside the pilot.
+
+**Completeness:** detail pages on the venue's own site (≤ 200/run) for events missing cover/doors/age:
+cover 24% → 28%, doors 5% → 9%, age 2% → 11%.
+**Trade-off accepted:** phones known 102 → 98 venues and MusicBrainz-linked artists 128 → ~105 — fewer, but
+the dropped values were the unverifiable ones.
