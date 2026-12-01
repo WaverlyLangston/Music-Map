@@ -1,72 +1,62 @@
 
-===== probe =====
-dice_browse {"url": "https://dice.fm/browse/new_york", "robots_allowed": true, "status": 404, "bytes": 254362, "secs": 0.1}
-dice_robots_sitemaps {"url": "https://dice.fm/robots.txt", "robots_allowed": true, "status": 200, "bytes": 2860, "secs": 0.0, "sitemaps": ["https://dice.fm/sitemaps/sitemap.xml", "https://dice.fm/sitemaps/artists/sitemap.xml", "https://dice.fm/sitemaps/venues/sitemap.xml"]}
-eventbrite_search {"url": "https://www.eventbrite.com/d/ny--new-york/music--events/", "robots_allowed": true, "status": 405, "bytes": 2543, "secs": 0.2}
-songkick_metro {"url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc", "robots_allowed": true, "status": 200, "bytes": 288967, "secs": 0.1, "jsonld_events": 50, "jsonld_venues": 34, "next_data": false, "platforms": []}
-ra_clubs {"url": "https://ra.co/clubs/us/newyork", "robots_allowed": true, "status": 403, "bytes": 765, "secs": 0.3, "note": "likely bot protection / rate limit"}
-ra_events {"url": "https://ra.co/events/us/newyork", "robots_allowed": true, "status": 403, "bytes": 765, "secs": 0.0, "note": "likely bot protection / rate limit"}
-donyc_today {"url": "https://donyc.com/events/today", "robots_allowed": true, "status": 200, "bytes": 116138, "secs": 0.1, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-donyc_venues {"url": "https://donyc.com/venues", "robots_allowed": true, "status": 200, "bytes": 79512, "secs": 0.0, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-ohmyrockness_shows {"url": "https://www.ohmyrockness.com/shows", "robots_allowed": true, "status": 200, "bytes": 36817, "secs": 0.1, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": ["axs"]}
-ohmyrockness_venues {"url": "https://www.ohmyrockness.com/venues/all", "robots_allowed": true, "status": 200, "bytes": 251599, "secs": 0.0, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": ["axs"]}
-bandsintown_city {"url": "https://www.bandsintown.com/c/new-york-ny", "robots_allowed": true, "status": 403, "bytes": 5665, "secs": 0.1, "note": "likely bot protection / rate limit"}
-ticketmaster_discover {"url": "https://www.ticketmaster.com/discover/concerts/new-york", "robots_allowed": false}
-hothousejazz {"url": "https://www.hothousejazz.com/", "robots_allowed": true, "status": 200, "bytes": 536494, "secs": 0.2, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-nycjazzrecord {"url": "https://nycjazzrecord.com/", "robots_allowed": true, "status": 200, "bytes": 1067116, "secs": 0.1, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-venue_mercury_east {"url": "https://www.mercuryeastpresents.com/", "robots_allowed": true, "status": 200, "bytes": 241153, "secs": 0.2, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": ["ticketmaster"]}
-venue_arlenes {"url": "https://arlenesgrocery.net/", "robots_allowed": true, "status": 200, "bytes": 40119, "secs": 0.3, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-venue_pianos {"url": "https://www.pianosnyc.com/", "robots_allowed": true, "status": 200, "bytes": 139573, "secs": 0.2, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-venue_berlin {"url": "https://www.berlinundera.com/", "robots_allowed": true, "status": 403, "bytes": 2968, "secs": 0.3, "note": "likely bot protection / rate limit"}
-venue_nublu {"url": "https://nublu.net/", "robots_allowed": true, "status": 200, "bytes": 63755, "secs": 1.6, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-venue_drom {"url": "https://dromnyc.com/", "robots_allowed": true, "status": 200, "bytes": 70429, "secs": 0.5, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-venue_webster {"url": "https://www.websterhall.com/", "robots_allowed": true, "status": 200, "bytes": 471763, "secs": 0.7, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-venue_bowery_electric {"url": "https://www.theboweryelectric.com/", "robots_allowed": true, "status": 200, "bytes": 3276, "secs": 0.3, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": []}
-venue_rockwood {"url": "https://www.rockwoodmusichall.com/", "robots_allowed": true, "status": -1, "bytes": 289, "secs": 1.2}
-venue_nuyorican {"url": "https://www.nuyorican.org/", "robots_allowed": true, "status": 200, "bytes": 197763, "secs": 0.3, "jsonld_events": 0, "jsonld_venues": 0, "next_data": false, "platforms": ["squarespace"]}
-geosearch {"url": "https://geosearch.planninglabs.nyc/v2/search?text=217%20E%20Houston%20St%20Manhattan&size=1", "robots_allowed": true, "status": 200, "bytes": 1586, "secs": 0.0}
-musicbrainz {"url": "https://musicbrainz.org/ws/2/artist?query=artist:%22Yo%20La%20Tengo%22&fmt=json&limit=1", "robots_allowed": true, "status": 200, "bytes": 1750, "secs": 0.5}
-overpass_status {"url": "https://overpass-api.de/api/status", "robots_allowed": true, "status": 502, "bytes": 534, "secs": 0.6}
-nyc_opendata {"url": "https://data.cityofnewyork.us/resource/pri4-ifjk.json?$limit=1", "robots_allowed": true, "status": 200, "bytes": 3424, "secs": 0.0}
-ny_opendata {"url": "https://data.ny.gov/resource/9s3h-dpkz.json?$limit=1", "robots_allowed": true, "status": 200, "bytes": 457, "secs": 0.0}
+===== explore =====
 {
- "fetched": 2,
- "cache_hits": 25,
- "robots_blocked": 0,
- "errors": 1
+ "https://www.ohmyrockness.com/api/shows.json?index=true&page=1&per=50&regioned=1": [
+  401
+ ],
+ "https://www.ohmyrockness.com/robots.txt": [
+  200
+ ],
+ "https://donyc.com/events/2026/12/1/lcd-soundsystem-tickets": [
+  200
+ ],
+ "https://donyc.com/events/music/today": [
+  200
+ ],
+ "https://donyc.com/venues/mercury-lounge": [
+  200
+ ],
+ "https://dice.fm/sitemaps/venues/sitemap.xml": [
+  200
+ ],
+ "https://dice.fm/browse/new-york": [
+  200
+ ],
+ "https://www.hothousejazz.com/venue": [
+  200
+ ],
+ "https://www.hothousejazz.com/calendar": [
+  200
+ ],
+ "https://dromnyc.com/events/": [
+  200
+ ],
+ "https://dromnyc.com/calendar/": [
+  200
+ ],
+ "http://pianosnyc.com/shows": [
+  200
+ ],
+ "https://www.nublu.net/events": [
+  404
+ ],
+ "https://www.websterhall.com/events": [
+  403
+ ],
+ "https://www.theboweryelectric.com/calendar": [
+  200
+ ],
+ "https://www.nuyorican.org/calendar": [
+  403
+ ],
+ "https://arlenesgrocery.net/calendar": [
+  200
+ ],
+ "https://www.songkick.com/venues/1022-mercury-lounge": [
+  200
+ ],
+ "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?page=2": [
+  200
+ ]
 }
------ probe done in 9s
-
-===== reference =====
-Downloading: 0 rows [00:00, ? rows/s]Downloading: 1311 rows [00:00, 2069.03 rows/s]Downloading: 22687 rows [00:01, 17217.66 rows/s]Downloading: 55639 rows [00:01, 34940.87 rows/s]
-State saved to /home/runner/work/Music-Map/Music-Map/data/reference/overture_places.parquet.state
-Traceback (most recent call last):
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/__main__.py", line 49, in run_step
-    out[k] = fn()
-             ^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/sources/reference.py", line 132, in overture_places
-    df = con.execute(f"""
-         ^^^^^^^^^^^^^^^^
-_duckdb.BinderException: Binder Error: Referenced table "categories" not found!
-Candidate tables: "read_parquet"
-
-LINE 3:              categories.primary AS category,
-                     ^^^^^^^^^^^^^^^^^^
-{
- "modzcta": {
-  "zctas": 3
- },
- "sla": {
-  "sla_rows": 1375,
-  "zip_column": "zipcode",
-  "where_used": "'10002','10003','10009'"
- },
- "dohmh": {
-  "dohmh_places": 1821
- },
- "osm": {
-  "osm_pois": 4549
- },
- "overture": "ERROR Binder Error: Referenced table \"categories\" not found!\nCandidate tables: \"read_parquet\"\n\nLINE 3:              categories.primary AS category,\n                     ^^^^^^^^^^^^^^^^^^"
-}
------ reference done in 22s
+----- explore done in 22s
