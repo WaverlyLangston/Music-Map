@@ -52,3 +52,30 @@ Result: 52 clusters, splits look right on inspection; labeled precision pending 
 **Also fixed:** OMR addresses contain newlines → GeoSearch returned 711 E 11th St for Webster Hall (125 E 11th).
 Geocoder now normalizes whitespace and, on a house-number mismatch, retries once then drops the BIN rather than block on a wrong building.
 Permanent-ID registry: when a prior cluster splits, the larger part keeps the ID.
+
+## E3 — Event extraction: platform parsers vs per-venue (2026-12-01)
+**Approach:** JSON-LD first, then platform parsers, custom parsers last. Platforms found on pilot venue sites:
+a WordPress ticketing plugin with `tw-*` markup (Mercury Lounge, Bowery Ballroom, Bowery Palace, Berlin), WordPress
+event cards (Drom), Ticketweb (Night Club 101), Dice widget (Nublu, Pianos), Squarespace (`?format=json`).
+**First full run:** 47 venue websites → 13 parsed (5 JSON-LD, 4 `tw-*` plugin, 2 Dice, 1 WP cards, 1 Ticketweb);
+405 source records → **257 resolved events at 23 venues**, 83 confirmed by ≥2 sources, starts_at 98% complete.
+Weak fields: cover 10%, doors 6%, age 3% (listing sites rarely carry them).
+**Decision:** add Dice prices (cents in `__NEXT_DATA__`; 0 = free); ignore JSON-LD performers given only as URLs
+(DoNYC) — they were being stored as artist names. No custom per-venue parsers yet: the remaining venues either have
+no events page (hotel bars, restaurants that host the odd DJ night) or block bots (Webster Hall 403).
+
+## E4 — Walking times (2026-12-01)
+r5py on a Geofabrik New York extract clipped with osmium; 4.8 km/h; H3 res-9 grid over the pilot + 2.5 km
+(464 cells; 196 reach ≥1 venue within 30 min — the rest is river or > 2.4 km from every pilot venue).
+Network/crow-fly detour p50 1.24, p95 1.44 (Manhattan grid ≈ 1.2–1.4, plausible).
+Sanity routes: Astor Pl → Webster Hall 4 min, Delancey/Essex → Bowery Ballroom 7, Union Sq → Irving Plaza 5,
+Grand/Chrystie → Nublu 26, Tompkins Sq → Mercury Lounge 8 (my expected range was wrong: it's ~550 m).
+**Decision:** keep r5py; cache the OSM extract between runs (the download was most of the 26-minute step).
+
+## E5 — PWA on a phone viewport (2026-12-01)
+A post-deploy workflow (`check-live`) opens the live site at 390×844 in Chromium, types an address, taps a dot,
+and tries an outside-pilot address; screenshots land in `docs/screens/`.
+**Bugs it caught:** (1) `NaN` in exported JSON broke data loading → export now sanitizes and uses `allow_nan=False`;
+(2) "85 Avenue A" autocompleted to "85 Avenue U, Brooklyn" → focus point at the pilot, distance ranking, and a
+", Manhattan" retry; (3) basemap failure left a blank page → plain-background fallback keeps dots/lists usable.
+MapLibre and h3-js are vendored (no CDN dependency; better offline behaviour).
