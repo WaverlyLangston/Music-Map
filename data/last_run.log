@@ -1,29 +1,202 @@
 
-===== explore =====
+===== reference =====
+Downloading: 0 rows [00:00, ? rows/s]Downloading: 1311 rows [00:00, 1467.07 rows/s]Downloading: 41471 rows [00:01, 56065.07 rows/s]Downloading: 55639 rows [00:01, 53160.67 rows/s]
+State saved to /home/runner/work/Music-Map/Music-Map/data/reference/overture_places.parquet.state
 {
- "https://www.hothousejazz.com/all-products?venue=31": [
-  404
- ],
- "https://www.hothousejazz.com/all-products?venue=10": [
-  404
- ],
- "https://www.ohmyrockness.com/venues/mercury-lounge": [
-  200
- ],
- "https://www.ohmyrockness.com/venues/all": [
-  200
- ],
- "https://donyc.com/events/music?page=2": [
-  200
- ],
- "https://donyc.com/events/music/2026/12/2": [
-  200
- ],
- "https://dice.fm/venue/pianos-qa2x": [
-  404
- ],
- "https://www.songkick.com/venues/1022-mercury-lounge/calendar": [
-  200
- ]
+ "modzcta": {
+  "zctas": 3
+ },
+ "sla": {
+  "sla_rows": 1375,
+  "zip_column": "zipcode",
+  "where_used": "'10002','10003','10009'"
+ },
+ "dohmh": {
+  "dohmh_places": 1821
+ },
+ "osm": {
+  "osm_pois": 4549
+ },
+ "overture": {
+  "overture_places": 52613
+ }
 }
------ explore done in 10s
+----- reference done in 5s
+
+===== leads =====
+songkick {'events': 1761, 'lead_rows': 1761, 'distinct_venues': 193, 'venues_with_pilot_zip': 15, 'pilot_zip_rows': 196, 'fetch': {'fetched': 49, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+eventbrite {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 3, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+donyc {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 94, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+dice {'events': 1108, 'lead_rows': 1108, 'distinct_venues': 113, 'venues_with_pilot_zip': 42, 'pilot_zip_rows': 336, 'fetch': {'fetched': 138, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+resident_advisor {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 1, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+ohmyrockness {'events': 305, 'lead_rows': 305, 'distinct_venues': 17, 'venues_with_pilot_zip': 12, 'pilot_zip_rows': 283, 'fetch': {'fetched': 163, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+bandsintown {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 1, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+ticketmaster {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 0, 'cache_hits': 0, 'robots_blocked': 1, 'errors': 0}, 'error': None}
+jazz {'events': 0, 'lead_rows': 0, 'distinct_venues': 0, 'venues_with_pilot_zip': 0, 'pilot_zip_rows': 0, 'fetch': {'fetched': 1, 'cache_hits': 0, 'robots_blocked': 0, 'errors': 0}, 'error': None}
+{
+ "songkick": {
+  "events": 1761,
+  "lead_rows": 1761,
+  "distinct_venues": 193,
+  "venues_with_pilot_zip": 15,
+  "pilot_zip_rows": 196,
+  "fetch": {
+   "fetched": 49,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "eventbrite": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 3,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "donyc": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 94,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "dice": {
+  "events": 1108,
+  "lead_rows": 1108,
+  "distinct_venues": 113,
+  "venues_with_pilot_zip": 42,
+  "pilot_zip_rows": 336,
+  "fetch": {
+   "fetched": 138,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "resident_advisor": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 1,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "ohmyrockness": {
+  "events": 305,
+  "lead_rows": 305,
+  "distinct_venues": 17,
+  "venues_with_pilot_zip": 12,
+  "pilot_zip_rows": 283,
+  "fetch": {
+   "fetched": 163,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "bandsintown": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 1,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ },
+ "ticketmaster": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 0,
+   "cache_hits": 0,
+   "robots_blocked": 1,
+   "errors": 0
+  },
+  "error": null
+ },
+ "jazz": {
+  "events": 0,
+  "lead_rows": 0,
+  "distinct_venues": 0,
+  "venues_with_pilot_zip": 0,
+  "pilot_zip_rows": 0,
+  "fetch": {
+   "fetched": 1,
+   "cache_hits": 0,
+   "robots_blocked": 0,
+   "errors": 0
+  },
+  "error": null
+ }
+}
+----- leads done in 888s
+
+===== geocode =====
+{
+ "leads_considered": 161,
+ "leads_geocoded": 131,
+ "leads_in_pilot": 65,
+ "sla_geocoded": "1370/1375",
+ "osm_in_pilot": 2252,
+ "osm_geocoded": 49,
+ "overture_in_pilot": 17391,
+ "overture_geocoded": 197,
+ "geosearch_fetch": {
+  "fetched": 1535,
+  "cache_hits": 226,
+  "robots_blocked": 0,
+  "errors": 0
+ }
+}
+----- geocode done in 243s
+
+===== match =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/__main__.py", line 30, in main
+    out = run_step(s)
+          ^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/__main__.py", line 66, in run_step
+    from .match import build; return build.run()
+                                     ^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/match/build.py", line 73, in run
+    A = deterministic.score_pairs(R, pairs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/match/deterministic.py", line 87, in score_pairs
+    same_bin = bool(a["bin"]) and a["bin"] == b["bin"] and pd.notna(a["bin"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/missing.pyx", line 462, in pandas._libs.missing.NAType.__bool__
+TypeError: boolean value of NA is ambiguous
+----- match done in 7s
+FAILED steps: ['match']
