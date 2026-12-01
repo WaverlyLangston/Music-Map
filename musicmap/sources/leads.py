@@ -215,7 +215,7 @@ def src_donyc(f: Fetcher, days=14, max_pages=12):
     return leads + l2, events + e2
 
 
-DONYC_ADDR = re.compile(r"\|\s*(\d+[\w\-]*\s[^|]{2,40}?\b(?:st|street|ave|avenue|av|pl|place|blvd|bowery|broadway|rd|road|sq|square|way|ln|lane|dr)\b\.?[^|]{0,15}?)\s*\|\s*([A-Za-z /&\.]+)\s*\|\s*(\d{3}[.\-\s]\d{3}[.\-\s]\d{4})?", re.I)
+DONYC_ADDR = re.compile(r"\|\s*(\d+[\w\-]*\s[^|]{2,40}?\b(?:st|street|ave|avenue|av|pl|place|blvd|bowery|broadway|rd|road|sq|square|way|ln|lane|dr)\b\.?[^|]{0,15}?)\s*\|(?:\s*([A-Za-z /&\.]+?)\s*\|)?(?:\s*(\d{3}[.\-\s]\d{3}[.\-\s]\d{4})\s*\|)?", re.I)
 SWEEP_OSM = {"bar", "pub", "nightclub", "theatre", "arts_centre", "music_venue", "events_venue", "community_centre", "biergarten"}
 SWEEP_SLA = re.compile(r"club|additional bar|theater|food & beverage", re.I)
 
