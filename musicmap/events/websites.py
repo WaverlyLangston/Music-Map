@@ -81,7 +81,7 @@ def run() -> dict:
     if len(S):
         m = S.set_index("venue_id")
         V["email"] = V["venue_id"].map(m["email"]).fillna(V["email"]) if "email" in m else V["email"]
-        V["socials"] = [(json.dumps({**json.loads(a or "{}"), **json.loads(b)}) if isinstance(b, str) else a)
+        V["socials"] = [(json.dumps({**json.loads(a if isinstance(a, str) else "{}"), **json.loads(b)}) if isinstance(b, str) else a)
                         for a, b in zip(V["socials"], V["venue_id"].map(m.get("socials", pd.Series(dtype=object))))]
         V.to_parquet(config.DATA / "venues.parquet", index=False)
     plat = pd.Series([p for ps in S.get("platforms", []) for p in (ps if isinstance(ps, (list, tuple)) else list(ps))]).value_counts().to_dict() if len(S) else {}

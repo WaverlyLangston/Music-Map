@@ -26,7 +26,7 @@ OSM_DIR = config.DATA / "osm"
 SANITY = [
     ("Astor Pl 6 train -> Webster Hall", 40.7300, -73.9910, "webster", (4, 10)),
     ("Delancey/Essex F -> Bowery Ballroom", 40.7186, -73.9877, "bowery ballroom", (4, 10)),
-    ("Tompkins Sq Park center -> Mercury Lounge", 40.7265, -73.9817, "mercury", (9, 17)),
+    ("Tompkins Sq Park center -> Mercury Lounge", 40.7265, -73.9817, "mercury", (5, 11)),  # ~550 m
     ("Union Sq -> Irving Plaza", 40.7359, -73.9906, "irving", (2, 7)),
     ("Grand St (Chrystie) -> Nublu", 40.7183, -73.9938, "nublu", (18, 30)),
 ]

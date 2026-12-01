@@ -58,7 +58,7 @@ def event_day(dt: datetime, time_known: bool) -> date:
 
 
 def time_from_text(t: str | None, day_dt: datetime | None) -> datetime | None:
-    if not t or day_dt is None:
+    if not isinstance(t, str) or not t or day_dt is None:
         return None
     try:
         tt = dtparse.parse(t.replace(".", ""), default=day_dt.replace(tzinfo=None))
@@ -214,6 +214,7 @@ def normalize(recs: list[dict]) -> pd.DataFrame:
     rows = []
     now = datetime.now(config.TZ)
     for e in recs:
+        e = {k: (None if isinstance(v, float) and v != v else v) for k, v in e.items()}
         title = (e.get("title") or "")
         if SKIP_TITLE.search(title):
             continue

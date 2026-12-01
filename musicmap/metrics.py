@@ -25,7 +25,7 @@ def run() -> dict:
     L += [f"# Data-quality metrics", f"_generated {now:%Y-%m-%d %H:%M} ET_", ""]
     cov = config.LEADS / "coverage.json"
     if cov.exists():
-        C = pd.read_json(cov).T
+        C = pd.DataFrame(json.loads(cov.read_text())).T
         L += ["## M1 · Lead coverage by source", "",
               "| source | events seen | lead rows | distinct venues | venues w/ pilot ZIP | robots-blocked | error |", "|---|---|---|---|---|---|---|"]
         for s, r in C.iterrows():
