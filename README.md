@@ -57,16 +57,18 @@ Settings → Pages → Source: **GitHub Actions**.
 
 | | |
 |---|---|
-| Venues (pilot ZCTAs) | **116** · BIN 115 · website 102 · phone 102 · email 33 · multi-room 4 |
+| Venues (pilot ZCTAs) | **115** · BIN 114 · website 104 · phone 98 (verified rule) · multi-room 4 |
 | Lead sources working | Songkick, Dice, DoNYC (listings + targeted venue pages), Oh My Rockness (targeted) |
 | Blocked / need keys | Eventbrite 405, Resident Advisor 403, Bandsintown 403, Ticketmaster (robots → Discovery API key) |
 | Matching | rules ∧ Splink agree on 544 pairs; Splink-only links now need name evidence (E2); 573 borderline → vetting / LLM queue |
-| Events (next 21 days) | **345** at 29 venues · 83 confirmed by ≥2 sources · starts 99% · ticket link 60% · cover 24% · doors 5% |
+| Events (next 21 days) | **345** at 29 venues · 83 confirmed by ≥2 sources · starts 98% · ticket link 60% · cover 28% · doors 9% · age 11% |
 | Artists | 486 · MusicBrainz-linked 26% |
 | Walking | r5py, 4.8 km/h, H3 res 9 (464 cells); 5/5 sanity routes in range; detour p50 1.24 |
 | Labeled accuracy | pending — vetting round 1 (150 rows) in the shared sheet |
 
-Full numbers: `docs/metrics.md` · venue health: `docs/health.md` · decisions: `EXPERIMENTS.md`.
+Full numbers: `docs/metrics.md` · rule-based quality checks: `docs/quality.md` (15 checks, previous-run column) ·
+venue health: `docs/health.md` · decisions: `EXPERIMENTS.md` (E7 = data-quality pass) ·
+sources by step: https://claude.ai/artifact/DKdV1W9EPgTrk65zThAhdK
 
 ### Known gaps
 - **Event coverage:** 87 of 116 venues have no upcoming events in the data. Most are bars/lounges whose sites publish
