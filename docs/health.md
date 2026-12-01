@@ -1,11 +1,10 @@
 # Venue health
-_checked 2026-12-01 10:11 ET_
+_checked 2026-12-01 10:13 ET_
 
 115 venues · 29 with upcoming events (14 days) · 100 flagged
 
 | venue | upcoming | flag | detail |
 |---|---|---|---|
-| Goodside Studios | 0 | dropped_to_zero,parser_failed | no events parsed (0 kept) |
 | Joe's Pub | 13 | parser_failed | no events page (0 kept) |
 | Irving Plaza | 10 | parser_failed | no events parsed (0 kept) |
 | Pianos | 8 | parser_failed | no events parsed (0 kept) |
@@ -105,3 +104,4 @@ _checked 2026-12-01 10:11 ET_
 | Old Flings | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | Saint Restaurant Bar & Speakeasy | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
 | AVA Galerie | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |
+| Goodside Studios | 0 | zero_upcoming,parser_failed | no events parsed (0 kept) |

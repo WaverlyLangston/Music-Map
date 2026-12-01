@@ -1,23 +1,23 @@
 # Data-quality checks
-_2026-12-01 10:11 ET · venues 115 · events 347 · artists 455_
+_2026-12-01 10:13 ET · venues 115 · events 347 · artists 455_
 
 | step | check | now | previous run |
 |---|---|---|---|
-| match | Venue phone with a non-NYC area code | 2 | 7 |
-| match | Review only: venue website on another name's domain (often a parent company) | 6 | 8 |
-| match | Venue website on a government / parks / directory host | 0 | 1 |
-| match | Venue name in ALL CAPS | 0 | 1 |
-| match | Two venues with the same name key | 0 | 2 |
+| match | Venue phone with a non-NYC area code | 2 | 2 |
+| match | Review only: venue website on another name's domain (often a parent company) | 6 | 6 |
+| match | Venue website on a government / parks / directory host | 0 | 0 |
+| match | Venue name in ALL CAPS | 0 | 0 |
+| match | Two venues with the same name key | 0 | 0 |
 | geocode | Venue without a BIN | 1 | 1 |
-| events | Event title still carries the venue name ('X @ Venue') | 0 | 7 |
-| events | Event starting 5-11 a.m. (likely an a.m./p.m. error) | 0 | 2 |
-| events | Event with no start time | 6 | 4 |
-| events | Same title at the same time at two venues | 0 | 2 |
+| events | Event title still carries the venue name ('X @ Venue') | 0 | 0 |
+| events | Event starting 5-11 a.m. (likely an a.m./p.m. error) | 0 | 0 |
+| events | Event with no start time | 6 | 6 |
+| events | Same title at the same time at two venues | 0 | 0 |
 | events | Price above $300 or min > max | 0 | 0 |
 | export | Event already over but still in the export window | 0 | 0 |
-| artists | Artist name that looks like an event title | 0 | 26 |
-| artists | Placeholder used as an artist (TBD, special guests...) | 0 | 3 |
-| artists | MusicBrainz link on a very short or event-like name | 1 | 5 |
+| artists | Artist name that looks like an event title | 0 | 0 |
+| artists | Placeholder used as an artist (TBD, special guests...) | 0 | 0 |
+| artists | MusicBrainz link on a very short or event-like name | 1 | 1 |
 
 Examples of open issues:
 

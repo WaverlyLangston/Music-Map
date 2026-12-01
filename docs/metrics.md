@@ -1,5 +1,5 @@
 # Data-quality metrics
-_generated 2026-12-01 10:11 ET_
+_generated 2026-12-01 10:13 ET_
 
 ## M1 · Lead coverage by source
 
@@ -43,12 +43,12 @@ _generated 2026-12-01 10:11 ET_
 | field | completeness |
 |---|---|
 | starts_at | 98% |
-| doors_at | 5% |
+| doors_at | 9% |
 | ends_at | 10% |
 | price_min | 28% |
-| is_free | 27% |
+| is_free | 28% |
 | ticket_url | 60% |
-| age_restriction | 7% |
+| age_restriction | 11% |
 | room_id | 3% |
 
 - venue-site parsers: 19/104 venues parsed · methods: {'jsonld': 11, 'tw_wordpress': 4, 'dice': 2, 'wp_featured_cards': 1, 'ticketweb': 1}
