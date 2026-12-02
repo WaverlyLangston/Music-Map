@@ -7,20 +7,19 @@
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2675,
- "observations": 2675,
- "runtime_s": 3856,
- "notes": "https://www.bcgn.org/: AttributeError: 'list' object has no attribute 'get'",
+ "records_fetched": 6,
+ "observations": 6,
+ "runtime_s": 35,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2676,
-  "sites_blocked": 300,
-  "site_errors": 1,
-  "sites_done_this_run": 2676
+  "candidates_total": 42241,
+  "candidates_shard": 2682,
+  "sites_blocked": 1,
+  "sites_done_this_run": 6
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:55:32+00:00",
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:28+00:00",
  "history": [
   {
    "run_id": "46798102702",
@@ -28,6 +27,13 @@
    "observations": 2675,
    "runtime_s": 3856,
    "finished_at": "2026-12-02T03:55:32+00:00"
+  },
+  {
+   "run_id": "46809106415",
+   "status": "done",
+   "observations": 6,
+   "runtime_s": 35,
+   "finished_at": "2026-12-02T04:21:28+00:00"
   }
  ]
 }
