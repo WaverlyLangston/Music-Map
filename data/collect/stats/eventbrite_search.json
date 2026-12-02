@@ -1,0 +1,34 @@
+{
+ "source": "eventbrite_search",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.eventbrite.com/d/ny--new-york/music--events/",
+ "method": "NYC music search pages (schema.org JSON-LD event list), paged until empty",
+ "robots": "allowed",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 8,
+ "notes": "ny--new-york p1: http_405; ny--brooklyn p1: http_405; ny--queens p1: http_405; ny--bronx p1: http_405; ny--staten-island p1: http_405",
+ "stats": {
+  "blocked_http_405": 5
+ },
+ "fetch": {
+  "fetched": 5,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787462985",
+ "finished_at": "2026-12-02T01:28:53+00:00",
+ "history": [
+  {
+   "run_id": "46787462985",
+   "status": "blocked",
+   "observations": 0,
+   "runtime_s": 8,
+   "finished_at": "2026-12-02T01:28:53+00:00"
+  }
+ ]
+}
