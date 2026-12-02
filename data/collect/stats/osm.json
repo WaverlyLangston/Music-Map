@@ -1,0 +1,32 @@
+{
+ "source": "osm",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://overpass-api.de/",
+ "method": "Overpass QL, NYC bbox split in 6 tiles",
+ "robots": "n/a",
+ "status": "partial",
+ "records_fetched": 8580,
+ "observations": 8580,
+ "runtime_s": 697,
+ "notes": "overpass overpass-api.de tile 00 -> -1; overpass overpass.kumi.systems tile 00 -> -1; overpass maps.mail.ru tile 00 -> 504; overpass overpass-api.de tile 01 -> -1; overpass overpass.kumi.systems tile 01 -> -1; overpass overpass-api.de tile 02 -> -1; overpass overpass.kumi.systems tile 02 -> -1; overpass maps.mail.ru tile 02 -> 504; overpass overpass-api.de tile 10 -> -1; overpass overpass.kumi.systems tile 10 -> -1; overpass overpass-api.de tile 11 -> -1; overpass overpass.kumi.systems tile 11 -> -1; overpass overpass-api.de tile 12 -> -1; overpass overpass.kumi.systems tile 12 -> -1",
+ "stats": {},
+ "fetch": {
+  "fetched": 6,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 12
+ },
+ "run_id": "46784721596",
+ "finished_at": "2026-12-02T01:20:11+00:00",
+ "history": [
+  {
+   "run_id": "46784721596",
+   "status": "partial",
+   "observations": 8580,
+   "runtime_s": 697,
+   "finished_at": "2026-12-02T01:20:11+00:00"
+  }
+ ]
+}
