@@ -25,6 +25,15 @@ OVERTURE_KEEP = re.compile(
     r"recording|rehearsal|studio)", re.I)
 
 
+def _lst(x):
+    if x is None or isinstance(x, (str, float, int, dict)):
+        return []
+    try:
+        return [v for v in list(x) if v is not None]
+    except TypeError:
+        return []
+
+
 @source("overture", "open_data", url="https://docs.overturemaps.org/guides/places/",
         method="overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories", group="B")
 def overture(ctx: Ctx):
@@ -57,11 +66,10 @@ def overture(ctx: Ctx):
         tx = r.taxonomy if isinstance(r.taxonomy, dict) else {}
         cats = [c for c in [r.cat_primary, r.basic_category, tx.get("primary")] if isinstance(c, str)]
         cats = list(dict.fromkeys(cats))
-        alt = list(r.cat_alt) if r.cat_alt is not None and not isinstance(r.cat_alt, float) else []
+        alt = [str(a) for a in _lst(r.cat_alt)]
         for k in ("alternates", "alternate", "hierarchy"):
             v = tx.get(k)
-            if v is not None and not isinstance(v, (str, float)):
-                alt += [str(x) for x in list(v) if x is not None and str(x) not in cats]
+            alt += [str(x) for x in _lst(v) if str(x) not in cats]
         alt = list(dict.fromkeys(alt))
         txt = " ".join(cats + [str(a) for a in alt])
         if not OVERTURE_KEEP.search(txt):
@@ -69,13 +77,8 @@ def overture(ctx: Ctx):
         z, boro = zl(r.lat, r.lon)
         if not boro:
             continue  # outside NYC (bbox includes NJ / Nassau)
-        ad = (list(r.addresses) or [None])[0] if r.addresses is not None and not isinstance(r.addresses, float) else None
-        ad = ad or {}
-        socials = list(r.socials) if r.socials is not None and not isinstance(r.socials, float) else []
-        webs = list(r.websites) if r.websites is not None and not isinstance(r.websites, float) else []
-        phones = list(r.phones) if r.phones is not None and not isinstance(r.phones, float) else []
-        emails = list(r.emails) if r.emails is not None and not isinstance(r.emails, float) else []
-        srcs = list(r.sources) if r.sources is not None and not isinstance(r.sources, float) else []
+        ad = (_lst(r.addresses) or [{}])[0] or {}
+        socials, webs, phones, emails, srcs = (_lst(r.socials), _lst(r.websites), _lst(r.phones), _lst(r.emails), _lst(r.sources))
         alt_names = []
         na = r.names_all if isinstance(r.names_all, dict) else {}
         for k in ("common", "rules"):

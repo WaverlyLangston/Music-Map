@@ -300,3 +300,179 @@ def dice(ctx: Ctx):
         if len(ctx.rows) >= 25 or ctx.stats["records"] % 200 == 0:
             ctx.flush()
     ctx.stats["nyc_venues_kept"] = kept
+
+
+# ---------------------------------------------------------------- DoNYC --
+DONYC = "https://donyc.com"
+
+
+def _donyc_cards(soup, page_url):
+    out = []
+    for c in soup.select(".standard-card[data-card-kind=event]"):
+        a = c.select_one("a.card-link")
+        dp = c.select_one(".details p.date")
+        if not a:
+            continue
+        ps = [x.get_text(" ", strip=True) for x in c.select(".details p")
+              if "date" not in (x.get("class") or []) and "enrichment" not in (x.get("class") or [])]
+        enr = c.select_one(".details p.enrichment")
+        enr = enr.get_text(" ", strip=True) if enr else ""
+        parts = [x.strip() for x in re.split(r"\s*(?:•|â¢|â\x80¢)\s*", enr) if x.strip()]
+        m = re.search(r"/events/(\d{4})/(\d{1,2})/(\d{1,2})/", a["href"])
+        out.append({"title": c.select_one("h3").get_text(" ", strip=True) if c.select_one("h3") else None,
+                    "date": f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else None,
+                    "when": dp.get_text(" ", strip=True) if dp else None,
+                    "venue": ps[-1] if ps else None, "hood": parts[1] if len(parts) > 1 else None,
+                    "genres": parts[2:], "kind": parts[0] if parts else None, "url": urljoin(page_url, a["href"])})
+    return out
+
+
+def _donyc_venue_page(ctx: Ctx, url: str) -> dict:
+    p = ctx.get(url, max_age_h=24 * 7)
+    if not p.ok:
+        return {"page_status": p.status}
+    soup = BeautifulSoup(p.body, "lxml")
+    out = {"page_status": p.status}
+    h1 = soup.find("h1")
+    out["name"] = h1.get_text(" ", strip=True) if h1 else None
+    maps = soup.find("a", href=re.compile(r"maps\.google\.com/\?q="))
+    if maps:
+        from urllib.parse import unquote
+        out["address_raw"] = unquote(maps["href"].split("q=", 1)[1]).replace("+", " ")
+    txt = soup.get_text(" | ", strip=True)
+    m = re.search(r"(\(?\d{3}\)?[.\-\s]\d{3}[.\-\s]\d{4})", txt)
+    out["phone"] = m.group(1) if m else None
+    m = re.search(r"Capacity\s*-\s*([\d,]+)", txt)
+    out["capacity"] = m.group(1).replace(",", "") if m else None
+    m = re.search(r"\|\s*(\d+)\s+upcoming\s*\|", txt)
+    out["upcoming"] = int(m.group(1)) if m else None
+    ext = [a["href"] for a in soup.find_all("a", href=True) if a["href"].startswith("http")
+           and not re.search(r"(donyc\.com|dostuff|domorestuff|maps\.google|nivassoc|do\d{3}\.com|dolosangeles|dosavannah|//(www\.)?do[a-z0-9]{2,12}\.com|apple\.com|google\.com/store|play\.google)", a["href"])]
+    out["socials"] = [u for u in ext if schema.SOCIAL_RX.search(u) and not re.search(r"donewyorkcity|doNYC", u, re.I)]
+    webs = [u for u in ext if not schema.SOCIAL_RX.search(u) and not ticketing_of(u)]
+    out["website"] = webs[0] if webs else None
+    out["ticketing"] = [t for t in (ticketing_of(u) for u in ext) if t]
+    out["niva"] = "Live Independent" in txt
+    out["cards"] = _donyc_cards(soup, url)
+    m = re.search(r"\|\s*About\s*\|\s*About\s*\|\s*([^|]{20,})", txt)
+    out["about"] = m.group(1) if m else None
+    return out
+
+
+@source("donyc", "listing", url="https://donyc.com/venues",
+        method="venue directory (/venues?page=N) + daily music listings + each /venues/<slug> page", group="C")
+def donyc(ctx: Ctx):
+    if not _robots(ctx, f"{DONYC}/venues"):
+        return
+    venues = ctx.ckpt.get("venues") or {}
+    if not ctx.ckpt.get("dir_done"):
+        page = int(ctx.ckpt.get("dir_page", 1))
+        while page < 400 and not ctx.out_of_time():
+            u = f"{DONYC}/venues" + (f"?page={page}" if page > 1 else "")
+            p = ctx.get(u, max_age_h=24)
+            if not p.ok:
+                ctx.notes.append(f"directory page {page} -> {p.status}"); break
+            soup = BeautifulSoup(p.body, "lxml")
+            n_new = 0
+            for a in soup.select("a.card-link[href*='/venues/'], a[href^='/venues/'], a[href^='../venues/']"):
+                href = urljoin(u, a["href"]).split("?")[0]
+                if not re.search(r"/venues/[^/]+$", href):
+                    continue
+                label = a.get_text(" | ", strip=True)
+                if href not in venues:
+                    venues[href] = {"label": label, "from": "directory"}; n_new += 1
+            page += 1
+            ctx.ckpt.set("dir_page", page)
+            if not soup.find("a", string=re.compile(r"^\s*Next\s*$")) or n_new == 0:
+                break
+        ctx.ckpt.set("dir_done", True); ctx.ckpt.set("venues", venues); ctx.ckpt.save()
+        ctx.stats["directory_pages"] = page - 1
+    # daily music listings: event evidence + venues not in the directory
+    ev_by_venue = ctx.ckpt.get("ev_by_venue") or {}
+    if not ctx.ckpt.get("days_done"):
+        d0 = date.today()
+        i = int(ctx.ckpt.get("day_i", 0))
+        empty_streak = 0
+        while i < 180 and not ctx.out_of_time():
+            d = d0 + timedelta(days=i)
+            n_day = 0
+            for pg in range(1, 30):
+                u = f"{DONYC}/events/music/{d.year}/{d.month}/{d.day}" + (f"?page={pg}" if pg > 1 else "")
+                p = ctx.get(u, max_age_h=20)
+                if not p.ok:
+                    break
+                cards = _donyc_cards(BeautifulSoup(p.body, "lxml"), u)
+                if not cards:
+                    break
+                n_day += len(cards)
+                for c in cards:
+                    if not c["venue"]:
+                        continue
+                    e = ev_by_venue.setdefault(c["venue"], {"n": 0, "dates": [], "titles": [], "hood": c["hood"], "genres": []})
+                    e["n"] += 1
+                    if c["date"]:
+                        ds = sorted(set(e["dates"] + [c["date"]]))
+                        e["dates"] = [ds[0], ds[-1]] if len(ds) > 1 else ds
+                    if len(e["titles"]) < 3:
+                        e["titles"].append([c["title"], c["url"]])
+                    e["genres"] = sorted(set(e["genres"]) | set(c["genres"]))[:8]
+            ctx.stats["records"] = ctx.stats.get("records", 0) + n_day
+            empty_streak = empty_streak + 1 if n_day == 0 else 0
+            i += 1
+            ctx.ckpt.set("day_i", i); ctx.ckpt.set("ev_by_venue", ev_by_venue)
+            if i % 7 == 0:
+                ctx.ckpt.save()
+            if empty_streak >= 5:
+                break
+        ctx.stats["days_scanned"] = i
+        if not ctx.out_of_time():
+            ctx.ckpt.set("days_done", True)
+        ctx.ckpt.save()
+    # venues seen only in listings -> guess slug (DoNYC slugs = slugified names)
+    known_names = {}
+    for href, v in venues.items():
+        known_names[(v.get("label") or "").split(" | ")[0].strip().lower()] = href
+    for vn in ev_by_venue:
+        if vn.lower() not in known_names:
+            slug = re.sub(r"[^a-z0-9]+", "-", vn.lower().replace("'", "-").replace("’", "-").replace("&", "and")).strip("-")
+            href = f"{DONYC}/venues/{slug}"
+            venues.setdefault(href, {"label": vn, "from": "listing_slug_guess"})
+            known_names[vn.lower()] = href
+    ctx.ckpt.set("venues", venues)
+    name_of = {href: (v.get("label") or "").split(" | ")[0].strip() for href, v in venues.items()}
+    ev_lookup = {vn.lower(): e for vn, e in ev_by_venue.items()}
+    for href in sorted(venues):
+        if ctx.ckpt.done(href):
+            continue
+        if ctx.out_of_time():
+            return
+        det = _donyc_venue_page(ctx, href)
+        nm = det.get("name") or name_of[href]
+        if det.get("page_status") != 200 and venues[href]["from"] == "listing_slug_guess":
+            nm = name_of[href]
+        e = ev_lookup.get(nm.lower()) or ev_lookup.get(name_of[href].lower()) or {}
+        cards = det.get("cards") or []
+        titles = [[c["title"], c["url"]] for c in cards[:3]] or e.get("titles", [])
+        dates = sorted([c["date"] for c in cards if c.get("date")] + e.get("dates", []))
+        label_parts = (venues[href].get("label") or "").split(" | ")
+        about = det.get("about") or ""
+        ctx.add(source_record_id=href.rsplit("/", 1)[-1], source_url=href if det.get("page_status") == 200 else None,
+                name=nm, address_raw=det.get("address_raw") or (label_parts[1] if len(label_parts) > 1 else None),
+                street=(det.get("address_raw") or "").split(",")[0] or (label_parts[1] if len(label_parts) > 1 else None),
+                city="New York" if not det.get("address_raw") else None, zip=schema.zip5(det.get("address_raw")),
+                phone=det.get("phone"), website=det.get("website"), socials=det.get("socials"),
+                capacity=det.get("capacity"), calendar_url=href if det.get("page_status") == 200 else None,
+                ticketing=det.get("ticketing"), category_raw="donyc venue" + (f" ({venues[href]['from']})"),
+                music_evidence=[{"kind": "listed_event", "excerpt": schema.clip(t), "url": u} for t, u in titles if t] +
+                               ([{"kind": "listing_genres", "excerpt": ", ".join(e.get("genres", [])), "url": None}] if e.get("genres") else []) +
+                               schema.music_evidence(about, href, kind="venue_about", max_items=1),
+                exclusion_signals=sorted(set(schema.exclusion_signals(" ".join(t for t, _ in titles if t) + " " + about))),
+                dj_evidence=schema.dj_evidence(" ".join(t for t, _ in titles if t) + " " + about),
+                last_event_seen=dates[-1] if dates else None,
+                neighborhood=(label_parts[2] if len(label_parts) > 2 else None) or e.get("hood"),
+                music_events_in_listings=e.get("n"), upcoming_on_venue_page=det.get("upcoming"),
+                niva_live_independent=det.get("niva") or None, page_status=det.get("page_status"),
+                about_excerpt=schema.clip(about))
+        ctx.ckpt.mark(href)
+        if len(ctx.rows) >= 50:
+            ctx.flush()
