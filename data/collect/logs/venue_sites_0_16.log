@@ -9,20 +9,18 @@
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2603,
- "observations": 2603,
- "runtime_s": 3918,
- "notes": "https://www.spence-chapin.org/: ValueError: 'sc%20name=Facebook' does not appear to be an IPv4 or IPv6 address",
+ "records_fetched": 10,
+ "observations": 10,
+ "runtime_s": 43,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2604,
-  "sites_blocked": 275,
-  "site_errors": 1,
-  "sites_done_this_run": 2604
+  "candidates_total": 42241,
+  "candidates_shard": 2614,
+  "sites_done_this_run": 10
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:56:42+00:00"
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:34+00:00"
 }
------ venue_sites@0/16 done in 3918s
-[commit] collect: venue_sites@0/16 (run 46798102702)
+----- venue_sites@0/16 done in 43s
+[commit] collect: venue_sites@0/16 (run 46809106415)
