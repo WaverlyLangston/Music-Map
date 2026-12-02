@@ -1,0 +1,32 @@
+{
+ "source": "venue_sites",
+ "shard": "9of16",
+ "source_type": "venue_site",
+ "group": "D",
+ "url": "(websites found in A\u2013C)",
+ "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 2629,
+ "observations": 2629,
+ "runtime_s": 3581,
+ "notes": "",
+ "stats": {
+  "candidates_total": 42097,
+  "candidates_shard": 2629,
+  "sites_blocked": 307,
+  "sites_done_this_run": 2629
+ },
+ "fetch": {},
+ "run_id": "46798102702",
+ "finished_at": "2026-12-02T03:50:57+00:00",
+ "history": [
+  {
+   "run_id": "46798102702",
+   "status": "done",
+   "observations": 2629,
+   "runtime_s": 3581,
+   "finished_at": "2026-12-02T03:50:57+00:00"
+  }
+ ]
+}
