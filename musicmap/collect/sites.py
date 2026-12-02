@@ -225,42 +225,48 @@ def venue_sites(ctx: Ctx, threads: int = 8):
     lock = threading.Lock()
     done_n = 0
     t_flush = time.time()
-    with ThreadPoolExecutor(max_workers=threads) as ex:
-        futs = {}
-        it = iter(todo)
+    from concurrent.futures import TimeoutError as FTimeout
+    ex = ThreadPoolExecutor(max_workers=threads)
+    futs = {}
+    it = iter(todo)
 
-        def submit_next():
-            try:
-                c = next(it)
-            except StopIteration:
-                return False
-            futs[ex.submit(analyze_site, c["root"])] = c
-            return True
+    def submit_next():
+        try:
+            c = next(it)
+        except StopIteration:
+            return False
+        futs[ex.submit(analyze_site, c["root"])] = c
+        return True
 
-        for _ in range(threads * 2):
-            if not submit_next():
-                break
-        while futs:
-            for fu in as_completed(list(futs)):
-                c = futs.pop(fu)
-                try:
-                    a = fu.result()
-                    with lock:
-                        _row(ctx, c, a)
-                        ctx.stats["records"] = ctx.stats.get("records", 0) + 1
-                        if a.get("blocked"):
-                            ctx.stats["sites_blocked"] = ctx.stats.get("sites_blocked", 0) + 1
-                except Exception as e:  # one bad site must not stop the shard
-                    ctx.stats["site_errors"] = ctx.stats.get("site_errors", 0) + 1
-                    if ctx.stats["site_errors"] <= 5:
-                        ctx.notes.append(f"{c['root']}: {type(e).__name__}: {str(e)[:120]}")
-                ctx.ckpt.mark(c["host"])
-                done_n += 1
-                if time.time() - t_flush > 300:
-                    ctx.flush(); t_flush = time.time()
-                if not ctx.out_of_time():
-                    submit_next()
-                break
+    for _ in range(threads * 2):
+        if not submit_next():
+            break
+    while futs:
+        try:
+            fu = next(as_completed(list(futs), timeout=max(30, ctx.time_left())))
+        except FTimeout:
+            ctx.notes.append(f"deadline: abandoned {len(futs)} in-flight sites (slow hosts)")
+            ctx.status = "partial"
+            break
+        c = futs.pop(fu)
+        try:
+            a = fu.result()
+            with lock:
+                _row(ctx, c, a)
+                ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+                if a.get("blocked"):
+                    ctx.stats["sites_blocked"] = ctx.stats.get("sites_blocked", 0) + 1
+        except Exception as e:  # one bad site must not stop the shard
+            ctx.stats["site_errors"] = ctx.stats.get("site_errors", 0) + 1
+            if ctx.stats["site_errors"] <= 5:
+                ctx.notes.append(f"{c['root']}: {type(e).__name__}: {str(e)[:120]}")
+        ctx.ckpt.mark(c["host"])
+        done_n += 1
+        if time.time() - t_flush > 300:
+            ctx.flush(); t_flush = time.time()
+        if not ctx.out_of_time():
+            submit_next()
+    ex.shutdown(wait=False, cancel_futures=True)
     ctx.stats["sites_done_this_run"] = done_n
     if len(todo) > done_n:
         ctx.status = "partial"
