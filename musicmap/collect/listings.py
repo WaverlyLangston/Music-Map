@@ -756,3 +756,142 @@ def eventbrite_search(ctx: Ctx):
                         event={"title": ev.get("title"), "date": ev.get("start"), "url": ev.get("event_url"), "ticket_url": ev.get("event_url")})
             ctx.stats["pages"] = ctx.stats.get("pages", 0) + 1
     _emit(ctx, agg)
+
+
+# ---------------------------------------------------------------- ny.com venue directories --
+@source("nycom", "directory", url="https://ny.com/music/", method="ny.com classical / popular / jazz venue directory pages", group="C")
+def nycom(ctx: Ctx):
+    for u in ("https://ny.com/music/classical", "https://ny.com/clubs/pop/", "https://ny.com/clubs/jazz"):
+        p = ctx.get(u, raise_blocked=False)
+        if not p.ok:
+            ctx.notes.append(f"{u} -> {p.status}"); continue
+        soup = BeautifulSoup(p.body, "lxml")
+        body = soup.find("div", class_="col-md-8") or soup.body
+        for el in body(["script", "style"]):
+            el.decompose()
+        for a in body.find_all("a", href=True):
+            name = a.get_text(" ", strip=True)
+            href = a["href"]
+            if not name or len(name) < 3 or "ny.com" in href or not href.startswith("http") or re.search(r"amazon|mediabridge", href):
+                continue
+            a.replace_with(f"\n§§{name}§§{href}§§")
+        txt = body.get_text(" ", strip=False)
+        for blk in txt.split("\n§§")[1:]:
+            parts = blk.split("§§")
+            if len(parts) < 3:
+                continue
+            name, href, rest = parts[0], parts[1], re.sub(r"\s+", " ", parts[2]).strip()
+            ph = re.search(r"\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", rest)
+            addr = re.match(r"([^.()]{4,90}?)(?:[,.]?\s*\(?\d{3}\)?[\s.\-]\d{3}|\.)", rest)
+            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+            ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=u, name=name, website=href,
+                    address_raw=addr.group(1).strip(" ,") if addr else None, street=addr.group(1).split(",")[0].strip() if addr else None,
+                    city="New York", phone=ph.group(0) if ph else None, borough=next((b for b in ("Brooklyn", "Queens", "Bronx", "Staten Island") if b in rest[:120]), None),
+                    category_raw=f"ny.com directory: {u.rstrip('/').rsplit('/', 1)[-1]}",
+                    music_evidence=[{"kind": "directory", "excerpt": schema.clip(f"{name}: {rest}"), "url": u}],
+                    exclusion_signals=schema.exclusion_signals(rest[:300]))
+
+
+# ---------------------------------------------------------------- DoDIY (NY) --
+NYC_PLACES = re.compile(r"^(new york|nyc|manhattan|brooklyn|queens|bronx|the bronx|staten island|ridgewood|astoria|bushwick|"
+                        r"williamsburg|greenpoint|long island city|jackson heights|flushing|harlem)\b", re.I)
+
+
+@source("dodiy", "directory", url="https://dodiy.org/usa/ny",
+        method="DoDIY New York page: entries under NYC city headings (names + city only; personal contacts not stored)", group="C")
+def dodiy(ctx: Ctx):
+    p = ctx.get("https://dodiy.org/usa/ny")
+    soup = BeautifulSoup(p.body, "lxml")
+    for el in soup(["script", "style", "nav"]):
+        el.decompose()
+    city = None
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "h5", "b", "strong", "p", "div"]):
+        if el.find(["h1", "h2", "h3", "h4", "p", "div"]):
+            continue
+        t = el.get_text(" ", strip=True)
+        if not t:
+            continue
+        if el.name in ("h1", "h2", "h3") and len(t) < 40:
+            city = t
+            continue
+        if el.name in ("h4", "h5", "b", "strong") and 2 < len(t) < 90:
+            if not city or not NYC_PLACES.search(city):
+                continue
+            nxt = el.find_next(string=True)
+            desc = ""
+            sib = el.find_next(["p", "div"])
+            if sib:
+                desc = sib.get_text(" ", strip=True)
+            desc = re.sub(r"\S+\s*\[at\]\s*\S+\s*\[dot\]\s*\w+|\S+@\S+", "[contact withheld]", desc)
+            private = bool(re.search(r"(dm for (the )?address|ask a punk|house show|my (apartment|house|basement)|living room)", desc, re.I))
+            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+            ctx.add(source_record_id=f"{city}|{t}"[:120], source_url="https://dodiy.org/usa/ny", name=t, city=city,
+                    category_raw="DIY venue/booker listing (DoDIY)", status_raw=(re.search(r"Last Updated ([^<]{6,20}\d{4})", desc).group(1) if re.search(r"Last Updated ([^<]{6,20}\d{4})", desc) else None),
+                    music_evidence=[{"kind": "diy_directory", "excerpt": schema.clip(desc) or "DoDIY listing", "url": "https://dodiy.org/usa/ny"}],
+                    exclusion_signals=schema.exclusion_signals(desc), private_or_dm_address=private or None,
+                    socials=socials_in(str(sib)) if sib else None)
+
+
+# ---------------------------------------------------------------- DoNYC venue sitemap --
+@source("donyc_sitemap", "listing", url="https://donyc.com/sitemaps/venues-1.xml",
+        method="every /venues/<slug> URL in DoNYC's venue sitemap not already covered by the directory pass", group="C")
+def donyc_sitemap(ctx: Ctx):
+    from .util import Checkpoint
+    done_dir = set(Checkpoint("donyc").d.get("done_keys", []))
+    idx = ctx.get("https://donyc.com/sitemaps.xml")
+    maps = [u for u in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", idx.body) if "venues" in u]
+    urls = []
+    for m in maps:
+        p = ctx.get(m)
+        urls += re.findall(r"<loc>\s*(https://donyc\.com/venues/[^<\s]+)\s*</loc>", p.body if p.ok else "")
+    urls = sorted(set(urls) - done_dir)
+    ctx.stats["sitemap_venues_new"] = len(urls)
+    for u in urls:
+        if ctx.ckpt.done(u):
+            continue
+        if ctx.out_of_time():
+            return
+        det = _donyc_venue_page(ctx, u)
+        ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+        if det.get("page_status") != 200:
+            ctx.ckpt.mark(u); continue
+        cards = det.get("cards") or []
+        about = det.get("about") or ""
+        titles = [[c["title"], c["url"]] for c in cards[:3]]
+        dates = sorted(c["date"] for c in cards if c.get("date"))
+        ctx.add(source_record_id=u.rsplit("/", 1)[-1], source_url=u, name=det.get("name"), address_raw=det.get("address_raw"),
+                street=(det.get("address_raw") or "").split(",")[0] or None, zip=schema.zip5(det.get("address_raw")),
+                phone=det.get("phone"), website=det.get("website"), socials=det.get("socials"), capacity=det.get("capacity"),
+                calendar_url=u, ticketing=det.get("ticketing"), category_raw="donyc venue (sitemap)",
+                music_evidence=[{"kind": "listed_event", "excerpt": schema.clip(t), "url": e} for t, e in titles if t] +
+                               schema.music_evidence(about, u, kind="venue_about", max_items=1),
+                exclusion_signals=sorted(set(schema.exclusion_signals(" ".join(t for t, _ in titles if t) + " " + about))),
+                dj_evidence=schema.dj_evidence(" ".join(t for t, _ in titles if t) + " " + about),
+                last_event_seen=dates[-1] if dates else None, upcoming_on_venue_page=det.get("upcoming"),
+                niva_live_independent=det.get("niva") or None, about_excerpt=schema.clip(about))
+        ctx.ckpt.mark(u)
+        if len(ctx.rows) >= 50:
+            ctx.flush()
+
+
+# ---------------------------------------------------------------- Dice browse category pages --
+@source("dice_browse", "listing", url="https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig",
+        method="Dice NYC browse category pages (gig / dj / party) __NEXT_DATA__ events -> venues", group="C")
+def dice_browse(ctx: Ctx):
+    from ..sources.leads import nextjs_events
+    base = "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59"
+    agg = VenueAgg()
+    for cat in ("music/gig", "music/dj", "music/party", "music", "culture/social"):
+        u = f"{base}/{cat}"
+        p = ctx.get(u, raise_blocked=False)
+        nd = next_data(p.body) if p.ok else None
+        if not nd:
+            ctx.notes.append(f"{cat} -> {p.status}"); continue
+        for e in nextjs_events(nd, u):
+            a = e.get("venue_address") or {}
+            key = e.get("venue_url") or (e.get("venue_name") or "").lower()
+            agg.see(key, name=e.get("venue_name"), source_url=e.get("venue_url") or u, address_raw=a.get("full"),
+                    street=(a.get("full") or "").split(",")[0] or None, zip=a.get("postal_code"), lat=a.get("lat"), lon=a.get("lon"),
+                    category_raw=f"dice browse ({cat}) event venue", dj_evidence=schema.dj_evidence(f"dj {e.get('title')}") if "dj" in cat else None,
+                    event={"title": e.get("title"), "date": e.get("start"), "url": e.get("event_url"), "ticket_url": e.get("event_url")})
+    _emit(ctx, agg)
