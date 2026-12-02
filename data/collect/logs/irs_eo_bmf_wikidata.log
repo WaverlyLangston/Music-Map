@@ -1,0 +1,65 @@
+
+===== irs_eo_bmf =====
+{
+ "source": "irs_eo_bmf",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://www.irs.gov/pub/irs-soi/eo_ny.csv",
+ "method": "IRS Exempt Organizations BMF (NY file), NYC ZIPs, NTEE A2x/A5x/A6x",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 125622,
+ "observations": 4261,
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:20+00:00"
+}
+----- irs_eo_bmf done in 1s
+[commit] collect: irs_eo_bmf (run 46786060425)
+
+===== wikidata =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 217, in wikidata
+    rows += _sparql(ctx, WD_ITEMS % vals)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 205, in _sparql
+    raise RuntimeError(f"wikidata -> {p.status}: {p.body[:200]}")
+RuntimeError: wikidata -> 504: upstream request timeout
+{
+ "source": "wikidata",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://query.wikidata.org/sparql",
+ "method": "SPARQL: subclasses of music venue/nightclub/concert hall/opera/bar/theatre/event venue/PAC; items within 32 km of NYC; kept if inside NYC ZCTAs",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 68,
+ "notes": "RuntimeError: wikidata -> 504: upstream request timeout",
+ "stats": {
+  "classes": 541
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:19:30+00:00"
+}
+----- wikidata done in 68s
+[commit] collect: wikidata (run 46786060425)
