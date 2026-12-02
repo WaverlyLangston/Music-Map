@@ -1,53 +1,5 @@
 
 ===== venue_sites@8/16 =====
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/sites.py:105: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(p.body, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/sites.py:135: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  s = BeautifulSoup(html, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/events/parsers.py:176: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(html, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/common.py:153: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(html, "lxml")
 {
  "source": "venue_sites",
  "shard": "8of16",
@@ -57,20 +9,19 @@ If you want or need to use an HTML parser on this document, you can make this wa
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2675,
- "observations": 2675,
- "runtime_s": 3856,
- "notes": "https://www.bcgn.org/: AttributeError: 'list' object has no attribute 'get'",
+ "records_fetched": 6,
+ "observations": 6,
+ "runtime_s": 35,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2676,
-  "sites_blocked": 300,
-  "site_errors": 1,
-  "sites_done_this_run": 2676
+  "candidates_total": 42241,
+  "candidates_shard": 2682,
+  "sites_blocked": 1,
+  "sites_done_this_run": 6
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:55:32+00:00"
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:28+00:00"
 }
------ venue_sites@8/16 done in 3857s
-[commit] collect: venue_sites@8/16 (run 46798102702)
+----- venue_sites@8/16 done in 35s
+[commit] collect: venue_sites@8/16 (run 46809106415)
