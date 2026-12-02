@@ -476,3 +476,251 @@ def donyc(ctx: Ctx):
         ctx.ckpt.mark(href)
         if len(ctx.rows) >= 50:
             ctx.flush()
+
+
+# ---------------------------------------------------------------- re-probes of blocked / JS-only sources --
+REPROBES = {
+    "eventbrite": ("https://www.eventbrite.com/d/ny--new-york/music--events/", "listing"),
+    "resident_advisor": ("https://ra.co/events/us/newyork", "listing"),
+    "bandsintown": ("https://www.bandsintown.com/c/new-york-ny", "listing"),
+    "ohmyrockness_shows_api": ("https://www.ohmyrockness.com/api/shows.json", "listing"),
+    "niva_directory": ("https://portal.nivassoc.org/directory/FindStartsWith?term=B", "directory"),
+    "seetickets": ("https://www.seetickets.us/", "listing"),
+    "axs": ("https://www.axs.com/venues", "listing"),
+    "shotgun": ("https://shotgun.live/en/cities/new-york", "listing"),
+    "tixr": ("https://www.tixr.com/", "listing"),
+    "eventworld": ("https://www.eventworld.com/new-york/concerts/folk", "listing"),
+    "mood_musicofourdesire": ("https://events.musicofourdesire.com/events/New-York-City/genre/experimental", "listing"),
+    "nycgovparks_events": ("https://www.nycgovparks.org/events/music", "gov"),
+    "brooklynvegan_tags": ("https://www.brooklynvegan.com/tag/nyc-shows/", "listing"),
+    "bklynlibrary_calendar": ("https://www.bklynlibrary.org/calendar", "gov"),
+    "nyc_cecm_pages": ("https://www.nyc.gov/site/cecm/permitting/permitted-events.page", "gov"),
+    "night_after_night": ("https://nightafternight.substack.com/p/the-night-after-night-watch", "listing"),
+    "bushwickdaily_events": ("https://bushwickdaily.com/wp-json/tribe/events/v1/venues?per_page=50", "listing"),
+    "hothousejazz": ("https://www.hothousejazz.com/venue", "listing"),
+    "wikidata_sparql": ("https://query.wikidata.org/sparql?query=SELECT%20%3Fx%20WHERE%20%7B%7D", "reference"),
+    "overpass_api": ("https://overpass-api.de/api/interpreter", "open_data"),
+    "musicbrainz_api": ("https://musicbrainz.org/ws/2/place?query=area:Brooklyn&fmt=json", "reference"),
+    "wbgo_calendar": ("https://www.wbgo.org/jazz-calendar", "listing"),
+    "nypl_events": ("https://www.nypl.org/events/calendar?keyword=concert", "gov"),
+    "ticketweb_venues": ("https://www.ticketweb.com/venue/", "listing"),
+    "universe_explore": ("https://www.universe.com/explore/new-york-ny", "listing"),
+}
+JS_ONLY = {"hothousejazz", "wbgo_calendar", "nypl_events", "universe_explore"}
+
+
+def _make_probe(name, url, stype):
+    def fn(ctx: Ctx):
+        ctx.url = url
+        f = ctx.fetcher(persist=False)
+        if not f.allowed(url):
+            ctx.robots = "disallowed"; ctx.status = "blocked"; ctx.notes.append("robots.txt disallows"); return
+        ctx.robots = "allowed"
+        p = f.get(url)
+        from .util import is_blocked
+        b = is_blocked(p)
+        if b:
+            ctx.status = "blocked"; ctx.notes.append(f"re-probe {datetime_now()}: {b}"); return
+        if name in JS_ONLY:
+            ctx.status = "empty"; ctx.notes.append(f"re-probe: HTTP {p.status} but listings are JavaScript-rendered / no parseable records"); return
+        if p.status == 404:
+            ctx.status = "empty"; ctx.notes.append("re-probe: 404 (route not available)"); return
+        ctx.status = "skipped"; ctx.notes.append(f"re-probe: HTTP {p.status}; reachable but no collector (no venue records on page)")
+    fn.__name__ = f"probe_{name}"
+    source(name, stype, url=url, method="re-probe only (status recorded; no collection)", group="C" if stype in ("listing", "directory") else ("A" if stype == "gov" else "B"))(fn)
+
+
+def datetime_now():
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+for _n, (_u, _t) in REPROBES.items():
+    _make_probe(_n, _u, _t)
+
+
+# ---------------------------------------------------------------- NYC Jazz Record club directory (PDF) --
+@source("nycjazzrecord", "directory", url="https://nycjazzrecord.com/",
+        method="current issue 'Club Directory' PDF (linked from homepage), parsed with pypdf", group="C")
+def nycjazzrecord(ctx: Ctx):
+    from io import BytesIO
+    from pypdf import PdfReader
+    from .util import download
+    home = ctx.get("https://nycjazzrecord.com/", persist=False)
+    soup = BeautifulSoup(home.body, "lxml")
+    links = [(a.get_text(" ", strip=True), urljoin(home.url, a["href"])) for a in soup.find_all("a", href=True)]
+    pdfs = [u for t, u in links if re.search(r"club directory", t, re.I) and u.lower().endswith(".pdf")]
+    if not pdfs:
+        ctx.status = "empty"; ctx.notes.append("no Club Directory link on homepage"); return
+    tmp = schema.config.DATA / "collect_tmp" / "nycjr_directory.pdf"
+    download(ctx, pdfs[0], tmp)
+    txt = "\n".join((pg.extract_text() or "") for pg in PdfReader(str(tmp)).pages)
+    txt = re.sub(r"[ \t]+", " ", txt)
+    entries = re.split(r"\n?\s*[•●]\s*", txt)
+    for e in entries:
+        e = e.replace("\n", " ").strip()
+        if len(e) < 8 or len(e) > 400:
+            continue
+        m = re.match(r"(.+?)\s+(\d[\w\-]*\s.+?)(?:\((\d{3}-\d{3}-\d{4})\))?\s*(?:Subway:.*?)?(\S+\.(?:com|org|net|nyc|us|edu|club|bar|info|io|co)\S*)?\s*$", e)
+        name = m.group(1) if m else e.split("  ")[0][:80]
+        addr = m.group(2).split("(")[0].split("Subway:")[0].strip(" ,") if m else None
+        phone = re.search(r"\(?(\d{3}[-.)\s]+\d{3}-\d{4})", e)
+        web = re.search(r"\b([a-z0-9.\-]+\.(?:com|org|net|nyc|us|edu|club|bar|info|io|co)(?:/\S*)?)\b", e, re.I)
+        boro = next((b for b in ("Brooklyn", "Queens", "Bronx", "Staten Island") if b in e), None)
+        ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+        ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=pdfs[0], name=name.strip(" ,"),
+                address_raw=addr, street=addr.split(",")[0] if addr else None, borough=boro or ("Manhattan" if addr else None),
+                phone=phone.group(1) if phone else None, website=web.group(1) if web else None,
+                category_raw="jazz venue (NYC Jazz Record club directory)",
+                music_evidence=[{"kind": "directory", "excerpt": schema.clip(e), "url": pdfs[0]}],
+                subway=(re.search(r"Subway:\s*([^•]+?)(?=\s+\S+\.(?:com|org|net|nyc)|$)", e).group(1)[:80] if "Subway:" in e else None))
+
+
+# ---------------------------------------------------------------- Big Apple Jazz club directory --
+@source("bigapplejazz", "directory", url="https://bigapplejazz.com/nyc-jazz-clubs/",
+        method="club directory pages (all + by area): name / phone / address blocks", group="C")
+def bigapplejazz(ctx: Ctx):
+    urls = ["https://bigapplejazz.com/nyc-jazz-clubs/", "https://bigapplejazz.com/lower-manhattan-jazz-clubs/",
+            "https://bigapplejazz.com/midtown-manhattan-jazz-clubs/", "https://bigapplejazz.com/upper-eastside-westside-clubs/",
+            "https://bigapplejazz.com/harlem-jazz-clubs/"]
+    seen = set()
+    for u in urls:
+        p = ctx.get(u, raise_blocked=False)
+        if not p.ok:
+            continue
+        soup = BeautifulSoup(p.body, "lxml")
+        main = soup.find("main") or soup.find("article") or soup
+        for el in main(["script", "style", "nav", "header", "footer"]):
+            el.decompose()
+        lines = [l.strip() for l in main.get_text("\n").split("\n") if l.strip()]
+        links = {a.get_text(" ", strip=True): a["href"] for a in main.find_all("a", href=True) if a["href"].startswith("http")}
+        closed = False
+        for i, l in enumerate(lines):
+            if re.search(r"permanently closed", l, re.I):
+                closed = True
+            m = re.fullmatch(r"\(?(\d{3})\)?[\s.\-]?(\d{3})[\s.\-](\d{4})", l)
+            if not m:
+                continue
+            j = i - 1
+            while j >= 0 and lines[j].startswith("("):
+                j -= 1
+            name = lines[j] if j >= 0 else None
+            addr = lines[i + 1] if i + 1 < len(lines) and re.match(r"^\d", lines[i + 1]) else None
+            if not name or (name, addr) in seen:
+                continue
+            seen.add((name, addr))
+            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+            name = re.sub(r"\s*[–-]\s*$", "", name)
+            ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=u, name=name, phone=l,
+                    address_raw=addr, street=addr, city="New York", website=links.get(name),
+                    status_raw="permanently closed (per directory)" if closed else None,
+                    category_raw="jazz club (Big Apple Jazz directory)",
+                    music_evidence=[{"kind": "directory", "excerpt": schema.clip(f"Big Apple Jazz NYC jazz club directory: {name}"), "url": u}],
+                    hours_note=lines[j + 1] if j + 1 < i and lines[j + 1].startswith("(") else None)
+
+
+# ---------------------------------------------------------------- Time Out listicles --
+TIMEOUT_LISTS = ["https://www.timeout.com/newyork/music/best-live-music-venues-in-new-york-city",
+                 "https://www.timeout.com/newyork/live-music/best-jazz-clubs-in-nyc",
+                 "https://www.timeout.com/newyork/music/best-jazz-clubs-in-nyc",
+                 "https://www.timeout.com/newyork/bars/best-bars-with-live-music-in-nyc",
+                 "https://www.timeout.com/newyork/music/best-diy-venues-in-nyc",
+                 "https://www.timeout.com/newyork/music/the-best-small-music-venues-in-nyc",
+                 "https://www.timeout.com/newyork/music/best-classical-music-venues-in-nyc",
+                 "https://www.timeout.com/newyork/music/best-concert-venues-in-nyc",
+                 "https://www.timeout.com/newyork/nightlife/best-nyc-clubs",
+                 "https://www.timeout.com/newyork/nightlife/best-dance-clubs-in-nyc",
+                 "https://www.timeout.com/newyork/bars/best-piano-bars-in-nyc",
+                 "https://www.timeout.com/newyork/music/best-record-stores-in-nyc"]
+
+
+@source("timeout", "listing", url="https://www.timeout.com/newyork/music",
+        method="Time Out New York venue listicles (live music, jazz, DIY, clubs, piano bars, record stores)", group="C")
+def timeout(ctx: Ctx):
+    for u in TIMEOUT_LISTS:
+        p = ctx.get(u, raise_blocked=False)
+        if not p.ok:
+            ctx.notes.append(f"{u.rsplit('/', 1)[-1]} -> {p.status}"); continue
+        soup = BeautifulSoup(p.body, "lxml")
+        for art in soup.select("article, div[class*=tile], section[class*=listing]"):
+            h = art.find(["h3", "h2"])
+            if not h:
+                continue
+            name = re.sub(r"^\d+\.\s*", "", h.get_text(" ", strip=True))
+            txt = art.get_text(" | ", strip=True)
+            m = re.search(r"Address:?\s*\|?\s*([^|]{5,120})", txt)
+            if not m and not re.search(r"music|jazz|venue|bar|club|record", txt, re.I):
+                continue
+            a = h.find("a", href=True) or art.find("a", href=re.compile(r"timeout\.com/newyork/"))
+            hood = re.search(r"\|\s*(Lower East Side|East Village|Williamsburg|Bushwick|Greenpoint|Harlem|[A-Z][a-z]+ [A-Z][a-z]+|[A-Z][a-z]+)\s*\|\s*price", txt)
+            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+            ctx.add(source_record_id=(a["href"] if a else name), source_url=urljoin(u, a["href"]) if a else u, name=name,
+                    address_raw=m.group(1).strip() if m else None, street=m.group(1).split(",")[0].strip() if m else None,
+                    city="New York", category_raw=f"Time Out list: {u.rsplit('/', 1)[-1]}",
+                    music_evidence=schema.music_evidence(txt, u, kind="listicle", max_items=1) or
+                                   [{"kind": "listicle", "excerpt": schema.clip(u.rsplit('/', 1)[-1].replace('-', ' ')), "url": u}],
+                    exclusion_signals=schema.exclusion_signals(txt), dj_evidence=schema.dj_evidence(txt),
+                    neighborhood=hood.group(1) if hood else None)
+
+
+# ---------------------------------------------------------------- City Parks Foundation (SummerStage) venues --
+@source("cityparks_foundation", "listing", url="https://cityparksfoundation.org/wp-json/tribe/events/v1/venues",
+        method="The Events Calendar REST API: venues (+ SummerStage/CPF events for music evidence)", group="C")
+def cityparks_foundation(ctx: Ctx):
+    base = "https://cityparksfoundation.org/wp-json/tribe/events/v1"
+    ev_by_venue = {}
+    page = 1
+    while page < 40:
+        p = ctx.get(f"{base}/events", params={"per_page": 50, "page": page, "start_date": "2024-01-01"}, raise_blocked=False)
+        if not p.ok:
+            break
+        j = p.json()
+        for e in j.get("events", []):
+            v = e.get("venue") or {}
+            vid = v.get("id") if isinstance(v, dict) else None
+            if vid:
+                d = ev_by_venue.setdefault(vid, [])
+                if len(d) < 3:
+                    d.append({"kind": "listed_event", "excerpt": schema.clip(f"{e.get('title')} [{', '.join(c.get('name', '') for c in e.get('categories', []))}]"), "url": e.get("url")})
+        if page >= int(j.get("total_pages") or 1):
+            break
+        page += 1
+    page = 1
+    while page < 40:
+        p = ctx.get(f"{base}/venues", params={"per_page": 50, "page": page})
+        if not p.ok:
+            break
+        j = p.json()
+        for v in j.get("venues", []):
+            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+            geo = v.get("geo_lat"), v.get("geo_lng")
+            ctx.add(source_record_id=v.get("id"), source_url=v.get("url"), name=re.sub(r"&#0?38;|&amp;", "&", v.get("venue") or ""),
+                    address_raw=", ".join(x for x in (v.get("address"), v.get("city"), v.get("state"), v.get("zip")) if x) or None,
+                    street=v.get("address"), city=v.get("city"), zip=v.get("zip"), lat=geo[0], lon=geo[1],
+                    phone=v.get("phone"), website=v.get("website"), category_raw="City Parks Foundation venue",
+                    music_evidence=ev_by_venue.get(v.get("id")))
+        if page >= int(j.get("total_pages") or 1):
+            break
+        page += 1
+
+
+# ---------------------------------------------------------------- Humanitix (NYC music) --
+@source("humanitix", "listing", url="https://events.humanitix.com/us/events/us--ny--new-york/music",
+        method="city music listing pages: schema.org ItemList of Events with locations", group="C")
+def humanitix(ctx: Ctx):
+    agg = VenueAgg()
+    for u in ("https://events.humanitix.com/us/events/us--ny--new-york/music", "https://events.humanitix.com/us/events/us--ny--brooklyn/music",
+              "https://events.humanitix.com/us/events/us--ny--new-york/nightlife"):
+        p = ctx.get(u, raise_blocked=False)
+        if not p.ok:
+            ctx.notes.append(f"{u} -> {p.status}"); continue
+        for ev in jsonld_events(p.body, u):
+            a = ev.get("venue_address") or {}
+            if not schema.is_nyc(None, a.get("postal_code"), a.get("lat"), a.get("lon")) and not NYC_CITY_RX.search(a.get("city") or ""):
+                continue
+            key = (ev.get("venue_name") or "").lower()
+            agg.see(key, name=ev.get("venue_name"), source_url=u, address_raw=a.get("full"), street=a.get("street"),
+                    city=a.get("city"), zip=a.get("postal_code"), lat=a.get("lat"), lon=a.get("lon"),
+                    category_raw="humanitix event venue",
+                    event={"title": ev.get("title"), "date": ev.get("start"), "url": ev.get("event_url"), "ticket_url": ev.get("event_url")})
+    _emit(ctx, agg)

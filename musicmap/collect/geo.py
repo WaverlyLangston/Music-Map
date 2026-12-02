@@ -121,13 +121,17 @@ def geosearch(fetcher, q: str) -> dict:
     return out
 
 
-def run(shard: int = 0, nshards: int = 1, deadline: float | None = None, interval: float = 0.25) -> dict:
+PRIORITY = {"listing": 0, "directory": 0, "venue_site": 1, "reference": 1, "gov": 2, "open_data": 3}
+
+
+def run(shard: int = 0, nshards: int = 1, deadline: float | None = None, interval: float = 0.5) -> dict:
     from ..fetch import Fetcher
     from .schema import read_all
     df = read_all()
     cache = load_cache()
     done = set(cache["key"])
     todo = {}
+    df = df.assign(_p=df["source_type"].map(PRIORITY).fillna(4)).sort_values("_p")
     for r in df[df["bin"].isna() & df["geo_match_type"].isna()].itertuples():
         k = addr_key(r.street, r.address_raw, r.zip, r.borough)
         if not k or k in done or k in todo:
