@@ -1,0 +1,165 @@
+
+===== nyc_permitted_events_hist =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 442, in nyc_permitted_events_hist
+    _permitted(ctx, "bkfu-528j", "NYC permitted event (historical)", by_year=True)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 413, in _permitted
+    for batch in socrata_rows(ctx, NYC, dataset, where=where, page=50000):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/util.py", line 151, in socrata_rows
+    raise RuntimeError(f"{dataset} -> {p.status}: {p.body[:300]}")
+RuntimeError: bkfu-528j -> 503: {"message":"Service unavailable","errorCode":"service-unavailable","data":{}}
+{
+ "source": "nyc_permitted_events_hist",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/bkfu-528j",
+ "method": "Socrata; CECM/SAPO permitted events (historical), aggregated per event location",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 50000,
+ "observations": 0,
+ "runtime_s": 77,
+ "notes": "RuntimeError: bkfu-528j -> 503: {\"message\":\"Service unavailable\",\"errorCode\":\"service-unavailable\",\"data\":{}}",
+ "stats": {},
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46799905826",
+ "finished_at": "2026-12-02T03:06:56+00:00"
+}
+----- nyc_permitted_events_hist done in 78s
+[commit] collect: nyc_permitted_events_hist (run 46799905826)
+
+===== dob_jobs_now =====
+{
+ "source": "dob_jobs_now",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+ "method": "Socrata; DOB NOW Build job filings with assembly occupancy",
+ "robots": "n/a",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 1,
+ "notes": "DOB NOW: where on [] + job_type PA",
+ "stats": {
+  "columns": {
+   "w9ak-ipjd": [
+    "job_filing_number",
+    "filing_status",
+    "house_no",
+    "street_name",
+    "borough",
+    "block",
+    "lot",
+    "bin",
+    "commmunity_board",
+    "work_on_floor",
+    "apt_condo_no_s",
+    "applicant_professional_title",
+    "applicant_license",
+    "applicant_first_name",
+    "applicants_middle_initial",
+    "applicant_last_name",
+    "owner_s_business_name",
+    "applicant_street_name",
+    "city",
+    "state",
+    "zip",
+    "filing_representative_first_name",
+    "filing_representative_middle_initial",
+    "filing_representative_last_name",
+    "filing_representative_business_name",
+    "filing_representative_street_name",
+    "filing_representative_city",
+    "filing_representative_state",
+    "filing_representative_zip",
+    "sprinkler_work_type",
+    "plumbing_work_type",
+    "standpipe",
+    "antenna",
+    "sign",
+    "curb_cut",
+    "fence",
+    "scaffold",
+    "shed",
+    "initial_cost",
+    "total_construction_floor_area",
+    "review_building_code",
+    "little_e",
+    "unmapped_cco_street",
+    "request_legalization",
+    "includes_permanent_removal",
+    "in_compliance_with_nycecc",
+    "exempt_from_nycecc",
+    "building_type",
+    "existing_stories",
+    "existing_height",
+    "existing_dwelling_units",
+    "proposed_no_of_stories",
+    "proposed_height",
+    "proposed_dwelling_units",
+    "specialinspectionrequirement",
+    "special_inspection_agency_number",
+    "progressinspectionrequirement",
+    "built_1_information_value",
+    "built_2_information_value",
+    "built_2_a_information_value",
+    "built_2_b_information_value",
+    "filing_date",
+    "current_status_date",
+    "first_permit_date",
+    "boiler_equipment_work_type_",
+    "earth_work_work_type_",
+    "foundation_work_type_",
+    "general_construction_work_type_",
+    "mechanical_systems_work_type_",
+    "place_of_assembly_work_type_",
+    "protection_mechanical_methods_work_type_",
+    "sidewalk_shed_work_type_",
+    "structural_work_type_",
+    "support_of_excavation_work_type_",
+    "temporary_place_of_assembly_work_type_",
+    "green_roof_work_type_",
+    "solar_work_type_",
+    "full_demolition_work_type_",
+    "suspended_scaffold_work_type_",
+    "job_type",
+    "latitude",
+    "longitude",
+    "postcode",
+    "council_district",
+    "census_tract",
+    "bbl",
+    "nta",
+    "approved_date",
+    "signoff_date",
+    "applicant_business_name",
+    "owner_first_name",
+    "owner_last_name",
+    "owner_type",
+    "job_description",
+    "filing_review_type"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46799905826",
+ "finished_at": "2026-12-02T03:06:59+00:00"
+}
+----- dob_jobs_now done in 1s
+[commit] collect: dob_jobs_now (run 46799905826)
