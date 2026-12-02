@@ -9,20 +9,18 @@
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2618,
- "observations": 2618,
- "runtime_s": 3349,
- "notes": "http://www.passblue.com/: ValueError: Invalid IPv6 URL",
+ "records_fetched": 11,
+ "observations": 11,
+ "runtime_s": 69,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2619,
-  "sites_blocked": 294,
-  "site_errors": 1,
-  "sites_done_this_run": 2619
+  "candidates_total": 42241,
+  "candidates_shard": 2630,
+  "sites_done_this_run": 11
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:47:08+00:00"
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:22:05+00:00"
 }
------ venue_sites@6/16 done in 3349s
-[commit] collect: venue_sites@6/16 (run 46798102702)
+----- venue_sites@6/16 done in 69s
+[commit] collect: venue_sites@6/16 (run 46809106415)
