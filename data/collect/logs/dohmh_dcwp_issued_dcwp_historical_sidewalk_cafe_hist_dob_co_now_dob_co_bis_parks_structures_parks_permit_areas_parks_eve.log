@@ -1,0 +1,400 @@
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:20:40+00:00"
+}
+----- dob_co_bis done in 58s
+[commit] collect: dob_co_bis (run 46786060425)
+
+===== parks_structures =====
+{
+ "source": "parks_structures",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/n8q6-i44s",
+ "method": "Socrata; NYC Parks structures filtered to bandshells / amphitheaters / stages / pavilions",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 2860,
+ "observations": 91,
+ "runtime_s": 4,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:20:46+00:00"
+}
+----- parks_structures done in 4s
+[commit] collect: parks_structures (run 46786060425)
+
+===== parks_permit_areas =====
+{
+ "source": "parks_permit_areas",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/c5vm-g2dk",
+ "method": "Socrata; NYC Parks permit areas (event spaces), all",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 3370,
+ "observations": 3370,
+ "runtime_s": 52,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:21:40+00:00"
+}
+----- parks_permit_areas done in 52s
+[commit] collect: parks_permit_areas (run 46786060425)
+
+===== parks_events_upcoming =====
+{
+ "source": "parks_events_upcoming",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/w3wp-dpdi",
+ "method": "Socrata; NYC Parks public events (next 14 days), aggregated per location",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 617,
+ "observations": 203,
+ "runtime_s": 6,
+ "notes": "",
+ "stats": {
+  "columns": {
+   "w3wp-dpdi": [
+    "title",
+    "guid",
+    "link",
+    "description",
+    "registration_url",
+    "parkids",
+    "parknames",
+    "starttime",
+    "endtime",
+    "contact_phone",
+    "location",
+    "categories",
+    "coordinates",
+    "image"
+   ]
+  },
+  "locations": 203
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:21:48+00:00"
+}
+----- parks_events_upcoming done in 6s
+[commit] collect: parks_events_upcoming (run 46786060425)
+
+===== parks_events_archive =====
+{
+ "source": "parks_events_archive",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/cpcm-i88g",
+ "method": "Socrata; NYC Parks events listing archive: event locations joined to event listing + categories",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 74880,
+ "observations": 4069,
+ "runtime_s": 220,
+ "notes": "",
+ "stats": {
+  "locations": 4069
+ },
+ "fetch": {
+  "fetched": 10,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:30+00:00"
+}
+----- parks_events_archive done in 220s
+[commit] collect: parks_events_archive (run 46786060425)
+
+===== dcla_orgs =====
+{
+ "source": "dcla_orgs",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/u35m-9t32",
+ "method": "Socrata; DCLA cultural organizations",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 2535,
+ "observations": 2535,
+ "runtime_s": 2,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:34+00:00"
+}
+----- dcla_orgs done in 2s
+[commit] collect: dcla_orgs (run 46786060425)
+
+===== dcla_cig =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 557, in dcla_cig
+    category_raw="NYC Parks events archive location", address_raw=l.get("address"), street=l.get("address"),
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 419, in _generic_places
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/util.py", line 151, in socrata_rows
+    raise RuntimeError(f"{dataset} -> {p.status}: {p.body[:300]}")
+RuntimeError: ka27-qx5k -> 503: {"message":"Service unavailable","errorCode":"service-unavailable","data":{}}
+{
+ "source": "dcla_cig",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/ka27-qx5k",
+ "method": "Socrata; DCLA Cultural Institutions Group funding (CIG members)",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "RuntimeError: ka27-qx5k -> 503: {\"message\":\"Service unavailable\",\"errorCode\":\"service-unavailable\",\"data\":{}}",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:36+00:00"
+}
+----- dcla_cig done in 0s
+[commit] collect: dcla_cig (run 46786060425)
+
+===== dcla_programs =====
+{
+ "source": "dcla_programs",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/y6fv-k6p7",
+ "method": "Socrata; DCLA program funding grantees",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 14473,
+ "observations": 14473,
+ "runtime_s": 3,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:40+00:00"
+}
+----- dcla_programs done in 3s
+[commit] collect: dcla_programs (run 46786060425)
+
+===== queens_library =====
+{
+ "source": "queens_library",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/kh3d-xhq7",
+ "method": "Socrata; Queens Library branches",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 66,
+ "observations": 66,
+ "runtime_s": 2,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:44+00:00"
+}
+----- queens_library done in 2s
+[commit] collect: queens_library (run 46786060425)
+
+===== library_computer_centers =====
+{
+ "source": "library_computer_centers",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/sejx-2gn3",
+ "method": "Socrata; citywide public computer centers \u2014 NYPL/BPL/QPL branches (address source for all three systems)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 965,
+ "observations": 411,
+ "runtime_s": 7,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:52+00:00"
+}
+----- library_computer_centers done in 7s
+[commit] collect: library_computer_centers (run 46786060425)
+
+===== nycha_facilities =====
+{
+ "source": "nycha_facilities",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/crns-fw6u",
+ "method": "Socrata; NYCHA community facilities",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 441,
+ "observations": 441,
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:55+00:00"
+}
+----- nycha_facilities done in 1s
+[commit] collect: nycha_facilities (run 46786060425)
+
+===== march_inspections =====
+{
+ "source": "march_inspections",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/b84a-xy2t",
+ "method": "Socrata; MARCH (nightlife hotspot) inspections \u2014 establishment names/addresses",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 55,
+ "observations": 55,
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:57+00:00"
+}
+----- march_inspections done in 1s
+[commit] collect: march_inspections (run 46786060425)
+
+===== nyc_permitted_events =====
+{
+ "source": "nyc_permitted_events",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/tvpp-9vvx",
+ "method": "Socrata; CECM/SAPO permitted events (current), aggregated per event location",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 5696,
+ "observations": 898,
+ "runtime_s": 4,
+ "notes": "",
+ "stats": {
+  "locations": 898
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:26:10+00:00"
+}
+----- nyc_permitted_events done in 4s
+[commit] collect: nyc_permitted_events (run 46786060425)
+
+===== nyc_permitted_events_hist =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 414, in nyc_permitted_events_hist
+    "event_name": schema.clip(r.get("event_name"), 120)}})
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 385, in _permitted
+    for k, a in agg.items():
+                 ^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/util.py", line 151, in socrata_rows
+    raise RuntimeError(f"{dataset} -> {p.status}: {p.body[:300]}")
+RuntimeError: bkfu-528j -> 500: {"message":"Internal error: please include code 448be840-96ab-4b9c-84a9-026aabcf68a6 if you report the error","errorCode":"internal-error","data":{"tag":"448be840-96ab-4b9c-84a9-026aabcf68a6"}}
+{
+ "source": "nyc_permitted_events_hist",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/bkfu-528j",
+ "method": "Socrata; CECM/SAPO permitted events (historical), aggregated per event location",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 2150000,
+ "observations": 0,
+ "runtime_s": 1431,
+ "notes": "RuntimeError: bkfu-528j -> 500: {\"message\":\"Internal error: please include code 448be840-96ab-4b9c-84a9-026aabcf68a6 if you report the error\",\"errorCode\":\"internal-error\",\"data\":{\"tag\":\"448be840-96ab-4b9c-84a9-026aabcf68a6\"}}",
+ "stats": {},
+ "fetch": {
+  "fetched": 44,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:50:03+00:00"
+}
+----- nyc_permitted_events_hist done in 1431s
+[commit] collect: nyc_permitted_events_hist (run 46786060425)
