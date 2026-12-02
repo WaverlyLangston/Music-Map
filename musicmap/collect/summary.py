@@ -71,6 +71,8 @@ def run() -> dict:
         if c not in S:
             S[c] = None
     S["status"] = S["status"].fillna("done")
+    if "observations" in S:
+        S.loc[(S["status"] == "done") & (S["observations"] == 0), "status"] = "empty"
     S = S.sort_values(["group", "source"], na_position="last")
     S.to_parquet(schema.COLLECT / "sources.parquet", index=False)
     DOCS.mkdir(parents=True, exist_ok=True)

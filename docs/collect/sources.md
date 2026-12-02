@@ -1,6 +1,6 @@
 # Citywide collection — sources
 
-_Generated 2026-12-02 16:02 UTC by `python -m musicmap.collect summary`._
+_Generated 2026-12-02 16:10 UTC by `python -m musicmap.collect summary`._
 
 Total observations: **558,986** across **94** sources.
 
@@ -12,8 +12,8 @@ Total observations: **558,986** across **94** sources.
 | A | dcla_programs | gov | done | 14473 | 14473 | 0 | 0 | 0 | 1750 | 3 | n/a | Socrata; DCLA program funding grantees | https://data.cityofnewyork.us/d/y6fv-k6p7 |  |
 | A | dcwp_historical | gov | done | 11697 | 11697 | 6573 | 6657 | 0 | 594 | 19 | n/a | Socrata; DCWP Historical Licenses incl. retired cabaret / public dance hall categories | https://data.cityofnewyork.us/d/m4ph-grrm | historical: kept categories ['AMUSEMENT ARCADES', 'AMUSEMENT DEVICE    FAIR', 'AUCTIONEER (NIGHT)', 'BILLIARD AND POCKET BILLIARD ROOM', 'BINGO ORGANIZATION', 'CABARET', 'CATERING', 'COMMERCIAL LESSOR   BINGO', 'GAMES OF |
 | A | dcwp_issued | gov | done | 5488 | 5488 | 168 | 145 | 0 | 0 | 6 | n/a | Socrata; DCWP Issued Licenses, venue-relevant categories (cabaret, dance hall, catering, sidewalk café, amusement…) | https://data.cityofnewyork.us/d/w7w3-xahh | issued: kept categories ['Bingo Game Operator', 'Commercial Lessor - Bingo', 'Games of Chance - Bell Jar', 'Games of Chance - Las Vegas / Casino Nights', 'Games of Chance - Raffle with Net Proceeds Over $30,000', 'Games  |
-| A | dob_co_bis | gov | done | 0 | 143362 | 0 | 0 | 0 | 0 | 58 | n/a | Socrata; DOB (BIS) certificates of occupancy, rows mentioning assembly groups A-1..A-5 / assembly uses | https://data.cityofnewyork.us/d/bs8b-p36w | BIS: occupancy-ish columns ['house_number']; capacity-ish [] |
-| A | dob_co_now | gov | done | 0 | 84830 | 0 | 0 | 0 | 0 | 44 | n/a | Socrata; DOB NOW certificates of occupancy, assembly rows | https://data.cityofnewyork.us/d/pkdm-hqz6 | DOB NOW: occupancy-ish columns ['house_no']; capacity-ish [] |
+| A | dob_co_bis | gov | empty | 0 | 143362 | 0 | 0 | 0 | 0 | 58 | n/a | Socrata; DOB (BIS) certificates of occupancy, rows mentioning assembly groups A-1..A-5 / assembly uses | https://data.cityofnewyork.us/d/bs8b-p36w | BIS: occupancy-ish columns ['house_number']; capacity-ish [] |
+| A | dob_co_now | gov | empty | 0 | 84830 | 0 | 0 | 0 | 0 | 44 | n/a | Socrata; DOB NOW certificates of occupancy, assembly rows | https://data.cityofnewyork.us/d/pkdm-hqz6 | DOB NOW: occupancy-ish columns ['house_no']; capacity-ish [] |
 | A | dob_jobs_bis | gov | done | 54132 | 54132 | 52150 | 0 | 0 | 0 | 98 | n/a | Socrata; DOB (BIS) job filings with assembly occupancy (A-*) or job type PA (place of assembly) | https://data.cityofnewyork.us/d/ic3t-wcy2 | BIS: where on ['existing_occupancy', 'proposed_occupancy'] + job_type PA |
 | A | dob_jobs_now | gov | empty | 0 | 0 | 0 | 0 | 0 | 0 | 1 | n/a | Socrata; DOB NOW Build job filings with assembly occupancy | https://data.cityofnewyork.us/d/w9ak-ipjd | DOB NOW: where on [] + job_type PA |
 | A | dohmh | gov | done | 31486 | 31486 | 31071 | 31338 | 0 | 0 | 22 | n/a | Socrata; one row per CAMIS (latest inspection), all boroughs | https://data.cityofnewyork.us/d/43nn-pn8j |  |
