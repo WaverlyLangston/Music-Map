@@ -115,7 +115,7 @@ def main(argv):
             elif s == "geoapply":
                 from .geo import apply_all; out = apply_all()
             elif s == "summary":
-                from .summary import run; out = run()
+                from .summary import run, report; out = run(); print(report())
             else:
                 if time.time() > DEADLINE:
                     print("deadline passed; skipping", s); continue

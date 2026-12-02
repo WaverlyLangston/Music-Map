@@ -105,3 +105,36 @@ def rebuild_duckdb():
     if gc:
         con.execute(f"CREATE TABLE geocache AS SELECT * FROM read_parquet('{schema.COLLECT / 'geocache' / '*.parquet'}', union_by_name=true)")
     con.close()
+
+
+def report(top: int = 40) -> str:
+    """Concise text report: observations by source / type / borough, field completeness, blocked/skipped."""
+    import json as _j
+    O = schema.read_all()
+    S = _agg_stats()
+    n = len(O)
+    pct = lambda s: f"{100 * s.mean():.0f}%" if len(s) else "-"
+    geo = O["geo_lat"].notna() | O["bin"].notna()
+    tick = O["ticketing"].notna() | O["calendar_url"].notna() | O["ical_url"].notna()
+    coords = O["lat"].notna() | O["geo_lat"].notna()
+    addr = O["address_raw"].notna() | O["street"].notna()
+    lines = [f"Observations: {n:,} from {O['source'].nunique()} sources",
+             f"Has address {pct(addr)} · has coordinates (source or geocoder) {pct(coords)} · "
+             f"Geocoded/BIN {pct(geo)} · BIN {pct(O['bin'].notna())} · phone {pct(O['phone'].notna())} · email {pct(O['email'].notna())} · "
+             f"website {pct(O['website'].notna())} · calendar/ticketing {pct(tick)} · capacity {pct(O['capacity'].notna())} · "
+             f"music evidence {pct(O['music_evidence'].notna())}", "", "By source type:"]
+    for t, g in O.groupby("source_type"):
+        lines.append(f"  {t}: {len(g):,}")
+    lines += ["", "By borough:"]
+    for b, c in O["borough"].fillna("(unknown)").value_counts().items():
+        lines.append(f"  {b}: {c:,}")
+    lines += ["", "By source (obs · geocoded · phone · website · music):"]
+    for src, g in sorted(O.groupby("source"), key=lambda x: -len(x[1]))[:top]:
+        lines.append(f"  {src}: {len(g):,} · {pct(g['geo_lat'].notna() | g['bin'].notna())} · {pct(g['phone'].notna())} · "
+                     f"{pct(g['website'].notna())} · {pct(g['music_evidence'].notna())}")
+    if len(S):
+        for st in ("blocked", "skipped", "empty", "partial", "error"):
+            names = sorted(S.loc[S["status"] == st, "source"])
+            if names:
+                lines.append(f"\n{st.capitalize()}: " + ", ".join(names))
+    return "\n".join(lines)
