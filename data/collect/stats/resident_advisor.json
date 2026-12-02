@@ -1,0 +1,32 @@
+{
+ "source": "resident_advisor",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://ra.co/events/us/newyork",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "re-probe 2026-12-02: http_403",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:26:13+00:00",
+ "history": [
+  {
+   "run_id": "46787061071",
+   "status": "blocked",
+   "observations": 0,
+   "runtime_s": 0,
+   "finished_at": "2026-12-02T01:26:13+00:00"
+  }
+ ]
+}
