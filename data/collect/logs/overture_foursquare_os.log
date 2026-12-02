@@ -1,0 +1,53 @@
+
+===== overture =====
+Downloading: 0 rows [00:00, ? rows/s]Downloading: 2518 rows [00:00, 11013.32 rows/s]Downloading: 28818 rows [00:00, 32008.48 rows/s]Downloading: 45917 rows [00:01, 50159.40 rows/s]Downloading: 79725 rows [00:01, 94033.14 rows/s]Downloading: 109913 rows [00:01, 130834.09 rows/s]Downloading: 151244 rows [00:01, 172794.14 rows/s]Downloading: 180537 rows [00:01, 190812.61 rows/s]Downloading: 221199 rows [00:01, 219755.46 rows/s]Downloading: 260668 rows [00:01, 239457.82 rows/s]Downloading: 292490 rows [00:01, 252546.15 rows/s]Downloading: 327947 rows [00:02, 254460.62 rows/s]Downloading: 362910 rows [00:02, 257164.00 rows/s]Downloading: 394006 rows [00:02, 259733.17 rows/s]Downloading: 426866 rows [00:02, 261322.13 rows/s]Downloading: 470115 rows [00:02, 266959.37 rows/s]Downloading: 505560 rows [00:02, 267866.12 rows/s]Downloading: 534846 rows [00:02, 268287.97 rows/s]Downloading: 563538 rows [00:02, 272196.30 rows/s]Downloading: 593343 rows [00:03, 274630.95 rows/s]Downloading: 624834 rows [00:03, 273248.29 rows/s]Downloading: 649860 rows [00:03, 197964.15 rows/s]
+State saved to /home/runner/work/Music-Map/Music-Map/data/collect_tmp/overture_nyc.parquet.state
+{
+ "source": "overture",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://docs.overturemaps.org/guides/places/",
+ "method": "overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 649860,
+ "observations": 74620,
+ "runtime_s": 83,
+ "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']",
+ "stats": {
+  "kept": 74620
+ },
+ "fetch": {},
+ "run_id": "46785525489",
+ "finished_at": "2026-12-02T01:15:54+00:00"
+}
+----- overture done in 83s
+[commit] collect: overture (run 46785525489)
+
+===== foursquare_os =====
+{
+ "source": "foursquare_os",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://opensource.foursquare.com/os-places/",
+ "method": "anonymous S3 (public bucket) parquet via DuckDB httpfs; NYC bbox + NYC ZCTAs; music-plausible categories",
+ "robots": "n/a",
+ "status": "skipped",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "no releases listed",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46785525489",
+ "finished_at": "2026-12-02T01:15:57+00:00"
+}
+----- foursquare_os done in 0s
+[commit] collect: foursquare_os (run 46785525489)
