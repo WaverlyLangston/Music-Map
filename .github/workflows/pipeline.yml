@@ -14,8 +14,7 @@ on:
   push:
     branches: [main]
     paths: ["triggers/run.txt"]
-  schedule:
-    - cron: "17 10 * * *"   # daily ~5-6am NYC: refresh events + export
+  # schedule paused 2026-12-01 (pivot to citywide venue collection); re-add a cron line to resume
 
 permissions:
   contents: write
