@@ -41,9 +41,11 @@ def overture(ctx: Ctx):
     ctx.notes.append(f"overture columns: {sorted(cols)[:40]}")
     basic = "basic_category" if "basic_category" in cols else "NULL"
     taxonomy = "taxonomy" if "taxonomy" in cols else "NULL"
+    catp = "categories.primary" if "categories" in cols else "NULL"
+    cata = "categories.alternate" if "categories" in cols else "NULL"
     df = con.execute(f"""
-      SELECT id, names."primary" AS name, names AS names_all, categories.primary AS cat_primary,
-             categories.alternate AS cat_alt, {basic} AS basic_category, {taxonomy} AS taxonomy,
+      SELECT id, names."primary" AS name, names AS names_all, {catp} AS cat_primary,
+             {cata} AS cat_alt, {basic} AS basic_category, {taxonomy} AS taxonomy,
              {'operating_status' if 'operating_status' in cols else 'NULL'} AS operating_status,
              confidence, websites, socials, emails, phones, brand, addresses, sources,
              ST_Y(geometry) AS lat, ST_X(geometry) AS lon
@@ -52,8 +54,15 @@ def overture(ctx: Ctx):
     zl = zcta_lookup()
     kept = 0
     for r in df.itertuples(index=False):
-        cats = [c for c in [r.cat_primary, r.basic_category] if isinstance(c, str)]
+        tx = r.taxonomy if isinstance(r.taxonomy, dict) else {}
+        cats = [c for c in [r.cat_primary, r.basic_category, tx.get("primary")] if isinstance(c, str)]
+        cats = list(dict.fromkeys(cats))
         alt = list(r.cat_alt) if r.cat_alt is not None and not isinstance(r.cat_alt, float) else []
+        for k in ("alternates", "alternate", "hierarchy"):
+            v = tx.get(k)
+            if v is not None and not isinstance(v, (str, float)):
+                alt += [str(x) for x in list(v) if x is not None and str(x) not in cats]
+        alt = list(dict.fromkeys(alt))
         txt = " ".join(cats + [str(a) for a in alt])
         if not OVERTURE_KEEP.search(txt):
             continue
@@ -172,36 +181,37 @@ def osm(ctx: Ctx):
 
 
 # ---------------------------------------------------------------- Wikidata --
-WD_Q = """SELECT ?item ?itemLabel ?typeLabel ?coord ?website ?capacity ?inception ?dissolved ?address ?zip ?osm ?mbid ?phone
-       (GROUP_CONCAT(DISTINCT ?altLabel; separator="|") AS ?alts) WHERE {
-  VALUES ?type { wd:Q8719053 wd:Q1060829 wd:Q622425 wd:Q1366935 wd:Q24354 wd:Q1047437 wd:Q57660343 wd:Q2416217
-                 wd:Q153562 wd:Q15206070 wd:Q13226383 wd:Q11315 wd:Q41253 wd:Q2416723 }
-  ?item wdt:P31 ?type .
-  ?item wdt:P131+ wd:Q60 .
-  OPTIONAL { ?item wdt:P625 ?coord }
-  OPTIONAL { ?item wdt:P856 ?website }
-  OPTIONAL { ?item wdt:P1083 ?capacity }
-  OPTIONAL { ?item wdt:P571 ?inception }
-  OPTIONAL { ?item wdt:P576 ?dissolved }
-  OPTIONAL { ?item wdt:P6375 ?address }
-  OPTIONAL { ?item wdt:P281 ?zip }
-  OPTIONAL { ?item wdt:P402 ?osm }
-  OPTIONAL { ?item wdt:P1004 ?mbid }
-  OPTIONAL { ?item wdt:P1329 ?phone }
-  OPTIONAL { ?item skos:altLabel ?altLabel FILTER(LANG(?altLabel)="en") }
+WD_ROOTS = "wd:Q8719053 wd:Q622425 wd:Q1060829 wd:Q153562 wd:Q187456 wd:Q24354 wd:Q18674739 wd:Q1047437"
+# music venue, nightclub, concert hall, opera house, bar, theatre (building), event venue, performing arts center
+WD_CLASSES = "SELECT DISTINCT ?c WHERE { VALUES ?root { %s } ?c wdt:P279* ?root . }" % WD_ROOTS
+WD_ITEMS = """SELECT ?item ?itemLabel ?type ?typeLabel ?coord ?website ?capacity ?inception ?dissolved ?address ?zip ?osm ?mbid ?phone WHERE {
+  SERVICE wikibase:around { ?item wdt:P625 ?coord .
+    bd:serviceParam wikibase:center "Point(-73.95 40.70)"^^geo:wktLiteral . bd:serviceParam wikibase:radius "32" . }
+  ?item wdt:P31 ?type . VALUES ?type { %s }
+  OPTIONAL { ?item wdt:P856 ?website } OPTIONAL { ?item wdt:P1083 ?capacity } OPTIONAL { ?item wdt:P571 ?inception }
+  OPTIONAL { ?item wdt:P576 ?dissolved } OPTIONAL { ?item wdt:P6375 ?address } OPTIONAL { ?item wdt:P281 ?zip }
+  OPTIONAL { ?item wdt:P402 ?osm } OPTIONAL { ?item wdt:P1004 ?mbid } OPTIONAL { ?item wdt:P1329 ?phone }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
-} GROUP BY ?item ?itemLabel ?typeLabel ?coord ?website ?capacity ?inception ?dissolved ?address ?zip ?osm ?mbid ?phone"""
-# types: music venue, concert hall, nightclub, jazz club(?), theatre building, performing arts center, live music venue,
-# event venue, opera house, cultural center, bar, ... (labels are recorded in category_raw, filtered later)
+}"""
 
 
-@source("wikidata", "reference", url="https://query.wikidata.org/sparql", method="SPARQL: venue-type items located in NYC (P131+ Q60)", group="B")
-def wikidata(ctx: Ctx):
-    p = ctx.get("https://query.wikidata.org/sparql", interval=2, persist=False, params={"query": WD_Q, "format": "json"},
+def _sparql(ctx, q):
+    p = ctx.get("https://query.wikidata.org/sparql", interval=3, persist=False, params={"query": q, "format": "json"},
                 headers={"Accept": "application/sparql-results+json"}, check_robots=False)
     if not p.ok:
         raise RuntimeError(f"wikidata -> {p.status}: {p.body[:200]}")
-    rows = p.json()["results"]["bindings"]
+    return p.json()["results"]["bindings"]
+
+
+@source("wikidata", "reference", url="https://query.wikidata.org/sparql",
+        method="SPARQL: subclasses of music venue/nightclub/concert hall/opera/bar/theatre/event venue/PAC; items within 32 km of NYC; kept if inside NYC ZCTAs", group="B")
+def wikidata(ctx: Ctx):
+    classes = [b["c"]["value"].rsplit("/", 1)[-1] for b in _sparql(ctx, WD_CLASSES)]
+    ctx.stats["classes"] = len(classes)
+    rows = []
+    for i in range(0, len(classes), 250):
+        vals = " ".join(f"wd:{c}" for c in classes[i:i + 250])
+        rows += _sparql(ctx, WD_ITEMS % vals)
     ctx.stats["records"] = len(rows)
     zl = zcta_lookup()
     seen = {}
@@ -216,23 +226,24 @@ def wikidata(ctx: Ctx):
         d["types"].add(v("typeLabel"))
         if v("website"):
             d["websites"].add(v("website"))
-        for k in ("itemLabel", "capacity", "inception", "dissolved", "address", "zip", "osm", "mbid", "phone", "alts"):
+        for k in ("itemLabel", "capacity", "inception", "dissolved", "address", "zip", "osm", "mbid", "phone"):
             if v(k) and not d.get(k):
                 d[k] = v(k)
         if lat and not d.get("lat"):
             d["lat"], d["lon"] = lat, lon
     for q, d in seen.items():
         z, boro = zl(d.get("lat"), d.get("lon"))
+        if not boro:
+            continue
         webs = sorted(d["websites"])
+        types = "; ".join(sorted(t for t in d["types"] if t))
         ctx.add(source_record_id=q, source_url=f"https://www.wikidata.org/wiki/{q}", name=d.get("itemLabel"),
-                alt_names=[a for a in (d.get("alts") or "").split("|") if a] or None,
-                category_raw="; ".join(sorted(t for t in d["types"] if t)),
-                status_raw=f"dissolved {d['dissolved'][:10]}" if d.get("dissolved") else None,
+                category_raw=types, status_raw=f"dissolved {d['dissolved'][:10]}" if d.get("dissolved") else None,
                 address_raw=d.get("address"), street=d.get("address"), zip=d.get("zip") or z, borough=boro,
                 lat=d.get("lat"), lon=d.get("lon"), phone=d.get("phone"), website=webs[0] if webs else None,
                 capacity=d.get("capacity"),
-                music_evidence=schema.music_evidence("; ".join(sorted(t for t in d["types"] if t)), f"https://www.wikidata.org/wiki/{q}", kind="wikidata_type"),
-                exclusion_signals=schema.exclusion_signals("; ".join(sorted(t for t in d["types"] if t))),
+                music_evidence=schema.music_evidence(types, f"https://www.wikidata.org/wiki/{q}", kind="wikidata_type"),
+                exclusion_signals=schema.exclusion_signals(types),
                 inception=(d.get("inception") or "")[:10] or None, dissolved=(d.get("dissolved") or "")[:10] or None,
                 osm_id=d.get("osm"), musicbrainz_place=d.get("mbid"), other_websites=webs[1:] or None)
 
@@ -382,22 +393,73 @@ def musicbrainz(ctx: Ctx):
 
 
 # ---------------------------------------------------------------- Foursquare OS Places --
+FSQ_S3 = "https://fsq-os-places-us-east-1.s3.amazonaws.com"
+
+
 @source("foursquare_os", "open_data", url="https://opensource.foursquare.com/os-places/",
-        method="probe anonymous download; use only if no key/account needed", group="B")
+        method="anonymous S3 (public bucket) parquet via DuckDB httpfs; NYC bbox + NYC ZCTAs; music-plausible categories", group="B")
 def foursquare_os(ctx: Ctx):
-    probes = ["https://fsq-os-places-us-east-1.s3.amazonaws.com/?list-type=2&prefix=release/&max-keys=20",
-              "https://huggingface.co/api/datasets/foursquare/fsq-os-places"]
-    res = []
-    for u in probes:
-        p = ctx.get(u, persist=False, check_robots=False, raise_blocked=False)
-        res.append(f"{u} -> {p.status}")
-        if "huggingface" in u and p.ok:
-            try:
-                gated = p.json().get("gated")
-                res.append(f"hf gated={gated}")
-            except ValueError:
-                pass
-    ctx.notes += res
-    ctx.status = "skipped"
-    ctx.notes.append("Foursquare OS Places needs a Hugging Face account/token (gated) or is not anonymously listable; skipped per no-account rule"
-                     if not any(r.endswith("-> 200") and "s3" in r for r in res) else "anonymous S3 listing works; collector TODO")
+    import duckdb
+    p = ctx.get(f"{FSQ_S3}/?list-type=2&prefix=release/&delimiter=/", persist=False, check_robots=False, raise_blocked=False)
+    if not p.ok:
+        ctx.status = "skipped"; ctx.notes.append(f"anonymous S3 listing -> {p.status}; skipped (no account rule)"); return
+    rels = sorted(re.findall(r"<Prefix>(release/dt=[^<]+/)</Prefix>", p.body))
+    if not rels:
+        ctx.status = "skipped"; ctx.notes.append("no releases listed"); return
+    rel = rels[-1]
+    files, token = [], None
+    while True:
+        q = f"{FSQ_S3}/?list-type=2&prefix={rel}places/parquet/" + (f"&continuation-token={token}" if token else "")
+        lp = ctx.get(q, persist=False, check_robots=False, raise_blocked=False)
+        files += re.findall(r"<Key>([^<]+\.parquet)</Key>", lp.body if lp.ok else "")
+        m = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", lp.body if lp.ok else "")
+        if not m:
+            break
+        token = m.group(1)
+    ctx.notes.append(f"release {rel}: {len(files)} parquet files")
+    if not files:
+        ctx.status = "skipped"; return
+    w, s_, e, n = NYC_BBOX
+    con = duckdb.connect()
+    con.execute("INSTALL httpfs; LOAD httpfs;")
+    urls = [f"{FSQ_S3}/{k}" for k in files]
+    zl = zcta_lookup()
+    kept = 0
+    for i, u in enumerate(urls):
+        if ctx.ckpt.done(u):
+            continue
+        if ctx.out_of_time():
+            return
+        df = con.execute(f"""SELECT * FROM read_parquet('{u}')
+                             WHERE latitude BETWEEN {s_} AND {n} AND longitude BETWEEN {w} AND {e}""").df()
+        ctx.stats["records"] = ctx.stats.get("records", 0) + len(df)
+        for r in df.to_dict("records"):
+            labels = r.get("fsq_category_labels")
+            labels = [str(x) for x in list(labels)] if labels is not None and not isinstance(labels, (str, float)) else []
+            txt = " | ".join(labels)
+            if not OVERTURE_KEEP.search(txt.replace(" ", "_").lower()):
+                continue
+            z, boro = zl(r.get("latitude"), r.get("longitude"))
+            if not boro:
+                continue
+            soc = []
+            if r.get("instagram"):
+                soc.append(f"https://instagram.com/{r['instagram']}")
+            if r.get("twitter"):
+                soc.append(f"https://x.com/{r['twitter']}")
+            if r.get("facebook_id"):
+                soc.append(f"https://facebook.com/{r['facebook_id']}")
+            dc = r.get("date_closed")
+            ctx.add(source_record_id=r.get("fsq_place_id"), source_url=r.get("placemaker_url") or f"https://foursquare.com/v/{r.get('fsq_place_id')}",
+                    name=r.get("name"), category_raw=txt, status_raw=f"closed {dc}" if isinstance(dc, str) and dc else None,
+                    address_raw=", ".join(str(x) for x in (r.get("address"), r.get("locality"), r.get("region"), r.get("postcode")) if isinstance(x, str) and x),
+                    street=r.get("address"), city=r.get("locality"), zip=r.get("postcode") or z, borough=boro,
+                    lat=r.get("latitude"), lon=r.get("longitude"), phone=r.get("tel"), email=r.get("email"),
+                    website=r.get("website"), socials=soc,
+                    music_evidence=schema.music_evidence(txt, None, kind="category"),
+                    exclusion_signals=schema.exclusion_signals(txt),
+                    date_created=str(r.get("date_created") or "") or None, date_refreshed=str(r.get("date_refreshed") or "") or None)
+            kept += 1
+        ctx.ckpt.mark(u)
+        ctx.flush()
+    ctx.stats["kept"] = kept
