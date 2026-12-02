@@ -1,0 +1,32 @@
+{
+ "source": "osm",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+ "method": "Geofabrik NY extract -> osmium extract (NYC bbox) + tags-filter -> geojsonseq; NYC by ZCTA polygon",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 8711,
+ "observations": 8711,
+ "runtime_s": 329,
+ "notes": "geofabrik extract 500 MB",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786495426",
+ "finished_at": "2026-12-02T01:27:15+00:00",
+ "history": [
+  {
+   "run_id": "46786495426",
+   "status": "done",
+   "observations": 8711,
+   "runtime_s": 329,
+   "finished_at": "2026-12-02T01:27:15+00:00"
+  }
+ ]
+}
