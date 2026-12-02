@@ -7,20 +7,19 @@
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2613,
- "observations": 2613,
- "runtime_s": 3263,
- "notes": "https://www.brooklynbread.com/: AttributeError: 'list' object has no attribute 'get'; http://yoniprivatechef.com/: TypeError: unhashable type: 'dict'",
+ "records_fetched": 15,
+ "observations": 15,
+ "runtime_s": 43,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2615,
-  "sites_blocked": 267,
-  "site_errors": 2,
-  "sites_done_this_run": 2615
+  "candidates_total": 42241,
+  "candidates_shard": 2630,
+  "sites_blocked": 1,
+  "sites_done_this_run": 15
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:45:37+00:00",
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:41+00:00",
  "history": [
   {
    "run_id": "46798102702",
@@ -28,6 +27,13 @@
    "observations": 2613,
    "runtime_s": 3263,
    "finished_at": "2026-12-02T03:45:37+00:00"
+  },
+  {
+   "run_id": "46809106415",
+   "status": "done",
+   "observations": 15,
+   "runtime_s": 43,
+   "finished_at": "2026-12-02T04:21:41+00:00"
   }
  ]
 }
