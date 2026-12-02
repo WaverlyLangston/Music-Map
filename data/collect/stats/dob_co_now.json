@@ -1,0 +1,61 @@
+{
+ "source": "dob_co_now",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/pkdm-hqz6",
+ "method": "Socrata; DOB NOW certificates of occupancy, assembly rows",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 84830,
+ "observations": 0,
+ "runtime_s": 44,
+ "notes": "DOB NOW: occupancy-ish columns ['house_no']; capacity-ish []",
+ "stats": {
+  "columns": {
+   "pkdm-hqz6": [
+    "job_filing_name",
+    "job_type",
+    "bin",
+    "borough",
+    "house_no",
+    "street_name",
+    "block",
+    "lot",
+    "zip_code",
+    "submitted_date",
+    "c_of_o_status",
+    "c_of_o_sequence",
+    "c_of_o_filing_type",
+    "community_board",
+    "c_of_o_issuance_date",
+    "application_number",
+    "number_of_dwelling_units",
+    "c_of_o_number",
+    "latitude",
+    "longitude",
+    "citycouncildistrict",
+    "bbl",
+    "censustract2010",
+    "ntaname"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:19:41+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "done",
+   "observations": 0,
+   "runtime_s": 44,
+   "finished_at": "2026-12-02T01:19:41+00:00"
+  }
+ ]
+}
