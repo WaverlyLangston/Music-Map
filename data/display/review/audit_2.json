@@ -1,0 +1,76 @@
+{
+ "iteration": 2,
+ "venues": 307,
+ "fields": {
+  "name": {
+   "judged": 153,
+   "correct": 138,
+   "wrong": 1,
+   "unclear": 14,
+   "precision": 0.902,
+   "wilson_lo": 0.8445,
+   "wilson_hi": 0.9397,
+   "meets_target": false
+  },
+  "address": {
+   "judged": 54,
+   "correct": 51,
+   "wrong": 1,
+   "unclear": 2,
+   "precision": 0.9444,
+   "wilson_lo": 0.8489,
+   "wilson_hi": 0.9809,
+   "meets_target": false
+  },
+  "phone": {
+   "judged": 44,
+   "correct": 39,
+   "wrong": 0,
+   "unclear": 5,
+   "precision": 0.8864,
+   "wilson_lo": 0.7602,
+   "wilson_hi": 0.9505,
+   "meets_target": false
+  },
+  "website": {
+   "judged": 38,
+   "correct": 37,
+   "wrong": 1,
+   "unclear": 0,
+   "precision": 0.9737,
+   "wilson_lo": 0.865,
+   "wilson_hi": 0.9953,
+   "meets_target": false
+  }
+ },
+ "coverage": {
+  "name": {
+   "business": 0.5258,
+   "event_location": 0.8394,
+   "organization_only": 0.4094,
+   "outdoor_or_civic_place": 0.1746,
+   "all": 0.5586
+  },
+  "address": {
+   "business": 0.2804,
+   "event_location": 0.0,
+   "organization_only": 0.0,
+   "outdoor_or_civic_place": 0.1263,
+   "all": 0.2065
+  },
+  "phone": {
+   "business": 0.2006,
+   "event_location": 0.0,
+   "organization_only": 0.0,
+   "outdoor_or_civic_place": 0.0409,
+   "all": 0.146
+  },
+  "website": {
+   "business": 0.2255,
+   "event_location": 0.0,
+   "organization_only": 0.0,
+   "outdoor_or_civic_place": 0.0511,
+   "all": 0.1643
+  }
+ }
+}

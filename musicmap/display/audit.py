@@ -16,6 +16,7 @@ from .common import OUT, REVIEW, wilson
 from .review import judgements
 
 ALLOC = {"business": 190, "outdoor_or_civic_place": 50, "event_location": 30, "organization_only": 30}
+ALLOC_BIG = {"business": 300, "outdoor_or_civic_place": 50, "event_location": 25, "organization_only": 25}  # iteration 3
 
 
 def source_mix(srcs: str) -> str:
@@ -40,7 +41,7 @@ def draw(k: int) -> pd.DataFrame:
         prev |= set(pd.read_csv(p)["venue_id"])
     VD = VD[~VD["venue_id"].isin(prev)]
     out = []
-    for kind, n in ALLOC.items():
+    for kind, n in (ALLOC_BIG if k >= 3 else ALLOC).items():
         P = VD[VD.entity_kind == kind]
         w = P.groupby(["boro", "mix"]).size()
         alloc = (w / w.sum() * n).round().astype(int).clip(lower=1)

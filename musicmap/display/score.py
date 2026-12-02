@@ -276,6 +276,16 @@ def score_names(df: pd.DataFrame, kind: str, site_txt: list[str], site_ld: list[
         second = s
         break
     disp = choose_variant(top_g, top_n, site_txt)
+    # casing donor: a word the venue writes in mixed case elsewhere ("iPic") keeps that casing
+    donors = {}
+    for g_ in groups.values():
+        for v in g_["variants"]:
+            if v[2] in ("site", "curated", "reference", "open", "civic_gov"):
+                for w_ in re.findall(r"[A-Za-z][A-Za-z']+", v[0]):
+                    if not w_.isupper() and not w_.islower() and not w_.istitle():
+                        donors.setdefault(w_.lower(), w_)
+    if donors:
+        disp = re.sub(r"[A-Za-z][A-Za-z']+", lambda m: donors.get(m.group(0).lower(), m.group(0)), disp)
     conf = conf_of(top_s, second, 1.1)
     if person:
         conf = min(conf, 0.2)
