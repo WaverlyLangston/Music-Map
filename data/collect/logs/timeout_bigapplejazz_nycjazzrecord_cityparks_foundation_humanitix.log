@@ -1,0 +1,135 @@
+
+===== timeout =====
+{
+ "source": "timeout",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.timeout.com/newyork/music",
+ "method": "Time Out New York venue listicles (live music, jazz, DIY, clubs, piano bars, record stores)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 49,
+ "observations": 49,
+ "runtime_s": 23,
+ "notes": "best-jazz-clubs-in-nyc -> 404; best-bars-with-live-music-in-nyc -> 404; best-diy-venues-in-nyc -> 404; the-best-small-music-venues-in-nyc -> 404; best-classical-music-venues-in-nyc -> 404; best-concert-venues-in-nyc -> 404; best-nyc-clubs -> 404; best-dance-clubs-in-nyc -> 404; best-piano-bars-in-nyc -> 404",
+ "stats": {},
+ "fetch": {
+  "fetched": 12,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:26:26+00:00"
+}
+----- timeout done in 23s
+[commit] collect: timeout (run 46787061071)
+
+===== bigapplejazz =====
+{
+ "source": "bigapplejazz",
+ "shard": null,
+ "source_type": "directory",
+ "group": "C",
+ "url": "https://bigapplejazz.com/nyc-jazz-clubs/",
+ "method": "club directory pages (all + by area): name / phone / address blocks",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 97,
+ "observations": 97,
+ "runtime_s": 9,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 5,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:26:44+00:00"
+}
+----- bigapplejazz done in 9s
+[commit] collect: bigapplejazz (run 46787061071)
+
+===== nycjazzrecord =====
+{
+ "source": "nycjazzrecord",
+ "shard": null,
+ "source_type": "directory",
+ "group": "C",
+ "url": "https://nycjazzrecord.com/",
+ "method": "current issue 'Club Directory' PDF (linked from homepage), parsed with pypdf",
+ "robots": "n/a",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 3,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:27:21+00:00"
+}
+----- nycjazzrecord done in 3s
+[commit] collect: nycjazzrecord (run 46787061071)
+
+===== cityparks_foundation =====
+{
+ "source": "cityparks_foundation",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://cityparksfoundation.org/wp-json/tribe/events/v1/venues",
+ "method": "The Events Calendar REST API: venues (+ SummerStage/CPF events for music evidence)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 8,
+ "observations": 8,
+ "runtime_s": 76,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 39,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:28:39+00:00"
+}
+----- cityparks_foundation done in 76s
+[commit] collect: cityparks_foundation (run 46787061071)
+
+===== humanitix =====
+{
+ "source": "humanitix",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://events.humanitix.com/us/events/us--ny--new-york/music",
+ "method": "city music listing pages: schema.org ItemList of Events with locations",
+ "robots": "n/a",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 4,
+ "notes": "https://events.humanitix.com/us/events/us--ny--new-york/music -> 404; https://events.humanitix.com/us/events/us--ny--brooklyn/music -> 404; https://events.humanitix.com/us/events/us--ny--new-york/nightlife -> 404",
+ "stats": {},
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:28:46+00:00"
+}
+----- humanitix done in 4s
+[commit] collect: humanitix (run 46787061071)
