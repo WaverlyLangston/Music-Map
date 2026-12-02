@@ -58,8 +58,9 @@ def _key(url: str) -> str:
 
 class Fetcher:
     def __init__(self, source: str, min_interval: float | None = None,
-                 raw_dir: Path | None = None, offline: bool | None = None):
+                 raw_dir: Path | None = None, offline: bool | None = None, persist: bool = True):
         self.source = source
+        self.persist = persist  # False: never write raw pages to disk (citywide collection mode)
         self.min_interval = config.DEFAULT_MIN_INTERVAL_S if min_interval is None else min_interval
         self.raw_dir = (raw_dir or config.RAW) / source
         self.raw_dir.mkdir(parents=True, exist_ok=True)
@@ -84,6 +85,8 @@ class Fetcher:
         return Page(d["url"], d["status"], fix_mojibake(d["body"]), d["fetched_at"], True, d.get("content_type", ""))
 
     def _store(self, page: Page) -> None:
+        if not self.persist:
+            return
         p = self._path(page.url)
         p.parent.mkdir(parents=True, exist_ok=True)
         rec = {"url": page.url, "status": page.status, "fetched_at": page.fetched_at,
@@ -152,7 +155,7 @@ class Fetcher:
             return Page(key_url, -1, str(e), now, False)
         page = Page(key_url, r.status_code, r.text, now, False, r.headers.get("content-type", ""))
         self.stats["fetched"] += 1
-        if r.status_code < 500:
+        if r.status_code < 500 and self.persist:
             self._store(page)
         return page
 
@@ -183,6 +186,6 @@ class Fetcher:
             self.stats["errors"] += 1
             return Page(url, -1, str(e), now, False)
         self.stats["fetched"] += 1
-        if r.status_code < 500:
+        if r.status_code < 500 and self.persist:
             self._store(page)
         return page

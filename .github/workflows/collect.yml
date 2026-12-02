@@ -1,0 +1,88 @@
+name: collect
+# Citywide venue collection (musicmap/collect). All fetching runs here; the dev workspace is offline.
+# Trigger: Actions tab -> Run workflow, or push a change to triggers/collect.txt.
+# First line = space-separated JOBS run in parallel (matrix). Steps inside one job are joined by '+'.
+#   e.g.  "catalog+explore nysla_active donyc websites@0/4 websites@1/4"
+# Every step commits its results to main when it finishes (resumable via data/collect/checkpoints).
+# Raw pages are kept only in the Actions cache (never committed).
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Space-separated jobs; steps within a job joined by '+'"
+        required: true
+        default: "list"
+  push:
+    branches: [main]
+    paths: ["triggers/collect.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - id: m
+        env:
+          INPUT_JOBS: ${{ github.event.inputs.jobs }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then J="$INPUT_JOBS"; else J="$(head -n1 triggers/collect.txt)"; fi
+          echo "Jobs: $J"
+          python3 -c "import json,sys; print('matrix='+json.dumps({'job': sys.argv[1].split()}))" "$J" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      COLLECT_RUN_ID: ${{ github.run_id }}
+      COLLECT_COMMIT: "1"
+      MUSICMAP_RAW: ${{ github.workspace }}/rawcache
+      JOB: ${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt
+      - id: key
+        run: echo "k=$(echo "$JOB" | md5sum | cut -c1-10)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: rawcache
+          key: collect-raw-${{ steps.key.outputs.k }}-${{ github.run_id }}
+          restore-keys: collect-raw-${{ steps.key.outputs.k }}-
+      - name: Collect
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          export COLLECT_DEADLINE=$(( $(date +%s) + 19800 ))   # 5.5 h; job cap is 6 h
+          set -o pipefail
+          python -m musicmap.collect $(echo "$JOB" | tr '+' ' ') 2>&1 | tee collect_job.log
+      - name: Final commit (incl. log tail)
+        if: always()
+        run: |
+          mkdir -p data/collect/logs rawcache
+          tail -n 400 collect_job.log > "data/collect/logs/$(echo "$JOB" | tr '/@:+' '____' | cut -c1-120).log" || true
+          git add -A data/collect docs/collect || true
+          git diff --cached --quiet || git commit -qm "collect: final ($JOB, run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-${{ steps.key.outputs.k }}
+          path: collect_job.log
+          retention-days: 14
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: rawcache
+          key: collect-raw-${{ steps.key.outputs.k }}-${{ github.run_id }}
