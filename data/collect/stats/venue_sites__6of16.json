@@ -1,0 +1,33 @@
+{
+ "source": "venue_sites",
+ "shard": "6of16",
+ "source_type": "venue_site",
+ "group": "D",
+ "url": "(websites found in A\u2013C)",
+ "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 2618,
+ "observations": 2618,
+ "runtime_s": 3349,
+ "notes": "http://www.passblue.com/: ValueError: Invalid IPv6 URL",
+ "stats": {
+  "candidates_total": 42097,
+  "candidates_shard": 2619,
+  "sites_blocked": 294,
+  "site_errors": 1,
+  "sites_done_this_run": 2619
+ },
+ "fetch": {},
+ "run_id": "46798102702",
+ "finished_at": "2026-12-02T03:47:08+00:00",
+ "history": [
+  {
+   "run_id": "46798102702",
+   "status": "done",
+   "observations": 2618,
+   "runtime_s": 3349,
+   "finished_at": "2026-12-02T03:47:08+00:00"
+  }
+ ]
+}
