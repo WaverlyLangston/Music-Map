@@ -1,0 +1,52 @@
+{
+ "source": "parks_events_upcoming",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/w3wp-dpdi",
+ "method": "Socrata; NYC Parks public events (next 14 days), aggregated per location",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 617,
+ "observations": 203,
+ "runtime_s": 6,
+ "notes": "",
+ "stats": {
+  "columns": {
+   "w3wp-dpdi": [
+    "title",
+    "guid",
+    "link",
+    "description",
+    "registration_url",
+    "parkids",
+    "parknames",
+    "starttime",
+    "endtime",
+    "contact_phone",
+    "location",
+    "categories",
+    "coordinates",
+    "image"
+   ]
+  },
+  "locations": 203
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:21:48+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "done",
+   "observations": 203,
+   "runtime_s": 6,
+   "finished_at": "2026-12-02T01:21:48+00:00"
+  }
+ ]
+}
