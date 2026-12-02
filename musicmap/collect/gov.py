@@ -29,27 +29,33 @@ def _d(s):
 
 
 def _sla_rows(ctx: Ctx, dataset: str, status_label: str):
+    cols = set(columns(ctx, NYS, dataset))
+    cty = next(c for c in ("premisescounty", "premises_county", "county") if c in cols)
     counties = ",".join(f"'{c}'" for c in NYC_COUNTIES)
-    for batch in socrata_rows(ctx, NYS, dataset, where=f"premisescounty in({counties})"):
+    for batch in socrata_rows(ctx, NYS, dataset, where=f"{cty} in({counties})"):
         for r in batch:
             ctx.stats["records"] = ctx.stats.get("records", 0) + 1
             lat, lon = _pt(r.get("georeference"))
             desc = r.get("description")
-            addr = r.get("actualaddressofpremises")
-            ctx.add(source_record_id=r.get("licensepermitid"),
+            addr = pick(r, "actualaddressofpremises", "actual_address_of_premises")
+            lid = pick(r, "licensepermitid", "license_permit_id", "application_id")
+            ctx.add(source_record_id=lid,
                     source_url=f"https://data.ny.gov/d/{dataset}",
-                    name=r.get("dba") or r.get("legalname"), legal_name=r.get("legalname"), dba=r.get("dba"),
-                    category_raw=desc, status_raw=status_label,
-                    address_raw=", ".join(x for x in (addr, r.get("additionaladdressinformation"), r.get("city"), "NY", r.get("zipcode")) if x),
-                    street=addr, city=r.get("city"), borough=COUNTY_BORO.get((r.get("premisescounty") or "").lower()),
-                    zip=r.get("zipcode"), lat=lat, lon=lon,
-                    licenses=[{"type": f"SLA {r.get('class')} {desc}", "id": r.get("licensepermitid"), "status": status_label,
-                               "start": _d(r.get("originalissuedate")), "end": _d(r.get("expirationdate")),
-                               "legacy_serial": r.get("legacyserialnumber")}],
+                    name=r.get("dba") or pick(r, "legalname", "legal_name"), legal_name=pick(r, "legalname", "legal_name"), dba=r.get("dba"),
+                    category_raw=desc, status_raw=status_label + (f" ({r.get('status')})" if r.get("status") else ""),
+                    address_raw=", ".join(x for x in (addr, pick(r, "additionaladdressinformation", "additional_address_information"),
+                                                      r.get("city"), "NY", pick(r, "zipcode", "zip_code")) if x),
+                    street=addr, city=r.get("city"), borough=COUNTY_BORO.get((r.get(cty) or "").lower()),
+                    zip=pick(r, "zipcode", "zip_code"), lat=lat, lon=lon,
+                    licenses=[{"type": f"SLA {r.get('class')} {desc}", "id": lid, "status": status_label,
+                               "start": _d(pick(r, "originalissuedate", "original_issue_date", "received_date")),
+                               "end": _d(pick(r, "expirationdate", "expiration_date", "inactive_date", "inactivedate")),
+                               "legacy_serial": pick(r, "legacyserialnumber", "legacy_serial_number")}],
                     music_evidence=([{"kind": "license_class", "excerpt": desc, "url": None}]
                                     if re.search(r"cabaret|club|theat", desc or "", re.I) else None),
                     exclusion_signals=["theatre"] if re.search(r"theat", desc or "", re.I) else None,
-                    aka_address=r.get("akaaddress"), parent_license=r.get("parentlicenseid"))
+                    extras={k: v for k, v in r.items() if k in ("akaaddress", "aka_address", "parentlicenseid", "parent_license_id",
+                                                               "inactive_date", "status", "received_date") and v})
         ctx.flush()
 
 
@@ -91,10 +97,19 @@ def addr_join(*parts):
 
 
 def columns(ctx: Ctx, domain: str, dataset: str) -> list[str]:
-    p = ctx.get(f"https://{domain}/resource/{dataset}.json", interval=2.0, persist=False, params={"$limit": 1})
-    if not p.ok or not p.json():
-        raise RuntimeError(f"{dataset} sample -> {p.status}")
-    cols = list(p.json()[0].keys())
+    """Field names from the dataset metadata (a sample row omits null fields)."""
+    cols = []
+    m = ctx.get(f"https://{domain}/api/views/{dataset}.json", interval=2.0, persist=False, raise_blocked=False)
+    if m.ok:
+        try:
+            cols = [c["fieldName"] for c in m.json().get("columns", []) if not c["fieldName"].startswith(":")]
+        except (ValueError, KeyError):
+            cols = []
+    if not cols:
+        p = ctx.get(f"https://{domain}/resource/{dataset}.json", interval=2.0, persist=False, params={"$limit": 5})
+        if not p.ok or not p.json():
+            raise RuntimeError(f"{dataset} sample -> {p.status}")
+        cols = sorted({k for r in p.json() for k in r})
     ctx.stats.setdefault("columns", {})[dataset] = cols
     return cols
 
@@ -113,7 +128,7 @@ def nysla_inactive(ctx: Ctx):
 def nysla_pending(ctx: Ctx):
     try:
         _sla_rows(ctx, "f8i8-k2gm", "pending")
-    except RuntimeError as e:  # pending dataset may use different column names
+    except (RuntimeError, StopIteration) as e:  # pending dataset may use different column names
         ctx.notes.append(str(e)[:200])
         cols = columns(ctx, NYS, "f8i8-k2gm")
         cty = next((c for c in cols if "county" in c.lower()), None)
