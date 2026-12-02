@@ -1,0 +1,46 @@
+{
+ "source": "nys_dos_corps",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/n9v6-gdp6",
+ "method": "Socrata; Active Corporations, NYC counties, name keyword filter (music/venue words) \u2014 approach: keyword filter",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 1,
+ "notes": "StopIteration: ",
+ "stats": {
+  "columns": {
+   "n9v6-gdp6": [
+    "dos_id",
+    "initial_dos_filing_date",
+    "county",
+    "jurisdiction",
+    "entity_type",
+    "dos_process_address_1",
+    "dos_process_city",
+    "dos_process_state",
+    "dos_process_zip"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:37+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "error",
+   "observations": 0,
+   "runtime_s": 1,
+   "finished_at": "2026-12-02T01:18:37+00:00"
+  }
+ ]
+}
