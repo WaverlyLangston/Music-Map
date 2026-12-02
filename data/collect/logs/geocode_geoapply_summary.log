@@ -1,0 +1,356 @@
+
+===== geocode =====
+{
+ "shard": "0/1",
+ "todo": 659,
+ "geocoded": 659,
+ "with_bin": 519,
+ "remaining": 0,
+ "fetch": {
+  "fetched": 659,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ }
+}
+----- geocode done in 346s
+[commit] collect: geocode (run 46870969782)
+
+===== geoapply =====
+{
+ "bigapplejazz.parquet": {
+  "rows": 97,
+  "geocoded_before": 0,
+  "geocoded_after": 95
+ },
+ "cityparks_foundation.parquet": {
+  "rows": 8,
+  "geocoded_before": 0,
+  "geocoded_after": 1
+ },
+ "dcla_cig.parquet": {
+  "rows": 414,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "dcla_orgs.parquet": {
+  "rows": 2535,
+  "geocoded_before": 2204,
+  "geocoded_after": 2396
+ },
+ "dcla_programs.parquet": {
+  "rows": 14473,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "dcwp_historical.parquet": {
+  "rows": 11697,
+  "geocoded_before": 5927,
+  "geocoded_after": 6573
+ },
+ "dcwp_issued.parquet": {
+  "rows": 5488,
+  "geocoded_before": 159,
+  "geocoded_after": 168
+ },
+ "dice__0of3.parquet": {
+  "rows": 232,
+  "geocoded_before": 0,
+  "geocoded_after": 216
+ },
+ "dice__1of3.parquet": {
+  "rows": 217,
+  "geocoded_before": 0,
+  "geocoded_after": 193
+ },
+ "dice__2of3.parquet": {
+  "rows": 225,
+  "geocoded_before": 0,
+  "geocoded_after": 209
+ },
+ "dice_browse.parquet": {
+  "rows": 5,
+  "geocoded_before": 0,
+  "geocoded_after": 5
+ },
+ "dob_jobs_bis.parquet": {
+  "rows": 54132,
+  "geocoded_before": 52150,
+  "geocoded_after": 52150
+ },
+ "dodiy.parquet": {
+  "rows": 9,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "dohmh.parquet": {
+  "rows": 31486,
+  "geocoded_before": 30124,
+  "geocoded_after": 31071
+ },
+ "donyc.parquet": {
+  "rows": 735,
+  "geocoded_before": 0,
+  "geocoded_after": 594
+ },
+ "donyc_sitemap.parquet": {
+  "rows": 908,
+  "geocoded_before": 0,
+  "geocoded_after": 652
+ },
+ "irs_eo_bmf.parquet": {
+  "rows": 4261,
+  "geocoded_before": 0,
+  "geocoded_after": 3931
+ },
+ "library_computer_centers.parquet": {
+  "rows": 411,
+  "geocoded_before": 394,
+  "geocoded_after": 400
+ },
+ "march_inspections.parquet": {
+  "rows": 55,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "musicbrainz.parquet": {
+  "rows": 2869,
+  "geocoded_before": 0,
+  "geocoded_after": 1148
+ },
+ "nyc_permitted_events.parquet": {
+  "rows": 898,
+  "geocoded_before": 0,
+  "geocoded_after": 92
+ },
+ "nyc_permitted_events_hist.parquet": {
+  "rows": 135864,
+  "geocoded_before": 0,
+  "geocoded_after": 23583
+ },
+ "nycha_facilities.parquet": {
+  "rows": 441,
+  "geocoded_before": 415,
+  "geocoded_after": 441
+ },
+ "nycjazzrecord.parquet": {
+  "rows": 126,
+  "geocoded_before": 0,
+  "geocoded_after": 109
+ },
+ "nycom.parquet": {
+  "rows": 51,
+  "geocoded_before": 0,
+  "geocoded_after": 40
+ },
+ "nys_dos_corps.parquet": {
+  "rows": 95656,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "nysca_grants.parquet": {
+  "rows": 2044,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "nysla_active.parquet": {
+  "rows": 24821,
+  "geocoded_before": 0,
+  "geocoded_after": 24170
+ },
+ "nysla_inactive.parquet": {
+  "rows": 29998,
+  "geocoded_before": 0,
+  "geocoded_after": 29743
+ },
+ "nysla_pending.parquet": {
+  "rows": 1727,
+  "geocoded_before": 0,
+  "geocoded_after": 1703
+ },
+ "ohmyrockness.parquet": {
+  "rows": 2312,
+  "geocoded_before": 0,
+  "geocoded_after": 110
+ },
+ "osm.parquet": {
+  "rows": 8711,
+  "geocoded_before": 0,
+  "geocoded_after": 6141
+ },
+ "overture.parquet": {
+  "rows": 74620,
+  "geocoded_before": 0,
+  "geocoded_after": 69481
+ },
+ "parks_events_archive.parquet": {
+  "rows": 4069,
+  "geocoded_before": 0,
+  "geocoded_after": 805
+ },
+ "parks_events_upcoming.parquet": {
+  "rows": 203,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "parks_permit_areas.parquet": {
+  "rows": 3370,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "parks_structures.parquet": {
+  "rows": 91,
+  "geocoded_before": 0,
+  "geocoded_after": 0
+ },
+ "queens_library.parquet": {
+  "rows": 66,
+  "geocoded_before": 66,
+  "geocoded_after": 66
+ },
+ "sidewalk_cafe_hist.parquet": {
+  "rows": 324,
+  "geocoded_before": 0,
+  "geocoded_after": 324
+ },
+ "songkick.parquet": {
+  "rows": 193,
+  "geocoded_before": 0,
+  "geocoded_after": 169
+ },
+ "timeout.parquet": {
+  "rows": 49,
+  "geocoded_before": 0,
+  "geocoded_after": 20
+ },
+ "venue_sites__0of16.parquet": {
+  "rows": 2613,
+  "geocoded_before": 0,
+  "geocoded_after": 671
+ },
+ "venue_sites__10of16.parquet": {
+  "rows": 2482,
+  "geocoded_before": 0,
+  "geocoded_after": 677
+ },
+ "venue_sites__11of16.parquet": {
+  "rows": 2678,
+  "geocoded_before": 0,
+  "geocoded_after": 745
+ },
+ "venue_sites__12of16.parquet": {
+  "rows": 2625,
+  "geocoded_before": 0,
+  "geocoded_after": 726
+ },
+ "venue_sites__13of16.parquet": {
+  "rows": 2628,
+  "geocoded_before": 0,
+  "geocoded_after": 698
+ },
+ "venue_sites__14of16.parquet": {
+  "rows": 2628,
+  "geocoded_before": 0,
+  "geocoded_after": 695
+ },
+ "venue_sites__15of16.parquet": {
+  "rows": 2691,
+  "geocoded_before": 0,
+  "geocoded_after": 707
+ },
+ "venue_sites__1of16.parquet": {
+  "rows": 2634,
+  "geocoded_before": 0,
+  "geocoded_after": 661
+ },
+ "venue_sites__2of16.parquet": {
+  "rows": 2565,
+  "geocoded_before": 0,
+  "geocoded_after": 691
+ },
+ "venue_sites__3of16.parquet": {
+  "rows": 2567,
+  "geocoded_before": 0,
+  "geocoded_after": 675
+ },
+ "venue_sites__4of16.parquet": {
+  "rows": 2648,
+  "geocoded_before": 0,
+----- geoapply done in 156s
+[commit] collect: geoapply (run 46870969782)
+
+===== summary =====
+Observations: 558,983 from 41 sources
+Has address 73% · has coordinates (source or geocoder) 50% · Geocoded/BIN 48% · BIN 44% · phone 23% · email 8% · website 19% · calendar/ticketing 2% · capacity 1% · music evidence 10%
+
+By source type:
+  directory: 283
+  gov: 424,524
+  listing: 4,884
+  open_data: 83,331
+  reference: 3,916
+  venue_site: 42,045
+
+By borough:
+  Manhattan: 208,545
+  Brooklyn: 137,583
+  Queens: 91,216
+  (unknown): 53,919
+  Bronx: 47,602
+  Staten Island: 20,118
+
+By source (obs · geocoded · phone · website · music):
+  nyc_permitted_events_hist: 135,864 · 17% · 0% · 0% · 8%
+  nys_dos_corps: 95,656 · 0% · 0% · 0% · 11%
+  overture: 74,620 · 93% · 85% · 74% · 7%
+  dob_jobs_bis: 54,132 · 100% · 0% · 0% · 0%
+  venue_sites: 42,045 · 27% · 41% · 100% · 31%
+  dohmh: 31,486 · 99% · 100% · 0% · 0%
+  nysla_inactive: 29,998 · 99% · 0% · 0% · 0%
+  nysla_active: 24,821 · 97% · 0% · 0% · 2%
+  dcla_programs: 14,473 · 0% · 0% · 0% · 12%
+  dcwp_historical: 11,697 · 56% · 57% · 0% · 5%
+  osm: 8,711 · 70% · 38% · 43% · 2%
+  dcwp_issued: 5,488 · 3% · 3% · 0% · 0%
+  irs_eo_bmf: 4,261 · 92% · 0% · 0% · 44%
+  parks_events_archive: 4,069 · 20% · 0% · 0% · 23%
+  parks_permit_areas: 3,370 · 0% · 0% · 0% · 2%
+  musicbrainz: 2,869 · 40% · 0% · 28% · 100%
+  dcla_orgs: 2,535 · 95% · 99% · 0% · 21%
+  ohmyrockness: 2,312 · 5% · 0% · 0% · 100%
+  nysca_grants: 2,044 · 0% · 0% · 0% · 23%
+  nysla_pending: 1,727 · 99% · 0% · 0% · 2%
+  wikipedia: 1,047 · 17% · 0% · 13% · 100%
+  donyc_sitemap: 908 · 72% · 20% · 100% · 16%
+  nyc_permitted_events: 898 · 10% · 0% · 0% · 3%
+  donyc: 735 · 81% · 20% · 99% · 77%
+  dice: 674 · 92% · 3% · 19% · 100%
+  nycha_facilities: 441 · 100% · 0% · 0% · 0%
+  dcla_cig: 414 · 0% · 0% · 0% · 6%
+  library_computer_centers: 411 · 97% · 100% · 0% · 0%
+  sidewalk_cafe_hist: 324 · 100% · 0% · 0% · 0%
+  parks_events_upcoming: 203 · 0% · 0% · 0% · 5%
+  songkick: 193 · 88% · 0% · 98% · 100%
+  nycjazzrecord: 126 · 87% · 100% · 91% · 100%
+  bigapplejazz: 97 · 98% · 100% · 48% · 100%
+  parks_structures: 91 · 81% · 0% · 0% · 20%
+  queens_library: 66 · 100% · 100% · 0% · 0%
+  march_inspections: 55 · 0% · 0% · 0% · 0%
+  nycom: 51 · 78% · 98% · 20% · 100%
+  timeout: 49 · 41% · 0% · 0% · 100%
+  dodiy: 9 · 0% · 0% · 44% · 100%
+  cityparks_foundation: 8 · 12% · 0% · 0% · 100%
+
+Blocked: axs, bachtrack, bandsintown, brooklynvegan_tags, bushwickdaily_events, eventbrite, eventbrite_search, eventworld, jazz_nyc_org, live_music_project, mood_musicofourdesire, musicbrainz_api, newmusiccalendar, niva_directory, nyc_cecm_pages, nycgovparks_events, ohmyrockness_shows_api, overpass_api, resident_advisor, seetickets, shotgun, tixr, wikidata, wikidata_sparql
+
+Skipped: bklynlibrary_calendar, bkmag, brooklynvegan, bushwickdaily, foursquare_os, gothamist_wnyc, hypebot_concerts, newyorkclassicalreview, night_after_night, opendate, smalls_mezzrow, theskint, ticketweb, venuepilot
+
+Empty: brooklynpaper_events, dob_jobs_now, hothousejazz, humanitix, nonsensenyc, nycclassical_acma, nypl_events, salsavida, ticketweb_venues, universe_explore, wbgo, wbgo_calendar
+
+Partial: timeout_venue_pages
+{
+ "sources": 94,
+ "observations": 558983
+}
+----- summary done in 7s
+[commit] collect: summary (run 46870969782)
