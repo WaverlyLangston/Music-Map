@@ -1,0 +1,62 @@
+{
+ "source": "dcwp_historical",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/m4ph-grrm",
+ "method": "Socrata; DCWP Historical Licenses incl. retired cabaret / public dance hall categories",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 2,
+ "notes": "RuntimeError: no category column in m4ph-grrm: ['dca_license_number', 'license_type', 'license_creation_date', 'license_expiration_date', 'license_status', 'license_status_date', 'business_code', 'business_code_description', 'business_name', 'address_building', 'address_street_name', 'address_city', 'address_state', 'address_zip', 'contact_phone_number', 'borough_code', 'community_board', 'council",
+ "stats": {
+  "columns": {
+   "m4ph-grrm": [
+    "dca_license_number",
+    "license_type",
+    "license_creation_date",
+    "license_expiration_date",
+    "license_status",
+    "license_status_date",
+    "business_code",
+    "business_code_description",
+    "business_name",
+    "address_building",
+    "address_street_name",
+    "address_city",
+    "address_state",
+    "address_zip",
+    "contact_phone_number",
+    "borough_code",
+    "community_board",
+    "council_district",
+    "borough",
+    "latitude",
+    "longitude",
+    "bin",
+    "bbl",
+    "ct2020",
+    "nta2020"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:53+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "error",
+   "observations": 0,
+   "runtime_s": 2,
+   "finished_at": "2026-12-02T01:18:53+00:00"
+  }
+ ]
+}
