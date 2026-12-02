@@ -6,11 +6,11 @@
  "url": "https://nycjazzrecord.com/",
  "method": "current issue 'Club Directory' PDF (linked from homepage), parsed with pypdf",
  "robots": "n/a",
- "status": "empty",
- "records_fetched": 0,
- "observations": 0,
- "runtime_s": 3,
- "notes": "PDF parsed but no entries matched; text head: THE NEW YORK CITY JAZZ RECORD | December 2026 47 ROXANA AMED (Oct. 5, 1963 \u2013 Oct. 25, 2026) The buenos Aires-born vocalist died at age 63. Her father\u2019s folk- guitar background, plus listening to Doris",
+ "status": "done",
+ "records_fetched": 126,
+ "observations": 126,
+ "runtime_s": 8,
+ "notes": "",
  "stats": {},
  "fetch": {
   "fetched": 2,
@@ -18,8 +18,8 @@
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "46795377530",
- "finished_at": "2026-12-02T02:29:59+00:00",
+ "run_id": "46795687307",
+ "finished_at": "2026-12-02T02:32:12+00:00",
  "history": [
   {
    "run_id": "46787061071",
@@ -34,6 +34,13 @@
    "observations": 0,
    "runtime_s": 3,
    "finished_at": "2026-12-02T02:29:59+00:00"
+  },
+  {
+   "run_id": "46795687307",
+   "status": "done",
+   "observations": 126,
+   "runtime_s": 8,
+   "finished_at": "2026-12-02T02:32:12+00:00"
   }
  ]
 }
