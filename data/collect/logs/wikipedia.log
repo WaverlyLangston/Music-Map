@@ -1,0 +1,27 @@
+
+===== wikipedia =====
+{
+ "source": "wikipedia",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://en.wikipedia.org/wiki/Category:Music_venues_in_New_York_City",
+ "method": "/wiki/ category pages (+1 level of NYC subcategories) and each article (coords, infobox website/address/capacity, Wikidata id)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 1051,
+ "observations": 1047,
+ "runtime_s": 2179,
+ "notes": "Music_venues_in_Staten_Island -> 404; Defunct_nightclubs_in_New_York_City -> 404; Bars_in_New_York_City -> 404; Drinking_establishments_in_Brooklyn -> 404; Cabarets_in_New_York_City -> 404",
+ "stats": {},
+ "fetch": {
+  "fetched": 1089,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786495426",
+ "finished_at": "2026-12-02T01:57:51+00:00"
+}
+----- wikipedia done in 2179s
+[commit] collect: wikipedia (run 46786495426)
