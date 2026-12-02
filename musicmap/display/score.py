@@ -190,6 +190,11 @@ def score_names(df: pd.DataFrame, kind: str, site_txt: list[str], site_ld: list[
         w = W.get(r.tier, 0.2) * KIND_W.get(kind_, 0.5) * ovt_mult(r)
         if kind_ == "legal" and has_dba:
             w *= 0.3
+        if r.source == "irs_eo_bmf" and (len(r.value) >= 30 and re.search(r"\b(and|in|of|for|the|to|&)\s*$", r.value, re.I)
+                                          or re.fullmatch(r"[A-Za-z]{18,}", r.value.strip())):
+            continue                       # IRS names are cut at 35 characters / run together
+        if r.source == "irs_eo_bmf" and len(r.value) >= 34:
+            w *= 0.5; notes = notes + ["maybe_truncated"]
         if r.source == "overture" and COMPANY_CATS.search(r.category_raw or ""):
             w *= 0.35
             company_only_obs.add(r.obs_id)
@@ -239,7 +244,7 @@ def score_names(df: pd.DataFrame, kind: str, site_txt: list[str], site_ld: list[
     for nn, g in groups.items():
         s = _src_sum(g["src"])
         pen, why = 1.0, []
-        if name_in_texts(nn, site_txt):
+        if name_in_texts(nn, site_txt) and g["sources"] != {"site_check"}:
             s += 1.0
             g["tiers"].add("site_check")
             why.append("on own site")
@@ -303,7 +308,7 @@ def choose_variant(g: dict, nn: str, site_txt: list[str]) -> str:
         txt, src, tier, kind, w = v
         mixed = 0 if not NM.needs_case_fix(txt, tier not in ("site", "curated", "reference", "open", "civic_gov")) else 1
         stylised = 0 if re.search(r"[()’'!.&]", txt) and mixed == 0 else 1
-        return (rank.get(tier, 5) if tier != "site" else -1, mixed, stylised, -w)
+        return (mixed, rank.get(tier, 5) if tier != "site" else -1, stylised, -w)   # own style first, then trust
 
     best = own or sorted(vs, key=key)[0][0]
     # "The": keep only if the venue itself uses it (site / most mixed-case variants)
@@ -575,7 +580,32 @@ def score_phone(df: pd.DataFrame, stop: set, shared: dict, site_chk: list[dict],
 
 
 # ------------------------------------------------------------------ WEBSITE --
-def score_website(df: pd.DataFrame, stop: set, sidx: dict, name_ns: list[str], person: bool) -> dict:
+def site_corroborates(chk: dict | None, phones: set, addr_keys: set) -> bool:
+    """The page shows one of the venue's phone numbers or street addresses."""
+    if not chk:
+        return False
+    from .addr import parse, hn_key
+    try:
+        tels = set(json.loads(chk.get("tel_links") or "[]"))
+    except (TypeError, ValueError):
+        tels = set()
+    for k in ("ld_phone", "md_phone"):
+        p = N.norm_phone(chk.get(k))
+        if p:
+            tels.add(p)
+    if tels & phones:
+        return True
+    for k in ("ld_address", "md_address", "footer_address"):
+        v = chk.get(k)
+        if isinstance(v, str) and v:
+            hn, st = parse(v)
+            if hn and f"{hn_key(hn)} {st}" in addr_keys:
+                return True
+    return False
+
+
+def score_website(df: pd.DataFrame, stop: set, sidx: dict, name_ns: list[str], person: bool,
+                  phones: set | None = None, addr_keys: set | None = None) -> dict:
     W = df[df["site_key"].notna()]
     if W.empty:
         return {}
@@ -623,9 +653,12 @@ def score_website(df: pd.DataFrame, stop: set, sidx: dict, name_ns: list[str], p
         if stt == "redirected" and not agree:
             rej = rej or None
             s *= 0.5; why.append("redirects elsewhere")
+        corr = stt in ("live", "redirected") and site_corroborates(chk, phones or set(), addr_keys or set())
         if stt in ("live", "redirected"):
             s += 1.0 if agree else 0.25
             why.append("live" + (", name matches" if agree else ", name not confirmed"))
+            if corr:
+                s += 0.5; why.append("shows venue phone/address")
             if stt == "redirected":
                 why.append(f"redirects to {N.host_of(chk.get('final_url'))}")
         elif stt in ("blocked", "unknown", "unchecked"):
@@ -634,6 +667,8 @@ def score_website(df: pd.DataFrame, stop: set, sidx: dict, name_ns: list[str], p
             s *= 0.3; why.append("foreign country domain")
         if WIDGET_HOST_RX.match(g["host"] or ""):
             s *= 0.5; why.append("widget subdomain")
+        g["corr"] = corr
+        g["n_indep"] = len({x for x, _ in g["src"] if x != "venue_sites"})
         scored.append((0.0 if rej else s, key, g, rej, why, stt, agree, other, _src_sum(g["src"])))
     scored.sort(key=lambda x: -x[0])
     s, key, g, rej, why, stt, agree, other, _ = scored[0]
@@ -644,6 +679,8 @@ def score_website(df: pd.DataFrame, stop: set, sidx: dict, name_ns: list[str], p
         conf = min(conf * 0.75, 0.65)
     elif not agree:
         conf = min(conf, 0.6)
+    elif not g.get("corr") and g.get("n_indep", 0) < 2:
+        conf = min(conf, 0.74)   # name-only match from one collected source: lapsed domains keep the brand name
     if person:
         conf = min(conf, 0.1); why.append("person-named entity (privacy)")
     if rej:

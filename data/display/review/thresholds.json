@@ -1,10 +1,10 @@
 {
  "thresholds": {
   "name": 0.68,
-  "address": 0.62,
-  "phone": 0.65,
-  "website": 0.61,
-  "coords": 0.62
+  "address": 0.7,
+  "phone": 0.75,
+  "website": 0.75,
+  "coords": 0.7
  },
  "detail": {
   "name": [
@@ -35,5 +35,6 @@
    1.0,
    0.857
   ]
- }
+ },
+ "iteration_2_note": "raised after audit_1: phone 0.65->0.75, address 0.62->0.70, website 0.61->0.75 (with corroboration rule)"
 }

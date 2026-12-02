@@ -74,7 +74,15 @@ def run(write: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
             res["address"] = S.score_address(groups["address"].get(vid, empty["address"]), vrow, agree or not chks)
             res["phone"] = S.score_phone(groups["phone"].get(vid, empty["phone"]), stop, shared, own_chks, vid, person, agree)
             names_n = [nm["value"]] + [a for a, _ in nm.get("alts", [])] if nm else []
-            res["website"] = S.score_website(Wd, site_venues, sidx, names_n, person)
+            P_ = groups["phone"].get(vid, empty["phone"])
+            A_ = groups["address"].get(vid, empty["address"])
+            res["website"] = S.score_website(Wd, site_venues, sidx, names_n, person, set(P_["value"]),
+                                             set(A_["addr_key"].dropna()))
+        ad0 = res.get("address") or {}
+        if kind == "organization_only" and ad0 and not ad0.get("withheld") and \
+                set(ad0.get("sources", [])) <= {"irs_eo_bmf", "dcla_orgs", "dcla_programs", "dcla_cig", "nysca_grants", "nys_dos_corps"}:
+            ad0["confidence"] = min(ad0["confidence"], 0.4)
+            ad0["reason"] = clip("registry mailing address only (may be a residence); " + ad0["reason"])
         if v["status"] == "closed":
             for f in ("phone", "website"):
                 if res.get(f):
@@ -97,6 +105,8 @@ def run(write: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
                           "rejected": r.get("rejected"), "site_status": r.get("site_status"),
                           "name_agrees": r.get("name_agrees"), "flags": json.dumps(r.get("flags", []))})
             thr = T[f]
+            if f == "name" and kind in ("event_location", "organization_only"):
+                thr = 0.3      # not map pins: a clean, non-person name is enough (brief: "give them a name")
             show = r["confidence"] >= thr and r.get("display_value") is not None
             if f == "name" and person:
                 show = False

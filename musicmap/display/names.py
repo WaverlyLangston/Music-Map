@@ -6,8 +6,8 @@ from functools import lru_cache
 
 from ..dedupe import norm as N
 
-LEGAL_SUFFIX_RX = re.compile(r"[\s,]*\b(l\.?l\.?c|inc|incorporated|corp|corporation|ltd|l\.?p|l\.?l\.?p|p\.?l\.?l\.?c|"
-                             r"co(?=\.?$)|company(?=$))\.?\s*$", re.I)
+LEGAL_SUFFIX_RX = re.compile(r"[\s,]*\b(l\.?l\.?c|inc|incorporated|corp|corporation|ltd|l\.?p|l\.?l\.?p|p\.?l\.?l\.?c)"
+                             r"\.?\s*$", re.I)   # "Company" / "Co" stay: "Classic Stage Company"
 ATTN_RX = re.compile(r"\b(attn|c/o|care of)\b[:.]?.*$", re.I)
 DBA_RX = re.compile(r"^.*?\b(d/?b/?a|doing business as|a/?k/?a)\b[:.]?\s*", re.I)
 SCHEDULE_RX = re.compile(r"\(([^)]*(rip|closed|covid|reopen|still not|no mo|mon|tue|wed|thu|fri|sat|sun|day|night|"
@@ -115,6 +115,9 @@ def clean(raw: str | None, source: str = "") -> tuple[str, list[str]]:
     if not isinstance(raw, str):
         return "", ["empty"]
     s = re.sub(r"\s+", " ", raw).strip().strip("\"'“”")
+    s = re.sub(r"\^\s*(the)\s*$", r", \1", s, flags=re.I)                  # NYSCA "Lark Ascending, Inc.^The"
+    s = LEGAL_SUFFIX_RX.sub("", s.rsplit(",", 1)[0]) + ("," + s.rsplit(",", 1)[1] if re.search(r",\s*the\s*$", s, re.I) else "") \
+        if re.search(r",\s*the\s*$", s, re.I) else s
     m = re.fullmatch(r"(.+?)\s*,\s*(the|le|la|el|les|los)", s, re.I)      # licence style "LEASH,THE"
     if m:
         s = f"{m.group(2)} {m.group(1)}"
@@ -140,7 +143,7 @@ def clean(raw: str | None, source: str = "") -> tuple[str, list[str]]:
     if s2 != s and len(s2) >= 3:
         s = s2
         notes.append("loc_suffix")
-    s = re.sub(r"\s+", " ", s).strip(" ,;:-–—|")
+    s = re.sub(r"\s+", " ", s).strip(" ,;:-–—|/")
     if not re.search(r"[A-Za-z0-9]", s) or s.startswith(")") or len(s) < 2:
         notes.append("junk")
     return s, notes
@@ -174,7 +177,7 @@ def is_addressish(s: str) -> bool:
 
 # ------------------------------------------------------------------ styling --
 SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "de", "la", "le", "el", "y", "du",
-         "des", "del", "da", "di", "von", "van", "with"}
+         "des", "del", "da", "di", "von", "van", "with", "between"}
 KEEP_UPPER = {"NYC", "NY", "BK", "LIC", "USA", "DJ", "TV", "BAM", "LGBT", "LGBTQ", "MOMA", "CUNY", "NYU", "SUNY", "YMCA",
               "YWCA", "YM", "YWHA", "YMHA", "PS", "IS", "MS", "JHS", "HS", "NYPL", "BPL", "QPL", "UN", "II", "III", "IV",
               "VI", "VII", "VIII", "IX", "XI", "XII", "AME", "UFT", "SOB'S", "SOBS", "CBGB", "BB", "KGB", "LPR", "ABC",
@@ -186,7 +189,7 @@ def _cap_word(w: str, first: bool) -> str:
     if not w:
         return w
     up = w.upper()
-    if up in KEEP_UPPER:
+    if up in KEEP_UPPER or re.fullmatch(r"(PS|IS|MS|JHS|HS)\d+[A-Z]?", up):
         return up
     lw = w.lower()
     if not first and lw in SMALL:
@@ -225,6 +228,9 @@ def needs_case_fix(s: str, system_source: bool = True) -> bool:
         return False
     if letters.islower():
         return True
+    words = [w for w in re.findall(r"[A-Za-z]+", s) if len(w) >= 3]
+    if words and system_source and sum(w.isupper() for w in words) / len(words) >= 0.6 and not letters.isupper():
+        return True                                  # "PELHAM PARKWAY SOUTH between BOGART AVENUE and …"
     if not letters.isupper() or len(letters) < 4:
         return False
     if s.strip().upper() in KEEP_UPPER:

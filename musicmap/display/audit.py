@@ -19,7 +19,8 @@ ALLOC = {"business": 190, "outdoor_or_civic_place": 50, "event_location": 30, "o
 
 
 def source_mix(srcs: str) -> str:
-    s = set((srcs or "").split(","))
+    import re as _re
+    s = set(_re.findall(r"[a-z_]+", srcs or ""))
     if s & {"donyc", "donyc_sitemap", "ohmyrockness", "dice", "songkick", "nycjazzrecord", "timeout", "nycom",
             "bigapplejazz", "musicbrainz", "wikipedia"}:
         return "listing_or_reference"
