@@ -1,0 +1,65 @@
+{
+ "source": "dob_co_bis",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/bs8b-p36w",
+ "method": "Socrata; DOB (BIS) certificates of occupancy, rows mentioning assembly groups A-1..A-5 / assembly uses",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 143362,
+ "observations": 0,
+ "runtime_s": 58,
+ "notes": "BIS: occupancy-ish columns ['house_number']; capacity-ish []",
+ "stats": {
+  "columns": {
+   "bs8b-p36w": [
+    "job_number",
+    "job_type",
+    "c_o_issue_date",
+    "bin_number",
+    "borough",
+    "house_number",
+    "street_name",
+    "block",
+    "lot",
+    "postcode",
+    "application_status_raw",
+    "filing_status_raw",
+    "item_number",
+    "issue_type",
+    "latitude",
+    "longitude",
+    "community_board",
+    "council_district",
+    "census_tract",
+    "bin",
+    "bbl",
+    "nta",
+    "location",
+    ":@computed_region_efsh_h5xi",
+    ":@computed_region_f5dn_yrer",
+    ":@computed_region_yeji_bk3q",
+    ":@computed_region_92fq_4b7q",
+    ":@computed_region_sbqj_enih"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 4,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:20:40+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "done",
+   "observations": 0,
+   "runtime_s": 58,
+   "finished_at": "2026-12-02T01:20:40+00:00"
+  }
+ ]
+}
