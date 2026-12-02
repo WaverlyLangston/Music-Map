@@ -549,7 +549,8 @@ def nycjazzrecord(ctx: Ctx):
     home = ctx.get("https://nycjazzrecord.com/", persist=False)
     soup = BeautifulSoup(home.body, "lxml")
     links = [(a.get_text(" ", strip=True), urljoin(home.url, a["href"])) for a in soup.find_all("a", href=True)]
-    pdfs = [u for t, u in links if re.search(r"club directory", t, re.I) and u.lower().endswith(".pdf")]
+    pdfs = [u for t, u in links if re.search(r"/tnycjr\d{6}[^/]*\.pdf$", u, re.I)]  # full current issue
+    pdfs += [u for t, u in links if re.search(r"club directory", t, re.I) and u.lower().endswith(".pdf")]
     if not pdfs:
         ctx.status = "empty"; ctx.notes.append("no Club Directory link on homepage"); return
     tmp = schema.config.DATA / "collect_tmp" / "nycjr_directory.pdf"
@@ -779,7 +780,7 @@ def nycom(ctx: Ctx):
                 tail += " " + t
                 if len(tail) > 300 or (hasattr(sib, "name") and sib.name in ("b", "strong", "p", "h2", "h3")):
                     break
-            ph = re.search(r"\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", tail)
+            ph = re.search(r"\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", addr) or re.search(r"\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", tail[:60])
             ctx.stats["records"] = ctx.stats.get("records", 0) + 1
             ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=u, name=name,
                     website=href if href and href.startswith("http") and "ny.com" not in href else None,
@@ -814,7 +815,9 @@ def dodiy(ctx: Ctx):
             continue
         block.append(l)
         if l.startswith("Last Updated"):
-            if city and NYC_PLACES.search(city) and block:
+            person_like = bool(re.fullmatch(r"[A-Z][a-z'’\-]+(?: [A-Z]\.?)? [A-Z][a-z'’\-]+", block[0] if block else "")) and not \
+                re.search(r"(music|records?|collective|booking|presents|space|gallery|bar|club|house|hall|venue|production|noise|sound|fables|transcore|living)", block[0] if block else "", re.I)
+            if city and NYC_PLACES.search(city) and block and not person_like:
                 title = block[0]
                 desc = " ".join(block[1:-1])
                 desc = re.sub(r"\S+\s*\[at\]\s*\S+\s*\[dot\]\s*\w+|\S+@\S+|\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", "[contact withheld]", desc)
