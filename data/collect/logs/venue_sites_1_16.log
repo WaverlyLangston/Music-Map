@@ -1,2 +1,27 @@
 
 ===== venue_sites@1/16 =====
+{
+ "source": "venue_sites",
+ "shard": "1of16",
+ "source_type": "venue_site",
+ "group": "D",
+ "url": "(websites found in A\u2013C)",
+ "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 2,
+ "observations": 2,
+ "runtime_s": 10,
+ "notes": "",
+ "stats": {
+  "candidates_total": 42241,
+  "candidates_shard": 2638,
+  "sites_blocked": 1,
+  "sites_done_this_run": 2
+ },
+ "fetch": {},
+ "run_id": "46919621284",
+ "finished_at": "2026-12-02T15:52:01+00:00"
+}
+----- venue_sites@1/16 done in 10s
+[commit] collect: venue_sites@1/16 (run 46919621284)
