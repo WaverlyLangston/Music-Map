@@ -8,20 +8,20 @@
  "url": "(websites found in A\u2013C)",
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
- "status": "done",
- "records_fetched": 2,
- "observations": 2,
- "runtime_s": 10,
- "notes": "",
+ "status": "partial",
+ "records_fetched": 12,
+ "observations": 12,
+ "runtime_s": 19799,
+ "notes": "deadline: abandoned 1 in-flight sites (slow hosts)",
  "stats": {
   "candidates_total": 42241,
   "candidates_shard": 2638,
-  "sites_blocked": 1,
-  "sites_done_this_run": 2
+  "sites_blocked": 3,
+  "sites_done_this_run": 12
  },
  "fetch": {},
- "run_id": "46919621284",
- "finished_at": "2026-12-02T15:52:01+00:00"
+ "run_id": "46858204408",
+ "finished_at": "2026-12-02T15:39:42+00:00"
 }
------ venue_sites@1/16 done in 10s
-[commit] collect: venue_sites@1/16 (run 46919621284)
+----- venue_sites@1/16 done in 19799s
+[commit] collect: venue_sites@1/16 (run 46858204408)
