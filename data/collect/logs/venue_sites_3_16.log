@@ -9,20 +9,19 @@
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2558,
- "observations": 2558,
- "runtime_s": 3386,
- "notes": "https://cafelafenyc.com/: AttributeError: 'list' object has no attribute 'get'; https://jandmstudiosny.com/: ValueError: Invalid IPv6 URL",
+ "records_fetched": 9,
+ "observations": 9,
+ "runtime_s": 30,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2560,
-  "sites_blocked": 267,
-  "site_errors": 2,
-  "sites_done_this_run": 2560
+  "candidates_total": 42241,
+  "candidates_shard": 2569,
+  "sites_blocked": 1,
+  "sites_done_this_run": 9
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:47:37+00:00"
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:19+00:00"
 }
------ venue_sites@3/16 done in 3386s
-[commit] collect: venue_sites@3/16 (run 46798102702)
+----- venue_sites@3/16 done in 30s
+[commit] collect: venue_sites@3/16 (run 46809106415)
