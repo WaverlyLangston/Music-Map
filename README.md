@@ -29,6 +29,30 @@ H3 res-9 grid (pilot + 2.5 km) ──► r5py walking matrix ≤ 30 min ──�
 | `docs/` | Metrics, health report, vetting notes |
 | `EXPERIMENTS.md` | Every approach tried, metrics, decisions |
 
+## Citywide venue collection (Dec 2026)
+
+A one-time, collection-only build of every place in NYC observed hosting live music (all five boroughs).
+**Nothing is deduplicated, validated or filtered yet** — each row is one sighting of a place in one source,
+tagged with `music_evidence`, `dj_evidence` and `exclusion_signals` so the later filter step can decide.
+
+| Path | What |
+|---|---|
+| `musicmap/collect/` | Collectors (`gov.py` A, `opendata.py` B, `listings.py` C, `sites.py` D), schema/normalizers (`schema.py`), GeoSearch cache (`geo.py`), sources table + DuckDB (`summary.py`) |
+| `data/collect/observations/<source>[__shard].parquet` | Append-only observations (one row per sighting; `run_id` per run) |
+| `data/collect/sources.parquet`, `docs/collect/sources.md` | One row per source: method, robots, status, counts, field completeness, notes |
+| `data/collect/geocache/` | GeoSearch results keyed by normalized address (BIN/BBL/lat/lon) |
+| `data/collect/checkpoints/`, `stats/`, `logs/` | Resume state, per-run stats, log tails |
+| `docs/collect/LOG.md` | Potential issues / went well / could be improved |
+
+Run it: Actions → **collect** → *Run workflow* with space-separated jobs (steps in a job joined by `+`, shards as `name@i/n`),
+or put that line first in `triggers/collect.txt` and push. Examples: `donyc ohmyrockness`, `venue_sites@0/16 … venue_sites@15/16`,
+`geocode+geoapply+summary`. `python -m musicmap.collect list` shows all sources. Query locally:
+`python -m musicmap.collect summary` rebuilds `data/collect/collect.duckdb` (tables `observations`, `sources`, `geocache`; Postgres-portable types).
+
+Rules followed: robots.txt everywhere (APIs whose robots disallow bots were replaced by dumps/extracts or marked blocked),
+≥2 s per host (3 s for venue websites), no Ticketmaster/SeatGeek data, no keys or paid sources, blocked sources logged not evaded,
+no social-media scraping, facts + ≤200-char evidence only, no private individuals' names/contacts, raw pages only in the Actions cache.
+
 ## Running
 
 Network access lives in **GitHub Actions** (`.github/workflows/pipeline.yml`):
