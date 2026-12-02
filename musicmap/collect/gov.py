@@ -705,7 +705,7 @@ def _dob_jobs(ctx: Ctx, dataset: str, label: str):
                     permits=[{"type": f"DOB job filing ({label}) {r.get(jt) if jt else ''}".strip(), "id": jid,
                               "dates": [_d(pick(r, "pre__filing_date", "filing_date", "latest_action_date", "approved_date"))],
                               "event_type": "place of assembly" if (jt and r.get(jt) == "PA") else "assembly occupancy", "event_name": None}],
-                    music_evidence=([{"kind": "occupancy", "excerpt": schema.clip(occ_txt), "url": None}] if m else None),
+                    occupancy_text=schema.clip(occ_txt),
                     extras=extras_of(r, set(occ) | {"owner_s_first_name", "owner_s_last_name", "applicant_s_first_name",
                                                     "applicant_s_last_name", "owner_s_business_name", "owner_sphone__",
                                                     "applicant_license__", "applicant_professional_title", "owner_s_house_number",
