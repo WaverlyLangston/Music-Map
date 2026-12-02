@@ -1,0 +1,34 @@
+{
+ "source": "parks_events_archive",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/cpcm-i88g",
+ "method": "Socrata; NYC Parks events listing archive: event locations joined to event listing + categories",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 74880,
+ "observations": 4069,
+ "runtime_s": 220,
+ "notes": "",
+ "stats": {
+  "locations": 4069
+ },
+ "fetch": {
+  "fetched": 10,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:25:30+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "done",
+   "observations": 4069,
+   "runtime_s": 220,
+   "finished_at": "2026-12-02T01:25:30+00:00"
+  }
+ ]
+}
