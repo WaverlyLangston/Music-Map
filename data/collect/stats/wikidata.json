@@ -9,19 +9,19 @@
  "status": "error",
  "records_fetched": 0,
  "observations": 0,
- "runtime_s": 48,
- "notes": "RuntimeError: wikidata -> -1: HTTPSConnectionPool(host='query.wikidata.org', port=443): Read timed out. (read timeout=45)",
+ "runtime_s": 68,
+ "notes": "RuntimeError: wikidata -> 504: upstream request timeout",
  "stats": {
   "classes": 541
  },
  "fetch": {
-  "fetched": 1,
+  "fetched": 2,
   "cache_hits": 0,
   "robots_blocked": 0,
-  "errors": 1
+  "errors": 0
  },
- "run_id": "46785170284",
- "finished_at": "2026-12-02T01:12:33+00:00",
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:19:30+00:00",
  "history": [
   {
    "run_id": "46784721596",
@@ -36,6 +36,13 @@
    "observations": 0,
    "runtime_s": 48,
    "finished_at": "2026-12-02T01:12:33+00:00"
+  },
+  {
+   "run_id": "46786060425",
+   "status": "error",
+   "observations": 0,
+   "runtime_s": 68,
+   "finished_at": "2026-12-02T01:19:30+00:00"
   }
  ]
 }
