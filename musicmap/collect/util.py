@@ -146,7 +146,7 @@ def socrata_rows(ctx: Ctx, domain: str, dataset: str, where: str | None = None, 
             params["$where"] = where
         if select:
             params["$select"] = select
-        p = ctx.get(base, interval=1.0, persist=False, params=params, check_robots=False)
+        p = ctx.get(base, interval=2.0, persist=False, params=params, check_robots=False, timeout=180)
         if not p.ok:
             raise RuntimeError(f"{dataset} -> {p.status}: {p.body[:300]}")
         batch = p.json()

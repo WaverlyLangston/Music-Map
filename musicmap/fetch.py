@@ -161,7 +161,7 @@ class Fetcher:
 
     # ---------- main ----------
     def get(self, url: str, max_age_h: float | None = None, params: dict | None = None,
-            headers: dict | None = None, check_robots: bool = True) -> Page:
+            headers: dict | None = None, check_robots: bool = True, timeout: float = 45) -> Page:
         if params:
             url = requests.Request("GET", url, params=params).prepare().url
         c = self.cached(url)
@@ -178,7 +178,7 @@ class Fetcher:
         self._throttle(url)
         now = datetime.now(timezone.utc).isoformat()
         try:
-            r = self.s.get(url, timeout=45, headers=headers or {})
+            r = self.s.get(url, timeout=timeout, headers=headers or {})
             if "charset" not in r.headers.get("content-type", "").lower():
                 r.encoding = "utf-8"
             page = Page(url, r.status_code, fix_mojibake(r.text), now, False, r.headers.get("content-type", ""))

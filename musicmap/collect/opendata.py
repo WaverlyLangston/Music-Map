@@ -200,7 +200,7 @@ WD_ITEMS = """SELECT ?item ?itemLabel ?type ?typeLabel ?coord ?website ?capacity
 
 def _sparql(ctx, q):
     p = ctx.get("https://query.wikidata.org/sparql", interval=3, persist=False, params={"query": q, "format": "json"},
-                headers={"Accept": "application/sparql-results+json"}, check_robots=False)
+                headers={"Accept": "application/sparql-results+json"}, check_robots=False, timeout=180)
     if not p.ok:
         raise RuntimeError(f"wikidata -> {p.status}: {p.body[:200]}")
     return p.json()["results"]["bindings"]
@@ -406,9 +406,9 @@ def foursquare_os(ctx: Ctx):
     p = ctx.get(f"{FSQ_S3}/?list-type=2&prefix=release/&delimiter=/", persist=False, check_robots=False, raise_blocked=False)
     if not p.ok:
         ctx.status = "skipped"; ctx.notes.append(f"anonymous S3 listing -> {p.status}; skipped (no account rule)"); return
-    rels = sorted(re.findall(r"<Prefix>(release/dt=[^<]+/)</Prefix>", p.body))
+    rels = sorted(set(re.findall(r"(release/dt=[^</]+/)", p.body)))
     if not rels:
-        ctx.status = "skipped"; ctx.notes.append("no releases listed"); return
+        ctx.status = "skipped"; ctx.notes.append("no releases listed: " + re.sub(r"\s+", " ", p.body[:600])); return
     rel = rels[-1]
     files, token = [], None
     while True:
