@@ -8,3 +8,7 @@ data/osm/*.pbf
 .pytest_cache/
 data/musicmap.duckdb
 data/collect/collect.duckdb
+
+# dedupe work files
+data/dedupe/work/
+data/dedupe/dedupe.duckdb*

@@ -1,0 +1,151 @@
+"""Stage 6: business-versus-building rules on top of Splink + deterministic keys.
+
+Every candidate pair (Splink p >= 0.01, or a deterministic key link) gets features and a decision:
+  match / nonmatch / cannot (cannot-link) / successor / borderline / defer_noloc
+with the deciding party (key, splink, rule) and a short reason. Borderline pairs go to Claude review.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pandas as pd
+
+from . import norm as N
+from .keys import load_places
+from .prep import WORK
+
+T_HI, T_LO = 0.9, 0.05            # recalibrated after review; see METHODS.md
+LIC_SOURCES = {"nysla_active", "nysla_inactive", "nysla_pending", "dcwp_historical", "dcwp_issued",
+               "sidewalk_cafe_hist"}
+
+
+def _names(r):
+    out = [r.name_n]
+    if r.legal_n:
+        out.append(r.legal_n)
+    if r.name_base and r.name_base != r.name_n:
+        out.append(r.name_base)
+    out += [a for a in (list(r.alt_n) if r.alt_n is not None else [])][:4]
+    return [x for x in out if x]
+
+
+def best_sim(a, b) -> float:
+    return max((N.name_sim(x, y) for x in _names(a) for y in _names(b)), default=0.0)
+
+
+def alias_ev(a, b) -> str | None:
+    if a.name_base and a.name_base == b.name_base and (a.room or b.room):
+        return "room/stage suffix"
+    for x in _names(a):
+        for y in _names(b):
+            if N.contains(x, y):
+                return "name contains other"
+    if a.legal_n and b.legal_n and a.legal_n == b.legal_n:
+        return "same legal name"
+    if a.legal_n and N.name_sim(a.legal_n, b.name_n) >= 0.9 or b.legal_n and N.name_sim(b.legal_n, a.name_n) >= 0.9:
+        return "DBA vs legal name"
+    return None
+
+
+def dist(a, b):
+    if a.lat_n is None or b.lat_n is None or (isinstance(a.lat_n, float) and math.isnan(a.lat_n)) \
+            or (isinstance(b.lat_n, float) and math.isnan(b.lat_n)):
+        return None
+    p = math.pi / 180
+    d = 0.5 - math.cos((b.lat_n - a.lat_n) * p) / 2 + math.cos(a.lat_n * p) * math.cos(b.lat_n * p) * \
+        (1 - math.cos((b.lon_n - a.lon_n) * p)) / 2
+    return 12742000 * math.asin(math.sqrt(max(d, 0)))
+
+
+def has_loc(a) -> bool:
+    return bool((a.lat_n is not None and not (isinstance(a.lat_n, float) and math.isnan(a.lat_n)))
+                or a.bin_n or a.addr_key)
+
+
+def lic_period(a):
+    if a.source not in LIC_SOURCES or not a.lic_start:
+        return None
+    end = a.lic_end or ("9999-12-31" if (a.lic_status or "").lower().startswith(("active", "pending")) else None)
+    return (a.lic_start, end or a.lic_start)
+
+
+def features(a, b, p, key):
+    d = dist(a, b)
+    same_bin = bool(a.bin_n and a.bin_n == b.bin_n)
+    same_addr = bool(a.addr_key and a.addr_key == b.addr_key)
+    same_bbl = bool(a.bbl_n and a.bbl_n == b.bbl_n)
+    same_bldg = same_bin or same_addr or (d is not None and d < 30)
+    ns = best_sim(a, b)
+    al = alias_ev(a, b)
+    pa, pb = lic_period(a), lic_period(b)
+    overlap = None
+    if pa and pb:
+        overlap = pa[0] <= pb[1] and pb[0] <= pa[1]
+    return dict(dist=d, same_bin=same_bin, same_addr=same_addr, same_bbl=same_bbl, same_bldg=same_bldg,
+                ns=round(ns, 3), alias=al, lic_overlap=overlap,
+                same_phone=bool(a.phone_n and a.phone_n == b.phone_n),
+                same_site=bool(a.site and a.site == b.site),
+                noloc=not (has_loc(a) and has_loc(b)), p=p, key=key)
+
+
+def decide(f, a, b) -> tuple[str, str, str]:
+    """returns (decision, party, reason)."""
+    named_alias = f["alias"] is not None
+    strong_name = f["ns"] >= 0.8 or named_alias
+    if f["key"] and f["noloc"]:
+        return "match", "key", f"shared key {f['key'][:80]} (one side has no location)"
+    if f["noloc"]:
+        return "defer_noloc", "rule", "one side has no location; name-only attach step"
+    diff_lic = a.lic_id and b.lic_id and a.lic_id != b.lic_id
+    if f["lic_overlap"] is True and diff_lic and f["same_bldg"] and f["ns"] < 0.75 and not named_alias:
+        return "cannot", "rule", "two different licences active at the same time at one premises"
+    if f["lic_overlap"] is False and f["same_bldg"] and f["ns"] < 0.75 and not named_alias:
+        return "successor", "rule", "non-overlapping licences, different names, same premises"
+    if f["dist"] is not None and f["dist"] > 300 and not f["same_bin"] and not f["same_addr"]:
+        return "nonmatch", "rule", f"{f['dist']:.0f} m apart"
+    if f["key"]:
+        return "match", "key", f"shared key {f['key'][:80]}"
+    if f["same_bldg"] and f["ns"] < 0.5 and not named_alias and not (f["same_phone"] or f["same_site"]):
+        return "nonmatch", "rule", f"same building, different names ({f['ns']:.2f}), no alias evidence"
+    if f["p"] >= T_HI and strong_name and (f["same_bldg"] or (f["dist"] is not None and f["dist"] <= 100)
+                                          or f["same_bbl"]):
+        return "match", "splink", f"p={f['p']:.3f} name {f['ns']:.2f}{' ' + f['alias'] if named_alias else ''}"
+    if f["p"] < T_LO and not (f["same_phone"] or f["same_site"]):
+        return "nonmatch", "splink", f"p={f['p']:.3f}"
+    if f["ns"] < 0.35 and not named_alias and not (f["same_phone"] or f["same_site"]):
+        return "nonmatch", "rule", f"names unrelated ({f['ns']:.2f})"
+    return "borderline", "splink", f"p={f['p']:.3f} name {f['ns']:.2f} d={f['dist'] if f['dist'] is None else round(f['dist'])}"
+
+
+class R:
+    def __init__(self, d):
+        self.__dict__.update(d)
+
+
+def run(iteration: int = 1):
+    p = load_places()
+    recs = {r["obs_id"]: R(r) for r in p.to_dict("records")}
+    sp = pd.read_parquet(WORK / "splink_pairs.parquet")
+    ke = pd.read_parquet(WORK / "key_edges.parquet")
+    pairs = {}
+    for l, r, pr in zip(sp["unique_id_l"], sp["unique_id_r"], sp["match_probability"]):
+        pairs[(min(l, r), max(l, r))] = [float(pr), None]
+    for l, r, k in zip(ke["l"], ke["r"], ke["keys"]):
+        pairs.setdefault((min(l, r), max(l, r)), [None, None])[1] = k
+    rows = []
+    for (l, r), (pr, k) in pairs.items():
+        a, b = recs.get(l), recs.get(r)
+        if a is None or b is None:
+            continue
+        f = features(a, b, pr if pr is not None else 0.0, k)
+        dec, party, why = decide(f, a, b)
+        rows.append(dict(obs_l=l, obs_r=r, **f, decision=dec, party=party, reason=why[:200], iteration=iteration))
+    out = pd.DataFrame(rows)
+    out.to_parquet(WORK / "pairs.parquet", index=False)
+    print(out.groupby(["decision", "party"]).size().to_string())
+    return out
+
+
+if __name__ == "__main__":
+    run()
