@@ -4,22 +4,24 @@
  "source_type": "reference",
  "group": "B",
  "url": "https://query.wikidata.org/sparql",
- "method": "SPARQL: venue-type items located in NYC (P131+ Q60)",
+ "method": "SPARQL: subclasses of music venue/nightclub/concert hall/opera/bar/theatre/event venue/PAC; items within 32 km of NYC; kept if inside NYC ZCTAs",
  "robots": "n/a",
  "status": "error",
  "records_fetched": 0,
  "observations": 0,
- "runtime_s": 45,
+ "runtime_s": 48,
  "notes": "RuntimeError: wikidata -> -1: HTTPSConnectionPool(host='query.wikidata.org', port=443): Read timed out. (read timeout=45)",
- "stats": {},
+ "stats": {
+  "classes": 541
+ },
  "fetch": {
-  "fetched": 0,
+  "fetched": 1,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 1
  },
- "run_id": "46784721596",
- "finished_at": "2026-12-02T01:09:11+00:00",
+ "run_id": "46785170284",
+ "finished_at": "2026-12-02T01:12:33+00:00",
  "history": [
   {
    "run_id": "46784721596",
@@ -27,6 +29,13 @@
    "observations": 0,
    "runtime_s": 45,
    "finished_at": "2026-12-02T01:09:11+00:00"
+  },
+  {
+   "run_id": "46785170284",
+   "status": "error",
+   "observations": 0,
+   "runtime_s": 48,
+   "finished_at": "2026-12-02T01:12:33+00:00"
   }
  ]
 }
