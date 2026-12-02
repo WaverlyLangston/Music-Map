@@ -6,7 +6,7 @@
 - 2026-12-02: GeoSearch is an API, not a crawl; ~79k distinct addresses, so it runs as 2 jobs at 0.5 s/request each (≈4 req/s total); a 2 s interval would need ~2 days. Listing/DIY addresses go first.
 
 - 2026-12-02: Historical permitted events: Socrata 503s on deep offsets; fixed by paging one year at a time with 5xx backoff.
-- 2026-12-02: Two venue_sites shards hung on slow hosts past the 6 h cap and lost their round-2 commit; the crawler now abandons in-flight sites at the deadline and exits hard.
+- 2026-12-02: Two venue_sites shards stalled for hours: some sites set robots Crawl-delay in the thousands of seconds, which the fetcher honoured. Sites with Crawl-delay > 20 s are now skipped (logged as blocked), and the crawler abandons in-flight sites at the deadline.
 - 2026-12-02: DOB certificate-of-occupancy datasets carry no occupancy group or occupant load, so capacity from DOB is missing; assembly occupancy comes from BIS job filings (A-* / job type PA) instead. DOB NOW job filings have no occupancy columns.
 - 2026-12-02: Foursquare OS Places: the public S3 bucket is now empty and the data needs a Hugging Face account, so it was skipped.
 - 2026-12-02: Overture and the DOS keyword filter are broad (clinics, gyms, every "CAFE LLC"), so a lot of noise needs filtering downstream.

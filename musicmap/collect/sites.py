@@ -95,6 +95,15 @@ def analyze_site(root: str, interval: float = 3.0, max_pages: int = 9) -> dict:
            "calendar_url": None, "ical_url": None, "rss_url": None, "jsonld_events": 0, "event_dates": [],
            "music_evidence": [], "excl": set(), "dj": "none", "capacity": None, "rental": None, "places": [],
            "platforms": set(), "status": None, "blocked": None, "title": None}
+    if f.allowed(root):
+        rp = f._robots.get(f"{urlsplit(root).scheme}://{urlsplit(root).netloc}")
+        try:
+            cd = float(rp.crawl_delay(schema.config.USER_AGENT) or 0) if rp is not None else 0
+        except (TypeError, ValueError):
+            cd = 0
+        if cd > 20:  # honouring e.g. Crawl-delay: 3600 for 9 pages would stall a worker for hours -> skip the site
+            out["status"], out["blocked"] = 0, f"crawl_delay_{int(cd)}s"
+            return out
     p = f.get(root, max_age_h=24 * 14)
     out["status"] = p.status
     b = is_blocked(p)
