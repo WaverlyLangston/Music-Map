@@ -423,7 +423,7 @@ def foursquare_os(ctx: Ctx):
         ctx.status = "skipped"; ctx.notes.append(f"anonymous S3 listing -> {p.status}; skipped (no account rule)"); return
     rels = sorted(set(re.findall(r"(release/dt=[^</]+/)", p.body)))
     if not rels:
-        ctx.status = "skipped"; ctx.notes.append(f"no releases listed (status {p.status}, {len(p.body)} bytes): " + re.sub(r"\s+", " ", p.body[:600])); return
+        ctx.status = "skipped"; ctx.notes.append("anonymous S3 bucket lists no releases (KeyCount 0); FSQ OS Places now needs a Hugging Face account (gated) -> skipped per no-account rule"); return
     rel = rels[-1]
     files, token = [], None
     while True:

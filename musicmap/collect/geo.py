@@ -25,7 +25,15 @@ ABBR = {"street": "st", "avenue": "ave", "av": "ave", "boulevard": "blvd", "plac
 HN_RX = re.compile(r"^\s*(\d+[a-z]?(?:-\d+[a-z]?)?)\b", re.I)
 
 
+def _s(x):
+    try:
+        return x if isinstance(x, str) and not pd.isna(x) else None
+    except (TypeError, ValueError):
+        return None
+
+
 def _addr_text(street, address_raw):
+    street, address_raw = _s(street), _s(address_raw)
     for a in (street, address_raw):
         if isinstance(a, str) and HN_RX.match(a) and re.search(r"[a-z]{2}", a, re.I):
             return a
@@ -37,6 +45,7 @@ def _addr_text(street, address_raw):
 
 
 def addr_key(street, address_raw, zip_, borough) -> str | None:
+    zip_, borough = _s(zip_), _s(borough)
     a = _addr_text(street, address_raw)
     if not a:
         return None
@@ -52,6 +61,7 @@ def addr_key(street, address_raw, zip_, borough) -> str | None:
 
 
 def query_text(street, address_raw, zip_, borough) -> str | None:
+    zip_, borough = _s(zip_), _s(borough)
     a = _addr_text(street, address_raw)
     if not a:
         return None
