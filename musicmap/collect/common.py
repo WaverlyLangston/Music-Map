@@ -51,16 +51,22 @@ def ticketing_of(url: str | None) -> dict | None:
     for name, rx in TICKET_PATTERNS:
         m = rx.search(url)
         if m:
-            return {"platform": name, "account_or_venue_id": m.group(1) if m.groups() else None,
-                    "url": schema.norm_url(url)}
+            is_venue = bool(re.search(r"/(venues?|v|o|groups|organizer|org|clubs|c|users|producer)/", url, re.I)) or name in ("ticketleap", "ludus", "tock", "songkick", "bandsintown")
+            return {"platform": name, "account_or_venue_id": (m.group(1) if m.groups() else None) if is_venue else None,
+                    "url": schema.norm_url(url.replace("&amp;", "&")), "kind": "venue" if is_venue else "event"}
     return None
 
 
 def merge_ticketing(lst: list, t: dict | None, cap: int = 12) -> list:
     if not t:
         return lst
+    if t.get("kind") == "event" and any(x["platform"] == t["platform"] for x in lst):
+        return lst  # one sample event URL per platform is enough
     key = (t["platform"], t.get("account_or_venue_id"))
-    if not any((x["platform"], x.get("account_or_venue_id")) == key for x in lst) and len(lst) < cap:
+    same = [x for x in lst if (x["platform"], x.get("account_or_venue_id")) == key]
+    if not same and len(lst) < cap:
+        if t.get("kind") == "venue":  # a venue/account page supersedes an event-only entry of the same platform
+            lst[:] = [x for x in lst if not (x["platform"] == t["platform"] and x.get("kind") == "event")]
         lst.append(t)
     return lst
 

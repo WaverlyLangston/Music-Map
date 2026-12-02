@@ -39,12 +39,13 @@ EMAIL_JUNK = re.compile(r"(\.(png|jpg|jpeg|gif|webp|svg|css|js)$|example\.|sentr
 BOOKING_LOCAL = re.compile(r"^(book|booking|bookings|talent|music|band|bands|events?|private|rentals?|shows?|live|"
                            r"programming|concerts?|perform|entertainment|calendar|submissions?)", re.I)
 PHONE_RX = re.compile(r"(?:tel:|\b)(\+?1[\s.\-]?)?\(?([2-9]\d{2})\)?[\s.\-]([2-9]\d{2})[\s.\-](\d{4})\b")
-ADDR_RX = re.compile(r"\b(\d{1,5}(?:-\d{1,4})?\s+(?:[NSEW]\.?\s+|North\s+|South\s+|East\s+|West\s+)?[A-Za-z0-9 .'’]{2,40}?\s"
+ADDR_RX = re.compile(r"(?<![\d.$,])\b(\d{1,5}(?:-\d{1,4})?\s+(?:[NSEW]\.?\s+|North\s+|South\s+|East\s+|West\s+)?(?:[A-Za-z0-9 .'’]{1,30}?\s)?"
                      r"(?:St(?:reet)?|Ave(?:nue)?|Av|Blvd|Boulevard|Pl(?:ace)?|Rd|Road|Broadway|Bowery|Sq(?:uare)?|Way|Ln|Lane|"
                      r"Dr(?:ive)?|Pkwy|Parkway|Terrace|Ct|Court|Plaza|Highway|Hwy|Tpke)\b\.?"
                      r"(?:,?\s*(?:#|Suite|Ste\.?|Fl(?:oor)?\.?|Unit)\s*[\w\-]+)?"
                      r"(?:,?\s*(?:New York|NYC|Brooklyn|Queens|Bronx|Staten Island|Manhattan|Long Island City|Astoria|Ridgewood|"
-                     r"Flushing|Jamaica|[A-Z][a-z]+)\s*,?\s*(?:NY|New York)?\s*,?\s*(1[01]\d{3}))?)")
+                     r"Flushing|Jamaica|Bushwick|Williamsburg|Greenpoint)\s*,?\s*(?:NY|New York)?\s*,?\s*(1[01]\d{3})?|"
+                     r",?\s*(?:NY|New York),?\s*(1[01]\d{3})))")
 CAPACITY_RX = re.compile(r"(?:capacity(?: of)?(?: up to)?|holds|accommodat(?:es|ing)(?: up to)?|up to)\s*:?\s*(\d{2,5})\s*"
                          r"(?:people|guests|persons|standing|seated|capacity)?", re.I)
 RENTAL_RX = re.compile(r"(private (events?|parties|party)|event rental|venue rental|rent (the|our) (space|venue|room)|buyouts?|"
@@ -152,6 +153,7 @@ def analyze_site(root: str, interval: float = 3.0, max_pages: int = 9) -> dict:
         txt = _text(s)
         for e in EMAIL_RX.findall(txt):
             out["emails"].add(e.lower())
+        out["emails"] = {e.strip("\\/.,;:'\" ").lower() for e in out["emails"]}
         for m in PHONE_RX.finditer(txt):
             out["phones"].add(f"{m.group(2)}{m.group(3)}{m.group(4)}")
         for m in ADDR_RX.finditer(txt):
