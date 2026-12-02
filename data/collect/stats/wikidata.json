@@ -6,22 +6,22 @@
  "url": "https://query.wikidata.org/sparql",
  "method": "SPARQL: subclasses of music venue/nightclub/concert hall/opera/bar/theatre/event venue/PAC; items within 32 km of NYC; kept if inside NYC ZCTAs",
  "robots": "n/a",
- "status": "error",
+ "status": "blocked",
  "records_fetched": 0,
  "observations": 0,
- "runtime_s": 68,
- "notes": "RuntimeError: wikidata -> 504: upstream request timeout",
+ "runtime_s": 0,
+ "notes": "blocked: robots at https://query.wikidata.org/sparql",
  "stats": {
-  "classes": 541
+  "blocked_robots": 1
  },
  "fetch": {
-  "fetched": 2,
+  "fetched": 0,
   "cache_hits": 0,
-  "robots_blocked": 0,
+  "robots_blocked": 1,
   "errors": 0
  },
- "run_id": "46786060425",
- "finished_at": "2026-12-02T01:19:30+00:00",
+ "run_id": "46786575274",
+ "finished_at": "2026-12-02T01:22:08+00:00",
  "history": [
   {
    "run_id": "46784721596",
@@ -43,6 +43,13 @@
    "observations": 0,
    "runtime_s": 68,
    "finished_at": "2026-12-02T01:19:30+00:00"
+  },
+  {
+   "run_id": "46786575274",
+   "status": "blocked",
+   "observations": 0,
+   "runtime_s": 0,
+   "finished_at": "2026-12-02T01:22:08+00:00"
   }
  ]
 }
