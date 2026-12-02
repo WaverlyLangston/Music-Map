@@ -1,14 +1,5 @@
 
 ===== wikidata =====
-Traceback (most recent call last):
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
-    S.fn(ctx)
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 214, in wikidata
-    rows += _sparql(ctx, WD_ITEMS % vals)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 202, in _sparql
-    raise RuntimeError(f"wikidata -> {p.status}: {p.body[:200]}")
-RuntimeError: wikidata -> -1: HTTPSConnectionPool(host='query.wikidata.org', port=443): Read timed out. (read timeout=45)
 {
  "source": "wikidata",
  "shard": null,
@@ -17,22 +8,22 @@ RuntimeError: wikidata -> -1: HTTPSConnectionPool(host='query.wikidata.org', por
  "url": "https://query.wikidata.org/sparql",
  "method": "SPARQL: subclasses of music venue/nightclub/concert hall/opera/bar/theatre/event venue/PAC; items within 32 km of NYC; kept if inside NYC ZCTAs",
  "robots": "n/a",
- "status": "error",
+ "status": "blocked",
  "records_fetched": 0,
  "observations": 0,
- "runtime_s": 48,
- "notes": "RuntimeError: wikidata -> -1: HTTPSConnectionPool(host='query.wikidata.org', port=443): Read timed out. (read timeout=45)",
+ "runtime_s": 0,
+ "notes": "blocked: robots at https://query.wikidata.org/sparql",
  "stats": {
-  "classes": 541
+  "blocked_robots": 1
  },
  "fetch": {
-  "fetched": 1,
+  "fetched": 0,
   "cache_hits": 0,
-  "robots_blocked": 0,
-  "errors": 1
+  "robots_blocked": 1,
+  "errors": 0
  },
- "run_id": "46785170284",
- "finished_at": "2026-12-02T01:12:33+00:00"
+ "run_id": "46786575274",
+ "finished_at": "2026-12-02T01:22:08+00:00"
 }
------ wikidata done in 48s
-[commit] collect: wikidata (run 46785170284)
+----- wikidata done in 0s
+[commit] collect: wikidata (run 46786575274)
