@@ -4,22 +4,22 @@
  "source_type": "open_data",
  "group": "B",
  "url": "https://opensource.foursquare.com/os-places/",
- "method": "probe anonymous download; use only if no key/account needed",
+ "method": "anonymous S3 (public bucket) parquet via DuckDB httpfs; NYC bbox + NYC ZCTAs; music-plausible categories",
  "robots": "n/a",
  "status": "skipped",
  "records_fetched": 0,
  "observations": 0,
  "runtime_s": 0,
- "notes": "https://fsq-os-places-us-east-1.s3.amazonaws.com/?list-type=2&prefix=release/&max-keys=20 -> 200; https://huggingface.co/api/datasets/foursquare/fsq-os-places -> 200; hf gated=auto; anonymous S3 listing works; collector TODO",
+ "notes": "no releases listed",
  "stats": {},
  "fetch": {
-  "fetched": 2,
+  "fetched": 1,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "46784721596",
- "finished_at": "2026-12-02T01:09:50+00:00",
+ "run_id": "46785170284",
+ "finished_at": "2026-12-02T01:11:49+00:00",
  "history": [
   {
    "run_id": "46784721596",
@@ -27,6 +27,13 @@
    "observations": 0,
    "runtime_s": 0,
    "finished_at": "2026-12-02T01:09:50+00:00"
+  },
+  {
+   "run_id": "46785170284",
+   "status": "skipped",
+   "observations": 0,
+   "runtime_s": 0,
+   "finished_at": "2026-12-02T01:11:49+00:00"
   }
  ]
 }
