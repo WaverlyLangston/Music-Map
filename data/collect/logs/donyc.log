@@ -1,0 +1,30 @@
+
+===== donyc =====
+{
+ "source": "donyc",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://donyc.com/venues",
+ "method": "venue directory (/venues?page=N) + daily music listings + each /venues/<slug> page",
+ "robots": "allowed",
+ "status": "done",
+ "records_fetched": 4985,
+ "observations": 735,
+ "runtime_s": 2621,
+ "notes": "",
+ "stats": {
+  "directory_pages": 28,
+  "days_scanned": 180
+ },
+ "fetch": {
+  "fetched": 1300,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46785525489",
+ "finished_at": "2026-12-02T01:58:08+00:00"
+}
+----- donyc done in 2622s
+[commit] collect: donyc (run 46785525489)
