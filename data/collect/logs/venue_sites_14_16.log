@@ -1,89 +1,5 @@
 
 ===== venue_sites@14/16 =====
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/sites.py:135: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  s = BeautifulSoup(html, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/events/parsers.py:176: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(html, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/common.py:153: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(html, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/sites.py:105: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(p.body, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/sites.py:135: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  s = BeautifulSoup(html, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/events/parsers.py:176: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(html, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/common.py:153: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
-
-Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
-
-If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import XMLParsedAsHTMLWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
-
-  soup = BeautifulSoup(html, "lxml")
 {
  "source": "venue_sites",
  "shard": "14of16",
@@ -93,20 +9,19 @@ If you want or need to use an HTML parser on this document, you can make this wa
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2613,
- "observations": 2613,
- "runtime_s": 3263,
- "notes": "https://www.brooklynbread.com/: AttributeError: 'list' object has no attribute 'get'; http://yoniprivatechef.com/: TypeError: unhashable type: 'dict'",
+ "records_fetched": 15,
+ "observations": 15,
+ "runtime_s": 43,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2615,
-  "sites_blocked": 267,
-  "site_errors": 2,
-  "sites_done_this_run": 2615
+  "candidates_total": 42241,
+  "candidates_shard": 2630,
+  "sites_blocked": 1,
+  "sites_done_this_run": 15
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:45:37+00:00"
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:41+00:00"
 }
------ venue_sites@14/16 done in 3263s
-[commit] collect: venue_sites@14/16 (run 46798102702)
+----- venue_sites@14/16 done in 43s
+[commit] collect: venue_sites@14/16 (run 46809106415)
