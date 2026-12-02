@@ -1,6 +1,6 @@
 # Citywide collection — sources
 
-_Generated 2026-12-02 11:34 UTC by `python -m musicmap.collect summary`._
+_Generated 2026-12-02 11:44 UTC by `python -m musicmap.collect summary`._
 
 Total observations: **558,983** across **94** sources.
 
