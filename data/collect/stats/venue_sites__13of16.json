@@ -7,19 +7,18 @@
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2622,
- "observations": 2622,
- "runtime_s": 3593,
+ "records_fetched": 6,
+ "observations": 6,
+ "runtime_s": 49,
  "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2622,
-  "sites_blocked": 262,
-  "sites_done_this_run": 2622
+  "candidates_total": 42241,
+  "candidates_shard": 2628,
+  "sites_done_this_run": 6
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:51:09+00:00",
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:47+00:00",
  "history": [
   {
    "run_id": "46798102702",
@@ -27,6 +26,13 @@
    "observations": 2622,
    "runtime_s": 3593,
    "finished_at": "2026-12-02T03:51:09+00:00"
+  },
+  {
+   "run_id": "46809106415",
+   "status": "done",
+   "observations": 6,
+   "runtime_s": 49,
+   "finished_at": "2026-12-02T04:21:47+00:00"
   }
  ]
 }
