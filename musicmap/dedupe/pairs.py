@@ -7,6 +7,7 @@ with the deciding party (key, splink, rule) and a short reason. Borderline pairs
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 import pandas as pd
@@ -183,6 +184,9 @@ def features(a, b, p, key):
                 noloc=not (has_loc(a) and has_loc(b)), p=p, key=key)
 
 
+SCHOOL_RX = re.compile(r"^(ps|is|ms|jhs) (\d+)\b")
+
+
 def decide(f, a, b) -> tuple[str, str, str]:
     """returns (decision, party, reason)."""
     named_alias = f["alias"] is not None
@@ -222,6 +226,13 @@ def decide(f, a, b) -> tuple[str, str, str]:
             f["rare"] >= 4.5:
         return "match", "rule", "library branch records at the same place sharing the branch name"
 
+    # iteration 4: the same numbered public school at the same place
+    ma, mb = SCHOOL_RX.match(a.name_n or ""), SCHOOL_RX.match(b.name_n or "")
+    if ma and mb and ma.groups() == mb.groups() and close:
+        return "match", "rule", "same numbered NYC school at the same place"
+    # iteration 4: the same own website and the same phone at the same place
+    if f["same_site"] and f["same_phone"] and close and not f["nonplace_lic"]:
+        return "match", "rule", "same website and phone at the same place"
     # iteration 2: licence under the operating company's name + the business it operates
     if f["lic_biz"] and f["same_phone"] and close and not f["nonplace_lic"]:
         return "match", "rule", "same phone and building: licence entity vs business (DBA vs legal)"

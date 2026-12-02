@@ -49,6 +49,12 @@ def norm_name(s) -> str:
     s = re.sub(r"['’`´]", "", s)
     s = re.sub(r"\bd/?b/?a\b.*$", "", s)
     s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    # iteration 4: NYC school names ("Public School 46", "P.S. 46", "PS046") -> "ps 46"
+    s = re.sub(r"\b(?:public school|p s)\s*0*(\d+)", r"ps \1", s)
+    s = re.sub(r"\b(?:intermediate school|i s)\s*0*(\d+)", r"is \1", s)
+    s = re.sub(r"\b(?:middle school|m s)\s*0*(\d+)", r"ms \1", s)
+    s = re.sub(r"\b(?:junior high school|j h s)\s*0*(\d+)", r"jhs \1", s)
+    s = re.sub(r"\b(ps|is|ms|jhs)0*(\d+)\b", r"\1 \2", s)
     toks = [SPELL.get(t, t) for t in s.split()]
     while toks and toks[-1] in LEGAL:
         toks.pop()

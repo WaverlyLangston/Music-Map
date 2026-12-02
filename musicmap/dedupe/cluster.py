@@ -131,6 +131,9 @@ def venue_id_for(members, R):
     return "v_" + hashlib.sha1(first.encode()).hexdigest()[:12], first
 
 
+PARKS_SRC = {"parks_permit_areas", "parks_events_archive", "parks_events_upcoming"}
+
+
 def run(iteration: int = 1):
     recs = pd.read_parquet(WORK / "recs.parquet")
     for c in recs.columns:
@@ -195,6 +198,12 @@ def run(iteration: int = 1):
                     cands |= cs
         if r.borough:
             cands = {c for c in cands if not boro[c] or r.borough in boro[c]}
+        if r.source in PARKS_SRC:
+            # post-audit fix (iteration 4): a parks row names a park feature ("Pier 6", "Picnic Area");
+            # it may attach only to a venue that already holds a civic (park) record, never to a business
+            cands = {c for c in cands if any(R[o]["role"] == "civic" for o in clusters[c])}
+            if r.source == "parks_permit_areas":
+                cands = set()               # generic area names: grouped per park below, never name-attached
         why = None
         if len(cands) == 1:
             why = "name-only: unique same-name venue in borough"
@@ -205,7 +214,12 @@ def run(iteration: int = 1):
         if why and IDF and sum(IDF.get(t, 12) for t in (r.name_n or "").split()) >= 7:
             attach[r.obs_id] = (next(iter(cands)), why)
         else:
-            nl_groups[(r.name_n or r.obs_id, r.borough or "")].append(r.obs_id)
+            gk = r.borough or ""
+            if r.source == "parks_permit_areas":
+                # iteration 4: a permit area belongs to one park; generic area names repeat across parks
+                m = re.match(r"[A-Z]\d+", str(r.source_record_id or ""))
+                gk = (gk, m.group(0) if m else r.obs_id)
+            nl_groups[(r.name_n or r.obs_id, gk)].append(r.obs_id)
     for o, (root, why) in attach.items():
         clusters[root].append(o)
         member_of[o] = root

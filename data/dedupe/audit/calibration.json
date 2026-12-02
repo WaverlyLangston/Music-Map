@@ -1,0 +1,31 @@
+{
+ "n_labels": 460,
+ "matches": 149,
+ "t_hi": 0.69,
+ "t_lo": 0.19,
+ "cv_precision_hi": 0.934,
+ "cv_n_hi": 90,
+ "cv_fn_rate_lo": 0.044,
+ "cv_n_lo": 235,
+ "coefs": {
+  "idf_j": 0.035,
+  "idf_c": 0.041,
+  "idf_w": 0.146,
+  "ns": 0.011,
+  "p": 0.264,
+  "same_bldg": 0.001,
+  "same_bin": 0.016,
+  "same_addr": 0.002,
+  "d100": 0.003,
+  "d300": 0.0,
+  "dnull": 0.001,
+  "phone": 0.009,
+  "site": 0.073,
+  "lic_biz": 0.02,
+  "lic_biz_phone": 0.105,
+  "same_src": 0.111,
+  "both_dohmh": 0.004,
+  "listing": 0.0,
+  "alias": 0.159
+ }
+}
