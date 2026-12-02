@@ -1,0 +1,51 @@
+{
+ "source": "nysca_grants",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/5q72-7g66",
+ "method": "Socrata; NYS Council on the Arts grant awards, NYC counties",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 28189,
+ "observations": 2044,
+ "runtime_s": 9,
+ "notes": "",
+ "stats": {
+  "columns": {
+   "5q72-7g66": [
+    "grant_year",
+    "grantee",
+    "address",
+    "city",
+    "state",
+    "zip",
+    "county",
+    "phone",
+    "program",
+    "category",
+    "project_title",
+    "grant_amount",
+    "senate_district",
+    "assembly_district"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:34+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "done",
+   "observations": 2044,
+   "runtime_s": 9,
+   "finished_at": "2026-12-02T01:18:34+00:00"
+  }
+ ]
+}
