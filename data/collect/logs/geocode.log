@@ -1,0 +1,15 @@
+
+===== geocode =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 114, in main
+    from .geo import run; out = run(i, n, deadline=DEADLINE - 300)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/geo.py", line 136, in run
+    k = addr_key(r.street, r.address_raw, r.zip, r.borough)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/geo.py", line 48, in addr_key
+    where = (zip_ if isinstance(zip_, str) and zip_ else (borough or "")).lower()
+                                                          ^^^^^^^^^^^^^
+  File "pandas/_libs/missing.pyx", line 462, in pandas._libs.missing.NAType.__bool__
+TypeError: boolean value of NA is ambiguous
+----- geocode done in 1s
