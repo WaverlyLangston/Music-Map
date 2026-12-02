@@ -1,0 +1,32 @@
+{
+ "source": "ohmyrockness_shows_api",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.ohmyrockness.com/api/shows.json",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 1,
+ "notes": "re-probe 2026-12-02: http_401",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:26:17+00:00",
+ "history": [
+  {
+   "run_id": "46787061071",
+   "status": "blocked",
+   "observations": 0,
+   "runtime_s": 1,
+   "finished_at": "2026-12-02T01:26:17+00:00"
+  }
+ ]
+}
