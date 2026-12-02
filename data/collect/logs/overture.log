@@ -1,0 +1,35 @@
+
+===== overture =====
+Downloading: 0 rows [00:00, ? rows/s]Downloading: 2518 rows [00:00, 3714.14 rows/s]Downloading: 28818 rows [00:02, 13906.75 rows/s]Downloading: 45917 rows [00:02, 24099.76 rows/s]Downloading: 79725 rows [00:02, 49185.59 rows/s]Downloading: 109913 rows [00:02, 74793.45 rows/s]Downloading: 139175 rows [00:02, 102011.55 rows/s]Downloading: 169676 rows [00:02, 129486.12 rows/s]Downloading: 209528 rows [00:02, 163741.58 rows/s]Downloading: 248198 rows [00:03, 189726.50 rows/s]Downloading: 282066 rows [00:03, 210953.47 rows/s]Downloading: 316030 rows [00:03, 221397.76 rows/s]Downloading: 342927 rows [00:03, 226355.73 rows/s]Downloading: 370215 rows [00:03, 232062.38 rows/s]Downloading: 402743 rows [00:03, 237104.43 rows/s]Downloading: 434470 rows [00:03, 241480.99 rows/s]Downloading: 470115 rows [00:03, 250874.73 rows/s]Downloading: 505560 rows [00:04, 251127.80 rows/s]Downloading: 534846 rows [00:04, 251854.84 rows/s]Downloading: 563538 rows [00:04, 255430.15 rows/s]Downloading: 593343 rows [00:04, 258253.90 rows/s]Downloading: 624834 rows [00:04, 254202.98 rows/s]Downloading: 649860 rows [00:04, 138293.62 rows/s]
+State saved to /home/runner/work/Music-Map/Music-Map/data/collect_tmp/overture_nyc.parquet.state
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 44, in overture
+    df = con.execute(f"""
+         ^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Referenced table "categories" not found!
+Candidate tables: "read_parquet"
+
+LINE 2: ...      SELECT id, names."primary" AS name, names AS names_all, categories.primary AS cat_primary,
+                                                                         ^^^^^^^^^^^^^^^^^^
+{
+ "source": "overture",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://docs.overturemaps.org/guides/places/",
+ "method": "overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 8,
+ "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']; BinderException: Binder Error: Referenced table \"categories\" not found!\nCandidate tables: \"read_parquet\"\n\nLINE 2: ...      SELECT id, names.\"primary\" AS name, names AS names_all, categories.primary AS cat_primary,\n                                                                         ^^^^^^^^^^^^^^^^^^",
+ "stats": {},
+ "fetch": {},
+ "run_id": "46784784771",
+ "finished_at": "2026-12-02T01:09:14+00:00"
+}
+----- overture done in 8s
+[commit] collect: overture (run 46784784771)
