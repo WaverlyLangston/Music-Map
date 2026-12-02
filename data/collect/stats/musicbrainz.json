@@ -1,0 +1,32 @@
+{
+ "source": "musicbrainz",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/",
+ "method": "JSON dump place.tar.xz (latest), NYC by coords/area/address",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 85125,
+ "observations": 2869,
+ "runtime_s": 31,
+ "notes": "dump 20261128-001001 place.tar.xz 152.1 MB; dump 20261128-001001",
+ "stats": {},
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787462985",
+ "finished_at": "2026-12-02T01:29:16+00:00",
+ "history": [
+  {
+   "run_id": "46787462985",
+   "status": "done",
+   "observations": 2869,
+   "runtime_s": 31,
+   "finished_at": "2026-12-02T01:29:16+00:00"
+  }
+ ]
+}
