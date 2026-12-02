@@ -398,26 +398,36 @@ def _permit_agg_rows(ctx: Ctx, agg: dict, dataset: str, label: str, loc_fields):
                 last_event_seen=a["last"], events_total=a["n"], events_music_like=a["n_music"], first_event_seen=a["first"])
 
 
-def _permitted(ctx: Ctx, dataset: str, label: str):
-    rows = []
-    for batch in socrata_rows(ctx, NYC, dataset, page=50000):
-        for r in batch:
-            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
-            rows.append({k: r.get(k) for k in ("event_id", "event_name", "start_date_time", "event_agency", "event_type",
-                                               "event_borough", "event_location", "street_closure_type", "community_board")})
-        ctx.ckpt.set(f"offset:{dataset}:None", 0)  # aggregation needs the whole set -> don't resume mid-way
+def _permitted(ctx: Ctx, dataset: str, label: str, by_year: bool = False):
+    """Aggregate permits per event location. Historical data is processed one year at a time
+    (deep offsets fail on Socrata), one observation per (location, year)."""
+    from datetime import date as _date
+    years = list(range(2008, _date.today().year + 2)) if by_year else [None]
+    for y in years:
+        if ctx.ckpt.done(f"year:{y}"):
+            continue
         if ctx.out_of_time():
-            ctx.notes.append("ran out of time while paging; partial aggregate written")
-            break
-    agg = _agg_events(ctx, rows, lambda r: f"{r.get('event_borough')}|{(r.get('event_location') or '').strip()[:200]}",
-                      {"type": lambda r: r.get("event_type"), "date": lambda r: _d(r.get("start_date_time")),
-                       "text": lambda r: f"{r.get('event_name')} {r.get('event_type')}",
-                       "permit": lambda r: {"type": f"{label}: {r.get('event_agency')}", "id": r.get("event_id"),
-                                            "dates": [_d(r.get("start_date_time"))], "event_type": r.get("event_type"),
-                                            "event_name": schema.clip(r.get("event_name"), 120)}})
-    _permit_agg_rows(ctx, agg, dataset, label, lambda r: ((r.get("event_location") or "").strip() or None, r.get("event_borough")))
-    ctx.stats["locations"] = len(agg)
-    ctx.ckpt.set(f"offset:{dataset}:None", "complete")
+            return
+        where = (f"start_date_time >= '{y}-01-01T00:00:00' AND start_date_time < '{y + 1}-01-01T00:00:00'" if y else None)
+        rows = []
+        for batch in socrata_rows(ctx, NYC, dataset, where=where, page=50000):
+            for r in batch:
+                ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+                rows.append({k: r.get(k) for k in ("event_id", "event_name", "start_date_time", "event_agency", "event_type",
+                                                   "event_borough", "event_location", "street_closure_type", "community_board")})
+        agg = _agg_events(ctx, rows, lambda r: f"{r.get('event_borough')}|{(r.get('event_location') or '').strip()[:200]}",
+                          {"type": lambda r: r.get("event_type"), "date": lambda r: _d(r.get("start_date_time")),
+                           "text": lambda r: f"{r.get('event_name')} {r.get('event_type')}",
+                           "permit": lambda r: {"type": f"{label}: {r.get('event_agency')}", "id": r.get("event_id"),
+                                                "dates": [_d(r.get("start_date_time"))], "event_type": r.get("event_type"),
+                                                "event_name": schema.clip(r.get("event_name"), 120)}})
+        if y:
+            agg = {f"{k}|{y}": v for k, v in agg.items()}
+        _permit_agg_rows(ctx, agg, dataset, label + (f" {y}" if y else ""),
+                         lambda r: ((r.get("event_location") or "").strip() or None, r.get("event_borough")))
+        ctx.stats["locations"] = ctx.stats.get("locations", 0) + len(agg)
+        ctx.ckpt.mark(f"year:{y}")
+        ctx.flush()
 
 
 @source("nyc_permitted_events", "gov", url="https://data.cityofnewyork.us/d/tvpp-9vvx",
@@ -429,7 +439,7 @@ def nyc_permitted_events(ctx: Ctx):
 @source("nyc_permitted_events_hist", "gov", url="https://data.cityofnewyork.us/d/bkfu-528j",
         method="Socrata; CECM/SAPO permitted events (historical), aggregated per event location", group="A")
 def nyc_permitted_events_hist(ctx: Ctx):
-    _permitted(ctx, "bkfu-528j", "NYC permitted event (historical)")
+    _permitted(ctx, "bkfu-528j", "NYC permitted event (historical)", by_year=True)
 
 
 # ------------------------------------------------------------------ Parks --
