@@ -1,0 +1,176 @@
+
+===== nysla_inactive =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 109, in nysla_inactive
+    _sla_rows(ctx, "6dg3-2z7i", "inactive")
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 33, in _sla_rows
+    for batch in socrata_rows(ctx, NYS, dataset, where=f"premisescounty in({counties})"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/util.py", line 151, in socrata_rows
+    raise RuntimeError(f"{dataset} -> {p.status}: {p.body[:300]}")
+RuntimeError: 6dg3-2z7i -> 400: {"message":"Query coordinator error: query.soql.no-such-column; No such column: premisescounty; position: Map(row -> 1, column -> 337, line -> \"SELECT `license_permit_id`, `premises_county`, `type`, `class`, `description`, `legalname`, `dba`, `actual_address_of_premises`, `additional_address_inform
+{
+ "source": "nysla_inactive",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/6dg3-2z7i",
+ "method": "Socrata SODA, NYC counties",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "RuntimeError: 6dg3-2z7i -> 400: {\"message\":\"Query coordinator error: query.soql.no-such-column; No such column: premisescounty; position: Map(row -> 1, column -> 337, line -> \\\"SELECT `license_permit_id`, `premises_county`, `type`, `class`, `description`, `legalname`, `dba`, `actual_address_of_premises`, `additional_address_inform",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:18+00:00"
+}
+----- nysla_inactive done in 1s
+[commit] collect: nysla_inactive (run 46786060425)
+
+===== nysla_pending =====
+{
+ "source": "nysla_pending",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/f8i8-k2gm",
+ "method": "Socrata SODA, NYC counties",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 1727,
+ "observations": 1727,
+ "runtime_s": 5,
+ "notes": "f8i8-k2gm -> 400: {\"message\":\"Query coordinator error: query.soql.no-such-column; No such column: premisescounty; position: Map(row -> 1, column -> 258, line -> \\\"SELECT `application_id`, `premises_co",
+ "stats": {
+  "columns": {
+   "f8i8-k2gm": [
+    "application_id",
+    "premises_county",
+    "type",
+    "class",
+    "description",
+    "legalname",
+    "actual_address_of_premises",
+    "city",
+    "state_name",
+    "zip_code",
+    "received_date",
+    "status"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:24+00:00"
+}
+----- nysla_pending done in 5s
+[commit] collect: nysla_pending (run 46786060425)
+
+===== nysca_grants =====
+{
+ "source": "nysca_grants",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/5q72-7g66",
+ "method": "Socrata; NYS Council on the Arts grant awards, NYC counties",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 28189,
+ "observations": 2044,
+ "runtime_s": 9,
+ "notes": "",
+ "stats": {
+  "columns": {
+   "5q72-7g66": [
+    "grant_year",
+    "grantee",
+    "address",
+    "city",
+    "state",
+    "zip",
+    "county",
+    "phone",
+    "program",
+    "category",
+    "project_title",
+    "grant_amount",
+    "senate_district",
+    "assembly_district"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:34+00:00"
+}
+----- nysca_grants done in 9s
+[commit] collect: nysca_grants (run 46786060425)
+
+===== nys_dos_corps =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/gov.py", line 260, in nys_dos_corps
+    namec = next((c for c in cols if c in ("current_entity_name", "entity_name", "corp_name")), None) or next(c for c in cols if "name" in c.lower())
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+{
+ "source": "nys_dos_corps",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/n9v6-gdp6",
+ "method": "Socrata; Active Corporations, NYC counties, name keyword filter (music/venue words) \u2014 approach: keyword filter",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 1,
+ "notes": "StopIteration: ",
+ "stats": {
+  "columns": {
+   "n9v6-gdp6": [
+    "dos_id",
+    "initial_dos_filing_date",
+    "county",
+    "jurisdiction",
+    "entity_type",
+    "dos_process_address_1",
+    "dos_process_city",
+    "dos_process_state",
+    "dos_process_zip"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:37+00:00"
+}
+----- nys_dos_corps done in 1s
+[commit] collect: nys_dos_corps (run 46786060425)
