@@ -554,26 +554,22 @@ def nycjazzrecord(ctx: Ctx):
         ctx.status = "empty"; ctx.notes.append("no Club Directory link on homepage"); return
     tmp = schema.config.DATA / "collect_tmp" / "nycjr_directory.pdf"
     download(ctx, pdfs[0], tmp)
-    txt = "\n".join((pg.extract_text() or "") for pg in PdfReader(str(tmp)).pages)
-    txt = re.sub(r"[ \t]+", " ", txt)
-    entries = re.split(r"\n?\s*[•●]\s*", txt)
-    for e in entries:
-        e = e.replace("\n", " ").strip()
-        if len(e) < 8 or len(e) > 400:
-            continue
-        m = re.match(r"(.+?)\s+(\d[\w\-]*\s.+?)(?:\((\d{3}-\d{3}-\d{4})\))?\s*(?:Subway:.*?)?(\S+\.(?:com|org|net|nyc|us|edu|club|bar|info|io|co)\S*)?\s*$", e)
-        name = m.group(1) if m else e.split("  ")[0][:80]
-        addr = m.group(2).split("(")[0].split("Subway:")[0].strip(" ,") if m else None
-        phone = re.search(r"\(?(\d{3}[-.)\s]+\d{3}-\d{4})", e)
-        web = re.search(r"\b([a-z0-9.\-]+\.(?:com|org|net|nyc|us|edu|club|bar|info|io|co)(?:/\S*)?)\b", e, re.I)
-        boro = next((b for b in ("Brooklyn", "Queens", "Bronx", "Staten Island") if b in e), None)
+    txt = " ".join((pg.extract_text() or "") for pg in PdfReader(str(tmp)).pages)
+    txt = re.sub(r"\s+", " ", txt)
+    rx = re.compile(r"(?:^|[•●\uf0b7\u2022\uf06c]|\s{2})\s*([A-Z0-9][^•●()]{2,90}?)\s+(\d[\w\-]*\s[^•●()]{3,90}?)\s*\(\s*(\d{3}-\d{3}-\d{4})\s*\)\s*"
+                    r"(?:Subway:\s*(.+?))?(?=\s*[•●\uf0b7\u2022\uf06c]|$)")
+    for m in rx.finditer(txt):
+        name, addr, phone, rest = m.group(1).strip(" ,"), m.group(2).strip(" ,"), m.group(3), m.group(4) or ""
+        web = re.search(r"\b([a-z0-9.\-]+\.(?:com|org|net|nyc|us|edu|club|bar|info|io|co)(?:/\S*)?)\s*$", rest, re.I)
+        boro = next((b for b in ("Brooklyn", "Queens", "Bronx", "Staten Island") if b in addr), None)
         ctx.stats["records"] = ctx.stats.get("records", 0) + 1
-        ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=pdfs[0], name=name.strip(" ,"),
-                address_raw=addr, street=addr.split(",")[0] if addr else None, borough=boro or ("Manhattan" if addr else None),
-                phone=phone.group(1) if phone else None, website=web.group(1) if web else None,
-                category_raw="jazz venue (NYC Jazz Record club directory)",
-                music_evidence=[{"kind": "directory", "excerpt": schema.clip(e), "url": pdfs[0]}],
-                subway=(re.search(r"Subway:\s*([^•]+?)(?=\s+\S+\.(?:com|org|net|nyc)|$)", e).group(1)[:80] if "Subway:" in e else None))
+        ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=pdfs[0], name=name,
+                address_raw=addr, street=addr.split(",")[0], borough=boro, city=None if boro else "New York",
+                phone=phone, website=web.group(1) if web else None, category_raw="jazz venue (NYC Jazz Record club directory)",
+                music_evidence=[{"kind": "directory", "excerpt": schema.clip(m.group(0).strip(" •")), "url": pdfs[0]}],
+                subway=schema.clip(rest[:80]) if rest else None)
+    if not ctx.stats.get("records"):
+        ctx.notes.append("PDF parsed but no entries matched; text head: " + txt[:200])
 
 
 # ---------------------------------------------------------------- Big Apple Jazz club directory --
@@ -759,37 +755,39 @@ def eventbrite_search(ctx: Ctx):
 
 
 # ---------------------------------------------------------------- ny.com venue directories --
-@source("nycom", "directory", url="https://ny.com/music/", method="ny.com classical / popular / jazz venue directory pages", group="C")
+@source("nycom", "directory", url="https://ny.com/music/", method="ny.com classical / popular / jazz venue directory pages (name, italic address, phone)", group="C")
 def nycom(ctx: Ctx):
     for u in ("https://ny.com/music/classical", "https://ny.com/clubs/pop/", "https://ny.com/clubs/jazz"):
         p = ctx.get(u, raise_blocked=False)
         if not p.ok:
             ctx.notes.append(f"{u} -> {p.status}"); continue
         soup = BeautifulSoup(p.body, "lxml")
-        body = soup.find("div", class_="col-md-8") or soup.body
-        for el in body(["script", "style"]):
-            el.decompose()
-        for a in body.find_all("a", href=True):
-            name = a.get_text(" ", strip=True)
-            href = a["href"]
-            if not name or len(name) < 3 or "ny.com" in href or not href.startswith("http") or re.search(r"amazon|mediabridge", href):
+        seen = set()
+        for it in soup.find_all(["i", "em"]):
+            addr = it.get_text(" ", strip=True)
+            if not re.search(r"\d|Lincoln Center|Landing|Plaza|Park", addr) or len(addr) > 160:
                 continue
-            a.replace_with(f"\n§§{name}§§{href}§§")
-        txt = body.get_text(" ", strip=False)
-        for blk in txt.split("\n§§")[1:]:
-            parts = blk.split("§§")
-            if len(parts) < 3:
+            nm_el = it.find_previous(["b", "strong", "a"])
+            name = nm_el.get_text(" ", strip=True) if nm_el else None
+            if not name or name in seen or len(name) > 90:
                 continue
-            name, href, rest = parts[0], parts[1], re.sub(r"\s+", " ", parts[2]).strip()
-            ph = re.search(r"\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", rest)
-            addr = re.match(r"([^.()]{4,90}?)(?:[,.]?\s*\(?\d{3}\)?[\s.\-]\d{3}|\.)", rest)
+            seen.add(name)
+            href = nm_el.get("href") if nm_el.name == "a" else (nm_el.find("a") or {}).get("href") if nm_el.find("a") else None
+            tail = ""
+            for sib in it.next_siblings:
+                t = sib.get_text(" ", strip=True) if hasattr(sib, "get_text") else str(sib)
+                tail += " " + t
+                if len(tail) > 300 or (hasattr(sib, "name") and sib.name in ("b", "strong", "p", "h2", "h3")):
+                    break
+            ph = re.search(r"\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", tail)
             ctx.stats["records"] = ctx.stats.get("records", 0) + 1
-            ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=u, name=name, website=href,
-                    address_raw=addr.group(1).strip(" ,") if addr else None, street=addr.group(1).split(",")[0].strip() if addr else None,
-                    city="New York", phone=ph.group(0) if ph else None, borough=next((b for b in ("Brooklyn", "Queens", "Bronx", "Staten Island") if b in rest[:120]), None),
+            ctx.add(source_record_id=re.sub(r"\W+", "-", name.lower())[:60], source_url=u, name=name,
+                    website=href if href and href.startswith("http") and "ny.com" not in href else None,
+                    address_raw=addr, street=re.split(r"[,(]", addr)[0].strip(), city="New York", phone=ph.group(0) if ph else None,
+                    borough=next((bo for bo in ("Brooklyn", "Queens", "Bronx", "Staten Island") if bo in addr), None),
                     category_raw=f"ny.com directory: {u.rstrip('/').rsplit('/', 1)[-1]}",
-                    music_evidence=[{"kind": "directory", "excerpt": schema.clip(f"{name}: {rest}"), "url": u}],
-                    exclusion_signals=schema.exclusion_signals(rest[:300]))
+                    music_evidence=[{"kind": "directory", "excerpt": schema.clip(f"{name}: {tail.strip()}"), "url": u}],
+                    exclusion_signals=schema.exclusion_signals(tail[:300]))
 
 
 # ---------------------------------------------------------------- DoDIY (NY) --
@@ -798,38 +796,38 @@ NYC_PLACES = re.compile(r"^(new york|nyc|manhattan|brooklyn|queens|bronx|the bro
 
 
 @source("dodiy", "directory", url="https://dodiy.org/usa/ny",
-        method="DoDIY New York page: entries under NYC city headings (names + city only; personal contacts not stored)", group="C")
+        method="DoDIY New York page: entries under NYC city headings (h4); names + city + short excerpt; personal contacts not stored", group="C")
 def dodiy(ctx: Ctx):
     p = ctx.get("https://dodiy.org/usa/ny")
     soup = BeautifulSoup(p.body, "lxml")
     for el in soup(["script", "style", "nav"]):
         el.decompose()
-    city = None
-    for el in soup.find_all(["h1", "h2", "h3", "h4", "h5", "b", "strong", "p", "div"]):
-        if el.find(["h1", "h2", "h3", "h4", "p", "div"]):
+    heads = {h.get_text(" ", strip=True) for h in soup.find_all(["h4", "h3"])}
+    links = {a.get_text(" ", strip=True): a["href"] for a in soup.find_all("a", href=True)}
+    lines = [l.strip() for l in soup.get_text("\n").split("\n") if l.strip()]
+    city, block = None, []
+    for l in lines:
+        if l in heads:
+            city, block = l, []
             continue
-        t = el.get_text(" ", strip=True)
-        if not t:
+        if l.lower().startswith("other resources"):
             continue
-        if el.name in ("h1", "h2", "h3") and len(t) < 40:
-            city = t
-            continue
-        if el.name in ("h4", "h5", "b", "strong") and 2 < len(t) < 90:
-            if not city or not NYC_PLACES.search(city):
-                continue
-            nxt = el.find_next(string=True)
-            desc = ""
-            sib = el.find_next(["p", "div"])
-            if sib:
-                desc = sib.get_text(" ", strip=True)
-            desc = re.sub(r"\S+\s*\[at\]\s*\S+\s*\[dot\]\s*\w+|\S+@\S+", "[contact withheld]", desc)
-            private = bool(re.search(r"(dm for (the )?address|ask a punk|house show|my (apartment|house|basement)|living room)", desc, re.I))
-            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
-            ctx.add(source_record_id=f"{city}|{t}"[:120], source_url="https://dodiy.org/usa/ny", name=t, city=city,
-                    category_raw="DIY venue/booker listing (DoDIY)", status_raw=(re.search(r"Last Updated ([^<]{6,20}\d{4})", desc).group(1) if re.search(r"Last Updated ([^<]{6,20}\d{4})", desc) else None),
-                    music_evidence=[{"kind": "diy_directory", "excerpt": schema.clip(desc) or "DoDIY listing", "url": "https://dodiy.org/usa/ny"}],
-                    exclusion_signals=schema.exclusion_signals(desc), private_or_dm_address=private or None,
-                    socials=socials_in(str(sib)) if sib else None)
+        block.append(l)
+        if l.startswith("Last Updated"):
+            if city and NYC_PLACES.search(city) and block:
+                title = block[0]
+                desc = " ".join(block[1:-1])
+                desc = re.sub(r"\S+\s*\[at\]\s*\S+\s*\[dot\]\s*\w+|\S+@\S+|\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}", "[contact withheld]", desc)
+                private = bool(re.search(r"(dm for (the )?address|ask a punk|house show|my (apartment|house|basement)|living room)", desc, re.I))
+                href = links.get(title)
+                ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+                ctx.add(source_record_id=f"{city}|{title}"[:120], source_url="https://dodiy.org/usa/ny", name=title, city=city,
+                        borough=city if city in ("Brooklyn", "Queens", "Bronx", "Manhattan", "Staten Island") else None,
+                        category_raw="DIY venue/booker listing (DoDIY)", status_raw=l,
+                        website=href if href and "dodiy.org" not in href else None,
+                        music_evidence=[{"kind": "diy_directory", "excerpt": schema.clip(desc) or "DoDIY listing", "url": "https://dodiy.org/usa/ny"}],
+                        exclusion_signals=schema.exclusion_signals(desc), private_or_dm_address=private or None)
+            block = []
 
 
 # ---------------------------------------------------------------- DoNYC venue sitemap --
