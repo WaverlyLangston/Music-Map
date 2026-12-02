@@ -21,6 +21,8 @@ EXTRA_PLATFORMS = re.compile(
     r"ticketmaster\.com|seatgeek\.com|livenation\.com|ticketweb\.com|axs\.com|etix\.com|showclix\.com|"
     r"ticketfly\.com|universe\.com|tix\.com|tixr\.com|seetickets\.us|prekindle\.com|venuepilot\.co|"
     r"songkick\.com|bandsintown\.com|ra\.co|residentadvisor\.net|yelp\.com|facebook\.com|instagram\.com|"
+    r"atgtickets\.com|telecharge\.com|broadway\.com|ovationtix\.com|smarttix\.com|ticketleap\.com|brownpapertickets\.com|"
+    r"todaytix\.com|ticketsnow\.com|stubhub\.com|vividseats\.com|eventim\.us|"
     r"opentable\.com|resy\.com|sevenrooms\.com|tock\.com|exploretock\.com|toasttab\.com|square\.site|"
     r"squareup\.com|clover\.com|google\.com|goo\.gl|g\.co|maps\.app\.goo\.gl|wixsite\.com|"
     r"weebly\.com|godaddysites\.com|business\.site|sites\.google\.com|wordpress\.com|blogspot\.com|"

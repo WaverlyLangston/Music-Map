@@ -128,6 +128,11 @@ def clean(raw: str | None, source: str = "") -> tuple[str, list[str]]:
     if DBA_RX.search(s):
         s = DBA_RX.sub("", s).strip()
         notes.append("dba_prefix")
+    if source in ("venue_sites", "site_check") and re.search(r"\s*\|\s*", s):
+        s = re.split(r"\s*\|\s*", s)[0]                    # "InVizibe Agency| New York Creative PR Firm"
+    if re.search(r"\b(yellowpages|yelp|tripadvisor|google|facebook|instagram|eventbrite)(\.com)?\b", s, re.I) and \
+            len(s.split()) <= 2:
+        notes.append("junk")
     if SCHEDULE_RX.search(s):
         s = SCHEDULE_RX.sub("", s).strip()
         notes.append("schedule_text")
@@ -196,6 +201,8 @@ def _cap_word(w: str, first: bool) -> str:
         return lw
     if re.fullmatch(r"\d+(st|nd|rd|th)", lw):
         return lw
+    if len(w) == 1 and w.isalpha() and not first and lw not in SMALL:
+        return w.upper()                              # "Avenue Y", "Ave A"
     if re.fullmatch(r"mc[a-z]{2,}", lw):
         return "Mc" + lw[2].upper() + lw[3:]
     # O'Brien, D'Angelo; but keep possessive 's lowercase (Joe's)
@@ -215,6 +222,10 @@ def smart_title(s: str) -> str:
             continue
         lead = re.match(r"^[(\[\"“]*", t).group(0)
         core_ = t[len(lead):]
+        prev = next((x for x in reversed(out) if x.strip()), "")
+        if len(core_) == 1 and core_.isalpha() and prev.lower() in ("avenue", "ave", "ave."):
+            out.append(lead + core_.upper()); first = False
+            continue
         out.append(lead + _cap_word(core_, first))
         first = core_.endswith(":")
     return "".join(out)

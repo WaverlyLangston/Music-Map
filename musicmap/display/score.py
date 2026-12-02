@@ -211,7 +211,7 @@ def score_names(df: pd.DataFrame, kind: str, site_txt: list[str], site_ld: list[
         g["tiers"].add(r.tier)
     if not groups and site_ld:
         for txt in site_ld:
-            cleaned, notes = NM.clean(txt)
+            cleaned, notes = NM.clean(txt, "site_check")
             nn = N.norm_name(cleaned)
             if nn and "junk" not in notes and nn not in ("home", "welcome", "index"):
                 groups[nn] = {"variants": [(cleaned, "site_check", "site", "ld_name", 0.8)], "src": [("site_check", 0.8)],
@@ -697,9 +697,12 @@ def score_website(df: pd.DataFrame, stop: set, sidx: dict, name_ns: list[str], p
         conf = 0.0
     chk = g["chk"] or {}
     redirected_away = stt == "redirected"
-    if chk.get("check_source") == "display_sitecheck" and chk.get("final_url") and stt in ("live", "redirected"):
+    from .candidates import is_platform
+    if chk.get("check_source") == "display_sitecheck" and chk.get("final_url") and stt in ("live", "redirected") \
+            and not is_platform(N.host_of(chk["final_url"])):
         url = chk["final_url"]
-    else:
+    elif True:
+        redirected_away = False                      # ticketing/platform target: keep the venue's own domain
         u0 = sorted(g["urls"], key=lambda u: (0 if u.startswith("https") else 1, len(u)))[0] if g["urls"] else None
         url = u0
     host_core = re.sub(r"[^a-z0-9]", "", (g["host"] or "").split(".")[0])

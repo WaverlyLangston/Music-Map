@@ -82,6 +82,25 @@ The rules are: one business is one venue; rooms are attributes of it; different 
 
 **Quality, self-estimated:** Claude built the pipeline and also judged the audit samples, so these numbers have not been checked by a person. At iteration 4, residual duplicates were about 5.6% [3.6–8.7] and false merges about 2.3% [1.0–5.2]. The targets were ≤5% and ≤2% on the upper bound, and neither was met within 4 iterations. See `docs/dedupe/audit.md`.
 
+## Venue display info (Dec 2026)
+
+Chooses the name, address, phone and website the map shows for each of the 30,400 music-candidate venues, with a
+confidence, sources and a reason for every value; a value is shown only above a calibrated threshold (blank is better
+than wrong). Code: `musicmap/display/`. Docs: `docs/display/METHODS.md`, `audit.md`, `LOG.md`.
+
+- **Rebuild:** `python -m musicmap.display build` (~4.5 min; needs `data/dedupe/work/recs.parquet`, rebuilt by
+  `python -m musicmap.dedupe.prep`). `python -m musicmap.display vetting` writes the vetting rows.
+- **Website check:** workflow `display` (Actions tab, or the first line of `triggers/display.txt`, e.g.
+  `sitecheck@0/8 … sitecheck@7/8`). Homepage only, robots on every hop, ≥2 s per host; results in
+  `data/display/site_checks/`.
+- **Outputs:** `data/display/display_fields.parquet` (venue × field), `venue_display.parquet` (one row per venue,
+  blanks where hidden, flags `possibly_closed` / `address_withheld` / `needs_review`), `site_checks.parquet`;
+  `data/display/display.duckdb` (gitignored) with the view `venue_map`.
+- **Shown (all in-scope / business):** name 55.9% / 52.6%, address+pin 20.6% / 28.0%, phone 14.6% / 20.1%,
+  website 16.4% / 22.6%.
+- **Self-estimated precision (final audit, unclear = wrong):** name 93.2%, address 92.9%, phone 94.4%, website 91.2%;
+  target 97% (Wilson LB 93%) not met. Decided errors: 4 of 385 shown values.
+
 ## Running
 
 Network access lives in **GitHub Actions** (`.github/workflows/pipeline.yml`):
