@@ -1,0 +1,67 @@
+name: display
+# Venue display info (musicmap/display): light homepage check of in-scope venue websites.
+# Trigger: Actions tab -> Run workflow, or push a change to triggers/display.txt.
+# First line = space-separated JOBS run in parallel, e.g. "sitecheck@0/8 sitecheck@1/8 ...".
+# Robots.txt is checked on every hop, >= 2 s per host, crawl-delay > 20 s skipped, blocks logged never evaded.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Space-separated jobs (sitecheck@i/n)"
+        required: true
+        default: "sitecheck@0/1"
+  push:
+    branches: [main]
+    paths: ["triggers/display.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - id: m
+        env:
+          INPUT_JOBS: ${{ github.event.inputs.jobs }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then J="$INPUT_JOBS"; else J="$(head -n1 triggers/display.txt)"; fi
+          echo "Jobs: $J"
+          python3 -c "import json,sys; print('matrix='+json.dumps({'job': sys.argv[1].split()}))" "$J" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      DISPLAY_COMMIT: "1"
+      MUSICMAP_RAW: ${{ github.workspace }}/rawcache
+      JOB: ${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt
+      - name: Site check
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          export DISPLAY_DEADLINE=$(( $(date +%s) + 19800 ))
+          set -o pipefail
+          python -m musicmap.display $(echo "$JOB" | tr '+' ' ') 2>&1 | tee display_job.log
+      - name: Final commit
+        if: always()
+        run: |
+          mkdir -p data/display/logs
+          tail -n 200 display_job.log > "data/display/logs/$(echo "$JOB" | tr '/@:+' '____').log" || true
+          for d in data/display/site_checks data/display/logs; do [ -e "$d" ] && git add -A "$d"; done
+          git diff --cached --quiet || git commit -qm "display: final ($JOB, run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
