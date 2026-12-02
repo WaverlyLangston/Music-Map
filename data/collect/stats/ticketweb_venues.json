@@ -1,0 +1,32 @@
+{
+ "source": "ticketweb_venues",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.ticketweb.com/venue/",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "re-probe: 404 (route not available)",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:27:03+00:00",
+ "history": [
+  {
+   "run_id": "46787061071",
+   "status": "empty",
+   "observations": 0,
+   "runtime_s": 0,
+   "finished_at": "2026-12-02T01:27:03+00:00"
+  }
+ ]
+}
