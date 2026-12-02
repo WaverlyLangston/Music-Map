@@ -2,30 +2,29 @@
 ===== geocode =====
 {
  "shard": "0/1",
- "todo": 659,
- "geocoded": 659,
- "with_bin": 519,
+ "todo": 0,
+ "geocoded": 0,
+ "with_bin": 0,
  "remaining": 0,
  "fetch": {
-  "fetched": 659,
+  "fetched": 0,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  }
 }
------ geocode done in 346s
-[commit] collect: geocode (run 46870969782)
+----- geocode done in 7s
 
 ===== geoapply =====
 {
  "bigapplejazz.parquet": {
   "rows": 97,
-  "geocoded_before": 0,
+  "geocoded_before": 95,
   "geocoded_after": 95
  },
  "cityparks_foundation.parquet": {
   "rows": 8,
-  "geocoded_before": 0,
+  "geocoded_before": 1,
   "geocoded_after": 1
  },
  "dcla_cig.parquet": {
@@ -35,7 +34,7 @@
  },
  "dcla_orgs.parquet": {
   "rows": 2535,
-  "geocoded_before": 2204,
+  "geocoded_before": 2396,
   "geocoded_after": 2396
  },
  "dcla_programs.parquet": {
@@ -45,32 +44,32 @@
  },
  "dcwp_historical.parquet": {
   "rows": 11697,
-  "geocoded_before": 5927,
+  "geocoded_before": 6573,
   "geocoded_after": 6573
  },
  "dcwp_issued.parquet": {
   "rows": 5488,
-  "geocoded_before": 159,
+  "geocoded_before": 168,
   "geocoded_after": 168
  },
  "dice__0of3.parquet": {
   "rows": 232,
-  "geocoded_before": 0,
+  "geocoded_before": 216,
   "geocoded_after": 216
  },
  "dice__1of3.parquet": {
   "rows": 217,
-  "geocoded_before": 0,
+  "geocoded_before": 193,
   "geocoded_after": 193
  },
  "dice__2of3.parquet": {
   "rows": 225,
-  "geocoded_before": 0,
+  "geocoded_before": 209,
   "geocoded_after": 209
  },
  "dice_browse.parquet": {
   "rows": 5,
-  "geocoded_before": 0,
+  "geocoded_before": 5,
   "geocoded_after": 5
  },
  "dob_jobs_bis.parquet": {
@@ -85,27 +84,27 @@
  },
  "dohmh.parquet": {
   "rows": 31486,
-  "geocoded_before": 30124,
+  "geocoded_before": 31071,
   "geocoded_after": 31071
  },
  "donyc.parquet": {
   "rows": 735,
-  "geocoded_before": 0,
+  "geocoded_before": 594,
   "geocoded_after": 594
  },
  "donyc_sitemap.parquet": {
   "rows": 908,
-  "geocoded_before": 0,
+  "geocoded_before": 652,
   "geocoded_after": 652
  },
  "irs_eo_bmf.parquet": {
   "rows": 4261,
-  "geocoded_before": 0,
+  "geocoded_before": 3931,
   "geocoded_after": 3931
  },
  "library_computer_centers.parquet": {
   "rows": 411,
-  "geocoded_before": 394,
+  "geocoded_before": 400,
   "geocoded_after": 400
  },
  "march_inspections.parquet": {
@@ -115,32 +114,32 @@
  },
  "musicbrainz.parquet": {
   "rows": 2869,
-  "geocoded_before": 0,
+  "geocoded_before": 1148,
   "geocoded_after": 1148
  },
  "nyc_permitted_events.parquet": {
   "rows": 898,
-  "geocoded_before": 0,
+  "geocoded_before": 92,
   "geocoded_after": 92
  },
  "nyc_permitted_events_hist.parquet": {
   "rows": 135864,
-  "geocoded_before": 0,
+  "geocoded_before": 23583,
   "geocoded_after": 23583
  },
  "nycha_facilities.parquet": {
   "rows": 441,
-  "geocoded_before": 415,
+  "geocoded_before": 441,
   "geocoded_after": 441
  },
  "nycjazzrecord.parquet": {
   "rows": 126,
-  "geocoded_before": 0,
+  "geocoded_before": 109,
   "geocoded_after": 109
  },
  "nycom.parquet": {
   "rows": 51,
-  "geocoded_before": 0,
+  "geocoded_before": 40,
   "geocoded_after": 40
  },
  "nys_dos_corps.parquet": {
@@ -155,37 +154,37 @@
  },
  "nysla_active.parquet": {
   "rows": 24821,
-  "geocoded_before": 0,
+  "geocoded_before": 24170,
   "geocoded_after": 24170
  },
  "nysla_inactive.parquet": {
   "rows": 29998,
-  "geocoded_before": 0,
+  "geocoded_before": 29743,
   "geocoded_after": 29743
  },
  "nysla_pending.parquet": {
   "rows": 1727,
-  "geocoded_before": 0,
+  "geocoded_before": 1703,
   "geocoded_after": 1703
  },
  "ohmyrockness.parquet": {
   "rows": 2312,
-  "geocoded_before": 0,
+  "geocoded_before": 110,
   "geocoded_after": 110
  },
  "osm.parquet": {
   "rows": 8711,
-  "geocoded_before": 0,
+  "geocoded_before": 6141,
   "geocoded_after": 6141
  },
  "overture.parquet": {
   "rows": 74620,
-  "geocoded_before": 0,
+  "geocoded_before": 69481,
   "geocoded_after": 69481
  },
  "parks_events_archive.parquet": {
   "rows": 4069,
-  "geocoded_before": 0,
+  "geocoded_before": 805,
   "geocoded_after": 805
  },
  "parks_events_upcoming.parquet": {
@@ -210,74 +209,71 @@
  },
  "sidewalk_cafe_hist.parquet": {
   "rows": 324,
-  "geocoded_before": 0,
+  "geocoded_before": 324,
   "geocoded_after": 324
  },
  "songkick.parquet": {
   "rows": 193,
-  "geocoded_before": 0,
+  "geocoded_before": 169,
   "geocoded_after": 169
  },
  "timeout.parquet": {
   "rows": 49,
-  "geocoded_before": 0,
+  "geocoded_before": 20,
   "geocoded_after": 20
  },
  "venue_sites__0of16.parquet": {
   "rows": 2613,
-  "geocoded_before": 0,
+  "geocoded_before": 671,
   "geocoded_after": 671
  },
  "venue_sites__10of16.parquet": {
   "rows": 2482,
-  "geocoded_before": 0,
+  "geocoded_before": 677,
   "geocoded_after": 677
  },
  "venue_sites__11of16.parquet": {
   "rows": 2678,
-  "geocoded_before": 0,
+  "geocoded_before": 745,
   "geocoded_after": 745
  },
  "venue_sites__12of16.parquet": {
   "rows": 2625,
-  "geocoded_before": 0,
+  "geocoded_before": 726,
   "geocoded_after": 726
  },
  "venue_sites__13of16.parquet": {
   "rows": 2628,
-  "geocoded_before": 0,
+  "geocoded_before": 698,
   "geocoded_after": 698
  },
  "venue_sites__14of16.parquet": {
   "rows": 2628,
-  "geocoded_before": 0,
+  "geocoded_before": 695,
   "geocoded_after": 695
  },
  "venue_sites__15of16.parquet": {
   "rows": 2691,
-  "geocoded_before": 0,
+  "geocoded_before": 707,
   "geocoded_after": 707
  },
  "venue_sites__1of16.parquet": {
   "rows": 2634,
-  "geocoded_before": 0,
+  "geocoded_before": 661,
   "geocoded_after": 661
  },
  "venue_sites__2of16.parquet": {
   "rows": 2565,
-  "geocoded_before": 0,
+  "geocoded_before": 691,
   "geocoded_after": 691
  },
  "venue_sites__3of16.parquet": {
   "rows": 2567,
-  "geocoded_before": 0,
+  "geocoded_before": 675,
   "geocoded_after": 675
  },
- "venue_sites__4of16.parquet": {
-  "rows": 2648,
-  "geocoded_before": 0,
------ geoapply done in 156s
-[commit] collect: geoapply (run 46870969782)
+
+----- geoapply done in 32s
 
 ===== summary =====
 Observations: 558,983 from 41 sources
@@ -353,4 +349,4 @@ Partial: timeout_venue_pages
  "observations": 558983
 }
 ----- summary done in 7s
-[commit] collect: summary (run 46870969782)
+[commit] collect: summary (run 46874023439)
