@@ -6,11 +6,11 @@
  "url": "https://data.cityofnewyork.us/d/ka27-qx5k",
  "method": "Socrata; DCLA Cultural Institutions Group funding (CIG members)",
  "robots": "n/a",
- "status": "error",
- "records_fetched": 0,
- "observations": 0,
- "runtime_s": 0,
- "notes": "RuntimeError: ka27-qx5k -> 503: {\"message\":\"Service unavailable\",\"errorCode\":\"service-unavailable\",\"data\":{}}",
+ "status": "done",
+ "records_fetched": 414,
+ "observations": 414,
+ "runtime_s": 1,
+ "notes": "",
  "stats": {},
  "fetch": {
   "fetched": 1,
@@ -18,8 +18,8 @@
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "46786060425",
- "finished_at": "2026-12-02T01:25:36+00:00",
+ "run_id": "46796008213",
+ "finished_at": "2026-12-02T02:34:32+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -27,6 +27,13 @@
    "observations": 0,
    "runtime_s": 0,
    "finished_at": "2026-12-02T01:25:36+00:00"
+  },
+  {
+   "run_id": "46796008213",
+   "status": "done",
+   "observations": 414,
+   "runtime_s": 1,
+   "finished_at": "2026-12-02T02:34:32+00:00"
   }
  ]
 }
