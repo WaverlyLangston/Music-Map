@@ -1,0 +1,32 @@
+{
+ "source": "wikipedia",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://en.wikipedia.org/wiki/List_of_music_venues_in_New_York_City",
+ "method": "MediaWiki API: list page links + venue categories (+coords, wikidata ids, external links)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 368,
+ "observations": 367,
+ "runtime_s": 33,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 30,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46784721596",
+ "finished_at": "2026-12-02T01:09:47+00:00",
+ "history": [
+  {
+   "run_id": "46784721596",
+   "status": "done",
+   "observations": 367,
+   "runtime_s": 33,
+   "finished_at": "2026-12-02T01:09:47+00:00"
+  }
+ ]
+}
