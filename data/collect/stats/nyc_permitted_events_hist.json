@@ -6,20 +6,22 @@
  "url": "https://data.cityofnewyork.us/d/bkfu-528j",
  "method": "Socrata; CECM/SAPO permitted events (historical), aggregated per event location",
  "robots": "n/a",
- "status": "error",
- "records_fetched": 50000,
- "observations": 0,
- "runtime_s": 77,
- "notes": "RuntimeError: bkfu-528j -> 503: {\"message\":\"Service unavailable\",\"errorCode\":\"service-unavailable\",\"data\":{}}",
- "stats": {},
+ "status": "done",
+ "records_fetched": 430644,
+ "observations": 21624,
+ "runtime_s": 352,
+ "notes": "",
+ "stats": {
+  "locations": 21624
+ },
  "fetch": {
-  "fetched": 2,
+  "fetched": 11,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "46799905826",
- "finished_at": "2026-12-02T03:06:56+00:00",
+ "run_id": "46805639307",
+ "finished_at": "2026-12-02T03:58:07+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -41,6 +43,13 @@
    "observations": 0,
    "runtime_s": 77,
    "finished_at": "2026-12-02T03:06:56+00:00"
+  },
+  {
+   "run_id": "46805639307",
+   "status": "done",
+   "observations": 21624,
+   "runtime_s": 352,
+   "finished_at": "2026-12-02T03:58:07+00:00"
   }
  ]
 }
