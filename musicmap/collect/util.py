@@ -146,7 +146,11 @@ def socrata_rows(ctx: Ctx, domain: str, dataset: str, where: str | None = None, 
             params["$where"] = where
         if select:
             params["$select"] = select
-        p = ctx.get(base, interval=2.0, persist=False, params=params, timeout=180)
+        for attempt in range(6):
+            p = ctx.get(base, interval=2.0, persist=False, params=params, timeout=180)
+            if p.ok or not (p.status >= 500 or p.status == -1):
+                break
+            time.sleep(60 * (attempt + 1))  # transient Socrata 5xx: back off and retry
         if not p.ok:
             raise RuntimeError(f"{dataset} -> {p.status}: {p.body[:300]}")
         batch = p.json()
