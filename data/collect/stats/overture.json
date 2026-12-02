@@ -6,15 +6,17 @@
  "url": "https://docs.overturemaps.org/guides/places/",
  "method": "overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories",
  "robots": "n/a",
- "status": "error",
+ "status": "done",
  "records_fetched": 649860,
- "observations": 0,
- "runtime_s": 14,
- "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']; TypeError: 'NAType' object is not iterable",
- "stats": {},
+ "observations": 74620,
+ "runtime_s": 83,
+ "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']",
+ "stats": {
+  "kept": 74620
+ },
  "fetch": {},
- "run_id": "46785170284",
- "finished_at": "2026-12-02T01:11:57+00:00",
+ "run_id": "46785525489",
+ "finished_at": "2026-12-02T01:15:54+00:00",
  "history": [
   {
    "run_id": "46784784771",
@@ -29,6 +31,13 @@
    "observations": 0,
    "runtime_s": 14,
    "finished_at": "2026-12-02T01:11:57+00:00"
+  },
+  {
+   "run_id": "46785525489",
+   "status": "done",
+   "observations": 74620,
+   "runtime_s": 83,
+   "finished_at": "2026-12-02T01:15:54+00:00"
   }
  ]
 }
