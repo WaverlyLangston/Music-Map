@@ -5,23 +5,23 @@
  "shard": null,
  "source_type": "open_data",
  "group": "B",
- "url": "https://overpass-api.de/",
- "method": "Overpass QL, NYC bbox split in 6 tiles",
+ "url": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+ "method": "Geofabrik NY extract -> osmium extract (NYC bbox) + tags-filter -> geojsonseq; NYC by ZCTA polygon",
  "robots": "n/a",
- "status": "partial",
- "records_fetched": 8580,
- "observations": 8580,
- "runtime_s": 697,
- "notes": "overpass overpass-api.de tile 00 -> -1; overpass overpass.kumi.systems tile 00 -> -1; overpass maps.mail.ru tile 00 -> 504; overpass overpass-api.de tile 01 -> -1; overpass overpass.kumi.systems tile 01 -> -1; overpass overpass-api.de tile 02 -> -1; overpass overpass.kumi.systems tile 02 -> -1; overpass maps.mail.ru tile 02 -> 504; overpass overpass-api.de tile 10 -> -1; overpass overpass.kumi.systems tile 10 -> -1; overpass overpass-api.de tile 11 -> -1; overpass overpass.kumi.systems tile 11 -> -1; overpass overpass-api.de tile 12 -> -1; overpass overpass.kumi.systems tile 12 -> -1",
+ "status": "done",
+ "records_fetched": 8711,
+ "observations": 8711,
+ "runtime_s": 329,
+ "notes": "geofabrik extract 500 MB",
  "stats": {},
  "fetch": {
-  "fetched": 6,
+  "fetched": 1,
   "cache_hits": 0,
   "robots_blocked": 0,
-  "errors": 12
+  "errors": 0
  },
- "run_id": "46784721596",
- "finished_at": "2026-12-02T01:20:11+00:00"
+ "run_id": "46786495426",
+ "finished_at": "2026-12-02T01:27:15+00:00"
 }
------ osm done in 697s
-[commit] collect: osm (run 46784721596)
+----- osm done in 329s
+[commit] collect: osm (run 46786495426)
