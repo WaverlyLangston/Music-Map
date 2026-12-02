@@ -6,20 +6,20 @@
  "url": "(websites found in A\u2013C)",
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
- "status": "partial",
- "records_fetched": 12,
- "observations": 12,
- "runtime_s": 19799,
- "notes": "deadline: abandoned 1 in-flight sites (slow hosts)",
+ "status": "done",
+ "records_fetched": 2,
+ "observations": 2,
+ "runtime_s": 10,
+ "notes": "",
  "stats": {
   "candidates_total": 42241,
   "candidates_shard": 2638,
-  "sites_blocked": 3,
-  "sites_done_this_run": 12
+  "sites_blocked": 1,
+  "sites_done_this_run": 2
  },
  "fetch": {},
- "run_id": "46858204408",
- "finished_at": "2026-12-02T15:39:42+00:00",
+ "run_id": "46919621284",
+ "finished_at": "2026-12-02T15:52:01+00:00",
  "history": [
   {
    "run_id": "46858204408",
@@ -27,6 +27,13 @@
    "observations": 12,
    "runtime_s": 19799,
    "finished_at": "2026-12-02T15:39:42+00:00"
+  },
+  {
+   "run_id": "46919621284",
+   "status": "done",
+   "observations": 2,
+   "runtime_s": 10,
+   "finished_at": "2026-12-02T15:52:01+00:00"
   }
  ]
 }
