@@ -177,4 +177,11 @@ def place_from_node(n: dict) -> dict:
 
 
 def places_in(html: str) -> list[dict]:
-    return [place_from_node(n) for n in jsonld_nodes(html) if _types(n) & PLACE_TYPES]
+    out = []
+    for n in jsonld_nodes(html):
+        if _types(n) & PLACE_TYPES:
+            try:
+                out.append(place_from_node(n))
+            except (AttributeError, TypeError, ValueError):
+                continue
+    return out

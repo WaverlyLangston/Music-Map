@@ -107,8 +107,11 @@ def analyze_site(root: str, interval: float = 3.0, max_pages: int = 9) -> dict:
     host = urlsplit(p.url).netloc.lower().removeprefix("www.")
     links = []
     for a in soup.find_all("a", href=True):
-        h = urljoin(root, a["href"]).split("#")[0]
-        hs = urlsplit(h)
+        try:
+            h = urljoin(root, a["href"]).split("#")[0]
+            hs = urlsplit(h)
+        except ValueError:
+            continue
         if hs.netloc.lower().removeprefix("www.") != host or not hs.scheme.startswith("http"):
             continue
         if re.search(r"\.(pdf|jpg|jpeg|png|gif|zip|mp3|mp4)$", hs.path, re.I):
@@ -129,7 +132,10 @@ def analyze_site(root: str, interval: float = 3.0, max_pages: int = 9) -> dict:
         out["pages"].append(u)
         out["platforms"] |= set(detect_platforms(html))
         for m in re.finditer(r"""(?:href|src|data-src|action)=["']([^"']+)["']""", html):
-            merge_ticketing(out["ticketing"], ticketing_of(urljoin(u, m.group(1))))
+            try:
+                merge_ticketing(out["ticketing"], ticketing_of(urljoin(u, m.group(1))))
+            except ValueError:
+                pass
         for m in re.finditer(r"mailto:([^\"'?<>\s]+)", html):
             out["emails"].add(m.group(1).lower())
         s = BeautifulSoup(html, "lxml")
