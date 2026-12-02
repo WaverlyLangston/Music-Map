@@ -1,0 +1,32 @@
+{
+ "source": "nypl_events",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://www.nypl.org/events/calendar?keyword=concert",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "re-probe: HTTP 200 but listings are JavaScript-rendered / no parseable records",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46787061071",
+ "finished_at": "2026-12-02T01:27:01+00:00",
+ "history": [
+  {
+   "run_id": "46787061071",
+   "status": "empty",
+   "observations": 0,
+   "runtime_s": 0,
+   "finished_at": "2026-12-02T01:27:01+00:00"
+  }
+ ]
+}
