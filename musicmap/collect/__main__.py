@@ -129,4 +129,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    rc = main(sys.argv[1:])
+    sys.stdout.flush()
+    os._exit(rc)  # don't wait on abandoned worker threads (slow hosts) at interpreter exit
