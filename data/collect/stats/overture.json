@@ -1,0 +1,27 @@
+{
+ "source": "overture",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://docs.overturemaps.org/guides/places/",
+ "method": "overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 8,
+ "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']; BinderException: Binder Error: Referenced table \"categories\" not found!\nCandidate tables: \"read_parquet\"\n\nLINE 2: ...      SELECT id, names.\"primary\" AS name, names AS names_all, categories.primary AS cat_primary,\n                                                                         ^^^^^^^^^^^^^^^^^^",
+ "stats": {},
+ "fetch": {},
+ "run_id": "46784784771",
+ "finished_at": "2026-12-02T01:09:14+00:00",
+ "history": [
+  {
+   "run_id": "46784784771",
+   "status": "error",
+   "observations": 0,
+   "runtime_s": 8,
+   "finished_at": "2026-12-02T01:09:14+00:00"
+  }
+ ]
+}
