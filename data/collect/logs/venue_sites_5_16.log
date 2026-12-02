@@ -12,7 +12,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
     warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
   soup = BeautifulSoup(p.body, "lxml")
-/home/runner/work/Music-Map/Music-Map/musicmap/collect/sites.py:135: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+/home/runner/work/Music-Map/Music-Map/musicmap/collect/sites.py:141: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
 
 Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
 
@@ -57,19 +57,19 @@ If you want or need to use an HTML parser on this document, you can make this wa
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2625,
- "observations": 2625,
- "runtime_s": 5343,
+ "records_fetched": 2633,
+ "observations": 2633,
+ "runtime_s": 2094,
  "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2625,
-  "sites_blocked": 282,
-  "sites_done_this_run": 2625
+  "candidates_total": 42241,
+  "candidates_shard": 2633,
+  "sites_blocked": 280,
+  "sites_done_this_run": 2633
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T04:20:14+00:00"
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:55:54+00:00"
 }
------ venue_sites@5/16 done in 5343s
-[commit] collect: venue_sites@5/16 (run 46798102702)
+----- venue_sites@5/16 done in 2094s
+[commit] collect: venue_sites@5/16 (run 46809106415)
