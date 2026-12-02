@@ -146,7 +146,7 @@ def socrata_rows(ctx: Ctx, domain: str, dataset: str, where: str | None = None, 
             params["$where"] = where
         if select:
             params["$select"] = select
-        p = ctx.get(base, interval=2.0, persist=False, params=params, check_robots=False, timeout=180)
+        p = ctx.get(base, interval=2.0, persist=False, params=params, timeout=180)
         if not p.ok:
             raise RuntimeError(f"{dataset} -> {p.status}: {p.body[:300]}")
         batch = p.json()
@@ -165,3 +165,25 @@ def socrata_done(ctx: Ctx, dataset: str, where: str | None = None) -> bool:
 
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def download(ctx: Ctx, url: str, path, interval: float = 2.0, chunk: int = 1 << 20, timeout: float = 600) -> int:
+    """Stream a (binary) file to disk after a robots.txt check; returns bytes written. Raises Blocked."""
+    import requests
+    from pathlib import Path
+    f = ctx.fetcher(interval=interval, persist=False)
+    if not f.allowed(url):
+        raise Blocked(f"robots at {url}")
+    f._throttle(url)
+    n = 0
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with f.s.get(url, stream=True, timeout=timeout) as r:
+        if r.status_code in BLOCK_STATUSES:
+            raise Blocked(f"http_{r.status_code} at {url}")
+        r.raise_for_status()
+        with open(path, "wb") as out:
+            for b in r.iter_content(chunk):
+                out.write(b); n += len(b)
+    f.stats["fetched"] += 1
+    return n

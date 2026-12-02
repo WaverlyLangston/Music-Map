@@ -103,7 +103,7 @@ def _hn(s):
 
 
 def geosearch(fetcher, q: str) -> dict:
-    p = fetcher.get(GEOSEARCH, params={"text": q, "size": 1}, check_robots=False)
+    p = fetcher.get(GEOSEARCH, params={"text": q, "size": 1})
     if not p.ok:
         return {"geo_match_type": f"error_{p.status}"}
     fs = (p.json().get("features") or [])
@@ -193,7 +193,7 @@ def _modzcta_geojson():
     if not p.exists():
         from ..fetch import Fetcher
         f = Fetcher("nycod_collect", min_interval=1, persist=False)
-        pg = f.get("https://data.cityofnewyork.us/resource/pri4-ifjk.geojson", params={"$limit": 1000}, check_robots=False)
+        pg = f.get("https://data.cityofnewyork.us/resource/pri4-ifjk.geojson", params={"$limit": 1000})
         if not pg.ok:
             raise RuntimeError(f"MODZCTA download -> {pg.status}")
         p.write_text(pg.body)

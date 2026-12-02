@@ -91,7 +91,7 @@ def addr_join(*parts):
 
 
 def columns(ctx: Ctx, domain: str, dataset: str) -> list[str]:
-    p = ctx.get(f"https://{domain}/resource/{dataset}.json", interval=2.0, persist=False, params={"$limit": 1}, check_robots=False)
+    p = ctx.get(f"https://{domain}/resource/{dataset}.json", interval=2.0, persist=False, params={"$limit": 1})
     if not p.ok or not p.json():
         raise RuntimeError(f"{dataset} sample -> {p.status}")
     cols = list(p.json()[0].keys())
@@ -144,7 +144,7 @@ def dohmh(ctx: Ctx):
     base = f"https://{NYC}/resource/43nn-pn8j.json"
     off = int(ctx.ckpt.get("off", 0))
     while True:
-        p = ctx.get(base, interval=2, persist=False, check_robots=False, timeout=120,
+        p = ctx.get(base, interval=2, persist=False, timeout=120,
                     params={"$select": sel, "$group": grp, "$order": "camis", "$limit": 20000, "$offset": off})
         if not p.ok:
             raise RuntimeError(f"dohmh -> {p.status}: {p.body[:200]}")
@@ -179,7 +179,7 @@ def _dcwp(ctx: Ctx, dataset: str, label: str):
         next((c for c in cols if "categ" in c.lower() or "industry" in c.lower()), None)
     if not catc:
         raise RuntimeError(f"no category column in {dataset}: {cols}")
-    g = ctx.get(f"https://{NYC}/resource/{dataset}.json", interval=2, persist=False, check_robots=False,
+    g = ctx.get(f"https://{NYC}/resource/{dataset}.json", interval=2, persist=False,
                 params={"$select": f"{catc}, count(*) as n", "$group": catc, "$limit": 5000})
     cats = {r.get(catc): int(r.get("n", 0)) for r in g.json()} if g.ok else {}
     ctx.stats.setdefault("categories", {})[dataset] = cats

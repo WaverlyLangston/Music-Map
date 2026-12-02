@@ -38,7 +38,7 @@ def run() -> dict:
     for dom, qs in QUERIES.items():
         found = {}
         for q in qs:
-            p = f.get(CAT, params={"domains": dom, "q": q, "limit": 25, "only": "dataset,map,file,href"}, check_robots=False)
+            p = f.get(CAT, params={"domains": dom, "q": q, "limit": 25, "only": "dataset,map,file,href"})
             if not p.ok:
                 stats[f"{dom}:{q}"] = p.status
                 continue
