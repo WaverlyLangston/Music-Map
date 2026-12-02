@@ -1,0 +1,32 @@
+{
+ "source": "irs_eo_bmf",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://www.irs.gov/pub/irs-soi/eo_ny.csv",
+ "method": "IRS Exempt Organizations BMF (NY file), NYC ZIPs, NTEE A2x/A5x/A6x",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 125622,
+ "observations": 4261,
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:20+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "done",
+   "observations": 4261,
+   "runtime_s": 1,
+   "finished_at": "2026-12-02T01:18:20+00:00"
+  }
+ ]
+}
