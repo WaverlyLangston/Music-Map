@@ -95,14 +95,18 @@ def run():
     con = duckdb.connect()
     con.register("kt", kt)
     con.register("p", p[["obs_id", "bin_n", "gh6", "addr_key", "name_n", "zip_n"]])
+    con.register("pc", p[["obs_id", "lat_n", "lon_n"]])
     st = con.execute("""
         select key, count(*) n,
                count(distinct coalesce(bin_n, addr_key, gh6)) n_loc,
-               list(distinct name_n) names
-        from kt join p using(obs_id) group by key having count(*) > 1""").df()
+               list(distinct name_n) names,
+               6371000*2*asin(sqrt(pow(sin(radians(max(lat_n)-min(lat_n))/2),2)
+                 + cos(radians(min(lat_n)))*cos(radians(max(lat_n)))*pow(sin(radians(max(lon_n)-min(lon_n))/2),2))) spread_m
+        from kt join p using(obs_id) join pc using(obs_id) group by key having count(*) > 1""").df()
     st["n_names"] = st["names"].map(lambda ns: name_groups(list(ns)[:60]))
-    st["stop"] = ((st["n_loc"] >= STOP_LOC) | (st["n_names"] >= STOP_NAMES)) & \
-        ~st["key"].str.startswith(INTRINSIC)
+    # iteration 3: a key used at two places more than 300 m apart (2-branch business) is not a link key
+    st["stop"] = ((st["n_loc"] >= STOP_LOC) | (st["n_names"] >= STOP_NAMES) |
+                  (st["spread_m"].fillna(0) > 300)) & ~st["key"].str.startswith(INTRINSIC)
     st["kind"] = st["key"].str.split(":").str[0]
     st.drop(columns=["names"]).to_parquet(WORK / "key_stats.parquet", index=False)
     print(st.groupby("kind").agg(keys=("key", "size"), stop=("stop", "sum")).to_string())

@@ -224,6 +224,45 @@ def run(iteration: int = 1):
                 link_method[o] = ("rule", None, "locationless records with identical name and borough")
     print("name-only attached", len(attach), "locationless venues", len(nl_groups))
 
+    # ---------------- iteration 3: corporate-name licence -> the business it operates at the same address
+    CORP = re.compile(r"\b(llc|inc|corp|corporation|ltd|enterprises?|hospitality|associates|holdings?|group|rest|"
+                      r"restaurant corp|operating|partners?)\b|^\d", re.I)
+    LIC = {"nysla_active", "nysla_inactive", "nysla_pending", "dcwp_historical", "sidewalk_cafe_hist", "dcwp_issued"}
+    by_addr = defaultdict(set)
+    for root, ms in clusters.items():
+        for o in ms:
+            if R[o]["addr_key"]:
+                by_addr[(R[o]["addr_key"], R[o]["unit"] or "")].add(root)
+    n_corp = 0
+    for root, ms in list(clusters.items()):
+        if True or root not in clusters or len(ms) > 3:   # disabled after spot-check (successor false merges)
+            continue
+        recs_ = [R[o] for o in ms]
+        if not all(r["source"] in LIC for r in recs_):
+            continue
+        if not all(CORP.search(r["name"] or "") and not r["dba"] for r in recs_):
+            continue
+        recent = any((r["lic_end"] or "9999") >= "2019" or (r["lic_status"] or "").lower().startswith(("active", "pend"))
+                     for r in recs_)
+        if not recent:
+            continue
+        keys = {(r["addr_key"], r["unit"] or "") for r in recs_ if r["addr_key"]}
+        cands = set()
+        for k in keys:
+            cands |= {c for c in by_addr.get(k, set()) if c != root and c in clusters and
+                      any(R[o]["source"] not in LIC for o in clusters[c])}
+        if len(cands) != 1:
+            continue
+        tgt = next(iter(cands))
+        # the target must not already carry a different, overlapping licensee
+        clusters[tgt] += ms
+        for o in ms:
+            member_of[o] = tgt
+            link_method[o] = ("rule", None, "corporate-name licence attached to the only business at the same address")
+        del clusters[root]
+        n_corp += 1
+    print("corporate licences attached", n_corp)
+
     # ---------------- venue ids
     vid_of_root, founding = {}, {}
     for root, ms in clusters.items():

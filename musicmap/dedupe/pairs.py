@@ -21,6 +21,7 @@ LIC_SOURCES = {"nysla_active", "nysla_inactive", "nysla_pending", "dcwp_historic
 
 
 IDF: dict[str, float] = {}
+STOP: set[str] = set()
 IDF_MAX = 12.0
 
 
@@ -131,6 +132,10 @@ def lic_period(a):
     return (a.lic_start, end or a.lic_start)
 
 
+SCHEDULE_RX = __import__("re").compile(r"(monday|tuesday|wednesday|thursday|friday|saturday|sunday|nightly|weekends?)"
+                                       r"|^jazz:|check schedule|/", __import__("re").I)
+ADD_BAR_RX = __import__("re").compile(r"^\s*[\{(]|\badd(itiona)?l?\.? bar\b|^addl\b|legitimate theatre\)", __import__("re").I)
+LIBRARY_SRC = {"library_computer_centers", "queens_library"}
 NON_PLACE_LIC = ("AMUSEMENT", "BINGO", "GAMES OF CHANCE", "RAFFLE", "FAIR")
 
 
@@ -187,7 +192,9 @@ def decide(f, a, b) -> tuple[str, str, str]:
     if f["noloc"]:
         return "defer_noloc", "rule", "one side has no location; name-only attach step"
     diff_lic = a.lic_id and b.lic_id and a.lic_id != b.lic_id
-    if f["lic_overlap"] is True and diff_lic and f["same_bldg"] and f["idf_j"] < 0.5 and not named_alias:
+    same_licensee = bool(a.legal_n and b.legal_n and a.legal_n == b.legal_n)
+    if f["lic_overlap"] is True and diff_lic and f["same_bldg"] and f["idf_j"] < 0.5 and not named_alias \
+            and not f["same_phone"] and not same_licensee:
         return "cannot", "rule", "two different licences active at the same time at one premises"
     if f["lic_overlap"] is False and f["same_bldg"] and f["idf_j"] < 0.5 and not named_alias:
         return "successor", "rule", "non-overlapping licences, different names, same premises"
@@ -196,6 +203,25 @@ def decide(f, a, b) -> tuple[str, str, str]:
     if f["key"]:
         return "match", "key", f"shared key {f['key'][:80]}"
     close = f["same_bldg"] or (f["dist"] is not None and f["dist"] <= 30)
+    # iteration 3 rules ----------------------------------------------------------------------
+    if a.source == "nycha_facilities" and b.source == "nycha_facilities" and a.addr_key != b.addr_key:
+        return "nonmatch", "rule", "different NYCHA facilities (same development name, different address)"
+    if f["same_addr"] and (bool(SCHEDULE_RX.search(a.name or "")) and a.source_type == "directory"
+                           or bool(SCHEDULE_RX.search(b.name or "")) and b.source_type == "directory"):
+        return "match", "rule", "directory row whose name is schedule text, same address"
+    sla = {"nysla_active", "nysla_inactive", "nysla_pending"}
+    vessel = "vessel" in f"{a.category_raw} {b.category_raw}".lower()
+    if a.source in sla and b.source in sla and close and a.legal_n and a.legal_n == b.legal_n and not vessel:
+        return "match", "rule", "SLA licences with the same licensee at the same premises (rooms/additional bars)"
+    if close and not vessel and ((a.source in sla and ADD_BAR_RX.search(f"{a.name} {a.category_raw}")) or
+                  (b.source in sla and ADD_BAR_RX.search(f"{b.name} {b.category_raw}"))) and \
+            (f["idf_j"] >= 0.2 or f["same_phone"] or (a.legal_n and b.legal_n and a.legal_n == b.legal_n)):
+        return "match", "rule", "additional-bar licence attached to the venue at the same premises"
+    is_lib = lambda r: r.source in LIBRARY_SRC or "library" in str(r.category_raw or "").lower()
+    if is_lib(a) and is_lib(b) and (f["same_bldg"] or (f["dist"] is not None and f["dist"] <= 60)) and \
+            f["rare"] >= 4.5:
+        return "match", "rule", "library branch records at the same place sharing the branch name"
+
     # iteration 2: licence under the operating company's name + the business it operates
     if f["lic_biz"] and f["same_phone"] and close and not f["nonplace_lic"]:
         return "match", "rule", "same phone and building: licence entity vs business (DBA vs legal)"
@@ -224,6 +250,9 @@ class R:
 def run(iteration: int = 1):
     p = load_places()
     build_idf(p["name_n"].tolist())
+    STOP.clear()
+    if (WORK / "stop_keys.csv").exists():
+        STOP.update(pd.read_csv(WORK / "stop_keys.csv", header=None)[0])
     recs = {r["obs_id"]: R(r) for r in p.to_dict("records")}
     sp = pd.read_parquet(WORK / "splink_pairs.parquet")
     ke = pd.read_parquet(WORK / "key_edges.parquet")
