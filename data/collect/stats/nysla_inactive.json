@@ -1,0 +1,32 @@
+{
+ "source": "nysla_inactive",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/6dg3-2z7i",
+ "method": "Socrata SODA, NYC counties",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "RuntimeError: 6dg3-2z7i -> 400: {\"message\":\"Query coordinator error: query.soql.no-such-column; No such column: premisescounty; position: Map(row -> 1, column -> 337, line -> \\\"SELECT `license_permit_id`, `premises_county`, `type`, `class`, `description`, `legalname`, `dba`, `actual_address_of_premises`, `additional_address_inform",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786060425",
+ "finished_at": "2026-12-02T01:18:18+00:00",
+ "history": [
+  {
+   "run_id": "46786060425",
+   "status": "error",
+   "observations": 0,
+   "runtime_s": 0,
+   "finished_at": "2026-12-02T01:18:18+00:00"
+  }
+ ]
+}
