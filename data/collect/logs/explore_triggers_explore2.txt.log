@@ -1,0 +1,35 @@
+
+===== explore:triggers/explore2.txt =====
+{
+ "https://data.cityofnewyork.us/resource/43nn-pn8j.json?$limit=1": 200,
+ "https://data.ny.gov/resource/9s3h-dpkz.json?$limit=1": 200,
+ "https://api.us.socrata.com/api/catalog/v1?domains=data.ny.gov&q=liquor&limit=1": 200,
+ "https://geosearch.planninglabs.nyc/v2/search?text=425%20Lafayette%20St%20Manhattan": 200,
+ "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3Bnode(1)%3Bout%3B": null,
+ "https://query.wikidata.org/sparql?query=SELECT%20%3Fx%20WHERE%20%7B%20%7D&format=json": null,
+ "https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Music_venues_in_New_York_City&format=json": null,
+ "https://musicbrainz.org/ws/2/place?query=area:%22Brooklyn%22&limit=5&fmt=json": null,
+ "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/": 200,
+ "https://fsq-os-places-us-east-1.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/": 200,
+ "https://www.irs.gov/pub/irs-soi/eo_ny.csv": 200,
+ "https://www.hothousejazz.com/calendar": 200,
+ "https://www.wbgo.org/jazz-calendar": 200,
+ "https://www.smallslive.com/": 200,
+ "https://nycjazzrecord.com/": 200,
+ "https://www.brooklynvegan.com/": 200,
+ "https://www.timeout.com/newyork/music": 200,
+ "https://www.summerstage.org/": 200,
+ "https://www.ticketweb.com/": 200,
+ "https://concerts.hypebot.com/cities/punk/new-york-ny": 200,
+ "https://www.brooklynpaper.com/events/": 200,
+ "https://theskint.com/": 200,
+ "https://bushwickdaily.com/": 200,
+ "https://www.bkmag.com/": 200,
+ "https://www.nypl.org/events/calendar": 200,
+ "https://www.jazzrightnow.com/": 200,
+ "https://www.nycclassical.com/": 200,
+ "https://www.venuepilot.co/": 200,
+ "https://www.opendate.io/": 200
+}
+----- explore:triggers/explore2.txt done in 17s
+[commit] collect: explore:triggers/explore2.txt (run 46785525489)
