@@ -31,7 +31,9 @@ def git_commit(msg: str):
         return
     root = str(schema.config.ROOT)
     sh = lambda *a: subprocess.run(list(a), cwd=root, capture_output=True, text=True)
-    sh("git", "add", "-A", "data/collect", "docs/collect")
+    for d in ("data/collect", "docs/collect"):
+        if (schema.config.ROOT / d).exists():
+            sh("git", "add", "-A", d)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
         return
     sh("git", "commit", "-qm", msg)

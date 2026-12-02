@@ -181,3 +181,49 @@ def apply_all() -> dict:
         frame(df.to_dict("records")).to_parquet(p, index=False, compression="zstd")
         stats[p.name] = {"rows": len(df), "geocoded_before": before, "geocoded_after": int(df["geo_lat"].notna().sum())}
     return stats
+
+
+# ------------------------------------------------------------------ ZCTA point-in-polygon --
+REF = config.DATA / "collect" / "ref"
+
+
+def _modzcta_geojson():
+    REF.mkdir(parents=True, exist_ok=True)
+    p = REF / "modzcta.geojson"
+    if not p.exists():
+        from ..fetch import Fetcher
+        f = Fetcher("nycod_collect", min_interval=1, persist=False)
+        pg = f.get("https://data.cityofnewyork.us/resource/pri4-ifjk.geojson", params={"$limit": 1000}, check_robots=False)
+        if not pg.ok:
+            raise RuntimeError(f"MODZCTA download -> {pg.status}")
+        p.write_text(pg.body)
+    import json
+    return json.loads(p.read_text())
+
+
+def zcta_lookup():
+    """Return f(lat, lon) -> (zip, borough) using NYC MODZCTA polygons ((None, None) outside NYC)."""
+    from shapely.geometry import Point, shape
+    from shapely.strtree import STRtree
+    from .schema import borough_from_zip
+    gj = _modzcta_geojson()
+    geoms, zips = [], []
+    for f in gj["features"]:
+        z = (f["properties"].get("modzcta") or f["properties"].get("zcta") or "")[:5]
+        if f.get("geometry") and z and z != "99999":
+            geoms.append(shape(f["geometry"])); zips.append(z)
+    tree = STRtree(geoms)
+
+    def f(lat, lon):
+        try:
+            pt = Point(float(lon), float(lat))
+        except (TypeError, ValueError):
+            return None, None
+        if pd.isna(pt.x) or pd.isna(pt.y):
+            return None, None
+        for i in tree.query(pt):
+            if geoms[i].contains(pt):
+                z = zips[i]
+                return z, borough_from_zip(z)
+        return None, None
+    return f
