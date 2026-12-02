@@ -131,6 +131,23 @@ def lic_period(a):
     return (a.lic_start, end or a.lic_start)
 
 
+NON_PLACE_LIC = ("AMUSEMENT", "BINGO", "GAMES OF CHANCE", "RAFFLE", "FAIR")
+
+
+def _primary(r):
+    return [x for x in {r.name_n, r.legal_n, r.name_base} if x]
+
+
+def rare_shared(a, b) -> float:
+    best = 0.0
+    for x in _primary(a):
+        for y in _primary(b):
+            sh = set(x.split()) & set(y.split())
+            if sh:
+                best = max(best, max(_idf(t) for t in sh))
+    return best
+
+
 def features(a, b, p, key):
     d = dist(a, b)
     same_bin = bool(a.bin_n and a.bin_n == b.bin_n)
@@ -150,6 +167,11 @@ def features(a, b, p, key):
                 ns=round(ns, 3), idf_j=round(ij, 3), idf_c=round(ic, 3), idf_w=round(iw, 2),
                 alias=al, lic_overlap=overlap,
                 lic_biz=(a.source in LIC_SOURCES) != (b.source in LIC_SOURCES),
+                rare=round(rare_shared(a, b), 2),
+                idf_c1=round(max((idf_feats(x, y)[1] for x in _primary(a) for y in _primary(b)), default=0.0), 3),
+                diff_sites=bool(a.site and b.site and a.site != b.site),
+                nonplace_lic=any(k in str(a.category_raw or "").upper() + str(b.category_raw or "").upper()
+                                 for k in NON_PLACE_LIC),
                 same_src=a.source == b.source, src=f"{min(a.source, b.source)}|{max(a.source, b.source)}",
                 same_phone=bool(a.phone_n and a.phone_n == b.phone_n),
                 same_site=bool(a.site and a.site == b.site),
@@ -173,8 +195,17 @@ def decide(f, a, b) -> tuple[str, str, str]:
         return "nonmatch", "rule", f"{f['dist']:.0f} m apart"
     if f["key"]:
         return "match", "key", f"shared key {f['key'][:80]}"
+    close = f["same_bldg"] or (f["dist"] is not None and f["dist"] <= 30)
+    # iteration 2: licence under the operating company's name + the business it operates
+    if f["lic_biz"] and f["same_phone"] and close and not f["nonplace_lic"]:
+        return "match", "rule", "same phone and building: licence entity vs business (DBA vs legal)"
+    # iteration 2: a very rare name token shared by two records at the same place
+    if close and f["rare"] >= 7.5 and f["idf_c1"] >= 0.6 and f["p"] >= 0.9 and not f["diff_sites"]:
+        return "match", "rule", f"same place + shared rare name token (idf {f['rare']:.1f})"
     if f["same_bldg"] and f["ns"] < 0.5 and f["idf_j"] < 0.3 and not named_alias and not (f["same_phone"] or f["same_site"]):
         return "nonmatch", "rule", f"same building, different names ({f['ns']:.2f}), no alias evidence"
+    if f["diff_sites"] and f["idf_j"] < 0.9 and not named_alias:
+        return "borderline", "splink", f"different own websites; p={f['p']:.3f} name {f['ns']:.2f}"
     if f["p"] >= T_HI and strong_name and (f["same_bldg"] or (f["dist"] is not None and f["dist"] <= 100)
                                           or f["same_bbl"]):
         return "match", "splink", f"p={f['p']:.3f} name {f['ns']:.2f}{' ' + f['alias'] if named_alias else ''}"

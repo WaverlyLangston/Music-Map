@@ -52,7 +52,7 @@ def sample_residual(n=320, seed=21, tag="r1"):
     return s
 
 
-def candidates(s, V, k=4):
+def candidates(s, V, k=6):
     lat = V["lat"].values
     lon = V["lon"].values
     names = V["nm"].fillna("").tolist()
@@ -71,7 +71,16 @@ def candidates(s, V, k=4):
                 if sc >= 85:
                     c.add(idx)
         c = [i for i in c if V.at[i, "venue_id"] != r.venue_id]
-        scored = sorted(c, key=lambda i: -N.name_sim(r.nm or "", names[i]))
+        if r.lat == r.lat and r.lat is not None:          # drop far-away same-name places (other branches)
+            c = [i for i in c if not (lat[i] == lat[i]) or 12742000 * math.asin(math.sqrt(
+                math.sin(math.radians(lat[i] - r.lat) / 2) ** 2 + math.cos(math.radians(r.lat)) *
+                math.cos(math.radians(lat[i])) * math.sin(math.radians(lon[i] - r.lon) / 2) ** 2)) <= 500]
+        def _d(i):
+            if r.lat != r.lat or r.lat is None or lat[i] != lat[i]:
+                return 9999
+            return 12742000 * math.asin(math.sqrt(math.sin(math.radians(lat[i] - r.lat) / 2) ** 2 + math.cos(
+                math.radians(r.lat)) * math.cos(math.radians(lat[i])) * math.sin(math.radians(lon[i] - r.lon) / 2) ** 2))
+        scored = sorted(c, key=lambda i: (_d(i) > 15, -N.name_sim(r.nm or "", names[i])))
         out[r.venue_id] = scored[:k]
     return out
 
@@ -83,14 +92,14 @@ def show_residual(tag="r1", start=0, end=80):
     for r in s.itertuples():
         cs = cand[r.venue_id]
         print(f"{r.aid} {r.name} @{r.address or '-'} [{','.join(json.loads(r.sources))}]"
-              f"{' web=' + N.host_of(r.website) if r.website else ''}{' ph' + str(r.phone)[-7:] if r.phone else ''}")
+              f"{' web=' + str(N.host_of(r.website)) if r.website else ''}{' ph' + str(r.phone)[-7:] if r.phone else ''}")
         for i in cs:
             c = V.loc[i]
             d = "-"
             if r.lat == r.lat and c["lat"] == c["lat"] and r.lat is not None and c["lat"] is not None:
                 d = f"{12742000 * math.asin(math.sqrt(math.sin(math.radians(c['lat'] - r.lat) / 2) ** 2 + math.cos(math.radians(r.lat)) * math.cos(math.radians(c['lat'])) * math.sin(math.radians(c['lon'] - r.lon) / 2) ** 2)):.0f}m"
             print(f"     ~ {c['name']} @{c['address'] or '-'} {d} [{','.join(json.loads(c['sources']))}]"
-                  f"{' web=' + N.host_of(c['website']) if c['website'] else ''}"
+                  f"{' web=' + str(N.host_of(c['website'])) if c['website'] else ''}"
                   f"{' ph' + str(c['phone'])[-7:] if c['phone'] else ''}")
 
 

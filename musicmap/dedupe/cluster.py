@@ -172,6 +172,11 @@ def run(iteration: int = 1):
             for nm in {r["name_n"], r["name_base"], r["legal_n"]}:
                 if nm and len(nm) >= 3:
                     name_idx[nm].add(root)
+    tok_idx = defaultdict(lambda: defaultdict(set))
+    for nm, cs in name_idx.items():
+        for t in set(nm.split()):
+            if IDF.get(t, 0) >= 6:
+                tok_idx[t][nm] |= cs
     is_music = {root: any(R[o]["music"] or R[o]["listingish"] for o in ms) for root, ms in clusters.items()}
     boro = {root: {R[o]["borough"] for o in ms if R[o]["borough"]} for root, ms in clusters.items()}
     attach, nl_groups = {}, defaultdict(list)
@@ -180,6 +185,14 @@ def run(iteration: int = 1):
         for nm in {r.name_n, r.name_base}:
             if nm:
                 cands |= name_idx.get(nm, set())
+        if not cands and r.name_n and len(r.name_n) >= 6:
+            # iteration 2: containment with a distinctive name ("whitney museum" in "whitney museum of american art")
+            toks = r.name_n.split()
+            key = max(toks, key=lambda t: IDF.get(t, 12))
+            for nm, cs in tok_idx.get(key, {}).items():
+                j, c, w = idf_feats(r.name_n, nm)
+                if c >= 0.95 and w >= 9 and j >= 0.4:
+                    cands |= cs
         if r.borough:
             cands = {c for c in cands if not boro[c] or r.borough in boro[c]}
         why = None
@@ -263,6 +276,8 @@ def run(iteration: int = 1):
                               f"DOS corporation: name matches {len(c)} venues"))
             else:
                 org_groups[(r.name_n or r.obs_id, r.zip_n or "")].append(r.obs_id)
+        elif r.role == "operator":
+            org_groups[(r.name_n or r.obs_id, "operator")].append(r.obs_id)
         elif r.role == "bldg":
             vs = bin_venues.get(r.bin_n, set()) if r.bin_n else set()
             if len(vs) == 1:

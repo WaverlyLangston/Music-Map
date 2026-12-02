@@ -86,7 +86,11 @@ def run(target_precision: float = 0.93, max_fn_rate: float = 0.05):
     Xa = featurize(pr[bl], p)
     prob = clf.predict_proba(Xa)[:, 1]
     pr.loc[bl, "calib_prob"] = prob
-    dec = np.where(prob >= hi, "match", np.where(prob < lo, "nonmatch", "unsure"))
+    sub = pr[bl]
+    name_rel = ((sub["ns"] >= 0.5) | (sub["idf_j"] >= 0.3) | sub["alias"].notna()).values
+    no_site_conflict = (~sub["diff_sites"].astype(bool)).values if "diff_sites" in sub else True
+    dec = np.where((prob >= hi) & name_rel & no_site_conflict, "match",
+                   np.where(prob < lo, "nonmatch", "unsure"))
     pr.loc[bl, "decision"] = dec
     pr.loc[bl, "party"] = "rule"
     pr.loc[bl, "reason"] = [f"recalibrated from Claude review: model p={x:.2f} (hi {hi:.2f} / lo {lo:.2f})"

@@ -140,9 +140,18 @@ def run():
     df["role"] = df["source"].map(ROLE).fillna("place")
 
     # row-level role overrides --------------------------------------------------
-    lt = df["extras"].where(df["source"] == "dcwp_issued").fillna("").str.contains('"license_type": "Individual"')
+    lt = df["extras"].where(df["source"].isin(["dcwp_issued", "dcwp_historical"])).fillna("") \
+        .str.contains('"license_type": "Individual"')
     df.loc[lt, "role"] = "private"                      # individual licensees: never stored as names
+    # travelling amusement / fair operators: the business is the operator, not a place (iteration 2)
+    op = df["source"].eq("dcwp_historical") & df["category_raw"].fillna("").str.contains(
+        r"AMUSEMENT DEVICE (FAIR|PORTABLE)|PORTABLE AMUSEMENT|AMUSEMENT DEVICE FAIR", regex=True) & df["role"].eq("place")
+    df.loc[op, "role"] = "operator"
     raw_name = df["dba"].where(df["dba"].notna() & (df["dba"].fillna("") != ""), df["name"])
+    # parks event locations: "X (in Y Park),Z (in Y Park)" -> "X"
+    pk = df["source"].isin(["parks_events_upcoming", "parks_events_archive"])
+    raw_name = raw_name.where(~pk, raw_name.fillna("").str.split(",").str[0].str.replace(r"\s*\(in [^)]*\)", "",
+                                                                                      regex=True).str.strip())
     ph = raw_name.fillna("").str.strip().map(lambda x: bool(PLACEHOLDER_RX.search(x))) & df["role"].eq("place")
     df.loc[ph, "role"] = "placeholder"
     wiki_noloc = (df["source"] == "wikipedia") & df["address_raw"].isna() & df["lat"].isna()
