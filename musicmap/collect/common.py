@@ -149,7 +149,7 @@ PLACE_TYPES = {"Place", "MusicVenue", "EventVenue", "BarOrPub", "NightClub", "Lo
 
 def jsonld_nodes(html: str):
     from bs4 import BeautifulSoup
-    from ..events.parsers import _iter_jsonld, _flatten
+    from ..parsers import _iter_jsonld, _flatten
     soup = BeautifulSoup(html, "lxml")
     for data in _iter_jsonld(soup):
         for node in _flatten(data):
@@ -163,7 +163,7 @@ def _types(n):
 
 
 def place_from_node(n: dict) -> dict:
-    from ..events.parsers import _address, _text
+    from ..parsers import _address, _text
     a = _address(n)
     same = n.get("sameAs")
     same = same if isinstance(same, list) else ([same] if same else [])

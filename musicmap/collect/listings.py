@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from ..events.parsers import jsonld_events, next_data
+from ..parsers import jsonld_events, next_data
 from . import schema
 from .common import VenueAgg, places_in, socials_in, ticketing_of, merge_ticketing
 from .registry import source
@@ -252,7 +252,7 @@ def _dice_venue_obs(ctx: Ctx, url: str, nd: dict) -> bool:
 def dice(ctx: Ctx):
     if not _robots(ctx, "https://dice.fm/browse/new-york"):
         return
-    from ..sources.leads import nextjs_events
+    from ..parsers import nextjs_events
     if ctx.shard_i == 0 and not ctx.ckpt.get("browse_done"):
         agg = VenueAgg()
         for u in ("https://dice.fm/browse/new-york", "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59"):
@@ -879,7 +879,7 @@ def donyc_sitemap(ctx: Ctx):
 @source("dice_browse", "listing", url="https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig",
         method="Dice NYC browse category pages (gig / dj / party) __NEXT_DATA__ events -> venues", group="C")
 def dice_browse(ctx: Ctx):
-    from ..sources.leads import nextjs_events
+    from ..parsers import nextjs_events
     base = "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59"
     agg = VenueAgg()
     for cat in ("music/gig", "music/dj", "music/party", "music", "culture/social"):

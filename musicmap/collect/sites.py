@@ -17,7 +17,7 @@ from urllib.parse import urljoin, urlsplit
 import pandas as pd
 from bs4 import BeautifulSoup
 
-from ..events.parsers import detect_platforms, jsonld_events
+from ..parsers import detect_platforms, jsonld_events
 from ..fetch import Fetcher
 from . import schema
 from .common import places_in, socials_in, ticketing_of, merge_ticketing
