@@ -7,20 +7,19 @@
  "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 2683,
- "observations": 2683,
- "runtime_s": 4121,
- "notes": "http://www.vanguardoffroad.com/: ValueError: Invalid IPv6 URL",
+ "records_fetched": 8,
+ "observations": 8,
+ "runtime_s": 36,
+ "notes": "",
  "stats": {
-  "candidates_total": 42097,
-  "candidates_shard": 2684,
-  "sites_blocked": 272,
-  "site_errors": 1,
-  "sites_done_this_run": 2684
+  "candidates_total": 42241,
+  "candidates_shard": 2692,
+  "sites_blocked": 1,
+  "sites_done_this_run": 8
  },
  "fetch": {},
- "run_id": "46798102702",
- "finished_at": "2026-12-02T03:59:54+00:00",
+ "run_id": "46809106415",
+ "finished_at": "2026-12-02T04:21:29+00:00",
  "history": [
   {
    "run_id": "46798102702",
@@ -28,6 +27,13 @@
    "observations": 2683,
    "runtime_s": 4121,
    "finished_at": "2026-12-02T03:59:54+00:00"
+  },
+  {
+   "run_id": "46809106415",
+   "status": "done",
+   "observations": 8,
+   "runtime_s": 36,
+   "finished_at": "2026-12-02T04:21:29+00:00"
   }
  ]
 }
