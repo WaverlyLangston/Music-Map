@@ -1,0 +1,33 @@
+{
+ "source": "venue_sites",
+ "shard": "4of16",
+ "source_type": "venue_site",
+ "group": "D",
+ "url": "(websites found in A\u2013C)",
+ "method": "homepage + \u22648 same-site pages (events/contact/about\u2026), 3 s/host, robots respected; sharded by host hash",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 2640,
+ "observations": 2640,
+ "runtime_s": 8217,
+ "notes": "https://hautecuisinecatering.net/: ValueError: 'contenturl%20type=templateurl' does not appear to be an IPv4 or IPv6 address",
+ "stats": {
+  "candidates_total": 42097,
+  "candidates_shard": 2641,
+  "sites_blocked": 283,
+  "site_errors": 1,
+  "sites_done_this_run": 2641
+ },
+ "fetch": {},
+ "run_id": "46798102702",
+ "finished_at": "2026-12-02T05:08:11+00:00",
+ "history": [
+  {
+   "run_id": "46798102702",
+   "status": "done",
+   "observations": 2640,
+   "runtime_s": 8217,
+   "finished_at": "2026-12-02T05:08:11+00:00"
+  }
+ ]
+}
