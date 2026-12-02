@@ -2,18 +2,19 @@
 ===== geocode =====
 {
  "shard": "0/1",
- "todo": 0,
- "geocoded": 0,
+ "todo": 1,
+ "geocoded": 1,
  "with_bin": 0,
  "remaining": 0,
  "fetch": {
-  "fetched": 0,
+  "fetched": 1,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  }
 }
------ geocode done in 7s
+----- geocode done in 27s
+[commit] collect: geocode (run 46921653320)
 
 ===== geoapply =====
 {
@@ -258,9 +259,9 @@
   "geocoded_after": 707
  },
  "venue_sites__1of16.parquet": {
-  "rows": 2634,
-  "geocoded_before": 661,
-  "geocoded_after": 661
+  "rows": 2637,
+  "geocoded_before": 1,
+  "geocoded_after": 660
  },
  "venue_sites__2of16.parquet": {
   "rows": 2565,
@@ -272,11 +273,12 @@
   "geocoded_before": 675,
   "geocoded_after": 675
  },
-
------ geoapply done in 32s
+ "
+----- geoapply done in 31s
+[commit] collect: geoapply (run 46921653320)
 
 ===== summary =====
-Observations: 558,983 from 41 sources
+Observations: 558,986 from 41 sources
 Has address 73% · has coordinates (source or geocoder) 50% · Geocoded/BIN 48% · BIN 44% · phone 23% · email 8% · website 19% · calendar/ticketing 2% · capacity 1% · music evidence 10%
 
 By source type:
@@ -285,13 +287,13 @@ By source type:
   listing: 4,884
   open_data: 83,331
   reference: 3,916
-  venue_site: 42,045
+  venue_site: 42,048
 
 By borough:
-  Manhattan: 208,545
-  Brooklyn: 137,583
-  Queens: 91,216
-  (unknown): 53,919
+  Manhattan: 208,541
+  Brooklyn: 137,585
+  Queens: 91,217
+  (unknown): 53,923
   Bronx: 47,602
   Staten Island: 20,118
 
@@ -300,7 +302,7 @@ By source (obs · geocoded · phone · website · music):
   nys_dos_corps: 95,656 · 0% · 0% · 0% · 11%
   overture: 74,620 · 93% · 85% · 74% · 7%
   dob_jobs_bis: 54,132 · 100% · 0% · 0% · 0%
-  venue_sites: 42,045 · 27% · 41% · 100% · 31%
+  venue_sites: 42,048 · 27% · 41% · 100% · 31%
   dohmh: 31,486 · 99% · 100% · 0% · 0%
   nysla_inactive: 29,998 · 99% · 0% · 0% · 0%
   nysla_active: 24,821 · 97% · 0% · 0% · 2%
@@ -346,7 +348,7 @@ Empty: brooklynpaper_events, dob_jobs_now, hothousejazz, humanitix, nonsensenyc,
 Partial: timeout_venue_pages
 {
  "sources": 94,
- "observations": 558983
+ "observations": 558986
 }
 ----- summary done in 7s
-[commit] collect: summary (run 46874023439)
+[commit] collect: summary (run 46921653320)
