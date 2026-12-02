@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 
 import duckdb
@@ -13,7 +14,7 @@ from . import names as NM
 from . import score as S
 from .candidates import key_spread, load
 from .common import OUT, REVIEW, WORK, clip
-from .sitecheck import combine
+from .sitecheck import clean_url, combine
 
 FIELDS = ["name", "address", "phone", "website"]
 DEFAULT_T = {"name": 0.6, "address": 0.6, "phone": 0.6, "website": 0.6, "coords": 0.6}
@@ -32,22 +33,31 @@ def run(write: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
     sidx = S.site_index(SC)
     ks = key_spread()
     stop = set(ks.loc[ks["stop"], "key"])
+    site_venues = {k: int(n) for k, n in zip(ks["key"], ks["n_venues"]) if k.startswith("site:")}
     shared = {k[6:]: list(v) for k, v, n in zip(ks["key"], ks["venue_ids"], ks["n_venues"])
               if k.startswith("phone:") and n >= 2}
     T = thresholds()
     V = C["venues"].set_index("venue_id")
     by = {f: C[f].groupby("venue_id") for f in ("name", "address", "phone", "website")}
     groups = {f: {k: g for k, g in by[f]} for f in by}
-    rows, vrows = [], []
+    rows, vrows, extra = [], [], []
     empty = {f: C[f].iloc[0:0] for f in by}
     for vid, v in V.iterrows():
         kind = v["entity_kind"]
         vrow = v.to_dict()
         Wd = groups["website"].get(vid, empty["website"])
         hosts = {N.host_of(u) for u in Wd.loc[Wd["site_key"].notna(), "value"]} - {None}
-        chks = [sidx[h] for h in hosts if h in sidx]
+        chks, seen = [], set()
+        for u, k in zip(Wd["value"], Wd["site_key"]):
+            if not isinstance(k, str):
+                continue
+            c = S.lookup_check(sidx, clean_url(u), k)
+            if c is not None and id(c) not in seen:
+                seen.add(id(c)); chks.append(c)
         site_txt = [t for c in chks for t in S.site_texts(c)]
-        nm = S.score_names(groups["name"].get(vid, empty["name"]), kind, site_txt)
+        site_ld = [x for c in chks for x in (c.get("ld_name"), c.get("og_site_name")) if isinstance(x, str) and x.strip()]
+        site_ld += [re.split(r"\s+[|–—\-:•·]\s+", c["title"])[0] for c in chks if isinstance(c.get("title"), str)]
+        nm = S.score_names(groups["name"].get(vid, empty["name"]), kind, site_txt, site_ld)
         person = bool(nm.get("person"))
         res = {"name": nm}
         if kind == "event_location":
@@ -58,10 +68,18 @@ def run(write: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
             res["address"] = ad
             res["phone"], res["website"] = {}, {}
         else:
-            res["address"] = S.score_address(groups["address"].get(vid, empty["address"]), vrow)
-            res["phone"] = S.score_phone(groups["phone"].get(vid, empty["phone"]), stop, shared, chks, vid, person)
+            own_chks = [c for c in chks if site_venues.get("site:" + (c.get("host_k") or ""), 0) < 3]   # not a chain homepage
+            agree = bool(nm) and any(S.name_in_texts(n, S.site_texts(c)) for c in own_chks
+                                     for n in [nm["value"]] + [a for a, _ in nm.get("alts", [])[:2]])
+            res["address"] = S.score_address(groups["address"].get(vid, empty["address"]), vrow, agree or not chks)
+            res["phone"] = S.score_phone(groups["phone"].get(vid, empty["phone"]), stop, shared, own_chks, vid, person, agree)
             names_n = [nm["value"]] + [a for a, _ in nm.get("alts", [])] if nm else []
-            res["website"] = S.score_website(Wd, stop, sidx, names_n, person)
+            res["website"] = S.score_website(Wd, site_venues, sidx, names_n, person)
+        if v["status"] == "closed":
+            for f in ("phone", "website"):
+                if res.get(f):
+                    res[f]["confidence"] = min(res[f]["confidence"], 0.5)
+                    res[f]["reason"] = clip("venue closed; " + res[f]["reason"])
         if person and res["address"] and kind != "event_location":
             # a person-named entity: its address is likely a home or office; keep borough only
             res["address"]["confidence"] = min(res["address"]["confidence"], 0.1)
@@ -74,6 +92,10 @@ def run(write: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
                              "show": False, "sources": [], "obs_ids": [], "method": "rule", "reason": "no candidate",
                              "alternatives_n": 0})
                 continue
+            extra.append({"venue_id": vid, "field": f, "top": float(r.get("top", 0) or 0),
+                          "second": float(r.get("second", 0) or 0), "alts": json.dumps(r.get("alts", []), default=str),
+                          "rejected": r.get("rejected"), "site_status": r.get("site_status"),
+                          "name_agrees": r.get("name_agrees"), "flags": json.dumps(r.get("flags", []))})
             thr = T[f]
             show = r["confidence"] >= thr and r.get("display_value") is not None
             if f == "name" and person:
@@ -122,6 +144,7 @@ def run(write: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
     # withheld: the display address is the borough only
     if write:
         F.to_parquet(OUT / "display_fields.parquet", index=False)
+        pd.DataFrame(extra).to_parquet(WORK / "field_extra.parquet", index=False)
         VD.to_parquet(OUT / "venue_display.parquet", index=False)
         SC.drop(columns=[c for c in ("host_k",) if c in SC.columns]).to_parquet(OUT / "site_checks.parquet", index=False)
         db()

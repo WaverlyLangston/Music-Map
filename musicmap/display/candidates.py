@@ -69,10 +69,14 @@ def load() -> dict[str, pd.DataFrame]:
         if M[c].dtype == object or str(M[c].dtype) in ("str", "string"):
             M[c] = M[c].astype(object).where(M[c].notna(), None)
     M["tier"] = M["source"].map(TIER).fillna("other")
+    def _oc(ex):
+        m = re.search(r'"confidence":\s*([0-9.]+)', ex or "")
+        return float(m.group(1)) if m else None
+    M["ovt_conf"] = [(_oc(e) if s == "overture" else None) for s, e in zip(M["source"], M["extras"])]
     M["withheld"] = M["extras"].fillna("").str.contains('street withheld|"private_or_dm_address": true')
     M["dm_private"] = M["extras"].fillna("").str.contains('"private_or_dm_address": true')
     base = ["venue_id", "entity_kind", "obs_id", "source", "tier", "role", "link_role", "lic_start", "lic_end",
-            "lic_status", "status_raw", "fetched_at", "category_raw"]
+            "lic_status", "status_raw", "fetched_at", "category_raw", "ovt_conf"]
 
     # ---------------- names
     rows = []
@@ -100,6 +104,23 @@ def load() -> dict[str, pd.DataFrame]:
 
     # ---------------- addresses
     A = M[M["role"].isin(["place", "civic", "org", "bldg", "operator", "event_loc"])].copy()
+    from . import addr as AD
+    hs = []
+    for t in A.itertuples(index=False):
+        hn = st = ""
+        if t.geo_ok and isinstance(t.geo_label, str):
+            hn, st = AD.parse(t.geo_label)
+        if not hn:
+            for raw in (t.street, t.address_raw):
+                if isinstance(raw, str):
+                    hn, st = AD.parse(raw)
+                    if hn:
+                        break
+        hs.append((hn, st))
+    A["hn"] = [h for h, _ in hs]
+    A["street_n"] = [s_ for _, s_ in hs]
+    A["addr_key"] = [f"{AD.hn_key(h)} {s_}" if h and s_ else None for h, s_ in hs]
+    A.loc[A["withheld"], "addr_key"] = None
     A["has_street"] = A["addr_key"].notna()
     addr = A[base + ["addr_key", "hn", "street_n", "unit", "geo_ok", "bin_n", "bbl_n", "lat_n", "lon_n", "zip_n",
                      "borough", "out_of_nyc", "address_raw", "street", "city", "geo_label", "geo_match_type",

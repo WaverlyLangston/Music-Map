@@ -54,7 +54,16 @@ VENUE_WORDS = set(N.GENERIC) | {
     "estate", "hills", "gardens", "terrace", "point", "landing", "harbor", "beach", "island", "bay", "river",
     "lake", "creek", "grove", "woods", "field", "fields", "court", "corner", "junction", "station", "depot",
     "terminal", "exchange", "assembly", "union", "league", "guild", "circle", "alliance", "council",
-    "committee", "partnership", "initiative", "network", "coalition", "federation", "chamber", "club"}
+    "committee", "partnership", "initiative", "network", "coalition", "federation", "chamber", "club",
+    "playground", "stadium", "arena", "apartments", "apartment", "condominium", "condos", "houses", "towers",
+    "forum", "amphitheater", "amphitheatre", "bandshell", "cottage", "orchard", "campaign", "magazine", "medical",
+    "news", "violins", "violin", "psychotherapy", "therapy", "lcsw", "phd", "md", "esq", "dds", "malls", "mall",
+    "together", "players", "commons", "triangle", "hq", "nyhq", "embroidery", "plus", "salsa", "tango", "ballet",
+    "pub", "public", "light", "lights", "list", "roses", "green", "gold", "orchestra", "records", "vinyl",
+    "auditorium", "pavilion", "pool", "rink", "court", "courts", "memorial", "monument", "bridge", "tunnel",
+    "gate", "steps", "wall", "playhouse", "conservancy", "residence", "residences", "hall", "college",
+    "university", "seminary", "hospital", "clinic", "center", "cafe", "kaffe", "coffee", "boutique", "shop",
+    "studios", "photography", "photographer", "photo", "films", "productions", "dj", "band", "trio", "duo"}
 
 
 @lru_cache(maxsize=1)
@@ -70,7 +79,7 @@ def is_first_name(tok: str) -> bool:
     d = _detector()
     if d is None or not tok or not tok.isalpha() or len(tok) < 2:
         return False
-    return d.get_gender(tok.capitalize()) != "unknown"
+    return d.get_gender(tok.capitalize()) in ("male", "female")
 
 
 def looks_like_person(raw: str | None) -> bool:
@@ -106,6 +115,9 @@ def clean(raw: str | None, source: str = "") -> tuple[str, list[str]]:
     if not isinstance(raw, str):
         return "", ["empty"]
     s = re.sub(r"\s+", " ", raw).strip().strip("\"'“”")
+    m = re.fullmatch(r"(.+?)\s*,\s*(the|le|la|el|les|los)", s, re.I)      # licence style "LEASH,THE"
+    if m:
+        s = f"{m.group(2)} {m.group(1)}"
     if ATTN_RX.search(s):
         s2 = ATTN_RX.sub("", s).strip(" ,;-")
         notes.append("attn_removed")
@@ -134,12 +146,30 @@ def clean(raw: str | None, source: str = "") -> tuple[str, list[str]]:
     return s, notes
 
 
+LICENCE_PLACEHOLDER = re.compile(r"^\s*\(?\s*(add'?l|addl|additional|add)\.?\s+bar\b|^\s*\(?\s*(conference|meeting|banquet|party|"
+                                 r"private|function|board) room\s*\)?\s*$|^\s*membership club\s*$|^\s*\(.*\)\s*$|"
+                                 r"^\s*(main|service|employee|staff|lobby|pool|room service|catering|in-room)\s+(bar|"
+                                 r"cafeteria|kitchen|dining)\b|\bemployee cafeteria\b", re.I)
+
+
+def is_legal_entity(raw: str) -> bool:
+    return bool(LEGAL_SUFFIX_RX.search(raw or "")) or bool(re.search(r"\b(llc|l\.l\.c|inc|corp)\b\.?\s*(&|and)\s", raw or "", re.I))
+
+
 def is_generic(name_n: str) -> bool:
     return not name_n or name_n in GENERIC_NAMES or (not N.core(name_n) and len(name_n.split()) <= 2)
 
 
 def is_addressish(s: str) -> bool:
-    return bool(re.match(r"^\s*\d+[\w-]*\s+\w+.*\b(st|street|ave|avenue|blvd|road|rd|pl|place|broadway)\b\.?\s*$", s, re.I))
+    from .addr import parse
+    if not re.match(r"^\s*\d", s or ""):
+        return False
+    s = LEGAL_SUFFIX_RX.sub("", s)
+    hn, st = parse(s)
+    if not hn or not re.search(r"\b(st|ave|blvd|pl|rd|dr|pkwy|ln|sq|ter|ct|plz|hwy|broadway|bowery)$", st):
+        return False
+    rest = re.sub(r"[^a-z0-9 ]", " ", N.fold(s)).split()
+    return len(rest) <= len(st.split()) + 2   # nothing much beyond "1604 Broadway (NYC)"
 
 
 # ------------------------------------------------------------------ styling --
@@ -187,18 +217,28 @@ def smart_title(s: str) -> str:
     return "".join(out)
 
 
-def needs_case_fix(s: str) -> bool:
+def needs_case_fix(s: str, system_source: bool = True) -> bool:
+    """All caps / all lowercase. From sources that write in their own style (site, listings, OSM/Overture), an
+    all-caps string of short tokens ("DIY KTV") is treated as real stylisation."""
     letters = re.sub(r"[^A-Za-z]", "", s)
     if len(letters) < 2:
         return False
-    return letters.isupper() and len(letters) > 4 or letters.islower()
+    if letters.islower():
+        return True
+    if not letters.isupper() or len(letters) < 4:
+        return False
+    if s.strip().upper() in KEEP_UPPER:
+        return False
+    if system_source:
+        return True
+    return any(len(re.sub(r"[^A-Za-z]", "", t)) >= 4 for t in s.split())
 
 
-def style(s: str, keep_the: bool) -> str:
+def style(s: str, keep_the: bool, system_source: bool = True) -> str:
     """Venue-style display name: fix ALL CAPS / all lowercase, drop legal suffixes, 'The' only if used."""
     s = LEGAL_SUFFIX_RX.sub("", s).strip(" ,")
     s = LEGAL_SUFFIX_RX.sub("", s).strip(" ,")       # "Foo Group, LLC, Inc"
-    if needs_case_fix(s):
+    if needs_case_fix(s, system_source):
         stylised_lower = s[:1] == "(" or s.islower() and re.search(r"[()'’]", s)
         s = smart_title(s)
         if stylised_lower and s.startswith("("):
