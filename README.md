@@ -53,6 +53,35 @@ Rules followed: robots.txt everywhere (APIs whose robots disallow bots were repl
 ≥2 s per host (3 s for venue websites), no Ticketmaster/SeatGeek data, no keys or paid sources, blocked sources logged not evaded,
 no social-media scraping, facts + ≤200-char evidence only, no private individuals' names/contacts, raw pages only in the Actions cache.
 
+## Venue deduplication (Dec 2026)
+
+This step turns the 559k collection observations into **215,735 venues**, one per business or place. It keeps every observed value with its provenance and does no filtering: music and exclusion flags are carried through.
+
+| Kind | Venues |
+|---|---|
+| Business | 138,539 |
+| Event location | 62,124 |
+| Outdoor / civic place | 7,900 |
+| Organization only | 7,172 |
+
+30,400 venues are music candidates.
+
+| Path | What |
+|---|---|
+| `musicmap/dedupe/` | Stages: `prep` (roles, normalisation) → `keys` (profiled deterministic keys) → `splinkstage` (Splink 5 / DuckDB) → `pairs` (rules) → `calibrate` (classifier from Claude's 520 pair judgements) → `cluster` (constrained clustering, evidence attach) → `merge` → `db` |
+| `data/dedupe/venues.parquet` | One row per venue: preferred values, kind, status, predecessor/successor, `music_candidate`, sources |
+| `data/dedupe/venue_values.parquet` | Every distinct value per venue and field, with sources, observation ids and first/last seen |
+| `data/dedupe/links.parquet` | Every observation → venue (member / evidence / unlinked_evidence), with method and reason |
+| `data/dedupe/pair_decisions.parquet` | Every scored pair: features, decision, who decided (key/rule/splink/claude), reason, iteration |
+| `data/dedupe/audit/` | Audit samples and judgements, calibration labels |
+| `docs/dedupe/` | `METHODS.md` (method + one entry per iteration), `audit.md`, `LOG.md` |
+
+Rebuild: `bash scripts/dedupe_all.sh 4`. Then `python -m musicmap.dedupe.db` builds `data/dedupe/dedupe.duckdb` (gitignored), which has the four tables plus the views `venue_best` and `venue_conflicts`. Its types are Postgres-portable.
+
+The rules are: one business is one venue; rooms are attributes of it; different businesses in one building stay separate; and a successor business at the same premises gets its own venue, linked to its predecessor.
+
+**Quality, self-estimated:** Claude built the pipeline and also judged the audit samples, so these numbers have not been checked by a person. At iteration 4, residual duplicates were about 5.6% [3.6–8.7] and false merges about 2.3% [1.0–5.2]. The targets were ≤5% and ≤2% on the upper bound, and neither was met within 4 iterations. See `docs/dedupe/audit.md`.
+
 ## Running
 
 Network access lives in **GitHub Actions** (`.github/workflows/pipeline.yml`):
