@@ -1,0 +1,87 @@
+
+===== wikidata =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 203, in wikidata
+    raise RuntimeError(f"wikidata -> {p.status}: {p.body[:200]}")
+RuntimeError: wikidata -> -1: HTTPSConnectionPool(host='query.wikidata.org', port=443): Read timed out. (read timeout=45)
+{
+ "source": "wikidata",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://query.wikidata.org/sparql",
+ "method": "SPARQL: venue-type items located in NYC (P131+ Q60)",
+ "robots": "n/a",
+ "status": "error",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 45,
+ "notes": "RuntimeError: wikidata -> -1: HTTPSConnectionPool(host='query.wikidata.org', port=443): Read timed out. (read timeout=45)",
+ "stats": {},
+ "fetch": {
+  "fetched": 0,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 1
+ },
+ "run_id": "46784721596",
+ "finished_at": "2026-12-02T01:09:11+00:00"
+}
+----- wikidata done in 45s
+[commit] collect: wikidata (run 46784721596)
+
+===== wikipedia =====
+{
+ "source": "wikipedia",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://en.wikipedia.org/wiki/List_of_music_venues_in_New_York_City",
+ "method": "MediaWiki API: list page links + venue categories (+coords, wikidata ids, external links)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 368,
+ "observations": 367,
+ "runtime_s": 33,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 30,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46784721596",
+ "finished_at": "2026-12-02T01:09:47+00:00"
+}
+----- wikipedia done in 33s
+[commit] collect: wikipedia (run 46784721596)
+
+===== foursquare_os =====
+{
+ "source": "foursquare_os",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://opensource.foursquare.com/os-places/",
+ "method": "probe anonymous download; use only if no key/account needed",
+ "robots": "n/a",
+ "status": "skipped",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "https://fsq-os-places-us-east-1.s3.amazonaws.com/?list-type=2&prefix=release/&max-keys=20 -> 200; https://huggingface.co/api/datasets/foursquare/fsq-os-places -> 200; hf gated=auto; anonymous S3 listing works; collector TODO",
+ "stats": {},
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46784721596",
+ "finished_at": "2026-12-02T01:09:50+00:00"
+}
+----- foursquare_os done in 0s
+[commit] collect: foursquare_os (run 46784721596)
