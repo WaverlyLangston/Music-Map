@@ -1,0 +1,27 @@
+
+===== musicbrainz =====
+{
+ "source": "musicbrainz",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://musicbrainz.org/doc/MusicBrainz_API",
+ "method": "place search by NYC areas (1 req/s), then lookup with url-rels",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 696,
+ "observations": 627,
+ "runtime_s": 740,
+ "notes": "search New York -> 400; search Manhattan -> 503; search Brooklyn -> 503; search Queens -> 503; search The Bronx -> 503; search East Village -> 503; search Lower East Side -> 503",
+ "stats": {},
+ "fetch": {
+  "fetched": 647,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46784784771",
+ "finished_at": "2026-12-02T01:21:28+00:00"
+}
+----- musicbrainz done in 740s
+[commit] collect: musicbrainz (run 46784784771)
