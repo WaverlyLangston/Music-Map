@@ -11,20 +11,20 @@
  "status": "done",
  "records_fetched": 51,
  "observations": 51,
- "runtime_s": 5,
+ "runtime_s": 0,
  "notes": "",
  "stats": {},
  "fetch": {
-  "fetched": 3,
-  "cache_hits": 0,
+  "fetched": 0,
+  "cache_hits": 3,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "46795377530",
- "finished_at": "2026-12-02T02:29:53+00:00"
+ "run_id": "46795687307",
+ "finished_at": "2026-12-02T02:32:02+00:00"
 }
------ nycom done in 5s
-[commit] collect: nycom (run 46795377530)
+----- nycom done in 0s
+[commit] collect: nycom (run 46795687307)
 
 ===== dodiy =====
 {
@@ -36,22 +36,22 @@
  "method": "DoDIY New York page: entries under NYC city headings (h4); names + city + short excerpt; personal contacts not stored",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 10,
- "observations": 10,
+ "records_fetched": 9,
+ "observations": 9,
  "runtime_s": 0,
  "notes": "",
  "stats": {},
  "fetch": {
-  "fetched": 1,
-  "cache_hits": 0,
+  "fetched": 0,
+  "cache_hits": 1,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "46795377530",
- "finished_at": "2026-12-02T02:29:55+00:00"
+ "run_id": "46795687307",
+ "finished_at": "2026-12-02T02:32:03+00:00"
 }
 ----- dodiy done in 0s
-[commit] collect: dodiy (run 46795377530)
+[commit] collect: dodiy (run 46795687307)
 
 ===== nycjazzrecord =====
 {
@@ -62,11 +62,11 @@
  "url": "https://nycjazzrecord.com/",
  "method": "current issue 'Club Directory' PDF (linked from homepage), parsed with pypdf",
  "robots": "n/a",
- "status": "empty",
- "records_fetched": 0,
- "observations": 0,
- "runtime_s": 3,
- "notes": "PDF parsed but no entries matched; text head: THE NEW YORK CITY JAZZ RECORD | December 2026 47 ROXANA AMED (Oct. 5, 1963 \u2013 Oct. 25, 2026) The buenos Aires-born vocalist died at age 63. Her father\u2019s folk- guitar background, plus listening to Doris",
+ "status": "done",
+ "records_fetched": 126,
+ "observations": 126,
+ "runtime_s": 8,
+ "notes": "",
  "stats": {},
  "fetch": {
   "fetched": 2,
@@ -74,8 +74,8 @@
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "46795377530",
- "finished_at": "2026-12-02T02:29:59+00:00"
+ "run_id": "46795687307",
+ "finished_at": "2026-12-02T02:32:12+00:00"
 }
------ nycjazzrecord done in 3s
-[commit] collect: nycjazzrecord (run 46795377530)
+----- nycjazzrecord done in 8s
+[commit] collect: nycjazzrecord (run 46795687307)
