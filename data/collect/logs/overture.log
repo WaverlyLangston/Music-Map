@@ -1,18 +1,14 @@
 
 ===== overture =====
-Downloading: 0 rows [00:00, ? rows/s]Downloading: 2518 rows [00:00, 3714.14 rows/s]Downloading: 28818 rows [00:02, 13906.75 rows/s]Downloading: 45917 rows [00:02, 24099.76 rows/s]Downloading: 79725 rows [00:02, 49185.59 rows/s]Downloading: 109913 rows [00:02, 74793.45 rows/s]Downloading: 139175 rows [00:02, 102011.55 rows/s]Downloading: 169676 rows [00:02, 129486.12 rows/s]Downloading: 209528 rows [00:02, 163741.58 rows/s]Downloading: 248198 rows [00:03, 189726.50 rows/s]Downloading: 282066 rows [00:03, 210953.47 rows/s]Downloading: 316030 rows [00:03, 221397.76 rows/s]Downloading: 342927 rows [00:03, 226355.73 rows/s]Downloading: 370215 rows [00:03, 232062.38 rows/s]Downloading: 402743 rows [00:03, 237104.43 rows/s]Downloading: 434470 rows [00:03, 241480.99 rows/s]Downloading: 470115 rows [00:03, 250874.73 rows/s]Downloading: 505560 rows [00:04, 251127.80 rows/s]Downloading: 534846 rows [00:04, 251854.84 rows/s]Downloading: 563538 rows [00:04, 255430.15 rows/s]Downloading: 593343 rows [00:04, 258253.90 rows/s]Downloading: 624834 rows [00:04, 254202.98 rows/s]Downloading: 649860 rows [00:04, 138293.62 rows/s]
+Downloading: 0 rows [00:00, ? rows/s]Downloading: 2518 rows [00:00, 4208.07 rows/s]Downloading: 28818 rows [00:00, 52869.57 rows/s]Downloading: 56322 rows [00:00, 95775.50 rows/s]Downloading: 79725 rows [00:00, 125265.36 rows/s]Downloading: 139175 rows [00:01, 219440.78 rows/s]Downloading: 193946 rows [00:01, 280184.56 rows/s]Downloading: 248198 rows [00:01, 333158.42 rows/s]Downloading: 304808 rows [00:01, 370925.22 rows/s]Downloading: 350717 rows [00:01, 384568.89 rows/s]Downloading: 394006 rows [00:01, 395880.57 rows/s]Downloading: 445014 rows [00:01, 408058.73 rows/s]Downloading: 495112 rows [00:01, 419070.69 rows/s]Downloading: 542438 rows [00:01, 417197.24 rows/s]Downloading: 590286 rows [00:02, 429083.38 rows/s]Downloading: 636858 rows [00:02, 430713.14 rows/s]Downloading: 649860 rows [00:02, 288806.38 rows/s]
 State saved to /home/runner/work/Music-Map/Music-Map/data/collect_tmp/overture_nyc.parquet.state
 Traceback (most recent call last):
   File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/__main__.py", line 68, in run_source
     S.fn(ctx)
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 44, in overture
-    df = con.execute(f"""
-         ^^^^^^^^^^^^^^^^
-_duckdb.BinderException: Binder Error: Referenced table "categories" not found!
-Candidate tables: "read_parquet"
-
-LINE 2: ...      SELECT id, names."primary" AS name, names AS names_all, categories.primary AS cat_primary,
-                                                                         ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/collect/opendata.py", line 77, in overture
+    emails = list(r.emails) if r.emails is not None and not isinstance(r.emails, float) else []
+             ^^^^^^^^^^^^^^
+TypeError: 'NAType' object is not iterable
 {
  "source": "overture",
  "shard": null,
@@ -22,14 +18,14 @@ LINE 2: ...      SELECT id, names."primary" AS name, names AS names_all, categor
  "method": "overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories",
  "robots": "n/a",
  "status": "error",
- "records_fetched": 0,
+ "records_fetched": 649860,
  "observations": 0,
- "runtime_s": 8,
- "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']; BinderException: Binder Error: Referenced table \"categories\" not found!\nCandidate tables: \"read_parquet\"\n\nLINE 2: ...      SELECT id, names.\"primary\" AS name, names AS names_all, categories.primary AS cat_primary,\n                                                                         ^^^^^^^^^^^^^^^^^^",
+ "runtime_s": 14,
+ "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']; TypeError: 'NAType' object is not iterable",
  "stats": {},
  "fetch": {},
- "run_id": "46784784771",
- "finished_at": "2026-12-02T01:09:14+00:00"
+ "run_id": "46785170284",
+ "finished_at": "2026-12-02T01:11:57+00:00"
 }
------ overture done in 8s
-[commit] collect: overture (run 46784784771)
+----- overture done in 14s
+[commit] collect: overture (run 46785170284)
