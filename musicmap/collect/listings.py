@@ -724,3 +724,35 @@ def humanitix(ctx: Ctx):
                     category_raw="humanitix event venue",
                     event={"title": ev.get("title"), "date": ev.get("start"), "url": ev.get("event_url"), "ticket_url": ev.get("event_url")})
     _emit(ctx, agg)
+
+
+# ---------------------------------------------------------------- Eventbrite (re-probe 2026-12 returned 200) --
+@source("eventbrite_search", "listing", url="https://www.eventbrite.com/d/ny--new-york/music--events/",
+        method="NYC music search pages (schema.org JSON-LD event list), paged until empty", group="C")
+def eventbrite_search(ctx: Ctx):
+    if not _robots(ctx, "https://www.eventbrite.com/d/ny--new-york/music--events/"):
+        return
+    agg = VenueAgg()
+    for area in ("ny--new-york", "ny--brooklyn", "ny--queens", "ny--bronx", "ny--staten-island"):
+        for page in range(1, 60):
+            if ctx.out_of_time():
+                break
+            u = f"https://www.eventbrite.com/d/{area}/music--events/?page={page}"
+            p = ctx.get(u, raise_blocked=False)
+            from .util import is_blocked
+            if is_blocked(p):
+                ctx.notes.append(f"{area} p{page}: {is_blocked(p)}"); ctx.status = "partial" if agg.v else "blocked"; break
+            evs = jsonld_events(p.body, u) if p.ok else []
+            if not evs:
+                break
+            for ev in evs:
+                a = ev.get("venue_address") or {}
+                if not (schema.is_nyc(None, a.get("postal_code"), a.get("lat"), a.get("lon")) or NYC_CITY_RX.search(a.get("city") or "")):
+                    continue
+                key = (ev.get("venue_name") or "").lower() + "|" + (a.get("street") or "").lower()
+                agg.see(key, name=ev.get("venue_name"), source_url=u, address_raw=a.get("full"), street=a.get("street"),
+                        city=a.get("city"), zip=a.get("postal_code"), lat=a.get("lat"), lon=a.get("lon"),
+                        category_raw="eventbrite music event venue",
+                        event={"title": ev.get("title"), "date": ev.get("start"), "url": ev.get("event_url"), "ticket_url": ev.get("event_url")})
+            ctx.stats["pages"] = ctx.stats.get("pages", 0) + 1
+    _emit(ctx, agg)

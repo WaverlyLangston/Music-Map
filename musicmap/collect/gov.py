@@ -190,7 +190,8 @@ DCWP_KEEP = ("cabaret", "dance", "catering", "sidewalk", "cafe", "café", "amuse
 
 def _dcwp(ctx: Ctx, dataset: str, label: str):
     cols = columns(ctx, NYC, dataset)
-    catc = next((c for c in cols if c.lower() in ("business_category", "industry", "license_category", "category")), None) or \
+    catc = next((c for c in cols if c.lower() in ("business_category", "industry", "license_category", "category",
+                                                  "business_code_description")), None) or \
         next((c for c in cols if "categ" in c.lower() or "industry" in c.lower()), None)
     if not catc:
         raise RuntimeError(f"no category column in {dataset}: {cols}")
@@ -209,6 +210,8 @@ def _dcwp(ctx: Ctx, dataset: str, label: str):
             st = addr_join(pick(r, "address_building", "building_number"), pick(r, "address_street_name", "street1", "street"))
             st2 = pick(r, "address_street_name_2", "street2")
             lid = pick(r, "license_nbr", "license_number", "dca_license_number", "record_id")
+            if r.get(catc) is None and catc == "business_code_description":
+                pass
             name = pick(r, "business_name_2", "dba_trade_name", "dba") or pick(r, "business_name")
             ctx.add(source_record_id=lid, source_url=f"https://data.cityofnewyork.us/d/{dataset}",
                     name=name, legal_name=pick(r, "business_name"), dba=pick(r, "business_name_2", "dba_trade_name"),
@@ -658,3 +661,57 @@ def irs_eo_bmf(ctx: Ctx):
                 exclusion_signals=["theatre"] if ntee.startswith("A65") else None,
                 ntee=ntee, foundation=r.get("FOUNDATION"), activity=r.get("ACTIVITY"), revenue=r.get("REVENUE_AMT"),
                 address_note="IRS address may be a mailing address")
+
+
+# ------------------------------------------------------------------ DOB job filings: assembly occupancy / place of assembly --
+def _dob_jobs(ctx: Ctx, dataset: str, label: str):
+    cols = columns(ctx, NYC, dataset)
+    occ = [c for c in cols if "occupanc" in c.lower() and "load" not in c.lower()]
+    jt = next((c for c in cols if c.lower() in ("job_type", "jobtype", "job_type_code")), None)
+    conds = [f"starts_with(upper({c}), 'A-')" for c in occ] + [f"upper({c}) like '%ASSEMBLY%'" for c in occ]
+    if jt:
+        conds.append(f"{jt}='PA'")
+    if not conds:
+        ctx.status = "empty"; ctx.notes.append(f"{label}: no occupancy / job type columns ({cols[:30]})"); return
+    ctx.notes.append(f"{label}: where on {occ} + job_type PA")
+    where = " OR ".join(conds)
+    for batch in socrata_rows(ctx, NYC, dataset, where=where):
+        for r in batch:
+            ctx.stats["records"] = ctx.stats.get("records", 0) + 1
+            occ_txt = "; ".join(f"{c}={r[c]}" for c in occ if r.get(c))
+            hn = pick(r, "house__", "house_no", "house_number", "housenumber")
+            stn = pick(r, "street_name", "streetname")
+            st = addr_join(hn, stn)
+            m = re.search(r"\b(A-?[1-5])\b", occ_txt)
+            jid = pick(r, "job__", "job_number", "job_filing_number", "job_filing_name")
+            ctx.add(source_record_id=jid, source_url=f"https://data.cityofnewyork.us/d/{dataset}", name=None,
+                    category_raw=schema.clip(f"{label} job type {r.get(jt) if jt else ''}; {occ_txt}", 250),
+                    status_raw=pick(r, "job_status_descrp", "job_status", "filing_status"),
+                    address_raw=addr_join(st, pick(r, "borough"), "NY", pick(r, "zip", "zip_code", "postcode")),
+                    street=st, borough=pick(r, "borough"), zip=pick(r, "zip", "zip_code", "postcode"),
+                    lat=pick(r, "gis_latitude", "latitude"), lon=pick(r, "gis_longitude", "longitude"),
+                    bin=pick(r, "bin__", "bin"), bbl=pick(r, "bbl"),
+                    occupancy_group=m.group(1).upper().replace("A", "A-").replace("--", "-") if m else None,
+                    permits=[{"type": f"DOB job filing ({label}) {r.get(jt) if jt else ''}".strip(), "id": jid,
+                              "dates": [_d(pick(r, "pre__filing_date", "filing_date", "latest_action_date", "approved_date"))],
+                              "event_type": "place of assembly" if (jt and r.get(jt) == "PA") else "assembly occupancy", "event_name": None}],
+                    music_evidence=([{"kind": "occupancy", "excerpt": schema.clip(occ_txt), "url": None}] if m else None),
+                    extras=extras_of(r, set(occ) | {"owner_s_first_name", "owner_s_last_name", "applicant_s_first_name",
+                                                    "applicant_s_last_name", "owner_s_business_name", "owner_sphone__",
+                                                    "applicant_license__", "applicant_professional_title", "owner_s_house_number",
+                                                    "owner_shouse_street_name", "owner_s_phone__", "filing_representative_first_name",
+                                                    "filing_representative_last_name", "owner_first_name", "owner_last_name",
+                                                    "applicant_first_name", "applicant_last_name", "owner_name"}, cap=20))
+        ctx.flush()
+
+
+@source("dob_jobs_bis", "gov", url="https://data.cityofnewyork.us/d/ic3t-wcy2",
+        method="Socrata; DOB (BIS) job filings with assembly occupancy (A-*) or job type PA (place of assembly)", group="A")
+def dob_jobs_bis(ctx: Ctx):
+    _dob_jobs(ctx, "ic3t-wcy2", "BIS")
+
+
+@source("dob_jobs_now", "gov", url="https://data.cityofnewyork.us/d/w9ak-ipjd",
+        method="Socrata; DOB NOW Build job filings with assembly occupancy", group="A")
+def dob_jobs_now(ctx: Ctx):
+    _dob_jobs(ctx, "w9ak-ipjd", "DOB NOW")
