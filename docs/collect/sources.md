@@ -1,8 +1,8 @@
 # Citywide collection — sources
 
-_Generated 2026-12-02 11:44 UTC by `python -m musicmap.collect summary`._
+_Generated 2026-12-02 16:02 UTC by `python -m musicmap.collect summary`._
 
-Total observations: **558,983** across **94** sources.
+Total observations: **558,986** across **94** sources.
 
 | group | source | source_type | status | observations | records_fetched | with_geocode | with_phone | with_website | with_music_evidence | runtime_s | robots | method | url | notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -99,15 +99,15 @@ Total observations: **558,983** across **94** sources.
 | C | venuepilot | listing | skipped | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a | manual decision after probe (no collector) | https://www.venuepilot.co/ | No public venue directory; VenuePilot account IDs are captured from venue websites (phase D). |
 | C | wbgo | listing | empty | 0 | 0 | 0 | 0 | 0 | 0 | 0 | n/a | manual decision after probe (no collector) | https://www.wbgo.org/jazz-calendar | Jazz calendar is rendered client-side; no records in HTML (see wbgo_calendar). |
 | C | wbgo_calendar | listing | empty | 0 | 0 | 0 | 0 | 0 | 0 | 1 | allowed | re-probe only (status recorded; no collection) | https://www.wbgo.org/jazz-calendar | re-probe: HTTP 200 but listings are JavaScript-rendered / no parseable records |
-| D | venue_sites | venue_site | done | 42045 | 5582 | 11232 | 17185 | 42045 | 13173 | 10725 | n/a | homepage + ≤8 same-site pages (events/contact/about…), 3 s/host, robots respected; sharded by host hash | (websites found in A–C) |  |
+| D | venue_sites | venue_site | done | 42048 | 5584 | 11231 | 17181 | 42048 | 13170 | 10735 | n/a | homepage + ≤8 same-site pages (events/contact/about…), 3 s/host, robots respected; sharded by host hash | (websites found in A–C) |  |
 
 ## Observations by borough
 
 | borough | observations |
 |---|---|
-| Manhattan | 208,545 |
-| Brooklyn | 137,583 |
-| Queens | 91,216 |
-| (none) | 53,919 |
+| Manhattan | 208,541 |
+| Brooklyn | 137,585 |
+| Queens | 91,217 |
+| (none) | 53,923 |
 | Bronx | 47,602 |
 | Staten Island | 20,118 |
