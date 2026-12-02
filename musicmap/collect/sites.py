@@ -70,10 +70,12 @@ def candidate_sites() -> pd.DataFrame:
     O = O[O["website"].notna()]
     O["root"] = O["website"].map(site_root)
     O = O[O["root"].notna()]
+    O["host"] = O["root"].map(lambda u: urlsplit(u).netloc.lower().removeprefix("www."))
     pri_type = {"listing": 0, "directory": 0, "reference": 1, "venue_site": 1, "open_data": 2, "gov": 3}
     O["p"] = O["source_type"].map(pri_type).fillna(3)
     O.loc[O["music_evidence"].notna(), "p"] -= 1
-    g = O.groupby("root").agg(priority=("p", "min"), n_obs=("obs_id", "size"),
+    O = O.sort_values("root", key=lambda s: s.str.startswith("https").map({True: 0, False: 1}))
+    g = O.groupby("host").agg(root=("root", "first"), priority=("p", "min"), n_obs=("obs_id", "size"),
                               names=("name", lambda s: sorted({x for x in s if isinstance(x, str)})[:5]),
                               sources=("source", lambda s: sorted(set(s))),
                               website=("website", "first")).reset_index()
@@ -209,8 +211,8 @@ def _row(ctx: Ctx, cand: dict, a: dict):
 def venue_sites(ctx: Ctx, threads: int = 8):
     C = candidate_sites()
     ctx.stats["candidates_total"] = len(C)
-    C = C[[int(hashlib.md5(r.encode()).hexdigest(), 16) % ctx.shard_n == ctx.shard_i for r in C["root"]]]
-    todo = [r for r in C.to_dict("records") if not ctx.ckpt.done(r["root"])]
+    C = C[[int(hashlib.md5(h.encode()).hexdigest(), 16) % ctx.shard_n == ctx.shard_i for h in C["host"]]]
+    todo = [r for r in C.to_dict("records") if not ctx.ckpt.done(r["host"])]
     ctx.stats["candidates_shard"] = len(C)
     lock = threading.Lock()
     done_n = 0
@@ -244,7 +246,7 @@ def venue_sites(ctx: Ctx, threads: int = 8):
                     ctx.stats["site_errors"] = ctx.stats.get("site_errors", 0) + 1
                     if ctx.stats["site_errors"] <= 5:
                         ctx.notes.append(f"{c['root']}: {type(e).__name__}: {str(e)[:120]}")
-                ctx.ckpt.mark(c["root"])
+                ctx.ckpt.mark(c["host"])
                 done_n += 1
                 if time.time() - t_flush > 300:
                     ctx.flush(); t_flush = time.time()
