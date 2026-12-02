@@ -1,0 +1,161 @@
+
+===== nysla_inactive =====
+{
+ "source": "nysla_inactive",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/6dg3-2z7i",
+ "method": "Socrata SODA, NYC counties",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 29998,
+ "observations": 29998,
+ "runtime_s": 35,
+ "notes": "",
+ "stats": {
+  "columns": {
+   "6dg3-2z7i": [
+    "license_permit_id",
+    "premises_county",
+    "type",
+    "class",
+    "description",
+    "legalname",
+    "dba",
+    "actual_address_of_premises",
+    "additional_address_information",
+    "city",
+    "state_name",
+    "zip_code",
+    "original_issue_date",
+    "last_issue_date",
+    "effective_date",
+    "expiration_date",
+    "legacy_serial_number",
+    "aka_address",
+    "georeference"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786495426",
+ "finished_at": "2026-12-02T01:22:12+00:00"
+}
+----- nysla_inactive done in 35s
+[commit] collect: nysla_inactive (run 46786495426)
+
+===== nysla_pending =====
+{
+ "source": "nysla_pending",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/f8i8-k2gm",
+ "method": "Socrata SODA, NYC counties",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 1727,
+ "observations": 1727,
+ "runtime_s": 4,
+ "notes": "",
+ "stats": {
+  "columns": {
+   "f8i8-k2gm": [
+    "application_id",
+    "premises_county",
+    "type",
+    "class",
+    "description",
+    "legalname",
+    "dba",
+    "actual_address_of_premises",
+    "additional_address_information",
+    "city",
+    "state_name",
+    "zip_code",
+    "received_date",
+    "status",
+    "aka_address",
+    "georeference"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786495426",
+ "finished_at": "2026-12-02T01:22:18+00:00"
+}
+----- nysla_pending done in 4s
+[commit] collect: nysla_pending (run 46786495426)
+
+===== nys_dos_corps =====
+{
+ "source": "nys_dos_corps",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.ny.gov/d/n9v6-gdp6",
+ "method": "Socrata; Active Corporations, NYC counties, name keyword filter (music/venue words) \u2014 approach: keyword filter",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 95656,
+ "observations": 95656,
+ "runtime_s": 195,
+ "notes": "approach=keyword filter on current_entity_name (county column county); 54 keywords",
+ "stats": {
+  "columns": {
+   "n9v6-gdp6": [
+    "dos_id",
+    "current_entity_name",
+    "initial_dos_filing_date",
+    "county",
+    "jurisdiction",
+    "entity_type",
+    "dos_process_name",
+    "dos_process_address_1",
+    "dos_process_address_2",
+    "dos_process_city",
+    "dos_process_state",
+    "dos_process_zip",
+    "chairman_name",
+    "chairman_address_1",
+    "chairman_address_2",
+    "chairman_city",
+    "chairman_state",
+    "chairman_zip",
+    "registered_agent_name",
+    "registered_agent_address_1",
+    "registered_agent_address_2",
+    "registered_agent_city",
+    "registered_agent_state",
+    "registered_agent_zip",
+    "location_name",
+    "location_address_1",
+    "location_address_2",
+    "location_city",
+    "location_state",
+    "location_zip"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 6,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "46786495426",
+ "finished_at": "2026-12-02T01:25:35+00:00"
+}
+----- nys_dos_corps done in 195s
+[commit] collect: nys_dos_corps (run 46786495426)
