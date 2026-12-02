@@ -11,6 +11,10 @@ from rapidfuzz import fuzz
 # ------------------------------------------------------------------ names --
 LEGAL = {"llc", "inc", "corp", "corporation", "co", "ltd", "lp", "llp", "pllc", "incorporated", "pc",
          "company", "l", "dba"}
+SPELL = {"theatre": "theater", "theatres": "theaters", "centre": "center", "saint": "st", "mount": "mt",
+         "cafe": "cafe", "caffe": "cafe", "avenue": "ave", "street": "st", "brothers": "bros", "nyc": "nyc",
+         "newyork": "new york", "ctr": "center", "intl": "international", "assn": "association",
+         "assoc": "association", "bklyn": "brooklyn", "restaurante": "restaurant", "ristorante": "restaurant"}
 # generic tokens: kept in the name, down-weighted in similarity
 GENERIC = {"the", "and", "of", "at", "a", "bar", "club", "restaurant", "nyc", "ny", "new", "york", "cafe",
            "lounge", "kitchen", "grill", "music", "hall", "venue", "room", "nightclub", "tavern", "pub", "bk",
@@ -45,7 +49,7 @@ def norm_name(s) -> str:
     s = re.sub(r"['’`´]", "", s)
     s = re.sub(r"\bd/?b/?a\b.*$", "", s)
     s = re.sub(r"[^a-z0-9 ]+", " ", s)
-    toks = s.split()
+    toks = [SPELL.get(t, t) for t in s.split()]
     while toks and toks[-1] in LEGAL:
         toks.pop()
     while len(toks) > 1 and toks[0] == "the":

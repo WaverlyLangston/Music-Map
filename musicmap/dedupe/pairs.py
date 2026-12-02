@@ -20,6 +20,67 @@ LIC_SOURCES = {"nysla_active", "nysla_inactive", "nysla_pending", "dcwp_historic
                "sidewalk_cafe_hist"}
 
 
+IDF: dict[str, float] = {}
+IDF_MAX = 12.0
+
+
+def build_idf(names) -> None:
+    from collections import Counter
+    df = Counter()
+    n = 0
+    for nm in names:
+        if nm:
+            n += 1
+            df.update(set(nm.split()))
+    IDF.clear()
+    for t, c in df.items():
+        IDF[t] = math.log(n / c)
+    global IDF_MAX
+    IDF_MAX = math.log(n)
+
+
+def _idf(t):
+    return IDF.get(t, IDF_MAX)
+
+
+def idf_feats(a: str, b: str) -> tuple[float, float, float]:
+    """IDF-weighted (jaccard, containment, shared idf mass) over name tokens."""
+    if not a or not b:
+        return 0.0, 0.0, 0.0
+    if a.replace(" ", "") == b.replace(" ", ""):
+        w = sum(_idf(t) for t in set(a.split()))
+        return 1.0, 1.0, w
+    ta, tb = set(a.split()), set(b.split())
+    ca, cb = a.replace(" ", ""), b.replace(" ", "")
+    short, long_ = (ca, cb) if len(ca) <= len(cb) else (cb, ca)
+    if len(short) >= 6 and short in long_:
+        ws = sum(_idf(t) for t in (ta if len(ca) <= len(cb) else tb))
+        wl = sum(_idf(t) for t in (tb if len(ca) <= len(cb) else ta))
+        return ws / max(wl, ws), 1.0, ws
+    # fuzzy token alignment for typos / plurals
+    shared = ta & tb
+    for x in ta - shared:
+        for y in tb - shared:
+            if len(x) >= 4 and len(y) >= 4 and (x.rstrip("s") == y.rstrip("s") or N.fuzz.ratio(x, y) >= 85):
+                shared = shared | {x}
+                tb = (tb - {y}) | {x}
+                break
+    ws = sum(_idf(t) for t in shared)
+    wa, wb = sum(_idf(t) for t in ta), sum(_idf(t) for t in tb)
+    wu = wa + wb - ws
+    return (ws / wu if wu else 0.0), (ws / min(wa, wb) if min(wa, wb) else 0.0), ws
+
+
+def best_idf(a, b):
+    best = (0.0, 0.0, 0.0)
+    for x in _names(a):
+        for y in _names(b):
+            f = idf_feats(x, y)
+            if (f[0], f[1]) > (best[0], best[1]):
+                best = f
+    return best
+
+
 def _names(r):
     out = [r.name_n]
     if r.legal_n:
@@ -77,13 +138,19 @@ def features(a, b, p, key):
     same_bbl = bool(a.bbl_n and a.bbl_n == b.bbl_n)
     same_bldg = same_bin or same_addr or (d is not None and d < 30)
     ns = best_sim(a, b)
+    ij, ic, iw = best_idf(a, b)
     al = alias_ev(a, b)
+    if al == "name contains other" and not (ic >= 0.9 and iw >= 8):
+        al = None                      # containment of common words only (e.g. "park slope ...")
     pa, pb = lic_period(a), lic_period(b)
     overlap = None
     if pa and pb:
         overlap = pa[0] <= pb[1] and pb[0] <= pa[1]
     return dict(dist=d, same_bin=same_bin, same_addr=same_addr, same_bbl=same_bbl, same_bldg=same_bldg,
-                ns=round(ns, 3), alias=al, lic_overlap=overlap,
+                ns=round(ns, 3), idf_j=round(ij, 3), idf_c=round(ic, 3), idf_w=round(iw, 2),
+                alias=al, lic_overlap=overlap,
+                lic_biz=(a.source in LIC_SOURCES) != (b.source in LIC_SOURCES),
+                same_src=a.source == b.source, src=f"{min(a.source, b.source)}|{max(a.source, b.source)}",
                 same_phone=bool(a.phone_n and a.phone_n == b.phone_n),
                 same_site=bool(a.site and a.site == b.site),
                 noloc=not (has_loc(a) and has_loc(b)), p=p, key=key)
@@ -92,28 +159,28 @@ def features(a, b, p, key):
 def decide(f, a, b) -> tuple[str, str, str]:
     """returns (decision, party, reason)."""
     named_alias = f["alias"] is not None
-    strong_name = f["ns"] >= 0.8 or named_alias
+    strong_name = f["idf_j"] >= 0.75 or named_alias
     if f["key"] and f["noloc"]:
         return "match", "key", f"shared key {f['key'][:80]} (one side has no location)"
     if f["noloc"]:
         return "defer_noloc", "rule", "one side has no location; name-only attach step"
     diff_lic = a.lic_id and b.lic_id and a.lic_id != b.lic_id
-    if f["lic_overlap"] is True and diff_lic and f["same_bldg"] and f["ns"] < 0.75 and not named_alias:
+    if f["lic_overlap"] is True and diff_lic and f["same_bldg"] and f["idf_j"] < 0.5 and not named_alias:
         return "cannot", "rule", "two different licences active at the same time at one premises"
-    if f["lic_overlap"] is False and f["same_bldg"] and f["ns"] < 0.75 and not named_alias:
+    if f["lic_overlap"] is False and f["same_bldg"] and f["idf_j"] < 0.5 and not named_alias:
         return "successor", "rule", "non-overlapping licences, different names, same premises"
     if f["dist"] is not None and f["dist"] > 300 and not f["same_bin"] and not f["same_addr"]:
         return "nonmatch", "rule", f"{f['dist']:.0f} m apart"
     if f["key"]:
         return "match", "key", f"shared key {f['key'][:80]}"
-    if f["same_bldg"] and f["ns"] < 0.5 and not named_alias and not (f["same_phone"] or f["same_site"]):
+    if f["same_bldg"] and f["ns"] < 0.5 and f["idf_j"] < 0.3 and not named_alias and not (f["same_phone"] or f["same_site"]):
         return "nonmatch", "rule", f"same building, different names ({f['ns']:.2f}), no alias evidence"
     if f["p"] >= T_HI and strong_name and (f["same_bldg"] or (f["dist"] is not None and f["dist"] <= 100)
                                           or f["same_bbl"]):
         return "match", "splink", f"p={f['p']:.3f} name {f['ns']:.2f}{' ' + f['alias'] if named_alias else ''}"
     if f["p"] < T_LO and not (f["same_phone"] or f["same_site"]):
         return "nonmatch", "splink", f"p={f['p']:.3f}"
-    if f["ns"] < 0.35 and not named_alias and not (f["same_phone"] or f["same_site"]):
+    if f["ns"] < 0.35 and f["idf_j"] < 0.2 and not named_alias and not (f["same_phone"] or f["same_site"]):
         return "nonmatch", "rule", f"names unrelated ({f['ns']:.2f})"
     return "borderline", "splink", f"p={f['p']:.3f} name {f['ns']:.2f} d={f['dist'] if f['dist'] is None else round(f['dist'])}"
 
@@ -125,6 +192,7 @@ class R:
 
 def run(iteration: int = 1):
     p = load_places()
+    build_idf(p["name_n"].tolist())
     recs = {r["obs_id"]: R(r) for r in p.to_dict("records")}
     sp = pd.read_parquet(WORK / "splink_pairs.parquet")
     ke = pd.read_parquet(WORK / "key_edges.parquet")
