@@ -34,6 +34,25 @@ per source, every value traceable to one fetch of one source page. No dedupe, no
    contacts) keyed by the same ids; **geocode** venue addresses with NYC GeoSearch (BIN/BBL) reusing the venue
    collection's cache; **summary** → `data/events/sources.parquet`, `docs/events/sources.md`, `data/events/events.duckdb`.
 
+## Thin observations: free text and image fallback
+An observation is **thin** when it lists no performers, or has neither a clock time nor a venue name. Two free tiers
+fill it, in order (no paid service or API key):
+1. **Line-up text** (`schema.lineup_from_text`, inside `build`): an explicit "Line-up:" / "Featuring:" / "Artists:"
+   block in the source's lineup field or description → performers with `name_basis = lineup_field` or
+   `description_lineup` (roles by order as usual).
+2. **Flyer OCR** (`musicmap/events/images.py`): if the observation is still thin and the source gave an image URL, the
+   image is downloaded into memory at the end of the collector run (same job, ≥2 s per image host, max 600 per source
+   per run, already-seen URLs and image hashes skipped) and read with **Tesseract** (installed in the workflow; normal
+   and inverted image, words with confidence ≥70 kept). Conservative rules turn lines into performer candidates (no
+   dates, times, prices, URLs, venue name, boilerplate). Output:
+   - `data/events/observations/image_extract/<source>.parquet`: event_obs_id, image_url, image_sha256, status, OCR
+     length and confidence, ≤200-char redacted excerpt, performer candidates, times, price, age (JSON);
+   - performer rows in `performers/<source>__img.parquet` with `name_basis = image_ocr`, `role = unknown`,
+     `role_basis = image_ocr` (reading order, not billing);
+   - full OCR text in the private repo (`events/image_text/`). Images are never stored.
+   Backfill existing data: `scripts/run_events.sh "images:<source>"`. Turn off with `EVENTS_OCR=0`.
+   Image-derived values are lower-trust evidence: later steps should weight them below structured fields.
+
 ## Tables
 | Table | Key | One row per |
 |---|---|---|

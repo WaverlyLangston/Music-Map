@@ -32,3 +32,4 @@ One dated line per item. Newest last within each list.
 - 2026-12-03: Parse Dice lineups and RA lineup text into performers; parse The Skint and NYCR free text; add Fever (Candlelight) JSON.
 - 2026-12-03: Eventbrite API needs one call per event for music_properties and description (slow at 2 s/request); batch via `expand` where the endpoint allows.
 - 2026-12-03: Filter Dice/Eventbrite URLs to December before fetching event pages (dates in Dice slugs; Eventbrite organizer pages give dates).
+- 2026-12-03: Added the free thin-observation fallback (line-up text parsing + Tesseract OCR of flyer images); first backfill on Dice (460 events without performers), DoNYC and Eventbrite.

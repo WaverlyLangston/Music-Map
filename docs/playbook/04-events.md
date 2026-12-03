@@ -19,6 +19,12 @@ pairing. **Prompt:** [prompts/04-events-prompt.md](prompts/04-events-prompt.md).
 | RA through its GraphQL endpoint | Pages 403, the endpoint the pages call answers without login (flagged in LOG for Waverly) |
 | Geocode venue addresses with GeoSearch, reusing the venue stage's cache | BIN/BBL is the strongest key for pairing events with venues later |
 
+## Thin observations (added after run 1)
+Free fallback for events with no performers (or no time and venue): first an explicit line-up block in the listing
+text, then Tesseract OCR of the event's image inside the same Actions job (`musicmap/events/images.py`; results in
+`observations/image_extract/` and performer rows with `name_basis = image_ocr`; full OCR text private). It runs
+automatically at the end of every collector; `images:<source>` backfills. Paid vision models are deliberately not used.
+
 ## Sources (72 with a status; full table in `docs/events/sources.md`)
 - **Collected (21 done):** DoNYC (daily music listings + detail pages), Songkick (metro calendar one day at a time),
   NYC Jazz Record (December calendar PDF), Oh My Rockness (shows on every venue page), Resident Advisor (GraphQL),
