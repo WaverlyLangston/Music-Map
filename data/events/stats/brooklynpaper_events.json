@@ -12,26 +12,27 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 0,
+ "runtime_s": 3,
  "notes": "",
  "stats": {
-  "requests": 1,
-  "seen": 16,
-  "kept": 15,
-  "scope_borderline": 9,
+  "requests": 3,
+  "seen": 32,
+  "kept": 16,
+  "scope_borderline": 10,
   "scope_keep": 6,
   "dropped_scope": 1,
   "dropped_scope_exclusion_signals_without_music": 1,
-  "pages": 1
+  "dup_in_run": 15,
+  "pages": 3
  },
  "fetch": {
-  "fetched": 0,
+  "fetched": 2,
   "cache_hits": 1,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47020749938",
- "finished_at": "2026-12-03T02:35:08+00:00",
+ "run_id": "47020974727",
+ "finished_at": "2026-12-03T02:36:44+00:00",
  "history": [
   {
    "run_id": "47019647534",
@@ -53,6 +54,13 @@
    "runtime_s": 0,
    "finished_at": "2026-12-03T02:35:08+00:00",
    "kept": 15
+  },
+  {
+   "run_id": "47020974727",
+   "status": "done",
+   "runtime_s": 3,
+   "finished_at": "2026-12-03T02:36:44+00:00",
+   "kept": 16
   }
  ]
 }
