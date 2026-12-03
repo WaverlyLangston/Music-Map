@@ -1,0 +1,185 @@
+
+===== nycnoise =====
+{
+ "source": "nycnoise",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://nyc-noise.com/2026-12",
+ "found_how": "web search (experimental/DIY calendar)",
+ "method": "html (month page: one div.event per show: time, artists, venue, area, notes, access, ticket link)",
+ "robots": {
+  "nyc-noise.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 233,
+  "kept": 233,
+  "scope_keep": 204,
+  "scope_borderline": 29
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:47+00:00"
+}
+----- nycnoise done in 1s
+[commit] events: nycnoise (run 47019647534)
+
+===== clubfreetime =====
+{
+ "source": "clubfreetime",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts",
+ "found_how": "web search",
+ "method": "jsonld (free-event category pages)",
+ "robots": {
+  "www.clubfreetime.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 15,
+ "notes": "",
+ "stats": {
+  "requests": 8,
+  "seen": 246,
+  "kept": 1,
+  "scope_keep": 1,
+  "dup_in_run": 205,
+  "dropped_scope": 5,
+  "dropped_scope_generic_dj_without_live_music": 4,
+  "dropped_scope_exclusion_signals_without_live_music": 1,
+  "dropped_date_outside_window": 35
+ },
+ "fetch": {
+  "fetched": 8,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:03+00:00"
+}
+----- clubfreetime done in 15s
+[commit] events: clubfreetime (run 47019647534)
+
+===== salsavida =====
+{
+ "source": "salsavida",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.salsavida.com/guides/new-york/new-york-city/calendar/",
+ "found_how": "web search (Latin/salsa calendar)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "www.salsavida.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 0,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 24,
+  "kept": 19,
+  "scope_keep": 19,
+  "dup_in_run": 5
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:12+00:00"
+}
+----- salsavida done in 0s
+[commit] events: salsavida (run 47019647534)
+
+===== allevents =====
+{
+ "source": "allevents",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://allevents.in/new%20york/music",
+ "found_how": "prompt list (aggregators)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "allevents.in": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 15,
+  "kept": 15,
+  "scope_keep": 14,
+  "scope_borderline": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:14+00:00"
+}
+----- allevents done in 1s
+[commit] events: allevents (run 47019647534)
+
+===== humanitix =====
+{
+ "source": "humanitix",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "https://humanitix.com/us/events/us--ny--new-york",
+ "found_how": "prompt list (ticketing)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "humanitix.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 7,
+  "kept": 2,
+  "scope_borderline": 2,
+  "dropped_date_outside_window": 2,
+  "dropped_location_unknown": 3
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:23+00:00"
+}
+----- humanitix done in 1s
+[commit] events: humanitix (run 47019647534)
