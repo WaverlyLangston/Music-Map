@@ -5,34 +5,36 @@
  "tier": "1",
  "url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc",
  "found_how": "prompt list",
- "method": "jsonld (metro calendar pages, 50 MusicEvents each; NYC kept by address)",
+ "method": "jsonld (metro calendar filtered to one day at a time, 50 MusicEvents per page; NYC kept by address)",
  "robots": {
   "www.songkick.com": "allowed"
  },
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 1,
+ "runtime_s": 85,
  "notes": "",
  "stats": {
-  "requests": 6,
-  "seen": 300,
-  "dropped_date_outside_window": 4,
-  "kept": 280,
-  "scope_keep": 280,
-  "dropped_outside_nyc": 15,
-  "dropped_scope": 1,
-  "dropped_scope_generic_dj_without_live_music": 1,
-  "pages": 6
+  "requests": 43,
+  "seen": 1407,
+  "kept": 1287,
+  "scope_keep": 1277,
+  "dropped_scope": 26,
+  "dropped_scope_exclusion_signals_without_live_music": 11,
+  "pages": 43,
+  "dropped_outside_nyc": 88,
+  "scope_borderline": 10,
+  "dropped_scope_generic_dj_without_live_music": 15,
+  "dup_in_run": 6
  },
  "fetch": {
-  "fetched": 0,
-  "cache_hits": 6,
+  "fetched": 43,
+  "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47020204217",
- "finished_at": "2026-12-03T02:30:58+00:00",
+ "run_id": "47020749938",
+ "finished_at": "2026-12-03T02:36:38+00:00",
  "history": [
   {
    "run_id": "47019647534",
@@ -47,6 +49,13 @@
    "runtime_s": 1,
    "finished_at": "2026-12-03T02:30:58+00:00",
    "kept": 280
+  },
+  {
+   "run_id": "47020749938",
+   "status": "done",
+   "runtime_s": 85,
+   "finished_at": "2026-12-03T02:36:38+00:00",
+   "kept": 1287
   }
  ]
 }
