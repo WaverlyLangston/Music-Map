@@ -75,3 +75,22 @@ these when writing the next version. Ordered by priority within each section.
 - The session can't push git tags (proxy 403). Create tags by hand.
 - `add_repo` may need re-approval; the repo root registered at `/home/claude/music-map` (lowercase) needed a symlink
   to the clone at `/home/claude/Music-Map`.
+
+## Event collection (stage 4, run 1, 2026-12-02 → 03)
+- **Probe digests with DOM skeletons** (`probe` step, `STRUCT <href-regex>`) let parsers be written from the workspace
+  without committing raw pages; keep them, and probe event *detail* pages, not just listings.
+- **Inside an Actions checkout, git commands send the job's GITHUB_TOKEN** (`http.extraheader`), overriding a token in
+  the URL: `git ls-remote https://x-access-token:$TOK@…` reported the private repo "not found" until run with `cwd=/`.
+- Check an API's accepted parameters from its docs before the first run: the Eventbrite organizer-events endpoint
+  rejects `page_size` and a combined `status` list (400 ARGUMENTS_ERROR), which cost two runs.
+- **Songkick's unfiltered metro calendar thins to ~300 shows a month**; a one-day `filters[minDate]=maxDate` query lists
+  them all (~45 per day).
+- **Ticket links found on venue sites are mostly past events** (Eventbrite: 529 of 917 sightings out of window); the
+  organizer pages they lead to are what matter (102 → 673 organizers in two passes).
+- RA, Eventbrite and others block their HTML listings but answer on their own JSON endpoints (RA GraphQL) or on
+  organizer/event pages; probe those before calling a source blocked.
+- PDF calendars (NYC Jazz Record) need a venue list to split "act venue time price" lines: pypdf drops the tab; use the
+  club directory + layout-mode column gaps.
+- Delete a source's rows before re-running after a parser fix in the same stage (append-only means a new `run_id` adds
+  rows next to the bad ones); the private store keeps the dev-run rows unless cleaned too.
+- Long collectors must commit partial progress (now every 20 min) — the first DoNYC/Dice runs showed nothing for hours.
