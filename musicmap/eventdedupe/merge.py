@@ -425,6 +425,10 @@ def build():
     E = pd.DataFrame(events)
     # mark the series' member count and how it was found
     E["series_basis"] = E.event_id.map({k: v["how"] for k, v in series_rows.items()})
+    # events joined through a same-source double listing (two ids, exact title/time/venue) are merged but flagged
+    dbl = set(same[same.dreason.astype(str).str.startswith("same-source double listing")].event_id)
+    E["review_flag"] = np.where(E.event_id.isin(dbl), "same_source_double_listing", None)
+    print("flagged same-source double listings:", len(dbl))
     E.to_parquet(OUT / "events.parquet", index=False)
     V = pd.DataFrame(values)
     # split values table by field group to stay well under 50 MB

@@ -21,7 +21,7 @@ from .review import labels
 FEATS = ["venue", "gap", "sgap", "same_night", "same_source", "head_eq", "ovl", "n_shared_perf", "np_l", "np_r",
          "tjac", "tset", "tsort", "title_eq", "title_sq", "head_in_title", "perf_in_title", "same_plat",
          "plat_conflict", "p", "link", "multiset", "date_only_l", "date_only_r", "series_eq", "fest_l", "fest_r",
-         "allev", "placeholder", "clock_both", "title_conflict", "daytime_conflict", "plat_soft", "eb_series_link", "title_generic"]
+         "allev", "placeholder", "clock_both", "title_conflict", "daytime_conflict", "plat_soft", "eb_series_link", "title_generic", "perf_link_eq", "venue_link_eq"]
 LABEL_MAP = {"m": "match", "n": "nonmatch", "s": "sibling", "pc": "parent_child", "u": "unsure"}
 TARGET_PREC = 0.95      # classifier match threshold: CV precision at or above this
 TARGET_MISS = 0.03      # classifier non-match threshold: share of true matches below it

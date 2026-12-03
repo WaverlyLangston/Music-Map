@@ -514,11 +514,9 @@ def decide(f) -> tuple[str, str]:
     if f.same_source and not f.plat_conflict and f.same_night and f.venue >= 2 and strong_title and not f.title_conflict \
             and ((f.gap is not None and f.gap == f.gap and f.gap <= 15) or (not f.clock_l and not f.clock_r)):
         return "match_ws", "within-source duplicate (same slot, same title/act)"
-    # an organizer posting one show twice on Eventbrite (two ids, same title, venue and start): one event (iteration 3)
-    if f.same_source and f.plat_conflict and f.same_night and f.venue >= 2 and both_clock and f.gap == 0 \
-            and not f.title_conflict and not f.daytime_conflict and not f.title_generic \
-            and (f.title_eq or (f.tjac >= 0.5 and (f.tsort or 0) >= 0.75)):
-        return "match_ws", "organizer double listing (two ids, same title, venue and start)"
+    # one source, two ids, exact same title, start and venue: one event, flagged for review (Waverly, 2026-12-03)
+    if f.same_source and f.plat_conflict and f.same_night and f.venue >= 2 and both_clock and f.gap == 0 and f.title_eq:
+        return "match_ws", "same-source double listing (two ids, exact title, time and venue) - review"
     if f.plat_conflict and f.same_night:
         return "cannot", "different event ids on one ticket platform"
     # festival listing vs one set: parent-child, never merged
@@ -526,6 +524,11 @@ def decide(f) -> tuple[str, str]:
         big_is_fest = (f.fest_l and f.np_l >= f.np_r) or (f.fest_r and f.np_r >= f.np_l)
         if big_is_fest and max(f.np_l, f.np_r) >= 3 and min(f.np_l, f.np_r) <= 2:
             return "parent_child", "festival listing vs one set (lineup superset)"
+    # exact external links: a shared ticket/event link is handled below; a shared performer website/profile link
+    # (with related names) at the same venue (or a shared venue website) on one night is very strong evidence
+    if f.perf_link_eq and f.same_night and (f.venue >= 2 or f.venue_link_eq) and tc in ("close", "mid", "none") \
+            and not f.daytime_conflict and not f.same_source:
+        return "match", "shared performer link + " + ("venue link" if f.venue_link_eq else "same venue") + " + time " + tc
     if (f.same_plat or f.link) and f.same_night:
         if tc == "far":
             return "match_time_conflict", "shared event link, start times differ > 2 h"
@@ -666,6 +669,35 @@ def build(splink: bool = True):
     f["act_twice"] = [(R.at[l, "head_key"], R.at[l, "vgroup"], R.at[l, "night"]) in twice or
                       (R.at[r, "head_key"], R.at[r, "vgroup"], R.at[r, "night"]) in twice for l, r in zip(f.l, f.r)]
     f["title_l"] = f.l.map(R.title_main)
+    # exact performer and venue website/profile links (iteration 4)
+    from .perfkeys import GENERIC_LINK_HOSTS, related
+    perf = pd.read_parquet(WORK / "perf.parquet")
+    perf = perf[~perf.ocr.fillna(False)]
+    plinks = defaultdict(set)
+    for eo, links, nm in zip(perf.event_obs_id, perf.links, perf.name_n):
+        if links is None:
+            continue
+        for k in links:
+            if not any(g in k for g in GENERIC_LINK_HOSTS):
+                plinks[eo].add((k, nm))
+    def plink(l, r):
+        A, B = plinks.get(l), plinks.get(r)
+        if not A or not B:
+            return False
+        return any(k == k2 and isinstance(n, str) and isinstance(n2, str) and (n == n2 or related(n, n2))
+                   for k, n in A for k2, n2 in B)
+    VPFX = ("web", "soc", "vurl", "donyc", "omr", "ra", "ebv", "dicev", "tecv")
+    vk_names = defaultdict(set)
+    for vks, vn in zip(o.venue_keys, o.vname_n):
+        for k in (vks if vks is not None else []):
+            if k.split(":")[0] in VPFX:
+                vk_names[k].add(vn)
+    shared_vk = {k for k, v in vk_names.items() if len(v) > 4}      # operator-wide sites (ticketing groups)
+    vlinks = {oid: {k for k in (vks if vks is not None else []) if k.split(":")[0] in VPFX and k not in shared_vk}
+              for oid, vks in zip(o.obs_id, o.venue_keys)}
+    f["perf_link_eq"] = [plink(l, r) for l, r in zip(f.l, f.r)]
+    f["venue_link_eq"] = [bool(vlinks.get(l, set()) & vlinks.get(r, set())) for l, r in zip(f.l, f.r)]
+    print("pairs with shared performer link:", int(f.perf_link_eq.sum()), "| shared venue link:", int(f.venue_link_eq.sum()))
     print("multi-set venues:", len(multi))
     dec = f.apply(decide, axis=1, result_type="expand")
     f["rule"], f["reason"] = dec[0], dec[1]

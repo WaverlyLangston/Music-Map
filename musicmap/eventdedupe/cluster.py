@@ -116,7 +116,7 @@ def run():
     for r in m.itertuples(index=False):
         allow = bool(r.link) or r.party in ("key",)
         why = C.union(r.l, r.r, allow_night=allow, explicit=r.party in ("key", "link", "claude", "rule_ws"),
-                      ignore_plat=str(r.dreason).startswith("organizer double listing"))
+                      ignore_plat=str(r.dreason).startswith("same-source double listing"))
         if why not in (None, "same"):
             splits.append(dict(l=r.l, r=r.r, party=r.party, decision="split", reason=why))
     root = {i: C.f(i) for i in recs.obs_id}
