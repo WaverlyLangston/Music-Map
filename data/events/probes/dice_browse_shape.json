@@ -1,0 +1,460 @@
+{
+ "url": "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig",
+ "final_url": "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig",
+ "status": 200,
+ "content_type": "text/html; charset=utf-8",
+ "bytes": 490844,
+ "blocked": null,
+ "title": "Concerts and Live Music in New York | DICE",
+ "jsonld_types": {
+  "Organization": 1,
+  "WebSite": 2
+ },
+ "jsonld_events": 0,
+ "jsonld_sample": [],
+ "next_data": {
+  "page": "/browse/[...slug]",
+  "pageProps_keys": [
+   "currency",
+   "city",
+   "events",
+   "primaryFilters",
+   "secondaryFilters",
+   "primaryFilterSlug",
+   "secondaryFilterSlug",
+   "nextCursor",
+   "_nextI18Next",
+   "initialState"
+  ],
+  "buildId": "8rDbz5Imsr3c1jbxTQSZ0",
+  "eventish_dicts": 24,
+  "shape": {
+   "currency": "USD",
+   "city": {
+    "code": "NY",
+    "id": "5bbf4db0f06331478e9b2c59",
+    "name": "New York",
+    "location": {
+     "lat": 40.7127281,
+     "lng": -74.0060152,
+     "place": "America/New_York"
+    },
+    "country_code": "US",
+    "perm_name": "new_york",
+    "state_code": "NY",
+    "country_id": "US",
+    "country_name": "United States of America",
+    "country_perm_name": "united-states-of-america",
+    "viewport": {
+     "northeast": {
+      "lat": null,
+      "lng": null
+     },
+     "southwest": {
+      "lat": null,
+      "lng": null
+     }
+    }
+   },
+   "events": [
+    24,
+    {
+     "id": "6ad7c8ed9dbbd900017c1944",
+     "name": "Breaking Sound NYC at pinkFROG cafe 12/02",
+     "status": "on-sale",
+     "images": {
+      "square": "https://dice-media.imgix.net/attachments/2026-10-02/b8969aed"
+     },
+     "dates": {
+      "timezone": "America/New_York",
+      "announcement_date": "2026-09-09T00:00:00-04:00",
+      "sale_end_date": "2026-12-02T22:30:00-05:00",
+      "sale_start_date": "2026-10-02T00:00:00-04:00",
+      "event_start_date": "2026-12-02T18:30:00-05:00",
+      "event_end_date": "2026-12-02T22:30:00-05:00",
+      "pre_sale_start_date": null,
+      "is_multi_days_event": false
+     },
+     "venues": [
+      1,
+      {
+       "id": "20050",
+       "name": "pinkFROG cafe",
+       "address": "221 North 9th Street, Brooklyn, New York 11211, United State",
+       "city": {
+        "id": "str",
+        "name": "str",
+        "location": "dict",
+        "country_code": "str",
+        "country_id": "str",
+        "country_name": "str"
+       },
+       "space_name": null
+      }
+     ],
+     "price": {
+      "currency": "USD",
+      "amount": null,
+      "amount_from": 2808
+     },
+     "impression_id": "9df4d1853c4f6bb0:0",
+     "reasoning": null,
+     "acquisition_type": "purchase",
+     "event_tag": null
+    }
+   ],
+   "primaryFilters": [
+    15,
+    {
+     "id": "music:gig",
+     "name": "Gigs",
+     "activateLink": "/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig",
+     "clearLink": "/browse/new_york-5bbf4db0f06331478e9b2c59",
+     "active": true
+    }
+   ],
+   "secondaryFilters": [
+    160,
+    {
+     "id": "gig:acoustic",
+     "name": "Acoustic",
+     "activateLink": "/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/acoustic",
+     "clearLink": "/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig",
+     "active": false
+    }
+   ],
+   "primaryFilterSlug": "music:gig",
+   "secondaryFilterSlug": null,
+   "nextCursor": "SFMyNTY.g2gDdAAAAAJ3BHBhZ2V3A25pbHcWbmV4dF9wYWdlX2ZpcnN0X2Vu",
+   "_nextI18Next": {
+    "initialI18nStore": {
+     "en-US": {
+      "bowie": {
+       "about": {
+        "sections": "dict"
+       },
+       "artists": {
+        "profile_meta_description": "str",
+        "profile_meta_title": "str"
+       },
+       "auth": {
+        "login": "dict"
+       },
+       "brand_partnerships": {
+        "testimonials": "list"
+       },
+       "browse": {
+        "seo_description_newyork_gigs": "str",
+        "seo_description_new_york": "str",
+        "seo_description_washingtondc_gigs": "str",
+        "seo_title_newyork_gigs": "str",
+        "seo_title_washingtondc_gigs": "str"
+       },
+       "common": {
+        "apply": "str",
+        "enter": "str",
+        "form": "dict",
+        "read_less": "str"
+       },
+       "countdown_sale_days_one": "On sale in %d day",
+       "countdown_sale_days_other": "On sale in %d days",
+       "countdown_sale_days_zero": "On sale in %d days",
+       "countdown_sale_hours_one": "On sale in %d hour",
+       "countdown_sale_hours_other": "On sale in %d hours",
+       "countdown_sale_hours_zero": "On sale in %d hours",
+       "countdown_sale_minutes_one": "On sale in %d minute",
+       "countdown_sale_minutes_other": "On sale in %d minutes",
+       "countdown_sale_minutes_zero": "On sale in %d minutes",
+       "countdown_sale_months_one": "On sale in %d month",
+       "countdown_sale_months_other": "On sale in %d months",
+       "countdown_sale_months_zero": "On sale in %d months",
+       "countdown_sale_seconds_one": "On sale in %d second",
+       "countdown_sale_seconds_other": "On sale in %d seconds",
+       "countdown_sale_seconds_zero": "On sale in %d seconds",
+       "countdown_sale_weeks_one": "On sale in %d week",
+       "countdown_sale_weeks_other": "On sale in %d weeks",
+       "countdown_sale_weeks_zero": "On sale in %d weeks",
+       "discover": {
+        "cta": "str",
+        "title": "str"
+       }
+      },
+      "common": {
+       "a11y_decrease_items": "Decrease number of items.",
+       "a11y_decrease_tickets": "Decrease number of tickets",
+       "a11y_extra_options_label": "This extra has different options",
+       "a11y_image_gallery_counter_label": "Image %d of %d",
+       "a11y_image_gallery_single_subject_label": "%s image",
+       "a11y_image_gallery_subject_label": "%s image gallery",
+       "a11y_increase_items": "Increase number of items.",
+       "a11y_increase_tickets": "Increase number of tickets",
+       "a11y_promoter_profiles": {
+        "next_month": "str",
+        "previous_month": "str"
+       },
+       "a11y_purchase_flow_step_title": "Step %d of %d",
+       "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+       "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+       "addon_selection_action_button_title_add": "Add",
+       "addon_selection_action_button_title_update": "Update",
+       "addon_selection_alert_sold_out_description": "This item is now sold out",
+       "addon_selection_date_title": "When:",
+       "addon_selection_location_title": "Where:",
+       "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+       "addon_selection_single_variant_tooltip_title": "Max amount added",
+       "addon_selection_variant_cart_quantity": "(%d in cart)",
+       "address_collection_prompt": "Add your address",
+       "address_collection_title": "Your address",
+       "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+       "artists_hub_page_description": "Follow your favourites and never miss a show.",
+       "artist_bio_posted_by_dice": "Posted by DICE"
+      },
+      "tags": {
+       "tags_hierarchy": {
+        "culture_art": "str",
+        "culture_comedy": "str",
+        "culture_film": "str",
+        "culture_podcast": "str",
+        "culture_social": "str",
+        "culture_sport": "str",
+        "culture_talks": "str",
+        "culture_theatre": "str",
+        "culture_wellbeing": "str",
+        "culture_workshop": "str",
+        "music_artistsigning": "str",
+        "music_dj": "str",
+        "music_gig": "str",
+        "music_party": "str",
+        "music_playback": "str"
+       }
+      }
+     },
+     "en": {
+      "bowie": {
+       "about": {
+        "addresses": "dict",
+        "contacts": "dict",
+        "get_in_touch_heading": "str",
+        "header": "str",
+        "inside_dice_heading": "str",
+        "inside_dice_links": "dict",
+        "page_title": "str",
+        "sections": "dict"
+       },
+       "all_cities": "all cities",
+       "app_store_badges": {
+        "apple": "str",
+        "google": "str"
+       },
+       "app_store_rating": "App Store Rating",
+       "artist": "Artist",
+       "artists": {
+        "follow": "dict",
+        "top_track": "str"
+       },
+       "auth": {
+        "login": "dict"
+       },
+       "b2b": {
+        "header": "dict",
+        "sso_form": "dict"
+       },
+       "before_search": "Your next amazing live experience is here. All you need to d",
+       "brand_partnerships": {
+        "brands_copy": "str",
+        "brand_stats": "dict",
+        "copy": "str",
+        "download_case_studies": "str",
+        "email_body": "str",
+        "email_placeholder": "str",
+        "email_title": "str",
+        "get_in_touch": "str",
+        "get_in_touch_ending": "dict",
+        "graph_body": "str",
+        "graph_link": "str",
+        "graph_title": "str",
+        "header": "str",
+        "page_title": "str",
+        "testimonials_copy": "str",
+        "testimonials_header": "str",
+        "testimonials_link": "str",
+        "title": "str",
+        "video_section": "dict"
+       },
+       "browse": {
+        "scan_library": "dict",
+        "seo_description_barcelona": "str",
+        "seo_description_birmingham_gigs": "str",
+        "seo_description_bristol": "str",
+        "seo_description_bristol_gigs": "str",
+        "seo_description_london": "str",
+        "seo_description_london_gigs": "str",
+        "seo_description_london_standup_comedy": "str",
+        "seo_description_manchester_gigs": "str",
+        "seo_description_milan": "str",
+        "seo_description_nottingham_gigs": "str",
+        "seo_description_paris": "str",
+        "seo_title_birmingham_gigs": "str",
+        "seo_title_bristol_gigs": "str",
+        "seo_title_london_gigs": "str",
+        "seo_title_london_standup_comedy": "str",
+        "seo_title_manchester_gigs": "str",
+        "seo_title_nottingham_gigs": "str"
+       },
+       "common": {
+        "address_line_other": "str",
+        "address_line_1": "str",
+        "address_line_2": "str",
+        "and_more": "str",
+        "close": "str",
+        "continue": "str",
+        "copy_to_clipboard": "str",
+        "country": "str",
+        "county_state": "str",
+        "days": "str",
+        "error_generic": "str",
+        "expires_in": "str",
+        "follow": "str",
+        "following": "str",
+        "form": "dict",
+        "hours": "str",
+        "load_more": "str",
+        "minutes": "str",
+        "months": "str",
+        "need_help": "str",
+        "next": "str",
+        "ok": "str",
+        "postcode_zipcode": "str",
+        "read_more": "str",
+        "remove": "str"
+       },
+       "continue": "Continue",
+       "cookie": {
+        "link_text": "str",
+        "message": "str"
+       },
+       "cookie_consent_settings": "Cookie Settings",
+       "corona": {
+        "back": "str",
+        "cancelled": "str",
+        "default_note": "str",
+        "going_ahead": "str",
+        "intro": "str",
+        "note_other": "str",
+        "note_1": "str",
+        "note_2": "str",
+        "postponed": "str",
+        "rescheduled": "str"
+       },
+       "covid": {
+        "alert": "dict",
+        "header": "str",
+        "more_info": "str",
+        "placeholder": "str"
+       },
+       "discover": {
+        "poster": "str",
+        "text": "str",
+        "video": "str"
+       },
+       "download_the_app": {
+        "button": "str",
+        "button_sending": "str",
+        "button_sent": "str",
+        "copy": "str",
+        "header": "str"
+       },
+       "empty_list_result": "Oops. Nothing to see here...",
+       "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+       "ending": {
+        "alt": "str",
+        "lockup": "str"
+       },
+       "event": {
+        "cost": "dict",
+        "cta": "dict",
+        "date": "str",
+        "details": "dict",
+        "lineup": "str",
+        "purchase": "dict",
+        "status": "dict"
+       },
+       "events": "Events",
+       "flow": {
+        "success": "dict"
+       }
+      },
+      "common": {
+       "calendar_clear_filter": "Clear filter",
+       "countdown_sale_days_one": "On sale in %d day",
+       "countdown_sale_days_other": "On sale in %d days",
+       "countdown_sale_hours_one": "On sale in %d hour",
+       "countdown_sale_hours_other": "On sale in %d hours",
+       "countdown_sale_minutes_one": "On sale in %d minute",
+       "countdown_sale_minutes_other": "On sale in %d minutes",
+       "countdown_sale_months_one": "On sale in %d month\n",
+       "countdown_sale_months_other": "On sale in %d months",
+       "countdown_sale_seconds_one": "On sale in %d second",
+       "countdown_sale_seconds_other": "On sale in %d seconds",
+       "navigation_sign_in_to_mio": "Sign in to MIO",
+       "promoter_profiles": {
+        "followers_one": "str",
+        "followers_other": "str",
+        "followers_zero": "str"
+       },
+       "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+       "purchase_merch_delivery": "Item ships directly to you",
+       "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+       "sign_in_button": "Log in / Sign up"
+      },
+      "tags": {}
+     }
+    },
+    "initialLocale": "en-US",
+    "ns": [
+     3,
+     "bowie"
+    ],
+    "userConfig": null
+   },
+   "initialState": "{\"auth\":{\"isValidating\":true,\"isRestored\":false,\"isNewUser\":"
+  }
+ },
+ "markers": [
+  "__NEXT_DATA__",
+  "application/json",
+  "dice.fm",
+  "ld+json"
+ ],
+ "script_hosts": [],
+ "feeds": [],
+ "links": {
+  "total": 236,
+  "eventish": 183,
+  "eventish_sample": [
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/acoustic?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afro_caribbean?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afrobeat?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afrobeats?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afrohouse?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afrotech?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/alt-rnb?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/alt_rock?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/altcountry?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/alternative?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/altpop?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/amapiano?lng=en-US"
+  ],
+  "ical": [
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/classical?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/latin_tropical?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/musical?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/neoclassical?lng=en-US"
+  ],
+  "pagination": []
+ },
+ "text_len": 3984,
+ "dec_dates_in_text": 25,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:26+00:00"
+}

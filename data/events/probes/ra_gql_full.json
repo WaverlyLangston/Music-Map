@@ -1,0 +1,21 @@
+{
+ "url": "https://ra.co/graphql",
+ "final_url": "https://ra.co/graphql#{\"operationName\": \"GET_EVENT_LISTINGS\", \"query\": \"query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int, $page: Int) { eventListings(filters: $filters, pageSize: $pageSize, page: $page) { data { id listingDate event { id title date startTime endTime contentUrl content cost minimumAge isTicketed isFestival attending lineup genres { id name } images { filename } venue { id name address contentUrl area { id name } location { latitude longitude } } promoters { id name contentUrl } artists { id name contentUrl } pick { blurb } } } totalResults } }\", \"variables\": {\"filters\": {\"areas\": {\"eq\": 8}, \"listingDate\": {\"gte\": \"2026-12-05\", \"lte\": \"2026-12-05\"}}, \"page\": 1, \"pageSize\": 2}}",
+ "status": 200,
+ "content_type": "application/json; charset=utf-8",
+ "bytes": 9193,
+ "blocked": null,
+ "json_shape": {
+  "data": {
+   "eventListings": {
+    "data": [
+     2,
+     "dict"
+    ],
+    "totalResults": 76
+   }
+  }
+ },
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:27+00:00"
+}

@@ -1,0 +1,135 @@
+{
+ "url": "https://www.songkick.com/concerts/43237956-aura-at-babys-all-right",
+ "final_url": "https://www.songkick.com/concerts/43237956-aura-at-babys-all-right",
+ "status": 200,
+ "content_type": "text/html; charset=utf-8",
+ "bytes": 79969,
+ "blocked": null,
+ "title": "Aura and Laura Cortese Brooklyn Tickets, Baby's All Right, 02 Dec 2026 \u2013 Songkick",
+ "jsonld_types": {
+  "MusicEvent": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "Aura @ Baby's All Right",
+  "url": "https://www.songkick.com/concerts/43237956-aura-at-babys-all",
+  "image": "https://images.sk-static.com/images/media/profile_images/art",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Brooklyn",
+    "addressCountry": "US",
+    "addressRegion": "NY",
+    "streetAddress": "146 Broadway",
+    "postalCode": "11211"
+   },
+   "name": "Baby's All Right",
+   "sameAs": "http://babysallright.com",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.70999,
+    "longitude": -73.96347
+   }
+  },
+  "eventStatus": "https://schema.org/EventScheduled",
+  "startDate": "2026-12-02T19:00:00",
+  "endDate": "2026-12-02",
+  "performer": [
+   3,
+   {
+    "@type": "MusicGroup",
+    "name": "Aura",
+    "genre": [
+     3,
+     "str"
+    ],
+    "sameAs": "https://www.songkick.com/artists/15750-aura?utm_medium=organ"
+   }
+  ],
+  "description": "Aura and Laura Cortese at Baby's All Right at 2026-12-02T19:",
+  "organizer": {
+   "@type": "Organization",
+   "name": "Aura",
+   "url": "https://www.songkick.com/concerts/43237956-aura-at-babys-all"
+  },
+  "offers": [
+   1,
+   {
+    "@type": "AggregateOffer",
+    "url": "https://www.songkick.com/concerts/43237956-aura-at-babys-all",
+    "availability": "LimitedAvailability",
+    "validFrom": "2026-05-26",
+    "highPrice": 25.0,
+    "lowPrice": 20.0,
+    "priceCurrency": "USD",
+    "offerCount": 3
+   }
+  ]
+ },
+ "jsonld_events": 1,
+ "jsonld_sample": [
+  {
+   "name": "Aura @ Baby's All Right",
+   "startDate": "2026-12-02T19:00:00",
+   "doorTime": null,
+   "venue": "Baby's All Right",
+   "has_address": true,
+   "performers": 3,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ld+json"
+ ],
+ "script_hosts": [
+  "analytics.ahrefs.com",
+  "cdn.cookielaw.org",
+  "live.primis.tech",
+  "www.googletagmanager.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 111,
+  "eventish": 22,
+  "eventish_sample": [
+   "https://www.songkick.com/concerts/43237956-aura-at-babys-all-right",
+   "https://www.songkick.com/concerts/43237956-aura-at-babys-all-right#home",
+   "https://www.songkick.com/concerts/43237956-aura-at-babys-all-right#images",
+   "https://www.songkick.com/concerts/43257892-john-adams-at-david-geffen-hall-lincoln-center",
+   "https://www.songkick.com/concerts/43421093-death-cab-for-cutie-at-radio-city-music-hall",
+   "https://www.songkick.com/concerts/43463812-matchbox-twenty-at-northwell-at-jones-beach-theater",
+   "https://www.songkick.com/concerts/43497076-atrak-at-brooklyn-mirage-avant-gardner",
+   "https://www.songkick.com/concerts/43503974-kings-of-leon-at-madison-square-garden",
+   "https://www.songkick.com/concerts/43513069-ejae-at-bowery-ballroom",
+   "https://www.songkick.com/concerts/43513983-dj-gigola-at-basement",
+   "https://www.songkick.com/concerts/43516703-band-feel-at-mercury-lounge",
+   "https://www.songkick.com/concerts/43519502-kristeen-young-at-cmon-everybody"
+  ],
+  "ical": [],
+  "pagination": []
+ },
+ "text_len": 2879,
+ "dec_dates_in_text": 0,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:18+00:00"
+}

@@ -1,0 +1,658 @@
+{
+ "url": "https://www.jambase.com/concerts/us/new-york",
+ "final_url": "https://www.jambase.com/concerts/us/new-york",
+ "status": 200,
+ "content_type": "text/html; charset=UTF-8",
+ "bytes": 446902,
+ "blocked": null,
+ "title": "New York Concert Tickets 2026 - 2027 | JamBase",
+ "jsonld_types": {
+  "WebPage": 1,
+  "BreadcrumbList": 1,
+  "WebSite": 1,
+  "Organization": 1,
+  "None": 1,
+  "MusicEvent": 40
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "eventStatus": "http://schema.org/EventScheduled",
+  "eventAttendanceMode": "http://schema.org/OfflineEventAttendanceMode",
+  "name": "Sasha Alex Sloan - New York - Racket - Dec 2, 2026",
+  "description": "Sasha Alex Sloan at Racket on Dec 2, 2026",
+  "url": "https://www.jambase.com/show/sasha-alex-sloan-racket-2026120",
+  "image": "https://www.jambase.com/wp-content/uploads/2022/07/sasha-ale",
+  "startDate": "2026-12-02T20:00:00",
+  "endDate": "2026-12-02",
+  "doorTime": "19:00:00",
+  "location": {
+   "@type": "Place",
+   "name": "Racket",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "431 W 16th Street",
+    "addressLocality": "New York",
+    "postalCode": "10011",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "40.7431",
+    "longitude": "-74.0057"
+   }
+  },
+  "performer": [
+   1,
+   {
+    "@type": "MusicGroup",
+    "name": "Sasha Alex Sloan",
+    "url": "https://www.jambase.com/band/sasha-alex-sloan"
+   }
+  ],
+  "offers": [
+   4,
+   {
+    "@type": "Offer",
+    "url": "https://gametime.hnyj8s.net/c/252938/3217986/10874?prodsku=6",
+    "category": "secondary",
+    "price": "",
+    "priceCurrency": "",
+    "validFrom": "2026-10-28T14:40:21"
+   }
+  ],
+  "isAccessibleForFree": false
+ },
+ "jsonld_events": 40,
+ "jsonld_sample": [
+  {
+   "name": "Sasha Alex Sloan - New York - Racket - Dec 2, 2026",
+   "startDate": "2026-12-02T20:00:00",
+   "doorTime": "19:00:00",
+   "venue": "Racket",
+   "has_address": true,
+   "performers": 1,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "doorTime",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "isAccessibleForFree",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "LCD Soundsystem - Brooklyn - Brooklyn Steel - Dec 2, 2026",
+   "startDate": "2026-12-02T20:00:00",
+   "doorTime": "19:00:00",
+   "venue": "Brooklyn Steel",
+   "has_address": true,
+   "performers": 1,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "doorTime",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "isAccessibleForFree",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Oz Noy - New York - The Bitter End - Dec 2, 2026",
+   "startDate": "2026-12-02T19:30:00",
+   "doorTime": null,
+   "venue": "The Bitter End",
+   "has_address": true,
+   "performers": 2,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "isAccessibleForFree",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "application/json",
+  "wp-json",
+  "eventbrite",
+  "dice.fm",
+  "ticketmaster",
+  "algolia",
+  "ld+json"
+ ],
+ "script_hosts": [
+  "cdnjs.cloudflare.com",
+  "www.jambase.com",
+  "www.statcounter.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 348,
+  "eventish": 95,
+  "eventish_sample": [
+   "https://www.jambase.com/concerts/finder",
+   "https://www.jambase.com/concerts/us/new-york",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-albany-ny-area",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-binghamton-area",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-buffalo-area",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-elmira-area",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-new-york-city-area",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-rochester-area",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-syracuse-area",
+   "https://www.jambase.com/concerts/us/new-york/concerts-in-utica-area",
+   "https://www.jambase.com/concerts/us/new-york/genres/bluegrass-concerts",
+   "https://www.jambase.com/concerts/us/new-york/genres/blues-concerts"
+  ],
+  "ical": [
+   "https://www.jambase.com/concerts/us/new-york/genres/classical-concerts"
+  ],
+  "pagination": [
+   "https://www.jambase.com/concerts/us/new-york/page/2"
+  ]
+ },
+ "text_len": 7328,
+ "dec_dates_in_text": 20,
+ "skeleton": [
+  {
+   "div[class=jb-floating-panel jb-floating-panel-concerts-results-loop]": [
+    {
+     "div[class=jb-floating-panel-body py-0]": [
+      {
+       "section[class=concert-results-loop]": [
+        {
+         "ul[class=list-posts show-list-concerts list-concerts condensed]": [
+          {
+           "li[class=divider concerts-list-date concerts-list-date-sticky id=date-20261202]": [
+            {
+             "div[class=divider-title h3 default-size]": [
+              {
+               "small[class=day-of-week micro-header]": [
+                "'Wed'"
+               ]
+              },
+              {
+               "span[class=date]": [
+                "'Dec 2, 2026'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17184665 data-date=20261202 data-event-id=17184665]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/sasha-alex-sloan-racket-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/sasha-alex-sloan-racket-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17141125 data-date=20261202 data-event-id=17141125]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/lcd-soundsystem-brooklyn-steel-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/lcd-soundsystem-brooklyn-steel-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17100879 data-date=20261202 data-event-id=17100879]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/oz-noy-the-bitter-end-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/oz-noy-the-bitter-end-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17100891 data-date=20261202 data-event-id=17100891]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/oz-noy-the-bitter-end-20261202-2]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/oz-noy-the-bitter-end-20261202-2]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-16566532 data-date=20261202 data-event-id=16566532]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/turnover-brooklyn-paramount-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/turnover-brooklyn-paramount-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17299392 data-date=20261202 data-event-id=17299392]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/turnover-irving-plaza-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/turnover-irving-plaza-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-16391349 data-date=20261202 data-event-id=16391349]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/au-ra-babys-all-right-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/au-ra-babys-all-right-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17217692 data-date=20261202 data-event-id=17217692]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/the-nu-viles-babys-all-right-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/the-nu-viles-babys-all-right-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-16573291 data-date=20261202 data-event-id=16573291]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/dexter-and-the-moonrocks-town-ballroom-20]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/dexter-and-the-moonrocks-town-ballroom-20]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17437475 data-date=20261202 data-event-id=17437475]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/julien-baker-music-hall-of-williamsburg-2]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/julien-baker-music-hall-of-williamsburg-2]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-16071717 data-date=20261202 data-event-id=16071717]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/temples-warsaw-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/temples-warsaw-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-16914089 data-date=20261202 data-event-id=16914089]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/static-dress-bowery-ballroom-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/static-dress-bowery-ballroom-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17089690 data-date=20261202 data-event-id=17089690]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/lea-salonga-54-below-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/lea-salonga-54-below-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17372641 data-date=20261202 data-event-id=17372641]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/bnyx-silo-brooklyn-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/bnyx-silo-brooklyn-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-16778454 data-date=20261202 data-event-id=16778454]": [
+            {
+             "div[class=col-image]": [
+              {
+               "div[class=thumbnail-wrap]": [
+                "a[class=thumbnail href=https://www.jambase.com/show/the-hold-steady-brooklyn-bowl-20261202]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-content-tools]": [
+              {
+               "div[class=col-content]": [
+                "div[class=post-title-wrap]"
+               ]
+              },
+              {
+               "div[class=col-tools]": [
+                "a[class=link-show btn btn-block btn-sm btn-primary href=https://www.jambase.com/show/the-hold-steady-brooklyn-bowl-20261202]",
+                "button[class=btn btn-sm btn-calendar btn-block my-jb-no-user btn-my-jb]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=jbshow event-show jbevent clearfix id=post-17320304 data-date=20261202 data-event-id=17320304]": [
+            {
+             "div[class=col-image]": [
+              "div[class=thumbnail-wrap]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:18+00:00"
+}

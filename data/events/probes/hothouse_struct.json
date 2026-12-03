@@ -1,0 +1,298 @@
+{
+ "url": "https://www.hothousejazz.com/calendar",
+ "final_url": "https://www.hothousejazz.com/calendar",
+ "status": 200,
+ "content_type": "text/html; charset=UTF-8",
+ "bytes": 272603,
+ "blocked": null,
+ "title": "Hot House Jazz Guide, New York's Most Current Jazz Events",
+ "jsonld_types": {},
+ "jsonld_events": 0,
+ "jsonld_sample": [],
+ "markers": [],
+ "script_hosts": [
+  "ajax.googleapis.com",
+  "cdn.jsdelivr.net",
+  "cdnjs.cloudflare.com",
+  "code.jquery.com",
+  "owlcarousel2.github.io",
+  "s3.amazonaws.com",
+  "unpkg.com",
+  "www.google.com",
+  "www.googletagmanager.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 30,
+  "eventish": 0,
+  "eventish_sample": [],
+  "ical": [],
+  "pagination": []
+ },
+ "text_len": 42336,
+ "dec_dates_in_text": 0,
+ "skeleton": [
+  {
+   "div[class=site-nav]": [
+    {
+     "a[class=navbar-brand href=https://www.hothousejazz.com/home]": [
+      "img[class=img-fluid]"
+     ]
+    },
+    {
+     "nav[class=navbar navbar-expand-lg]": [
+      {
+       "button[class=navbar-toggler]": [
+        {
+         "span[class=navbar-toggler-icon]": [
+          "img"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=collapse navbar-collapse id=navbarSupportedContent]": [
+        {
+         "ul[class=navbar-nav]": [
+          {
+           "li[class=nav-item]": [
+            {
+             "a[class=nav-link href=https://www.hothousejazz.com/]": [
+              "'Home'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=nav-item dropdown]": [
+            {
+             "a[class=dropdown-toggle id=calendarDropdown href=#]": [
+              "'Calendar'"
+             ]
+            },
+            {
+             "div[class=dropdown-menu]": [
+              {
+               "a[class=dropdown-item href=https://www.hothousejazz.com/calendar]": [
+                "'Calendar'"
+               ]
+              },
+              {
+               "a[class=dropdown-item href=https://www.hothousejazz.com/venue]": [
+                "'Venues'"
+               ]
+              },
+              {
+               "a[class=dropdown-item href=https://www.hothousejazz.com/festivals]": [
+                "'Festivals'"
+               ]
+              },
+              {
+               "a[class=dropdown-item href=https://www.hothousejazz.com/calendar]": [
+                "'Free Concerts'"
+               ]
+              },
+              {
+               "a[class=dropdown-item href=https://mags.hothousejazzmagazine.com/af033db61d.html]": [
+                "'Listings Summary'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=nav-item]": [
+            {
+             "a[class=nav-link href=https://hothousejazz.beehiiv.com/]": [
+              "'Newsletter'"
+             ]
+            }
+           ]
+          },
+          "'<li class=\"nav-item dropdown\">\n\t\t\t\t\t\t\t<a'",
+          {
+           "li[class=nav-item]": [
+            {
+             "a[class=nav-link href=https://hothousejazz.net/]": [
+              "'Videos & Podcasts'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=nav-item]": [
+            {
+             "a[class=nav-link href=#]": [
+              "'HHJ Store'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=nav-item]": [
+            {
+             "a[class=nav-link href=https://www.hothousejazz.com/contact_us]": [
+              "'Contact Us'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=nav-item nav-user-login]": [
+            {
+             "a[class=nav-link href=https://simplecirc.com/subscriber_login/hot-house-jazz-guide]": [
+              "img[class=mb-hide]",
+              "img[class=desk-hide]",
+              "'Login'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=nav-item]": [
+            {
+             "a[class=nav-link nav-submit-event href=https://www.hothousejazz.com/submit_event]": [
+              "'Submit Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=nav-item ml-xl-2 ml-lg-0]": [
+            {
+             "a[class=nav-link nav-submit-event href=https://www.hothousejazz.com/submit_festival]": [
+              "'Submit Festivals'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ul[class=navbar-nav]": [
+    {
+     "li[class=nav-item]": [
+      {
+       "a[class=nav-link href=https://www.hothousejazz.com/]": [
+        "'Home'"
+       ]
+      }
+     ]
+    },
+    {
+     "li[class=nav-item dropdown]": [
+      {
+       "a[class=dropdown-toggle id=calendarDropdown href=#]": [
+        "'Calendar'"
+       ]
+      },
+      {
+       "div[class=dropdown-menu]": [
+        {
+         "a[class=dropdown-item href=https://www.hothousejazz.com/calendar]": [
+          "'Calendar'"
+         ]
+        },
+        {
+         "a[class=dropdown-item href=https://www.hothousejazz.com/venue]": [
+          "'Venues'"
+         ]
+        },
+        {
+         "a[class=dropdown-item href=https://www.hothousejazz.com/festivals]": [
+          "'Festivals'"
+         ]
+        },
+        {
+         "a[class=dropdown-item href=https://www.hothousejazz.com/calendar]": [
+          "'Free Concerts'"
+         ]
+        },
+        {
+         "a[class=dropdown-item href=https://mags.hothousejazzmagazine.com/af033db61d.html]": [
+          "'Listings Summary'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "li[class=nav-item]": [
+      {
+       "a[class=nav-link href=https://hothousejazz.beehiiv.com/]": [
+        "'Newsletter'"
+       ]
+      }
+     ]
+    },
+    "'<li class=\"nav-item dropdown\">\n\t\t\t\t\t\t\t<a'",
+    {
+     "li[class=nav-item]": [
+      {
+       "a[class=nav-link href=https://hothousejazz.net/]": [
+        "'Videos & Podcasts'"
+       ]
+      }
+     ]
+    },
+    {
+     "li[class=nav-item]": [
+      {
+       "a[class=nav-link href=#]": [
+        "'HHJ Store'"
+       ]
+      }
+     ]
+    },
+    {
+     "li[class=nav-item]": [
+      {
+       "a[class=nav-link href=https://www.hothousejazz.com/contact_us]": [
+        "'Contact Us'"
+       ]
+      }
+     ]
+    },
+    {
+     "li[class=nav-item nav-user-login]": [
+      {
+       "a[class=nav-link href=https://simplecirc.com/subscriber_login/hot-house-jazz-guide]": [
+        "img[class=mb-hide]",
+        "img[class=desk-hide]",
+        "'Login'"
+       ]
+      }
+     ]
+    },
+    {
+     "li[class=nav-item]": [
+      {
+       "a[class=nav-link nav-submit-event href=https://www.hothousejazz.com/submit_event]": [
+        "'Submit Events'"
+       ]
+      }
+     ]
+    },
+    {
+     "li[class=nav-item ml-xl-2 ml-lg-0]": [
+      {
+       "a[class=nav-link nav-submit-event href=https://www.hothousejazz.com/submit_festival]": [
+        "'Submit Festivals'"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:22+00:00"
+}

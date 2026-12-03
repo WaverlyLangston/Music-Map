@@ -1,0 +1,142 @@
+{
+ "url": "https://allevents.in/new%20york/music",
+ "final_url": "https://allevents.in/new%20york/music",
+ "status": 200,
+ "content_type": "text/html; charset=UTF-8",
+ "bytes": 464137,
+ "blocked": null,
+ "title": "Music Events in New York | Concerts & Live Music | NYC events",
+ "jsonld_types": {
+  "FAQPage": 1,
+  "Event": 15,
+  "BreadcrumbList": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Phish at Madison Square Garden",
+  "image": "https://cdn-ip.allevents.in/s/rs:fill:500:250/g:sm/sh:100/aH",
+  "startDate": "2026-12-30",
+  "endDate": "2027-01-02",
+  "url": "https://allevents.in/new-york/phish-at-madison-square-garden",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+   "@type": "Place",
+   "name": "Madison Square Garden",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "4 Pennsylvania Plaza, New York, NY 10001",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "40.750504",
+    "longitude": "-73.993439"
+   }
+  },
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "offers": [
+   0
+  ]
+ },
+ "jsonld_events": 15,
+ "jsonld_sample": [
+  {
+   "name": "Phish at Madison Square Garden",
+   "startDate": "2026-12-30",
+   "doorTime": null,
+   "venue": "Madison Square Garden",
+   "has_address": true,
+   "performers": 0,
+   "has_offers": false,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Six the Musical at Lena Horne Theatre",
+   "startDate": "2026-12-02",
+   "doorTime": null,
+   "venue": "Lena Horne Theatre",
+   "has_address": true,
+   "performers": 0,
+   "has_offers": false,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Metropolitan Opera: Jenufa",
+   "startDate": "2026-12-03",
+   "doorTime": null,
+   "venue": "Metropolitan Opera at Lincoln Center",
+   "has_address": true,
+   "performers": 0,
+   "has_offers": false,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ld+json"
+ ],
+ "script_hosts": [
+  "www.googletagmanager.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 190,
+  "eventish": 1,
+  "eventish_sample": [
+   "https://allevents.in/events/car-shows-in-usa"
+  ],
+  "ical": [
+   "https://allevents.in/cranbury/the-tale-of-krakat\u016bk-a-nutcracker-christmas-musical/80002329664519?aff=u1gjbz",
+   "https://allevents.in/new-york/six-the-musical-at-lena-horne-theatre/2400027758538057",
+   "https://allevents.in/new-york/six-the-musical-at-lena-horne-theatre/2400027758538057?ref=faq",
+   "https://allevents.in/new-york/six-the-musical-at-lena-horne-theatre/2400027758538057?ref=faq",
+   "https://allevents.in/new-york/classical-concert"
+  ],
+  "pagination": []
+ },
+ "text_len": 16083,
+ "dec_dates_in_text": 7,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:27+00:00"
+}

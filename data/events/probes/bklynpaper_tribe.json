@@ -1,0 +1,53 @@
+{
+ "url": "https://events.brooklynpaper.com/wp-json/tribe/events/v1/events?per_page=3&start_date=2026-12-05",
+ "final_url": "https://events.brooklynpaper.com/wp-json/tribe/events/v1/events?per_page=3&start_date=2026-12-05",
+ "status": 200,
+ "content_type": "application/json; charset=UTF-8",
+ "bytes": 93684,
+ "blocked": null,
+ "json_shape": {
+  "events": [
+   16,
+   {
+    "id": 857143,
+    "global_id": "events.brooklynpaper.com?id=857143",
+    "global_id_lineage": [
+     1,
+     "str"
+    ],
+    "author": "43",
+    "status": "publish",
+    "date": "2026-06-15 04:01:49",
+    "date_utc": "2026-06-15 08:01:49",
+    "modified": "2026-06-15 04:01:49",
+    "modified_utc": "2026-06-15 08:01:49",
+    "url": "https://events.brooklynpaper.com/event/bonobo-live-in-concer",
+    "rest_url": "https://events.brooklynpaper.com/wp-json/tribe/events/v1/eve",
+    "title": "Bonobo Live In Concert",
+    "description": "<p>Bonobo is performing live in Brooklyn on Saturday, Decemb",
+    "excerpt": "",
+    "slug": "bonobo-live-in-concert",
+    "image": {
+     "url": "str",
+     "id": "int",
+     "extension": "str",
+     "width": "int",
+     "height": "int",
+     "filesize": "int",
+     "sizes": "dict"
+    },
+    "all_day": true,
+    "start_date": "2026-12-05 00:00:00",
+    "end_date": "2026-12-05 23:59:59",
+    "timezone": "America/New_York",
+    "timezone_abbr": "EST",
+    "cost": "",
+    "website": "https://eventschaser.com/tickets/Bonobo-Brooklyn-Paramount-B",
+    "show_map": true,
+    "show_map_link": true
+   }
+  ]
+ },
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:23+00:00"
+}

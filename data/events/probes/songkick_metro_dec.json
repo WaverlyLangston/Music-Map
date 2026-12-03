@@ -1,0 +1,191 @@
+{
+ "url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F01%2F2026&filters%5BmaxDate%5D=12%2F31%2F2026",
+ "final_url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F01%2F2026&filters%5BmaxDate%5D=12%2F31%2F2026",
+ "status": 200,
+ "content_type": "text/html; charset=utf-8",
+ "bytes": 286187,
+ "blocked": null,
+ "title": "New York (NYC) Concerts, Festivals, Tickets & Tour Dates 2026 & 2027 \u2013 Songkick",
+ "jsonld_types": {
+  "MusicEvent": 50,
+  "City": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "LCD Soundsystem @ Brooklyn Steel",
+  "url": "https://www.songkick.com/concerts/43442735-lcd-soundsystem-a",
+  "image": "https://images.sk-static.com/images/media/profile_images/art",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Brooklyn",
+    "addressCountry": "US",
+    "addressRegion": "NY",
+    "streetAddress": "319 Frost Street",
+    "postalCode": "11222"
+   },
+   "name": "Brooklyn Steel",
+   "sameAs": "https://www.bowerypresents.com/venues/brooklyn-steel",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.71936,
+    "longitude": -73.93878
+   }
+  },
+  "eventStatus": "https://schema.org/EventScheduled",
+  "startDate": "2026-12-02T19:00:00",
+  "endDate": "2026-12-02",
+  "performer": [
+   2,
+   {
+    "@type": "MusicGroup",
+    "name": "LCD Soundsystem",
+    "genre": [
+     3,
+     "str"
+    ],
+    "sameAs": "https://www.songkick.com/artists/241554-lcd-soundsystem?utm_"
+   }
+  ],
+  "description": "LCD Soundsystem at Brooklyn Steel at 2026-12-02T19:00:00-050",
+  "organizer": {
+   "@type": "Organization",
+   "name": "LCD Soundsystem",
+   "url": "https://www.songkick.com/concerts/43442735-lcd-soundsystem-a"
+  },
+  "offers": [
+   1,
+   {
+    "@type": "Offer",
+    "url": "http://www.songkick.com/concerts/43442735-lcd-soundsystem-at"
+   }
+  ]
+ },
+ "jsonld_events": 50,
+ "jsonld_sample": [
+  {
+   "name": "LCD Soundsystem @ Brooklyn Steel",
+   "startDate": "2026-12-02T19:00:00",
+   "doorTime": null,
+   "venue": "Brooklyn Steel",
+   "has_address": true,
+   "performers": 2,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Turnover @ Irving Plaza",
+   "startDate": "2026-12-02T18:30:00",
+   "doorTime": null,
+   "venue": "Irving Plaza",
+   "has_address": true,
+   "performers": 3,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Sasha Alex Sloan @ Racket NYC",
+   "startDate": "2026-12-02T20:00:00",
+   "doorTime": null,
+   "venue": "Racket NYC",
+   "has_address": true,
+   "performers": 2,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ticketmaster",
+  "ld+json"
+ ],
+ "script_hosts": [
+  "analytics.ahrefs.com",
+  "cdn.cookielaw.org",
+  "live.primis.tech",
+  "www.googletagmanager.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 481,
+  "eventish": 104,
+  "eventish_sample": [
+   "https://www.songkick.com/concerts/43081043-serafina-at-314-scholes-st",
+   "https://www.songkick.com/concerts/43198890-ania-magliano-at-bell-house",
+   "https://www.songkick.com/concerts/43237956-aura-at-babys-all-right",
+   "https://www.songkick.com/concerts/43291288-turnover-at-irving-plaza",
+   "https://www.songkick.com/concerts/43322209-nate-smith-at-le-poisson-rouge",
+   "https://www.songkick.com/concerts/43333712-hold-steady-at-brooklyn-bowl",
+   "https://www.songkick.com/concerts/43341824-jeremy-jordan-at-broadway-theatre",
+   "https://www.songkick.com/concerts/43349560-joe-lovano-nonet-at-birdland",
+   "https://www.songkick.com/concerts/43349566-joe-lovano-nonet-at-birdland",
+   "https://www.songkick.com/concerts/43349581-david-ostwalds-louis-armstrong-eternity-band-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43349598-frank-vignola-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43355010-karim-sulayman-tenor-at-zankel-hall-carnegie-hall"
+  ],
+  "ical": [
+   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc/genre/classical?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026"
+  ],
+  "pagination": [
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=2#metro-area-calendar",
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=3#metro-area-calendar",
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=4#metro-area-calendar",
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=5#metro-area-calendar",
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=6#metro-area-calendar"
+  ]
+ },
+ "text_len": 8449,
+ "dec_dates_in_text": 0,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:20:16+00:00"
+}
