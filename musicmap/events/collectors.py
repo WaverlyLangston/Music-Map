@@ -325,8 +325,11 @@ def clubfreetime(ctx: EvCtx):
             continue
         for n in ld.events_in(p.body):
             ev, perfs, venue = ld.to_ev(n, u)
-            m = re.search(r"/event/(\d+)", ev["source_url"] or "")
-            ev["source_event_id"] = m.group(1) if m else ev["source_url"]
+            m = re.search(r"/event/(\d+)", ev.get("ticket_url") or "") or re.search(r"/event/(\d+)", ev["source_url"] or "")
+            ev["source_event_id"] = m.group(1) if m else f"{ev.get('title')}|{n.get('startDate')}"
+            if m:
+                ev["source_url"] = ev["ticket_url"]
+                ev["ticket_url"] = None
             ev["extras"]["start_raw"] = n.get("startDate")
             ev["extras"]["list"] = slug
             ev["free"] = True
@@ -424,8 +427,24 @@ def nycjazzrecord(ctx: EvCtx):
     r = f.s.get(cal, timeout=120)
     if r.status_code != 200:
         raise Blocked(f"http_{r.status_code} at {cal}") if r.status_code in (401, 403, 429) else RuntimeError(f"{cal} -> {r.status_code}")
-    pages = [pg.extract_text() or "" for pg in PdfReader(BytesIO(r.content)).pages]
+    reader = PdfReader(BytesIO(r.content))
+    pages = [pg.extract_text() or "" for pg in reader.pages]
+    try:  # layout mode keeps the gap between the act and venue columns (several spaces)
+        layout = [pg.extract_text(extraction_mode="layout") or "" for pg in reader.pages]
+    except Exception:  # noqa: BLE001
+        layout = []
+    gaps = {}
+    for t in layout:
+        for l in t.split("\n"):
+            parts = [x.strip() for x in re.split(r"\s{3,}", l.strip()) if x.strip()]
+            if len(parts) >= 2:
+                gaps.setdefault(re.sub(r"\s+", " ", " ".join(parts)).lstrip("•ê● "), parts)
     venues = set()
+    import glob
+    import pandas as pd
+    for f in glob.glob(str(schema.config.DATA / "collect" / "observations" / "nycjazzrecord*.parquet")) + \
+            glob.glob(str(schema.config.DATA / "collect" / "observations" / "bigapplejazz*.parquet")):
+        venues |= {n for n in pd.read_parquet(f, columns=["name"])["name"].dropna() if 3 <= len(n) <= 60}
     if dirp:
         f._throttle(dirp)
         r2 = f.s.get(dirp, timeout=120)
@@ -463,9 +482,18 @@ def nycjazzrecord(ctx: EvCtx):
             if not tm:
                 continue
             body = buf[:tm.start()].strip()
-            venue = next((v for v in vlist if body.endswith(v)), None)
+            venue = next((v for v in vlist if body.lower().endswith(v.lower()) and len(body) > len(v) + 2), None)
+            lay = gaps.get(re.sub(r"\s+", " ", buf).lstrip("•ê● ")) or gaps.get(re.sub(r"\s+", " ", l2).lstrip("•ê● "))
             if venue:
                 who = body[: -len(venue)].strip(" ;,")
+                venue = body[-len(venue):]
+            elif lay and len(lay) >= 2:
+                cols = [c for c in lay if not re.fullmatch(TIME + r"(?:\s*(\$[\d\-–]+\+?|free))?", c, re.I)]
+                vcol = re.sub(TIME + r".*$", "", cols[-1], flags=re.I).strip() if cols else ""
+                if vcol and body.endswith(vcol) and len(cols) >= 2:
+                    venue, who = vcol, body[: -len(vcol)].strip(" ;,")
+                else:
+                    who, venue = body, None
             else:
                 parts = re.split(r"\s{2,}|\t", body)
                 who, venue = (" ".join(parts[:-1]).strip(), parts[-1].strip()) if len(parts) > 1 else (body, None)

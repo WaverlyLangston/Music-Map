@@ -140,6 +140,8 @@ def parse_dt(v):
 
 
 def local_iso(v) -> str | None:
+    if isinstance(v, str) and re.fullmatch(r"\s*\d{4}-\d{2}-\d{2}\s*", v):
+        return None  # date only: no clock time given
     d = parse_dt(v)
     if d is None:
         return None
@@ -415,7 +417,7 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     """
     assert source_type in SOURCE_TYPES, source_type
     start = local_iso(ev.get("start"))
-    d = ev.get("date") or (start[:10] if start else None)
+    d = ev.get("date") or (start[:10] if start else (date_only(ev.get("start")) if ev.get("start") else None))
     d = date_only(d) if d else None
     ok = in_window(d)
     if ok is False:
