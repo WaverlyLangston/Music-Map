@@ -1,0 +1,330 @@
+"""Map fit: is this an event Waverly wants on the map? Evidence from every linked observation, combined.
+
+Features are counted per event; a logistic score with hand-set starting weights is refit on Claude's in-session
+judgements (`review/fit_labels.csv`) by `calibrate.py`, which also sets the class thresholds.
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+
+from musicmap.eventdisplay import signals as S
+from musicmap.eventdisplay.common import MUSIC_ONLY, REVIEW
+
+POS_TEXT = {"live_band", "ensemble", "instrument", "genre_word", "music_open_mic"}
+NEG_CAT = {"comedy": "comedy", "karaoke": "karaoke", "broadway_musical": "musical", "theatre_play": "theatre",
+           "dueling_pianos": "dueling pianos", "trivia": "trivia", "class_workshop": "class/workshop",
+           "talk_screening": "talk/screening", "exhibition_tour": "exhibition/tour", "market": "market",
+           "social_networking": "social/networking", "fitness": "fitness", "revue_strip": "other",
+           "cruise_party": "other", "dj_generic": "DJ non-vinyl"}
+EXCL_CAT = {"comedy": "comedy", "karaoke": "karaoke", "theatre": "theatre", "trivia": "trivia",
+            "dueling_pianos": "dueling pianos", "drag": "other"}
+PLATFORM_RX = re.compile(r"(songkick\.com/artists|dice\.fm/artist|bandcamp\.com|spotify\.com|ohmyrockness\.com/bands|"
+                         r"donyc\.com/artists|jambase\.com/band|pid:(songkick|dice|jambase))", re.I)
+BOILER_RX = re.compile(r"(tickets, set times, lineup and more nyc shows on donyc\.?|set times, lineup and venue info,? "
+                       r"(plus more nyc shows )?on donyc\.?|tickets, daily lineups, set times and venue info on donyc\.?|"
+                       r"free — set times, lineup and venue info on donyc\.?)", re.I)
+VSTATS: dict = {}   # venue key -> (events with music-only source or linked performers, events); set by build
+VENUE_NEG = re.compile(r"\b(comedy|laugh|karaoke|improv|stand ?up|gotham comedy|caroline'?s|broadway theat\w*)\b", re.I)
+MUSIC_CAT_RX = re.compile(r"\b(music(event)?|concert|live music|jazz|nightlife/music|performances?/music)\b", re.I)
+
+DJ_WORD = re.compile(r"(\bdjs?\b|\bb2b\b|all night( long)?|open[- ]to[- ]close|open decks|\(dj set\)|\bdj set\b|"
+                     r"club set|residents?\b|selectors?\b|\bextended set)", re.I)
+LIVE_TAG = re.compile(r"(\(live\)|\[live\]|\blive\)|\blive (set|pa|band|music|performance|jazz|show)|full band|"
+                      r"\bin concert\b|\bconcert\b|\brecital\b|\bunplugged\b|\bacoustic\b|\btrio\b|\bquartet\b|"
+                      r"\bquintet\b|\borchestra\b|\bbig band\b|\bensemble\b|\bchoir\b|\bsings?\b|\bplays?\b|"
+                      r"\bperforms?\b|\bbands?\b|\bjam\b|\brecord release\b|\balbum release\b)", re.I)
+ELEC_GENRE = re.compile(r"\b(techno|house|trance|disco|club|reggaeton|dembow|afro ?house|edm|bass|electro|dancehall|"
+                        r"perreo|top 40|open format|hip-hop|ghetto tech|breakbeat|garage|drum ?(&|and) ?bass|dubstep|"
+                        r"amapiano|electronic)\b", re.I)
+PARTY_WORD = re.compile(r"\b(party|parrty|parties|nye|new year'?s( eve)?|rooftop|brunch|bash|takeover|nightclub|"
+                        r"open bar|ball drop|celebration|gala|soir[ée]e|fridays|saturdays|ladies night|"
+                        r"bottomless|happy hour|mixer|social|ball)\b", re.I)
+BROADWAY_VENUE = re.compile(r"\b(gershwin|st\.? james|majestic|ambassador|minskoff|lyceum|imperial|winter garden|"
+                            r"lunt-fontanne|richard rodgers|shubert|booth|broadhurst|nederlander|neil simon|"
+                            r"august wilson|al hirschfeld|hudson theat|new amsterdam|marquis|belasco|barrymore|longacre|"
+                            r"music box|golden theat|jacobs theat|schoenfeld|walter kerr|eugene o'?neill|lena horne|"
+                            r"circle in the square|stephen sondheim|studio 54|helen hayes|samuel j\.? friedman|"
+                            r"vivian beaumont|mitzi|lincoln center theat|theater center|actors temple|new world stages|"
+                            r"todd haimes|hayes theat|cherry lane|lee strasberg|playwrights horizons|signature theat|"
+                            r"atlantic theat|roundabout|second stage|daryl roth|westside theat|soho playhouse|"
+                            r"orpheum theat|stage 42|theatre row|the public theat|new victory)\b", re.I)
+NON_NYC_CITY = re.compile(r"\b(berlin|london|paris|moncalieri|torino|turin|milan|marseille|barcelona|madrid|amsterdam|"
+                          r"montclair|newark|jersey city|hoboken|asbury park|atlantic city|red bank|morristown|"
+                          r"westbury|uniondale|huntington|amagansett|pawling|port chester|yonkers|white plains|"
+                          r"new haven|philadelphia|boston|wantagh|patchogue|bethel|tarrytown|peekskill|nyack|"
+                          r"mount kisco|ridgefield|stamford|norwalk|englewood|hackensack|princeton|"
+                          r"long beach|glen cove|garden city|mineola|hempstead|freeport|sayville|bay shore|"
+                          r"woodstock|kingston|poughkeepsie|beacon|saugerties|hudson|catskill|bridgeport|hartford|"
+                          r"washington|baltimore|toronto|montreal|miami|los angeles|chicago|mexico city)\b", re.I)
+NYC_CITY = re.compile(r"^(new york( city)?|nyc|ny|manhattan|brooklyn|queens|bronx|the bronx|staten island|"
+                      r"long island city|astoria|flushing|jamaica|ridgewood|bushwick|williamsburg|harlem|"
+                      r"forest hills|jackson heights|sunnyside|woodside|elmhurst|corona|bayside|rockaway( park)?|"
+                      r"far rockaway|greenpoint|park slope|red hook|dumbo|gowanus|crown heights|bed-?stuy|"
+                      r"maspeth|glendale|middle village|college point|whitestone|kew gardens|rego park|"
+                      r"howard beach|ozone park|richmond hill|st\.? george|new york, ny)$", re.I)
+NYC_BOX = (40.49, 40.92, -74.27, -73.69)
+
+
+def _nyc_name(c: str) -> bool:
+    from rapidfuzz import fuzz
+    c = c.strip().lower()
+    if NYC_CITY.match(c):
+        return True
+    return any(fuzz.ratio(c, x) >= 85 for x in ("brooklyn", "manhattan", "queens", "new york", "bronx",
+                                                  "staten island", "long island city", "ridgewood", "astoria"))
+
+
+def out_of_area(g) -> str | None:
+    """Evidence the event is outside the five boroughs (cities, coordinates, DoNYC's 'at X in City, Day' line)."""
+    if not len(g):
+        return None
+    for r in g.itertuples():
+        ex = r.description_excerpt if isinstance(r.description_excerpt, str) else ""
+        if r.source != "donyc" or not ex:
+            continue
+        hits = re.findall(r" in ([A-Za-z][A-Za-z .'-]{1,30}?), (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun|Dec|Jan)\b", ex)
+        if hits:
+            c = hits[-1].strip()
+            if " at " not in c and not _nyc_name(c):
+                return c
+    if "city" in g and g["city"].notna().any():
+        for c in g["city"].dropna():
+            c = str(c).strip()
+            if c and not _nyc_name(c) and NON_NYC_CITY.search(c):
+                return c
+    if "lat" in g:
+        for la, lo in zip(g["lat"], g["lon"]):
+            if la is None or lo is None or la != la or lo != lo or (abs(la) < 1 and abs(lo) < 1):
+                continue
+            if not (NYC_BOX[0] <= la <= NYC_BOX[1] and NYC_BOX[2] <= lo <= NYC_BOX[3]):
+                if abs(la - 40.7) > 0.35 or abs(lo + 73.95) > 0.45:
+                    return f"coordinates {la:.2f},{lo:.2f}"
+    return None
+
+
+# starting weights (log-odds); replaced by review/fit_model.json when present
+W0 = {"bias": -0.4, "music_src": 1.6, "donyc_music": 0.6, "perf_link": 0.7, "perf_any": 0.5, "ld_music": 0.6,
+      "cat_music": 0.5, "genre": 0.6, "pos_text": 0.45, "vinyl": 1.4, "composer": 1.2, "dj_generic": -1.2,
+      "dj_generic_alone": -1.6, "excl_comedy": -2.4, "excl_karaoke": -2.6, "excl_theatre": -1.5, "excl_trivia": -2.6,
+      "excl_dueling": -3.0, "excl_drag": -0.6, "neg_text": -0.9, "neg_strong": -1.6, "ld_comedy": -1.5,
+      "ld_theater": -0.8, "venue_neg": -1.0, "agg_only": -0.5, "grey": -0.3, "opera_classical": 0.9,
+      "ra_club": -0.4, "dj_word": -0.6, "live_tag": 0.9, "elec_genre": -0.4, "party_word": -0.6, "dj_presumed_alone": -2.2,
+      "broadway_venue": -2.0, "drag_any": -1.2, "music_src_live": 0.6, "venue_music": 1.0, "venue_known": -0.3,
+      "multi_act": 0.5}
+
+
+def model():
+    p = REVIEW / "fit_model.json"
+    if p.exists():
+        d = json.loads(p.read_text())
+        return d["weights"], d["thresholds"]
+    return W0, {"fit": 0.9, "likely_fit": 0.7, "borderline": 0.4, "unlikely_fit": 0.15}
+
+
+def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
+    sig = []
+    f = {k: 0.0 for k in W0 if k != "bias"}
+    srcs = set(g["source"]) if len(g) else set()
+    ms = (srcs & MUSIC_ONLY) - {"resident_advisor"}
+    if ms:
+        f["music_src"] = min(2, len(ms))
+        sig += [{"signal": "music-only source", "source": s, "direction": "+"} for s in sorted(ms)]
+    if "donyc" in srcs:
+        f["donyc_music"] = 1
+        sig.append({"signal": "DoNYC music section", "source": "donyc", "direction": "+"})
+    neg_counts: dict[str, int] = {}
+    pos = set()
+    vnames = [str(v) for v in g["venue_raw"].dropna().unique()] if len(g) else []
+    for r in g.itertuples():
+        blob = " ".join(x for x in (r.title, r.subtitle, r.genre_raw, r.tags_raw, r.category_raw,
+                                    r.description_excerpt) if isinstance(x, str))
+        blob = BOILER_RX.sub(" ", blob)
+        for v in vnames:
+            if len(v) >= 3:
+                blob = blob.replace(v, " ")
+        ss = set(S.fit_signals(blob))
+        fd = dfeat.get(r.obs_id)
+        if fd and isinstance(fd.get("signals"), str):
+            ss |= set(json.loads(fd["signals"]))
+        for s in ss & POS_TEXT:
+            pos.add(s)
+        for s in ss:
+            if s in NEG_CAT and s != "dj_generic":
+                neg_counts[s] = neg_counts.get(s, 0) + 1
+        if "vinyl_dj" in ss or r.dj_evidence == "vinyl":
+            f["vinyl"] = 1
+        if "composer_dj" in ss or r.dj_evidence == "composer":
+            f["composer"] = 1
+        if r.dj_evidence == "generic" or "dj_generic" in ss:
+            f["dj_generic"] = 1
+        if isinstance(r.category_raw, str) and MUSIC_CAT_RX.search(r.category_raw):
+            f["cat_music"] = 1
+        if isinstance(r.genre_raw, str) and r.genre_raw.strip():
+            f["genre"] = 1
+        if re.search(r"\b(opera|symphony|philharmonic|orchestra|choir|chorus|recital|quartet|messiah)\b", blob, re.I):
+            f["opera_classical"] = 1
+        try:
+            ex = json.loads(r.exclusion_signals) if isinstance(r.exclusion_signals, str) else []
+        except json.JSONDecodeError:
+            ex = []
+        for x in ex:
+            k = {"comedy": "excl_comedy", "karaoke": "excl_karaoke", "theatre": "excl_theatre",
+                 "trivia": "excl_trivia", "dueling_pianos": "excl_dueling", "drag": "excl_drag"}.get(x)
+            if k:
+                f[k] = 1
+                sig.append({"signal": f"exclusion:{x}", "source": r.source, "direction": "-"})
+        for s in ("grey",):
+            pass
+        if ss & {"drag", "dance_party", "nye_package", "worship", "dance_performance", "poetry"}:
+            f["grey"] = 1
+            for s in sorted(ss & {"drag", "dance_party", "nye_package", "worship", "dance_performance", "poetry"}):
+                sig.append({"signal": f"grey:{s}", "source": r.source, "direction": "0"})
+    f["pos_text"] = min(3, len(pos))
+    sig += [{"signal": f"text:{s}", "source": "titles/descriptions", "direction": "+"} for s in sorted(pos)]
+    if f["dj_generic"] and not (pos or f["vinyl"] or f["composer"] or f["music_src"] >= 1 and pos):
+        f["dj_generic_alone"] = 1
+    strong = {"comedy", "karaoke", "broadway_musical", "theatre_play", "dueling_pianos", "trivia", "revue_strip",
+              "fitness", "class_workshop", "market"}
+    for s, n in neg_counts.items():
+        if s in strong:
+            f["neg_strong"] += 1
+        else:
+            f["neg_text"] += 1
+        sig.append({"signal": f"text:{s}", "source": "titles/descriptions", "direction": "-"})
+    f["neg_strong"] = min(2, f["neg_strong"])
+    f["neg_text"] = min(2, f["neg_text"])
+    # performers
+    if len(pf):
+        f["perf_any"] = 1
+        lk = 0
+        for r in pf.itertuples():
+            ev = r.link_evidence
+            evs = list(ev) if ev is not None and not isinstance(ev, str) else []
+            if (isinstance(r.purl, str) and PLATFORM_RX.search(r.purl)) or any(PLATFORM_RX.search(x) for x in evs):
+                lk += 1
+        f["perf_link"] = min(3, lk)
+        if lk:
+            sig.append({"signal": f"{lk} performer(s) with music-platform link", "source": "performers",
+                        "direction": "+"})
+    # fetched page types
+    for u, tr, node, verdict, rr in matched:
+        if verdict != "same" or not node:
+            continue
+        t = node.get("type") or ""
+        if "MusicEvent" in t:
+            f["ld_music"] = 1
+        if "ComedyEvent" in t:
+            f["ld_comedy"] = 1
+        if "TheaterEvent" in t:
+            f["ld_theater"] = 1
+    if f["ld_music"]:
+        sig.append({"signal": "page @type MusicEvent", "source": "fetch", "direction": "+"})
+    if f["ld_comedy"] or f["ld_theater"]:
+        sig.append({"signal": "page @type Comedy/TheaterEvent", "source": "fetch", "direction": "-"})
+    vn = " ".join(x for x in g["venue_raw"].dropna()) if len(g) else ""
+    if VENUE_NEG.search(vn):
+        f["venue_neg"] = 1
+        sig.append({"signal": "venue name: comedy/karaoke/theatre", "source": "venue", "direction": "-"})
+    if srcs and srcs <= {"allevents", "eventbrite", "eventbrite_api", "amny_events", "brooklynpaper_events",
+                         "clubfreetime"} and not (pos or f["perf_link"] or f["cat_music"] or f["genre"]):
+        f["agg_only"] = 1
+        sig.append({"signal": "general aggregator only, little music evidence", "source": ",".join(sorted(srcs)),
+                    "direction": "-"})
+    titles = " ".join(x for x in g["title"].dropna()) if len(g) else ""
+    pnames = " ".join(x for x in pf["name_raw"].dropna()) if len(pf) else ""
+    blobs = " ".join(" ".join(x for x in (r.title, r.subtitle, r.description_excerpt) if isinstance(x, str))
+                     for r in g.itertuples()) if len(g) else ""
+    genres = " ".join(x for x in g["genre_raw"].dropna()) if len(g) else ""
+    if "resident_advisor" in srcs:
+        f["ra_club"] = 1
+        sig.append({"signal": "RA club listing", "source": "resident_advisor", "direction": "-"})
+    if DJ_WORD.search(titles) or DJ_WORD.search(pnames):
+        f["dj_word"] = 1
+        sig.append({"signal": "DJ / b2b / open decks in title or lineup", "source": "titles", "direction": "-"})
+    if LIVE_TAG.search(titles) or LIVE_TAG.search(blobs):
+        f["live_tag"] = 1
+        sig.append({"signal": "live / band / concert wording", "source": "titles/descriptions", "direction": "+"})
+    if ELEC_GENRE.search(genres) or ELEC_GENRE.search(titles):
+        f["elec_genre"] = 1
+    if PARTY_WORD.search(titles):
+        f["party_word"] = 1
+        sig.append({"signal": "party / NYE / brunch title", "source": "titles", "direction": "-"})
+    if BROADWAY_VENUE.search(vn):
+        f["broadway_venue"] = 1
+        sig.append({"signal": "theatre-district / play venue", "source": "venue", "direction": "-"})
+    if f["excl_drag"] or re.search(r"\bdrag\b", titles, re.I):
+        f["drag_any"] = 1
+    djish = f["ra_club"] or f["dj_word"] or f["dj_generic"] or (f["elec_genre"] and f["party_word"])
+    live = f["live_tag"] or f["vinyl"] or f["composer"] or "instrument" in pos or "ensemble" in pos
+    if djish and not live:
+        f["dj_presumed_alone"] = 1
+        sig.append({"signal": "DJ event without live music, vinyl or composer evidence", "source": "all",
+                    "direction": "-"})
+    if ms and f["live_tag"]:
+        f["music_src_live"] = 1
+    from musicmap.eventdisplay.text import clean_venue, key as _key
+    vs = [VSTATS.get(_key(clean_venue(v) or "")) for v in vnames]
+    vs = [x for x in vs if x and x[1] >= 3]
+    if vs:
+        k, n = max(vs, key=lambda x: x[1])
+        f["venue_known"] = 1
+        f["venue_music"] = round(k / n, 3)
+        if k / n >= 0.6:
+            sig.append({"signal": f"venue mostly hosts music listings ({k}/{n})", "source": "venue", "direction": "+"})
+    if len(pf) and pf["performer_key"].nunique() >= 2 and not f["dj_word"]:
+        f["multi_act"] = 1
+    return f, sig
+
+
+def category(f, sig) -> str | None:
+    order = [("excl_karaoke", "karaoke"), ("excl_dueling", "dueling pianos"), ("excl_comedy", "comedy"),
+             ("ld_comedy", "comedy"), ("excl_trivia", "trivia")]
+    for k, c in order:
+        if f.get(k):
+            return c
+    negs = [s["signal"].split(":", 1)[1] for s in sig if s["direction"] == "-" and s["signal"].startswith("text:")]
+    for s in ("broadway_musical", "theatre_play", "class_workshop", "talk_screening", "exhibition_tour", "market",
+              "social_networking", "fitness", "revue_strip", "cruise_party", "comedy", "karaoke", "trivia",
+              "dueling_pianos"):
+        if s in negs:
+            return NEG_CAT[s]
+    if f.get("excl_theatre") or f.get("ld_theater"):
+        return "theatre"
+    if f.get("dj_generic_alone") or f.get("dj_presumed_alone"):
+        return "DJ non-vinyl"
+    if f.get("drag_any"):
+        return "other"
+    return "other"
+
+
+def score_event(e, g, pf, matched, dfeat, rec) -> dict:
+    W, T = model()
+    f, sig = features(e, g, pf, matched, dfeat)
+    away = out_of_area(g)
+    if away:
+        sig.insert(0, {"signal": f"outside NYC ({away})", "source": "venue/location", "direction": "-"})
+        return {"fit_confidence": 0.01, "fit_class": "out", "fit_category": "outside NYC",
+                "fit_reasons": f"− outside NYC ({away})"[:200], "fit_signals": json.dumps(sig[:30]),
+                "method": "rule", "features": json.dumps(f)}
+    z = W.get("bias", 0) + sum(W.get(k, 0) * v for k, v in f.items())
+    p = 1 / (1 + math.exp(-z))
+    if p >= T["fit"]:
+        cls = "fit"
+    elif p >= T["likely_fit"]:
+        cls = "likely_fit"
+    elif p >= T["borderline"]:
+        cls = "borderline"
+    elif p >= T["unlikely_fit"]:
+        cls = "unlikely_fit"
+    else:
+        cls = "out"
+    cat = category(f, sig) if cls in ("unlikely_fit", "out", "borderline") else None
+    pos = [s["signal"] for s in sig if s["direction"] == "+"][:4]
+    neg = [s["signal"] for s in sig if s["direction"] in ("-", "0")][:4]
+    reasons = ("+ " + "; ".join(pos) if pos else "") + (" | − " + "; ".join(neg) if neg else "")
+    return {"fit_confidence": round(p, 3), "fit_class": cls, "fit_category": cat,
+            "fit_reasons": reasons.strip(" |")[:200] or "no music or exclusion evidence",
+            "fit_signals": json.dumps(sig[:30]), "method": "model" if (REVIEW / "fit_model.json").exists() else "rule",
+            "features": json.dumps(f)}

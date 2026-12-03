@@ -1,0 +1,983 @@
+"""Choose the best value of every display field for every event, score map fit, write the stage outputs.
+
+  python -m musicmap.eventdisplay.build
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+from collections import Counter, defaultdict
+
+import numpy as np
+import pandas as pd
+
+from musicmap.eventdedupe.norm import canon_url, unwrap
+from musicmap.eventdisplay import fit as FIT
+from musicmap.eventdisplay import linkinfo as LI
+from musicmap.eventdisplay import signals as S
+from musicmap.eventdisplay.common import AGGREGATORS, CURATED, OUT, REVIEW, SELLERS, WORK, con, trust
+from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar)
+
+FIELDS = ["name", "performers", "date", "start", "doors", "end", "venue_name", "room", "ticket_url", "info_url",
+          "price", "age_policy", "status"]
+DEFAULT_THR = {"name": 0.70, "performers": 0.70, "date": 0.90, "start": 0.95, "doors": 0.95, "end": 0.97,
+               "venue_name": 0.70, "room": 0.70, "ticket_url": 0.70, "info_url": 0.70, "price": 0.80,
+               "age_policy": 0.80, "status": 0.80, "performer_each": 0.60}
+# measured start-time reliability (docs/eventdedupe/date_reliability.md, start within 30 min of the selling page)
+TIME_REL = {"donyc": 0.96, "songkick": 0.95, "ohmyrockness": 0.92, "nycnoise": 0.96, "jambase": 0.97,
+            "nycjazzrecord": 0.88, "salsavida": 0.9, "brooklynpaper_events": 0.9, "clubfreetime": 0.9,
+            "allevents": 0.85, "amny_events": 0.88, "classicalvoice": 0.92}
+SK_PLACEHOLDER = {"03:30", "06:00", "09:00", "12:00"}
+NOT_PERF_RX = re.compile(r"(@|\btickets?\b|^\W*$|^(tba|tbd|special guests?|more|guests?|friends|live music|music|"
+                         r"jazz|blues|dj|djs|band|vinyl|open mic|jam session|jam|various artists|residents?|"
+                         r"live band|house band|surprise guest|headliner|support|opener|free|"
+                         r"all ages|21\+|18\+|doors|show|happy hour|brunch|party|nye|new year'?s eve)$)", re.I)
+
+
+def thresholds() -> dict:
+    p = REVIEW / "thresholds.json"
+    t = dict(DEFAULT_THR)
+    if p.exists():
+        t.update(json.loads(p.read_text()))
+    return t
+
+
+def conf_from(top: float, rival: float = 0.0, k: float = 1.6) -> float:
+    if top <= 0:
+        return 0.0
+    return (1 - math.exp(-k * top)) * (0.45 + 0.55 * top / (top + rival))
+
+
+def hm(ts) -> str | None:
+    if not isinstance(ts, str) or "T" not in ts:
+        return None
+    return ts[11:16]
+
+
+def hhmm_min(s: str) -> int:
+    return int(s[:2]) * 60 + int(s[3:5])
+
+
+# ------------------------------------------------------------------ load ------
+def load():
+    c = con()
+    obs = c.execute("""
+      select l.event_id, l.role, o.event_obs_id obs_id, o.source, o.source_type, o.title, o.subtitle, o.date,
+             o.start_local, o.doors_local, o.end_local, o.status_raw, o.price_min, o.price_max, o.free, o.price_text,
+             o.age_policy, o.ticket_url, o.source_url, o.genre_raw, o.tags_raw, o.category_raw, o.music_evidence,
+             o.dj_evidence, o.exclusion_signals, o.scope, o.borough, o.fetched_at, o.description_excerpt,
+             o.organizer_name, o.extras, v.name_raw venue_raw, v.room_raw, v.website venue_web, v.city, v.lat, v.lon
+      from lk l join o on o.event_obs_id = l.event_obs_id
+      left join (select event_obs_id, any_value(name_raw) name_raw, any_value(room_raw) room_raw,
+                        any_value(website) website, any_value(city) city, any_value(lat) lat,
+                        any_value(lon) lon from ov group by 1) v on v.event_obs_id = o.event_obs_id
+    """).df()
+    perf = c.execute("""
+      select k.event_obs_id obs_id, k.source, k.name_raw, k.performer_key, k.role, k.role_basis, k.link_basis,
+             k.name_variants, k.link_evidence, p.billing_order, p.name_basis, p.performer_url_on_source purl
+      from pk k left join op p on p.perf_obs_id = k.perf_obs_id""").df()
+    ev = c.execute("select * from ev").df()
+    vkeys = c.execute("select event_id, list(distinct value) ks from v_venue where field='venue_key' group by 1").df()
+    dcon = c.execute("select * from dc").df()
+    return ev, obs, perf, vkeys, dcon
+
+
+def first_source(srcs, g) -> str | None:
+    try:
+        lst = json.loads(srcs) if isinstance(srcs, str) and srcs.startswith("[") else \
+            [x for x in (srcs or "").split(",") if x]
+    except json.JSONDecodeError:
+        lst = []
+    if lst:
+        return lst[0]
+    return g["source"].iloc[0] if len(g) else None
+
+
+def checks_by_canon():
+    ck = LI.load_checks()
+    ck = ck.astype(object).where(pd.notna(ck), None)
+    return {r["canon"]: r for r in ck.to_dict("records")}
+
+
+# ------------------------------------------------------------------ fields ----
+def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, str]]):
+    """g = member observations of one event. Returns record dict."""
+    variants = defaultdict(lambda: {"srcs": set(), "obs": [], "spell": Counter()})
+    for r in g.itertuples():
+        ct = clean_title(r.title, venues)
+        if not ct:
+            continue
+        k = key(ct)
+        v = variants[k]
+        v["srcs"].add(r.source)
+        v["obs"].append(r.obs_id)
+        v["spell"][(ct, r.source)] += 1
+    for nm, src in ld_names:
+        ct = clean_title(nm, venues)
+        if ct:
+            v = variants[key(ct)]
+            v["srcs"].add(src)
+            v["obs"].append("fetch:" + src)
+            v["spell"][(ct, src)] += 1
+    if not variants:
+        return None
+    # near-exact merge (cleaned keys)
+    keys = sorted(variants, key=lambda k: -len(variants[k]["srcs"]))
+    groups: list[list[str]] = []
+    for k in keys:
+        for grp in groups:
+            if similar(k, grp[0]) >= 0.95 and abs(len(k) - len(grp[0])) <= max(4, 0.15 * len(grp[0])):
+                grp.append(k)
+                break
+        else:
+            groups.append([k])
+
+    def gsup(grp):
+        srcs = set().union(*(variants[k]["srcs"] for k in grp))
+        return sum(trust(s.replace("fetch:", "")) for s in srcs), srcs
+    scored = sorted(((gsup(grp), grp) for grp in groups), key=lambda x: -x[0][0])
+    (top, srcs), grp = scored[0]
+    rival = scored[1][0][0] if len(scored) > 1 else 0.0
+    # within-group containment rivals (one source has a longer title) are not rivals
+    spells = Counter()
+    for k in grp:
+        for (sp, src), n in variants[k]["spell"].items():
+            # prefer well-cased spellings from trusted sources
+            q = trust(src) + (0.3 if sp != sp.upper() else 0) + 0.05 * n
+            spells[sp] = max(spells[sp], q)
+    disp = max(spells, key=lambda s: (spells[s], -len(s)))
+    conf = conf_from(top, rival)
+    reason = f"{len(srcs)} source(s) agree" + (f"; rival title support {rival:.2f}" if rival else "")
+    if is_generic(disp, venues):
+        conf *= 0.45
+        reason += "; generic or venue-only title"
+    if len(disp) > 90:
+        conf *= 0.8
+        reason += "; long title"
+    obs_ids = [o for k in grp for o in variants[k]["obs"]]
+    return dict(value=disp, display_value=disp, confidence=round(conf, 3), sources=sorted(srcs), obs_ids=obs_ids,
+                method="fetch_confirmed" if any(o.startswith("fetch:") for o in obs_ids) and len(srcs) > 1 else "rule",
+                reason=reason, alternatives_n=len(groups) - 1, agreement=round(top / (top + rival), 3),
+                alternatives=[max(((sp, q) for k in g2 for (sp, _), q in variants[k]["spell"].items()),
+                                  key=lambda x: x[1])[0] for _, g2 in scored[1:4]])
+
+
+def valid_perf(name: str | None, venues: list[str]) -> bool:
+    if not isinstance(name, str) or len(name.strip()) < 2 or len(name) > 70:
+        return False
+    if NOT_PERF_RX.search(name.strip()):
+        return False
+    if re.fullmatch(r"[\d\s:./-]+", name):
+        return False
+    k = key(name)
+    return not any(k and k == key(v) for v in venues)
+
+
+def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], title: str | None,
+                      name_index: dict, thr_each: float):
+    srcs_listing = set(pf["source"]) if len(pf) else set()
+    keys = {}
+    for r in pf.itertuples():
+        if not valid_perf(r.name_raw, venues):
+            continue
+        d = keys.setdefault(r.performer_key, {"srcs": set(), "obs": set(), "names": Counter(), "link": False,
+                                               "ocr_only": True, "roles": Counter(), "order": [], "linked_src": set()})
+        d["srcs"].add(r.source)
+        d["obs"].add(r.obs_id)
+        well = r.name_raw if r.name_raw != r.name_raw.upper() or len(r.name_raw) <= 5 else fix_case(r.name_raw)
+        d["names"][well] += 1 + (1 if isinstance(r.purl, str) else 0)
+        if r.link_basis == "link" or isinstance(r.purl, str):
+            d["link"] = True
+            d["linked_src"].add(r.source)
+        if not (isinstance(r.name_basis, str) and r.name_basis.startswith("image_ocr")):
+            d["ocr_only"] = False
+        elif r.name_basis == "image_ocr_title_confirmed":
+            d["ocr_only"] = False
+        d["roles"][r.role] += 1
+        bo = r.billing_order if pd.notna(r.billing_order) else 50
+        d["order"].append((0 if r.role == "headliner" else 1, -trust(r.source), bo))
+    out = []
+    tkey = key(title or "")
+    for pkey, d in keys.items():
+        sup = sum(trust(s) for s in d["srcs"]) + (0.4 if d["link"] else 0)
+        conf = 1 - math.exp(-1.6 * sup)
+        why = [f"{len(d['srcs'])} source(s)"] + (["performer link"] if d["link"] else [])
+        nm = max(d["names"], key=lambda n: (d["names"][n], n != n.upper()))
+        in_title = bool(tkey) and key(nm) and key(nm) in tkey
+        if d["ocr_only"]:
+            if in_title or len(d["srcs"]) > 1:
+                conf = min(conf, 0.75)
+                why.append("flyer OCR corroborated")
+            else:
+                conf = 0.25
+                why.append("flyer OCR only")
+        others = srcs_listing - d["srcs"]
+        if len(d["srcs"]) == 1 and not d["link"] and len(others) >= 2 and not in_title:
+            conf *= 0.4
+            why.append("other listing sources omit it")
+        if in_title:
+            conf = min(0.99, conf + 0.1)
+            why.append("in title")
+        out.append(dict(key=pkey, name=nm, conf=round(conf, 3), obs=sorted(d["obs"]), srcs=sorted(d["srcs"]),
+                        order=min(d["order"]), why=", ".join(why)))
+    method = "rule"
+    if not out and title and not is_generic(title, venues):
+        # the title is the act's name: corroborated by a performer identity elsewhere in the dataset
+        k = key(title)
+        hit = name_index.get(k)
+        if hit:
+            conf = 0.82 if hit["link"] else 0.66
+            srcs = sorted(set(g["source"]))
+            out.append(dict(key=hit["key"], name=title, conf=conf, obs=sorted(g["obs_id"]), srcs=srcs,
+                            order=(0, 0, 0), why=f"title is a known act ({'linked' if hit['link'] else 'name'} "
+                                                 f"performer elsewhere)"))
+            method = "title_act"
+    if not out:
+        return None
+    out.sort(key=lambda x: x["order"])
+    shown = [p for p in out if p["conf"] >= thr_each]
+    head = out[0]
+    conf = head["conf"] if head in shown else head["conf"]
+    srcs = sorted(set(s for p in out for s in p["srcs"]))
+    agree = (sum(1 for p in out if len(p["srcs"]) > 1 or p["conf"] >= thr_each) / len(out))
+    return dict(value=json.dumps([{"name": p["name"], "performer_key": p["key"], "confidence": p["conf"]}
+                                  for p in out]),
+                display_value=" · ".join(p["name"] for p in shown) or None,
+                confidence=round(conf, 3), sources=srcs, obs_ids=sorted({o for p in out for o in p["obs"]}),
+                method=method, reason=f"headliner {head['name']}: {head['why']}"[:200],
+                alternatives_n=len(out) - len(shown), agreement=round(agree, 3), alternatives=[])
+
+
+def ld_for_event(urls: list[str], ck: dict, date: str | None, names: list[str], perfs: list[str]):
+    """Matched JSON-LD nodes from fetched pages: list of (url, tier, node, verdict, check)."""
+    res = []
+    for u in urls:
+        k = canon_url(u)
+        r = ck.get(k)
+        if r is None:
+            continue
+        node, verdict = LI.match_ld(LI.ld_list(r), date, names, perfs)
+        res.append((u, LI.tier(r.get("final_url") or u), node, verdict, r))
+    return res
+
+
+def choose_date(ev_row, g, matched, dconf_ids):
+    date = ev_row.date if isinstance(ev_row.date, str) else None
+    if not date:
+        return None, True, "no date candidate"
+    srcs = sorted(set(g["source"]))
+    disagree = [r.source for r in g.itertuples() if isinstance(r.date, str) and r.date != date]
+    sellers_ok = [m for m in matched if m[3] == "same" and m[1] == "seller"]
+    seller_bad = [m for m in matched if m[3] in ("same_name_other_date",) and m[1] == "seller"]
+    if ev_row.event_id in dconf_ids or ev_row.date_conflict:
+        conf, why, meth = 0.5, "date conflict between sources", "rule"
+        if sellers_ok:
+            conf, why, meth = 0.97, "date conflict resolved by the selling page", "fetch_confirmed"
+    elif disagree:
+        conf, why, meth = 0.5, f"sources disagree ({', '.join(disagree)})", "rule"
+    elif seller_bad and not sellers_ok:
+        conf, why, meth = 0.4, "selling page shows another date", "fetch_confirmed"
+    elif sellers_ok:
+        conf, why, meth = 0.995, "selling page confirms", "fetch_confirmed"
+    elif len(srcs) >= 2:
+        conf, why, meth = 0.99, f"{len(srcs)} sources agree, none disagree", "rule"
+    elif srcs and (srcs[0] in SELLERS or srcs[0] in CURATED or srcs[0] in AGGREGATORS):
+        conf, why, meth = 0.97, f"one reliable source ({srcs[0]}), no conflict", "rule"
+    else:
+        conf, why, meth = 0.8, "one source", "rule"
+    # recurring-series pages that only list the first occurrence are not confirmation
+    if any(isinstance(r.title, str) and re.search(r"\b(every|weekly|daily|through|thru|until)\b", r.title, re.I)
+           for r in g.itertuples()) and not sellers_ok and len(srcs) == 1:
+        conf = min(conf, 0.85)
+        why += "; title suggests a run of dates"
+    rec = dict(value=date, display_value=date, confidence=conf, sources=srcs, obs_ids=sorted(g["obs_id"]),
+               method=meth, reason=why, alternatives_n=len(set(disagree)), agreement=1.0 if not disagree else
+               round(1 - len(disagree) / max(1, len(g)), 3), alternatives=sorted(set(
+                   r.date for r in g.itertuples() if isinstance(r.date, str) and r.date != date)))
+    return rec, conf < 0.9, why
+
+
+def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str):
+    """start / doors / end: candidates from observations and matched selling pages."""
+    cands = defaultdict(lambda: {"srcs": set(), "obs": [], "rel": []})
+    swaps = []
+    for r in g.itertuples():
+        t = hm(getattr(r, col))
+        if not t:
+            continue
+        if field == "start" and (t == "00:00" or (r.source == "songkick" and t in SK_PLACEHOLDER)):
+            continue    # date-only placeholders
+        c = cands[t]
+        c["srcs"].add(r.source)
+        c["obs"].append(r.obs_id)
+        c["rel"].append(0.99 if r.source in SELLERS else TIME_REL.get(r.source, 0.9))
+    for u, tr, node, verdict, rr in matched:
+        if verdict != "same" or not node:
+            continue
+        v = node.get(ld_key)
+        if not isinstance(v, str):
+            continue
+        t = v[11:16] if "T" in v else (v[:5] if re.fullmatch(r"\d{1,2}:\d\d(:\d\d)?", v) else None)
+        if not t or (field == "start" and t == "00:00"):
+            continue
+        if len(t) == 4:
+            t = "0" + t
+        c = cands[t]
+        c["srcs"].add("fetch:" + LI.host_of(u))
+        c["obs"].append("fetch:" + u[:120])
+        c["rel"].append(0.995 if tr == "seller" else 0.95)
+    if not cands:
+        return None
+    # AM/PM swaps: a morning time with an evening twin 12 h later -> merge into the evening
+    for t in list(cands):
+        h = int(t[:2])
+        if 6 <= h <= 11:
+            twin = f"{h + 12:02d}{t[2:]}"
+            if twin in cands:
+                cands[twin]["srcs"] |= cands[t]["srcs"]
+                cands[twin]["obs"] += cands[t]["obs"]
+                swaps.append(f"{t}->{twin}")
+                del cands[t]
+    def p_of(c):
+        return 1 - float(np.prod([1 - r for r in c["rel"]]))
+    ranked = sorted(cands.items(), key=lambda kv: (-max(kv[1]["rel"]), -len(kv[1]["srcs"])))
+    # the selling page wins; otherwise the most reliable support
+    best_t, best = max(cands.items(), key=lambda kv: (any(r >= 0.99 for r in kv[1]["rel"]), p_of(kv[1]),
+                                                      len(kv[1]["srcs"])))
+    # near-agreement (<=30 min) supports; real disagreement lowers confidence
+    sup = p_of(best)
+    rivals = [(t, c) for t, c in cands.items() if t != best_t]
+    conflict = [t for t, c in rivals if abs(hhmm_min(t) - hhmm_min(best_t)) > 30]
+    near = [t for t, c in rivals if abs(hhmm_min(t) - hhmm_min(best_t)) <= 30]
+    conf = sup
+    reason = f"{len(best['srcs'])} source(s)"
+    if any(r >= 0.99 for r in best["rel"]):
+        reason += ", selling platform"
+    if near:
+        reason += f"; near values {','.join(near)}"
+        conf = min(conf, 0.97) if not any(r >= 0.99 for r in best["rel"]) else conf
+    if conflict:
+        rival_p = max(p_of(cands[t]) for t in conflict)
+        conf = conf * (0.45 + 0.55 * sup / (sup + rival_p)) if not any(r >= 0.99 for r in best["rel"]) else conf * 0.97
+        reason += f"; conflicting {','.join(conflict)}"
+    if swaps:
+        reason += f"; AM/PM swap resolved ({','.join(swaps)})"
+    h = int(best_t[:2])
+    if field == "start" and 6 <= h <= 10 and not any(r >= 0.99 for r in best["rel"]):
+        conf *= 0.9
+        reason += "; early-morning start"
+    if field == "end":
+        conf *= 0.97
+    srcs = sorted(best["srcs"])
+    meth = "fetch_confirmed" if any(s.startswith("fetch:") for s in srcs) else "rule"
+    return dict(value=f"{date}T{best_t}" if date else best_t, display_value=fmt_time(best_t),
+                confidence=round(min(conf, 0.999), 4), sources=srcs, obs_ids=best["obs"], method=meth,
+                reason=reason[:200], alternatives_n=len(rivals), agreement=round(len(best["srcs"]) /
+                                                                                 sum(len(c["srcs"]) for c in cands.values()), 3),
+                alternatives=[t for t, _ in rivals][:3], swaps=swaps)
+
+
+def fmt_time(t: str) -> str:
+    h, m = int(t[:2]), t[3:5]
+    ap = "am" if h < 12 else "pm"
+    h12 = h % 12 or 12
+    return f"{h12}{':' + m if m != '00' else ''} {ap}"
+
+
+def choose_venue(g, matched):
+    cands = defaultdict(lambda: {"srcs": set(), "obs": [], "spell": Counter()})
+    for r in g.itertuples():
+        v = clean_venue(r.venue_raw)
+        if not v:
+            continue
+        k = key(v)
+        cands[k]["srcs"].add(r.source)
+        cands[k]["obs"].append(r.obs_id)
+        cands[k]["spell"][v] += trust(r.source) + (0.2 if v != v.upper() else 0)
+    for u, tr, node, verdict, rr in matched:
+        if verdict == "same" and node and node.get("location"):
+            v = clean_venue(node["location"])
+            if v and not is_address(v):
+                k = key(v)
+                cands[k]["srcs"].add("fetch:" + LI.host_of(u))
+                cands[k]["obs"].append("fetch:" + u[:120])
+                cands[k]["spell"][v] += 1.0
+    if not cands:
+        return None
+    # merge contained names (Sugar Mouse NYC ~ Sugar Mouse; Dizzy's Club ~ Dizzy's Club Coca-Cola)
+    ks = sorted(cands, key=lambda k: -len(cands[k]["srcs"]))
+    groups = []
+    for k in ks:
+        for grp in groups:
+            g0 = grp[0]
+            if k == g0 or (min(len(k), len(g0)) >= 5 and (k.startswith(g0) or g0.startswith(k))) or \
+                    similar(k, g0) >= 0.92:
+                grp.append(k)
+                break
+        else:
+            groups.append([k])
+
+    def gs(grp):
+        srcs = set().union(*(cands[k]["srcs"] for k in grp))
+        return sum(trust(s.replace("fetch:", "")) if not s.startswith("fetch:") else 1.0 for s in srcs), srcs
+    sc = sorted(((gs(grp), grp) for grp in groups), key=lambda x: -x[0][0])
+    (top, srcs), grp = sc[0]
+    rival = sc[1][0][0] if len(sc) > 1 else 0
+    spell = Counter()
+    for k in grp:
+        for sp, q in cands[k]["spell"].items():
+            spell[sp] += q
+    # an address as name gives way to a real name in the same group set
+    disp = max(spell, key=lambda s: (not is_address(s), spell[s], -abs(len(s) - 18)))
+    conf = conf_from(top, rival)
+    why = f"{len(srcs)} source(s)"
+    if is_address(disp):
+        other = [s for (gsup, g2) in sc[1:] for k in g2 for s in cands[k]["spell"] if not is_address(s)]
+        if other:
+            disp = other[0]
+            why += "; address replaced by a venue name from another source"
+            conf *= 0.85
+        else:
+            conf *= 0.4
+            why += "; address used as name"
+    if rival:
+        why += f"; rival venue support {rival:.2f}"
+    room = None
+    rooms = [r.room_raw for r in g.itertuples() if isinstance(r.room_raw, str) and r.room_raw.strip()]
+    if rooms:
+        room = Counter(rooms).most_common(1)[0][0]
+    return dict(value=disp, display_value=disp, confidence=round(conf, 3), sources=sorted(srcs),
+                obs_ids=[o for k in grp for o in cands[k]["obs"]], method="rule", reason=why[:200],
+                alternatives_n=len(groups) - 1, agreement=round(top / (top + rival), 3),
+                alternatives=[max(cands[g2[0]]["spell"], key=cands[g2[0]]["spell"].get) for _, g2 in sc[1:4]],
+                room=room, room_srcs=len(rooms))
+
+
+PRICE_RX = re.compile(r"\$?\s?(\d+(?:\.\d\d)?)")
+
+
+def parse_price_text(t: str | None):
+    if not isinstance(t, str) or not t.strip():
+        return None
+    s = t.lower()
+    out = {}
+    if re.search(r"\bfree\b|\bno cover\b", s) and not PRICE_RX.search(s):
+        return {"free": True}
+    adv = re.search(r"\$?\s?(\d+)\s*(adv|advance|presale)", s)
+    door = re.search(r"\$?\s?(\d+)\s*(door|dos|at the door)", s)
+    if adv:
+        out["adv"] = float(adv.group(1))
+    if door:
+        out["door"] = float(door.group(1))
+    nums = [float(x) for x in PRICE_RX.findall(s)]
+    if nums:
+        out["min"], out["max"] = min(nums), max(nums)
+    if re.search(r"\bfree\b", s) and nums:
+        out["min"] = 0.0
+    return out or None
+
+
+def fmt_money(x: float) -> str:
+    return f"${x:.0f}" if abs(x - round(x)) < 0.005 else f"${x:.2f}"
+
+
+def choose_price(g, matched, ticket_host: str | None):
+    cands = []   # (source, min, max, free, weight, obs, adv, door)
+    for r in g.itertuples():
+        pt = parse_price_text(r.price_text)
+        mn, mx = r.price_min, r.price_max
+        fr = bool(r.free) if pd.notna(r.free) else None
+        if r.source == "resident_advisor" and isinstance(r.price_text, str) and r.price_text.strip() == "0":
+            cands.append((r.source, 0.0, 0.0, True, 0.5, r.obs_id, None, None))
+            continue
+        if pt:
+            mn = pt.get("min", mn) if pd.isna(mn) else mn
+            mx = pt.get("max", mx) if pd.isna(mx) else mx
+            fr = fr if fr is not None else pt.get("free")
+        if fr and (pd.isna(mx) or mx == 0):
+            cands.append((r.source, 0.0, 0.0, True, trust(r.source), r.obs_id, None, None))
+        elif pd.notna(mn) or pd.notna(mx):
+            mn = mn if pd.notna(mn) else mx
+            mx = mx if pd.notna(mx) else mn
+            w = trust(r.source) * (0.6 if r.source == "allevents" else 1.0)
+            if r.source == "eventbrite_api":
+                w *= 0.9   # API prices can include fees
+            cands.append((r.source, float(mn), float(mx), mn == 0 and mx == 0, w, r.obs_id,
+                          (pt or {}).get("adv"), (pt or {}).get("door")))
+    for u, tr, node, verdict, rr in matched:
+        if verdict == "same" and node and tr == "seller":
+            if node.get("price_min") is not None:
+                mn, mx = float(node["price_min"]), float(node.get("price_max") or node["price_min"])
+                cands.append(("fetch:" + LI.host_of(u), mn, mx, mx == 0, 1.2, "fetch:" + u[:120], None, None))
+            elif node.get("free"):
+                cands.append(("fetch:" + LI.host_of(u), 0.0, 0.0, True, 1.2, "fetch:" + u[:120], None, None))
+    if not cands:
+        return None
+    # group by (rounded min, max)
+    grp = defaultdict(list)
+    for cnd in cands:
+        grp[(round(cnd[1]), round(cnd[2]))].append(cnd)
+    # merge groups within $1
+    sc = sorted(grp.items(), key=lambda kv: -sum(x[4] for x in kv[1]))
+    (mn, mx), best = sc[0]
+    sup = sum(max(x[4] for x in best if x[0] == s) for s in {x[0] for x in best})
+    rival = sum(x[4] for kv in sc[1:] for x in kv[1]
+                if not (abs(kv[0][0] - mn) <= 1 and abs(kv[0][1] - mx) <= 1))
+    seller = any(x[0] in SELLERS or x[0].startswith("fetch:") for x in best)
+    conf = conf_from(sup, rival, k=1.3)
+    if seller and not rival:
+        conf = max(conf, 0.9)
+    if best[0][3] or (mn == 0 and mx == 0):
+        rsvp = ticket_host and re.search(r"partiful|eventbrite|lu\.?ma|withfriends|posh", ticket_host or "")
+        disp = "Free w/ RSVP" if rsvp else "Free"
+    else:
+        exact = [x for x in best if x[0] in SELLERS or x[0].startswith("fetch:")] or best
+        a, b = min(x[1] for x in exact), max(x[2] for x in exact)
+        disp = fmt_money(a) if abs(a - b) < 0.5 else f"{fmt_money(a)}–{fmt_money(b).lstrip('$')}"
+        adv = next((x[6] for x in best if x[6]), None)
+        door = next((x[7] for x in best if x[7]), None)
+        if adv and door and adv != door:
+            disp = f"{fmt_money(adv)} adv / {fmt_money(door)} door"
+    srcs = sorted({x[0] for x in best})
+    return dict(value=json.dumps({"min": mn, "max": mx}), display_value=disp, confidence=round(conf, 3),
+                sources=srcs, obs_ids=[x[5] for x in best], method="fetch_confirmed" if any(
+                    s.startswith("fetch:") for s in srcs) else "rule",
+                reason=(f"{len(srcs)} source(s)" + (", selling platform" if seller else "") +
+                        (f"; disagreeing prices (support {rival:.2f})" if rival else ""))[:200],
+                alternatives_n=len(sc) - 1, agreement=round(sup / (sup + rival), 3),
+                alternatives=[f"{a}-{b}" for (a, b), _ in sc[1:4]])
+
+
+AGE_NORM = {"all_ages": "all ages", "all ages": "all ages", "21+": "21+", "18+": "18+", "16+": "16+",
+            "under_14_with_guardian": "under-14 with guardian"}
+
+
+def choose_age(g, matched, dfeat: dict):
+    cands = defaultdict(lambda: {"srcs": set(), "obs": [], "w": 0.0})
+
+    def add(v, src, oid, w):
+        if v is None or (isinstance(v, float) and math.isnan(v)) or not str(v).strip() or str(v) == "nan":
+            return
+        v = AGE_NORM.get(str(v).strip().lower().replace(" ", "_") if "_" in str(v) else str(v).strip().lower(),
+                         str(v).strip().lower())
+        c = cands[v]
+        if src not in c["srcs"]:
+            c["w"] += w
+        c["srcs"].add(src)
+        c["obs"].append(oid)
+    for r in g.itertuples():
+        add(r.age_policy, r.source, r.obs_id, trust(r.source))
+        a = S.age_of(r.title) if isinstance(r.title, str) else None
+        add(a, r.source, r.obs_id, trust(r.source) * 0.9)
+        f = dfeat.get(r.obs_id)
+        if f and f.get("age"):
+            add(f["age"], r.source + ":desc", r.obs_id, trust(r.source) * 0.7)
+    for u, tr, node, verdict, rr in matched:
+        if verdict == "same" and node and node.get("age"):
+            add(S.age_of(str(node["age"])) or str(node["age"]), "fetch:" + LI.host_of(u), "fetch:" + u[:120], 1.0)
+        elif verdict == "same" and tr == "seller" and rr.get("n_ld_events") == 1 and rr.get("text_age"):
+            add(rr["text_age"], "fetchtext:" + LI.host_of(u), "fetch:" + u[:120], 0.7)
+    if not cands:
+        return None
+    sc = sorted(cands.items(), key=lambda kv: -kv[1]["w"])
+    v, best = sc[0]
+    rival = sum(c["w"] for _, c in sc[1:])
+    conf = conf_from(best["w"], rival, k=1.9)
+    return dict(value=v, display_value=v, confidence=round(conf, 3), sources=sorted(best["srcs"]),
+                obs_ids=best["obs"], method="rule", reason=(f"{len(best['srcs'])} statement(s)" +
+                                                            (f"; conflicting {','.join(k for k, _ in sc[1:])}" if rival else ""))[:200],
+                alternatives_n=len(sc) - 1, agreement=round(best["w"] / (best["w"] + rival), 3),
+                alternatives=[k for k, _ in sc[1:]])
+
+
+STATUS_MAP = [("cancel", "cancelled"), ("postpon", "postponed"), ("reschedul", "rescheduled"), ("moved", "moved"),
+              ("soldout", "sold out"), ("sold out", "sold out"), ("limitedavailability", "low tickets"),
+              ("low tickets", "low tickets"), ("delay", "delayed")]
+
+
+def norm_status(s: str | None) -> list[str]:
+    if not isinstance(s, str):
+        return []
+    t = s.lower().replace("_", " ")
+    out = []
+    for a, b in STATUS_MAP:
+        if a in t.replace(" ", "") or a in t:
+            out.append(b)
+    return sorted(set(out))
+
+
+def choose_status(g, matched, dfeat):
+    cands = defaultdict(lambda: {"srcs": set(), "obs": [], "w": 0.0, "seen": []})
+    normal_fresh = False
+
+    def add(v, src, oid, w, seen):
+        c = cands[v]
+        if src not in c["srcs"]:
+            c["w"] += w
+        c["srcs"].add(src)
+        c["obs"].append(oid)
+        c["seen"].append(seen)
+    for r in g.itertuples():
+        for s in norm_status(r.status_raw):
+            add(s, r.source, r.obs_id, 0.9 if r.source in SELLERS else trust(r.source) * 0.9,
+                (r.fetched_at or "")[:10])
+        for s in S.status_of(r.title) if isinstance(r.title, str) else []:
+            if s in ("cancelled", "postponed", "sold out", "rescheduled", "moved"):
+                add(s, r.source + ":title", r.obs_id, 0.8, (r.fetched_at or "")[:10])
+    for u, tr, node, verdict, rr in matched:
+        if verdict != "same" or not node:
+            continue
+        sts = norm_status(node.get("eventStatus")) + norm_status(node.get("availability"))
+        if sts:
+            for s in sts:
+                add(s, "fetch:" + LI.host_of(u), "fetch:" + u[:120], 1.1 if tr == "seller" else 0.8,
+                    (rr.get("fetched_at") or "")[:10])
+        elif tr == "seller" and (node.get("eventStatus") or node.get("availability")):
+            normal_fresh = True
+    if not cands:
+        return None
+    if normal_fresh:
+        # the live selling page (fresher than the collection) says scheduled / in stock: older flags lose weight
+        for v, c in cands.items():
+            if not any(s.startswith("fetch:") for s in c["srcs"]):
+                c["w"] *= 0.35
+    v, best = max(cands.items(), key=lambda kv: kv[1]["w"])
+    conf = 1 - math.exp(-1.8 * best["w"])
+    return dict(value=v, display_value=v, confidence=round(conf, 3), sources=sorted(best["srcs"]),
+                obs_ids=best["obs"], method="fetch_confirmed" if any(s.startswith("fetch:") for s in best["srcs"])
+                else "rule", reason=(f"seen {max(best['seen'])}" + ("; live page now shows normal sale"
+                                                                      if normal_fresh else ""))[:200],
+                alternatives_n=len(cands) - 1, agreement=1.0, alternatives=[k for k in cands if k != v],
+                seen=max(best["seen"]))
+
+
+def url_candidates(g):
+    out = defaultdict(lambda: {"srcs": set(), "obs": [], "kind": set()})
+    for r in g.itertuples():
+        for col, kind in (("ticket_url", "ticket"), ("source_url", "source")):
+            u = getattr(r, col)
+            if not isinstance(u, str) or not u.startswith("http"):
+                continue
+            u = unwrap(u.strip())
+            k = canon_url(u)
+            if not k or re.search(r"\.pdf(\?|$)", u, re.I):
+                continue
+            d = out[k]
+            d["url"] = d.get("url") or u
+            d["srcs"].add(r.source)
+            d["obs"].append(r.obs_id)
+            # a selling platform's own listing page is a ticket page
+            d["kind"].add("ticket" if kind == "ticket" or (kind == "source" and r.source in SELLERS) else kind)
+    return out
+
+
+def clean_link(u: str) -> str:
+    k = canon_url(u)
+    if not k:
+        return u
+    return "https://" + (k.split("?")[0] if re.search(r"(dice\.fm|eventbrite\.|ra\.co|songkick)", k) else k)
+
+
+def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool):
+    tix, info = [], []
+    for k, d in cands.items():
+        r = ck.get(k)
+        u = d["url"]
+        tr = LI.tier((r or {}).get("final_url") or u)
+        h = LI.host_of(u)
+        own = any(h == w or h.endswith("." + w) for w in vweb)
+        outcome = (r or {}).get("outcome") or "unchecked"
+        verdict = matched_by_canon.get(k, (None, "unchecked"))[1]
+        node = matched_by_canon.get(k, (None, None))[0]
+        alive = {"live": 1.0, "redirected": 0.95, "blocked": 0.8, "skipped_host_blocked": 0.8, "unchecked": 0.75,
+                 "error": 0.5, "dead": 0.0}.get(outcome, 0.5)
+        same = {"same": 1.0, "ambiguous": 0.75, "no_ld": 0.8, "unchecked": 0.8, "same_name_other_date": 0.15,
+                "other_event": 0.0}.get(verdict, 0.7)
+        path = LI.path_of((r or {}).get("final_url") or u)
+        generic = bool(LI.GENERIC_PATH.match(path)) and tr != "seller"
+        addon = bool(LI.ADDON_RX.search(path))
+        nsrc = len(d["srcs"])
+        # ticket link
+        if "ticket" in d["kind"] or tr in ("seller", "resale"):
+            tw = {"seller": 1.0, "other": 0.9 if own else 0.8, "aggregator": 0.4, "resale": 0.25}[tr]
+            sc = tw * alive * same * (0.3 if generic else 1) * (0.2 if addon else 1)
+            sc = min(0.99, sc * (1 + 0.05 * (nsrc - 1)))
+            tix.append(dict(url=clean_link(u), canon=k, score=round(sc, 3), tier=tr, outcome=outcome,
+                            verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], generic=generic))
+        # info link: completeness of the page
+        comp = 0.4
+        if node:
+            comp = 0.4 + 0.6 * sum(bool(node.get(f)) for f in ("startDate", "doorTime", "performers", "location",
+                                                                "price_min", "age", "desc_len")) / 7
+        iw = 1.0 if own else {"seller": 0.9, "other": 0.85, "aggregator": 0.7, "resale": 0.2}[tr]
+        isc = iw * alive * same * comp * (0.5 if generic else 1)
+        info.append(dict(url=clean_link(u), canon=k, score=round(min(0.99, isc + 0.25), 3), tier=tr, own=own,
+                         outcome=outcome, verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"]))
+    return tix, info
+
+
+# ------------------------------------------------------------------ main ------
+def main():
+    thr = thresholds()
+    ev, obs, perf, vkeys, dcon = load()
+    ck = checks_by_canon()
+    dfeat_df = pd.read_parquet(OUT / "desc_features.parquet") if (OUT / "desc_features.parquet").exists() else None
+    dfeat = {}
+    if dfeat_df is not None:
+        for r in dfeat_df[dfeat_df["field"] == "description"].to_dict("records"):
+            dfeat[r["event_obs_id"]] = r
+    vk = {r.event_id: list(r.ks) for r in vkeys.itertuples()}
+    dconf_ids = set(dcon.loc[dcon["field"] == "date", "event_id"])
+    # name index of performer identities for title-as-act
+    name_index = {}
+    for r in perf.itertuples():
+        k = key(r.name_raw)
+        if len(k) < 4:
+            continue
+        cur = name_index.get(k)
+        lnk = r.link_basis == "link"
+        if cur is None or (lnk and not cur["link"]):
+            name_index[k] = {"key": r.performer_key, "link": lnk}
+    obs_g = {k: v for k, v in obs.groupby("event_id")}
+    # venue music share (curated music sources), for map fit
+    from musicmap.eventdisplay.common import MUSIC_ONLY
+    vst = defaultdict(lambda: [0, 0])
+    for eid, gg in obs_g.items():
+        mus = bool(set(gg["source"]) & (MUSIC_ONLY - {"resident_advisor"}))
+        for vk_ in {key(clean_venue(v) or "") for v in gg["venue_raw"].dropna()} - {""}:
+            vst[vk_][1] += 1
+            vst[vk_][0] += int(mus)
+    FIT.VSTATS.clear()
+    FIT.VSTATS.update({k: tuple(v) for k, v in vst.items()})
+    perf_by_obs = {k: v for k, v in perf.groupby("obs_id")}
+    fields_rows, ev_rows, fit_rows, link_choice = [], [], [], []
+    for e in ev.itertuples():
+        g = obs_g.get(e.event_id)
+        if g is None:
+            g = obs.iloc[0:0]
+        venues = [v for v in g["venue_raw"].dropna().unique()]
+        parts = [perf_by_obs[o] for o in g["obs_id"] if o in perf_by_obs]
+        pf = pd.concat(parts) if parts else perf.iloc[0:0]
+        cands = url_candidates(g)
+        names0 = [x for x in g["title"].dropna().unique()]
+        perfs0 = [x for x in pf["name_raw"].dropna().unique()] if len(pf) else []
+        date0 = e.date if isinstance(e.date, str) else None
+        matched = ld_for_event([d["url"] for d in cands.values()], ck, date0, names0, perfs0)
+        matched_by_canon = {canon_url(m[0]): (m[2], m[3]) for m in matched}
+        rec = {}
+        ld_names = [(m[2]["name"], "fetch:" + LI.host_of(m[0])) for m in matched
+                    if m[3] == "same" and m[2] and m[2].get("name") and m[1] == "seller"]
+        rec["name"] = choose_name(g, venues, ld_names) if len(g) else None
+        title_disp = rec["name"]["value"] if rec["name"] else None
+        rec["performers"] = choose_performers(g, pf, venues, title_disp, name_index, thr["performer_each"]) \
+            if len(g) else None
+        drec, date_unconf, _ = choose_date(e, g, matched, dconf_ids) if len(g) else (None, True, "")
+        rec["date"] = drec
+        rec["start"] = choose_clock(g, matched, "start_local", "startDate", date0, "start") if len(g) else None
+        rec["doors"] = choose_clock(g, matched, "doors_local", "doorTime", date0, "doors") if len(g) else None
+        rec["end"] = choose_clock(g, matched, "end_local", "endDate", date0, "end") if len(g) else None
+        vrec = choose_venue(g, matched) if len(g) else None
+        rec["venue_name"] = vrec
+        if vrec and vrec.get("room"):
+            rec["room"] = dict(value=vrec["room"], display_value=vrec["room"],
+                               confidence=round(min(vrec["confidence"], conf_from(0.85 * vrec["room_srcs"])), 3),
+                               sources=vrec["sources"], obs_ids=vrec["obs_ids"], method="rule",
+                               reason="room stated by source", alternatives_n=0, agreement=1.0, alternatives=[])
+        else:
+            rec["room"] = None
+        vweb = {LI.host_of(k.split(":", 1)[1]) for k in vk.get(e.event_id, []) if k.startswith("web:")}
+        vweb |= {LI.host_of(w) for w in g["venue_web"].dropna()} if len(g) else set()
+        vweb.discard("")
+        tix, info = choose_links(cands, matched_by_canon, ck, vweb, False)
+        for m in matched:   # offers.url on matched pages as ticket candidates
+            n = m[2]
+            if m[3] == "same" and n and isinstance(n.get("offer_url"), str) and n["offer_url"].startswith("http"):
+                k = canon_url(n["offer_url"])
+                if k and k not in {t["canon"] for t in tix}:
+                    tr = LI.tier(n["offer_url"])
+                    if tr in ("seller", "other"):
+                        tix.append(dict(url=clean_link(n["offer_url"]), canon=k, score=0.8 if tr == "seller" else 0.7,
+                                        tier=tr, outcome="unchecked", verdict="via_page", srcs=["fetch:" + LI.host_of(m[0])],
+                                        obs=["fetch:" + m[0][:120]], generic=False))
+        tix.sort(key=lambda x: -x["score"])
+        info.sort(key=lambda x: (-x["score"], not x["own"]))
+        primary = [t for t in tix if t["tier"] != "resale" and t["score"] > 0.05]
+        resale_only = bool(tix) and not primary and any(t["tier"] == "resale" for t in tix)
+        if tix:
+            best = (primary or tix)[0]
+            conf = best["score"] * (0.6 if resale_only else 1)
+            rec["ticket_url"] = dict(value=best["url"], display_value=best["url"], confidence=round(conf, 3),
+                                     sources=best["srcs"], obs_ids=best["obs"],
+                                     method="fetch_confirmed" if best["outcome"] in ("live", "redirected") and
+                                     best["verdict"] == "same" else "rule",
+                                     reason=f"{best['tier']} link, page {best['outcome']}, {best['verdict']}"[:200],
+                                     alternatives_n=len(tix) - 1, agreement=round(len(best["srcs"]) / max(1, len(g)), 3),
+                                     alternatives=[t["url"] for t in tix[1:4]])
+        else:
+            rec["ticket_url"] = None
+        if info:
+            b = info[0]
+            rec["info_url"] = dict(value=b["url"], display_value=b["url"], confidence=b["score"], sources=b["srcs"],
+                                   obs_ids=b["obs"], method="fetch_confirmed" if b["outcome"] in ("live", "redirected")
+                                   else "rule", reason=f"{'venue site' if b['own'] else b['tier']}, page {b['outcome']},"
+                                                       f" {b['verdict']}"[:200], alternatives_n=len(info) - 1,
+                                   agreement=round(len(b["srcs"]) / max(1, len(g)), 3),
+                                   alternatives=[x["url"] for x in info[1:4]])
+        else:
+            rec["info_url"] = None
+        th = LI.host_of(rec["ticket_url"]["value"]) if rec["ticket_url"] else None
+        rec["price"] = choose_price(g, matched, th) if len(g) else None
+        rec["age_policy"] = choose_age(g, matched, dfeat) if len(g) else None
+        rec["status"] = choose_status(g, matched, dfeat) if len(g) else None
+        # ---- map fit
+        fr = FIT.score_event(e, g, pf, matched, dfeat, rec)
+        fit_rows.append({"event_id": e.event_id, **fr})
+        # ---- rows
+        shown = {}
+        for f in FIELDS:
+            r = rec.get(f)
+            if r is None:
+                continue
+            t = thr.get(f, 0.8)
+            show = r["confidence"] >= t and r.get("display_value") not in (None, "")
+            if f == "date" and date_unconf:
+                show = False
+            shown[f] = show
+            fields_rows.append({"event_id": e.event_id, "field": f, "value": r["value"],
+                                "display_value": r.get("display_value"), "confidence": float(r["confidence"]),
+                                "show": bool(show), "sources": json.dumps(r["sources"]),
+                                "obs_ids": json.dumps(r["obs_ids"][:40]), "method": r["method"],
+                                "reason": (r.get("reason") or "")[:200], "alternatives_n": int(r["alternatives_n"]),
+                                "agreement": float(r["agreement"]),
+                                "alternatives": json.dumps(r.get("alternatives", [])[:4])})
+        req = ["date", "venue_name", "name", "performers"]
+        missing = [f for f in FIELDS if not shown.get(f)]
+        req_missing = [f for f in req if not shown.get(f)]
+        fit_ok = fr["fit_class"] in ("fit", "likely_fit")
+        reasons = [f"missing:{f}" for f in req_missing] + ([] if fit_ok else [f"fit:{fr['fit_class']}"])
+        disp = (lambda f: rec[f]["display_value"] if rec.get(f) and shown.get(f) else None)
+        needs_review = bool((e.review_flag if isinstance(e.review_flag, str) else None) or
+                            (rec["date"] and rec["date"]["confidence"] < 0.9 and fit_ok) or
+                            fr["fit_class"] == "borderline" or
+                            (rec["name"] and rec["name"]["alternatives_n"] and rec["name"]["agreement"] < 0.6))
+        st = rec["status"]
+        ev_rows.append({
+            "event_id": e.event_id, "event_kind": e.event_kind, "scope": e.scope,
+            "name": disp("name"), "performers": disp("performers"), "date": disp("date"), "start": disp("start"),
+            "doors": disp("doors"), "end": disp("end"), "venue_name": disp("venue_name"), "room": disp("room"),
+            "ticket_url": disp("ticket_url"), "info_url": disp("info_url"), "price": disp("price"),
+            "age_policy": disp("age_policy"), "status": disp("status"),
+            "status_seen": st.get("seen") if st and shown.get("status") else None,
+            **{f"conf_{f}": (float(rec[f]["confidence"]) if rec.get(f) else None) for f in FIELDS},
+            "fit_confidence": fr["fit_confidence"], "fit_class": fr["fit_class"],
+            "fit_category": fr["fit_category"], "fit_reasons": fr["fit_reasons"],
+            "parent_id": e.parent_id, "same_night_group": e.same_night_group, "series_id": e.series_id,
+            "addon_of": e.addon_of, "borough": e.borough, "n_sources": int(e.n_sources) if pd.notna(e.n_sources) else 0,
+            "sources": e.sources, "first_source": first_source(e.sources, g),
+            "displayable": not req_missing and fit_ok, "not_displayable_reasons": json.dumps(reasons),
+            "missing_fields": json.dumps(missing), "date_unconfirmed": bool(date_unconf),
+            "needs_review": needs_review, "resale_only": resale_only,
+            "review_flag": e.review_flag if isinstance(e.review_flag, str) else None,
+            "time_swaps": json.dumps((rec["start"] or {}).get("swaps", [])) if rec.get("start") else "[]",
+        })
+        link_choice.append({"event_id": e.event_id,
+                            "ticket_candidates": json.dumps([{k: t[k] for k in ("url", "score", "tier", "outcome",
+                                                                                 "verdict")} for t in tix[:6]]),
+                            "info_candidates": json.dumps([{k: t[k] for k in ("url", "score", "tier", "outcome",
+                                                                               "verdict", "own")} for t in info[:6]])})
+    fd = pd.DataFrame(fields_rows)
+    ed = pd.DataFrame(ev_rows)
+    fm = pd.DataFrame(fit_rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    fd.to_parquet(OUT / "display_fields.parquet", index=False)
+    ed.to_parquet(OUT / "event_display.parquet", index=False)
+    fm.to_parquet(OUT / "map_fit.parquet", index=False)
+    pd.DataFrame(link_choice).to_parquet(WORK / "link_choice.parquet", index=False)
+    write_desc_choice(ev, obs, dfeat_df, ck)
+    write_link_checks(ck)
+    print(f"events {len(ed)}; displayable {int(ed.displayable.sum())}; date_unconfirmed {int(ed.date_unconfirmed.sum())}")
+    print(fm.fit_class.value_counts().to_string())
+    print(fd.groupby("field").agg(n=("show", "size"), shown=("show", "sum")).to_string())
+    return ed, fd, fm
+
+
+def write_desc_choice(ev, obs, dfeat_df, ck):
+    """Best and second-best description pointers per event (no text)."""
+    rows = []
+    if dfeat_df is None:
+        dfeat_df = pd.DataFrame(columns=["event_obs_id", "source", "field", "len", "hash"])
+    d = dfeat_df.merge(obs[["obs_id", "event_id"]], left_on="event_obs_id", right_on="obs_id", how="inner")
+    # fetched JSON-LD descriptions on matched selling / venue pages
+    def score(r) -> tuple[float, str]:
+        src = r["source"]
+        t = trust(src)
+        L = r["len"] or 0
+        s = 0.35 * t + 0.25 * min(1.0, math.log1p(L) / math.log1p(1200))
+        why = [f"{src} {r['field']} {L} chars"]
+        if r.get("names_n", 0):
+            s += 0.15 * min(1.0, r["name_hits"] / max(1, r["names_n"]))
+            if r["name_hits"]:
+                why.append("names the acts")
+        s += 0.1 * (r.get("title_hit") or 0)
+        info = min(3, (r.get("n_settime") or 0) > 0) + (r.get("n_price", 0) > 0) + bool(r.get("has_age"))
+        s += 0.04 * info
+        if info:
+            why.append("has time/price/age")
+        bs = r.get("boiler_share") or 0
+        if bs > 0.3:
+            s -= 0.3 * bs
+            why.append(f"boilerplate {bs:.0%}")
+        if (r.get("hash_repeat") or 1) > 3:
+            s -= 0.2
+            why.append(f"text repeated on {int(r['hash_repeat'])} listings")
+        if r.get("n_boiler", 0) >= 3:
+            s -= 0.05
+        if r.get("truncated"):
+            s -= 0.08
+            why.append("truncated")
+        if (r.get("dates_other") or 0) > 0 and not (r.get("dates_same") or 0):
+            s -= 0.25
+            why.append("mentions another date")
+        if L < 40:
+            s -= 0.2
+        return round(s, 3), "; ".join(why)
+    for eid, gg in d.groupby("event_id"):
+        cand = []
+        for r in gg.to_dict("records"):
+            sc, why = score(r)
+            cand.append((sc, r, why))
+        cand.sort(key=lambda x: -x[0])
+        best = cand[0]
+        second = next((c for c in cand[1:] if c[1]["source"] != best[1]["source"] and c[1]["hash"] != best[1]["hash"]),
+                      next((c for c in cand[1:] if c[1]["hash"] != best[1]["hash"]), None))
+        row = {"event_id": eid}
+        for tag, c in (("best", best), ("second", second)):
+            if c is None:
+                for k in ("obs_id", "source", "field", "length", "hash", "score", "reason"):
+                    row[f"{tag}_{k}"] = None
+                continue
+            sc, r, why = c
+            row.update({f"{tag}_obs_id": r["event_obs_id"], f"{tag}_source": r["source"], f"{tag}_field": r["field"],
+                        f"{tag}_length": int(r["len"]), f"{tag}_hash": r["hash"], f"{tag}_score": sc,
+                        f"{tag}_reason": why[:200]})
+        row["candidates_n"] = len(cand)
+        rows.append(row)
+    pd.DataFrame(rows).to_parquet(OUT / "description_choice.parquet", index=False)
+
+
+def write_link_checks(ck):
+    if not ck:
+        return
+    df = pd.DataFrame(list(ck.values()))
+    keep = ["canon", "url", "host", "outcome", "status", "final_url", "redirects", "content_type", "page_title",
+            "og_title", "n_ld_events", "ld_events", "text_status", "text_age", "elapsed_s", "error", "fetched_at"]
+    for k in keep:
+        if k not in df:
+            df[k] = None
+    df[keep].to_parquet(OUT / "link_checks.parquet", index=False)
+
+
+if __name__ == "__main__":
+    main()

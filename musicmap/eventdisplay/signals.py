@@ -27,8 +27,8 @@ FIT_RX: list[tuple[str, int, re.Pattern]] = [
     ("comedy", -1, re.compile(r"\b(stand[- ]?up|comedy|comedian\w*|comic\w*|improv comedy|roast|sketch show|"
                               r"laugh\w*)\b", re.I)),
     ("karaoke", -1, re.compile(r"\bkaraoke\b", re.I)),
-    ("broadway_musical", -1, re.compile(r"\b(broadway|off-broadway|the musical|a new musical|musical theat\w+|"
-                                        r"book and lyrics)\b", re.I)),
+    ("broadway_musical", -1, re.compile(r"\b(on broadway|broadway (show|musical|hit|production|revival)|off-broadway|"
+                                        r"the musical|a new musical|musical theat\w+|book and lyrics)\b", re.I)),
     ("theatre_play", -1, re.compile(r"\b(a play|new play|stage play|playwright|one[- ]woman show|one[- ]man show|"
                                     r"one-person show|immersive theat\w+|murder mystery)\b", re.I)),
     ("dueling_pianos", -1, re.compile(r"\bdu[e]?ling pianos?\b", re.I)),
