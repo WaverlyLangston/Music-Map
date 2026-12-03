@@ -112,3 +112,19 @@ these when writing the next version. Ordered by priority within each section.
 - **Write label files with the csv module** — reasons contain commas.
 - **Exact same-source double listings are common on Eventbrite** (organizers repost a show under a new id); Waverly's
   rule: merge on exact title + time + venue and flag for review.
+
+## Event display info (stage 6, 2026-12-03)
+- **Convert JSON-LD times before comparing.** Selling pages publish UTC or offsets; read naively they create "11 pm vs
+  6 pm" conflicts and push dates to the next day. Convert to New York time and give pre-6 am starts to the previous night.
+- **Collections leak geography.** City-filtered sources (Dice city pages, DoNYC's tri-state calendar) let in Berlin,
+  Turin, New Jersey and Long Island events with an NYC borough; check city, coordinates and DoNYC's "in City" line.
+- **Title containment is agreement.** "X Quartet" and "X Quartet with …" are the same title; group by prefix and show
+  the shorter one instead of treating them as rivals.
+- **Performers are the hardest field.** Collection-time title splits turn series and programme names into acts
+  ("Jam in the Cafe", "Faculty Recital"); penalise event wording and verify against a second source or a link.
+- **Music-only sources are not music-only.** Songkick and Oh My Rockness list comedians, podcasts and DJ nights as
+  "MusicEvent"; map fit needs performer types from the performer dataset.
+- **A venue's own history is the best fit prior.** The share of a venue's listings that come from curated music
+  sources (and from RA/DJ listings) separated DJ clubs, jazz rooms and theatres better than any keyword.
+- **Train on audits, hold out the next one.** Refitting the fit model on audit labels helped, but only a fresh audit
+  measures it; the last audit is never used for training.

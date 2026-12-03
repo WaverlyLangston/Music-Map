@@ -14,9 +14,17 @@ import pandas as pd
 from musicmap.eventdisplay.common import OUT, REVIEW, wilson
 from musicmap.eventdisplay.fit import W0
 
+AUDIT_HOLDOUT = 3   # the current audit is never used for training
+
 
 def fit():
-    lab = pd.read_csv(REVIEW / "fit_labels.csv").drop_duplicates("event_id", keep="last")
+    lab = pd.read_csv(REVIEW / "fit_labels.csv")[["event_id", "label"]]
+    for a in sorted(REVIEW.glob("audit_*.csv")):
+        if a.name.endswith("_rates.csv") or a.name == f"audit_{AUDIT_HOLDOUT}.csv":
+            continue
+        x = pd.read_csv(a)[["event_id", "fit"]].rename(columns={"fit": "label"})
+        lab = pd.concat([lab, x])
+    lab = lab.drop_duplicates("event_id", keep="last")
     fm = pd.read_parquet(OUT / "map_fit.parquet")
     d = lab.merge(fm, on="event_id")
     d = d[d["fit_category"].fillna("") != "outside NYC"]   # outside-NYC rule events are not part of the model

@@ -6,10 +6,10 @@ Start here; everything else is linked.
 | Read | For |
 |---|---|
 | This page | What the pipeline is, run order, commands, where things live |
-| [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) · [04-events.md](04-events.md) · [05-event-dedupe.md](05-event-dedupe.md) | Each stage: steps, sources, decisions and why, results |
+| [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) · [04-events.md](04-events.md) · [05-event-dedupe.md](05-event-dedupe.md) · [06-event-display.md](06-event-display.md) | Each stage: steps, sources, decisions and why, results |
 | [lessons-learned.md](lessons-learned.md) | What to change next time, ordered by priority. **Read before rerunning.** |
 | [open-decisions.md](open-decisions.md) | Questions still waiting on Waverly |
-| [prompts/](prompts/README.md) | The build prompts (incl. [04-events-prompt.md](prompts/04-events-prompt.md), [05-event-dedupe-prompt.md](prompts/05-event-dedupe-prompt.md)) (verbatim) and the planning-chat messages that produced them |
+| [prompts/](prompts/README.md) | The build prompts (incl. [04-events-prompt.md](prompts/04-events-prompt.md), [05-event-dedupe-prompt.md](prompts/05-event-dedupe-prompt.md), [06-event-display-prompt.md](prompts/06-event-display-prompt.md)) (verbatim) and the planning-chat messages that produced them |
 | [pilot-appendix.md](pilot-appendix.md) | The few lessons from the archived LES pilot that still apply |
 
 ## The pipeline

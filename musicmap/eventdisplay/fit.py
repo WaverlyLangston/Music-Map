@@ -25,11 +25,12 @@ PLATFORM_RX = re.compile(r"(songkick\.com/artists|dice\.fm/artist|bandcamp\.com|
 BOILER_RX = re.compile(r"(tickets, set times, lineup and more nyc shows on donyc\.?|set times, lineup and venue info,? "
                        r"(plus more nyc shows )?on donyc\.?|tickets, daily lineups, set times and venue info on donyc\.?|"
                        r"free — set times, lineup and venue info on donyc\.?)", re.I)
-VSTATS: dict = {}   # venue key -> (events with music-only source or linked performers, events); set by build
+VSTATS: dict = {}
+VSTATS_DJ: dict = {}   # venue key -> (events with RA listing or DJ wording, events)   # venue key -> (events with music-only source or linked performers, events); set by build
 VENUE_NEG = re.compile(r"\b(comedy|laugh|karaoke|improv|stand ?up|gotham comedy|caroline'?s|broadway theat\w*)\b", re.I)
 MUSIC_CAT_RX = re.compile(r"\b(music(event)?|concert|live music|jazz|nightlife/music|performances?/music)\b", re.I)
 
-DJ_WORD = re.compile(r"(\bdjs?\b|\bb2b\b|all night( long)?|open[- ]to[- ]close|open decks|\(dj set\)|\bdj set\b|"
+DJ_WORD = re.compile(r"(\bdjs?\b|\bemo (night|nite)\b|\bdance party\b|\bclub night\b|\bb2b\b|all night( long)?|open[- ]to[- ]close|open decks|\(dj set\)|\bdj set\b|"
                      r"club set|residents?\b|selectors?\b|\bextended set)", re.I)
 LIVE_TAG = re.compile(r"(\(live\)|\[live\]|\blive\)|\blive (set|pa|band|music|performance|jazz|show)|full band|"
                       r"\bin concert\b|\bconcert\b|\brecital\b|\bunplugged\b|\bacoustic\b|\btrio\b|\bquartet\b|"
@@ -112,7 +113,7 @@ W0 = {"bias": -0.4, "music_src": 1.6, "donyc_music": 0.6, "perf_link": 0.7, "per
       "ld_theater": -0.8, "venue_neg": -1.0, "agg_only": -0.5, "grey": -0.3, "opera_classical": 0.9,
       "ra_club": -0.4, "dj_word": -0.6, "live_tag": 0.9, "elec_genre": -0.4, "party_word": -0.6, "dj_presumed_alone": -2.2,
       "broadway_venue": -2.0, "drag_any": -1.2, "music_src_live": 0.6, "venue_music": 1.0, "venue_known": -0.3,
-      "multi_act": 0.5}
+      "multi_act": 0.5, "venue_dj": -1.0, "talk_word": -1.5, "single_bare": -0.3}
 
 
 def model():
@@ -273,6 +274,22 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
         f["venue_music"] = round(k / n, 3)
         if k / n >= 0.6:
             sig.append({"signal": f"venue mostly hosts music listings ({k}/{n})", "source": "venue", "direction": "+"})
+    vd = [VSTATS_DJ.get(_key(clean_venue(v) or "")) for v in vnames]
+    vd = [x for x in vd if x and x[1] >= 4]
+    if vd:
+        k2, n2 = max(vd, key=lambda x: x[1])
+        f["venue_dj"] = round(k2 / n2, 3)
+        if k2 / n2 >= 0.5:
+            sig.append({"signal": f"venue mostly hosts DJ/club listings ({k2}/{n2})", "source": "venue",
+                        "direction": "-"})
+    if re.search(r"\b(podcast|in conversation|live taping|book (launch|signing)|q&a|panel|lecture|reading)\b",
+                 titles, re.I):
+        f["talk_word"] = 1
+        sig.append({"signal": "podcast / talk wording", "source": "titles", "direction": "-"})
+    # one act, listed only by Songkick/OMR-style feeds, no genre and no live wording (comedians and DJs hide here)
+    if srcs and srcs <= {"songkick", "ohmyrockness", "jambase", "allevents"} and not (f["genre"] or f["live_tag"] or pos) \
+            and (pf["performer_key"].nunique() if len(pf) else 0) <= 1:
+        f["single_bare"] = 1
     if len(pf) and pf["performer_key"].nunique() >= 2 and not f["dj_word"]:
         f["multi_act"] = 1
     return f, sig
@@ -310,6 +327,12 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
                 "method": "rule", "features": json.dumps(f)}
     z = W.get("bias", 0) + sum(W.get(k, 0) * v for k, v in f.items())
     p = 1 / (1 + math.exp(-z))
+    # hard scope rules from the collection (karaoke, dueling pianos, trivia, stand-up are out whatever the music)
+    if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):
+        p = min(p, 0.04)
+        sig.insert(0, {"signal": "karaoke / dueling pianos / trivia (always out)", "source": "rule", "direction": "-"})
+    elif f.get("excl_comedy"):
+        p = min(p, 0.3 if not f.get("live_tag") else 0.6)
     if p >= T["fit"]:
         cls = "fit"
     elif p >= T["likely_fit"]:

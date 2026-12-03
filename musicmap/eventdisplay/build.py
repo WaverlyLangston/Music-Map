@@ -29,6 +29,12 @@ TIME_REL = {"donyc": 0.96, "songkick": 0.95, "ohmyrockness": 0.92, "nycnoise": 0
             "nycjazzrecord": 0.88, "salsavida": 0.9, "brooklynpaper_events": 0.9, "clubfreetime": 0.9,
             "allevents": 0.85, "amny_events": 0.88, "classicalvoice": 0.92}
 SK_PLACEHOLDER = {"03:30", "06:00", "09:00", "12:00"}
+INSTRUMENT_RX = re.compile(r"(and |& )?(piano|saxophone|sax|bass|drums|guitar|trumpet|violin|cello|vocals?|voice|"
+                           r"percussion|organ|clarinet|flute|trombone|harp|viola|keys|electronics)", re.I)
+EVENT_WORDS = re.compile(r"\b(jam|session|recital|show|concert|festival|holiday|anniversary|presents?|series|night|"
+                         r"party|tour|cafe|happy hour|showcase|nyc|celebrat\w*|tribute|evening|matinee|brunch|"
+                         r"spectacular|edition|experience|weekender|christmas|hanukkah|new year)\b|\d+/\d+|\bat\s",
+                         re.I)
 NOT_PERF_RX = re.compile(r"(@|\btickets?\b|^\W*$|^(tba|tbd|special guests?|more|guests?|friends|live music|music|"
                          r"jazz|blues|dj|djs|band|vinyl|open mic|jam session|jam|various artists|residents?|"
                          r"live band|house band|surprise guest|headliner|support|opener|free|"
@@ -181,7 +187,7 @@ def valid_perf(name: str | None, venues: list[str]) -> bool:
         return False
     if NOT_PERF_RX.search(name.strip()):
         return False
-    if re.fullmatch(r"[\d\s:./-]+", name):
+    if re.fullmatch(r"[\d\s:./-]+", name) or INSTRUMENT_RX.fullmatch(name.strip()):
         return False
     k = key(name)
     return not any(k and k == key(v) for v in venues)
@@ -191,15 +197,30 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
                       name_index: dict, thr_each: float):
     srcs_listing = set(pf["source"]) if len(pf) else set()
     keys = {}
+    rows_ = []
     for r in pf.itertuples():
+        nm = r.name_raw if isinstance(r.name_raw, str) else ""
+        if nm.count(",") >= 1 and all(1 <= len(x.split()) <= 4 for x in nm.split(",")) and not re.search(r"\b(jr|sr|inc)\b", nm, re.I):
+            for j, x in enumerate(nm.split(",")):
+                rows_.append(r._replace(name_raw=x.strip(), performer_key=f"{r.performer_key}#{j}"))
+        else:
+            rows_.append(r)
+    for r in rows_:
         if not valid_perf(r.name_raw, venues):
             continue
         d = keys.setdefault(r.performer_key, {"srcs": set(), "obs": set(), "names": Counter(), "link": False,
-                                               "ocr_only": True, "roles": Counter(), "order": [], "linked_src": set()})
+                                               "ocr_only": True, "roles": Counter(), "order": [], "linked_src": set(),
+                                               "bases": set()})
+        d["bases"].add(r.name_basis if isinstance(r.name_basis, str) else "?")
         d["srcs"].add(r.source)
         d["obs"].add(r.obs_id)
         nm0 = re.sub(r"\s\((\d+|us|uk|de|fr|it|nl|es|jp|ca|au|br|mx|gr|sl|nyc|tx|la)\)$", "", r.name_raw.strip(), flags=re.I)
         nm0 = re.sub(r"\s*\((w/|with)[^)]*$", "", nm0).strip(" (")
+        nm0 = re.sub(r"\s*\((?:(?:album|record|ep|single)? ?release(?: show| party)?|live|solo|dj set|full band|early|late"
+                     r"(?: show| set)?)\)$", "", nm0, flags=re.I).strip()
+        for v in venues:
+            if isinstance(v, str) and len(v) >= 4 and nm0.lower().endswith(" " + v.lower()):
+                nm0 = nm0[: -len(v)].strip(" -@,")
         if nm0.count("(") != nm0.count(")"):
             nm0 = nm0.replace("(", "").replace(")", "").strip()
         if not valid_perf(nm0, venues) or nm0.startswith("["):
@@ -226,6 +247,10 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         why = [f"{len(d['srcs'])} source(s)"] + (["performer link"] if d["link"] else [])
         nm = max(d["names"], key=lambda n: (d["names"][n], n != n.upper()))
         in_title = bool(tkey) and key(nm) and key(nm) in tkey
+        if re.search(r":\s|['\"“”‘’]{1}.*['\"“”‘’]|\bpresents?\b|\btour\b|\bwith\b$", nm, re.I):
+            conf_pen = 0.4
+        else:
+            conf_pen = 1.0
         if d["ocr_only"]:
             if in_title or len(d["srcs"]) > 1:
                 conf = min(conf, 0.75)
@@ -240,6 +265,13 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         if in_title:
             conf = min(0.99, conf + 0.1)
             why.append("in title")
+        if d["bases"] <= {"title_split", "?"} and not d["link"] and EVENT_WORDS.search(nm):
+            conf_pen *= 0.2
+            why.append("event wording split from title")
+        if d["srcs"] == {"songkick"} and len(srcs_listing) > 1 and not in_title:
+            conf_pen *= 0.2
+            why.append("Songkick-only headliner other sources omit")
+        conf *= conf_pen
         out.append(dict(key=pkey, name=nm, conf=round(conf, 3), obs=sorted(d["obs"]), srcs=sorted(d["srcs"]),
                         order=min(d["order"]), why=", ".join(why)))
     method = "rule"
@@ -256,6 +288,25 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
             method = "title_act"
     if not out:
         return None
+    # lineup titles ("A, B // C • D"): order by title position; add corroborated missing names
+    titles = [t for t in g.loc[~g["source"].isin(["songkick", "jambase"]), "title"].dropna()] + ([title] if title else [])
+    tkeys = [key(t) for t in titles]
+    def tpos(nm):
+        k = key(nm)
+        ps = [tk.find(k) for tk in tkeys if k and tk.find(k) >= 0]
+        return min(ps) if ps else 10 ** 6
+    for p in out:
+        p["order"] = (0 if tpos(p["name"]) < 10 ** 6 else 1, tpos(p["name"]), p["order"])
+    if title and out:
+        parts = [x.strip(" .!&+") for x in re.split(r"\s*(?:,|//|•|\|| / | w/ | with | & more)\s*", title) if x.strip()]
+        parts = [x for x in parts if 1 <= len(x.split()) <= 5 and valid_perf(x, venues) and not EVENT_WORDS.search(x)
+                 and not INSTRUMENT_RX.fullmatch(x.strip())]
+        have = {key(p["name"]) for p in out}
+        if len(parts) >= 2 and sum(key(x) in have for x in parts) >= 1:
+            for x in parts:
+                if key(x) not in have and not re.fullmatch(r"(and )?more!?|special guests?|tba|friends", x, re.I):
+                    out.append(dict(key=None, name=fix_case(x), conf=0.75, obs=sorted(g["obs_id"]), srcs=sorted(set(g["source"])),
+                                    order=(0, tpos(x), (9, 0, 99)), why="named in a lineup title with corroborated acts"))
     out.sort(key=lambda x: x["order"])
     seen, dedup = set(), []
     for p in out:                       # one display name per spelling
@@ -264,7 +315,10 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
             continue
         seen.add(k)
         dedup.append(p)
-    out = dedup
+    # a core name repeated inside a longer billing ("Emmet Cohen" with "Emmet Cohen Trio") is one act
+    keys_ = [key(p["name"]) for p in dedup]
+    out = [p for p, k in zip(dedup, keys_)
+           if not any(o != k and k in o and (len(k) >= 5 or p["key"] is None) for o in keys_)]
     shown = [p for p in out if p["conf"] >= thr_each]
     head = out[0]
     conf = head["conf"] if head in shown else head["conf"]
@@ -464,7 +518,8 @@ def choose_venue(g, matched):
     disp = max(spell, key=lambda s: (not is_address(s), spell[s], -abs(len(s) - 18)))
     conf = conf_from(top, rival)
     why = f"{len(srcs)} source(s)"
-    if re.match(r"^(tba|tbd|secret|undisclosed|location|private|new york city|nyc|brooklyn|manhattan|queens|online)\b|"
+    if re.match(r"^(tba|tbd|secret|undisclosed|location|private location|online)\b|^(new york city|nyc|new york|"
+                r"brooklyn|manhattan|queens|bronx|staten island)\W*(\(\s*nyc\s*\))?\W*$|"
                 r"secret location|location (emailed|tba|revealed|sent)|\(location", disp, re.I):
         conf *= 0.3
         why += "; placeholder / secret location"
@@ -788,6 +843,14 @@ def main():
         for vk_ in {key(clean_venue(v) or "") for v in gg["venue_raw"].dropna()} - {""}:
             vst[vk_][1] += 1
             vst[vk_][0] += int(mus)
+    vdj = defaultdict(lambda: [0, 0])
+    for eid, gg in obs_g.items():
+        djish = "resident_advisor" in set(gg["source"]) or bool(FIT.DJ_WORD.search(" ".join(gg["title"].dropna())))
+        for vk_ in {key(clean_venue(v) or "") for v in gg["venue_raw"].dropna()} - {""}:
+            vdj[vk_][1] += 1
+            vdj[vk_][0] += int(djish)
+    FIT.VSTATS_DJ.clear()
+    FIT.VSTATS_DJ.update({k: tuple(v) for k, v in vdj.items()})
     FIT.VSTATS.clear()
     FIT.VSTATS.update({k: tuple(v) for k, v in vst.items()})
     perf_by_obs = {k: v for k, v in perf.groupby("obs_id")}
@@ -989,6 +1052,9 @@ def write_desc_choice(ev, obs, dfeat_df, ck):
             why.append("mentions another date")
         if L < 40:
             s -= 0.2
+        if src in ("donyc", "songkick", "jambase") and L < 260:
+            s -= 0.35          # listing templates ("X at Venue in City, Day. Tickets, set times ...")
+            why.append("listing template text")
         return round(s, 3), "; ".join(why)
     for eid, gg in d.groupby("event_id"):
         cand = []

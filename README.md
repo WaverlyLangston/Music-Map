@@ -128,6 +128,22 @@ provenance. Code `musicmap/eventdedupe/`, data `data/eventdedupe/`, docs `docs/e
   27% of events seen by 2+ sources; 450 sibling (early/late set) edges; 50 events flagged as same-source double listings.
 - **Quality (self-estimates):** residual duplicates 3.1% [1.8–5.3], false merges 0.45% [0.08–2.5].
 
+## Event display info (Dec 2026)
+The value the map shows for every display field of every event, a map-fit class, and the displayable flag. Code
+`musicmap/eventdisplay/`, data `data/eventdisplay/`, docs `docs/eventdisplay/` ([METHODS](docs/eventdisplay/METHODS.md),
+[audit](docs/eventdisplay/audit.md), [LOG](docs/eventdisplay/LOG.md), [missing](docs/eventdisplay/missing.md)).
+Rebuild: `python -m musicmap.eventdisplay.build && python -m musicmap.eventdisplay.report` (link check in the
+`eventdisplay` Actions workflow).
+- **Tables:** `display_fields.parquet` (event × field: value, display value, confidence, shown, sources, method,
+  reason, alternatives), `event_display.parquet` (one row per event: shown values, confidences, fit, flags
+  `displayable`, `date_unconfirmed`, `needs_review`), `map_fit.parquet`, `description_choice.parquet` (pointers only),
+  `link_checks.parquet`; `eventdisplay.duckdb` (gitignored) with views `event_map` (what the app reads),
+  `event_missing`, `event_fit_review`.
+- **Result:** 1,332 of 6,956 events displayable; map fit: fit 1,430, likely_fit 771, borderline 1,442, unlikely 2,369,
+  out 944 (201 outside NYC).
+- **Quality (self-estimates, final audit):** date 100% [98.4–100], start 100% [97.7–100], name 99.5% [97.3–99.9],
+  venue 100% [98.3–100], links 100%, performers 92.8% [88.3–95.7]; displayable events in scope 98.3% [95.2–99.4].
+
 ## Rules (venue stages)
 Identifies as `MusicMapPilotBot/0.1`; obeys robots.txt (including on every redirect hop) and skips Crawl-delay > 20 s;
 ≥2 s between requests per host (3 s for venue websites); no Ticketmaster or SeatGeek data; no API keys or paid sources;

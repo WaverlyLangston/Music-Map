@@ -123,6 +123,8 @@ def clean_title(t: str | None, venues: list[str] | None = None) -> str | None:
 def is_generic(title: str | None, venues: list[str] | None = None) -> bool:
     if not title:
         return True
+    if re.fullmatch(r"\$?\s?\d+(\.\d\d)?\s?\+?|free|sold out|tba|tbd", title.strip(), re.I):
+        return True
     k = key(title)
     if GENERIC_RX.match(title.strip()):
         return True
