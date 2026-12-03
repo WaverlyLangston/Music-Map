@@ -1094,7 +1094,7 @@ def eventbrite_api(ctx: EvCtx):
             continue
         cont = None
         while True:
-            params = {"status": "live", "order_by": "start_asc", "page_size": 50,
+            params = {"status": "live", "order_by": "start_asc",
                       "expand": "venue,organizer,ticket_availability,category,subcategory,format"}
             if cont:
                 params["continuation"] = cont
