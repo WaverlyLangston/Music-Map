@@ -529,7 +529,8 @@ def nycjazzrecord(ctx: EvCtx):
 def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=False):
     ctx.source_is_music = music  # general events calendar: music evidence must come from the listing
     page = 1
-    while not ctx.out_of_time():
+    seen_ids = set()
+    while not ctx.out_of_time() and page <= 120:
         p = ctx.get(f"{base}/wp-json/tribe/events/v1/events", params={"per_page": 50, "page": page,
                     "start_date": "2026-12-01 00:00:00", "end_date": "2026-12-31 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
         if not p.ok:
@@ -537,6 +538,10 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
                 ctx.notes.append(f"page {page} -> {p.status}")
             break
         j = p.json()
+        ids = [e.get("id") for e in j.get("events", [])]
+        if not ids or set(ids) <= seen_ids:
+            break
+        seen_ids |= set(ids)
         for e in j.get("events", []):
             v = e.get("venue") or {}
             if isinstance(v, list):
@@ -564,7 +569,7 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
                      "contacts": [{"kind": "phone", "value": v.get("phone"), "label": "venue"}] if v.get("phone") else []}
             names, _ = schema.split_lineup(e.get("title")) if re.search(r"\b(w/|with|feat\.?)\b", e.get("title") or "", re.I) else ([], [])
             ctx.add(ev, [{"name": n, "name_basis": "title_split"} for n in names], venue)
-        if not j.get("next_rest_url") or not j.get("events"):
+        if j.get("total_pages") and page >= int(j["total_pages"]):
             break
         page += 1
     ctx.stats["pages"] = page
@@ -1031,6 +1036,10 @@ def seatgeek(ctx: EvCtx):
             ctx.notes.append(f"page {page} -> {p.status}")
             break
         j = p.json()
+        ids = [e.get("id") for e in j.get("events", [])]
+        if not ids or set(ids) <= seen_ids:
+            break
+        seen_ids |= set(ids)
         for e in j.get("events", []):
             v = e.get("venue") or {}
             loc = v.get("location") or {}
