@@ -115,6 +115,19 @@ observation per event per source, no dedupe or venue pairing yet. Code `musicmap
 - **Rules for this stage** differ from the venue stages: robots.txt recorded, not enforced; Ticketmaster/SeatGeek and
   free API keys allowed (keys are repo secrets). Blocks are still never evaded.
 
+## Event deduplication (Dec 2026)
+One row per unique December event (one performance at one place at one time), every source value kept with
+provenance. Code `musicmap/eventdedupe/`, data `data/eventdedupe/`, docs `docs/eventdedupe/`
+([METHODS](docs/eventdedupe/METHODS.md), [audit](docs/eventdedupe/audit.md), [LOG](docs/eventdedupe/LOG.md),
+[date reliability](docs/eventdedupe/date_reliability.md)). Rebuild: `bash scripts/eventdedupe_all.sh 4`.
+- **Tables:** `events.parquet` (provisional best values, `parent_id`, `same_night_group`, `series_id`, flags,
+  `review_flag`), `event_values_{core,venue,performers,links}.parquet`, `links.parquet` (every observation once),
+  `relations.parquet`, `performer_keys.parquet`, `date_conflicts.parquet`, `pair_decisions.parquet`,
+  `registry.parquet`; `eventdedupe.duckdb` (gitignored) with views `event_best`, `event_conflicts`, `event_family`.
+- **Result:** 9,830 observations → 6,956 events (6,417 performances, 316 series, 80 festivals, 143 listing-only);
+  27% of events seen by 2+ sources; 450 sibling (early/late set) edges; 50 events flagged as same-source double listings.
+- **Quality (self-estimates):** residual duplicates 3.1% [1.8–5.3], false merges 0.45% [0.08–2.5].
+
 ## Rules (venue stages)
 Identifies as `MusicMapPilotBot/0.1`; obeys robots.txt (including on every redirect hop) and skips Crawl-delay > 20 s;
 ≥2 s between requests per host (3 s for venue websites); no Ticketmaster or SeatGeek data; no API keys or paid sources;

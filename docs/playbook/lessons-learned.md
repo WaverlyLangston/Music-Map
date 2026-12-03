@@ -97,3 +97,18 @@ these when writing the next version. Ordered by priority within each section.
 - Free OCR (Tesseract) on event flyers has low precision on stylised artwork; it is only usable behind a gate (name
   also in the title, or a clean read that is not ordinary English words). Keep raw candidates separately so the gate
   can be changed without re-reading images (`images.regate`).
+
+## Event deduplication (stage 5, 2026-12-03)
+- **Hard constraints beat scores for events.** Encode "one act can't be at two venues", "one platform gives one show
+  one id" and "a source lists a show once" as ordered rules and cannot-links; Splink alone over-merged dense jazz clubs.
+- **Guard clusters by source.** Only explicit edges may join two clusters that both already contain the same source;
+  this stopped chained merges through umbrella venue names (Smalls/Mezzrow, Elsewhere rooms).
+- **Profile link keys before trusting them**: a key is identity only if it spans ≤2 nights, ≤6 observations and no
+  source reuses it for another slot. Venue ticket pages and festival passes fail.
+- **"Two sets" needs a source that lists two sets.** At multi-set venues, two sources each listing one set 1–2 h apart
+  usually disagree on the clock (doors vs show); only call it early/late when some source lists the act twice.
+- **Aggregator clock times can be placeholders** (Songkick 03:30/06:00/09:00/12:00); treat them as date-only.
+- **Pass the iteration argument to every script** (`eventdedupe_all.sh <it>`); a missing argument silently relabels outputs.
+- **Write label files with the csv module** — reasons contain commas.
+- **Exact same-source double listings are common on Eventbrite** (organizers repost a show under a new id); Waverly's
+  rule: merge on exact title + time + venue and flag for review.
