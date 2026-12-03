@@ -1,0 +1,89 @@
+{
+ "url": "https://bushwickdaily.com/events/f38d2f6e-c462-4fad-a200-527776ebdad9",
+ "final_url": "https://bushwickdaily.com/events/f38d2f6e-c462-4fad-a200-527776ebdad9",
+ "status": 200,
+ "content_type": "text/html; charset=utf-8",
+ "bytes": 52871,
+ "blocked": null,
+ "title": "Celebrate Hanukkah with LICM | Bushwick Daily Events",
+ "jsonld_types": {
+  "Organization": 1,
+  "WebSite": 1,
+  "Event": 1,
+  "BreadcrumbList": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Celebrate Hanukkah with LICM",
+  "description": "Hands-on Hanukkah program at the Long Island Children's Muse",
+  "url": "https://events.bushwickdaily.com/events/f38d2f6e-c462-4fad-a",
+  "image": [
+   1,
+   "https://bdcal-photo.s3.us-east-1.amazonaws.com/event-banners"
+  ],
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "startDate": "2026-11-29T18:00:00.000Z",
+  "location": {
+   "@type": "Place",
+   "name": "Long Island Children's Museum",
+   "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "NY",
+    "addressCountry": "US",
+    "streetAddress": "11 Davis Ave., Garden City"
+   }
+  },
+  "offers": {
+   "@type": "Offer",
+   "price": "0.00",
+   "priceCurrency": "USD",
+   "url": "https://events.bushwickdaily.com/events/f38d2f6e-c462-4fad-a",
+   "availability": "https://schema.org/InStock"
+  }
+ },
+ "jsonld_events": 1,
+ "jsonld_sample": [
+  {
+   "name": "Celebrate Hanukkah with LICM",
+   "startDate": "2026-11-29T18:00:00.000Z",
+   "doorTime": null,
+   "venue": "Long Island Children's Museum",
+   "has_address": true,
+   "performers": 0,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "self.__next_f",
+  "ld+json"
+ ],
+ "script_hosts": [],
+ "feeds": [],
+ "links": {
+  "total": 10,
+  "eventish": 0,
+  "eventish_sample": [],
+  "ical": [],
+  "pagination": []
+ },
+ "text_len": 596,
+ "dec_dates_in_text": 0,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:35:36+00:00"
+}
