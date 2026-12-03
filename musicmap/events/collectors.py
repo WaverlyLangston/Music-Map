@@ -1081,6 +1081,10 @@ def eventbrite_api(ctx: EvCtx):
     orgs = set(map(str, (ck.get("orgs") or []) + (ck.get("done_orgs") or [])))
     ev_tab = schema.read_table("events")
     orgs |= set(ev_tab.loc[ev_tab["source"] == "eventbrite", "organizer_source_id"].dropna().astype(str))
+    for u in _collect_platform_urls(r"eventbrite\.com/o/"):  # also organizers seen in the venue crawl
+        m = re.search(r"-(\d{6,})/?$", u.split("?")[0])
+        if m:
+            orgs.add(m.group(1))
     orgs = sorted(o for o in orgs if o.isdigit())
     ctx.stats["organizers"] = len(orgs)
     H = {"Authorization": f"Bearer {tok}"}
