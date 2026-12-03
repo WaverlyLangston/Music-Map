@@ -1,0 +1,5 @@
+shard 9/12: 480 URLs to check (0 done)
+  100/480 [('live', 71), ('blocked', 13), ('redirected', 10), ('dead', 5), ('error', 1)]
+  200/480 [('live', 124), ('blocked', 45), ('redirected', 17), ('dead', 13), ('error', 1)]
+  400/480 [('live', 278), ('blocked', 63), ('skipped_host_blocked', 28), ('redirected', 17), ('dead', 13), ('error', 1)]
+done [('live', 358), ('blocked', 63), ('skipped_host_blocked', 28), ('redirected', 17), ('dead', 13), ('error', 1)] blocked hosts: {'prod-nts-api.seeticketsusa.us': 1, 'seatgeek.com': 2, 'seetickets.us': 25, 'shotgun.live': 23, 'jambase.com': 12}
