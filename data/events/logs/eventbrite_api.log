@@ -1,6 +1,10 @@
 
 ===== eventbrite_api =====
-[commit] events: eventbrite_api partial (0 kept, run 47024857421)
+[commit] events: eventbrite_api partial (200 kept, run 47027947799)
+[commit] events: eventbrite_api partial (400 kept, run 47027947799)
+[commit] events: eventbrite_api partial (600 kept, run 47027947799)
+[commit] events: eventbrite_api partial (800 kept, run 47027947799)
+[commit] events: eventbrite_api partial (944 kept, run 47027947799)
 {
  "source": "eventbrite_api",
  "shard": null,
@@ -14,23 +18,30 @@
  },
  "key": "EVENTBRITE_TOKEN",
  "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
- "status": "empty",
- "runtime_s": 1347,
- "notes": "org 10023790784 -> 400: {\"error\":\"ARGUMENTS_ERROR\",\"error_description\":\"There are errors with your arguments: page_size - Unknown parameter\",\"status_code\":400}",
+ "status": "partial",
+ "runtime_s": 20356,
+ "notes": "",
  "stats": {
   "organizers": 673,
-  "requests": 673,
-  "org_http_400": 673,
-  "first_error": 1
+  "requests": 9712,
+  "seen": 4081,
+  "dropped_scope": 64,
+  "dropped_scope_generic_dj_without_live_music": 48,
+  "kept": 944,
+  "scope_borderline": 631,
+  "scope_keep": 313,
+  "dropped_outside_nyc": 2928,
+  "dropped_scope_exclusion_signals_without_music": 16,
+  "dropped_location_unknown": 145
  },
  "fetch": {
-  "fetched": 673,
+  "fetched": 9712,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47024857421",
- "finished_at": "2026-12-03T03:28:22+00:00"
+ "run_id": "47027947799",
+ "finished_at": "2026-12-03T09:08:49+00:00"
 }
------ eventbrite_api done in 1347s
-[commit] events: eventbrite_api (run 47024857421)
+----- eventbrite_api done in 20356s
+[commit] events: eventbrite_api (run 47027947799)
