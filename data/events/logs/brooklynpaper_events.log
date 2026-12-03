@@ -1,14 +1,5 @@
 
 ===== brooklynpaper_events =====
-Traceback (most recent call last):
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/events/__main__.py", line 70, in run_source
-    S.fn(ctx)
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/events/collectors.py", line 541, in brooklynpaper_events
-    _tribe(ctx, "https://events.brooklynpaper.com", "brooklynpaper")
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/events/collectors.py", line 514, in _tribe
-    cats = [c.get("name") for c in e.get("categories") or [] if c.get("name")]
-                                                                ^^^^^
-AttributeError: 'str' object has no attribute 'get'
 {
  "source": "brooklynpaper_events",
  "shard": null,
@@ -22,20 +13,27 @@ AttributeError: 'str' object has no attribute 'get'
  },
  "key": "",
  "terms": "",
- "status": "error",
- "runtime_s": 1,
- "notes": "AttributeError: 'str' object has no attribute 'get'",
+ "status": "done",
+ "runtime_s": 0,
+ "notes": "",
  "stats": {
-  "requests": 1
+  "requests": 1,
+  "seen": 16,
+  "kept": 15,
+  "scope_borderline": 9,
+  "scope_keep": 6,
+  "dropped_scope": 1,
+  "dropped_scope_exclusion_signals_without_music": 1,
+  "pages": 1
  },
  "fetch": {
-  "fetched": 1,
-  "cache_hits": 0,
+  "fetched": 0,
+  "cache_hits": 1,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47019647534",
- "finished_at": "2026-12-03T02:26:56+00:00"
+ "run_id": "47020204217",
+ "finished_at": "2026-12-03T02:31:07+00:00"
 }
------ brooklynpaper_events done in 1s
-[commit] events: brooklynpaper_events (run 47019647534)
+----- brooklynpaper_events done in 0s
+[commit] events: brooklynpaper_events (run 47020204217)
