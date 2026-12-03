@@ -1,0 +1,37 @@
+{
+ "source": "brooklynpaper_events",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://events.brooklynpaper.com/",
+ "found_how": "prompt list",
+ "method": "api (The Events Calendar REST: /wp-json/tribe/events/v1/events, December window)",
+ "robots": {
+  "events.brooklynpaper.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "error",
+ "runtime_s": 1,
+ "notes": "AttributeError: 'str' object has no attribute 'get'",
+ "stats": {
+  "requests": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:56+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "error",
+   "runtime_s": 1,
+   "finished_at": "2026-12-03T02:26:56+00:00",
+   "kept": 0
+  }
+ ]
+}
