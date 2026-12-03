@@ -84,3 +84,10 @@ Night" (DJ events without DJ wording), and an outside-NYC venue (Tarrytown) not 
 40 events with two candidates, judged from public excerpts and the stored features: the best pointer was at least as
 good as the second in 35 (87.5%). Misses: a Songkick template ("X at Venue at time") preferred over a DoNYC template
 that names more acts.
+
+## Vetting sheet for a person
+
+100 events (40 displayable multi-source, 25 borderline fit, 20 flagged and not displayable, 15 displayable
+single-source; none from the review or audit samples): https://claude.ai/artifact/9zWCbnobjzKEhZxrvLtai2 — display
+values next to their top alternatives and links, fit class and reasons, a correct/wrong/unclear dropdown per field and
+an in/out/borderline dropdown for fit. Source CSV: `data/eventdisplay/work/event_vetting.csv` (gitignored).
