@@ -1,0 +1,41 @@
+{
+ "source": "allevents",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://allevents.in/new%20york/music",
+ "found_how": "prompt list (aggregators)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "allevents.in": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 15,
+  "kept": 15,
+  "scope_keep": 14,
+  "scope_borderline": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:14+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "done",
+   "runtime_s": 1,
+   "finished_at": "2026-12-03T02:27:14+00:00",
+   "kept": 15
+  }
+ ]
+}
