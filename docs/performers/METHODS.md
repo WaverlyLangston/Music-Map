@@ -67,7 +67,7 @@ audit.py     fresh audit sample and rates
       platform), **under the same name** (variant names are not linked).
    4. **No disqualifier**: two links of one type; an anchor shared with other names in the data; generic links;
       dead / parked anchor pages; names from OCR / title splits only; short or common-word names without
-      reciprocity; MusicBrainz name collisions (≥2 exact-name artists) unless the matched link resolves to one
+      reciprocity; an unfinished MusicBrainz name search (`collision_check_incomplete`); MusicBrainz name collisions (≥2 exact-name artists) unless the matched link resolves to one
       MusicBrainz artist; comedian / host rows.
    5. **Claude's review**: every proposal judged correct / wrong / unsure with a reason; only `correct` is admitted.
 5. **Event links (build.py)**: every displayable event where the admitted performer's billing is backed by the
@@ -93,6 +93,15 @@ audit.py     fresh audit sample and rates
   (`ATTACH_PLATFORM_LINKS = False` in `gate.py`).
 - So admission runs almost entirely on **mutual reciprocity** (site ↔ Bandcamp / YouTube channel) plus two cases of
   DoNYC site + Eventbrite Spotify cross-linking.
+
+## Name–link ledger (Waverly, 2026-12-03)
+
+`ledger.py` keeps every observed pairing of a performer name with a website / streaming / platform link
+(`ledger/link_observations.parquet`, append-only per run: source, family, event, name quality) and a pair summary
+(`ledger/name_link_pairs.parquet`: events, sources, families, runs, name on fetched page, conflicts, provisional
+score, status single / repeated / conflict / confirmed, `performer_id` when confirmed). Later runs compare new events
+against it; repeated independent sightings raise confidence. Promotion into `performers` still requires the admission
+rule (open decision 10 in the playbook).
 
 ## Outputs
 

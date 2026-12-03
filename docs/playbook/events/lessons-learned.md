@@ -72,3 +72,17 @@ Actions mechanics.
   sources (and from RA/DJ listings) separated DJ clubs, jazz rooms and theatres better than any keyword.
 - **Train on audits, hold out the next one.** Refitting the fit model on audit labels helped, but only a fresh audit
   measures it; the last audit is never used for training.
+
+## Performer dataset (2026-12-03)
+- **Only two sources carry performer links** (DoNYC artist socials, Eventbrite performer URLs), one link per
+  observation, never Instagram. Two-source agreement is impossible with today's sources; add Bandsintown / Songkick
+  artist APIs or Ticketmaster attractions (free keys) to get a second family.
+- **Mutual reciprocity works**: the source's site and a YouTube channel / Bandcamp page that link to each other and
+  both show the name; no identity error in the audit. Dice, Songkick and JamBase artist pages list no artist links.
+- **Name-matched site attribution is the real risk**: DoNYC attached a German artist's site to a fragment "Mel" and a
+  Vermont folk singer's site to a Brooklyn jazz singer. Collision checks and review caught both; keep them.
+- **MusicBrainz rate-limits** even at ≤1 req/s: respect Retry-After; treat an unfinished name search as unchecked.
+- **Re-normalise fetched links** with the current classifier at gate time (a YouTube subscribe link was stored as an
+  anchor until the classifier was fixed).
+- **Keep a ledger, not just the confirmed set** (Waverly): record every name ↔ link sighting per run so confidence can
+  grow from repeated, independent sightings.

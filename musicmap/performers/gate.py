@@ -233,6 +233,8 @@ def build():
         for n in disp_names:
             hits = [a for a in mb_name.get(fold(n), []) if a.get("score", 0) >= 95 and fold(a.get("name")) == fold(n)]
             coll = max(coll, len({a["mbid"] for a in hits}))
+        if not mb_ids and any(fold(n) not in mb_name for n in disp_names if fold(n)):
+            fails.append("collision_check_incomplete")
         if coll >= 2 and not mb_ids:
             fails.append(f"name_collision_mb:{coll}")
         if not good:

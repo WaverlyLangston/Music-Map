@@ -149,6 +149,20 @@ Rebuild: `bash scripts/eventdisplay_all.sh` (link check first, in the `eventdisp
 - **Quality (self-estimates, final audit):** date 100% [98.4–100], start 100% [97.7–100], name 99.5% [97.3–99.9],
   venue 100% [98.3–100], links 100%, performers 92.8% [88.3–95.7]; displayable events in scope 98.3% [95.2–99.4].
 
+## Performer dataset (Dec 2026)
+Strict, reviewed performer identities for the map, plus a name–link ledger that later runs build on.
+- **88 confirmed performers** (`data/performers/performers.parquet`): each with a stable `pf_…` id, the performer's
+  own name styling, 190 identity links (own website, YouTube channel, Bandcamp, Spotify), 111 links to displayable
+  events, bio pointers (text only in `Music-Map-private`). Every one reviewed by Claude; audit of all 88: identity and
+  event links 100% (self-estimated).
+- **Admission:** an identity link from a source, tied back by a fetched page that links back to it, the name on the
+  page, and a backed billing at a displayable event; no conflicts or MusicBrainz name collisions.
+- **Name–link ledger** (`data/performers/ledger/`): every observed name ↔ website / streaming / platform link pair, by
+  source, event and run, so repeated independent sightings can raise confidence over time.
+- Code `musicmap/performers/`, Actions workflow `performers` (fetch, MusicBrainz, bio features), docs
+  `docs/performers/` and playbook `docs/playbook/events/04-performers.md`. Vetting sheet (unlabelled):
+  https://claude.ai/artifact/VAAA3C6sKtrmwFgSbXWj4P
+
 ## Rules (venue stages)
 Identifies as `MusicMapPilotBot/0.1`; obeys robots.txt (including on every redirect hop) and skips Crawl-delay > 20 s;
 ≥2 s between requests per host (3 s for venue websites); no Ticketmaster or SeatGeek data; no API keys or paid sources;

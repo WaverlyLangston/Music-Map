@@ -10,6 +10,7 @@ and the scope rules have moved on since (now [../music-scope.md](../music-scope.
 | 1. Collect | [01-collection-prompt.md](01-collection-prompt.md) | `claude/nyc-events-collection-prompt.md` | `Read claude/nyc-events-collection-prompt.md and execute it end to end.` |
 | 2. Dedupe | [02-dedupe-prompt.md](02-dedupe-prompt.md) | `claude/event-dedupe-prompt.md` | `Read claude/event-dedupe-prompt.md and execute it end to end.` |
 | 3. Display | [03-display-prompt.md](03-display-prompt.md) | `claude/event-display-info-prompt.md` | `Read claude/event-display-info-prompt.md and execute end-to-end.` |
+| 4. Performers | [04-performer-dataset-prompt.md](04-performer-dataset-prompt.md) | `claude/performer-dataset-prompt.md` | `Read claude/performer-dataset-prompt.md and build the performer dataset.` |
 
 **To start a new run:** the prompts point at December 2026 inputs and counts. For another month, either edit a copy
 of the prompt (dates, counts, "Decisions already made") or simply ask: "Follow `docs/playbook/events/README.md` and
