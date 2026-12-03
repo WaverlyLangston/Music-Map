@@ -592,7 +592,6 @@ def classicalvoice(ctx: EvCtx):
 # ---------------------------------------------------------------- generic JSON-LD listing pages --
 GENERIC_LD = {
     "salsavida": ("https://www.salsavida.com/guides/new-york/new-york-city/calendar/", "web search (Latin/salsa calendar)", "listing"),
-    "allevents": ("https://allevents.in/new%20york/music", "prompt list (aggregators)", "aggregator"),
     "humanitix": ("https://humanitix.com/us/events/us--ny--new-york", "prompt list (ticketing)", "ticketing"),
 }
 
@@ -613,6 +612,30 @@ def _generic(name, url, how, stype):
 
 for _n, (_u, _h, _t) in GENERIC_LD.items():
     _generic(_n, _u, _h, _t)
+
+
+@source("allevents", "aggregator", url="https://allevents.in/new%20york/music", tier="1", found_how="web search (aggregators)",
+        method="jsonld (city music listing, 15 events per page, paged until empty; NYC kept by address)")
+def allevents(ctx: EvCtx):
+    ctx.loc_required = True
+    for city in ("new%20york", "brooklyn", "queens", "bronx", "staten%20island"):
+        for page in range(1, 80):
+            if ctx.out_of_time():
+                return
+            u = f"https://allevents.in/{city}/music" + (f"?page={page}" if page > 1 else "")
+            p = ctx.get(u, max_age_h=12, raise_blocked=False)
+            if is_blocked(p):
+                raise Blocked(f"{is_blocked(p)} at {u}")
+            nodes = ld.events_in(p.body) if p.ok else []
+            new = 0
+            for n in nodes:
+                ev, perfs, venue = ld.to_ev(n, u)
+                ev["source_event_id"] = ev["source_url"]
+                ev["extras"]["list_page"] = u
+                new += ctx.add(ev, perfs, venue)
+            ctx.bump("pages")
+            if not nodes or (new == 0 and page > 3):
+                break
 
 
 # =============================================================== TIER 2: ticketing platforms ===
