@@ -1,0 +1,35 @@
+
+===== classicalvoice =====
+{
+ "source": "classicalvoice",
+ "shard": null,
+ "source_type": "editorial",
+ "tier": "1",
+ "url": "https://classicalvoiceamerica.org/events/",
+ "found_how": "web search (classical calendar)",
+ "method": "api (The Events Calendar REST, December window; NYC kept by venue address)",
+ "robots": {
+  "classicalvoiceamerica.org": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 6,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 12,
+  "dropped_location_unknown": 12,
+  "pages": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:56+00:00"
+}
+----- classicalvoice done in 6s
+[commit] events: classicalvoice (run 47019647534)
