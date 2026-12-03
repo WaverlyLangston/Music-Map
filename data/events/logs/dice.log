@@ -1,0 +1,47 @@
+
+===== dice =====
+{
+ "source": "dice",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "https://dice.fm/browse/new-york",
+ "found_how": "prompt list",
+ "method": "embedded_json (browse pages incl. ~160 genre filters + NYC venue pages) -> each December event page (jsonld + __NEXT_DATA__)",
+ "robots": {
+  "dice.fm": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 8282,
+ "notes": "",
+ "stats": {
+  "requests": 4081,
+  "nyc_venue_pages": 673,
+  "browse_ids": 410,
+  "event_urls": 3278,
+  "event_urls_december": 3230,
+  "seen": 3229,
+  "kept": 820,
+  "scope_keep": 650,
+  "scope_borderline": 170,
+  "dropped_date_outside_window": 2280,
+  "event_page_fail": 1,
+  "dropped_scope": 117,
+  "dropped_scope_generic_dj_without_live_music": 82,
+  "dropped_scope_exclusion_signals_without_live_music": 35,
+  "dropped_outside_nyc": 10,
+  "dup_in_run": 2
+ },
+ "fetch": {
+  "fetched": 4077,
+  "cache_hits": 4,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T04:44:48+00:00"
+}
+----- dice done in 8282s
+[commit] events: dice (run 47019647534)
