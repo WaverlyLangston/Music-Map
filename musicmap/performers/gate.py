@@ -133,7 +133,9 @@ def build():
 
     # MusicBrainz: url -> artists; name -> exact-name hits
     mb_url = {r.key: jl(r.artists) for r in mb[mb["query"] == "url"].itertuples()} if len(mb) else {}
-    mb_name = {r.key: jl(r.artists) for r in mb[mb["query"] == "name"].itertuples()} if len(mb) else {}
+    mb_name = {}
+    for r in (mb[(mb["query"] == "name") & (mb["found"] == True)].itertuples() if len(mb) else []):  # noqa: E712
+        mb_name.setdefault(fold(r.key), []).extend(jl(r.artists))
     mb_art = {r.key: r for r in mb[mb["query"] == "artist"].itertuples()} if len(mb) else {}
 
     def out_of(norm):
@@ -229,7 +231,7 @@ def build():
         coll = 0
         mb_ids = {a["mbid"] for c in good for a in c["mb_artists"]}
         for n in disp_names:
-            hits = [a for a in mb_name.get(n, []) if a.get("score", 0) >= 95 and fold(a.get("name")) == fold(n)]
+            hits = [a for a in mb_name.get(fold(n), []) if a.get("score", 0) >= 95 and fold(a.get("name")) == fold(n)]
             coll = max(coll, len({a["mbid"] for a in hits}))
         if coll >= 2 and not mb_ids:
             fails.append(f"name_collision_mb:{coll}")
