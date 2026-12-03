@@ -252,11 +252,14 @@ def scope_tag(text: str, genres: list | None, category: str | None, n_performers
     excl = [x for x in excl if not (x == "theatre" and re.search(r"\b(theat(er|re)\b.*\b(music|concert|band|jazz))", blob, re.I))]
     dj = cs.dj_evidence(blob)
     live = bool(LIVE_RX.search(blob)) or bool(genres and any(LIVE_RX.search(str(g)) for g in genres))
-    if excl and not live and not source_is_music:
+    # rule ids: musicmap/eventscope.py and docs/playbook/events/music-scope.md
+    if set(excl) & {"karaoke", "trivia", "dueling_pianos"}:                        # M2: out even with live music
+        decision, why = "drop", "always_out:" + ",".join(sorted(set(excl) & {"karaoke", "trivia", "dueling_pianos"}))
+    elif excl and not live and not source_is_music:                               # M6
         decision, why = "drop", "exclusion_signals_without_music"
-    elif excl and not live and set(excl) & {"comedy", "karaoke", "trivia", "dueling_pianos"}:
+    elif excl and not live and "comedy" in excl:                                  # M3
         decision, why = "drop", "exclusion_signals_without_live_music"
-    elif dj == "generic" and not live:
+    elif dj == "generic" and not live:                                            # M5
         decision, why = "drop", "generic_dj_without_live_music"
     elif excl or (dj != "none") or not (live or source_is_music):
         decision, why = "borderline", ",".join(excl + ([f"dj_{dj}"] if dj != "none" else []) + ([] if (live or source_is_music) else ["no_music_evidence"]))
@@ -451,7 +454,10 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
         return None, "no_date"
     venue = dict(venue or {})
     boro, basis = borough_of(venue)
-    if basis == "outside":
+    if basis == "outside":                                                        # M7
+        return None, "outside_nyc"
+    from ..eventscope import away_from_nyc
+    if away_from_nyc(venue.get("city"), venue.get("lat"), venue.get("lon"), ev.get("description"), source):   # M7
         return None, "outside_nyc"
     if basis == "none" and loc_required:
         return None, "location_unknown"

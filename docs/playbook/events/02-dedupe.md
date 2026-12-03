@@ -1,9 +1,9 @@
-# Stage 5 — Event deduplication (December 2026)
+# Events 2 — Deduplication (December 2026)
 
-Turns the raw December event collection (stage 4) into one row per unique event, keeping every value every source
+Turns the raw December event collection (events stage 1) into one row per unique event, keeping every value every source
 recorded with its provenance. Code `musicmap/eventdedupe/`, data `data/eventdedupe/`, docs `docs/eventdedupe/`
-([METHODS](../eventdedupe/METHODS.md), [audit](../eventdedupe/audit.md), [LOG](../eventdedupe/LOG.md),
-[date reliability](../eventdedupe/date_reliability.md)). Prompt: [prompts/05-event-dedupe-prompt.md](prompts/05-event-dedupe-prompt.md).
+([METHODS](../../eventdedupe/METHODS.md), [audit](../../eventdedupe/audit.md), [LOG](../../eventdedupe/LOG.md),
+[date reliability](../../eventdedupe/date_reliability.md)). Prompt: [prompts/02-dedupe-prompt.md](prompts/02-dedupe-prompt.md).
 
 ## Decisions and why
 - **One performance at one place at one time = one event.** Early/late sets are siblings; festivals and series are

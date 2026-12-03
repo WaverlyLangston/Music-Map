@@ -15,4 +15,5 @@ Questions that would change the output, waiting on Waverly. Defaults in use are 
 
 Settled already: single-source out-of-area phones are hidden (display prompt); scope of dedupe is everything;
 display covers music candidates only.
-- **Event display (2026-12-03):** DJ-led club nights without vinyl/composer/live evidence are classed out — keep? Outside-NYC events are `out` — drop them at collection instead? Grey areas (Nutcracker/ballet with orchestra, opera, Lessons & Carols, drag/cabaret with singing, piano-bar singalongs) sit in borderline — in or out? Label the event vetting sheet https://claude.ai/artifact/9zWCbnobjzKEhZxrvLtai2.
+
+Event-pipeline decisions are in [events/open-decisions.md](events/open-decisions.md).

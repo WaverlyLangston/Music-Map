@@ -1,6 +1,6 @@
 """Phase 1 probe: fetch each candidate URL once and record how it serves data (no event rows written).
 
-Input lines (triggers/events_probe.txt, or `probe:<file>`):  <name> <url> [POST <json-body>]
+Input lines (musicmap/events/probe_urls.txt, or `probe:<file>`):  <name> <url> [POST <json-body>]
 Output: data/events/probes/<name>.json — status, block verdict, robots verdict, JSON-LD event count + 3 samples
 (title/date/venue only), embedded-state markers, feed links, event-link patterns, JSON shape for API endpoints.
 """

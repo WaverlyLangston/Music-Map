@@ -1,15 +1,15 @@
 # Music Map venue pipeline — playbook
 
 How the NYC live-music venue dataset was built (2026-12-01 → 12-02), and how to build it again or better.
-Start here; everything else is linked.
+Start here; everything else is linked. **The event pipeline has its own playbook: [events/](events/README.md).**
 
 | Read | For |
 |---|---|
 | This page | What the pipeline is, run order, commands, where things live |
-| [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) · [04-events.md](04-events.md) · [05-event-dedupe.md](05-event-dedupe.md) · [06-event-display.md](06-event-display.md) | Each stage: steps, sources, decisions and why, results |
+| [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) | Each stage: steps, sources, decisions and why, results |
 | [lessons-learned.md](lessons-learned.md) | What to change next time, ordered by priority. **Read before rerunning.** |
 | [open-decisions.md](open-decisions.md) | Questions still waiting on Waverly |
-| [prompts/](prompts/README.md) | The build prompts (incl. [04-events-prompt.md](prompts/04-events-prompt.md), [05-event-dedupe-prompt.md](prompts/05-event-dedupe-prompt.md), [06-event-display-prompt.md](prompts/06-event-display-prompt.md)) (verbatim) and the planning-chat messages that produced them |
+| [prompts/](prompts/README.md) | The build prompts (verbatim) and the planning-chat messages that produced them |
 | [pilot-appendix.md](pilot-appendix.md) | The few lessons from the archived LES pilot that still apply |
 
 ## The pipeline
@@ -27,15 +27,7 @@ Each stage leaves its inputs alone and writes only to its own `musicmap/<stage>/
 Every stage keeps provenance: every value carries its sources and observation ids, so later stages can re-decide
 without refetching.
 
-## Event collection (stage 4)
-December 2026 test run of raw event collection — separate rules (robots recorded not enforced, Ticketmaster/SeatGeek
-and free API keys allowed, private repo for descriptions/contacts). See [04-events.md](04-events.md).
-
-## Event deduplication (stage 5)
-December events deduplicated into one row per performance, with siblings, parents, series and every source value
-kept. Rules + cannot-links first, Splink and a classifier on Claude labels for the rest. See [05-event-dedupe.md](05-event-dedupe.md).
-
-## Ground rules (from Waverly; apply to venue stages 1–3)
+## Ground rules (from Waverly; venue stages 1–3)
 - Venues = places that host live music at all. Out: comedy, karaoke, Broadway, plays, dueling pianos, trivia;
   DJs only if vinyl or composer. Collect broadly and tag evidence; filter later.
 - Obey robots.txt (every host, including APIs, and every redirect hop); ≥2 s per host (3 s for venue sites).

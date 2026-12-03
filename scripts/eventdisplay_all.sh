@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Rebuild event display info from data/eventdedupe (read-only). Link checks must already be in data/eventdisplay/link_checks/
+# (python -m musicmap.eventdisplay.targets, then scripts/run_eventdisplay.sh "linkcheck@0/12 … linkcheck@11/12 descscore" --wait).
+# Usage: bash scripts/eventdisplay_all.sh
+set -euo pipefail
+python -m musicmap.eventdisplay.build
+python -m musicmap.eventdisplay.report

@@ -1,7 +1,7 @@
 """python -m musicmap.events <step> [<step> ...]
 
 Steps:
-  probe[:<file>]          Phase 1 probes of candidate URLs (default triggers/events_probe.txt) -> data/events/probes/
+  probe[:<file>]          Phase 1 probes of candidate URLs (default musicmap/events/probe_urls.txt) -> data/events/probes/
   <source>[@i/n]          run one event collector (optionally shard i of n)
   reset:<source>[@i/n]    clear a collector's checkpoint
   images:<source>         free OCR (Tesseract) of flyer images for that source's thin observations already collected
@@ -109,7 +109,7 @@ def main(argv):
                 continue
             if s.startswith("probe"):
                 from .probe import run
-                fn = s.split(":", 1)[1] if ":" in s else "triggers/events_probe.txt"
+                fn = s.split(":", 1)[1] if ":" in s else "musicmap/events/probe_urls.txt"
                 out = run((schema.config.ROOT / fn).read_text().splitlines())
             elif s == "keys":
                 out = {k: bool(os.environ.get(k)) for k in KEY_ENVS}

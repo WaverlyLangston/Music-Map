@@ -106,6 +106,14 @@ the review samples and judged the audits).
 7. **Report (`report.py`)**: DuckDB `data/eventdisplay/eventdisplay.duckdb` (gitignored) with tables and the views
    `event_map` (displayable events — what the app reads), `event_missing`, `event_fit_review`; `missing.md`.
 
+## Scope rules (v2, 2026-12-03)
+Map fit applies the numbered scope rules of `docs/playbook/events/music-scope.md` (code: `musicmap/eventscope.py`) on
+top of the fitted model: M7 outside NYC → out; M2 karaoke, dueling pianos, trivia → out; M5 DJ events without vinyl,
+composer or live evidence (live wording, a performer with a music-platform link, a page typed MusicEvent) → out;
+M3 comedy capped below likely_fit; M8 grey areas (Nutcracker/ballet, opera, Lessons & Carols, drag/cabaret,
+piano-bar singalongs — by title, venue names removed) lowered from fit/likely_fit to borderline. v1 (the audited run)
+had M7 and a softer M2 only; v2 changed 43 classes and no displayable events.
+
 ## Calibration
 
 - **Fields** (`review/thresholds.json`), from ~300 judged hard cases (`review/field_labels.csv`: 272 correct, 19

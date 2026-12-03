@@ -1,0 +1,195 @@
+# Phase 1 probe list for event collection: <name> <url> [POST <json>] [STRUCT <href-regex>]
+# One fetch each -> data/events/probes/<name>.json. Run: scripts/run_events.sh "probe" (or probe:<file>).
+# Rounds 1-6 of the December 2026 run, merged. Dates in URLs are December 2026: change them for another month.
+
+# --- round 1
+omr_shows https://www.ohmyrockness.com/shows
+omr_shows_page2 https://www.ohmyrockness.com/shows?page=2
+omr_venue_sample https://www.ohmyrockness.com/venues/union-pool
+omr_api_shows https://www.ohmyrockness.com/api/shows.json?index=true&page=1&per=50
+donyc_day https://donyc.com/events/music/2026/12/5
+donyc_event_sample https://donyc.com/events/today
+donyc_ical https://donyc.com/events/music.ics
+theskint https://theskint.com/
+theskint_wpjson https://theskint.com/wp-json/wp/v2/posts?per_page=5
+nonsensenyc https://nonsensenyc.com/
+dice_browse https://dice.fm/browse/new-york
+dice_browse_music https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig
+dice_venue_sample https://dice.fm/venue/elsewhere-9qe7
+ra_events https://ra.co/events/us/newyork
+ra_graphql https://ra.co/graphql POST {"operationName":"GET_EVENT_LISTINGS","variables":{"filters":{"areas":{"eq":8},"listingDate":{"gte":"2026-12-03","lte":"2026-12-10"}},"pageSize":20,"page":1},"query":"query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int, $page: Int) { eventListings(filters: $filters, pageSize: $pageSize, page: $page) { data { id listingDate event { id title date startTime } } totalResults } }"}
+shotgun_city https://shotgun.live/en/cities/new-york
+partiful_discover https://partiful.com/discover
+brooklynvegan_shows https://www.brooklynvegan.com/tag/nyc-shows/
+brooklynvegan_home https://www.brooklynvegan.com/
+nycjazzrecord_home https://nycjazzrecord.com/
+hothouse_home https://www.hothousejazz.com/
+hothouse_cal https://www.hothousejazz.com/calendar
+songkick_metro https://www.songkick.com/metro-areas/7644-us-new-york-nyc
+songkick_metro_p5 https://www.songkick.com/metro-areas/7644-us-new-york-nyc?page=5
+songkick_event_sample https://www.songkick.com/metro-areas/7644-us-new-york-nyc/december-2026
+bandsintown_city https://www.bandsintown.com/c/new-york-ny
+bandsintown_api https://rest.bandsintown.com/artists/Phoebe%20Bridgers/events?app_id=musicmap
+jambase_city https://www.jambase.com/concerts/us/new-york
+jambase_city2 https://www.jambase.com/concerts/us/new-york/new-york
+timeout_music https://www.timeout.com/newyork/music
+timeout_concerts https://www.timeout.com/newyork/music/best-concerts-in-nyc-this-month
+timeout_events https://www.timeout.com/newyork/events-calendar
+villagevoice https://www.villagevoice.com/
+gothamist_events https://gothamist.com/arts-entertainment
+wbgo_cal https://www.wbgo.org/jazz-calendar
+bushwickdaily https://bushwickdaily.com/events/
+bkmag https://www.bkmag.com/things-to-do/
+brooklynpaper https://events.brooklynpaper.com/
+secretnyc https://secretnyc.co/things-to-do-new-york-this-weekend/
+nycgo_events https://www.nycgo.com/events
+allevents_music https://allevents.in/new%20york/music
+nycnoise https://nyc-noise.com/
+nycnoise2 https://www.nycnoise.com/
+clubfreetime https://www.clubfreetime.com/
+bachtrack https://bachtrack.com/find-concerts/location=new-york-city
+eventbrite_search https://www.eventbrite.com/d/ny--new-york/music--events/
+eventbrite_event_sample https://www.eventbrite.com/e/103091184941
+eventbrite_org_sample https://www.eventbrite.com/o/12168375523
+tickettailor https://www.tickettailor.com/
+withfriends https://withfriends.co/discover
+humanitix_search https://humanitix.com/us/search?location=New%20York
+humanitix_events https://events.humanitix.com/us
+posh_explore https://posh.vip/explore
+venuepilot_gql https://www.venuepilot.co/graphql POST {"query":"{ __typename }"}
+opendate https://app.opendate.io/
+tixr_sample https://www.tixr.com/groups/elsewhere
+seetickets https://www.seetickets.us/
+ticketweb_search https://www.ticketweb.com/search?q=brooklyn
+etix https://www.etix.com/ticket/online/venueSearch.jsp?country=US&state=NY&city=Brooklyn
+universe https://www.universe.com/explore/new-york-ny
+showclix https://www.showclix.com/
+ticketleap https://www.ticketleap.com/
+prekindle https://www.prekindle.com/
+fever_ny https://feverup.com/en/new-york
+fever_candle https://feverup.com/en/new-york/candlelight
+ticketmaster_disc https://app.ticketmaster.com/discovery/v2/events.json?city=New%20York
+seatgeek_api https://api.seatgeek.com/2/events?venue.city=New%20York
+axs https://www.axs.com/
+livenation_ny https://www.livenation.com/venue/KovZpZAEkn6A/brooklyn-steel-events
+songkick_api https://api.songkick.com/api/3.0/metro_areas/7644/calendar.json
+
+# --- round 2
+nycnoise_dec https://nyc-noise.com/2026-12
+nycnoise_ics https://nyc-noise.com/ical
+nightafternight https://nightafternight.substack.com/p/the-night-after-night-watch
+nightafternight_feed https://nightafternight.substack.com/feed
+mood_exp https://events.musicofourdesire.com/events/New-York-City/genre/experimental
+jazznearyou https://www.jazznearyou.com/nyc/calendar
+jazznearyou_events https://www.jazznearyou.com/nyc/events
+hypebot_ny https://concerts.hypebot.com/cities/new-york-ny
+hypebot_punk https://concerts.hypebot.com/cities/punk/new-york-ny
+overlook https://overlookmaps.com/events
+cva_tribe https://classicalvoiceamerica.org/wp-json/tribe/events/v1/events?per_page=5&start_date=2026-12-01
+cva_nyc https://classicalvoiceamerica.org/events/category/regions/u-s-east-coast/new-york-city/2026-12/
+nycr_calendar https://newyorkclassicalreview.com/category/calendar/
+salsavida https://www.salsavida.com/guides/new-york/new-york-city/calendar/
+nylatin https://www.newyorklatinculture.com/
+nycjr_dec_pdf_guess https://nycjazzrecord.com/wp-content/uploads/2026/11/
+odea https://odea.substack.com/feed
+bkvegan_feed https://www.brooklynvegan.com/feed/
+skint_feed https://theskint.com/feed/
+gothamist_feed https://gothamist.com/feed
+smalls https://www.smallslive.com/
+jazzgallery_dir https://www.jazzforum.com/
+songkick_venue_cal https://www.songkick.com/venues/1001806-union-pool/calendar
+dice_event_sample https://dice.fm/event/693lo3-nervous-records-holiday-party-w-randoree-mike-nervous-17th-dec-shinsen-new-york-city-tickets
+edmtrain https://edmtrain.com/new-york-city-ny
+nyctourism https://www.nyctourism.com/events/
+eventbrite_api https://www.eventbriteapi.com/v3/organizers/35557894033/events/
+tickettailor_sample https://www.tickettailor.com/events/thebrooklynmonarch
+withfriends_sample https://withfriends.co/trans-pecos/events
+universe_api https://www.universe.com/api/v2/listings?city=new-york
+residentadvisor_widget https://ra.co/events/us/newyork?week=2026-12-07
+posh_sample https://posh.vip/e/service-dept-nyc-x-motel-no-tell
+humanitix_nyc https://humanitix.com/us/events/us--ny--new-york
+fever_api https://feverup.com/api/4.2/cities/new-york/plans/
+livenation_api https://www.livenation.com/api/search/events?city=new-york
+axs_venue https://www.axs.com/venues/101455/brooklyn-steel-brooklyn-tickets
+seetickets_wl https://wl.seetickets.us/BabysAllRightBrooklyn
+eventim_wl https://wl.eventim.us/TVEye
+eventim_event https://wl.eventim.us/event/chris-farren/706088?afflky=TVEye
+ticketweb_venue https://www.ticketweb.com/venue/iridium-new-york-ny/10153
+etix_venue https://www.etix.com/ticket/v/13811
+prekindle_sample https://www.prekindle.com/events/sultan-room
+venuepilot_event https://tickets.venuepilot.com/e/blake-morgan-2026-12-10-the-bitter-end-new-york-233b02
+opendate_event https://app.opendate.io/e/new-date-music-of-widespread-panic-more-for-kids-january-30-2027-742176
+eventbrite_org_page https://www.eventbrite.com/o/casa-events-nyc-35557894033
+eventbrite_event_page https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530
+shotgun_event https://shotgun.live/en/events/deep-listening-moondog-hi-fi-30
+ra_event https://ra.co/events/2580914
+ra_club https://ra.co/clubs/256148
+humanitix_event https://events.humanitix.com/mozart-s-requiem-sing-with-the-west-village-chorale
+universe_event https://www.universe.com/events/rare-form-building-beats-present-donuts-are-forever-20-tickets-T1SC95
+tixr_group https://www.tixr.com/groups/meatnyc
+ticketleap_org https://events.ticketleap.com/tickets/wrong-choice-records
+partiful_event https://partiful.com/e/pPNvPUi3z6jNIaZ3jE9O
+axs_event https://www.axs.com/events/1637296/lcd-soundsystem-tickets
+ovationtix_cal https://web.ovationtix.com/trs/cal/29075
+
+# --- round 3
+donyc_detail https://donyc.com/events/2026/12/5/bonobo-tickets
+donyc_day_struct https://donyc.com/events/music/2026/12/6 STRUCT /events/2026/12/
+omr_shows_struct https://www.ohmyrockness.com/shows STRUCT /bands/
+omr_venue_struct https://www.ohmyrockness.com/venues/union-pool STRUCT /bands/
+songkick_metro_dec https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F01%2F2026&filters%5BmaxDate%5D=12%2F31%2F2026
+songkick_concert https://www.songkick.com/concerts/43237956-aura-at-babys-all-right
+jambase_struct https://www.jambase.com/concerts/us/new-york STRUCT page
+jambase_p2 https://www.jambase.com/concerts/us/new-york?page=2
+nycnoise_struct https://nyc-noise.com/2026-12 STRUCT dice\.fm/event
+hothouse_struct https://www.hothousejazz.com/calendar STRUCT .
+bushwick_struct https://bushwickdaily.com/events/ STRUCT /events/
+bklynpaper_tribe https://events.brooklynpaper.com/wp-json/tribe/events/v1/events?per_page=3&start_date=2026-12-05
+amny_tribe https://events.amny.com/wp-json/tribe/events/v1/events?per_page=3&start_date=2026-12-05&categories=music
+clubfreetime_struct https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts STRUCT /event/
+clubfreetime_event https://www.clubfreetime.com/new-york-city-nyc/free-classical-music/2026-12-05/event/771733
+dice_browse_shape https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig
+eventbrite_org_shape https://www.eventbrite.com/o/casa-events-nyc-35557894033
+ra_gql_full https://ra.co/graphql POST {"operationName":"GET_EVENT_LISTINGS","variables":{"filters":{"areas":{"eq":8},"listingDate":{"gte":"2026-12-05","lte":"2026-12-05"}},"pageSize":2,"page":1},"query":"query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int, $page: Int) { eventListings(filters: $filters, pageSize: $pageSize, page: $page) { data { id listingDate event { id title date startTime endTime contentUrl content cost minimumAge isTicketed isFestival attending lineup genres { id name } images { filename } venue { id name address contentUrl area { id name } location { latitude longitude } } promoters { id name contentUrl } artists { id name contentUrl } pick { blurb } } } totalResults } }"}
+fever_shape https://feverup.com/en/new-york/candlelight
+allevents_shape https://allevents.in/new%20york/music
+posh_event https://posh.vip/e/service-dept-nyc-x-motel-no-tell
+partiful_event_r3 https://partiful.com/e/pPNvPUi3z6jNIaZ3jE9O
+withfriends_struct https://withfriends.co/discover STRUCT withfriends\.co/
+nycjr_struct https://nycjazzrecord.com/ STRUCT \.pdf
+
+# --- round 4
+donyc_detail_r4 https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets
+donyc_detail2 https://donyc.com/events/2026/12/6/s-carey-tickets
+dice_event_shape https://dice.fm/event/693lo3-nervous-records-holiday-party-w-randoree-mike-nervous-17th-dec-shinsen-new-york-city-tickets
+eventbrite_event_shape https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530
+dice_venue_nyc https://dice.fm/venue/gold-sounds-y3qr
+dice_browse_cursor https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig?cursor=SFMyNTY.g2gDdAAAAAJ3BHBhZ2V3A25pbHcWbmV4dF9wYWdlX2ZpcnN0X2Vu
+jambase_nyc_area https://www.jambase.com/concerts/us/new-york/concerts-in-new-york-city-area
+jambase_brooklyn https://www.jambase.com/concerts/us/new-york/brooklyn
+allevents_p2 https://allevents.in/new%20york/music?page=2
+salsavida_shape https://www.salsavida.com/guides/new-york/new-york-city/calendar/
+cva_nyc_shape https://classicalvoiceamerica.org/events/category/regions/u-s-east-coast/new-york-city/2026-12/
+humanitix_nyc_shape https://humanitix.com/us/events/us--ny--new-york
+opendate_shape https://app.opendate.io/e/new-date-music-of-widespread-panic-more-for-kids-january-30-2027-742176
+partiful_shape https://partiful.com/e/pPNvPUi3z6jNIaZ3jE9O
+fever_struct https://feverup.com/en/new-york/candlelight STRUCT /m/
+hypebot_struct https://concerts.hypebot.com/cities/punk/new-york-ny STRUCT /
+nycr_struct https://newyorkclassicalreview.com/category/calendar/ STRUCT calendar
+smalls_struct https://www.smallslive.com/ STRUCT /events/
+edmtrain_api https://edmtrain.com/api/events?locationIds=70
+nyctourism_struct https://www.nyctourism.com/events/ STRUCT /events/
+
+# --- round 5
+sk_day https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026
+sk_day_p2 https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026&page=2
+sk_p7 https://www.songkick.com/metro-areas/7644-us-new-york-nyc?page=7
+sk_dated https://www.songkick.com/metro-areas/7644-us-new-york-nyc/2026-12-12
+bp_tribe_p2 https://events.brooklynpaper.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-10
+
+# --- round 6
+skint_post https://theskint.com/weds-thurs-12-2-3-free-donuts-holiday-lights-first-snow-and-more/ STRUCT \.
+skint_cat https://theskint.com/category/music/ STRUCT theskint\.com/
+fever_plan https://feverup.com/m/141950
+bushwick_event https://bushwickdaily.com/events/f38d2f6e-c462-4fad-a200-527776ebdad9
+omr_show_page https://www.ohmyrockness.com/shows?page=3 STRUCT /venues/

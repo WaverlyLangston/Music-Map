@@ -1,28 +1,32 @@
-# Music Map — NYC live-music venue dataset
+# Music Map — NYC live-music venue and event datasets
 
-A citywide dataset of every place in New York City that hosts live music, built in three stages:
+Two pipelines, each built in three stages:
 
 ```
-collect (GitHub Actions)  ->  dedupe (local)  ->  display (local + Actions site check)
-559k observations            215,735 venues      best name / address / phone / website
-from 41 collectors           30,400 music          for each music candidate, shown only
-                             candidates            above a confidence threshold
+VENUES  collect (Actions)  ->  dedupe (local)  ->  display (local + Actions site check)
+        559k observations      215,735 venues      best name / address / phone / website per music candidate
+EVENTS  collect (Actions)  ->  dedupe (local)  ->  display (local + Actions link check)
+        9,830 observations     6,956 events        best value per field + map fit; 1,332 displayable (Dec 2026)
 ```
 
-**To rerun or improve the process, start at [`docs/playbook/`](docs/playbook/README.md).** It has the run order,
-commands, sources, decisions and reasoning, results, the original prompts, lessons learned and open decisions.
+**To rerun or improve either pipeline, start at its playbook:** venues [`docs/playbook/`](docs/playbook/README.md),
+events [`docs/playbook/events/`](docs/playbook/events/README.md). Each has the run order, commands, sources,
+decisions and reasoning, results, the original prompts, lessons learned and open decisions. What counts as a music
+event is one numbered list: [`docs/playbook/events/music-scope.md`](docs/playbook/events/music-scope.md).
 
 | Path | What |
 |---|---|
-| `musicmap/collect/`, `musicmap/dedupe/`, `musicmap/display/` | The three stages |
-| `musicmap/fetch.py`, `config.py`, `parsers.py` | Shared: polite fetcher (robots, ≥2 s/host), settings, page parsers |
-| `musicmap/events/` | Stage 4: event collection (Dec 2026 test) |
-| `.github/workflows/collect.yml`, `display.yml`, `events.yml` | Fetching jobs (the workspace has no general web access) |
-| `triggers/` | First line of `collect.txt` / `display.txt` = jobs to run on push; `explore.txt` = URLs for the explore step |
-| `scripts/` | `run_collect.sh` (trigger + wait), `collect_status.sh`, `dedupe_all.sh` |
-| `data/collect/`, `data/dedupe/`, `data/display/` | Outputs of each stage (parquet; DuckDB files are rebuilt and gitignored) |
-| `docs/collect/`, `docs/dedupe/`, `docs/display/` | Per-stage methods, audits and running logs |
-| `docs/playbook/` | How to do it all again |
+| `musicmap/collect/`, `musicmap/dedupe/`, `musicmap/display/` | Venue stages |
+| `musicmap/events/`, `musicmap/eventdedupe/`, `musicmap/eventdisplay/` | Event stages |
+| `musicmap/eventscope.py` | The music-event rules (M1–M10) used by event collection and map fit |
+| `musicmap/fetch.py`, `config.py`, `parsers.py` | Shared: polite fetcher (≥2 s/host), settings, page parsers |
+| `.github/workflows/` | Fetching jobs: `collect.yml`, `display.yml`, `events.yml`, `eventdisplay.yml` (`design.yml` = map design work) |
+| `triggers/` | First line of `<workflow>.txt` = jobs to run on push; `explore.txt` = URLs for the venue explore step |
+| `scripts/` | Venues: `run_collect.sh`, `collect_status.sh`, `dedupe_all.sh`. Events: `run_events.sh`, `events_status.sh`, `eventdedupe_all.sh`, `run_eventdisplay.sh`, `eventdisplay_all.sh` |
+| `data/<stage>/` | Outputs of each stage (parquet; DuckDB files are rebuilt and gitignored) |
+| `docs/<stage>/` | Per-stage methods, audits and running logs |
+| `docs/playbook/`, `docs/playbook/events/` | How to do it all again |
+| `tests/` | Smoke tests for both pipelines |
 | `archive/les-pilot/` | Pointer to the first (LES) pilot, removed from `main` |
 
 Local setup: `pip install -r requirements.txt && pytest tests/`.
@@ -132,15 +136,16 @@ provenance. Code `musicmap/eventdedupe/`, data `data/eventdedupe/`, docs `docs/e
 The value the map shows for every display field of every event, a map-fit class, and the displayable flag. Code
 `musicmap/eventdisplay/`, data `data/eventdisplay/`, docs `docs/eventdisplay/` ([METHODS](docs/eventdisplay/METHODS.md),
 [audit](docs/eventdisplay/audit.md), [LOG](docs/eventdisplay/LOG.md), [missing](docs/eventdisplay/missing.md)).
-Rebuild: `python -m musicmap.eventdisplay.build && python -m musicmap.eventdisplay.report` (link check in the
-`eventdisplay` Actions workflow).
+Rebuild: `bash scripts/eventdisplay_all.sh` (link check first, in the `eventdisplay` Actions workflow via
+`scripts/run_eventdisplay.sh`).
 - **Tables:** `display_fields.parquet` (event × field: value, display value, confidence, shown, sources, method,
   reason, alternatives), `event_display.parquet` (one row per event: shown values, confidences, fit, flags
   `displayable`, `date_unconfirmed`, `needs_review`), `map_fit.parquet`, `description_choice.parquet` (pointers only),
   `link_checks.parquet`; `eventdisplay.duckdb` (gitignored) with views `event_map` (what the app reads),
   `event_missing`, `event_fit_review`.
-- **Result:** 1,332 of 6,956 events displayable; map fit: fit 1,430, likely_fit 771, borderline 1,442, unlikely 2,369,
-  out 944 (201 outside NYC).
+- **Result:** 1,332 of 6,956 events displayable; map fit: fit 1,426, likely_fit 770, borderline 1,444, unlikely 2,334,
+  out 982 (after the scope rules M2/M5/M7/M8 were made hard rules on 2026-12-03; the audit below ran just before
+  and the displayable count did not change).
 - **Quality (self-estimates, final audit):** date 100% [98.4–100], start 100% [97.7–100], name 99.5% [97.3–99.9],
   venue 100% [98.3–100], links 100%, performers 92.8% [88.3–95.7]; displayable events in scope 98.3% [95.2–99.4].
 

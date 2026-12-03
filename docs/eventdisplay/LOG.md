@@ -20,6 +20,7 @@
 - 2026-12-03: Containment grouping of titles ("X Quartet" vs "X Quartet with …") turned most rival titles into agreement.
 - 2026-12-03: A data-driven venue prior (share of curated-music and of DJ/club listings per venue) did more for map fit than any text rule.
 - 2026-12-03: Description scoring ran entirely inside Actions; only hashes, lengths and features were committed.
+- 2026-12-03: Scope rules v2 (M2 karaoke/trivia/dueling pianos forced out, M5 DJ nights without vinyl/composer/live evidence forced out, M7 via `musicmap/eventscope.py`, M8 grey areas capped at borderline) rebuilt in 4 min: 43 class changes, displayable unchanged at 1,332. Audits 1–3 refer to v1.
 
 ## Could be improved
 - 2026-12-03: Build the performer dataset next and give performers a genre / "comedian" / "DJ" type from their platform pages; use it in map fit.

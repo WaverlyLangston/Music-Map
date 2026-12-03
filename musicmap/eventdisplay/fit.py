@@ -51,57 +51,19 @@ BROADWAY_VENUE = re.compile(r"\b(gershwin|st\.? james|majestic|ambassador|minsko
                             r"todd haimes|hayes theat|cherry lane|lee strasberg|playwrights horizons|signature theat|"
                             r"atlantic theat|roundabout|second stage|daryl roth|westside theat|soho playhouse|"
                             r"orpheum theat|stage 42|theatre row|the public theat|new victory)\b", re.I)
-NON_NYC_CITY = re.compile(r"\b(berlin|london|paris|moncalieri|torino|turin|milan|marseille|barcelona|madrid|amsterdam|"
-                          r"montclair|newark|jersey city|hoboken|asbury park|atlantic city|red bank|morristown|"
-                          r"westbury|uniondale|huntington|amagansett|pawling|port chester|yonkers|white plains|"
-                          r"new haven|philadelphia|boston|wantagh|patchogue|bethel|tarrytown|peekskill|nyack|"
-                          r"mount kisco|ridgefield|stamford|norwalk|englewood|hackensack|princeton|"
-                          r"long beach|glen cove|garden city|mineola|hempstead|freeport|sayville|bay shore|"
-                          r"woodstock|kingston|poughkeepsie|beacon|saugerties|hudson|catskill|bridgeport|hartford|"
-                          r"washington|baltimore|toronto|montreal|miami|los angeles|chicago|mexico city)\b", re.I)
-NYC_CITY = re.compile(r"^(new york( city)?|nyc|ny|manhattan|brooklyn|queens|bronx|the bronx|staten island|"
-                      r"long island city|astoria|flushing|jamaica|ridgewood|bushwick|williamsburg|harlem|"
-                      r"forest hills|jackson heights|sunnyside|woodside|elmhurst|corona|bayside|rockaway( park)?|"
-                      r"far rockaway|greenpoint|park slope|red hook|dumbo|gowanus|crown heights|bed-?stuy|"
-                      r"maspeth|glendale|middle village|college point|whitestone|kew gardens|rego park|"
-                      r"howard beach|ozone park|richmond hill|st\.? george|new york, ny)$", re.I)
-NYC_BOX = (40.49, 40.92, -74.27, -73.69)
-
-
-def _nyc_name(c: str) -> bool:
-    from rapidfuzz import fuzz
-    c = c.strip().lower()
-    if NYC_CITY.match(c):
-        return True
-    return any(fuzz.ratio(c, x) >= 85 for x in ("brooklyn", "manhattan", "queens", "new york", "bronx",
-                                                  "staten island", "long island city", "ridgewood", "astoria"))
+from musicmap.eventscope import NON_NYC_CITY, NYC_BOX, NYC_CITY, grey_area, nyc_name as _nyc_name  # noqa: F401
 
 
 def out_of_area(g) -> str | None:
-    """Evidence the event is outside the five boroughs (cities, coordinates, DoNYC's 'at X in City, Day' line)."""
+    """M7: evidence the event is outside the five boroughs (cities, coordinates, DoNYC's 'at X in City, Day' line)."""
+    from musicmap.eventscope import away_from_nyc
     if not len(g):
         return None
     for r in g.itertuples():
-        ex = r.description_excerpt if isinstance(r.description_excerpt, str) else ""
-        if r.source != "donyc" or not ex:
-            continue
-        hits = re.findall(r" in ([A-Za-z][A-Za-z .'-]{1,30}?), (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun|Dec|Jan)\b", ex)
-        if hits:
-            c = hits[-1].strip()
-            if " at " not in c and not _nyc_name(c):
-                return c
-    if "city" in g and g["city"].notna().any():
-        for c in g["city"].dropna():
-            c = str(c).strip()
-            if c and not _nyc_name(c) and NON_NYC_CITY.search(c):
-                return c
-    if "lat" in g:
-        for la, lo in zip(g["lat"], g["lon"]):
-            if la is None or lo is None or la != la or lo != lo or (abs(la) < 1 and abs(lo) < 1):
-                continue
-            if not (NYC_BOX[0] <= la <= NYC_BOX[1] and NYC_BOX[2] <= lo <= NYC_BOX[3]):
-                if abs(la - 40.7) > 0.35 or abs(lo + 73.95) > 0.45:
-                    return f"coordinates {la:.2f},{lo:.2f}"
+        hit = away_from_nyc(getattr(r, "city", None), getattr(r, "lat", None), getattr(r, "lon", None),
+                            getattr(r, "description_excerpt", None), r.source)
+        if hit:
+            return hit
     return None
 
 
@@ -257,6 +219,13 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
         sig.append({"signal": "theatre-district / play venue", "source": "venue", "direction": "-"})
     if f["excl_drag"] or re.search(r"\bdrag\b", titles, re.I):
         f["drag_any"] = 1
+    t_nv = titles
+    for v in vnames:   # a venue called "… Piano Bar" is not a piano-bar singalong
+        t_nv = re.sub(re.escape(v), " ", t_nv, flags=re.I)
+    gw = grey_area(t_nv)
+    if gw:   # M8: grey areas stay borderline
+        f["grey_rule"] = 1
+        sig.append({"signal": f"grey area ({gw}): borderline at most", "source": "titles", "direction": "0"})
     djish = f["ra_club"] or f["dj_word"] or f["dj_generic"] or (f["elec_genre"] and f["party_word"])
     live = f["live_tag"] or f["vinyl"] or f["composer"] or "instrument" in pos or "ensemble" in pos
     if djish and not live:
@@ -311,6 +280,8 @@ def category(f, sig) -> str | None:
         return "theatre"
     if f.get("dj_generic_alone") or f.get("dj_presumed_alone"):
         return "DJ non-vinyl"
+    if f.get("grey_rule"):
+        return "grey area"
     if f.get("drag_any"):
         return "other"
     return "other"
@@ -327,13 +298,20 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
                 "method": "rule", "features": json.dumps(f)}
     z = W.get("bias", 0) + sum(W.get(k, 0) * v for k, v in f.items())
     p = 1 / (1 + math.exp(-z))
-    # hard scope rules from the collection (karaoke, dueling pianos, trivia, stand-up are out whatever the music)
-    if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):
-        p = min(p, 0.04)
+    # hard rules on top of the model (ids: musicmap/eventscope.py, docs/playbook/events/music-scope.md)
+    forced = None
+    if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):   # M2
+        p, forced = min(p, 0.04), "out"
         sig.insert(0, {"signal": "karaoke / dueling pianos / trivia (always out)", "source": "rule", "direction": "-"})
-    elif f.get("excl_comedy"):
+    elif (f.get("dj_presumed_alone") or f.get("dj_generic_alone")) and not (f.get("perf_link") or f.get("ld_music")):  # M5
+        p, forced = min(p, 0.04), "out"
+        sig.insert(0, {"signal": "DJ event without vinyl, composer or live evidence (out)", "source": "rule",
+                       "direction": "-"})
+    elif f.get("excl_comedy"):                                                     # M3
         p = min(p, 0.3 if not f.get("live_tag") else 0.6)
-    if p >= T["fit"]:
+    if forced:
+        cls = forced
+    elif p >= T["fit"]:
         cls = "fit"
     elif p >= T["likely_fit"]:
         cls = "likely_fit"
@@ -343,6 +321,8 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
         cls = "unlikely_fit"
     else:
         cls = "out"
+    if f.get("grey_rule") and cls in ("fit", "likely_fit"):                        # M8
+        cls, p = "borderline", min(p, T["likely_fit"] - 0.001)
     cat = category(f, sig) if cls in ("unlikely_fit", "out", "borderline") else None
     pos = [s["signal"] for s in sig if s["direction"] == "+"][:4]
     neg = [s["signal"] for s in sig if s["direction"] in ("-", "0")][:4]

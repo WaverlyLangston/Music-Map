@@ -2,7 +2,7 @@
 
 **Goal:** the largest raw set of NYC (five boroughs) live-music events dated 2026-12-01..31, one observation per event
 per source, every value traceable to one fetch of one source page. No dedupe, no venue pairing (later stages).
-**Prompt:** [`docs/playbook/prompts/04-events-prompt.md`](../playbook/prompts/04-events-prompt.md).
+**Prompt:** [`docs/playbook/events/prompts/01-collection-prompt.md`](../playbook/events/prompts/01-collection-prompt.md). Playbook: [`docs/playbook/events/`](../playbook/events/README.md).
 **Sources:** [`sources.md`](sources.md). **Log:** [`LOG.md`](LOG.md).
 
 ## Pipeline
@@ -77,7 +77,7 @@ Column list: `musicmap/events/schema.py` (`EVENT_COLS`, `PERF_COLS`, `VENUE_COLS
 
 ## Running
 ```bash
-scripts/run_events.sh "keys+probe"                         # secrets present? + probes in triggers/events_probe.txt
+scripts/run_events.sh "keys+probe"                         # secrets present? + probes in musicmap/events/probe_urls.txt
 scripts/run_events.sh "donyc ohmyrockness songkick resident_advisor dice eventbrite ..." --wait
 scripts/run_events.sh "geocode+summary" --wait
 scripts/events_status.sh                                   # job status (public API)

@@ -1,6 +1,6 @@
 # Prompts
 
-Every prompt used from the pivot onward, in order. The three build prompts are verbatim copies of the Project docs
+Every venue-pipeline prompt used from the pivot onward, in order. The three build prompts are verbatim copies of the Project docs
 (`claude/*.md` in the claude.ai "Venue App" Project). Each was written in a planning chat from Waverly's request and
 answers, then run in a fresh chat with a one-line start message.
 
@@ -9,8 +9,6 @@ answers, then run in a fresh chat with a one-line start message.
 | 1. Collect | [01-collection-prompt.md](01-collection-prompt.md) | `Read the project doc claude/nyc-venue-collection-prompt.md and execute it end to end. The GitHub repo is WaverlyLangston/Music-Map. Begin now.` |
 | 2. Dedupe | [02-dedupe-prompt.md](02-dedupe-prompt.md) | `Read claude/venue-dedupe-prompt.md and execute it end to end.` |
 | 3. Display | [03-display-prompt.md](03-display-prompt.md) | `Read claude/venue-display-info-prompt.md and execute it end to end.` |
-| 4. Events | [04-events-prompt.md](04-events-prompt.md) | `Read claude/nyc-events-collection-prompt.md and execute it end to end.` |
-| 6. Event display | [06-event-display-prompt.md](06-event-display-prompt.md) | `Read claude/event-display-info-prompt.md and execute end-to-end.` |
 
 The prompts were not revised after the runs. What to change next time is in [../lessons-learned.md](../lessons-learned.md).
 
@@ -95,9 +93,4 @@ Start message as in the table above. The playbook was then requested with:
 and answers: venue pipeline only; tag the commit; don't write revised prompts, keep lessons learned instead; organise
 the repo around the process and archive or delete the pilot.
 
-### Event dedupe run (2026-12-03)
-Start message: "Read claude/event-dedupe-prompt.md and execute it end to end." Prompt copied verbatim to
-[05-event-dedupe-prompt.md](05-event-dedupe-prompt.md). Mid-run instruction from Waverly (applied in iteration 4):
-> From now on, even if the event IDs are different in the same source, if the two events share the exact-same-title, same-time, and same-venue pairs despite different ids, that can be considered a match but it should be flagged for review.
->
-> Also, do not forget to incorporate exact external links as a matching tool. Most compelling is link to ticket sales but if performer or venue websire links match in addition to name that is a very strong indicator.
+The event pipeline's prompts and planning messages are in [../events/prompts/](../events/prompts/README.md).
