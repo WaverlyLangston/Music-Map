@@ -1,0 +1,145 @@
+{
+ "url": "https://allevents.in/new%20york/music?page=2",
+ "final_url": "https://allevents.in/new%20york/music?page=2",
+ "status": 200,
+ "content_type": "text/html; charset=UTF-8",
+ "bytes": 460549,
+ "blocked": null,
+ "title": "Music Events in New York | Concerts & Live Music | NYC events",
+ "jsonld_types": {
+  "FAQPage": 1,
+  "Event": 15,
+  "BreadcrumbList": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Wisin",
+  "image": "https://cdn-ip.allevents.in/s/rs:fill:500:250/g:sm/sh:100/aH",
+  "startDate": "2026-12-03",
+  "endDate": "2026-12-03",
+  "url": "https://allevents.in/new-york/wisin/2300031051232339",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+   "@type": "Place",
+   "name": "United Palace Theatre",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "4140 Broadway",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "40.712776",
+    "longitude": "-74.005974"
+   }
+  },
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "offers": [
+   0
+  ]
+ },
+ "jsonld_events": 15,
+ "jsonld_sample": [
+  {
+   "name": "Wisin",
+   "startDate": "2026-12-03",
+   "doorTime": null,
+   "venue": "United Palace Theatre",
+   "has_address": true,
+   "performers": 0,
+   "has_offers": false,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Ren\u00e9e Fleming, Aoife O'Donovan, B\u00e9la Fleck, Michael Cleveland in New York",
+   "startDate": "2026-12-03",
+   "doorTime": null,
+   "venue": "Stern Auditorium / Perelman Stage at Carnegie Hall",
+   "has_address": true,
+   "performers": 0,
+   "has_offers": false,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "A Night of Inspiration",
+   "startDate": "2026-12-05",
+   "doorTime": null,
+   "venue": "57th Street and Seventh Ave, New York, NY, United States, Ne",
+   "has_address": true,
+   "performers": 0,
+   "has_offers": false,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ticketmaster",
+  "ld+json"
+ ],
+ "script_hosts": [
+  "www.googletagmanager.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 191,
+  "eventish": 1,
+  "eventish_sample": [
+   "https://allevents.in/events/car-shows-in-usa"
+  ],
+  "ical": [
+   "https://allevents.in/cranbury/the-tale-of-krakat\u016bk-a-nutcracker-christmas-musical/80002329664519?aff=u1gjbz"
+  ],
+  "pagination": [
+   "https://allevents.in/new%20york/music?page=2",
+   "https://allevents.in/new%20york/music?page=2",
+   "https://allevents.in/new%20york/music?page=2",
+   "https://allevents.in/new%20york/music?page=2",
+   "https://allevents.in/new%20york/music?page=2"
+  ]
+ },
+ "text_len": 16202,
+ "dec_dates_in_text": 8,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:23:12+00:00"
+}

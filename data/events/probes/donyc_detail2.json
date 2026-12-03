@@ -1,0 +1,98 @@
+{
+ "url": "https://donyc.com/events/2026/12/6/s-carey-tickets",
+ "final_url": "https://donyc.com/events/2026/12/6/s-carey-tickets",
+ "status": 200,
+ "content_type": "text/html",
+ "bytes": 56900,
+ "blocked": null,
+ "title": "S. Carey w/ Hirshikesh Hirway in Brooklyn at National Sawdust",
+ "jsonld_types": {
+  "Organization": 1,
+  "WebSite": 1,
+  "Place": 1,
+  "PerformingGroup": 2,
+  "Event": 1,
+  "None": 1
+ },
+ "jsonld_first_shape": {
+  "@type": "Event",
+  "@id": "https://donyc.com/events/2026/12/6/s-carey-tickets#event",
+  "name": "S. Carey w/ Hirshikesh Hirway",
+  "url": "https://donyc.com/events/2026/12/6/s-carey-tickets",
+  "description": "S. Carey w/ Hirshikesh Hirway at National Sawdust in Brookly",
+  "image": [
+   1,
+   "https://assets0.dostuffmedia.com/uploads/aws_asset/aws_asset"
+  ],
+  "startDate": "2026-12-06T19:30:00-05:00",
+  "identifier": "17691321",
+  "mainEntityOfPage": "https://donyc.com/events/2026/12/6/s-carey-tickets",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@id": "https://donyc.com/venues/national-sawdust#place"
+  },
+  "performer": [
+   2,
+   {
+    "@id": "https://donyc.com/artists/s-carey#performer"
+   }
+  ],
+  "offers": {
+   "@type": "Offer",
+   "url": "https://ovationtix.com/36490/production/1284006"
+  }
+ },
+ "jsonld_events": 1,
+ "jsonld_sample": [
+  {
+   "name": "S. Carey w/ Hirshikesh Hirway",
+   "startDate": "2026-12-06T19:30:00-05:00",
+   "doorTime": null,
+   "venue": "None",
+   "has_address": false,
+   "performers": 2,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@id",
+    "@type",
+    "description",
+    "eventAttendanceMode",
+    "identifier",
+    "image",
+    "location",
+    "mainEntityOfPage",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ld+json"
+ ],
+ "script_hosts": [
+  "assets0.dostuffmedia.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 113,
+  "eventish": 6,
+  "eventish_sample": [
+   "https://donyc.com/events/2026/12/10/gwar-tickets",
+   "https://donyc.com/events/2027/1/8/john-mulaney-mulaney-takes-manhattan-tickets",
+   "https://donyc.com/events/2027/4/17/rupaul-s-drag-race-werq-the-world-tour-rupaul-s-drag-race-tickets",
+   "https://donyc.com/events/2027/5/1/the-happiness-anytime-tour-tickets",
+   "https://donyc.com/events/2027/8/1/fall-out-boy-twilight-of-the-punks-tickets",
+   "https://donyc.com/events/new"
+  ],
+  "ical": [],
+  "pagination": []
+ },
+ "text_len": 3409,
+ "dec_dates_in_text": 1,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:23:03+00:00"
+}
