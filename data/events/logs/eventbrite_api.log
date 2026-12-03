@@ -1,0 +1,36 @@
+
+===== eventbrite_api =====
+[commit] events: eventbrite_api partial (0 kept, run 47024857421)
+{
+ "source": "eventbrite_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.eventbriteapi.com/v3/",
+ "found_how": "prompt list",
+ "method": "api (/v3/organizers/{id}/events/ December window, expand=venue,organizer,ticket_availability,music_properties,category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found",
+ "robots": {
+  "www.eventbriteapi.com": "allowed"
+ },
+ "key": "EVENTBRITE_TOKEN",
+ "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
+ "status": "empty",
+ "runtime_s": 1347,
+ "notes": "org 10023790784 -> 400: {\"error\":\"ARGUMENTS_ERROR\",\"error_description\":\"There are errors with your arguments: page_size - Unknown parameter\",\"status_code\":400}",
+ "stats": {
+  "organizers": 673,
+  "requests": 673,
+  "org_http_400": 673,
+  "first_error": 1
+ },
+ "fetch": {
+  "fetched": 673,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47024857421",
+ "finished_at": "2026-12-03T03:28:22+00:00"
+}
+----- eventbrite_api done in 1347s
+[commit] events: eventbrite_api (run 47024857421)
