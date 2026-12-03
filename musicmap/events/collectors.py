@@ -442,9 +442,9 @@ def nycjazzrecord(ctx: EvCtx):
     venues = set()
     import glob
     import pandas as pd
-    for f in glob.glob(str(schema.config.DATA / "collect" / "observations" / "nycjazzrecord*.parquet")) + \
+    for fp in glob.glob(str(schema.config.DATA / "collect" / "observations" / "nycjazzrecord*.parquet")) + \
             glob.glob(str(schema.config.DATA / "collect" / "observations" / "bigapplejazz*.parquet")):
-        venues |= {n for n in pd.read_parquet(f, columns=["name"])["name"].dropna() if 3 <= len(n) <= 60}
+        venues |= {n for n in pd.read_parquet(fp, columns=["name"])["name"].dropna() if 3 <= len(n) <= 60}
     if dirp:
         f._throttle(dirp)
         r2 = f.s.get(dirp, timeout=120)
