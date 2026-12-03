@@ -1,0 +1,192 @@
+{
+ "url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026&page=2",
+ "final_url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026&page=2",
+ "status": 200,
+ "content_type": "text/html; charset=utf-8",
+ "bytes": 191609,
+ "blocked": null,
+ "title": "New York (NYC) Concerts, Festivals, Tickets & Tour Dates 2026 & 2027 \u2013 Songkick",
+ "jsonld_types": {
+  "MusicEvent": 41,
+  "City": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "Impure @ TV Eye",
+  "url": "https://www.songkick.com/concerts/43280378-impure-at-tv-eye?",
+  "image": "https://images.sk-static.com/images/media/profile_images/art",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ridgewood",
+    "addressCountry": "US",
+    "addressRegion": "NY",
+    "streetAddress": "1647 Weirfield St",
+    "postalCode": "11385"
+   },
+   "name": "TV Eye",
+   "sameAs": "https://tveyenyc.com",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.69786,
+    "longitude": -73.90523
+   }
+  },
+  "eventStatus": "https://schema.org/EventScheduled",
+  "startDate": "2026-12-12T19:30:00",
+  "endDate": "2026-12-12",
+  "performer": [
+   3,
+   {
+    "@type": "MusicGroup",
+    "name": "Impure",
+    "genre": [
+     0
+    ],
+    "sameAs": "https://www.songkick.com/artists/239017-impure?utm_medium=or"
+   }
+  ],
+  "description": "Impure, Spirit Possession, and Fire Magic at TV Eye at 2026-",
+  "organizer": {
+   "@type": "Organization",
+   "name": "Impure",
+   "url": "https://www.songkick.com/concerts/43280378-impure-at-tv-eye?"
+  },
+  "offers": [
+   1,
+   {
+    "@type": "Offer",
+    "url": "http://www.songkick.com/concerts/43280378-impure-at-tv-eye?u"
+   }
+  ]
+ },
+ "jsonld_events": 41,
+ "jsonld_sample": [
+  {
+   "name": "Impure @ TV Eye",
+   "startDate": "2026-12-12T19:30:00",
+   "doorTime": null,
+   "venue": "TV Eye",
+   "has_address": true,
+   "performers": 3,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Emmet Cohen Trio @ Birdland Jazz Club",
+   "startDate": "2026-12-12T22:30:00",
+   "doorTime": null,
+   "venue": "Birdland Jazz Club",
+   "has_address": true,
+   "performers": 3,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Stephan Crump @ Bar Bayeux",
+   "startDate": "2026-12-12T20:00:00",
+   "doorTime": null,
+   "venue": "Bar Bayeux",
+   "has_address": true,
+   "performers": 2,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ticketmaster",
+  "ld+json"
+ ],
+ "script_hosts": [
+  "analytics.ahrefs.com",
+  "cdn.cookielaw.org",
+  "live.primis.tech",
+  "www.googletagmanager.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 276,
+  "eventish": 51,
+  "eventish_sample": [
+   "https://www.songkick.com/concerts/43280378-impure-at-tv-eye",
+   "https://www.songkick.com/concerts/43348706-emmet-cohen-trio-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43360368-stephan-crump-at-bar-bayeux",
+   "https://www.songkick.com/concerts/43371580-fungkshui-at-stone-pony",
+   "https://www.songkick.com/concerts/43373166-wang-leehom-at-barclays-center",
+   "https://www.songkick.com/concerts/43384389-rayzir-at-listen",
+   "https://www.songkick.com/concerts/43384958-dolly-a-true-original-musical-at-st-james-theatre",
+   "https://www.songkick.com/concerts/43387154-wicked-nyc-at-gershwin-theatre",
+   "https://www.songkick.com/concerts/43387155-wicked-nyc-at-gershwin-theatre",
+   "https://www.songkick.com/concerts/43405260-sensational-soul-cruisers-at-vogel-count-basie-center-for-the-arts",
+   "https://www.songkick.com/concerts/43412004-bria-skonberg-at-birdland-theater",
+   "https://www.songkick.com/concerts/43436184-stretch-at-wonder-bar"
+  ],
+  "ical": [
+   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc/genre/classical?filters%5BmaxDate%5D=12%2F12%2F2026&filters%5BminDate%5D=12%2F12%2F2026",
+   "https://www.songkick.com/concerts/43384958-dolly-a-true-original-musical-at-st-james-theatre",
+   "https://www.songkick.com/concerts/43384958-dolly-a-true-original-musical-at-st-james-theatre",
+   "https://www.songkick.com/concerts/43384958-dolly-a-true-original-musical-at-st-james-theatre"
+  ],
+  "pagination": [
+   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026&page=2#home",
+   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026&page=2",
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F12%2F2026&filters%5BminDate%5D=12%2F12%2F2026&page=1#metro-area-calendar",
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F12%2F2026&filters%5BminDate%5D=12%2F12%2F2026&page=1#metro-area-calendar"
+  ]
+ },
+ "text_len": 4536,
+ "dec_dates_in_text": 0,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:33:17+00:00"
+}

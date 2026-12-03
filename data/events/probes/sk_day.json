@@ -1,0 +1,182 @@
+{
+ "url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026",
+ "final_url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F12%2F2026&filters%5BmaxDate%5D=12%2F12%2F2026",
+ "status": 200,
+ "content_type": "text/html; charset=utf-8",
+ "bytes": 288575,
+ "blocked": null,
+ "title": "New York (NYC) Concerts, Festivals, Tickets & Tour Dates 2026 & 2027 \u2013 Songkick",
+ "jsonld_types": {
+  "MusicEvent": 50,
+  "City": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "LCD Soundsystem @ Ruins, Knockdown Center",
+  "url": "https://www.songkick.com/concerts/43442739-lcd-soundsystem-a",
+  "image": "https://images.sk-static.com/images/media/profile_images/art",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Queens",
+    "addressCountry": "US",
+    "addressRegion": "NY",
+    "streetAddress": null,
+    "postalCode": null
+   },
+   "name": "Ruins, Knockdown Center",
+   "sameAs": null
+  },
+  "eventStatus": "https://schema.org/EventScheduled",
+  "startDate": "2026-12-12T20:00:00",
+  "endDate": "2026-12-12",
+  "performer": [
+   1,
+   {
+    "@type": "MusicGroup",
+    "name": "LCD Soundsystem",
+    "genre": [
+     3,
+     "str"
+    ],
+    "sameAs": "https://www.songkick.com/artists/241554-lcd-soundsystem?utm_"
+   }
+  ],
+  "description": "LCD Soundsystem at Ruins, Knockdown Center at 2026-12-12T20:",
+  "organizer": {
+   "@type": "Organization",
+   "name": "LCD Soundsystem",
+   "url": "https://www.songkick.com/concerts/43442739-lcd-soundsystem-a"
+  },
+  "offers": [
+   1,
+   {
+    "@type": "Offer",
+    "url": "http://www.songkick.com/concerts/43442739-lcd-soundsystem-at"
+   }
+  ]
+ },
+ "jsonld_events": 50,
+ "jsonld_sample": [
+  {
+   "name": "LCD Soundsystem @ Ruins, Knockdown Center",
+   "startDate": "2026-12-12T20:00:00",
+   "doorTime": null,
+   "venue": "Ruins, Knockdown Center",
+   "has_address": true,
+   "performers": 1,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Jai Wolf @ Brooklyn Steel",
+   "startDate": "2026-12-12T20:00:00",
+   "doorTime": null,
+   "venue": "Brooklyn Steel",
+   "has_address": true,
+   "performers": 2,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Story of the Year @ Palladium Times Square",
+   "startDate": "2026-12-12T19:00:00",
+   "doorTime": null,
+   "venue": "Palladium Times Square",
+   "has_address": true,
+   "performers": 4,
+   "has_offers": true,
+   "has_description": true,
+   "keys": [
+    "@context",
+    "@type",
+    "description",
+    "endDate",
+    "eventAttendanceMode",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "organizer",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ld+json"
+ ],
+ "script_hosts": [
+  "analytics.ahrefs.com",
+  "cdn.cookielaw.org",
+  "live.primis.tech",
+  "www.googletagmanager.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 474,
+  "eventish": 104,
+  "eventish_sample": [
+   "https://www.songkick.com/concerts/43081043-serafina-at-314-scholes-st",
+   "https://www.songkick.com/concerts/43101304-pink-lightning-nyc-at-red-lion",
+   "https://www.songkick.com/concerts/43109622-lisette-oropesa-at-metropolitan-opera-house",
+   "https://www.songkick.com/concerts/43205624-jerry-seinfeld-at-beacon-theatre",
+   "https://www.songkick.com/concerts/43205628-jerry-seinfeld-at-beacon-theatre",
+   "https://www.songkick.com/concerts/43270051-laurie-berkner-band-at-paramount",
+   "https://www.songkick.com/concerts/43270208-dru-hill-at-flagstar-at-westbury-music-fair",
+   "https://www.songkick.com/concerts/43286576-wild-pink-at-bowery-ballroom",
+   "https://www.songkick.com/concerts/43289298-jai-wolf-at-brooklyn-steel",
+   "https://www.songkick.com/concerts/43317587-chris-botti-at-blue-note-jazz-club",
+   "https://www.songkick.com/concerts/43317588-chris-botti-at-blue-note-jazz-club",
+   "https://www.songkick.com/concerts/43330770-daisy-grenade-at-house-of-independents"
+  ],
+  "ical": [
+   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc/genre/classical?filters%5BmaxDate%5D=12%2F12%2F2026&filters%5BminDate%5D=12%2F12%2F2026"
+  ],
+  "pagination": [
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F12%2F2026&filters%5BminDate%5D=12%2F12%2F2026&page=2#metro-area-calendar",
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F12%2F2026&filters%5BminDate%5D=12%2F12%2F2026&page=2#metro-area-calendar"
+  ]
+ },
+ "text_len": 8683,
+ "dec_dates_in_text": 0,
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:33:15+00:00"
+}

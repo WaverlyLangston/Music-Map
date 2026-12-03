@@ -1,0 +1,53 @@
+{
+ "url": "https://events.brooklynpaper.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-10",
+ "final_url": "https://events.brooklynpaper.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-10",
+ "status": 200,
+ "content_type": "application/json; charset=UTF-8",
+ "bytes": 101361,
+ "blocked": null,
+ "json_shape": {
+  "events": [
+   16,
+   {
+    "id": 857155,
+    "global_id": "events.brooklynpaper.com?id=857155",
+    "global_id_lineage": [
+     1,
+     "str"
+    ],
+    "author": "43",
+    "status": "publish",
+    "date": "2026-06-15 04:12:15",
+    "date_utc": "2026-06-15 08:12:15",
+    "modified": "2026-06-15 04:12:15",
+    "modified_utc": "2026-06-15 08:12:15",
+    "url": "https://events.brooklynpaper.com/event/rhye-joy-tour/",
+    "rest_url": "https://events.brooklynpaper.com/wp-json/tribe/events/v1/eve",
+    "title": "Rhye &#8211; Joy Tour",
+    "description": "<p>Rhye is performing live in Brooklyn on Thursday, December",
+    "excerpt": "",
+    "slug": "rhye-joy-tour",
+    "image": {
+     "url": "str",
+     "id": "int",
+     "extension": "str",
+     "width": "int",
+     "height": "int",
+     "filesize": "int",
+     "sizes": "dict"
+    },
+    "all_day": true,
+    "start_date": "2026-12-10 00:00:00",
+    "end_date": "2026-12-10 23:59:59",
+    "timezone": "America/New_York",
+    "timezone_abbr": "EST",
+    "cost": "",
+    "website": "https://eventschaser.com/tickets/Rhye-Brooklyn-Steel-Brookly",
+    "show_map": true,
+    "show_map_link": true
+   }
+  ]
+ },
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:33:21+00:00"
+}
