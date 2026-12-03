@@ -1,0 +1,41 @@
+{
+ "source": "salsavida",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.salsavida.com/guides/new-york/new-york-city/calendar/",
+ "found_how": "web search (Latin/salsa calendar)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "www.salsavida.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 0,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 24,
+  "kept": 19,
+  "scope_keep": 19,
+  "dup_in_run": 5
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:12+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "done",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:27:12+00:00",
+   "kept": 19
+  }
+ ]
+}
