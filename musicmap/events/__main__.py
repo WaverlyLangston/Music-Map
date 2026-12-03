@@ -106,6 +106,13 @@ def main(argv):
                 out = run((schema.config.ROOT / fn).read_text().splitlines())
             elif s == "keys":
                 out = {k: bool(os.environ.get(k)) for k in KEY_ENVS}
+                tok = os.environ.get("PRIVATE_DATA_TOKEN")
+                if tok:
+                    r = subprocess.run(["git", "ls-remote", f"https://x-access-token:{tok}@github.com/WaverlyLangston/Music-Map-private.git"],
+                                       capture_output=True, text=True, timeout=60)
+                    out["private_repo_reachable"] = r.returncode == 0
+                    out["private_repo_has_commits"] = bool(r.stdout.strip())
+                    out["private_repo_error"] = r.stderr.replace(tok, "***")[:200] if r.returncode else None
                 (schema.STATS_DIR / "_keys.json").write_text(json.dumps({**out, "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1))
             elif s.startswith("reset:"):
                 name, shard, _, _ = parse_shard(s[6:])
