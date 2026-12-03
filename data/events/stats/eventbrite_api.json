@@ -5,23 +5,41 @@
  "tier": "3",
  "url": "https://www.eventbriteapi.com/v3/",
  "found_how": "prompt list",
- "method": "api (/v3/organizers/{id}/events/, December, for organizers found by the eventbrite collector)",
- "robots": {},
+ "method": "api (/v3/organizers/{id}/events/ December window, expand=venue,organizer,ticket_availability,music_properties,category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found",
+ "robots": {
+  "www.eventbriteapi.com": "allowed"
+ },
  "key": "EVENTBRITE_TOKEN",
- "terms": "Eventbrite API: free private token; organizer/venue-scoped endpoints only (public search removed 2020)",
- "status": "needs_key",
- "runtime_s": 0,
- "notes": "EVENTBRITE_TOKEN secret not set (organizer pages are collected without a key by `eventbrite`)",
- "stats": {},
- "fetch": {},
- "run_id": "47019647534",
- "finished_at": "2026-12-03T02:27:00+00:00",
+ "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
+ "status": "empty",
+ "runtime_s": 203,
+ "notes": "",
+ "stats": {
+  "organizers": 102,
+  "requests": 102,
+  "org_http_400": 102
+ },
+ "fetch": {
+  "fetched": 102,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47023337463",
+ "finished_at": "2026-12-03T02:57:57+00:00",
  "history": [
   {
    "run_id": "47019647534",
    "status": "needs_key",
    "runtime_s": 0,
    "finished_at": "2026-12-03T02:27:00+00:00",
+   "kept": 0
+  },
+  {
+   "run_id": "47023337463",
+   "status": "empty",
+   "runtime_s": 203,
+   "finished_at": "2026-12-03T02:57:57+00:00",
    "kept": 0
   }
  ]
