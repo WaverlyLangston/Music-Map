@@ -4,31 +4,37 @@
  "source_type": "aggregator",
  "tier": "1",
  "url": "https://allevents.in/new%20york/music",
- "found_how": "prompt list (aggregators)",
- "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "found_how": "web search (aggregators)",
+ "method": "jsonld (city music listing, 15 events per page, paged until empty; NYC kept by address)",
  "robots": {
   "allevents.in": "allowed"
  },
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 1,
+ "runtime_s": 295,
  "notes": "",
  "stats": {
-  "requests": 1,
-  "seen": 15,
-  "kept": 15,
-  "scope_keep": 14,
-  "scope_borderline": 1
+  "requests": 148,
+  "seen": 2038,
+  "kept": 1427,
+  "scope_keep": 1390,
+  "scope_borderline": 37,
+  "pages": 148,
+  "dup_in_run": 20,
+  "dropped_date_outside_window": 560,
+  "dropped_scope": 31,
+  "dropped_scope_generic_dj_without_live_music": 18,
+  "dropped_scope_exclusion_signals_without_live_music": 13
  },
  "fetch": {
-  "fetched": 1,
+  "fetched": 148,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47019647534",
- "finished_at": "2026-12-03T02:27:14+00:00",
+ "run_id": "47020816375",
+ "finished_at": "2026-12-03T02:40:26+00:00",
  "history": [
   {
    "run_id": "47019647534",
@@ -36,6 +42,13 @@
    "runtime_s": 1,
    "finished_at": "2026-12-03T02:27:14+00:00",
    "kept": 15
+  },
+  {
+   "run_id": "47020816375",
+   "status": "done",
+   "runtime_s": 295,
+   "finished_at": "2026-12-03T02:40:26+00:00",
+   "kept": 1427
   }
  ]
 }
