@@ -11,20 +11,27 @@
  },
  "key": "",
  "terms": "",
- "status": "error",
- "runtime_s": 1,
- "notes": "AttributeError: 'str' object has no attribute 'get'",
+ "status": "done",
+ "runtime_s": 0,
+ "notes": "",
  "stats": {
-  "requests": 1
+  "requests": 1,
+  "seen": 16,
+  "kept": 15,
+  "scope_borderline": 9,
+  "scope_keep": 6,
+  "dropped_scope": 1,
+  "dropped_scope_exclusion_signals_without_music": 1,
+  "pages": 1
  },
  "fetch": {
-  "fetched": 1,
-  "cache_hits": 0,
+  "fetched": 0,
+  "cache_hits": 1,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47019647534",
- "finished_at": "2026-12-03T02:26:56+00:00",
+ "run_id": "47020204217",
+ "finished_at": "2026-12-03T02:31:07+00:00",
  "history": [
   {
    "run_id": "47019647534",
@@ -32,6 +39,13 @@
    "runtime_s": 1,
    "finished_at": "2026-12-03T02:26:56+00:00",
    "kept": 0
+  },
+  {
+   "run_id": "47020204217",
+   "status": "done",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:31:07+00:00",
+   "kept": 15
   }
  ]
 }
