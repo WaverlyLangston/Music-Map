@@ -1,0 +1,28 @@
+{
+ "source": "eventbrite_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.eventbriteapi.com/v3/",
+ "found_how": "prompt list",
+ "method": "api (/v3/organizers/{id}/events/, December, for organizers found by the eventbrite collector)",
+ "robots": {},
+ "key": "EVENTBRITE_TOKEN",
+ "terms": "Eventbrite API: free private token; organizer/venue-scoped endpoints only (public search removed 2020)",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "EVENTBRITE_TOKEN secret not set (organizer pages are collected without a key by `eventbrite`)",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:00+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "needs_key",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:27:00+00:00",
+   "kept": 0
+  }
+ ]
+}
