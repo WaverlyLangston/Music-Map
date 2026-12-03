@@ -38,7 +38,9 @@ IMG_COLS = ["event_obs_id", "source", "run_id", "image_url", "image_sha256", "st
 NOISE_RX = re.compile(
     r"(https?://|www\.|\.com\b|@\w|#\w|\btickets?\b|\bdoors?\b|\bshow\b|\bpresents?\b|\bfree\b|\badv\b|\bdos\b|"
     r"\b(all ages|21\+|18\+)\b|\$\s?\d|\b\d{1,2}(:\d\d)?\s?(am|pm)\b|\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b|"
-    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s?\d{1,2}\b|\b\d{1,2}[./]\d{1,2}\b|"
+    r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s?\d{1,2}(st|nd|rd|th)?\b|\b\d{1,2}(st|nd|rd|th)\b|"
+    r"\b(new year|nye|christmas|holiday|follow|find|public|records|party|social|night|weekend|weekender|rooftop|"
+    r"club|lounge|room|hall|studio|gallery|church|theat(er|re)|soho|tribeca|williamsburg|bushwick|greenpoint)\b|\b\d{1,2}[./]\d{1,2}\b|"
     r"\b(brooklyn|manhattan|queens|bronx|new york|nyc|ny)\b|\b(street|st\.|ave|avenue)\b|\b(sold out|rsvp|"
     r"lineup|line-up|featuring|special guests?|and more|tba|dj set|live|presented by|in association with|"
     r"admission|cover|tix|info|bar|kitchen|drinks|hosted by)\b)", re.I)
@@ -81,34 +83,66 @@ def _ocr(img_bytes: bytes) -> tuple[str, list[str], float]:
     _, words, good = best
     lines = {}
     for b, p, l, t, c in good:
-        lines.setdefault((b, p, l), []).append(t)
-    kept = [" ".join(v) for v in lines.values()]
+        lines.setdefault((b, p, l), []).append((t, c))
+    kept = [(" ".join(t for t, _ in v), min(c for _, c in v)) for v in lines.values()]
     full = "\n".join(" ".join(w[3] for w in words if (w[0], w[1], w[2]) == k) for k in dict.fromkeys((w[0], w[1], w[2]) for w in words))
     conf = sum(w[4] for w in words) / len(words) if words else 0.0
     return full, kept, conf
 
 
-def candidates(lines: list[str], title: str | None, venue: str | None) -> list[str]:
-    """Conservative performer candidates from OCR lines (reading order)."""
+STOP_END = re.compile(r"\b(and|&|the|of|with|by|for|at|in|on|x)$", re.I)
+_VENUES = None
+
+
+def _venue_names() -> set:
+    """Normalised venue names seen in any source (an OCR line naming a venue is not a performer)."""
+    global _VENUES
+    if _VENUES is None:
+        try:
+            v = schema.read_table("venues")["name_raw"].dropna()
+            _VENUES = {re.sub(r"[^a-z0-9]", "", x.lower().removeprefix("the ")) for x in v if len(x) >= 4}
+        except Exception:  # noqa: BLE001
+            _VENUES = set()
+    return _VENUES
+
+
+def candidates(lines, title: str | None, venue: str | None) -> list[dict]:
+    """Conservative performer candidates from OCR lines [(text, min_word_conf)] in reading order.
+    Each: {name, conf, in_title}. A candidate must look like a name (capitalised words of >=2 letters, no
+    boilerplate, dates, prices, venue names, dangling 'and/the/of'); single words need >=5 letters."""
     out = []
-    skip = {re.sub(r"\W+", "", (x or "").lower()) for x in (venue,)}
-    for ln in lines:
-        for part in re.split(r"\s*(?:[,•·|+/]|\s-\s|\bw/|\bwith\b)\s*", ln):
+    norm_title = re.sub(r"[^a-z0-9 ]", " ", (title or "").lower())
+    vn = _venue_names() | {re.sub(r"[^a-z0-9]", "", (venue or "").lower().removeprefix("the "))}
+    for ln, conf in lines:
+        for part in re.split(r"\s*(?:[,•·|+/]|\s-\s|\bw/|\bwith\b|\s&\s)\s*", ln):
             s = re.sub(r"\s+", " ", part).strip(" .:;-–—'\"*")
-            if not (2 <= len(s) <= 40) or NOISE_RX.search(s):
+            if not (3 <= len(s) <= 40) or NOISE_RX.search(s) or re.search(r"[()\[\]{}<>=_~^]|\d", s) or STOP_END.search(s):
                 continue
-            letters = sum(ch.isalpha() for ch in s)
-            if letters < 0.7 * len(s.replace(" ", "")) or letters < 3 or len(s.split()) > 6:
+            words = s.split()
+            if len(words) > 5 or any(len(re.sub(r"[^A-Za-z]", "", w)) < 2 and w not in ("&",) for w in words):
                 continue
-            k = re.sub(r"\W+", "", s.lower())
-            if k in skip or k in {re.sub(r"\W+", "", o.lower()) for o in out}:
+            if not all(w[0].isupper() or w[0].isdigit() for w in words if w[0].isalpha()):
+                continue
+            if len(words) == 1 and len(s) < 5:
+                continue
+            k = re.sub(r"[^a-z0-9]", "", s.lower())
+            if k in vn or any(k and k in v and len(k) >= 0.6 * len(v) for v in vn if v):
+                continue
+            if k in {re.sub(r"[^a-z0-9]", "", o["name"].lower()) for o in out}:
                 continue
             c = schema.clean_performer(s.title() if s.isupper() and len(s) > 3 else s)
             if c:
-                out.append(c)
+                out.append({"name": c, "conf": round(conf, 1), "in_title": bool(re.search(r"\b" + re.escape(c.lower()) + r"\b", norm_title))})
         if len(out) >= 12:
             break
     return out
+
+
+def accept(cands: list[dict]) -> list[dict]:
+    """Image-level gate: keep candidates confirmed by the title, plus unconfirmed ones only when the image reads
+    cleanly (word confidence >= 85) and yields a plausible lineup size (<= 8)."""
+    conf_ok = [c for c in cands if c["in_title"] or c["conf"] >= 85]
+    return conf_ok if len(conf_ok) <= 8 else [c for c in conf_ok if c["in_title"]]
 
 
 def _done_images() -> tuple[set, set]:
@@ -168,12 +202,13 @@ def enrich(ctx, items: list[dict]) -> dict:
             rec["status"] = f"error:{type(e).__name__}"
             rows.append(rec)
             continue
-        cands = candidates(kept, it.get("title"), it.get("venue"))
+        raw_c = candidates(kept, it.get("title"), it.get("venue"))
+        cands = accept(raw_c)
         times = [{"label": m.group(1).lower(), "time": m.group(2)} for m in TIME_RX.finditer(full)][:4]
         price = PRICE_RX.search(full)
         age = AGE_RX.search(full)
         rec.update(status="ok" if full.strip() else "no_text", ocr_chars=len(full), ocr_mean_conf=round(conf, 1),
-                   text_excerpt=schema.excerpt(full), performers=json.dumps(cands) if cands else None,
+                   text_excerpt=schema.excerpt(full), performers=json.dumps(raw_c) if raw_c else None,
                    times=json.dumps(times) if times else None, price_text=price.group(1) if price else None,
                    age_text=age.group(1) if age else None)
         rows.append(rec)
@@ -183,9 +218,11 @@ def enrich(ctx, items: list[dict]) -> dict:
                          "image_sha256": hsh, "text": full})
         if cands:
             st["with_performers"] += 1
-            for i, n in enumerate(cands, 1):
+            for i, c in enumerate(cands, 1):
+                n = c["name"]
                 perf_rows.append({"perf_obs_id": schema.h(it["event_obs_id"], "img", i, n), "event_obs_id": it["event_obs_id"],
-                                  "source": ctx.source, "run_id": schema.RUN_ID, "name_raw": n, "name_basis": "image_ocr",
+                                  "source": ctx.source, "run_id": schema.RUN_ID, "name_raw": n,
+                                  "name_basis": "image_ocr_title_confirmed" if c["in_title"] else "image_ocr",
                                   "billing_order": i, "role": "unknown", "role_basis": "image_ocr"})
     sh = f"{ctx.shard}__img" if ctx.shard else "img"
     if rows:
