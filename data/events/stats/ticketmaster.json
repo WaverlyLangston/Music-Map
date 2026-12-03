@@ -1,0 +1,28 @@
+{
+ "source": "ticketmaster",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://app.ticketmaster.com/discovery/v2/events.json",
+ "found_how": "prompt list",
+ "method": "api (Discovery v2: classificationName=music, dmaId=345 New York, December window, paged by day)",
+ "robots": {},
+ "key": "TICKETMASTER_KEY",
+ "terms": "Discovery API: free key, 5000 calls/day, 5 req/s; attribution + link back to Ticketmaster required; cache allowed",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "TICKETMASTER_KEY secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:50+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "needs_key",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:26:50+00:00",
+   "kept": 0
+  }
+ ]
+}
