@@ -8,13 +8,13 @@ disagreement), not an independent check.
 
 | Source | Events compared | Same date | With both times | Start within 30 min | Median offset | Earlier ≥45 min | Later ≥45 min | Alt clock within 30 |
 |---|---|---|---|---|---|---|---|---|
-| donyc | 410 | 100% | 410 | 96% | +0 | 2% | 1% |  |
-| allevents | 251 | 100% | 0 |  |  |  |  |  |
-| songkick | 247 | 100% | 238 | 96% | +0 | 2% | 2% |  |
+| donyc | 418 | 100% | 418 | 96% | +0 | 2% | 2% |  |
+| allevents | 252 | 100% | 0 |  |  |  |  |  |
+| songkick | 249 | 100% | 240 | 95% | +0 | 2% | 2% |  |
 | ohmyrockness | 183 | 100% | 183 | 92% | +0 | 2% | 6% |  |
 | nycnoise | 50 | 100% | 50 | 96% | +0 | 2% | 2% |  |
 | jambase | 8 | 100% | 8 | 100% | +0 | 0% | 0% |  |
-| nycjazzrecord | 7 | 100% | 7 | 100% | +0 | 0% | 0% |  |
+| nycjazzrecord | 8 | 100% | 8 | 88% | +0 | 0% | 12% |  |
 | salsavida | 2 | 100% | 2 | 100% | +0 | 0% | 0% |  |
 | brooklynpaper_events | 1 | 100% | 1 | 100% | +0 | 0% | 0% |  |
 | clubfreetime | 1 | 100% | 1 | 100% | +0 | 0% | 0% | 0% |
@@ -25,4 +25,4 @@ disagreement), not an independent check.
 |---|---|---|---|
 | date | unmerged_candidate | 11 | dice 8, nycjazzrecord 5, donyc 4, ohmyrockness 2 |
 | start | am_pm_swap | 4 | donyc 4, dice 1, eventbrite_api 1, eventbrite 1 |
-| start | other | 12 | songkick 10, donyc 5, eventbrite 3, ohmyrockness 3 |
+| start | other | 11 | songkick 9, donyc 4, eventbrite 3, ohmyrockness 3 |

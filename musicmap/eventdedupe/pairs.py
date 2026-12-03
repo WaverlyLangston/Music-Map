@@ -514,6 +514,11 @@ def decide(f) -> tuple[str, str]:
     if f.same_source and not f.plat_conflict and f.same_night and f.venue >= 2 and strong_title and not f.title_conflict \
             and ((f.gap is not None and f.gap == f.gap and f.gap <= 15) or (not f.clock_l and not f.clock_r)):
         return "match_ws", "within-source duplicate (same slot, same title/act)"
+    # an organizer posting one show twice on Eventbrite (two ids, same title, venue and start): one event (iteration 3)
+    if f.same_source and f.plat_conflict and f.same_night and f.venue >= 2 and both_clock and f.gap == 0 \
+            and not f.title_conflict and not f.daytime_conflict and not f.title_generic \
+            and (f.title_eq or (f.tjac >= 0.5 and (f.tsort or 0) >= 0.75)):
+        return "match_ws", "organizer double listing (two ids, same title, venue and start)"
     if f.plat_conflict and f.same_night:
         return "cannot", "different event ids on one ticket platform"
     # festival listing vs one set: parent-child, never merged
@@ -536,7 +541,11 @@ def decide(f) -> tuple[str, str]:
     # multi-set venue: > 1 h apart is another set
     if f.multiset and pr in ("head", "overlap", "title_lineup") and f.venue >= 2 and f.same_night and both_clock \
             and f.gap is not None and f.gap == f.gap and f.gap > 60:
-        return "sibling", "multi-set venue, times > 1 h apart"
+        # iteration 3: only a sibling when some source lists this act more than once that night; two sources
+        # that each list a single set 1-2 h apart disagree on the clock (DoNYC's Smalls times), they are one set
+        if f.act_twice or f.gap > 120 or f.same_source:
+            return "sibling", "multi-set venue, times > 1 h apart"
+        return "match", "multi-set venue, each source lists one set, clocks differ <= 2 h"
     # same act, same venue, same night, far apart in time -> sibling sets (no shared event link: checked above)
     if pr in ("head", "overlap", "title_lineup") and f.venue >= 2 and f.same_night and tc == "far" and both_clock \
             and (f.sgap is None or f.sgap > 120):
@@ -572,6 +581,10 @@ def decide(f) -> tuple[str, str]:
     if f.venue == 1 and (f.title_eq or f.title_sq or (f.tsort or 0) >= 0.9 or pr == "title_lineup" and f.tjac >= 0.3) \
             and tc in ("close", "none") and pr not in ("diff",):
         return "match", "same building (BIN) + same title/act + time " + tc
+    # identical title words at one venue (performer fields parsed from the title disagree in word order)
+    if f.venue >= 2 and f.tjac >= 0.99 and not f.title_generic and not f.daytime_conflict and tc in ("close", "mid", "none") \
+            and len(str(f.title_l).split()) >= 2:
+        return "match", "venue + identical title words + time " + tc
     if f.venue >= 2 and pr == "diff" and f.np_l >= 1 and f.np_r >= 1:
         if title_rel and tc == "close" and f.n_shared_perf == 0 and (f.np_l >= 3 or f.np_r >= 3):
             return "borderline", "same title/time, lineups disagree"
@@ -641,6 +654,18 @@ def build(splink: bool = True):
     def ms(x):
         return x.vgroup in multi or (x.umbrella in um if x.umbrella else False)
     f["multiset"] = [ms(R.loc[l]) or ms(R.loc[r]) for l, r in zip(f.l, f.r)]
+    # acts some source lists more than once on a night at a venue (two set times, or a multi-set line)
+    twice = set()
+    for (src, hk, vg, nt), g in o[o.head_key.notna()].groupby(["source", "head_key", "vgroup", "night"]):
+        ts = sorted(x for x in g.start_m if x == x)
+        if len(ts) >= 2 and ts[-1] - ts[0] > 45:
+            twice.add((hk, vg, nt))
+    for hk, vg, st, nt in zip(o.head_key, o.vgroup, o.set_times, o.night):
+        if hk and len(st) >= 2:
+            twice.add((hk, vg, nt))
+    f["act_twice"] = [(R.at[l, "head_key"], R.at[l, "vgroup"], R.at[l, "night"]) in twice or
+                      (R.at[r, "head_key"], R.at[r, "vgroup"], R.at[r, "night"]) in twice for l, r in zip(f.l, f.r)]
+    f["title_l"] = f.l.map(R.title_main)
     print("multi-set venues:", len(multi))
     dec = f.apply(decide, axis=1, result_type="expand")
     f["rule"], f["reason"] = dec[0], dec[1]

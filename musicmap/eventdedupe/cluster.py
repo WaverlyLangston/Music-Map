@@ -46,7 +46,7 @@ class Clusters:
         self.cannot[a].add(b)
         self.cannot[b].add(a)
 
-    def conflict(self, ra, rb, allow_night: bool):
+    def conflict(self, ra, rb, allow_night: bool, ignore_plat: bool = False):
         A, B = self.members[ra], self.members[rb]
         small, big = (A, B) if len(A) <= len(B) else (B, A)
         for x in small:
@@ -58,7 +58,7 @@ class Clusters:
         for k in self.plat[rb]:
             pb[k.split(":")[0]].add(k)
         for ns, v in pa.items():
-            if ns in SELLER_NS and ns in pb and not (v & pb[ns]) and ns not in ("kyd", "smalls", "hx"):
+            if not ignore_plat and ns in SELLER_NS and ns in pb and not (v & pb[ns]) and ns not in ("kyd", "smalls", "hx"):
                 return "two event ids on " + ns
         if not allow_night and self.nights[ra] != self.nights[rb]:
             return "different nights"
@@ -66,7 +66,7 @@ class Clusters:
             return "more than two nights"
         return None
 
-    def union(self, a, b, allow_night=False, explicit=False):
+    def union(self, a, b, allow_night=False, explicit=False, ignore_plat=False):
         ra, rb = self.f(a), self.f(b)
         if ra == rb:
             return "same"
@@ -74,7 +74,7 @@ class Clusters:
         # source needs an explicit edge (same id, shared link, Claude)
         if not explicit and (self.srcs[ra] & self.srcs[rb]):
             return "same source on both sides"
-        why = self.conflict(ra, rb, allow_night)
+        why = self.conflict(ra, rb, allow_night, ignore_plat)
         if why:
             return why
         if len(self.members[ra]) < len(self.members[rb]):
@@ -115,7 +115,8 @@ def run():
     splits = []
     for r in m.itertuples(index=False):
         allow = bool(r.link) or r.party in ("key",)
-        why = C.union(r.l, r.r, allow_night=allow, explicit=r.party in ("key", "link", "claude", "rule_ws"))
+        why = C.union(r.l, r.r, allow_night=allow, explicit=r.party in ("key", "link", "claude", "rule_ws"),
+                      ignore_plat=str(r.dreason).startswith("organizer double listing"))
         if why not in (None, "same"):
             splits.append(dict(l=r.l, r=r.r, party=r.party, decision="split", reason=why))
     root = {i: C.f(i) for i in recs.obs_id}
