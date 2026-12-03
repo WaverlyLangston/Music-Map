@@ -1,0 +1,42 @@
+{
+ "source": "jambase",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.jambase.com/concerts/us/new-york",
+ "found_how": "prompt list",
+ "method": "jsonld (state concert list; NYC kept by address)",
+ "robots": {
+  "www.jambase.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 2,
+ "notes": "only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each",
+ "stats": {
+  "requests": 2,
+  "seen": 80,
+  "kept": 36,
+  "scope_keep": 36,
+  "dropped_outside_nyc": 11,
+  "dup_in_run": 33
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:50+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "done",
+   "runtime_s": 2,
+   "finished_at": "2026-12-03T02:26:50+00:00",
+   "kept": 36
+  }
+ ]
+}
