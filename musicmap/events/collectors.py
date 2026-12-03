@@ -1065,15 +1065,84 @@ def seatgeek(ctx: EvCtx):
 
 
 @source("eventbrite_api", "api", url="https://www.eventbriteapi.com/v3/", tier="3", key="EVENTBRITE_TOKEN",
-        terms="Eventbrite API: free private token; organizer/venue-scoped endpoints only (public search removed 2020)",
-        method="api (/v3/organizers/{id}/events/, December, for organizers found by the eventbrite collector)")
+        terms="Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); "
+              "2,000 calls/hour; attribution and link back to the Eventbrite event page",
+        method="api (/v3/organizers/{id}/events/ December window, expand=venue,organizer,ticket_availability,music_properties,"
+               "category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found")
 def eventbrite_api(ctx: EvCtx):
-    if not os.environ.get("EVENTBRITE_TOKEN"):
+    tok = os.environ.get("EVENTBRITE_TOKEN")
+    if not tok:
         ctx.status = "needs_key"
         ctx.notes.append("EVENTBRITE_TOKEN secret not set (organizer pages are collected without a key by `eventbrite`)")
         return
-    ctx.notes.append("token present; not yet run (organizer pages already cover upcoming events)")
-    ctx.status = "skipped"
+    ctx.loc_required = True
+    from .util import Checkpoint
+    ck = Checkpoint("eventbrite").d
+    orgs = set(map(str, (ck.get("orgs") or []) + (ck.get("done_orgs") or [])))
+    ev_tab = schema.read_table("events")
+    orgs |= set(ev_tab.loc[ev_tab["source"] == "eventbrite", "organizer_source_id"].dropna().astype(str))
+    orgs = sorted(o for o in orgs if o.isdigit())
+    ctx.stats["organizers"] = len(orgs)
+    H = {"Authorization": f"Bearer {tok}"}
+    API = "https://www.eventbriteapi.com/v3"
+    for oid in orgs:
+        if ctx.ckpt.done(oid) or ctx.out_of_time():
+            continue
+        cont = None
+        while True:
+            params = {"status": "live,started,ended", "order_by": "start_asc", "page_size": 50,
+                      "start_date.range_start": "2026-12-01T00:00:00", "start_date.range_end": "2026-12-31T23:59:59",
+                      "expand": "venue,organizer,ticket_availability,music_properties,category,subcategory,format"}
+            if cont:
+                params["continuation"] = cont
+            p = ctx.get(f"{API}/organizers/{oid}/events/", params=params, headers=H, max_age_h=12, raise_blocked=False)
+            if p.status in (401, 403):
+                raise Blocked(f"http_{p.status} from API (token rejected?)")
+            if p.status == 429:
+                raise Blocked("http_429 rate limit")
+            if not p.ok:
+                ctx.bump(f"org_http_{p.status}")
+                break
+            j = p.json()
+            for e in j.get("events", []):
+                if e.get("online_event"):
+                    continue
+                v = e.get("venue") or {}
+                a = v.get("address") or {}
+                o = e.get("organizer") or {}
+                ta = e.get("ticket_availability") or {}
+                mp = e.get("music_properties") or {}
+                desc = (e.get("description") or {}).get("text")
+                d2 = ctx.get(f"{API}/events/{e['id']}/description/", headers=H, max_age_h=24, raise_blocked=False)
+                if d2.ok:
+                    desc = d2.json().get("description") or desc
+                lo, hi = ta.get("minimum_ticket_price") or {}, ta.get("maximum_ticket_price") or {}
+                ev = {"source_event_id": e["id"], "source_url": e.get("url"), "fetch_method": "api",
+                      "title": (e.get("name") or {}).get("text"), "subtitle": (e.get("summary") or None),
+                      "start": (e.get("start") or {}).get("local"), "end": (e.get("end") or {}).get("local"),
+                      "doors": mp.get("door_time"), "status": ", ".join(x for x in (e.get("status"),
+                              "sold out" if ta.get("is_sold_out") else None) if x),
+                      "description": desc, "age": mp.get("age_restriction"),
+                      "category": " / ".join(x for x in ((e.get("category") or {}).get("name"), (e.get("subcategory") or {}).get("name"),
+                                                          (e.get("format") or {}).get("name")) if x) or None,
+                      "ticket_url": e.get("url"), "ticket_platform": "eventbrite", "ticket_platform_event_id": e["id"],
+                      "price_min": (lo.get("major_value") and float(lo["major_value"])), "price_max": (hi.get("major_value") and float(hi["major_value"])),
+                      "currency": lo.get("currency") or e.get("currency"), "free": e.get("is_free"),
+                      "organizer_name": o.get("name"), "organizer_id": o.get("id") or oid, "organizer_url": o.get("url"),
+                      "recurrence": "series" if e.get("is_series") else None,
+                      "extras": {"presented_by": mp.get("presented_by"), "series_id": e.get("series_id"),
+                                 "capacity": e.get("capacity"), "attribution": "Eventbrite API"}}
+                venue = {"id": v.get("id"), "name": v.get("name"), "street": a.get("address_1"), "city": a.get("city"),
+                         "zip": a.get("postal_code"), "address_raw": a.get("localized_address_display"),
+                         "lat": a.get("latitude"), "lon": a.get("longitude"), "capacity": v.get("capacity"),
+                         "age": v.get("age_restriction")}
+                names, _ = schema.split_lineup(ev["title"]) if re.search(r"\b(w/|with|feat\.?|\+)\s", ev["title"] or "", re.I) else ([], [])
+                ctx.add(ev, [{"name": n, "name_basis": "title_split"} for n in names], venue, source_is_music=False)
+            pg = j.get("pagination") or {}
+            cont = pg.get("continuation")
+            if not pg.get("has_more_items") or not cont:
+                break
+        ctx.ckpt.mark(oid)
 
 
 for _n, _k, _u, _terms in (
