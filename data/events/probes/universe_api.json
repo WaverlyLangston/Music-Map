@@ -1,0 +1,16 @@
+{
+ "url": "https://www.universe.com/api/v2/listings?city=new-york",
+ "final_url": "https://www.universe.com/api/v2/listings?city=new-york",
+ "status": 422,
+ "content_type": "application/json; charset=utf-8",
+ "bytes": 151,
+ "blocked": null,
+ "json_shape": {
+  "errors": {
+   "user_id": "One of user_id or ticket_type_group_id is required",
+   "ticket_type_group_id": "One of user_id or ticket_type_group_id is required"
+  }
+ },
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:18:38+00:00"
+}
