@@ -12,21 +12,22 @@
  "key": "EVENTBRITE_TOKEN",
  "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
  "status": "empty",
- "runtime_s": 203,
- "notes": "",
+ "runtime_s": 1347,
+ "notes": "org 10023790784 -> 400: {\"error\":\"ARGUMENTS_ERROR\",\"error_description\":\"There are errors with your arguments: page_size - Unknown parameter\",\"status_code\":400}",
  "stats": {
-  "organizers": 102,
-  "requests": 102,
-  "org_http_400": 102
+  "organizers": 673,
+  "requests": 673,
+  "org_http_400": 673,
+  "first_error": 1
  },
  "fetch": {
-  "fetched": 102,
+  "fetched": 673,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47023337463",
- "finished_at": "2026-12-03T02:57:57+00:00",
+ "run_id": "47024857421",
+ "finished_at": "2026-12-03T03:28:22+00:00",
  "history": [
   {
    "run_id": "47019647534",
@@ -40,6 +41,13 @@
    "status": "empty",
    "runtime_s": 203,
    "finished_at": "2026-12-03T02:57:57+00:00",
+   "kept": 0
+  },
+  {
+   "run_id": "47024857421",
+   "status": "empty",
+   "runtime_s": 1347,
+   "finished_at": "2026-12-03T03:28:22+00:00",
    "kept": 0
   }
  ]
