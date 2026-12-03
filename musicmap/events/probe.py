@@ -70,7 +70,7 @@ def summarize(url: str, p) -> dict:
                 loc = loc[0] if isinstance(loc, list) and loc else loc
                 perf = n.get("performer") or []
                 evs.append({"name": str(n.get("name"))[:80], "startDate": n.get("startDate"), "doorTime": n.get("doorTime"),
-                            "venue": (loc.get("name") if isinstance(loc, dict) else str(loc))[:60] if loc else None,
+                            "venue": str(loc.get("name") if isinstance(loc, dict) else loc)[:60] if loc else None,
                             "has_address": bool(isinstance(loc, dict) and loc.get("address")),
                             "performers": len(perf) if isinstance(perf, list) else 1,
                             "has_offers": bool(n.get("offers")), "has_description": bool(n.get("description")),
