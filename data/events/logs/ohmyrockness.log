@@ -1,0 +1,41 @@
+
+===== ohmyrockness =====
+{
+ "source": "ohmyrockness",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.ohmyrockness.com/venues/all",
+ "found_how": "prompt list",
+ "method": "jsonld (every venue page in 'All NYC venues'; MusicEvent per show, lineup = event name)",
+ "robots": {
+  "www.ohmyrockness.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 4632,
+ "notes": "",
+ "stats": {
+  "requests": 2313,
+  "venue_pages": 2312,
+  "seen": 1493,
+  "kept": 535,
+  "scope_keep": 531,
+  "dropped_date_outside_window": 925,
+  "dropped_scope": 12,
+  "dropped_scope_generic_dj_without_live_music": 12,
+  "dropped_outside_nyc": 21,
+  "scope_borderline": 4
+ },
+ "fetch": {
+  "fetched": 2313,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T03:44:12+00:00"
+}
+----- ohmyrockness done in 4632s
+[commit] events: ohmyrockness (run 47019647534)
