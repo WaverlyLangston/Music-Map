@@ -1,0 +1,48 @@
+{
+ "source": "donyc",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://donyc.com/events/music",
+ "found_how": "prompt list",
+ "method": "html (daily music listing cards) + event detail pages (jsonld)",
+ "robots": {
+  "donyc.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5215,
+ "notes": "",
+ "stats": {
+  "requests": 2599,
+  "listing_cards": 2431,
+  "detail_ok": 2353,
+  "seen": 2428,
+  "kept": 2292,
+  "scope_keep": 2150,
+  "dropped_outside_nyc": 49,
+  "scope_borderline": 142,
+  "dropped_scope": 87,
+  "dropped_scope_generic_dj_without_live_music": 63,
+  "detail_fail": 75,
+  "dropped_scope_exclusion_signals_without_live_music": 24
+ },
+ "fetch": {
+  "fetched": 2525,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 74
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T03:53:44+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "done",
+   "runtime_s": 5215,
+   "finished_at": "2026-12-03T03:53:44+00:00",
+   "kept": 2292
+  }
+ ]
+}
