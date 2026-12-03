@@ -4,6 +4,7 @@ Steps:
   probe[:<file>]          Phase 1 probes of candidate URLs (default triggers/events_probe.txt) -> data/events/probes/
   <source>[@i/n]          run one event collector (optionally shard i of n)
   reset:<source>[@i/n]    clear a collector's checkpoint
+  images:<source>         free OCR (Tesseract) of flyer images for that source's thin observations already collected
   geocode                 GeoSearch venue addresses not yet cached (data/events/geocache) and apply to venue rows
   summary                 data/events/sources.parquet + docs/events/sources.md + data/events/events.duckdb
   keys                    report which API-key secrets are present (names only) -> data/events/stats/_keys.json
@@ -76,6 +77,12 @@ def run_source(token: str) -> dict:
         ctx.status = "partial" if ctx.stats.get("kept") else "error"
         ctx.notes.append(f"{type(e).__name__}: {e}"[:400])
     ctx.flush()
+    if ctx.image_queue and os.environ.get("EVENTS_OCR", "1") == "1":  # free OCR fallback for thin observations
+        from .images import enrich
+        try:
+            ctx.stats["image_ocr"] = enrich(ctx, ctx.image_queue)
+        except Exception as e:  # noqa: BLE001
+            ctx.notes.append(f"image OCR failed: {type(e).__name__}: {e}"[:300])
     if ctx.status == "done" and not ctx.stats.get("kept"):
         ctx.status = "empty" if not ctx.stats.get("seen") else "done"
     st = {"source": name, "shard": shard, "source_type": S.source_type, "tier": S.tier, "url": ctx.url or S.url,
@@ -119,6 +126,14 @@ def main(argv):
                 from .util import Checkpoint
                 Checkpoint(name + (f"__{shard}" if shard else "")).reset()
                 out = {"reset": s[6:]}
+            elif s.startswith("images:"):
+                from .images import backfill
+                src = s.split(":", 1)[1]
+                ctx = EvCtx(source=src, source_type="listing", deadline=DEADLINE)
+                out = backfill(src, ctx)
+                st_path = schema.STATS_DIR / f"_images_{src}.json"
+                st_path.write_text(json.dumps({**out, "notes": ctx.notes, "run_id": schema.RUN_ID,
+                                               "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1))
             elif s == "geocode":
                 from .geo import run
                 out = run(deadline=DEADLINE - 300)

@@ -74,6 +74,7 @@ class EvCtx:
     _buf: dict = field(default_factory=lambda: {"events": [], "performers": [], "venues": [],
                                                 "descriptions": [], "bios": [], "contacts": []})
     _seen: set = field(default_factory=set)
+    image_queue: list = field(default_factory=list)
     _fetchers: dict = field(default_factory=dict)
     written: int = 0
 
@@ -155,6 +156,11 @@ class EvCtx:
         self.bump("scope_" + e["scope"])
         self._buf["events"].append(e)
         self._buf["performers"] += ps
+        from .images import image_url_of, is_thin
+        iu = image_url_of(ev)
+        if iu and is_thin(e, len(ps), v):  # queued for the free OCR fallback at the end of the run
+            self.image_queue.append({"event_obs_id": e["event_obs_id"], "image_url": iu, "title": e["title"],
+                                     "venue": v.get("name_raw")})
         self._buf["venues"].append(v)
         for k in ("descriptions", "bios", "contacts"):
             self._buf[k] += priv[k]

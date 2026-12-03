@@ -33,8 +33,8 @@ STATS_DIR = EV / "stats"
 PROBE_DIR = EV / "probes"
 GEOCACHE = EV / "geocache"
 PRIVATE = Path(os.environ.get("MUSICMAP_PRIVATE", config.ROOT / "data" / "events_private"))
-for _p in (OBS / "events", OBS / "performers", OBS / "venues", CKPT_DIR, STATS_DIR, PROBE_DIR, GEOCACHE,
-           PRIVATE / "descriptions", PRIVATE / "bios", PRIVATE / "contacts"):
+for _p in (OBS / "events", OBS / "performers", OBS / "venues", OBS / "image_extract", CKPT_DIR, STATS_DIR, PROBE_DIR, GEOCACHE,
+           PRIVATE / "descriptions", PRIVATE / "bios", PRIVATE / "contacts", PRIVATE / "image_text"):
     _p.mkdir(parents=True, exist_ok=True)
 
 RUN_ID = os.environ.get("COLLECT_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%S")
@@ -311,6 +311,31 @@ def split_lineup(title: str | None) -> tuple[list[str], list[str]]:
     return names, other
 
 
+LINEUP_HEAD_RX = re.compile(r"(?:^|\n)\s*(?:line[\s-]?up|lineup|featuring|performers?|artists?|with performances by|"
+                            r"music by|djs?|live)\s*[:\-–]\s*(.+?)(?:\n\s*\n|$)", re.I | re.S)
+
+
+def lineup_from_text(raw) -> list[str]:
+    """Free text tier: performers from an explicit 'Line-up:' / 'Featuring:' block in a description or lineup field."""
+    if not raw:
+        return []
+    t = str(raw)
+    if "<" in t and ">" in t:
+        t = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</div>", "\n", t)
+        t = re.sub(r"<[^>]+>", " ", t)
+    import html
+    t = html.unescape(t)
+    m = LINEUP_HEAD_RX.search(t)
+    block = m.group(1) if m else (t if len(t) < 300 and t.count("\n") >= 1 and not re.search(r"[.!?]\s", t) else "")
+    names = []
+    for part in re.split(r"\n|,|•|·|\||\s/\s|\s\+\s", block)[:20]:
+        c = clean_performer(re.sub(r"^\s*[-*–]\s*", "", part))
+        if c and len(c.split()) <= 6 and not re.search(r"[.!?]$|\b(tickets?|doors?|\$\d|am|pm)\b", c, re.I) \
+                and c.lower() not in {n.lower() for n in names}:
+            names.append(c)
+    return names
+
+
 def assign_roles(perfs: list[dict]) -> list[dict]:
     """perfs: [{name, role_stated?, is_headline?}] in source order -> adds billing_order, role, role_basis.
     Stated roles win; else first = headliner, last = opener, middle = support (inferred_from_order)."""
@@ -444,6 +469,12 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
             dropped.append(str(p.get("name"))[:120])
     if dropped:
         extras["non_performer_names"] = dropped
+    if not plist:  # free text tier before any image work: an explicit line-up block in the listing text
+        for raw, basis in ((ev.get("lineup_text"), "lineup_field"), (ev.get("description"), "description_lineup")):
+            got = lineup_from_text(raw)
+            if got:
+                plist = [{"name": n, "name_basis": basis} for n in got]
+                break
     assign_roles(plist)
     blob = " ".join(x for x in [ev.get("title"), ev.get("subtitle"), desc, ev.get("category"),
                                 " ".join(ev.get("tags") or [])] if x)

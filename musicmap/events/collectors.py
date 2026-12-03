@@ -349,7 +349,7 @@ RA_Q = """query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int
  eventListings(filters: $filters, pageSize: $pageSize, page: $page) { data { id listingDate event {
   id title date startTime endTime contentUrl content cost minimumAge isTicketed isFestival attending lineup
   genres { id name } venue { id name address contentUrl area { id name } location { latitude longitude } }
-  promoters { id name contentUrl } artists { id name contentUrl } pick { blurb } } } totalResults } }"""
+  promoters { id name contentUrl } artists { id name contentUrl } pick { blurb } images { filename } } } totalResults } }"""
 
 
 @source("resident_advisor", "listing", url="https://ra.co/graphql", tier="1",
@@ -392,7 +392,8 @@ def resident_advisor(ctx: EvCtx):
                       "organizer_name": ", ".join(x.get("name") for x in e.get("promoters") or [] if x.get("name")) or None,
                       "organizer_id": ",".join(str(x.get("id")) for x in e.get("promoters") or []) or None,
                       "organizer_url": urljoin("https://ra.co", (e.get("promoters") or [{}])[0].get("contentUrl") or "") if e.get("promoters") else None,
-                      "extras": {"attending": e.get("attending"), "lineup_text": schema.excerpt(re.sub(r"<[^>]+>", " ", lineup), 400),
+                      "lineup_text": lineup if not arts else None,
+                      "extras": {"image_url": ((e.get("images") or [{}])[0] or {}).get("filename"), "attending": e.get("attending"), "lineup_text": schema.excerpt(re.sub(r"<[^>]+>", " ", lineup), 400),
                                  "ra_pick": schema.excerpt(((e.get("pick") or {}).get("blurb")), 200),
                                  "promoters": [{"id": x.get("id"), "name": x.get("name")} for x in e.get("promoters") or []]}}
                 perfs = [{"name": a.get("name"), "id": a.get("id"), "url": urljoin("https://ra.co", a.get("contentUrl") or "")} for a in arts]
