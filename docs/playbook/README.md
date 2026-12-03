@@ -6,10 +6,10 @@ Start here; everything else is linked.
 | Read | For |
 |---|---|
 | This page | What the pipeline is, run order, commands, where things live |
-| [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) | Each stage: steps, sources, decisions and why, results |
+| [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) · [04-events.md](04-events.md) | Each stage: steps, sources, decisions and why, results |
 | [lessons-learned.md](lessons-learned.md) | What to change next time, ordered by priority. **Read before rerunning.** |
 | [open-decisions.md](open-decisions.md) | Questions still waiting on Waverly |
-| [prompts/](prompts/README.md) | The three build prompts (verbatim) and the planning-chat messages that produced them |
+| [prompts/](prompts/README.md) | The build prompts (incl. [04-events-prompt.md](prompts/04-events-prompt.md)) (verbatim) and the planning-chat messages that produced them |
 | [pilot-appendix.md](pilot-appendix.md) | The few lessons from the archived LES pilot that still apply |
 
 ## The pipeline
@@ -27,7 +27,11 @@ Each stage leaves its inputs alone and writes only to its own `musicmap/<stage>/
 Every stage keeps provenance: every value carries its sources and observation ids, so later stages can re-decide
 without refetching.
 
-## Ground rules (from Waverly; apply to every stage)
+## Event collection (stage 4)
+December 2026 test run of raw event collection — separate rules (robots recorded not enforced, Ticketmaster/SeatGeek
+and free API keys allowed, private repo for descriptions/contacts). See [04-events.md](04-events.md).
+
+## Ground rules (from Waverly; apply to venue stages 1–3)
 - Venues = places that host live music at all. Out: comedy, karaoke, Broadway, plays, dueling pianos, trivia;
   DJs only if vinyl or composer. Collect broadly and tag evidence; filter later.
 - Obey robots.txt (every host, including APIs, and every redirect hop); ≥2 s per host (3 s for venue sites).

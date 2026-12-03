@@ -1,6 +1,6 @@
 # Event collection — sources
 
-_Generated 2026-12-03 05:10 UTC by `python -m musicmap.events summary`._
+_Generated 2026-12-03 05:11 UTC by `python -m musicmap.events summary`._
 
 Totals: **9,230 event observations**, 12,446 performer rows, 9,230 venue rows from 19 sources. Status of 72 sources: done 21, blocked 19, skipped 18, empty 8, needs_key 6.
 

@@ -16,7 +16,8 @@ commands, sources, decisions and reasoning, results, the original prompts, lesso
 |---|---|
 | `musicmap/collect/`, `musicmap/dedupe/`, `musicmap/display/` | The three stages |
 | `musicmap/fetch.py`, `config.py`, `parsers.py` | Shared: polite fetcher (robots, ≥2 s/host), settings, page parsers |
-| `.github/workflows/collect.yml`, `display.yml` | Fetching jobs (the workspace has no general web access) |
+| `musicmap/events/` | Stage 4: event collection (Dec 2026 test) |
+| `.github/workflows/collect.yml`, `display.yml`, `events.yml` | Fetching jobs (the workspace has no general web access) |
 | `triggers/` | First line of `collect.txt` / `display.txt` = jobs to run on push; `explore.txt` = URLs for the explore step |
 | `scripts/` | `run_collect.sh` (trigger + wait), `collect_status.sh`, `dedupe_all.sh` |
 | `data/collect/`, `data/dedupe/`, `data/display/` | Outputs of each stage (parquet; DuckDB files are rebuilt and gitignored) |
@@ -98,7 +99,23 @@ than wrong). Code: `musicmap/display/`. Docs: `docs/display/METHODS.md`, `audit.
 - **Self-estimated precision (final audit, unclear = wrong):** name 93.2%, address 92.9%, phone 94.4%, website 91.2%;
   target 97% (Wilson LB 93%) not met. Decided errors: 4 of 385 shown values.
 
-## Rules (all stages)
+## Event collection (Dec 2026 test run)
+Raw December 2026 music events in the five boroughs from aggregators, listings and ticketing platforms — one
+observation per event per source, no dedupe or venue pairing yet. Code `musicmap/events/`, workflow `events.yml`
+(trigger: first line of `triggers/events.txt`, `scripts/run_events.sh`), data `data/events/`, docs `docs/events/`
+([METHODS](docs/events/METHODS.md), [sources](docs/events/sources.md), [LOG](docs/events/LOG.md)).
+- **Tables:** `data/events/observations/{events,performers,venues}/<source>.parquet` (append-only, `run_id`);
+  `data/events/sources.parquet`; `data/events/events.duckdb` (gitignored). Full descriptions, bios and contacts are
+  only in the private repo `WaverlyLangston/Music-Map-private` (`events/`), keyed by the same ids.
+- **Run 1 (2026-12-03):** 9,230 event observations, 12,446 performer rows, 9,230 venue rows from 19 sources
+  (72 sources tried: 21 done, 19 blocked, 18 skipped, 8 empty, 6 need a key). Largest: DoNYC 2,292, allevents 1,427,
+  Songkick 1,287, NYC Jazz Record 982, Dice 820, Eventbrite 634 (+ API), Oh My Rockness 535, Resident Advisor 509.
+- **Coverage:** Manhattan 5,558, Brooklyn 2,996, Queens 571, Bronx 54, Staten Island 31; venue geocoded 78%
+  (BIN 76%); 65% of events list performers; scope keep 8,011 / borderline 1,219 (462 dropped as clearly out).
+- **Rules for this stage** differ from the venue stages: robots.txt recorded, not enforced; Ticketmaster/SeatGeek and
+  free API keys allowed (keys are repo secrets). Blocks are still never evaded.
+
+## Rules (venue stages)
 Identifies as `MusicMapPilotBot/0.1`; obeys robots.txt (including on every redirect hop) and skips Crawl-delay > 20 s;
 ≥2 s between requests per host (3 s for venue websites); no Ticketmaster or SeatGeek data; no API keys or paid sources;
 blocked sources are logged, never evaded; no social-media scraping; facts plus ≤200-char evidence only; no private

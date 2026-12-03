@@ -9,6 +9,7 @@ answers, then run in a fresh chat with a one-line start message.
 | 1. Collect | [01-collection-prompt.md](01-collection-prompt.md) | `Read the project doc claude/nyc-venue-collection-prompt.md and execute it end to end. The GitHub repo is WaverlyLangston/Music-Map. Begin now.` |
 | 2. Dedupe | [02-dedupe-prompt.md](02-dedupe-prompt.md) | `Read claude/venue-dedupe-prompt.md and execute it end to end.` |
 | 3. Display | [03-display-prompt.md](03-display-prompt.md) | `Read claude/venue-display-info-prompt.md and execute it end to end.` |
+| 4. Events | [04-events-prompt.md](04-events-prompt.md) | `Read claude/nyc-events-collection-prompt.md and execute it end to end.` |
 
 The prompts were not revised after the runs. What to change next time is in [../lessons-learned.md](../lessons-learned.md).
 
