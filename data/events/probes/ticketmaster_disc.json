@@ -1,0 +1,18 @@
+{
+ "url": "https://app.ticketmaster.com/discovery/v2/events.json?city=New%20York",
+ "final_url": "https://app.ticketmaster.com/discovery/v2/events.json?city=New%20York",
+ "status": 401,
+ "content_type": "application/json",
+ "bytes": 150,
+ "blocked": "http_401",
+ "json_shape": {
+  "fault": {
+   "faultstring": "Failed to resolve API Key variable request.queryparam.apikey",
+   "detail": {
+    "errorcode": "steps.oauth.v2.FailedToResolveAPIKey"
+   }
+  }
+ },
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:16:19+00:00"
+}

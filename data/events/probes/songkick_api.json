@@ -1,0 +1,18 @@
+{
+ "url": "https://api.songkick.com/api/3.0/metro_areas/7644/calendar.json",
+ "final_url": "https://api.songkick.com/api/3.0/metro_areas/7644/calendar.json",
+ "status": 401,
+ "content_type": "application/json; charset=utf-8",
+ "bytes": 82,
+ "blocked": "http_401",
+ "json_shape": {
+  "resultsPage": {
+   "status": "error",
+   "error": {
+    "message": "Invalid or missing apikey"
+   }
+  }
+ },
+ "robots": "allowed",
+ "probed_at": "2026-12-03T02:16:21+00:00"
+}

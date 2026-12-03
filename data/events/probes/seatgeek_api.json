@@ -1,0 +1,24 @@
+{
+ "url": "https://api.seatgeek.com/2/events?venue.city=New%20York",
+ "final_url": "https://api.seatgeek.com/2/events?venue.city=New%20York",
+ "status": 403,
+ "content_type": "application/json",
+ "bytes": 222,
+ "blocked": "http_403",
+ "json_shape": {
+  "status": 403,
+  "message": "Client is required - visit \"https://seatgeek.com/account/dev",
+  "errors": [
+   1,
+   {
+    "message": "Client is required - visit \"https://seatgeek.com/account/dev",
+    "code": 40307
+   }
+  ],
+  "meta": {
+   "status": 403
+  }
+ },
+ "robots": "disallowed",
+ "probed_at": "2026-12-03T02:16:19+00:00"
+}
