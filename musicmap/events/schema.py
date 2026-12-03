@@ -391,7 +391,8 @@ EMAIL_RX = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE_RX = re.compile(r"(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)")
 
 
-def build(source: str, source_type: str, ev: dict, performers: list[dict], venue: dict, *, source_is_music=True):
+def build(source: str, source_type: str, ev: dict, performers: list[dict], venue: dict, *, source_is_music=True,
+          loc_required=False):
     """Normalise one sighting into (event_row, perf_rows, venue_row, private dict) or (None, reason).
 
     ev keys: source_event_id, source_url, fetch_method, title, subtitle, start, doors, end, date, status, recurrence,
@@ -415,6 +416,8 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     boro, basis = borough_of(venue)
     if basis == "outside":
         return None, "outside_nyc"
+    if basis == "none" and loc_required:
+        return None, "location_unknown"
     if boro:
         venue["borough"] = boro
     desc = clean_text(ev.get("description"))

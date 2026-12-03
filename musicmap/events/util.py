@@ -70,6 +70,7 @@ class EvCtx:
     notes: list = field(default_factory=list)
     stats: dict = field(default_factory=dict)
     source_is_music: bool = True
+    loc_required: bool = False      # True for multi-city sources: drop sightings whose place can't be put in NYC
     _buf: dict = field(default_factory=lambda: {"events": [], "performers": [], "venues": [],
                                                 "descriptions": [], "bios": [], "contacts": []})
     _seen: set = field(default_factory=set)
@@ -138,7 +139,8 @@ class EvCtx:
     def add(self, ev: dict, performers: list | None = None, venue: dict | None = None, source_is_music=None) -> bool:
         self.bump("seen")
         res, why = schema.build(self.source, self.source_type, ev, performers or [], venue or {},
-                                source_is_music=self.source_is_music if source_is_music is None else source_is_music)
+                                source_is_music=self.source_is_music if source_is_music is None else source_is_music,
+                                loc_required=self.loc_required)
         if res is None:
             self.bump("dropped_" + why.split(":")[0])
             if why.startswith("scope"):
