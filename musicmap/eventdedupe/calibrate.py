@@ -21,7 +21,7 @@ from .review import labels
 FEATS = ["venue", "gap", "sgap", "same_night", "same_source", "head_eq", "ovl", "n_shared_perf", "np_l", "np_r",
          "tjac", "tset", "tsort", "title_eq", "title_sq", "head_in_title", "perf_in_title", "same_plat",
          "plat_conflict", "p", "link", "multiset", "date_only_l", "date_only_r", "series_eq", "fest_l", "fest_r",
-         "allev", "placeholder", "clock_both"]
+         "allev", "placeholder", "clock_both", "title_conflict", "daytime_conflict", "plat_soft", "eb_series_link", "title_generic"]
 LABEL_MAP = {"m": "match", "n": "nonmatch", "s": "sibling", "pc": "parent_child", "u": "unsure"}
 TARGET_PREC = 0.95      # classifier match threshold: CV precision at or above this
 TARGET_MISS = 0.03      # classifier non-match threshold: share of true matches below it
@@ -82,14 +82,17 @@ def run(iteration: int):
     f["decision"], f["party"], f["dreason"] = None, None, f.reason
     ruled = ~f.rule.isin(["borderline", "review_conflict"]) & ~(
         (f.rule == "cannot") & f.reason.str.startswith("same act at different venues"))
-    f.loc[ruled, "decision"] = f.loc[ruled, "rule"].replace({"match_time_conflict": "match"})
+    f.loc[ruled, "decision"] = f.loc[ruled, "rule"].replace({"match_time_conflict": "match", "match_ws": "match"})
     f.loc[ruled, "party"] = np.where(f.loc[ruled, "link"], "link", "rule")
+    f.loc[ruled & (f.rule == "match_ws"), "party"] = "rule_ws"
+    f.loc[ruled & f.reason.str.startswith("Eventbrite series page"), "party"] = "link"
     f.loc[ruled & f.reason.str.startswith("same source event id"), "party"] = "key"
     bd = ~ruled
     # the model may only link a pair that carries some identity evidence of its own (title, act or link);
     # same venue + same night alone is not enough (multi-room venues, umbrella listings, nightly parties)
     ident = f.title_eq | f.title_sq | (f.tsort.fillna(0) >= 0.8) | (f.tjac >= 0.5) | f.head_eq | \
         (f.ovl.fillna(0) >= 0.5) | f.head_in_title | f.perf_in_title | f.link
+    ident = ident & ~(f.title_generic & ~f.head_eq & ~(f.ovl.fillna(0) >= 0.5)) & ~(f.title_conflict & ~f.head_eq & ~(f.ovl.fillna(0) >= 0.5)) & ~f.daytime_conflict
     m_hi = bd & (f.p_cal >= t_hi) & (f.venue >= 1) & ident
     m_lo = bd & (f.p_cal < t_lo)
     f.loc[m_hi, ["decision", "party"]] = ["match", "model"]
@@ -113,7 +116,7 @@ def run(iteration: int):
     # agreement of rules with Claude where both exist
     both = f[cl & ruled]
     print("rule vs claude on labelled rule-decided pairs:",
-          pd.crosstab(both.rule.replace({"match_time_conflict": "match"}), both.claude).to_string())
+          pd.crosstab(both.rule.replace({"match_time_conflict": "match", "match_ws": "match"}), both.claude).to_string())
     pd_out = f[["l", "r", "src_l", "src_r", "venue", "gap", "head_eq", "ovl", "tjac", "tsort", "link", "p", "p_cal",
                 "rule", "decision", "party", "dreason", "iteration"]].rename(
         columns={"l": "obs_l", "r": "obs_r", "dreason": "reason", "p": "splink_p", "p_cal": "model_p"})

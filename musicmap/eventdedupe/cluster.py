@@ -18,7 +18,7 @@ import pandas as pd
 from .pairs import SELLER_NS
 from .prep import WORK
 
-STRENGTH = {"key": 0, "link": 1, "claude": 2, "rule": 3, "model": 4}
+STRENGTH = {"key": 0, "link": 1, "claude": 2, "rule_ws": 2, "rule": 3, "model": 4}
 CANNOT = {"cannot", "sibling", "parent_child", "nonmatch_claude", "unsure_claude"}
 
 
@@ -115,7 +115,7 @@ def run():
     splits = []
     for r in m.itertuples(index=False):
         allow = bool(r.link) or r.party in ("key",)
-        why = C.union(r.l, r.r, allow_night=allow, explicit=r.party in ("key", "link", "claude"))
+        why = C.union(r.l, r.r, allow_night=allow, explicit=r.party in ("key", "link", "claude", "rule_ws"))
         if why not in (None, "same"):
             splits.append(dict(l=r.l, r=r.r, party=r.party, decision="split", reason=why))
     root = {i: C.f(i) for i in recs.obs_id}

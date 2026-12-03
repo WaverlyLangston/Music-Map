@@ -28,8 +28,37 @@ def line(o) -> str:
             f"{' sets=' + str(list(o.set_times)) if len(o.set_times) else ''}|{t(o.venue_name, 26)}|{t(perf, 55)}")
 
 
+def sample2(f: pd.DataFrame, it: int, n_unsure=400) -> pd.DataFrame:
+    """Round 2+: a stratified sample of the model's 'unsure' pairs (reason bucket x p band) + calibration strata."""
+    seed = 100 + it
+    lab = labels()
+    done = set(zip(lab.l, lab.r)) if len(lab) else set()
+    f = f[[(l, r) not in done for l, r in zip(f.l, f.r)]]
+    u = f[(f.decision == "unsure")].copy()
+    u["band"] = pd.cut(u.p_cal, [0, .4, .7, .9, 1.01], labels=["lo", "mid", "hi", "vhi"]).astype(str)
+    u["bucket"] = u.reason.str.replace(r"title [\d.]+", "", regex=True).str[:30] + "|" + u.band
+    k = min(n_unsure, len(u))
+    sz = u.bucket.value_counts()
+    alloc = (sz / sz.sum() * k).round().astype(int).clip(lower=1)
+    parts = [u[u.bucket == b].sample(min(n, (u.bucket == b).sum()), random_state=seed) for b, n in alloc.items()]
+    rv = pd.concat(parts).assign(stratum="unsure")
+    cal = []
+    for name, cond, n in [("cal_model_match", (f.party == "model") & (f.decision == "match"), 40),
+                          ("cal_model_nonmatch", (f.party == "model") & (f.decision == "nonmatch"), 50),
+                          ("cal_rule_ws", f.party == "rule_ws", 35),
+                          ("cal_addon", f.reason.str.startswith("add-on"), 15),
+                          ("cal_rule_match", (f.party == "rule") & (f.decision == "match"), 30)]:
+        d = f[cond]
+        cal.append(d.sample(min(n, len(d)), random_state=seed).assign(stratum=name))
+    s = pd.concat([rv] + cal).drop_duplicates(["l", "r"]).reset_index(drop=True)
+    s["id"] = [f"{it}-{i:04d}" for i in range(len(s))]
+    return s
+
+
 def sample(f: pd.DataFrame, it: int) -> pd.DataFrame:
     """All review pairs + calibration strata (auto decisions) so thresholds can be checked."""
+    if it >= 2:
+        return sample2(f, it)
     seed = 100 + it
     rv = f[f.decision.str.startswith("review")].assign(stratum=lambda d: d.decision)
     cal = []
@@ -45,7 +74,7 @@ def sample(f: pd.DataFrame, it: int) -> pd.DataFrame:
 
 
 def export(it: int, batch: int = 80):
-    f = pd.read_parquet(WORK / "pairs.parquet")
+    f = pd.read_parquet(WORK / ("decided.parquet" if it >= 2 else "pairs.parquet"))
     o = pd.read_parquet(WORK / "recs.parquet").set_index("obs_id")
     s = sample(f, it)
     REV.mkdir(parents=True, exist_ok=True)
@@ -55,7 +84,8 @@ def export(it: int, batch: int = 80):
         for r in s.iloc[k:k + batch].itertuples():
             p = f"{r.p:.2f}" if r.p == r.p else "-"
             g = "" if r.gap is None or r.gap != r.gap else int(r.gap)
-            out.append(f"#{r.id[2:]} {r.stratum[:7]} {t(r.reason, 50)} p={p} g={g} v={r.venue}")
+            pc = f" m={r.p_cal:.2f}" if "p_cal" in s.columns and r.p_cal == r.p_cal else ""
+            out.append(f"#{r.id[2:]} {r.stratum[:7]} {t(r.reason, 46)} p={p}{pc} g={g} v={r.venue}")
             out.append("   A " + line(o.loc[r.l]))
             out.append("   B " + line(o.loc[r.r]))
         (WORK / f"review_{it}_{k // batch}.txt").write_text("\n".join(out))

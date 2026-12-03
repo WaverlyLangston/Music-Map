@@ -191,8 +191,16 @@ def build():
                                 evidence=f"multi-set listing {ob.at[x, 'times_text']}"[:200], obs_id=x))
     # parent-child from pair decisions: parent = festival-titled / larger lineup / longer span
     parent_of = {}
+    addon_ev = set()
     for r in relr[relr.kind == "parent_child"].itertuples(index=False):
         A, B = ob.loc[r.l], ob.loc[r.r]
+        if (A.obs_kind == "addon") != (B.obs_kind == "addon"):
+            p, c = (r.b, r.a) if A.obs_kind == "addon" else (r.a, r.b)
+            if c not in parent_of:
+                parent_of[c] = p
+                addon_ev.add(c)
+                rel.append(dict(from_event=p, to_event=c, relation="addon_of", method=r.method, evidence=r.evidence))
+            continue
         sa = (A.obs_kind == "festival", A.multi_day, len(A.pnames))
         sb = (B.obs_kind == "festival", B.multi_day, len(B.pnames))
         p, c = (r.a, r.b) if sa >= sb else (r.b, r.a)
@@ -230,7 +238,7 @@ def build():
                 parent_of[c.event_id] = r.event_id
                 rel.append(dict(from_event=r.event_id, to_event=c.event_id, relation="parent_child", method="rule",
                                 evidence=("festival name in title" if by_name else "act in festival lineup")))
-    parents = set(parent_of.values())
+    parents = {p for c, p in parent_of.items() if c not in addon_ev}
     # series: Eventbrite series ids; one title at one venue on >= 3 nights; one act at one venue on >= 3 nights
     series_of = {}
     series_rows = {}
@@ -283,7 +291,8 @@ def build():
     global BILL
     BILL = dict(pd.read_parquet(WORK / "perf.parquet", columns=["perf_obs_id", "billing_order"]).values)
     pk_by_obs = pk.groupby("event_obs_id")
-    perf_rows = {e: g for e, g in pk_by_obs}
+    perf_all = {e: g for e, g in pk_by_obs}
+    perf_rows = {e: g for e, g in pk[pk.link_basis != "ocr"].groupby("event_obs_id")}
     events, values = [], []
     conf_ev = set(conf[conf.event_id.notna()].event_id) if len(conf) else set()
     date_conf_ev = set(conf[(conf.field == "date") & conf.event_id.notna()].event_id) if len(conf) else set()
@@ -326,6 +335,8 @@ def build():
         kind = "performance"
         if eid in parents or (g.multi_day.any() and (g.obs_kind == "festival").any()):
             kind = "parent_festival"
+        elif eid in addon_ev or (g.obs_kind == "addon").all():
+            kind = "listing_only"
         elif (g.obs_kind == "placeholder").all():
             kind = "listing_only"
         vkeys = sorted({k for ks in g.venue_keys for k in ks if not k.startswith("vn:")} |
@@ -350,7 +361,7 @@ def build():
             price_max=float(prices_max.max()) if len(prices_max) else None,
             free=bool(g.free.fillna(False).astype(bool).any()) and not (prices_min > 0).any(),
             genres=json.dumps(gen[:20]), age_policy=g.age_policy.dropna().mode().iat[0] if g.age_policy.notna().any() else None,
-            status=status, parent_id=parent_of.get(eid), same_night_group=snight.get(eid), series_id=series_of.get(eid),
+            status=status, parent_id=parent_of.get(eid), addon_of=parent_of.get(eid) if eid in addon_ev else None, same_night_group=snight.get(eid), series_id=series_of.get(eid),
             scope=max(g.scope.fillna("keep"), key=lambda s: SCOPE_ORDER.get(s, 0)),
             music_evidence_n=int(g.music_evidence_n.sum()),
             dj_evidence=max(g.dj_evidence, key=lambda s: DJ_ORDER.get(s if isinstance(s, str) else None, 0)),
@@ -377,8 +388,8 @@ def build():
         addv(eid, "borough", list(zip(g.borough, g.borough, g.source, g.obs_id)))
         prow = []
         for x in g.obs_id:
-            if x in perf_rows:
-                for r in perf_rows[x].itertuples(index=False):
+            if x in perf_all:
+                for r in perf_all[x].itertuples(index=False):
                     prow.append((json.dumps({"name": r.name_raw, "role": r.role, "role_basis": r.role_basis}),
                                  r.performer_key, ob.at[x, "source"], x))
         n0 = len(values)
@@ -407,7 +418,7 @@ def build():
         events.append(dict(event_id=sid, event_kind="parent_series", title=srow["title"], date=None, start_local=None,
                            doors_local=None, end_local=None, venue_name=srow["venue"], venue_keys="[]", headliner=None,
                            performers="[]", ticket_urls="[]", price_min=None, price_max=None, free=None, genres="[]",
-                           age_policy=None, status=None, parent_id=None, same_night_group=None, series_id=None,
+                           age_policy=None, status=None, parent_id=None, addon_of=None, same_night_group=None, series_id=None,
                            scope=None, music_evidence_n=0, dj_evidence=None, exclusion_signals="[]",
                            date_conflict=False, time_conflict=False, n_obs=0, n_sources=0, source_types="[]",
                            sources="[]", borough=None, min_link_prob=None, review="auto"))

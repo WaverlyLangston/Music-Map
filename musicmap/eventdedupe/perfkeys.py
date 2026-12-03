@@ -68,6 +68,8 @@ def build():
     perf = pd.read_parquet(WORK / "perf.parquet")
     obs = pd.read_parquet(WORK / "obs.parquet", columns=["obs_id", "night", "venue_keys"])
     perf = perf[~perf.name_n.isin(PERF_JUNK) & (perf.name_n.str.len() >= 2)].copy()
+    ocr = perf[perf.ocr].copy()
+    perf = perf[~perf.ocr].copy()
     uf = UF()
     ids = perf.perf_obs_id.tolist()
     for i in ids:
@@ -168,6 +170,16 @@ def build():
         links=("links", lambda s: sorted({l for x in s for l in x if l not in generic})[:20]),
         n_mentions=("perf_obs_id", "size"))
     perf["link_basis"] = perf.performer_key.map(lambda k: "link" if agg.loc[k, "links"] else "name")
+    # OCR candidates: attach to an existing key by exact name, else their own key; flagged, not used for matching
+    by_name = perf.groupby("name_n").performer_key.first().to_dict()
+    ocr["performer_key"] = [by_name.get(n) or "p_" + hashlib.sha1(("ocr|" + n).encode()).hexdigest()[:14]
+                            for n in ocr.name_n]
+    ocr["link_basis"] = "ocr"
+    perf = pd.concat([perf, ocr], ignore_index=True)
+    agg = perf.groupby("performer_key").agg(
+        names=("name_raw", lambda s: sorted(set(s))[:12]),
+        links=("links", lambda s: sorted({l for x in s for l in x if l not in generic})[:20]),
+        n_mentions=("perf_obs_id", "size"))
     out = perf[["perf_obs_id", "event_obs_id", "source", "name_raw", "name_n", "role", "role_basis",
                 "performer_key", "link_basis"]].copy()
     out["name_variants"] = out.performer_key.map(agg.names)

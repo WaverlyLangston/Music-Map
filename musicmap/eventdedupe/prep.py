@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 import duckdb
@@ -21,6 +22,8 @@ OUT = ROOT / "data/eventdedupe"
 WORK = OUT / "work"
 
 
+ADDON_RX = re.compile(r"\b(add[- ]?on|merch bundle|treat box at|parking pass|vip upgrade|soundcheck|meet (and|&) greet|"
+                      r"fast lane|coat check|bottle service|table reservation|upgrade only|pre-?show dinner package)\b", re.I)
 PLACE_GENERIC = {"music", "jazz", "live", "dj", "djs", "party", "xmas", "christmas", "holiday", "holidays", "nye", "new",
                  "years", "year", "eve", "open", "mic", "jam", "session", "sessions", "brunch", "studio", "band",
                  "bands", "blues", "salsa", "dance", "dancing", "happy", "hour", "late", "weekly", "monday", "tuesday",
@@ -99,6 +102,7 @@ def perf_rows(pf: pd.DataFrame) -> pd.DataFrame:
                              source=r.source, name_raw=part if j else r.name_raw, name_n=n, name_core=N.perf_core(n),
                              billing_order=r.billing_order, role=("featured" if j else r.role),
                              role_basis=("feat_split" if j else r.role_basis), name_basis=r.name_basis,
+                             ocr=(r.name_basis == "image_ocr"),
                              links=sorted(set(links))))
     return pd.DataFrame(rows)
 
@@ -109,7 +113,8 @@ def build():
     vn = vn.drop_duplicates("event_obs_id").set_index("event_obs_id")
     perf = perf_rows(pf)
     perf.to_parquet(WORK / "perf.parquet", index=False)
-    pg = perf.sort_values(["event_obs_id", "billing_order"]).groupby("event_obs_id")
+    # flyer-OCR performer candidates are low-trust: kept as values with provenance, never used for matching
+    pg = perf[~perf.ocr].sort_values(["event_obs_id", "billing_order"]).groupby("event_obs_id")
 
     p_names = pg["name_n"].apply(list).to_dict()
     p_cores = pg["name_core"].apply(list).to_dict()
@@ -184,6 +189,17 @@ def build():
         links = sorted(set(links))
         title_n = N.norm_title(r.title)
         main, _, tour = title_n.partition(":")
+        # listing boilerplate: Songkick "act @ venue", allevents "X Tickets", "at <venue>" tails, years
+        raw_t = r.title if isinstance(r.title, str) else ""
+        if "@" in raw_t and r.source in ("songkick", "jambase"):
+            main = N.norm_title(raw_t.split("@")[0])
+        if r.source == "jambase" and " - " in raw_t:
+            main = N.norm_title(raw_t.split(" - ")[0])
+        main = re.sub(r"\b(tickets?|20(26|27))\b", " ", main)
+        vn0, _ = N.norm_venue(v.name_raw if v is not None else None)
+        if vn0 and main.endswith(" at " + vn0):
+            main = main[: -len(" at " + vn0)]
+        main = re.sub(r"\s+", " ", main).strip()
         pn = p_names.get(r.event_obs_id, [])
         # kind of observation
         multi_day = False
@@ -200,7 +216,8 @@ def build():
         rest = [w for w in N.title_tokens(title_n) if w not in vt]
         latin = isinstance(r.title, str) and not any(ord(c) > 0x24F and c.isalpha() for c in r.title)
         place = (not pn) and latin and all(w in PLACE_GENERIC for w in rest)
-        kind = "festival" if fest else ("placeholder" if place else "performance")
+        addon = bool(ADDON_RX.search(raw_t))
+        kind = "addon" if addon else ("festival" if fest else ("placeholder" if place else "performance"))
         me = jl(r.music_evidence) or []
         rows.append(dict(
             obs_id=r.event_obs_id, source=r.source, source_type=r.source_type, sid=str(r.source_event_id),

@@ -155,7 +155,7 @@ def rates(it: int):
     M = pd.read_parquet(WORK / f"audit_merge_{it}.parquet")
     lab = dict(zip(a.id, a.label))
     R["lab"] = R.rid.map(lab).fillna("ok")      # events with no candidate shown: no duplicate found
-    M["lab"] = M.mid.map(lab)
+    M["lab"] = M.mid.map(lab).fillna("ok")
     rd = (R.lab == "d")
     fm = M.lab.isin(["fm", "fs", "fp"])
     k, n = int(rd.sum()), len(R)

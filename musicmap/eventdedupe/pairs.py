@@ -55,6 +55,7 @@ def build_recs() -> pd.DataFrame:
     o = pd.read_parquet(WORK / "obs.parquet")
     pk = pd.read_parquet(OUT / "performer_keys.parquet")
     # performer keys per obs, headliner key first
+    pk = pk[pk.link_basis != "ocr"]
     pk = pk.merge(pd.read_parquet(WORK / "perf.parquet", columns=["perf_obs_id", "billing_order"]), on="perf_obs_id")
     pk = pk.sort_values(["event_obs_id", "billing_order"])
     pkeys = pk.groupby("event_obs_id").performer_key.apply(lambda s: list(dict.fromkeys(s))).to_dict()
@@ -201,6 +202,7 @@ def splink_input(o: pd.DataFrame) -> pd.DataFrame:
         "start_m": o.start_m.astype("float"), "doors_m": o.doors_m.astype("float"), "alt_m": o.alt_m.astype("float"),
         "sets": o.set_times.apply(lambda x: [float(v) for v in x]),
         "vgroup": o.vgroup, "vname_n": o.vname_n.replace("", None), "bin": o.bin, "umbrella": o.umbrella,
+        "vfirst": o.vname_n.fillna("").map(lambda n: next((t for t in n.split() if t not in VGEN and len(t) >= 4), None)),
         "pkeys": o.pkeys, "head_key": o.head_key, "head_name": o.head_name.fillna(""),
         "title_n": o.title_n.fillna(""), "title_main": o.title_main.replace("", None),
         "title_toks": o.title_toks.apply(list), "rare_toks": o.rare_toks.apply(list),
@@ -216,6 +218,8 @@ BLOCKS = [
     "l.night = r.night and l.vgroup = r.vgroup",
     "l.night = r.night and l.bin = r.bin",
     "l.night = r.night and l.umbrella = r.umbrella",
+    "l.night = r.night and l.title_main = r.title_main",
+    "l.night = r.night and l.vfirst = r.vfirst",
     "l.night = r.night and list_has_any(l.pkeys, r.pkeys)",
     "l.night = r.night and list_has_any(l.rare_toks, r.rare_toks)",
     "(l.night = r.night_prev or r.night = l.night_prev) and l.vgroup = r.vgroup",
@@ -366,6 +370,31 @@ def venue_level(a, b) -> int:
     return 0
 
 
+OWN = {"eb": {"eventbrite", "eventbrite_api"}, "dice": {"dice"}, "ra": {"resident_advisor"},
+       "hx": {"humanitix", "humanitix_events"}, "pf": {"partiful"}}
+DAY_RX = _re.compile(r"\b(daytime|day party|matinee|brunch|afternoon|early show)\b", _re.I)
+PARTY_GENERIC = {"party", "parrty", "night", "nights", "dance", "edition", "celebration", "presents", "nyc", "new", "york",
+                 "legendary", "bar", "club", "rooftop", "latin", "reggaeton", "holiday", "christmas", "xmas", "nye",
+                 "eve", "years", "year", "live", "music", "jazz", "show", "concert", "tour", "special", "guests",
+                 "friends", "event", "experience", "dj", "djs", "the", "and", "with", "featuring", "evening",
+                 "saturday", "friday", "sunday", "monday", "tuesday", "wednesday", "thursday", "saturdays",
+                 "fridays", "sundays", "mondays", "tuesdays", "wednesdays", "thursdays", "weekly", "brooklyn",
+                 "manhattan", "queens", "vol", "volume", "day", "free", "rsvp", "21", "18"}
+
+
+def _own(o_, key):
+    return o_.source in OWN.get(key.split(":")[0], set())
+
+
+def distinct_main(x) -> set:
+    return {t for t in (x.title_main or "").split() if t not in PARTY_GENERIC and len(t) >= 3 and not t.isdigit()}
+
+
+def distinct_toks(x) -> set:
+    vt = set((x.vname_n or "").split())
+    return {t for t in x.title_toks if t not in vt and t not in PARTY_GENERIC and len(t) >= 3}
+
+
 def features(o: pd.DataFrame, pairs: pd.DataFrame) -> pd.DataFrame:
     R = o.set_index("obs_id")
     rows = []
@@ -390,6 +419,21 @@ def features(o: pd.DataFrame, pairs: pd.DataFrame) -> pd.DataFrame:
             plat_b[x.split(":")[0]].add(x)
         plat_conf = any(ns in plat_b and not (v & plat_b[ns]) and ns in SELLER_NS and ns not in ("kyd", "smalls", "hx")
                         for ns, v in plat_a.items())
+        # Eventbrite: the scraped series page carries the parent id that the API gives as series_id
+        ebs = bool((a.source == "eventbrite" and b.eb_series == a.sid) or (b.source == "eventbrite" and a.eb_series == b.sid)
+                   or (a.eb_series and a.eb_series == b.eb_series and False))
+        # a hard cannot-link needs at least one side to be the platform's own page; two listing sites linking
+        # different ids (a moved or relisted show) is evidence against, not proof
+        seller_side = any(x.split(":")[0] in ("eb", "dice", "ra", "hx", "pf") and _own(o_, x) for o_ in (a, b)
+                          for x in o_.plat)
+        plat_soft = plat_conf and not seller_side
+        if ebs or plat_soft:
+            plat_conf = False
+        da, db = distinct_toks(a), distinct_toks(b)
+        # a title made only of generic party/holiday words ("New Year's Eve", "Friday Nights") is no identity
+        gen_t = not distinct_main(a) or not distinct_main(b)
+        tconf = bool(da and db and not (da & db))
+        day_a, day_b = bool(DAY_RX.search(a.title or "")), bool(DAY_RX.search(b.title or ""))
         same_plat = bool(set(a.plat) & set(b.plat))
         sa, sb = (a.title_main or "").replace(" ", ""), (b.title_main or "").replace(" ", "")
         sq = bool(sa and sb and min(len(sa), len(sb)) >= 6 and (sa in sb or sb in sa))
@@ -403,7 +447,10 @@ def features(o: pd.DataFrame, pairs: pd.DataFrame) -> pd.DataFrame:
             np_l=len(pa), np_r=len(pb), tjac=tjac(a.title_toks, b.title_toks), tset=tset,
             title_eq=bool(a.title_main and a.title_main == b.title_main), title_sq=sq, tsort=tsort,
             date_only_l=not bool(a.has_clock), date_only_r=not bool(b.has_clock), head_in_title=bool(hin), perf_in_title=bool(pin),
-            plat_conflict=plat_conf, same_plat=same_plat,
+            plat_conflict=plat_conf, same_plat=same_plat, eb_series_link=ebs, plat_soft=plat_soft,
+            title_conflict=tconf, daytime_conflict=day_a != day_b, title_generic=gen_t,
+            addon_ref=bool((da | set(a.title_toks)) & (db | set(b.title_toks)) - PARTY_GENERIC - set((a.vname_n or "").split())
+                           - {"add", "addon", "on", "merch", "bundle", "option", "soundcheck", "treat", "box", "vip"}),
             kind_l=a.obs_kind, kind_r=b.obs_kind,
             price_eq=(a.price_min == b.price_min) if a.price_min == a.price_min and b.price_min == b.price_min else None,
             fest_l=a.obs_kind == "festival", fest_r=b.obs_kind == "festival",
@@ -443,9 +490,30 @@ def decide(f) -> tuple[str, str]:
     """Ordered rules -> (decision, reason). decisions: match, nonmatch, sibling, cannot, parent_child, borderline."""
     tc, pr = time_class(f), perf_rel(f)
     both_clock = f.clock_l and f.clock_r
-    title_rel = f.title_eq or f.title_sq or (f.tsort or 0) >= 0.9 or f.tjac >= 0.6
+    title_rel = (f.title_eq or f.title_sq or (f.tsort or 0) >= 0.9 or f.tjac >= 0.6) and not (
+        f.title_conflict and pr in ("none", "diff")) and not f.daytime_conflict and not (f.title_generic and f.venue < 2)
     if f.same_source and f.sid_eq:
         return "match", "same source event id"
+    if f.eb_series_link and f.same_night and tc in ("close", "none"):
+        return "match", "Eventbrite series page = API occurrence on this date"
+    # add-on listings (merch, treat box, soundcheck) belong to the show; linked, never merged
+    if (f.kind_l == "addon") != (f.kind_r == "addon") and f.same_night and f.venue >= 2 and f.addon_ref:
+        return "parent_child", "add-on listing of the show"
+    if f.kind_l == "addon" and f.kind_r == "addon":
+        return "nonmatch", "two add-on listings"
+    strong_title = (f.title_eq or f.title_sq or (f.tsort or 0) >= 0.85 or f.head_eq) and not (
+        f.title_generic and not f.head_eq)
+    # one source, one venue, two different clock times: two listings (sets, sessions), never one event
+    if f.same_source and f.same_night and f.venue >= 2 and both_clock and (f.sgap or 0) > 45 and not f.link:
+        if f.title_eq or f.head_eq:
+            return "sibling", "same source lists it twice that night at different times"
+        return "cannot", "same source, same venue, different times and titles"
+    if f.same_source and not (f.clock_l and f.clock_r) and not (f.title_eq or f.title_sq or (f.tsort or 0) >= 0.9):
+        strong_title = False
+    # one source listing the same event twice (DoNYC trio/quartet, allevents twice): explicit within-source edge
+    if f.same_source and not f.plat_conflict and f.same_night and f.venue >= 2 and strong_title and not f.title_conflict \
+            and ((f.gap is not None and f.gap == f.gap and f.gap <= 15) or (not f.clock_l and not f.clock_r)):
+        return "match_ws", "within-source duplicate (same slot, same title/act)"
     if f.plat_conflict and f.same_night:
         return "cannot", "different event ids on one ticket platform"
     # festival listing vs one set: parent-child, never merged
@@ -556,15 +624,19 @@ def build(splink: bool = True):
                 or (a.source, a.head_key, b.vgroup, b.night) in seen or (b.source, b.head_key, a.vgroup, a.night) in seen)
     f["run_seen"] = [run_seen(l, r) for l, r in zip(f.l, f.r)]
     # venues where one source lists the same act at two times > 1 h apart on one night (or a multi-set listing)
-    acts = defaultdict(set)
+    acts, mnights = defaultdict(set), defaultdict(set)
     for (src, hk, vg, nt), g in o[o.head_key.notna()].groupby(["source", "head_key", "vgroup", "night"]):
-        ts = sorted(x for x in g.start_m if x == x)
-        if len(ts) >= 2 and ts[-1] - ts[0] > 60:
+        ts = sorted(x for x in g.start_m if x == x and 600 <= x)
+        if len(ts) >= 2 and 60 < ts[-1] - ts[0] <= 240:
             acts[vg].add(hk)
-    for vg, hk, st in zip(o.vgroup, o.head_key, o.set_times):
+            mnights[vg].add(nt)
+    for vg, hk, st, nt in zip(o.vgroup, o.head_key, o.set_times, o.night):
         if len(st) >= 2:
             acts[vg].add(hk or "?")
-    multi = {vg for vg, a in acts.items() if len(a) >= 2}
+            mnights[vg].add(nt)
+    tnights = o.groupby("vgroup").night.nunique().to_dict()
+    # a multi-set venue runs several sets on a good share of its nights (jazz clubs), not one matinee a month
+    multi = {vg for vg, a in acts.items() if len(a) >= 2 and len(mnights[vg]) >= 0.25 * tnights.get(vg, 1)}
     um = {u for vg, u in zip(o.vgroup, o.umbrella) if vg in multi and u}
     def ms(x):
         return x.vgroup in multi or (x.umbrella in um if x.umbrella else False)
