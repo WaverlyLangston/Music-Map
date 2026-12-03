@@ -25,8 +25,8 @@ jobs:
           q() { curl -sS -A "$UA" --retry 4 --retry-delay 20 --max-time 300 \
                   --data-urlencode "data=$1" https://overpass-api.de/api/interpreter -o "$2"; sleep 5; }
           q "[out:json][timeout:180];way[\"highway\"~\"^(primary|secondary|tertiary|residential|unclassified|living_street|pedestrian|trunk|primary_link|secondary_link|tertiary_link)$\"]($BBOX);out tags geom;" "data/design/${NAME}_streets.json"
-          q "[out:json][timeout:180];relation[\"route\"=\"subway\"]($BBOX);out tags geom;" "data/design/${NAME}_subway_routes.json"
-          q "[out:json][timeout:180];(node[\"railway\"=\"station\"][\"station\"=\"subway\"]($BBOX);node[\"public_transport\"=\"station\"][\"subway\"=\"yes\"]($BBOX);node[\"railway\"=\"subway_entrance\"]($BBOX););out tags;" "data/design/${NAME}_stations.json"
+          q "[out:json][timeout:180];relation[\"route\"=\"subway\"]($BBOX);out body geom;" "data/design/${NAME}_subway_routes.json"
+          q "[out:json][timeout:180];(node[\"railway\"=\"station\"][\"station\"=\"subway\"]($BBOX);node[\"public_transport\"=\"station\"][\"subway\"=\"yes\"]($BBOX);node[\"railway\"=\"subway_entrance\"]($BBOX););out body;" "data/design/${NAME}_stations.json"
           ls -la data/design
           for f in data/design/${NAME}_*.json; do python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1], len(d.get('elements',[])))" "$f"; done
       - name: Commit
