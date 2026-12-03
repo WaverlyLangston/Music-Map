@@ -88,6 +88,11 @@ def classify(url) -> tuple[str, str, str] | None:
             return "soundcloud", f"soundcloud.com/{low[0]}", "anchor"
         return "soundcloud", "soundcloud.com/" + "/".join(low), "generic"
     if h in ("youtube.com", "youtu.be", "music.youtube.com"):
+        if low and low[0] == "subscription_center":
+            m = re.search(r"add_user=([\w.-]+)", sp.query or "", re.I)
+            return ("youtube", f"youtube:user:{m.group(1).lower()}", "anchor") if m else ("youtube",
+                                                                                          "youtube:subscription_center",
+                                                                                          "generic")
         if len(segs) >= 2 and low[0] == "channel" and re.fullmatch(r"uc[\w-]{22}", low[1]):
             return "youtube", f"youtube:channel:{segs[1]}", "anchor"
         if len(segs) >= 1 and segs[0].startswith("@"):
