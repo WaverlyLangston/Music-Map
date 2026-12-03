@@ -1,0 +1,147 @@
+"""Stage 8: constrained clustering, stable ids, relations (siblings, parent-child, series).
+
+Edges are unioned strongest-first (key > link > claude > rule > model). A union is refused when the merged
+cluster would contain a cannot-link pair (rule cannot, sibling, parent-child, Claude non-match/unsure/sibling),
+two different event ids of one ticket platform, or more than one night (unless the edge is a shared event link,
+which records a date conflict instead). Refusals are logged as 'split' decisions.
+
+Writes work/clusters.parquet (obs_id -> cluster), work/relations_raw.parquet, work/splits.parquet.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from collections import defaultdict
+
+import pandas as pd
+
+from .pairs import SELLER_NS
+from .prep import WORK
+
+STRENGTH = {"key": 0, "link": 1, "claude": 2, "rule": 3, "model": 4}
+CANNOT = {"cannot", "sibling", "parent_child", "nonmatch_claude", "unsure_claude"}
+
+
+def stable_id(prefix: str, *parts) -> str:
+    return prefix + hashlib.sha1("|".join(map(str, parts)).encode()).hexdigest()[:16]
+
+
+class Clusters:
+    def __init__(self, ids, recs):
+        self.p = {i: i for i in ids}
+        self.members = {i: {i} for i in ids}
+        r = recs.set_index("obs_id")
+        self.srcs = {i: {r.at[i, "source"]} for i in ids}
+        self.nights = {i: {r.at[i, "night"]} for i in ids}
+        self.plat = {i: set(r.at[i, "plat"]) for i in ids}
+        self.cannot = defaultdict(set)
+
+    def f(self, x):
+        while self.p[x] != x:
+            self.p[x] = self.p[self.p[x]]
+            x = self.p[x]
+        return x
+
+    def add_cannot(self, a, b):
+        self.cannot[a].add(b)
+        self.cannot[b].add(a)
+
+    def conflict(self, ra, rb, allow_night: bool):
+        A, B = self.members[ra], self.members[rb]
+        small, big = (A, B) if len(A) <= len(B) else (B, A)
+        for x in small:
+            if self.cannot[x] & big:
+                return "cannot-link"
+        pa, pb = defaultdict(set), defaultdict(set)
+        for k in self.plat[ra]:
+            pa[k.split(":")[0]].add(k)
+        for k in self.plat[rb]:
+            pb[k.split(":")[0]].add(k)
+        for ns, v in pa.items():
+            if ns in SELLER_NS and ns in pb and not (v & pb[ns]) and ns not in ("kyd", "smalls", "hx"):
+                return "two event ids on " + ns
+        if not allow_night and self.nights[ra] != self.nights[rb]:
+            return "different nights"
+        if len(self.nights[ra] | self.nights[rb]) > 2:
+            return "more than two nights"
+        return None
+
+    def union(self, a, b, allow_night=False, explicit=False):
+        ra, rb = self.f(a), self.f(b)
+        if ra == rb:
+            return "same"
+        # one source rarely lists one performance twice: joining two clusters that already hold the same
+        # source needs an explicit edge (same id, shared link, Claude)
+        if not explicit and (self.srcs[ra] & self.srcs[rb]):
+            return "same source on both sides"
+        why = self.conflict(ra, rb, allow_night)
+        if why:
+            return why
+        if len(self.members[ra]) < len(self.members[rb]):
+            ra, rb = rb, ra
+        self.p[rb] = ra
+        self.members[ra] |= self.members.pop(rb)
+        self.nights[ra] |= self.nights.pop(rb)
+        self.plat[ra] |= self.plat.pop(rb)
+        self.srcs[ra] |= self.srcs.pop(rb)
+        return None
+
+
+SERIES_STRIP = re.compile(r"\b(\d{1,2}[/.]\d{1,2}([/.]\d{2,4})?|dec(ember)?\s*\d{1,2}(st|nd|rd|th)?|\d{1,2}(st|nd|rd|th)?|"
+                          r"(mon|tues|wednes|thurs|fri|satur|sun)day|nye\s*\d+|20\d\d|vol\s*\d+|night\s*\d+|"
+                          r"week\s*\d+|part\s*\d+|edition)\b")
+
+
+def series_key(title_main: str) -> str:
+    t = SERIES_STRIP.sub(" ", title_main or "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def run():
+    recs = pd.read_parquet(WORK / "recs.parquet")
+    d = pd.read_parquet(WORK / "decided.parquet")
+    C = Clusters(recs.obs_id.tolist(), recs)
+    # constraints
+    for r in d.itertuples(index=False):
+        if r.decision in ("cannot", "sibling", "parent_child") or (r.party == "claude" and r.decision in (
+                "nonmatch", "unsure")):
+            C.add_cannot(r.l, r.r)
+    # edges strongest-first
+    m = d[d.decision.isin(["match", "date_conflict"])].copy()
+    m = m[(m.decision == "match") | m.link]          # date conflicts merge only through a shared event link
+    m["s"] = m.party.map(STRENGTH).fillna(5)
+    m["w"] = -m.p_cal.fillna(1.0)
+    m = m.sort_values(["s", "w"])
+    splits = []
+    for r in m.itertuples(index=False):
+        allow = bool(r.link) or r.party in ("key",)
+        why = C.union(r.l, r.r, allow_night=allow, explicit=r.party in ("key", "link", "claude"))
+        if why not in (None, "same"):
+            splits.append(dict(l=r.l, r=r.r, party=r.party, decision="split", reason=why))
+    root = {i: C.f(i) for i in recs.obs_id}
+    recs["cluster"] = recs.obs_id.map(root)
+    # stable event id: earliest founding observation (fetched_at, then source, source id)
+    rs = recs.sort_values(["fetched_at", "source", "sid"])
+    first = rs.groupby("cluster").head(1).set_index("cluster")
+    eid = {c: stable_id("e_", row.source, row.sid) for c, row in first.iterrows()}
+    recs["event_id"] = recs.cluster.map(eid)
+    # relations between clusters
+    rel = []
+    for r in d[d.decision.isin(["sibling", "parent_child"])].itertuples(index=False):
+        a, b = recs.loc[recs.obs_id == r.l, "event_id"].iat[0], recs.loc[recs.obs_id == r.r, "event_id"].iat[0]
+        if a == b:
+            continue
+        rel.append(dict(a=a, b=b, kind=r.decision, method=r.party, evidence=str(r.dreason)[:200], l=r.l, r=r.r))
+    rel = pd.DataFrame(rel)
+    recs[["obs_id", "cluster", "event_id"]].to_parquet(WORK / "clusters.parquet", index=False)
+    rel.to_parquet(WORK / "relations_raw.parquet", index=False)
+    pd.DataFrame(splits).to_parquet(WORK / "splits.parquet", index=False)
+    sizes = recs.groupby("event_id").size()
+    print(f"events {recs.event_id.nunique()}  multi-obs {int((sizes > 1).sum())}  max size {sizes.max()}  "
+          f"splits {len(splits)}  relations {len(rel)}")
+    print(pd.Series([s["reason"] for s in splits]).value_counts().to_string() if splits else "")
+    return recs, rel
+
+
+if __name__ == "__main__":
+    run()
