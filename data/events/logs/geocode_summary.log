@@ -1,0 +1,30 @@
+
+===== geocode =====
+{
+ "todo": 666,
+ "geocoded_now": 666,
+ "with_bin_now": 627,
+ "files": 19,
+ "rows": 9230,
+ "geocoded": 7210,
+ "with_bin": 6990
+}
+----- geocode done in 338s
+[commit] events: geocode (run 47039834038)
+
+===== summary =====
+{
+ "sources": 72,
+ "by_status": {
+  "done": 21,
+  "blocked": 19,
+  "skipped": 18,
+  "empty": 8,
+  "needs_key": 6
+ },
+ "events": 9230,
+ "performers": 12446,
+ "venues": 9230
+}
+----- summary done in 1s
+[commit] events: summary (run 47039834038)
