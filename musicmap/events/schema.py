@@ -67,6 +67,10 @@ BOOLS = {"free", "address_withheld"}
 JSONS = {"tags_raw", "genre_raw", "music_evidence", "exclusion_signals", "extras", "socials", "external_ids", "hours_raw"}
 
 
+EMAIL_RX = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+PHONE_RX = re.compile(r"(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)")
+
+
 # ------------------------------------------------------------------ small helpers --
 def h(*parts, n=20) -> str:
     return hashlib.sha1("|".join(str(p) for p in parts).encode()).hexdigest()[:n]
@@ -89,8 +93,16 @@ def clean_text(t) -> str | None:
     return t or None
 
 
+def redact(t: str | None) -> str | None:
+    """Public excerpts never carry contact details (they go to the private store)."""
+    if not t:
+        return t
+    t = EMAIL_RX.sub("[email]", t)
+    return PHONE_RX.sub("[phone]", t)
+
+
 def excerpt(t, n=200) -> str | None:
-    t = clean_text(t)
+    t = redact(clean_text(t))
     if not t:
         return None
     return t if len(t) <= n else t[: n - 1] + "…"
@@ -225,7 +237,7 @@ def scope_tag(text: str, genres: list | None, category: str | None, n_performers
     ev = []
     for m in LIVE_RX.finditer(blob):
         a = max(0, m.start() - 60)
-        ev.append({"kind": "text", "match": m.group(0).lower(), "excerpt": cs.clip(blob[a:a + 200])})
+        ev.append({"kind": "text", "match": m.group(0).lower(), "excerpt": cs.clip(redact(blob[a:a + 200]))})
         if len(ev) >= 3:
             break
     if genres:
@@ -387,8 +399,6 @@ def read_table(table) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ one observation --
-EMAIL_RX = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
-PHONE_RX = re.compile(r"(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)")
 
 
 def build(source: str, source_type: str, ev: dict, performers: list[dict], venue: dict, *, source_is_music=True,

@@ -1,1 +1,1025 @@
-"""Event collectors (filled in Phase 2)."""
+"""Event collectors. Tier 1 = DIY/small listings, 2 = ticketing platforms, 3 = large ticketing / APIs.
+
+Every collector: one observation per event per source (listing + detail page merged), all values as the source
+gives them; scope/date/NYC filtering and billing roles happen in schema.build (via EvCtx.add).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import date, datetime, timedelta
+from urllib.parse import urljoin, urlsplit, quote
+
+from bs4 import BeautifulSoup
+
+from . import ld, schema
+from .registry import source
+from .util import Blocked, EvCtx, is_blocked
+
+DEC = [date(2026, 12, d) for d in range(1, 32)]
+TODAY = date.today()
+NYC_WORDS = re.compile(r"\b(new york|nyc|manhattan|brooklyn|queens|bronx|staten island)\b", re.I)
+
+
+def _soup(html):
+    return BeautifulSoup(html or "", "lxml")
+
+
+def _txt(el):
+    return el.get_text(" ", strip=True) if el is not None else None
+
+
+def _with_detail(ctx: EvCtx, ev, perfs, venue, url, prefer_ld=True):
+    """Fetch an event detail page and merge its JSON-LD (fills gaps; listing values kept when present)."""
+    p = ctx.get(url, raise_blocked=False, max_age_h=48)
+    if not p.ok or is_blocked(p):
+        ctx.bump("detail_fail")
+        return ev, perfs, venue, None
+    ctx.bump("detail_ok")
+    nodes = ld.events_in(p.body)
+    if not nodes:
+        return ev, perfs, venue, p
+    e2, p2, v2 = ld.to_ev(nodes[0], url, fetch_method="jsonld")
+    for k, v in e2.items():
+        if k == "extras":
+            ev["extras"] = {**(v or {}), **(ev.get("extras") or {})}
+        elif v not in (None, "", [], {}) and (prefer_ld or ev.get(k) in (None, "", [], {})):
+            if k in ("title", "source_url") and ev.get(k):
+                continue
+            ev[k] = v
+    if p2 and (prefer_ld or not perfs):
+        perfs = p2
+    for k, v in v2.items():
+        if v not in (None, "", [], {}) and not venue.get(k):
+            venue[k] = v
+    ev["fetch_method"] = (ev.get("fetch_method") or "html") + "+detail_jsonld"
+    return ev, perfs, venue, p
+
+
+def _ld_perfs_from_sameas(perfs):
+    for p in perfs:
+        if not p.get("url") and p.get("socials"):
+            own = [s for s in p["socials"] if not re.search(r"instagram|facebook|twitter|x\.com|tiktok|youtube|spotify|bandcamp|soundcloud", s)]
+            if own:
+                p["url"] = own[0]
+                p["socials"] = [s for s in p["socials"] if s != own[0]]
+    return perfs
+
+
+# =============================================================== TIER 1: DIY / small listings ===
+# ---------------------------------------------------------------- DoNYC --
+DONYC = "https://donyc.com"
+
+
+@source("donyc", "listing", url="https://donyc.com/events/music", tier="1",
+        method="html (daily music listing cards) + event detail pages (jsonld)")
+def donyc(ctx: EvCtx):
+    for d in DEC:
+        if d < TODAY - timedelta(days=1):
+            continue  # past days are no longer listed
+        key = f"day:{d}"
+        if ctx.ckpt.done(key):
+            continue
+        cards = []
+        for pg in range(1, 40):
+            u = f"{DONYC}/events/music/{d.year}/{d.month}/{d.day}" + (f"?page={pg}" if pg > 1 else "")
+            p = ctx.get(u, max_age_h=12)
+            if not p.ok:
+                break
+            soup = _soup(p.body)
+            got = 0
+            for a in soup.select("a.card-link[href*='/events/']"):
+                det = a.select_one("div.details") or a
+                ps = det.find_all("p")
+                eyebrow = det.select_one("p.eyebrow")
+                datep = det.select_one("p.date")
+                enr = det.select_one("p.enrichment")
+                plain = [x for x in ps if not set(x.get("class") or []) & {"eyebrow", "date", "enrichment"}]
+                parts = [x.strip() for x in re.split(r"\s*•\s*", _txt(enr) or "") if x.strip()]
+                href = urljoin(u, a["href"]).split("#")[0]
+                cards.append({"url": href, "title": _txt(det.find("h3")), "eyebrow": _txt(eyebrow), "when": _txt(datep),
+                              "venue": _txt(plain[-1]) if plain else None, "kind": parts[0] if parts else None,
+                              "hood": parts[1] if len(parts) > 1 else None, "genres": parts[2:], "page": u})
+                got += 1
+            if not got:
+                break
+        ctx.bump("listing_cards", len(cards))
+        seen = set()
+        for c in cards:
+            if c["url"] in seen or ctx.out_of_time():
+                continue
+            seen.add(c["url"])
+            m = re.search(r"/events/(\d{4})/(\d{1,2})/(\d{1,2})/([^/?#]+)", c["url"])
+            if not m:
+                continue
+            ev_date = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+            tm = re.search(r"\|\s*(\d{1,2}(?::\d\d)?\s*[ap]m)", c["when"] or "", re.I)
+            start = None
+            if tm:
+                t = datetime.strptime(tm.group(1).replace(" ", "").upper().replace(":", "") if ":" not in tm.group(1) else tm.group(1).replace(" ", "").upper(),
+                                      "%I%p" if ":" not in tm.group(1) else "%I:%M%p")
+                start = f"{ev_date}T{t:%H:%M}:00"
+            names, other = schema.split_lineup(c["title"])
+            ev = {"source_event_id": "/".join(m.groups()), "source_url": c["url"], "fetch_method": "html",
+                  "title": c["title"], "subtitle": c["eyebrow"], "date": ev_date, "start": start,
+                  "category": c["kind"], "genres": c["genres"] or None,
+                  "extras": {"listing_page": c["page"], "neighborhood": c["hood"], "when_text": c["when"],
+                             "title_non_performer_bits": other or None, "presenter_eyebrow": c["eyebrow"]}}
+            perfs = [{"name": n, "name_basis": "title_split"} for n in names]
+            venue = {"name": c["venue"], "city": "New York"}
+            ev, perfs2, venue, p = _with_detail(ctx, ev, perfs, venue, c["url"], prefer_ld=True)
+            if perfs2 is not perfs:
+                perfs = _ld_perfs_from_sameas(perfs2)
+            if p is not None and p.ok:
+                s = _soup(p.body)
+                tix = s.find("a", href=re.compile(r"(dice\.fm|eventbrite|ticketweb|axs\.com|seetickets|eventim|ticketmaster|"
+                                                  r"etix|venuepilot|opendate|tixr|showclix|prekindle|humanitix|posh\.vip|"
+                                                  r"tickettailor|universe\.com|ra\.co|shotgun|songkick|seatgeek)", re.I))
+                if tix and not ev.get("ticket_url"):
+                    ev["ticket_url"] = tix["href"]
+                vlink = s.find("a", href=re.compile(r"/venues/[^/]+$"))
+                if vlink:
+                    venue["url"] = urljoin(c["url"], vlink["href"])
+                    venue["id"] = vlink["href"].rstrip("/").rsplit("/", 1)[-1]
+                maps = s.find("a", href=re.compile(r"maps\.google\.com/\?q="))
+                if maps and not venue.get("address_raw"):
+                    from urllib.parse import unquote
+                    venue["address_raw"] = unquote(maps["href"].split("q=", 1)[1]).replace("+", " ")
+                pr = re.search(r"(\$\s?\d[\d.,]*(?:\s*[-–]\s*\$?\s?\d[\d.,]*)?|\bfree\b)", _txt(s.select_one(".ds-ticket-info, .ticket-info, .price")) or "", re.I)
+                if pr and not ev.get("price_text"):
+                    ev["price_text"] = pr.group(1)
+            ctx.add(ev, perfs, venue)
+        ctx.ckpt.mark(key)
+        ctx.flush()
+        if ctx.out_of_time():
+            return
+
+
+# ---------------------------------------------------------------- Oh My Rockness --
+OMR = "https://www.ohmyrockness.com"
+
+
+@source("ohmyrockness", "listing", url="https://www.ohmyrockness.com/venues/all", tier="1",
+        method="jsonld (every venue page in 'All NYC venues'; MusicEvent per show, lineup = event name)")
+def ohmyrockness(ctx: EvCtx):
+    p = ctx.get(f"{OMR}/venues/all", max_age_h=24)
+    soup = _soup(p.body)
+    venues = sorted({urljoin(OMR, a["href"]) for a in soup.select("div.entry a[href^='/venues/']")
+                     if not a["href"].endswith("/all")})
+    ctx.stats["venue_pages"] = len(venues)
+    for vu in venues[ctx.shard_i::ctx.shard_n]:
+        if ctx.ckpt.done(vu):
+            continue
+        if ctx.out_of_time():
+            return
+        pg = ctx.get(vu, max_age_h=24, raise_blocked=False)
+        if pg.status == 429:
+            raise Blocked("http_429 on venue pages")
+        if pg.ok:
+            vs = _soup(pg.body)
+            vname = _txt(vs.find("h1"))
+            for n in ld.events_in(pg.body):
+                ev, perfs, venue = ld.to_ev(n, vu)
+                ev["source_event_id"] = ev["source_url"] if ev["source_url"] != vu else f"{vu}|{ev.get('start')}|{ev.get('title')}"
+                ev["extras"] = {**ev.get("extras", {}), "venue_page": vu}
+                if not perfs:
+                    names = [x.strip() for x in re.split(r",\s+", ev.get("title") or "") if x.strip()]
+                    perfs = [{"name": x, "name_basis": "title_split"} for x in names]
+                venue.setdefault("url", vu)
+                venue["id"] = vu.rsplit("/", 1)[-1]
+                venue["name"] = venue.get("name") or vname
+                if venue.get("address_raw") and "\n" in venue["address_raw"]:
+                    venue["street"] = venue["address_raw"].split("\n")[0].strip()
+                ctx.add(ev, perfs, venue)
+        ctx.ckpt.mark(vu)
+        if ctx.stats.get("requests", 0) % 50 == 0:
+            ctx.flush()
+
+
+# ---------------------------------------------------------------- nyc noise --
+@source("nycnoise", "listing", url="https://nyc-noise.com/2026-12", tier="1", found_how="web search (experimental/DIY calendar)",
+        method="html (month page: one div.event per show: time, artists, venue, area, notes, access, ticket link)")
+def nycnoise(ctx: EvCtx):
+    u = "https://nyc-noise.com/2026-12"
+    p = ctx.get(u, max_age_h=6)
+    soup = _soup(p.body)
+    for div in soup.select("div.event[id^=event-]"):
+        eid = div["id"].split("-", 1)[1]
+        dd = div.get("data-date") or ""  # MMDDYY
+        if not re.fullmatch(r"\d{6}", dd):
+            continue
+        d = f"20{dd[4:6]}-{dd[0:2]}-{dd[2:4]}"
+        tm = _txt(div.select_one(".event-time")) or ""
+        tm = re.sub(r"[•\s]+", " ", tm).strip(" :")
+        content = div.select_one(".event-content")
+        if content is None:
+            continue
+        arts = content.select_one(".artists")
+        a0 = content.find("a", href=True)
+        venue_b = content.find("b")
+        raw = _txt(content) or ""
+        after_venue = ""
+        if venue_b is not None:
+            nxt = venue_b.next_sibling
+            after_venue = (str(nxt) if nxt and isinstance(nxt, str) else "").strip()
+        area = re.sub(r"^\s*\(([^)]*)\)\s*,?", "", after_venue).strip(" ,")
+        age = re.search(r"\(([^)]*(?:\+|all ages)[^)]*)\)", after_venue, re.I)
+        desc = _txt(content.select_one(".eventDescription"))
+        access = _txt(content.select_one(".accessibility"))
+        ticket = div.select_one("a.ticket[href]")
+        mp = content.select_one("a.map[href]")
+        start = None
+        m = re.search(r"(\d{1,2})(?::(\d\d))?\s*([ap]m)", tm, re.I)
+        if m:
+            h = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+            start = f"{d}T{h:02d}:{m.group(2) or '00'}:00"
+        artists_txt = _txt(arts)
+        names = [x.strip() for x in re.split(r",\s+|\s+/\s+|\s+\+\s+", artists_txt or "") if x.strip()]
+        boro = None
+        if re.search(r"bklyn|brooklyn", area, re.I):
+            boro = "Brooklyn"
+        elif re.search(r"\bqns\b|queens", area, re.I):
+            boro = "Queens"
+        elif re.search(r"\bmanh|manhattan|\bmnhtn\b", area, re.I):
+            boro = "Manhattan"
+        elif re.search(r"bronx|\bbx\b", area, re.I):
+            boro = "Bronx"
+        elif re.search(r"staten", area, re.I):
+            boro = "Staten Island"
+        ev = {"source_event_id": eid, "source_url": f"https://nyc-noise.com/event/{eid}", "fetch_method": "html",
+              "title": artists_txt or raw[:120], "date": d, "start": start, "description": desc,
+              "age": age.group(1) if age else None, "ticket_url": ticket["href"] if ticket else (a0["href"] if a0 and "nyc-noise" not in a0["href"] else None),
+              "category": "nyc noise listing",
+              "extras": {"time_text": tm or None, "area_text": area or None, "access": access, "ical": f"https://nyc-noise.com/event/{eid}/ics",
+                         "map_url": mp["href"] if mp else None, "listing_page": u}}
+        perfs = [{"name": n, "name_basis": "artists_field"} for n in names]
+        venue = {"name": _txt(venue_b), "borough": boro, "city": None,
+                 "withheld_note": area if re.search(r"(dm|ask|tba|secret|rsvp for (the )?address)", area + " " + (_txt(venue_b) or ""), re.I) else None}
+        ctx.add(ev, perfs, venue)
+
+
+# ---------------------------------------------------------------- Songkick metro calendar --
+@source("songkick", "listing", url="https://www.songkick.com/metro-areas/7644-us-new-york-nyc", tier="1",
+        method="jsonld (metro calendar pages, 50 MusicEvents each; NYC kept by address)")
+def songkick(ctx: EvCtx):
+    ctx.loc_required = True
+    base = "https://www.songkick.com/metro-areas/7644-us-new-york-nyc"
+    page = int(ctx.ckpt.get("page", 1))
+    while page <= 400 and not ctx.out_of_time():
+        p = ctx.get(f"{base}?page={page}", max_age_h=12, raise_blocked=False)
+        if is_blocked(p):
+            raise Blocked(f"{is_blocked(p)} page {page}")
+        nodes = ld.events_in(p.body) if p.ok else []
+        if not nodes:
+            break
+        last = None
+        for n in nodes:
+            ev, perfs, venue = ld.to_ev(n, p.url)
+            perfs = _ld_perfs_from_sameas(perfs)
+            for q in perfs:
+                m = re.search(r"/artists/(\d+)", q.get("url") or "")
+                q["id"] = m.group(1) if m else q.get("id")
+            m = re.search(r"/(concerts|festivals)/(\d+)", ev["source_url"])
+            ev["source_event_id"] = m.group(2) if m else ev["source_url"]
+            ev["organizer_name"] = None  # Songkick's organizer = headliner; not a promoter
+            venue["website"] = venue.pop("url", None)
+            ctx.add(ev, perfs, venue)
+            last = ev.get("start")
+        page += 1
+        ctx.ckpt.set("page", page)
+        if last and last[:10] > "2026-12-31":
+            break
+    ctx.stats["pages"] = page - 1
+
+
+# ---------------------------------------------------------------- JamBase --
+@source("jambase", "listing", url="https://www.jambase.com/concerts/us/new-york", tier="1",
+        method="jsonld (state concert list; NYC kept by address)")
+def jambase(ctx: EvCtx):
+    ctx.loc_required = True
+    for u in ("https://www.jambase.com/concerts/us/new-york",):
+        p = ctx.get(u, max_age_h=12)
+        for n in ld.events_in(p.body):
+            ev, perfs, venue = ld.to_ev(n, u)
+            ev["source_event_id"] = ev["source_url"]
+            ctx.add(ev, perfs, venue)
+    ctx.notes.append("only the first state page is served (?page=2 -> 404); per-city pages probed")
+
+
+# ---------------------------------------------------------------- Club Free Time --
+CFT_LISTS = ["free-classical-music-jazz-blues-concerts", "free-rock-pop-hip-hop-concerts", "free-world-music-concerts",
+             "free-cabaret", "free-music", "free-concerts", "free-dance-music-parties", "free-opera"]
+
+
+@source("clubfreetime", "listing", url="https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts",
+        tier="1", found_how="web search", method="jsonld (free-event category pages)")
+def clubfreetime(ctx: EvCtx):
+    for slug in CFT_LISTS:
+        u = f"https://www.clubfreetime.com/new-york-city-nyc/{slug}"
+        p = ctx.get(u, max_age_h=12, raise_blocked=False)
+        if not p.ok:
+            ctx.notes.append(f"{slug} -> {p.status}")
+            continue
+        for n in ld.events_in(p.body):
+            ev, perfs, venue = ld.to_ev(n, u)
+            m = re.search(r"/event/(\d+)", ev["source_url"] or "")
+            ev["source_event_id"] = m.group(1) if m else ev["source_url"]
+            ev["extras"]["start_raw"] = n.get("startDate")
+            ev["extras"]["list"] = slug
+            ev["free"] = True
+            # performer = event title on this site; keep only if it is not the title itself
+            perfs = [q for q in perfs if q.get("name") and q["name"] != ev.get("title")]
+            if venue.get("name", "").startswith("New York City"):
+                venue["name"] = None
+            ctx.add(ev, perfs, venue)
+
+
+# ---------------------------------------------------------------- Resident Advisor (GraphQL) --
+RA_Q = """query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int, $page: Int) {
+ eventListings(filters: $filters, pageSize: $pageSize, page: $page) { data { id listingDate event {
+  id title date startTime endTime contentUrl content cost minimumAge isTicketed isFestival attending lineup
+  genres { id name } venue { id name address contentUrl area { id name } location { latitude longitude } }
+  promoters { id name contentUrl } artists { id name contentUrl } pick { blurb } } } totalResults } }"""
+
+
+@source("resident_advisor", "listing", url="https://ra.co/graphql", tier="1",
+        method="api (GraphQL endpoint the ra.co pages call; area 8 = New York; event pages themselves return 403)")
+def resident_advisor(ctx: EvCtx):
+    for d in DEC:
+        key = f"day:{d}"
+        if ctx.ckpt.done(key) or d < TODAY - timedelta(days=1):
+            continue
+        page = 1
+        while not ctx.out_of_time():
+            body = {"operationName": "GET_EVENT_LISTINGS", "query": RA_Q,
+                    "variables": {"filters": {"areas": {"eq": 8}, "listingDate": {"gte": str(d), "lte": str(d)}},
+                                  "pageSize": 50, "page": page}}
+            p = ctx.post("https://ra.co/graphql", body, headers={"Content-Type": "application/json"}, max_age_h=12)
+            if not p.ok:
+                ctx.notes.append(f"{d} p{page} -> {p.status}")
+                break
+            j = p.json()
+            if j.get("errors"):
+                ctx.notes.append("graphql errors: " + json.dumps(j["errors"])[:300])
+                break
+            data = ((j.get("data") or {}).get("eventListings") or {})
+            rows = data.get("data") or []
+            for r in rows:
+                e = r.get("event") or {}
+                v = e.get("venue") or {}
+                loc = v.get("location") or {}
+                url = urljoin("https://ra.co", e.get("contentUrl") or f"/events/{e.get('id')}")
+                arts = e.get("artists") or []
+                lineup = e.get("lineup") or ""
+                ev = {"source_event_id": e.get("id"), "source_url": url, "fetch_method": "api",
+                      "title": e.get("title"), "date": (e.get("date") or str(d))[:10], "start": e.get("startTime"),
+                      "end": e.get("endTime"), "description": e.get("content"), "price_text": e.get("cost"),
+                      "age": f"{e['minimumAge']}+" if e.get("minimumAge") else None,
+                      "genres": [g.get("name") for g in e.get("genres") or [] if g.get("name")] or None,
+                      "category": "festival" if e.get("isFestival") else "club event (RA)",
+                      "ticket_url": url if e.get("isTicketed") else None, "ticket_platform": "resident_advisor" if e.get("isTicketed") else None,
+                      "ticket_platform_event_id": e.get("id") if e.get("isTicketed") else None,
+                      "organizer_name": ", ".join(x.get("name") for x in e.get("promoters") or [] if x.get("name")) or None,
+                      "organizer_id": ",".join(str(x.get("id")) for x in e.get("promoters") or []) or None,
+                      "organizer_url": urljoin("https://ra.co", (e.get("promoters") or [{}])[0].get("contentUrl") or "") if e.get("promoters") else None,
+                      "extras": {"attending": e.get("attending"), "lineup_text": schema.excerpt(re.sub(r"<[^>]+>", " ", lineup), 400),
+                                 "ra_pick": schema.excerpt(((e.get("pick") or {}).get("blurb")), 200),
+                                 "promoters": [{"id": x.get("id"), "name": x.get("name")} for x in e.get("promoters") or []]}}
+                perfs = [{"name": a.get("name"), "id": a.get("id"), "url": urljoin("https://ra.co", a.get("contentUrl") or "")} for a in arts]
+                venue = {"id": v.get("id"), "name": v.get("name"), "address_raw": v.get("address"),
+                         "url": urljoin("https://ra.co", v.get("contentUrl") or "") if v.get("contentUrl") else None,
+                         "lat": loc.get("latitude"), "lon": loc.get("longitude"), "city": (v.get("area") or {}).get("name")}
+                if v.get("address") and re.search(r"\b(tba|tbc|secret|location sent|dm)\b", v["address"], re.I):
+                    venue["withheld_note"] = v["address"]
+                ctx.add(ev, perfs, venue)
+            if page * 50 >= int(data.get("totalResults") or 0) or not rows:
+                break
+            page += 1
+        ctx.ckpt.mark(key)
+        ctx.flush()
+
+
+# ---------------------------------------------------------------- NYC Jazz Record calendar PDF --
+@source("nycjazzrecord", "editorial", url="https://nycjazzrecord.com/", tier="1",
+        method="pdf (monthly print 'Event Calendar' linked from the homepage menu; text parsed line by line)")
+def nycjazzrecord(ctx: EvCtx):
+    from io import BytesIO
+    from pypdf import PdfReader
+    home = ctx.get("https://nycjazzrecord.com/", max_age_h=24)
+    s = _soup(home.body)
+    cal = next((urljoin(home.url, a["href"]) for a in s.find_all("a", href=True)
+                if re.search(r"event calendar", _txt(a) or "", re.I) and a["href"].lower().endswith(".pdf")), None)
+    dirp = next((urljoin(home.url, a["href"]) for a in s.find_all("a", href=True)
+                 if re.search(r"club directory", _txt(a) or "", re.I) and a["href"].lower().endswith(".pdf")), None)
+    if not cal:
+        ctx.status = "empty"
+        ctx.notes.append("no Event Calendar PDF link on homepage")
+        return
+    f = ctx.fetcher(persist=False)
+    import requests  # binary download through the fetcher's session (same UA, same host interval)
+    f._throttle(cal)
+    r = f.s.get(cal, timeout=120)
+    if r.status_code != 200:
+        raise Blocked(f"http_{r.status_code} at {cal}") if r.status_code in (401, 403, 429) else RuntimeError(f"{cal} -> {r.status_code}")
+    pages = [pg.extract_text() or "" for pg in PdfReader(BytesIO(r.content)).pages]
+    venues = set()
+    if dirp:
+        f._throttle(dirp)
+        r2 = f.s.get(dirp, timeout=120)
+        if r2.status_code == 200:
+            dtxt = " ".join((pg.extract_text() or "") for pg in PdfReader(BytesIO(r2.content)).pages)
+            for m in re.finditer(r"(?:^|[•●•])\s*([A-Z0-9][^•●()\n]{2,60}?)\s+\d[\w\-]*\s", dtxt):
+                venues.add(m.group(1).strip(" ,"))
+    ctx.stats["calendar_pdf"] = cal
+    ctx.stats["directory_venues"] = len(venues)
+    month = None
+    cur_date = None
+    TIME = r"(\d{1,2}(?::\d\d)?(?:,\s*\d{1,2}(?::\d\d)?)*\s*(?:am|pm)(?:,\s*\d{1,2}(?::\d\d)?\s*(?:am|pm))*)"
+    line_rx = re.compile(r"^(?P<who>.+?)\s{1,}(?P<venue>[A-Z0-9’'\"(][^$]*?)\s+" + TIME + r"(?:\s*(?P<price>\$[\d\-–]+(?:\s*\+)?|free))?\s*$", re.I)
+    vlist = sorted(venues, key=len, reverse=True)
+    buf = ""
+    for txt in pages:
+        lines = [l.rstrip() for l in txt.split("\n")]
+        for ln in lines:
+            dm = re.match(r"^\s*(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+(December)\s+(\d{1,2})\s*$", ln.strip())
+            if dm:
+                cur_date = f"2026-12-{int(dm.group(3)):02d}"
+                buf = ""
+                continue
+            if cur_date is None:
+                continue
+            l2 = ln.strip()
+            if not l2 or re.match(r"^\d+\s+December 2026 \| THE NEW YORK CITY JAZZ RECORD", l2) or l2 == "CALENDAR":
+                continue
+            starts_item = l2[:1] in "•ê●•"
+            if starts_item:
+                buf = l2.lstrip("•ê●• \t")
+            else:
+                buf = (buf + " " + l2).strip()
+            tm = re.search(TIME + r"(?:\s*(\$[\d\-–]+\+?|free))?\s*$", buf, re.I)
+            if not tm:
+                continue
+            body = buf[:tm.start()].strip()
+            venue = next((v for v in vlist if body.endswith(v)), None)
+            if venue:
+                who = body[: -len(venue)].strip(" ;,")
+            else:
+                parts = re.split(r"\s{2,}|\t", body)
+                who, venue = (" ".join(parts[:-1]).strip(), parts[-1].strip()) if len(parts) > 1 else (body, None)
+            times = re.findall(r"\d{1,2}(?::\d\d)?", tm.group(1))
+            ap = re.search(r"(am|pm)", tm.group(1), re.I).group(1).lower()
+            h0 = times[0]
+            hh, mm = (h0.split(":") + ["00"])[:2]
+            hh = int(hh) % 12 + (12 if ap == "pm" else 0)
+            price = tm.group(2) if tm.lastindex and tm.lastindex >= 2 else None
+            names = [x.strip() for x in re.split(r";\s+", who) if x.strip()]
+            for i, nm in enumerate(names):  # "A; B" = separate sets at the same venue
+                mlead = re.match(r"^(.*?)\s+with\s+(.*)$", nm)
+                lead, sidemen = (mlead.group(1), mlead.group(2)) if mlead else (nm, None)
+                ev = {"source_event_id": f"{cur_date}|{venue}|{nm}"[:200], "source_url": cal, "fetch_method": "pdf",
+                      "title": nm, "date": cur_date, "start": f"{cur_date}T{hh:02d}:{mm}:00" if i == 0 else None,
+                      "price_text": price, "category": "jazz calendar listing",
+                      "extras": {"times_text": tm.group(1), "set_index": i, "same_line_sets": len(names),
+                                 "sidemen_text": sidemen}}
+                perfs = [{"name": lead, "name_basis": "calendar_line", "role_stated": "headliner"}]
+                if sidemen:
+                    perfs += [{"name": x.strip(), "name_basis": "calendar_with_list", "role_stated": "support"}
+                              for x in re.split(r",\s+|\s+and\s+", sidemen) if x.strip()]
+                ctx.add(ev, perfs, {"name": venue, "city": "New York"})
+            buf = ""
+    ctx.stats["pdf_pages"] = len(pages)
+
+
+# ---------------------------------------------------------------- Brooklyn Paper / amNY events (The Events Calendar API) --
+def _tribe(ctx: EvCtx, base: str, name: str):
+    ctx.source_is_music = False  # general events calendar: music evidence must come from the listing
+    page = 1
+    while not ctx.out_of_time():
+        p = ctx.get(f"{base}/wp-json/tribe/events/v1/events", params={"per_page": 50, "page": page,
+                    "start_date": "2026-12-01 00:00:00", "end_date": "2026-12-31 23:59:59"}, max_age_h=12, raise_blocked=False)
+        if not p.ok:
+            if p.status not in (400, 404):
+                ctx.notes.append(f"page {page} -> {p.status}")
+            break
+        j = p.json()
+        for e in j.get("events", []):
+            v = e.get("venue") or {}
+            if isinstance(v, list):
+                v = v[0] if v else {}
+            org = e.get("organizer") or []
+            org = org[0] if isinstance(org, list) and org else (org if isinstance(org, dict) else {})
+            cats = [c.get("name") for c in e.get("categories") or [] if c.get("name")]
+            tags = [t.get("name") for t in e.get("tags") or [] if t.get("name")]
+            ev = {"source_event_id": e.get("id"), "source_url": e.get("url"), "fetch_method": "api",
+                  "title": e.get("title"), "start": None if e.get("all_day") else e.get("start_date"),
+                  "date": (e.get("start_date") or "")[:10], "end": None if e.get("all_day") else e.get("end_date"),
+                  "description": e.get("description"), "price_text": e.get("cost") or None,
+                  "ticket_url": e.get("website") or None, "category": ", ".join(cats) or None, "tags": tags or None,
+                  "organizer_name": org.get("organizer"), "organizer_id": org.get("id"), "organizer_url": org.get("website") or org.get("url"),
+                  "contacts": [c for c in ({"kind": "email", "value": org.get("email"), "label": "organizer"},
+                                           {"kind": "phone", "value": org.get("phone"), "label": "organizer"}) if c["value"]],
+                  "extras": {"all_day": e.get("all_day"), "cost_details": e.get("cost_details")}}
+            venue = {"id": v.get("id"), "name": v.get("venue"), "url": v.get("url"), "street": v.get("address"),
+                     "city": v.get("city"), "zip": v.get("zip"), "website": v.get("website"),
+                     "address_raw": ", ".join(x for x in (v.get("address"), v.get("city"), v.get("state") or v.get("province"), v.get("zip")) if x) or None,
+                     "lat": v.get("geo_lat"), "lon": v.get("geo_lng"),
+                     "contacts": [{"kind": "phone", "value": v.get("phone"), "label": "venue"}] if v.get("phone") else []}
+            names, _ = schema.split_lineup(e.get("title")) if re.search(r"\b(w/|with|feat\.?)\b", e.get("title") or "", re.I) else ([], [])
+            ctx.add(ev, [{"name": n, "name_basis": "title_split"} for n in names], venue)
+        if page >= int(j.get("total_pages") or 1):
+            break
+        page += 1
+    ctx.stats["pages"] = page
+
+
+@source("brooklynpaper_events", "aggregator", url="https://events.brooklynpaper.com/", tier="1",
+        method="api (The Events Calendar REST: /wp-json/tribe/events/v1/events, December window)")
+def brooklynpaper_events(ctx: EvCtx):
+    _tribe(ctx, "https://events.brooklynpaper.com", "brooklynpaper")
+
+
+@source("amny_events", "aggregator", url="https://events.amny.com/", tier="1", found_how="link on events.brooklynpaper.com",
+        method="api (The Events Calendar REST, December window)")
+def amny_events(ctx: EvCtx):
+    _tribe(ctx, "https://events.amny.com", "amny")
+
+
+@source("classicalvoice", "editorial", url="https://classicalvoiceamerica.org/events/", tier="1", found_how="web search (classical calendar)",
+        method="api (The Events Calendar REST, December window; NYC kept by venue address)")
+def classicalvoice(ctx: EvCtx):
+    ctx.loc_required = True
+    _tribe(ctx, "https://classicalvoiceamerica.org", "cva")
+    ctx.source_is_music = True
+
+
+# ---------------------------------------------------------------- generic JSON-LD listing pages --
+GENERIC_LD = {
+    "salsavida": ("https://www.salsavida.com/guides/new-york/new-york-city/calendar/", "web search (Latin/salsa calendar)", "listing"),
+    "allevents": ("https://allevents.in/new%20york/music", "prompt list (aggregators)", "aggregator"),
+    "humanitix": ("https://humanitix.com/us/events/us--ny--new-york", "prompt list (ticketing)", "ticketing"),
+}
+
+
+def _generic(name, url, how, stype):
+    @source(name, stype, url=url, tier="1" if stype != "ticketing" else "2", found_how=how,
+            method="jsonld (listing page Event nodes; NYC kept by address)")
+    def fn(ctx: EvCtx):
+        ctx.loc_required = True
+        p = ctx.get(url, max_age_h=12)
+        for n in ld.events_in(p.body):
+            ev, perfs, venue = ld.to_ev(n, url)
+            ev["source_event_id"] = ev["source_url"] if ev["source_url"] != url else f"{ev.get('title')}|{ev.get('start')}"
+            ctx.add(ev, perfs, venue, source_is_music=(name != "humanitix"))
+    fn.__name__ = name
+    return fn
+
+
+for _n, (_u, _h, _t) in GENERIC_LD.items():
+    _generic(_n, _u, _h, _t)
+
+
+# =============================================================== TIER 2: ticketing platforms ===
+def _collect_platform_urls(rx: str) -> list[str]:
+    """Event / organizer / venue URLs for a platform from (a) the venue collection's ticketing links and
+    (b) ticket links already captured in this stage's observations."""
+    import glob
+    import pandas as pd
+    out = set()
+    for f in glob.glob(str(schema.config.DATA / "collect" / "observations" / "*.parquet")):
+        try:
+            df = pd.read_parquet(f, columns=["ticketing"])
+        except Exception:  # noqa: BLE001
+            continue
+        for s in df["ticketing"].dropna():
+            for x in json.loads(s):
+                if x.get("url") and re.search(rx, x["url"]):
+                    out.add(x["url"])
+    ev = schema.read_table("events")
+    for u in list(ev["ticket_url"].dropna()) + list(ev["source_url"].dropna()):
+        if re.search(rx, u):
+            out.add(u)
+    return sorted(out)
+
+
+# ---------------------------------------------------------------- Dice --
+DICE_BROWSE = "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59"
+
+
+def _dice_event(ctx: EvCtx, url: str, hint: dict | None = None):
+    p = ctx.get(url, max_age_h=24, raise_blocked=False)
+    if p.status == 429:
+        raise Blocked("http_429 on event pages")
+    if not p.ok:
+        ctx.bump("event_page_fail")
+        return
+    nd = ld.next_data(p.body) or {}
+    pp = (nd.get("props") or {}).get("pageProps") or {}
+    e = pp.get("event") or {}
+    nodes = ld.events_in(p.body)
+    if nodes:
+        ev, perfs, venue = ld.to_ev(nodes[0], url)
+    else:
+        ev, perfs, venue = {"source_url": url, "fetch_method": "embedded_json"}, [], {}
+    ev["fetch_method"] = "embedded_json+jsonld" if e else "jsonld"
+    if e:
+        dates = e.get("dates") or {}
+        ev.update({k: v for k, v in {
+            "title": e.get("name"), "start": dates.get("event_start_date"), "end": dates.get("event_end_date"),
+            "doors": (e.get("timetable") or {}).get("doors") if isinstance(e.get("timetable"), dict) else None,
+            "description": (e.get("about") or {}).get("description") if isinstance(e.get("about"), dict) else e.get("description"),
+            "status": e.get("status"), "age": e.get("age_limit") or (e.get("restrictions") or {}).get("age") if isinstance(e.get("restrictions"), dict) else e.get("age_limit"),
+            "genres": [g.get("name") if isinstance(g, dict) else g for g in (e.get("genre_tags") or e.get("tags") or [])] or None,
+            "organizer_name": (e.get("presented_by") or None) if isinstance(e.get("presented_by"), str) else None,
+        }.items() if v})
+        pr = e.get("price") or {}
+        if isinstance(pr, dict) and pr.get("amount_from") is not None:
+            ev["price_min"] = pr["amount_from"] / 100
+        lineup = e.get("lineup") or []
+        if lineup and isinstance(lineup, list):
+            ev["extras"] = {**ev.get("extras", {}), "lineup_details": [{k: x.get(k) for k in ("details", "time") if isinstance(x, dict)} for x in lineup][:20]}
+        arts = e.get("artists") or e.get("summary_lineup", {}).get("top_artists") if isinstance(e.get("summary_lineup"), dict) else e.get("artists")
+        if arts:
+            perfs = [{"name": a.get("name"), "id": a.get("id"), "url": urljoin("https://dice.fm", a.get("perm_name") and f"/artist/{a['perm_name']}" or ""),
+                      "is_headline": a.get("headliner") if isinstance(a.get("headliner"), bool) else None,
+                      "external_ids": {k: a.get(k) for k in ("spotify_id", "musicbrainz_id") if a.get(k)} or None}
+                     for a in arts if isinstance(a, dict) and a.get("name")]
+        vs = e.get("venues") or ([e.get("venue")] if e.get("venue") else [])
+        if vs and isinstance(vs[0], dict):
+            v = vs[0]
+            loc = v.get("location") or {}
+            venue.update({k: x for k, x in {"id": v.get("id"), "name": v.get("name"), "address_raw": v.get("address"),
+                                             "room": v.get("space_name"), "lat": loc.get("lat"), "lon": loc.get("lng"),
+                                             "city": (v.get("city") or {}).get("name") if isinstance(v.get("city"), dict) else v.get("city"),
+                                             "url": urljoin("https://dice.fm", f"/venue/{v['perm_name']}") if v.get("perm_name") else None}.items() if x})
+    m = re.search(r"/event/([a-z0-9]+)-", url)
+    ev["source_event_id"] = (e.get("id") if e else None) or (m.group(1) if m else url)
+    ev["ticket_url"] = url
+    ev["ticket_platform"] = "dice"
+    ev["ticket_platform_event_id"] = e.get("id") if e else (m.group(1) if m else None)
+    if hint:
+        ev["extras"] = {**ev.get("extras", {}), **hint}
+    ctx.add(ev, perfs, venue)
+
+
+@source("dice", "ticketing", url="https://dice.fm/browse/new-york", tier="2",
+        method="embedded_json (browse pages incl. ~160 genre filters + NYC venue pages) -> each December event page (jsonld + __NEXT_DATA__)")
+def dice(ctx: EvCtx):
+    ctx.loc_required = True
+    urls = ctx.ckpt.get("event_urls")
+    if urls is None:
+        found = {}
+        p = ctx.get(f"{DICE_BROWSE}/music/gig", max_age_h=12)
+        nd = ld.next_data(p.body) or {}
+        pp = (nd.get("props") or {}).get("pageProps") or {}
+        filters = [f.get("activateLink") for f in (pp.get("secondaryFilters") or []) + (pp.get("primaryFilters") or []) if f.get("activateLink")]
+        for path in [f"/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig", "/browse/new-york",
+                     "/browse/new_york-5bbf4db0f06331478e9b2c59/music/dj", "/browse/new_york-5bbf4db0f06331478e9b2c59/music/party"] + filters:
+            if ctx.out_of_time():
+                break
+            q = ctx.get(urljoin("https://dice.fm", path), max_age_h=12, raise_blocked=False)
+            if q.status == 429:
+                ctx.notes.append("429 on browse pages")
+                break
+            nd = ld.next_data(q.body) if q.ok else None
+            for e in ((nd or {}).get("props", {}).get("pageProps", {}).get("events") or []):
+                st = (e.get("dates") or {}).get("event_start_date") or ""
+                if st[:7] == "2026-12":
+                    found[e["id"]] = {"name": e.get("name"), "browse": path}
+            for a in _soup(q.body).find_all("a", href=re.compile(r"^/event/|dice\.fm/event/")) if q.ok else []:
+                found.setdefault(urljoin("https://dice.fm", a["href"].split("?")[0]), {"browse": path})
+        # venue pages of NYC Dice venues (from the venue collection)
+        import glob
+        import pandas as pd
+        vurls = set()
+        for f in glob.glob(str(schema.config.DATA / "collect" / "observations" / "dice*.parquet")):
+            vurls |= set(pd.read_parquet(f, columns=["source_url"])["source_url"].dropna())
+        vurls = sorted(u for u in vurls if "/venue/" in u)
+        ctx.stats["nyc_venue_pages"] = len(vurls)
+        for vu in vurls:
+            if ctx.out_of_time():
+                break
+            q = ctx.get(vu, max_age_h=24, raise_blocked=False)
+            if q.status == 429:
+                ctx.notes.append("429 on venue pages")
+                break
+            for a in _soup(q.body).find_all("a", href=re.compile(r"/event/")) if q.ok else []:
+                found.setdefault(urljoin("https://dice.fm", a["href"].split("?")[0]), {"venue_page": vu})
+        for u in _collect_platform_urls(r"dice\.fm/event/"):
+            found.setdefault(u.split("?")[0], {"from": "other_source_link"})
+        urls = {}
+        for k, h in found.items():
+            if k.startswith("http"):
+                urls[k] = h
+        # browse API ids without URL: event pages are addressed by slug; keep ids for stats only
+        ctx.stats["browse_ids"] = sum(1 for k in found if not k.startswith("http"))
+        ctx.ckpt.set("event_urls", urls)
+        ctx.ckpt.save()
+    dec = re.compile(r"-(\d{1,2})(st|nd|rd|th)-dec-")
+    todo = [u for u in sorted(urls) if dec.search(u) or not re.search(r"-\d{1,2}(st|nd|rd|th)-[a-z]{3}-", u)]
+    ctx.stats["event_urls"] = len(urls)
+    ctx.stats["event_urls_december"] = len(todo)
+    for u in todo[ctx.shard_i::ctx.shard_n]:
+        if ctx.ckpt.done(u):
+            continue
+        if ctx.out_of_time():
+            return
+        _dice_event(ctx, u, urls.get(u))
+        ctx.ckpt.mark(u)
+
+
+# ---------------------------------------------------------------- Eventbrite (organizer + event pages) --
+def _eb_event_page(ctx: EvCtx, url: str, hint: dict):
+    p = ctx.get(url, max_age_h=24, raise_blocked=False)
+    if is_blocked(p):
+        raise Blocked(f"{is_blocked(p)} on event page")
+    if not p.ok:
+        ctx.bump("event_page_fail")
+        return None
+    nodes = ld.events_in(p.body)
+    ev, perfs, venue = ld.to_ev(nodes[0], url) if nodes else ({"source_url": url, "fetch_method": "html"}, [], {})
+    m = re.search(r"-(\d{9,})(?:[/?]|$)", url)
+    ev["source_event_id"] = m.group(1) if m else url
+    ev["ticket_url"], ev["ticket_platform"], ev["ticket_platform_event_id"] = url.split("?")[0], "eventbrite", ev["source_event_id"]
+    nd = ld.next_data(p.body) or {}
+    org = None
+    for d in _walk(nd):
+        if isinstance(d, dict) and d.get("organizer") and isinstance(d["organizer"], dict) and d["organizer"].get("id"):
+            org = d["organizer"]
+            break
+    if org:
+        ev["organizer_name"] = ev.get("organizer_name") or org.get("name")
+        ev["organizer_id"] = org.get("id")
+        ev["organizer_url"] = org.get("url") or f"https://www.eventbrite.com/o/{org.get('id')}"
+    for k in ("start_date", "start_time"):
+        pass
+    if hint:
+        ev["extras"] = {**ev.get("extras", {}), **hint}
+        venue = {**hint.get("_venue", {}), **{k: v for k, v in venue.items() if v}}
+        ev["extras"].pop("_venue", None)
+    if not perfs:
+        names, _ = schema.split_lineup(ev.get("title")) if re.search(r"\b(w/|with|feat\.?|\+)\s", ev.get("title") or "", re.I) else ([], [])
+        perfs = [{"name": n, "name_basis": "title_split"} for n in names]
+    ctx.add(ev, perfs, venue, source_is_music=False)
+    return org
+
+
+def _walk(o):
+    if isinstance(o, dict):
+        yield o
+        for v in o.values():
+            yield from _walk(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _walk(v)
+
+
+@source("eventbrite", "ticketing", url="https://www.eventbrite.com/o/", tier="2",
+        method="embedded_json (organizer pages: upcomingEvents) -> event pages (jsonld); organizers from the venue crawl, "
+               "from event pages and from ticket links in other sources; search pages return 405")
+def eventbrite(ctx: EvCtx):
+    ctx.loc_required = True
+    orgs = ctx.ckpt.get("orgs")
+    if orgs is None:
+        orgs = sorted({re.search(r"-(\d{6,})/?$", u.split("?")[0]).group(1) for u in _collect_platform_urls(r"eventbrite\.com/o/")
+                       if re.search(r"-(\d{6,})/?$", u.split("?")[0])})
+        ctx.ckpt.set("orgs", orgs)
+    events = ctx.ckpt.get("events") or {}
+    for u in _collect_platform_urls(r"eventbrite\.[a-z.]+/e/"):
+        events.setdefault(re.sub(r"eventbrite\.[a-z.]+", "eventbrite.com", u.split("?")[0]), {"from": "ticket_link"})
+    queue = list(orgs)
+    done_orgs = set(ctx.ckpt.get("done_orgs") or [])
+    while queue and not ctx.out_of_time():
+        oid = queue.pop(0)
+        if oid in done_orgs:
+            continue
+        done_orgs.add(oid)
+        p = ctx.get(f"https://www.eventbrite.com/o/{oid}", max_age_h=24, raise_blocked=False)
+        if is_blocked(p):
+            raise Blocked(f"{is_blocked(p)} on organizer page")
+        nd = ld.next_data(p.body) if p.ok else None
+        pp = ((nd or {}).get("props") or {}).get("pageProps") or {}
+        org = pp.get("organizer") or {}
+        for e in pp.get("upcomingEvents") or []:
+            if (e.get("start_date") or "")[:7] != "2026-12" or e.get("is_online_event"):
+                continue
+            pv = e.get("primary_venue") or {}
+            a = pv.get("address") or {}
+            events.setdefault(e["url"].split("?")[0], {"organizer_page": f"https://www.eventbrite.com/o/{oid}",
+                                                        "organizer_followers": (org.get("metrics") or {}).get("followers"),
+                                                        "_venue": {"id": pv.get("id"), "name": pv.get("name"), "street": a.get("address_1"),
+                                                                   "city": a.get("city"), "zip": a.get("postal_code"),
+                                                                   "address_raw": a.get("localized_address_display"),
+                                                                   "lat": a.get("latitude"), "lon": a.get("longitude")}})
+        if pp.get("hasMoreUpcoming"):
+            ctx.bump("organizers_with_more_upcoming")
+    ctx.ckpt.set("done_orgs", sorted(done_orgs))
+    ctx.ckpt.set("events", events)
+    ctx.ckpt.save()
+    ctx.stats["organizers"] = len(done_orgs)
+    ctx.stats["event_urls"] = len(events)
+    new_orgs = set()
+    for u, hint in sorted(events.items()):
+        if ctx.ckpt.done(u):
+            continue
+        if ctx.out_of_time():
+            return
+        org = _eb_event_page(ctx, u, dict(hint))
+        if org and org.get("id") and str(org["id"]) not in done_orgs:
+            new_orgs.add(str(org["id"]))
+        ctx.ckpt.mark(u)
+    ctx.stats["organizers_found_on_event_pages"] = len(new_orgs)
+    if new_orgs:
+        ctx.ckpt.set("orgs", sorted(set(orgs) | new_orgs))
+        ctx.notes.append(f"{len(new_orgs)} new organizers queued for the next run")
+
+
+# ---------------------------------------------------------------- single-event platform pages (links from other sources) --
+PLATFORM_PAGES = {
+    "opendate": r"app\.opendate\.io/e/",
+    "humanitix_events": r"events\.humanitix\.com/[^/]+/?$",
+    "posh": r"posh\.vip/e/",
+    "partiful": r"partiful\.com/e/",
+    "venuepilot": r"tickets\.venuepilot\.com/e/",
+}
+
+
+def _platform_pages(name, rx):
+    @source(name, "ticketing", url=rx, tier="2", found_how="ticket links captured by other sources and the venue crawl",
+            method="jsonld / embedded_json on event pages linked from other sources")
+    def fn(ctx: EvCtx):
+        ctx.loc_required = True
+        urls = _collect_platform_urls(rx)
+        ctx.stats["urls"] = len(urls)
+        for u in urls:
+            if ctx.ckpt.done(u) or ctx.out_of_time():
+                continue
+            p = ctx.get(u, max_age_h=24, raise_blocked=False)
+            if is_blocked(p):
+                raise Blocked(f"{is_blocked(p)} at {u}")
+            if p.ok:
+                nodes = ld.events_in(p.body)
+                if nodes:
+                    ev, perfs, venue = ld.to_ev(nodes[0], u)
+                else:
+                    ev, perfs, venue = _meta_event(p.body, u)
+                ev["source_event_id"] = u.split("?")[0]
+                ev["ticket_url"], ev["ticket_platform"] = u, name.split("_")[0]
+                ctx.add(ev, perfs, venue, source_is_music=False)
+            ctx.ckpt.mark(u)
+    fn.__name__ = name
+    return fn
+
+
+def _meta_event(html, url):
+    """Fallback for pages without JSON-LD: Open Graph title/description + Next.js event dict if any."""
+    s = _soup(html)
+    og = {m.get("property") or m.get("name"): m.get("content") for m in s.find_all("meta") if m.get("content")}
+    ev = {"source_url": url, "fetch_method": "html", "title": og.get("og:title") or _txt(s.title),
+          "description": og.get("og:description") or og.get("description")}
+    nd = ld.next_data(html) or {}
+    venue = {}
+    for d in _walk(nd):
+        if isinstance(d, dict) and (d.get("startDate") or d.get("start_date") or d.get("startTime")) and (d.get("title") or d.get("name")):
+            ev["start"] = d.get("startDate") or d.get("start_date") or d.get("startTime")
+            ev["fetch_method"] = "embedded_json"
+            loc = d.get("location") or d.get("venue") or {}
+            if isinstance(loc, dict):
+                venue = {"name": loc.get("name") or loc.get("venueName"), "address_raw": loc.get("address") if isinstance(loc.get("address"), str) else None}
+            break
+    return ev, [], venue
+
+
+for _n, _rx in PLATFORM_PAGES.items():
+    _platform_pages(_n, _rx)
+
+
+# =============================================================== TIER 3: APIs needing keys ===
+@source("ticketmaster", "api", url="https://app.ticketmaster.com/discovery/v2/events.json", tier="3", key="TICKETMASTER_KEY",
+        terms="Discovery API: free key, 5000 calls/day, 5 req/s; attribution + link back to Ticketmaster required; cache allowed",
+        method="api (Discovery v2: classificationName=music, dmaId=345 New York, December window, paged by day)")
+def ticketmaster(ctx: EvCtx):
+    key = os.environ.get("TICKETMASTER_KEY")
+    if not key:
+        ctx.status = "needs_key"
+        ctx.notes.append("TICKETMASTER_KEY secret not set")
+        return
+    ctx.loc_required = True
+    for d in DEC:
+        k = f"day:{d}"
+        if ctx.ckpt.done(k) or ctx.out_of_time():
+            continue
+        page = 0
+        while True:
+            p = ctx.get("https://app.ticketmaster.com/discovery/v2/events.json", params={
+                "apikey": key, "classificationName": "music", "dmaId": "345", "size": 199, "page": page,
+                "startDateTime": f"{d}T05:00:00Z", "endDateTime": f"{d + timedelta(days=1)}T04:59:59Z"}, max_age_h=12, raise_blocked=False)
+            if not p.ok:
+                ctx.notes.append(f"{d} -> {p.status}")
+                break
+            j = p.json()
+            for e in (j.get("_embedded") or {}).get("events", []):
+                v = ((e.get("_embedded") or {}).get("venues") or [{}])[0]
+                st = (e.get("dates") or {}).get("start") or {}
+                pr = (e.get("priceRanges") or [{}])[0]
+                cls = (e.get("classifications") or [{}])[0]
+                ev = {"source_event_id": e.get("id"), "source_url": e.get("url"), "fetch_method": "api", "title": e.get("name"),
+                      "date": st.get("localDate"), "start": f"{st['localDate']}T{st['localTime']}" if st.get("localTime") else None,
+                      "status": ((e.get("dates") or {}).get("status") or {}).get("code"), "description": e.get("info") or e.get("description"),
+                      "genres": [x for x in ((cls.get("genre") or {}).get("name"), (cls.get("subGenre") or {}).get("name")) if x and x != "Undefined"] or None,
+                      "category": (cls.get("segment") or {}).get("name"), "price_min": pr.get("min"), "price_max": pr.get("max"),
+                      "currency": pr.get("currency"), "ticket_url": e.get("url"), "ticket_platform": "ticketmaster",
+                      "ticket_platform_event_id": e.get("id"),
+                      "organizer_name": (e.get("promoter") or {}).get("name"), "organizer_id": (e.get("promoter") or {}).get("id"),
+                      "extras": {"please_note": schema.excerpt(e.get("pleaseNote")), "attribution": "Ticketmaster Discovery API"}}
+                perfs = [{"name": a.get("name"), "id": a.get("id"), "url": a.get("url"),
+                          "external_ids": {k2: [x.get("id") for x in v2] for k2, v2 in (a.get("externalLinks") or {}).items() if k2 == "musicbrainz"} or None,
+                          "musicbrainz_id": ((a.get("externalLinks") or {}).get("musicbrainz") or [{}])[0].get("id")}
+                         for a in (e.get("_embedded") or {}).get("attractions", [])]
+                addr = v.get("address") or {}
+                loc = v.get("location") or {}
+                venue = {"id": v.get("id"), "name": v.get("name"), "url": v.get("url"), "street": addr.get("line1"),
+                         "city": (v.get("city") or {}).get("name"), "zip": v.get("postalCode"),
+                         "address_raw": ", ".join(x for x in (addr.get("line1"), (v.get("city") or {}).get("name"), (v.get("state") or {}).get("stateCode"), v.get("postalCode")) if x),
+                         "lat": loc.get("latitude"), "lon": loc.get("longitude"),
+                         "contacts": [{"kind": "phone", "value": (v.get("boxOfficeInfo") or {}).get("phoneNumberDetail"), "label": "box office"}] if (v.get("boxOfficeInfo") or {}).get("phoneNumberDetail") else []}
+                ctx.add(ev, perfs, venue)
+            pg = j.get("page") or {}
+            page += 1
+            if page >= int(pg.get("totalPages") or 0) or page * 199 >= 1000:
+                break
+        ctx.ckpt.mark(k)
+        ctx.flush()
+
+
+@source("seatgeek", "api", url="https://api.seatgeek.com/2/events", tier="3", key="SEATGEEK_CLIENT_ID",
+        terms="Platform API: free client_id; attribution/link to SeatGeek required; no resale of data",
+        method="api (events: taxonomies.name=concert, venue.city per borough, December window)")
+def seatgeek(ctx: EvCtx):
+    cid = os.environ.get("SEATGEEK_CLIENT_ID")
+    if not cid:
+        ctx.status = "needs_key"
+        ctx.notes.append("SEATGEEK_CLIENT_ID secret not set")
+        return
+    ctx.loc_required = True
+    page = 1
+    while not ctx.out_of_time():
+        p = ctx.get("https://api.seatgeek.com/2/events", params={
+            "client_id": cid, "taxonomies.name": "concert", "lat": 40.7128, "lon": -74.0060, "range": "20mi",
+            "datetime_local.gte": "2026-12-01", "datetime_local.lte": "2026-12-31T23:59:59", "per_page": 100, "page": page},
+            max_age_h=12, raise_blocked=False)
+        if not p.ok:
+            ctx.notes.append(f"page {page} -> {p.status}")
+            break
+        j = p.json()
+        for e in j.get("events", []):
+            v = e.get("venue") or {}
+            loc = v.get("location") or {}
+            st = e.get("stats") or {}
+            ev = {"source_event_id": e.get("id"), "source_url": e.get("url"), "fetch_method": "api", "title": e.get("title"),
+                  "start": e.get("datetime_local"), "description": e.get("description"), "category": e.get("type"),
+                  "genres": [g.get("name") for p_ in e.get("performers") or [] for g in (p_.get("genres") or [])][:6] or None,
+                  "price_min": st.get("lowest_price"), "price_max": st.get("highest_price"), "ticket_url": e.get("url"),
+                  "ticket_platform": "seatgeek", "ticket_platform_event_id": e.get("id"), "status": e.get("status"),
+                  "extras": {"attribution": "SeatGeek Platform API"}}
+            perfs = [{"name": a.get("name"), "id": a.get("id"), "url": a.get("url"),
+                      "is_headline": bool(a.get("primary")) if "primary" in a else None,
+                      "musicbrainz_id": next((l.get("id") for l in a.get("links") or [] if l.get("provider") == "musicbrainz"), None)}
+                     for a in e.get("performers") or []]
+            venue = {"id": v.get("id"), "name": v.get("name"), "url": v.get("url"), "street": v.get("address"), "city": v.get("city"),
+                     "zip": v.get("postal_code"), "address_raw": v.get("display_location"), "lat": loc.get("lat"), "lon": loc.get("lon"),
+                     "capacity": v.get("capacity") or None}
+            ctx.add(ev, perfs, venue)
+        meta = j.get("meta") or {}
+        if page * 100 >= int(meta.get("total") or 0):
+            break
+        page += 1
+
+
+@source("eventbrite_api", "api", url="https://www.eventbriteapi.com/v3/", tier="3", key="EVENTBRITE_TOKEN",
+        terms="Eventbrite API: free private token; organizer/venue-scoped endpoints only (public search removed 2020)",
+        method="api (/v3/organizers/{id}/events/, December, for organizers found by the eventbrite collector)")
+def eventbrite_api(ctx: EvCtx):
+    if not os.environ.get("EVENTBRITE_TOKEN"):
+        ctx.status = "needs_key"
+        ctx.notes.append("EVENTBRITE_TOKEN secret not set (organizer pages are collected without a key by `eventbrite`)")
+        return
+    ctx.notes.append("token present; not yet run (organizer pages already cover upcoming events)")
+    ctx.status = "skipped"
+
+
+for _n, _k, _u, _terms in (
+        ("bandsintown_api", "BANDSINTOWN_APP_ID", "https://rest.bandsintown.com/", "artist-scoped only (no city search); app_id by application; robots.txt disallows"),
+        ("jambase_api", "JAMBASE_KEY", "https://www.jambase.com/jb-api/", "JamBase Data API: key by application, free tier limited"),
+        ("songkick_api", "SONGKICK_KEY", "https://api.songkick.com/api/3.0/", "Songkick API: keys no longer issued to new non-commercial projects")):
+    def _mk(n=_n, k=_k):
+        def fn(ctx: EvCtx):
+            if not os.environ.get(k):
+                ctx.status = "needs_key"
+                ctx.notes.append(f"{k} secret not set")
+                return
+            ctx.status = "skipped"
+            ctx.notes.append("key present but collector not built in this run")
+        fn.__name__ = n
+        return fn
+    source(_n, "api", url=_u, tier="3", key=_k, terms=_terms, method="api")(_mk())
