@@ -52,10 +52,10 @@ def sample(k: str, n: int = 100, seed: int | None = None):
             if r is None:
                 lines.append(f"    {l.link_type} {l.url_norm}  (no page)")
                 continue
-            names = [v for _, v in json.loads(r.names or "[]")][:6]
+            names = list(dict.fromkeys(v[:60] for _, v in json.loads(r.names or "[]")))[:4]
             outs = sorted({o["url_norm"] for o in json.loads(r.outbound or "[]")
                            if o["link_type"] in ("instagram", "spotify", "bandcamp", "soundcloud", "youtube",
-                                                 "website", "apple_music")})[:10]
+                                                 "website", "apple_music")})[:6]
             lines.append(f"    {l.link_type} {l.url_norm} [{r.outcome} {r.final_url}] names={names} "
                          f"home={r.home_base if isinstance(r.home_base, str) else '-'} venue_hits={r.venue_hits} "
                          f"links_out={outs}")

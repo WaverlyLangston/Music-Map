@@ -154,7 +154,8 @@ def build():
                                           "reciprocity" if c["reciprocal"] else "claude") if is_good else "claude",
                           "tier": "verified_auto"})
             for p_ in c["reciprocal_partners"]:
-                if p_["kind"] == "mutual" and p_["link"] not in {x["url_norm"] for x in anchors}:
+                if p_["kind"] == "mutual" and p_["type"] != "website" and \
+                        p_["link"] not in {x["url_norm"] for x in anchors}:
                     links.append({"performer_id": pid, "link_type": p_["type"], "url": None, "url_norm": p_["link"],
                                   "role": "anchor", "sources": json.dumps(["fetch:" + c["url_norm"]]),
                                   "n_sources": 0, "reciprocal": True, "fetch_status": p_["status"],

@@ -20,6 +20,8 @@ from .urls import ANCHOR_TYPES
 FETCH = OUT / "fetch"
 PLATFORM_FAMILY = {"dice_artist": "dice_ra", "songkick_artist": "songkick", "jambase_band": "jambase"}
 OK = ("live", "redirected")
+SUPPORT_PREFIX = ("songkick:artist:", "ra:", "dice:artist:", "donyc:artist:", "jambase:band:", "bit:artist:",
+                  "tm:artist:", "mbid:")
 SELLER_SOURCES = {"dice": "dice.fm", "eventbrite": "eventbrite.", "eventbrite_api": "eventbrite.",
                   "resident_advisor": "ra.co"}
 COMMON_WORDS = set("""luna echo star stars sun moon rain fire water ice gold silver black white red blue green
@@ -46,6 +48,15 @@ def jl(x):
 def load_pages() -> pd.DataFrame:
     p = pd.read_parquet(FETCH / "pages.parquet")
     p["outbound_l"] = p.outbound.apply(jl) if "outbound" in p else [[]] * len(p)
+    # re-normalise with the current classifier (fixes made after the fetch, e.g. YouTube subscription_center)
+    from .urls import classify
+
+    def renorm(u, old):
+        c = classify(u) if isinstance(u, str) else None
+        return c[1] if c and c[2] in ("anchor", "supporting") else old
+    hop2 = p.kind == "hop2"
+    p.loc[hop2, "url_norm"] = [renorm(u, o) for u, o in zip(p.loc[hop2, "url"], p.loc[hop2, "url_norm"])]
+    p["outbound_l"] = [[{**o, "url_norm": renorm(o.get("url"), o["url_norm"])} for o in ol] for ol in p.outbound_l]
     return p
 
 
@@ -279,7 +290,7 @@ def event_basis(dkeys, G, attach, plat_links, supp, kobs) -> pd.DataFrame:
         gl = set(good[k]) or set(attach.get(k, {}))
         carried = lmap.get(r.base, set())
         if not r.split and carried & gl:
-            tied[k] |= {c for c in carried if c not in gl and not c.startswith(("http",))} - gl
+            tied[k] |= {c for c in carried if c.startswith(SUPPORT_PREFIX)} - gl
     for k in good:
         gl = set(good[k]) or set(attach.get(k, {}))
         for s_ in supp.get(k, set()):
