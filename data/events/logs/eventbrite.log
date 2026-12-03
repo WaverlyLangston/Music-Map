@@ -1,5 +1,6 @@
 
 ===== eventbrite =====
+[commit] events: eventbrite partial (200 kept, run 47026740478)
 {
  "source": "eventbrite",
  "shard": null,
@@ -15,35 +16,34 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 2059,
- "notes": "571 new organizers queued for the next run",
+ "runtime_s": 2456,
+ "notes": "7 new organizers queued for the next run",
  "stats": {
-  "requests": 1026,
-  "organizers_with_more_upcoming": 13,
-  "organizers": 102,
-  "event_urls": 924,
-  "event_page_fail": 7,
-  "seen": 917,
-  "dropped_date_outside_window": 529,
-  "dropped_outside_nyc": 32,
-  "dropped_location_unknown": 13,
-  "kept": 272,
-  "scope_keep": 66,
-  "dropped_scope": 62,
-  "dropped_scope_exclusion_signals_without_music": 58,
-  "scope_borderline": 206,
-  "dropped_no_date": 9,
-  "dropped_scope_generic_dj_without_live_music": 4,
-  "organizers_found_on_event_pages": 571
+  "requests": 1208,
+  "organizers_with_more_upcoming": 31,
+  "organizers": 673,
+  "event_urls": 1561,
+  "seen": 637,
+  "dropped_date_outside_window": 119,
+  "kept": 362,
+  "scope_borderline": 252,
+  "dropped_outside_nyc": 98,
+  "scope_keep": 110,
+  "dropped_scope": 53,
+  "dropped_scope_exclusion_signals_without_music": 45,
+  "dropped_scope_generic_dj_without_live_music": 8,
+  "dropped_location_unknown": 3,
+  "dropped_no_date": 2,
+  "organizers_found_on_event_pages": 7
  },
  "fetch": {
-  "fetched": 1026,
+  "fetched": 1208,
   "cache_hits": 0,
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47019647534",
- "finished_at": "2026-12-03T03:01:08+00:00"
+ "run_id": "47026740478",
+ "finished_at": "2026-12-03T04:01:12+00:00"
 }
------ eventbrite done in 2059s
-[commit] events: eventbrite (run 47019647534)
+----- eventbrite done in 2456s
+[commit] events: eventbrite (run 47026740478)
