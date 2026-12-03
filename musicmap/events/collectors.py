@@ -494,12 +494,12 @@ def nycjazzrecord(ctx: EvCtx):
 
 
 # ---------------------------------------------------------------- Brooklyn Paper / amNY events (The Events Calendar API) --
-def _tribe(ctx: EvCtx, base: str, name: str):
-    ctx.source_is_music = False  # general events calendar: music evidence must come from the listing
+def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=False):
+    ctx.source_is_music = music  # general events calendar: music evidence must come from the listing
     page = 1
     while not ctx.out_of_time():
         p = ctx.get(f"{base}/wp-json/tribe/events/v1/events", params={"per_page": 50, "page": page,
-                    "start_date": "2026-12-01 00:00:00", "end_date": "2026-12-31 23:59:59"}, max_age_h=12, raise_blocked=False)
+                    "start_date": "2026-12-01 00:00:00", "end_date": "2026-12-31 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
         if not p.ok:
             if p.status not in (400, 404):
                 ctx.notes.append(f"page {page} -> {p.status}")
@@ -509,10 +509,13 @@ def _tribe(ctx: EvCtx, base: str, name: str):
             v = e.get("venue") or {}
             if isinstance(v, list):
                 v = v[0] if v else {}
+            if not isinstance(v, dict):
+                v = {"venue": str(v)}
             org = e.get("organizer") or []
             org = org[0] if isinstance(org, list) and org else (org if isinstance(org, dict) else {})
-            cats = [c.get("name") for c in e.get("categories") or [] if c.get("name")]
-            tags = [t.get("name") for t in e.get("tags") or [] if t.get("name")]
+            cats = [c.get("name") if isinstance(c, dict) else str(c) for c in e.get("categories") or []]
+            tags = [t.get("name") if isinstance(t, dict) else str(t) for t in e.get("tags") or []]
+            cats, tags = [c for c in cats if c], [t for t in tags if t]
             ev = {"source_event_id": e.get("id"), "source_url": e.get("url"), "fetch_method": "api",
                   "title": e.get("title"), "start": None if e.get("all_day") else e.get("start_date"),
                   "date": (e.get("start_date") or "")[:10], "end": None if e.get("all_day") else e.get("end_date"),
@@ -548,11 +551,10 @@ def amny_events(ctx: EvCtx):
 
 
 @source("classicalvoice", "editorial", url="https://classicalvoiceamerica.org/events/", tier="1", found_how="web search (classical calendar)",
-        method="api (The Events Calendar REST, December window; NYC kept by venue address)")
+        method="api (The Events Calendar REST, December window, region category new-york-city)")
 def classicalvoice(ctx: EvCtx):
-    ctx.loc_required = True
-    _tribe(ctx, "https://classicalvoiceamerica.org", "cva")
-    ctx.source_is_music = True
+    # region category 'new-york-city' = NYC; most CVA entries carry no venue record, so location comes from the category
+    _tribe(ctx, "https://classicalvoiceamerica.org", "cva", extra={"categories": "new-york-city"}, music=True)
 
 
 # ---------------------------------------------------------------- generic JSON-LD listing pages --
