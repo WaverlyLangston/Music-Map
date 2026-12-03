@@ -96,12 +96,25 @@ audit.py     fresh audit sample and rates
 
 ## Name–link ledger (Waverly, 2026-12-03)
 
-`ledger.py` keeps every observed pairing of a performer name with a website / streaming / platform link
-(`ledger/link_observations.parquet`, append-only per run: source, family, event, name quality) and a pair summary
-(`ledger/name_link_pairs.parquet`: events, sources, families, runs, name on fetched page, conflicts, provisional
-score, status single / repeated / conflict / confirmed, `performer_id` when confirmed). Later runs compare new events
-against it; repeated independent sightings raise confidence. Promotion into `performers` still requires the admission
-rule (open decision 10 in the playbook).
+The confirmed `performers` table is strict; the ledger is the wider memory it grows from. Highest-quality signals are
+**performer names** and their **own website and streaming links**; labels, agents and members change too often to
+key on.
+
+- `ledger/link_observations.parquet`: every sighting of a name with a link (own site / streaming = anchor; platform
+  artist IDs = supporting), with source, family, event, name quality and run. Append-only per run.
+- `ledger/name_link_pairs.parquet`: per (name, link): events, sources, families, runs, name on the fetched page,
+  conflicts, `independent_sightings`, `confidence_level`.
+- `ledger/entities.parquet`: one row per performer entity (normalised name + own website / streaming link) with
+  **one `performer_id` for life**. Confirmation does not change the id: `confirmed` (passed the strict rule and
+  Claude's review) and `confidence_level` are fields, and `performers.parquet` is the confirmed, compiled view of the
+  same ids. Also every **platform ID** other sites use for the performer (DoNYC, Songkick, Dice, RA, JamBase; from all
+  observations of the same performer key under the same name; supporting only, since the event dedupe partly keys on
+  names) and **genres** (`genres_performer` from Songkick artist genres; `genres_event` from the events they play,
+  weaker). `ledger/entity_registry.parquet` keeps entity → id, append-only.
+- **Confidence scale:** independent sightings = distinct (event, source family) pairs where the same name carries the
+  same link. A source relisting one event counts once; separate events or a second source family each add one.
+  1 = single, 2 = probable, 3 = very likely, 4+ = highly certain. December entities: 805 → single 654, probable 89,
+  very likely 32, highly certain 30.
 
 ## Outputs
 

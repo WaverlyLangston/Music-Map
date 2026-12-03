@@ -16,6 +16,8 @@
 - 2026-12-03 — Variant names stay separate automatically: event links require the billed name to equal the admitted name, so "X Trio" / "X Quartet" billings are logged as possible events.
 
 ## Could be improved
+- 2026-12-03 — Genres come only from Songkick artist rows (124 of 805 entities) and event genres; ask MusicBrainz for tags and keep Dice/RA lineup genres next run.
+- 2026-12-03 — Platform IDs are joined through the event dedupe's performer keys, which partly key on names; treat them as supporting until a link confirms them.
 - 2026-12-03 — Get a second link source: Bandsintown / Songkick artist APIs (free keys) or Ticketmaster attraction links would give two-family agreement without reciprocity.
 - 2026-12-03 — Decide whether a one-way link from the performer's own site to a streaming profile showing the same name counts as reciprocity: it would make 145 more candidates eligible for review.
 - 2026-12-03 — Fetch YouTube "about" link lists and Spotify artist pages more deeply (Spotify renders social links client-side), and parse Linktree pages as profile hubs.
