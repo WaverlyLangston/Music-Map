@@ -1,0 +1,79 @@
+
+===== nycjazzrecord =====
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/events/__main__.py", line 70, in run_source
+    S.fn(ctx)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/events/collectors.py", line 449, in nycjazzrecord
+    f._throttle(dirp)
+    ^^^^^^^^^^^
+AttributeError: 'str' object has no attribute '_throttle'
+{
+ "source": "nycjazzrecord",
+ "shard": null,
+ "source_type": "editorial",
+ "tier": "1",
+ "url": "https://nycjazzrecord.com/",
+ "found_how": "prompt list",
+ "method": "pdf (monthly print 'Event Calendar' linked from the homepage menu; text parsed line by line)",
+ "robots": {
+  "nycjazzrecord.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "error",
+ "runtime_s": 2,
+ "notes": "AttributeError: 'str' object has no attribute '_throttle'",
+ "stats": {
+  "requests": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47020204217",
+ "finished_at": "2026-12-03T02:31:05+00:00"
+}
+----- nycjazzrecord done in 3s
+[commit] events: nycjazzrecord (run 47020204217)
+
+===== clubfreetime =====
+{
+ "source": "clubfreetime",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts",
+ "found_how": "web search",
+ "method": "jsonld (free-event category pages)",
+ "robots": {
+  "www.clubfreetime.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 15,
+ "notes": "",
+ "stats": {
+  "requests": 8,
+  "seen": 246,
+  "kept": 206,
+  "scope_keep": 185,
+  "scope_borderline": 21,
+  "dropped_scope": 5,
+  "dropped_scope_generic_dj_without_live_music": 4,
+  "dropped_scope_exclusion_signals_without_live_music": 1,
+  "dropped_date_outside_window": 35
+ },
+ "fetch": {
+  "fetched": 8,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47020204217",
+ "finished_at": "2026-12-03T02:31:22+00:00"
+}
+----- clubfreetime done in 15s
+[commit] events: clubfreetime (run 47020204217)
