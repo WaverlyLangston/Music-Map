@@ -1,0 +1,42 @@
+
+===== allevents =====
+{
+ "source": "allevents",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://allevents.in/new%20york/music",
+ "found_how": "web search (aggregators)",
+ "method": "jsonld (city music listing, 15 events per page, paged until empty; NYC kept by address)",
+ "robots": {
+  "allevents.in": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 295,
+ "notes": "",
+ "stats": {
+  "requests": 148,
+  "seen": 2038,
+  "kept": 1427,
+  "scope_keep": 1390,
+  "scope_borderline": 37,
+  "pages": 148,
+  "dup_in_run": 20,
+  "dropped_date_outside_window": 560,
+  "dropped_scope": 31,
+  "dropped_scope_generic_dj_without_live_music": 18,
+  "dropped_scope_exclusion_signals_without_live_music": 13
+ },
+ "fetch": {
+  "fetched": 148,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47020816375",
+ "finished_at": "2026-12-03T02:40:26+00:00"
+}
+----- allevents done in 295s
+[commit] events: allevents (run 47020816375)
