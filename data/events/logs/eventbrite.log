@@ -1,0 +1,49 @@
+
+===== eventbrite =====
+{
+ "source": "eventbrite",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "https://www.eventbrite.com/o/",
+ "found_how": "prompt list",
+ "method": "embedded_json (organizer pages: upcomingEvents) -> event pages (jsonld); organizers from the venue crawl, from event pages and from ticket links in other sources; search pages return 405",
+ "robots": {
+  "www.eventbrite.com": "allowed",
+  "www.eventbrite.ca": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 2059,
+ "notes": "571 new organizers queued for the next run",
+ "stats": {
+  "requests": 1026,
+  "organizers_with_more_upcoming": 13,
+  "organizers": 102,
+  "event_urls": 924,
+  "event_page_fail": 7,
+  "seen": 917,
+  "dropped_date_outside_window": 529,
+  "dropped_outside_nyc": 32,
+  "dropped_location_unknown": 13,
+  "kept": 272,
+  "scope_keep": 66,
+  "dropped_scope": 62,
+  "dropped_scope_exclusion_signals_without_music": 58,
+  "scope_borderline": 206,
+  "dropped_no_date": 9,
+  "dropped_scope_generic_dj_without_live_music": 4,
+  "organizers_found_on_event_pages": 571
+ },
+ "fetch": {
+  "fetched": 1026,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T03:01:08+00:00"
+}
+----- eventbrite done in 2059s
+[commit] events: eventbrite (run 47019647534)
