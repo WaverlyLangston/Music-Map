@@ -47,10 +47,12 @@ fill it, in order (no paid service or API key):
    dates, times, prices, URLs, venue name, boilerplate). Output:
    - `data/events/observations/image_extract/<source>.parquet`: event_obs_id, image_url, image_sha256, status, OCR
      length and confidence, ≤200-char redacted excerpt, performer candidates, times, price, age (JSON);
-   - performer rows in `performers/<source>__img.parquet` with `name_basis = image_ocr`, `role = unknown`,
-     `role_basis = image_ocr` (reading order, not billing);
+   - performer rows in `performers/<source>__img.parquet`, only for candidates that pass the gate:
+     `name_basis = image_ocr_title_confirmed` (the name also appears in the event title) or `image_ocr` (line read with
+     word confidence ≥85, not made only of ordinary English words, not a garbled copy of the title); `role = unknown`,
+     `role_basis = image_ocr` (reading order, not billing). `image_ocr` rows are low-trust hints;
    - full OCR text in the private repo (`events/image_text/`). Images are never stored.
-   Backfill existing data: `scripts/run_events.sh "images:<source>"`. Turn off with `EVENTS_OCR=0`.
+   Backfill existing data: `scripts/run_events.sh "images:<source>"`; re-apply a changed gate without re-reading images: `python -c "from musicmap.events import images; images.regate('<source>')"`. Turn off with `EVENTS_OCR=0`.
    Image-derived values are lower-trust evidence: later steps should weight them below structured fields.
 
 ## Tables

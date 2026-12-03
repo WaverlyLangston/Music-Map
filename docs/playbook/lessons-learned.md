@@ -94,3 +94,6 @@ these when writing the next version. Ordered by priority within each section.
 - Delete a source's rows before re-running after a parser fix in the same stage (append-only means a new `run_id` adds
   rows next to the bad ones); the private store keeps the dev-run rows unless cleaned too.
 - Long collectors must commit partial progress (now every 20 min) — the first DoNYC/Dice runs showed nothing for hours.
+- Free OCR (Tesseract) on event flyers has low precision on stylised artwork; it is only usable behind a gate (name
+  also in the title, or a clean read that is not ordinary English words). Keep raw candidates separately so the gate
+  can be changed without re-reading images (`images.regate`).

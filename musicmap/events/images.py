@@ -90,6 +90,30 @@ def _ocr(img_bytes: bytes) -> tuple[str, list[str], float]:
     return full, kept, conf
 
 
+_DICT = None
+
+
+def _dictionary() -> set:
+    """Lower-case English words (wamerican word list, installed in the workflow). Proper names are capitalised in
+    that list, so they are not in this set."""
+    global _DICT
+    if _DICT is None:
+        _DICT = set()
+        for p in ("/usr/share/dict/american-english", "/usr/share/dict/words"):
+            try:
+                with open(p, encoding="utf-8", errors="ignore") as f:
+                    _DICT = {w.strip() for w in f if w.strip() and w.strip().islower()}
+                break
+            except OSError:
+                continue
+    return _DICT
+
+
+def _fold(t: str) -> str:
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFKD", t or "") if not unicodedata.combining(ch)).lower()
+
+
 STOP_END = re.compile(r"\b(and|&|the|of|with|by|for|at|in|on|x)$", re.I)
 _VENUES = None
 
@@ -111,7 +135,7 @@ def candidates(lines, title: str | None, venue: str | None) -> list[dict]:
     Each: {name, conf, in_title}. A candidate must look like a name (capitalised words of >=2 letters, no
     boilerplate, dates, prices, venue names, dangling 'and/the/of'); single words need >=5 letters."""
     out = []
-    norm_title = re.sub(r"[^a-z0-9 ]", " ", (title or "").lower())
+    norm_title = re.sub(r"[^a-z0-9 ]", " ", _fold(title))
     vn = _venue_names() | {re.sub(r"[^a-z0-9]", "", (venue or "").lower().removeprefix("the "))}
     for ln, conf in lines:
         for part in re.split(r"\s*(?:[,•·|+/]|\s-\s|\bw/|\bwith\b|\s&\s)\s*", ln):
@@ -132,16 +156,29 @@ def candidates(lines, title: str | None, venue: str | None) -> list[dict]:
                 continue
             c = schema.clean_performer(s.title() if s.isupper() and len(s) > 3 else s)
             if c:
-                out.append({"name": c, "conf": round(conf, 1), "in_title": bool(re.search(r"\b" + re.escape(c.lower()) + r"\b", norm_title))})
+                words_l = [re.sub(r"[^a-z]", "", w.lower()) for w in c.split()]
+                out.append({"name": c, "conf": round(conf, 1),
+                            "in_title": bool(re.search(r"\b" + re.escape(re.sub(r"[^a-z0-9 ]", " ", _fold(c)).strip()) + r"\b", norm_title)),
+                            "all_dictionary_words": bool(_dictionary()) and all(w in _dictionary() for w in words_l if w)})
         if len(out) >= 12:
             break
     return out
 
 
-def accept(cands: list[dict]) -> list[dict]:
-    """Image-level gate: keep candidates confirmed by the title, plus unconfirmed ones only when the image reads
-    cleanly (word confidence >= 85) and yields a plausible lineup size (<= 8)."""
-    conf_ok = [c for c in cands if c["in_title"] or c["conf"] >= 85]
+def _garbled_title(name: str, title: str | None) -> bool:
+    """An unconfirmed candidate that closely resembles part of the title is a mis-read of the title, not a new act."""
+    if not title:
+        return False
+    from rapidfuzz import fuzz
+    return fuzz.partial_ratio(_fold(name), _fold(title)) >= 80
+
+
+def accept(cands: list[dict], title: str | None = None) -> list[dict]:
+    """Image-level gate: keep candidates confirmed by the title, plus unconfirmed ones only when the line reads
+    cleanly (word confidence >= 85), is not made only of ordinary English words ("Dinner Buffet", "Attire"), and the
+    image yields a plausible lineup size (<= 8)."""
+    conf_ok = [c for c in cands if c["in_title"] or (c["conf"] >= 85 and not c.get("all_dictionary_words")
+                                                     and not _garbled_title(c["name"], title))]
     return conf_ok if len(conf_ok) <= 8 else [c for c in conf_ok if c["in_title"]]
 
 
@@ -203,7 +240,7 @@ def enrich(ctx, items: list[dict]) -> dict:
             rows.append(rec)
             continue
         raw_c = candidates(kept, it.get("title"), it.get("venue"))
-        cands = accept(raw_c)
+        cands = accept(raw_c, it.get("title"))
         times = [{"label": m.group(1).lower(), "time": m.group(2)} for m in TIME_RX.finditer(full)][:4]
         price = PRICE_RX.search(full)
         age = AGE_RX.search(full)
@@ -256,3 +293,32 @@ def backfill(source: str, ctx) -> dict:
             items.append({"event_obs_id": r.event_obs_id, "image_url": url, "title": r.title,
                           "venue": None if pd.isna(vname.get(r.event_obs_id)) else vname.get(r.event_obs_id)})
     return enrich(ctx, items)
+
+
+def regate(source: str) -> dict:
+    """Re-apply the candidate gate to stored OCR candidates (image_extract) and rewrite the source's image performer
+    rows, without refetching or re-OCRing any image. Use after changing `accept` / the dictionary rule."""
+    p = schema.OBS / "image_extract" / f"{source}.parquet"
+    if not p.exists():
+        return {"source": source, "rows": 0}
+    x = pd.read_parquet(p)
+    ev = pd.concat([pd.read_parquet(f) for f in (schema.OBS / "events").glob(f"{source}*.parquet")], ignore_index=True)
+    titles = dict(zip(ev["event_obs_id"], ev["title"]))
+    rows = []
+    for r in x[x["performers"].notna()].itertuples(index=False):
+        cands = json.loads(r.performers)
+        for c in cands:  # older rows lack the newer flags
+            words_l = [re.sub(r"[^a-z]", "", w.lower()) for w in c["name"].split()]
+            c["all_dictionary_words"] = bool(_dictionary()) and all(w in _dictionary() for w in words_l if w)
+            t = re.sub(r"[^a-z0-9 ]", " ", _fold(titles.get(r.event_obs_id) or ""))
+            c["in_title"] = bool(re.search(r"\b" + re.escape(re.sub(r"[^a-z0-9 ]", " ", _fold(c["name"])).strip()) + r"\b", t))
+        for i, c in enumerate(accept(cands, titles.get(r.event_obs_id)), 1):
+            rows.append({"perf_obs_id": schema.h(r.event_obs_id, "img", i, c["name"]), "event_obs_id": r.event_obs_id,
+                         "source": source, "run_id": r.run_id, "name_raw": c["name"],
+                         "name_basis": "image_ocr_title_confirmed" if c["in_title"] else "image_ocr",
+                         "billing_order": i, "role": "unknown", "role_basis": "image_ocr"})
+    out = schema.OBS / "performers" / f"{source}__img.parquet"
+    if out.exists():
+        out.unlink()
+    schema.write_table("performers", schema.PERF_COLS, "perf_obs_id", rows, source, "img")
+    return {"source": source, "performer_rows": len(rows), "events": len({r["event_obs_id"] for r in rows})}
