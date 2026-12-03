@@ -1,0 +1,37 @@
+name: design
+# One-off map-design data: OpenStreetMap streets, subway routes, stations and entrances
+# around a test point, for design mock-ups (Canvas "Tuned In" / Dusk). Output: data/design/*.json
+# Trigger: Actions tab -> Run workflow, or push a change to triggers/design.txt.
+# First line of triggers/design.txt = "<name> <south>,<west>,<north>,<east>".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["triggers/design.txt"]
+permissions:
+  contents: write
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Fetch from Overpass
+        run: |
+          read NAME BBOX < <(head -n1 triggers/design.txt)
+          mkdir -p data/design
+          UA="musicmap-design/1.0 (+https://github.com/WaverlyLangston/Music-Map)"
+          q() { curl -sS -A "$UA" --retry 4 --retry-delay 20 --max-time 300 \
+                  --data-urlencode "data=$1" https://overpass-api.de/api/interpreter -o "$2"; sleep 5; }
+          q "[out:json][timeout:180];way[\"highway\"~\"^(primary|secondary|tertiary|residential|unclassified|living_street|pedestrian|trunk|primary_link|secondary_link|tertiary_link)$\"]($BBOX);out tags geom;" "data/design/${NAME}_streets.json"
+          q "[out:json][timeout:180];relation[\"route\"=\"subway\"]($BBOX);out tags geom;" "data/design/${NAME}_subway_routes.json"
+          q "[out:json][timeout:180];(node[\"railway\"=\"station\"][\"station\"=\"subway\"]($BBOX);node[\"public_transport\"=\"station\"][\"subway\"=\"yes\"]($BBOX);node[\"railway\"=\"subway_entrance\"]($BBOX););out tags;" "data/design/${NAME}_stations.json"
+          ls -la data/design
+          for f in data/design/${NAME}_*.json; do python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1], len(d.get('elements',[])))" "$f"; done
+      - name: Commit
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A data/design
+          git diff --cached --quiet || git commit -qm "design: OSM streets + subway for $(head -n1 triggers/design.txt | cut -d' ' -f1) (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
