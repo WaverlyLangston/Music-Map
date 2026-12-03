@@ -1,0 +1,45 @@
+{
+ "source": "clubfreetime",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts",
+ "found_how": "web search",
+ "method": "jsonld (free-event category pages)",
+ "robots": {
+  "www.clubfreetime.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 15,
+ "notes": "",
+ "stats": {
+  "requests": 8,
+  "seen": 246,
+  "kept": 1,
+  "scope_keep": 1,
+  "dup_in_run": 205,
+  "dropped_scope": 5,
+  "dropped_scope_generic_dj_without_live_music": 4,
+  "dropped_scope_exclusion_signals_without_live_music": 1,
+  "dropped_date_outside_window": 35
+ },
+ "fetch": {
+  "fetched": 8,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:03+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "done",
+   "runtime_s": 15,
+   "finished_at": "2026-12-03T02:27:03+00:00",
+   "kept": 1
+  }
+ ]
+}
