@@ -109,7 +109,7 @@ def main(argv):
                 tok = os.environ.get("PRIVATE_DATA_TOKEN")
                 if tok:
                     r = subprocess.run(["git", "ls-remote", f"https://x-access-token:{tok}@github.com/WaverlyLangston/Music-Map-private.git"],
-                                       capture_output=True, text=True, timeout=60)
+                                       capture_output=True, text=True, timeout=60, cwd="/")  # outside the checkout: its GITHUB_TOKEN header would override
                     out["private_repo_reachable"] = r.returncode == 0
                     out["private_repo_has_commits"] = bool(r.stdout.strip())
                     out["private_repo_error"] = r.stderr.replace(tok, "***")[:200] if r.returncode else None
