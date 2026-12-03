@@ -1,0 +1,44 @@
+{
+ "source": "humanitix_events",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "events\\.humanitix\\.com/[^/]+/?$",
+ "found_how": "ticket links captured by other sources and the venue crawl",
+ "method": "jsonld / embedded_json on event pages linked from other sources",
+ "robots": {
+  "events.humanitix.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 49,
+ "notes": "",
+ "stats": {
+  "urls": 25,
+  "requests": 25,
+  "seen": 25,
+  "dropped_date_outside_window": 15,
+  "dropped_location_unknown": 1,
+  "kept": 9,
+  "scope_keep": 2,
+  "scope_borderline": 7
+ },
+ "fetch": {
+  "fetched": 25,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47031342595",
+ "finished_at": "2026-12-03T03:57:10+00:00",
+ "history": [
+  {
+   "run_id": "47031342595",
+   "status": "done",
+   "runtime_s": 49,
+   "finished_at": "2026-12-03T03:57:10+00:00",
+   "kept": 9
+  }
+ ]
+}
