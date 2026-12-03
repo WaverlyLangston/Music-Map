@@ -19,7 +19,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import pandas as pd
 import requests
@@ -79,7 +79,24 @@ def _ld_nodes(soup):
     return out
 
 
-def parse(body: str, base_url: str) -> tuple[dict, list[dict]]:
+NYC_RX = re.compile(r"\b(new york|nyc|brooklyn|manhattan|queens|bronx|staten island|harlem|bushwick|"
+                    r"williamsburg|greenwich village)\b", re.I)
+TOUR_RX = re.compile(r"/(tour|tours|shows|live|events|concerts|dates|calendar|gigs|performances|schedule)(/|$)", re.I)
+
+
+def _fold(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def mentions(vis: str, venues: list[str]) -> dict:
+    fv = " " + _fold(vis) + " "
+    hit = sorted({v for v in venues if v and len(_fold(v)) >= 5 and f" {_fold(v)} " in fv})
+    return {"nyc_words": len(NYC_RX.findall(vis)), "venue_hits": json.dumps(hit)}
+
+
+def parse(body: str, base_url: str, venues: list[str] | None = None) -> tuple[dict, list[dict]]:
     """-> (public facts, private texts). Public facts: names on page, outbound profile links, home base."""
     soup = BeautifulSoup(body, "lxml")
     meta = lambda **kw: (soup.find("meta", attrs=kw) or {}).get("content")  # noqa: E731
@@ -161,13 +178,19 @@ def parse(body: str, base_url: str) -> tuple[dict, list[dict]]:
     if paras:
         texts.append(("page_paragraphs", "\n\n".join(paras)[:6000]))
     vis = soup.get_text(" ", strip=True)
-    facts = {"names": json.dumps(names, ensure_ascii=False), "outbound": json.dumps(out, ensure_ascii=False),
+    tour = None
+    for a in soup.find_all("a", href=True):
+        u = urljoin(base_url, a["href"])
+        if domain(u) == own and TOUR_RX.search(urlsplit(u).path or ""):
+            tour = u.split("#")[0][:300]
+            break
+    facts = {"tour_url": tour, **mentions(vis, venues or []),"names": json.dumps(names, ensure_ascii=False), "outbound": json.dumps(out, ensure_ascii=False),
              "home_base": home, "n_outbound": len(out), "text_len": len(vis),
              "parked": bool(PARKED_RX.search(vis[:5000])) or (len(vis) < 200 and not out)}
     return facts, [(f, scrub(t)) for f, t in texts]
 
 
-def fetch_one(sess, url: str) -> tuple[dict, list]:
+def fetch_one(sess, url: str, venues=None) -> tuple[dict, list]:
     rec = {"url": url, "fetched_at": datetime.now(timezone.utc).isoformat()}
     try:
         r = sess.get(url, timeout=30, allow_redirects=True)
@@ -189,7 +212,7 @@ def fetch_one(sess, url: str) -> tuple[dict, list]:
     if not body:
         return rec, []
     try:
-        facts, texts = parse(body, r.url)
+        facts, texts = parse(body, r.url, venues)
         rec.update(facts)
     except Exception as e:  # noqa: BLE001
         rec["parse_error"] = str(e)[:200]
@@ -224,8 +247,18 @@ class Fetcher:
             wait = self.last.get(d, 0) + 2.0 - time.time()
             if wait > 0:
                 time.sleep(wait)
-            rec, texts = fetch_one(self.sess, t["url"])
+            venues = [v for v in str(t.get("venues") or "").split("|") if v]
+            rec, texts = fetch_one(self.sess, t["url"], venues)
             self.last[d] = time.time()
+            # performer websites: one extra page (tour / shows) on the same host, for venue and NYC mentions
+            if t.get("kind") == "anchor" and t.get("link_type") == "website" and rec.get("tour_url") \
+                    and time.time() < self.deadline:
+                time.sleep(2.0)
+                r2, _ = fetch_one(self.sess, rec["tour_url"], venues)
+                self.last[d] = time.time()
+                rec["tour_status"] = r2.get("status")
+                rec["tour_nyc_words"] = r2.get("nyc_words")
+                rec["tour_venue_hits"] = r2.get("venue_hits")
             if rec.get("outcome") == "blocked" or rec.get("login_wall"):
                 self.blocked[d] += 1
             rec.pop("url", None)
@@ -288,7 +321,7 @@ def fetch():
                 per_key[k] += 1
             h2.append({"url": url_for(o["link_type"], o["url_norm"], o["url"]), "url_norm": o["url_norm"],
                        "link_type": o["link_type"], "kind": "hop2", "performer_keys": r["performer_keys"],
-                       "hop": 2, "found_on": r["url_norm"]})
+                       "hop": 2, "found_on": r["url_norm"], "venues": r.get("venues")})
     if h2:
         r2, p2 = F.run(pd.DataFrame(h2), "hop2")
         rows += r2
@@ -403,12 +436,6 @@ def mb():
 
 
 # ------------------------------------------------------------------ bio features --
-def _fold(s: str) -> str:
-    import unicodedata
-    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
-
-
 def bioscore():
     """Features of every stored bio text (collected listing bios + fetched page texts). Text stays private."""
     priv = Path(os.environ.get("PRIV_DIR", "priv"))

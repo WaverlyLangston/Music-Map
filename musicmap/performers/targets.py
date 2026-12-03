@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from .common import DEDUPE, FAMILY, OUT, WORK, displayable_performers, obs_links, perf_obs
+from .common import DEDUPE, DISPLAY, FAMILY, OUT, WORK, displayable_performers, obs_links, perf_obs
 
 PLATFORM_PAGE_TYPES = {"dice": "dice_artist", "songkick": "songkick_artist", "jambase": "jambase_band"}
 
@@ -65,6 +65,13 @@ def build():
     T = pd.DataFrame(t)
     T = (T.groupby(["url_norm", "link_type", "kind"], as_index=False)
          .agg(url=("url", "first"), performer_keys=("performer_key", lambda s: sorted(set(s)))))
+    # venue names of every event each performer key plays (for venue / NYC mentions on fetched pages)
+    import duckdb
+    ev = duckdb.connect().execute(f"""
+        select v.value_norm performer_key, e.venue_name from '{DEDUPE}/event_values_performers.parquet' v
+        join '{DISPLAY}/event_display.parquet' e using(event_id) where e.venue_name is not null""").df()
+    vk = ev.groupby("performer_key").venue_name.apply(lambda s: sorted(set(s))).to_dict()
+    T["venues"] = T.performer_keys.apply(lambda ks: "|".join(sorted({v for k in ks for v in vk.get(k, [])}))[:2000])
     T["performer_keys"] = T.performer_keys.apply(lambda x: ",".join(x))
     OUT.mkdir(parents=True, exist_ok=True)
     T.to_parquet(OUT / "fetch_targets.parquet", index=False)
