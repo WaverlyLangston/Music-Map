@@ -242,7 +242,7 @@ def build():
     for r in G.itertuples():
         okn[r.performer_key] = {fold(c["name_on_page"]) for c in r.checks if c["name_on_page"]}
     same_name = [fold(n) in okn.get(k, set()) for k, n in zip(ev.performer_key, ev.name_raw)]
-    conf = ev[ev.basis.isin(["anchor_link", "platform_id", "supporting_id", "seller_lineup"]) & same_name] \
+    conf = ev[ev.basis.isin(["anchor_link", "platform_id", "supporting_id", "seller_lineup"]).values & pd.Series(same_name, dtype=bool).values] \
         .groupby("performer_key").size()
     G["n_confirmed_events"] = G.performer_key.map(conf).fillna(0).astype(int)
     G.loc[G.n_confirmed_events == 0, "failed_checks"] = G.loc[G.n_confirmed_events == 0, "failed_checks"].apply(

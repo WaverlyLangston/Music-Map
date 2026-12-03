@@ -354,8 +354,13 @@ class MB:
             r = self.s.get("https://musicbrainz.org/ws/2/" + path, params={**params, "fmt": "json"}, timeout=30)
         except requests.RequestException:
             return -1, None
-        if r.status_code == 503:
-            time.sleep(5)
+        if r.status_code == 503:   # rate limited: back off, retry once
+            time.sleep(6)
+            self.t = time.time()
+            try:
+                r = self.s.get("https://musicbrainz.org/ws/2/" + path, params={**params, "fmt": "json"}, timeout=30)
+            except requests.RequestException:
+                return -1, None
         try:
             return r.status_code, r.json() if r.status_code == 200 else None
         except ValueError:
@@ -490,6 +495,28 @@ def bioscore():
     print("bio features", len(feats), flush=True)
 
 
+def mbretry():
+    """name searches that failed (rate limits) in the first pass; appended to fetch/mb.parquet."""
+    prev = pd.read_parquet(FETCH / "mb.parquet")
+    names = pd.read_parquet(OUT / "mb_names.parquet")
+    ok = set(prev[(prev["query"] == "name") & prev["found"]].key)
+    todo = [n for n in names.name if n not in ok]
+    m = MB()
+    rows = []
+    print("mb retry names", len(todo), flush=True)
+    for n in todo:
+        q = 'artist:"' + n.replace('"', "") + '"'
+        st, js = m.get("artist", {"query": q, "limit": 25})
+        hits = [{"mbid": a["id"], "name": a.get("name"), "score": a.get("score"), "type": a.get("type"),
+                 "area": (a.get("area") or {}).get("name"), "disambiguation": a.get("disambiguation")}
+                for a in (js or {}).get("artists", [])]
+        rows.append({"query": "name", "key": n, "found": st == 200, "artists": json.dumps(hits), "status": st})
+    new = pd.DataFrame(rows)
+    out = pd.concat([prev[~((prev["query"] == "name") & prev.key.isin(set(new[new.found].key)))], new])
+    out.to_parquet(FETCH / "mb.parquet", index=False)
+    print("retry found", int(new.found.sum()), "of", len(new), Counter(new.status).most_common(), flush=True)
+
+
 if __name__ == "__main__":
     for job in sys.argv[1:]:
-        {"fetch": fetch, "mb": mb, "bioscore": bioscore}[job]()
+        {"fetch": fetch, "mb": mb, "bioscore": bioscore, "mbretry": mbretry}[job]()
