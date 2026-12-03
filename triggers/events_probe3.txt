@@ -1,0 +1,24 @@
+donyc_detail https://donyc.com/events/2026/12/5/bonobo-tickets
+donyc_day_struct https://donyc.com/events/music/2026/12/6 STRUCT /events/2026/12/
+omr_shows_struct https://www.ohmyrockness.com/shows STRUCT /bands/
+omr_venue_struct https://www.ohmyrockness.com/venues/union-pool STRUCT /bands/
+songkick_metro_dec https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F01%2F2026&filters%5BmaxDate%5D=12%2F31%2F2026
+songkick_concert https://www.songkick.com/concerts/43237956-aura-at-babys-all-right
+jambase_struct https://www.jambase.com/concerts/us/new-york STRUCT page
+jambase_p2 https://www.jambase.com/concerts/us/new-york?page=2
+nycnoise_struct https://nyc-noise.com/2026-12 STRUCT dice\.fm/event
+hothouse_struct https://www.hothousejazz.com/calendar STRUCT .
+bushwick_struct https://bushwickdaily.com/events/ STRUCT /events/
+bklynpaper_tribe https://events.brooklynpaper.com/wp-json/tribe/events/v1/events?per_page=3&start_date=2026-12-05
+amny_tribe https://events.amny.com/wp-json/tribe/events/v1/events?per_page=3&start_date=2026-12-05&categories=music
+clubfreetime_struct https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts STRUCT /event/
+clubfreetime_event https://www.clubfreetime.com/new-york-city-nyc/free-classical-music/2026-12-05/event/771733
+dice_browse_shape https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig
+eventbrite_org_shape https://www.eventbrite.com/o/casa-events-nyc-35557894033
+ra_gql_full https://ra.co/graphql POST {"operationName":"GET_EVENT_LISTINGS","variables":{"filters":{"areas":{"eq":8},"listingDate":{"gte":"2026-12-05","lte":"2026-12-05"}},"pageSize":2,"page":1},"query":"query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int, $page: Int) { eventListings(filters: $filters, pageSize: $pageSize, page: $page) { data { id listingDate event { id title date startTime endTime contentUrl content cost minimumAge isTicketed isFestival attending lineup genres { id name } images { filename } venue { id name address contentUrl area { id name } location { latitude longitude } } promoters { id name contentUrl } artists { id name contentUrl } pick { blurb } } } totalResults } }"}
+fever_shape https://feverup.com/en/new-york/candlelight
+allevents_shape https://allevents.in/new%20york/music
+posh_event https://posh.vip/e/service-dept-nyc-x-motel-no-tell
+partiful_event https://partiful.com/e/pPNvPUi3z6jNIaZ3jE9O
+withfriends_struct https://withfriends.co/discover STRUCT withfriends\.co/
+nycjr_struct https://nycjazzrecord.com/ STRUCT \.pdf

@@ -76,6 +76,10 @@ def summarize(url: str, p) -> dict:
                             "has_offers": bool(n.get("offers")), "has_description": bool(n.get("description")),
                             "keys": sorted(n.keys())[:30]})
     out["jsonld_types"] = dict(types)
+    first = next((n for d0 in _iter_jsonld(soup) for n in _flatten(d0) if isinstance(n, dict) and
+                  set(n.get("@type") if isinstance(n.get("@type"), list) else [n.get("@type")]) & {"Event", "MusicEvent", "Festival"}), None)
+    if first:
+        out["jsonld_first_shape"] = shape(first, maxd=4)
     out["jsonld_events"] = len(evs)
     out["jsonld_sample"] = evs[:3]
     nd = next_data(body)
@@ -83,7 +87,8 @@ def summarize(url: str, p) -> dict:
         pp = (nd.get("props") or {}).get("pageProps") or {}
         out["next_data"] = {"page": nd.get("page"), "pageProps_keys": list(pp.keys())[:30], "buildId": nd.get("buildId"),
                             "eventish_dicts": sum(1 for d in walk_dicts(pp) if (d.get("name") or d.get("title")) and
-                                                  (d.get("date") or d.get("startTime") or d.get("dates") or d.get("start_date") or d.get("startDate")))}
+                                                  (d.get("date") or d.get("startTime") or d.get("dates") or d.get("start_date") or d.get("startDate"))),
+                            "shape": shape(pp, maxd=6)}
     out["markers"] = [m for m in STATE_MARKERS if m in body]
     out["script_hosts"] = sorted({urlsplit(s["src"]).netloc for s in soup.find_all("script", src=True) if s["src"].startswith("http")})[:25]
     out["feeds"] = [urljoin(p.url, l["href"]) for l in soup.find_all("link", href=True)
@@ -99,6 +104,47 @@ def summarize(url: str, p) -> dict:
     return out
 
 
+def _skel(el, depth=0, maxd=7, budget=[0]):
+    """Tag/class tree of an element with short (<=40 char) text samples: structure for writing parsers."""
+    from bs4 import NavigableString, Tag
+    if budget[0] > 160 or depth > maxd:
+        return None
+    if isinstance(el, NavigableString):
+        t = str(el).strip()
+        return ("'" + t[:40] + "'") if t else None
+    if not isinstance(el, Tag) or el.name in ("script", "style", "svg", "noscript"):
+        return None
+    budget[0] += 1
+    attrs = []
+    for a in ("class", "id", "href", "data-date", "datetime", "itemprop", "data-id", "data-event-id"):
+        v = el.get(a)
+        if v:
+            v = " ".join(v) if isinstance(v, list) else v
+            attrs.append(f"{a}={v[:70]}")
+    kids = [k for k in (_skel(c, depth + 1, maxd, budget) for c in el.children) if k]
+    head = el.name + ("[" + " ".join(attrs) + "]" if attrs else "")
+    return {head: kids} if kids else head
+
+
+def skeleton(html: str, href_rx: str, n=2) -> list:
+    soup = BeautifulSoup(html, "lxml")
+    rx = re.compile(href_rx)
+    out, seen = [], set()
+    for a in soup.find_all("a", href=rx):
+        card = a
+        for _ in range(6):  # climb to an ancestor with some structure
+            if card.parent is None or len(card.get_text(" ", strip=True)) > 60:
+                break
+            card = card.parent
+        if id(card) in seen:
+            continue
+        seen.add(id(card))
+        out.append(_skel(card, budget=[0]))
+        if len(out) >= n:
+            break
+    return out
+
+
 def run(lines: list[str]) -> dict:
     res = {}
     ctx = EvCtx(source="probe", source_type="listing")  # one fetcher: the 2 s/host interval holds across lines
@@ -108,13 +154,19 @@ def run(lines: list[str]) -> dict:
             continue
         parts = ln.split(None, 3)
         name, url = parts[0], parts[1]
+        s = {}
         try:
-            if len(parts) >= 3 and parts[2] == "POST":
+            if len(parts) >= 3 and parts[2] == "STRUCT":
+                p = ctx.get(url, raise_blocked=False, persist=False)
+                s = summarize(url, p)
+                s["skeleton"] = skeleton(p.body or "", parts[3] if len(parts) > 3 else r"/event")
+            elif len(parts) >= 3 and parts[2] == "POST":
                 p = ctx.post(url, json.loads(parts[3]) if len(parts) > 3 else {}, raise_blocked=False,
                              headers={"Content-Type": "application/json"})
             else:
                 p = ctx.get(url, raise_blocked=False, persist=False)
-            s = summarize(url, p)
+            if "skeleton" not in s:
+                s = summarize(url, p)
         except Exception as e:  # noqa: BLE001
             s = {"url": url, "error": f"{type(e).__name__}: {e}"[:300]}
         s["robots"] = ctx.robots.get(urlsplit(url).netloc)
