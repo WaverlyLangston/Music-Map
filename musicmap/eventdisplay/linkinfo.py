@@ -70,6 +70,32 @@ def ld_list(row) -> list[dict]:
         return []
 
 
+def local_dt(v):
+    """JSON-LD date/time -> (YYYY-MM-DD, HH:MM) in New York time; offsets and Z converted, naive kept."""
+    if not isinstance(v, str) or len(v) < 10:
+        return None, None
+    from dateutil import parser as dp
+    from dateutil import tz
+    try:
+        d = dp.isoparse(v) if "T" in v or len(v) == 10 else dp.parse(v)
+    except (ValueError, OverflowError):
+        return v[:10], None
+    if d.tzinfo is not None:
+        d = d.astimezone(tz.gettz("America/New_York"))
+    has_time = "T" in v or ":" in v
+    return d.strftime("%Y-%m-%d"), (d.strftime("%H:%M") if has_time else None)
+
+
+def night_of(v) -> str | None:
+    """Calendar night of a JSON-LD start: local date, after-midnight starts (before 6 am) belong to the evening before."""
+    d, t = local_dt(v)
+    if d and t and t < "06:00":
+        from datetime import date, timedelta
+        y, m, dd = map(int, d.split("-"))
+        return (date(y, m, dd) - timedelta(days=1)).isoformat()
+    return d
+
+
 def match_ld(evs: list[dict], date: str | None, names: list[str], perfs: list[str]) -> tuple[dict | None, str]:
     """Pick the JSON-LD Event on the page that is this event. Returns (node, verdict) with verdict in
     same / same_name_other_date / other_event / no_ld / ambiguous."""
@@ -82,12 +108,14 @@ def match_ld(evs: list[dict], date: str | None, names: list[str], perfs: list[st
         pl = [p for p in (n.get("performers") or []) if p]
         s_perf = max([similar(a, b) for a in pl for b in perfs] + [0]) if pl and perfs else 0
         s = max(s_name, s_perf)
-        d = (n.get("startDate") or "")[:10]
-        if date and d == date:
+        d = night_of(n.get("startDate"))
+        if date and (d == date or local_dt(n.get("startDate"))[0] == date):
             s += 0.5
         if s > bs:
             best, bs = n, s
-    d = (best.get("startDate") or "")[:10]
+    d = night_of(best.get("startDate"))
+    if date and local_dt(best.get("startDate"))[0] == date:
+        d = date
     nm_ok = bs - (0.5 if (date and d == date) else 0) >= 0.6
     if date and d == date and nm_ok:
         return best, "same"

@@ -70,6 +70,43 @@ def show_fit(path, i0, i1):
             print(f"    {x.source}: {x.title} | {meta} | dj={x.dj_evidence} excl={x.exclusion_signals}{ex}"[:420])
 
 
+
+
+
+HARD = {"name": 75, "performers": 50, "start": 40, "venue_name": 30, "ticket_url": 30, "price": 25,
+        "age_policy": 15, "status": 15, "doors": 10, "info_url": 10}
+
+
+def hard_sample():
+    fd = pd.read_parquet(OUT / "display_fields.parquet")
+    parts = []
+    for f, n in HARD.items():
+        x = fd[fd.field == f]
+        hard = x[(x.alternatives_n > 0) | x.confidence.between(0.55, 0.95)]
+        parts.append(hard.sample(min(n, len(hard)), random_state=SEED))
+    s = pd.concat(parts).reset_index(drop=True)
+    s[["event_id", "field", "display_value", "confidence", "show"]].to_csv(OUT / "work" / "hard_sample.csv", index=False)
+    print(len(s), s.field.value_counts().to_dict())
+
+
+def show_hard(path, i0, i1):
+    c, ed, fm = ctx()
+    fd = pd.read_parquet(OUT / "display_fields.parquet")
+    s = pd.read_csv(path).iloc[int(i0):int(i1)]
+    for k, r in enumerate(s.itertuples(), int(i0)):
+        row = fd[(fd.event_id == r.event_id) & (fd.field == r.field)].iloc[0]
+        col = {"name": "title", "start": "start_local", "doors": "doors_local", "venue_name": "v.name_raw",
+               "price": "coalesce(price_text, price_min::varchar||'-'||price_max::varchar)",
+               "age_policy": "o.age_policy", "status": "status_raw", "ticket_url": "ticket_url",
+               "info_url": "source_url", "performers": "title"}[r.field]
+        raw = c.execute(f"""select o.source, {col} from lk l join o using(event_obs_id) left join ov v using(event_obs_id)
+                            where l.event_id=?""", [r.event_id]).fetchall()
+        raw = "; ".join(f"{a}={str(b)[:70]}" for a, b in raw[:5])
+        print(f"[{k}] {r.field} conf={row.confidence:.2f} show={row.show} -> {str(row.display_value)[:90]!r} "
+              f"alts={row.alternatives[:120]} | {row.reason[:90]} || {raw[:330]}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"fit_sample": lambda: fit_sample(), "show_fit": lambda: show_fit(*a[1:4])}[a[0]]()
+    {"fit_sample": lambda: fit_sample(), "show_fit": lambda: show_fit(*a[1:4]), "hard_sample": hard_sample,
+     "show_hard": lambda: show_hard(*a[1:4])}[a[0]]()

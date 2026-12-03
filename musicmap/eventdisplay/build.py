@@ -104,11 +104,15 @@ def checks_by_canon():
 def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, str]]):
     """g = member observations of one event. Returns record dict."""
     variants = defaultdict(lambda: {"srcs": set(), "obs": [], "spell": Counter()})
+    others = " ".join(key(t) for t in g.loc[g["source"] != "songkick", "title"].dropna())
     for r in g.itertuples():
         ct = clean_title(r.title, venues)
         if not ct:
             continue
         k = key(ct)
+        # Songkick titles are "Headliner @ Venue"; a headliner no other source mentions is noise (Mezzrow rows)
+        if r.source == "songkick" and others and k not in others:
+            continue
         v = variants[k]
         v["srcs"].add(r.source)
         v["obs"].append(r.obs_id)
@@ -127,7 +131,9 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
     groups: list[list[str]] = []
     for k in keys:
         for grp in groups:
-            if similar(k, grp[0]) >= 0.95 and abs(len(k) - len(grp[0])) <= max(4, 0.15 * len(grp[0])):
+            short, long_ = sorted((k, grp[0]), key=len)
+            if (similar(k, grp[0]) >= 0.95 and abs(len(k) - len(grp[0])) <= max(4, 0.15 * len(grp[0]))) or \
+                    (len(short) >= 6 and long_.startswith(short)):
                 grp.append(k)
                 break
         else:
@@ -146,7 +152,14 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
             # prefer well-cased spellings from trusted sources
             q = trust(src) + (0.3 if sp != sp.upper() else 0) + 0.05 * n
             spells[sp] = max(spells[sp], q)
-    disp = max(spells, key=lambda s: (spells[s], -len(s)))
+    # containment group: the shortest well-supported variant is the headline ("X Quartet" over "X Quartet with ...")
+    kmin = min(grp, key=len)
+    cand = {sp: q for sp, q in spells.items() if key(sp) == kmin} if len(grp) > 1 and not is_generic(
+        max(spells, key=spells.get), venues) else {}
+    if cand and not is_generic(max(cand, key=cand.get), venues):
+        disp = max(cand, key=lambda s: (cand[s], -len(s)))
+    else:
+        disp = max(spells, key=lambda s: (spells[s], -len(s)))
     conf = conf_from(top, rival)
     reason = f"{len(srcs)} source(s) agree" + (f"; rival title support {rival:.2f}" if rival else "")
     if is_generic(disp, venues):
@@ -185,7 +198,13 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
                                                "ocr_only": True, "roles": Counter(), "order": [], "linked_src": set()})
         d["srcs"].add(r.source)
         d["obs"].add(r.obs_id)
-        well = r.name_raw if r.name_raw != r.name_raw.upper() or len(r.name_raw) <= 5 else fix_case(r.name_raw)
+        nm0 = re.sub(r"\s\((\d+|us|uk|de|fr|it|nl|es|jp|ca|au|br|mx|gr|sl|nyc|tx|la)\)$", "", r.name_raw.strip(), flags=re.I)
+        nm0 = re.sub(r"\s*\((w/|with)[^)]*$", "", nm0).strip(" (")
+        if nm0.count("(") != nm0.count(")"):
+            nm0 = nm0.replace("(", "").replace(")", "").strip()
+        if not valid_perf(nm0, venues) or nm0.startswith("["):
+            continue
+        well = nm0 if nm0 != nm0.upper() or len(nm0) <= 5 else fix_case(nm0)
         d["names"][well] += 1 + (1 if isinstance(r.purl, str) else 0)
         if r.link_basis == "link" or isinstance(r.purl, str):
             d["link"] = True
@@ -200,6 +219,8 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
     out = []
     tkey = key(title or "")
     for pkey, d in keys.items():
+        if not d["names"]:
+            continue
         sup = sum(trust(s) for s in d["srcs"]) + (0.4 if d["link"] else 0)
         conf = 1 - math.exp(-1.6 * sup)
         why = [f"{len(d['srcs'])} source(s)"] + (["performer link"] if d["link"] else [])
@@ -236,6 +257,14 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
     if not out:
         return None
     out.sort(key=lambda x: x["order"])
+    seen, dedup = set(), []
+    for p in out:                       # one display name per spelling
+        k = key(p["name"])
+        if k in seen:
+            continue
+        seen.add(k)
+        dedup.append(p)
+    out = dedup
     shown = [p for p in out if p["conf"] >= thr_each]
     head = out[0]
     conf = head["conf"] if head in shown else head["conf"]
@@ -318,7 +347,10 @@ def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str
         v = node.get(ld_key)
         if not isinstance(v, str):
             continue
-        t = v[11:16] if "T" in v else (v[:5] if re.fullmatch(r"\d{1,2}:\d\d(:\d\d)?", v) else None)
+        if "T" in v:
+            t = LI.local_dt(v)[1]
+        else:
+            t = v[:5] if re.fullmatch(r"\d{1,2}:\d\d(:\d\d)?", v) else None
         if not t or (field == "start" and t == "00:00"):
             continue
         if len(t) == 4:
@@ -326,7 +358,7 @@ def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str
         c = cands[t]
         c["srcs"].add("fetch:" + LI.host_of(u))
         c["obs"].append("fetch:" + u[:120])
-        c["rel"].append(0.995 if tr == "seller" else 0.95)
+        c["rel"].append(0.995 if tr == "seller" else (0.9 if tr == "aggregator" else 0.95))
     if not cands:
         return None
     # AM/PM swaps: a morning time with an evening twin 12 h later -> merge into the evening
@@ -432,6 +464,10 @@ def choose_venue(g, matched):
     disp = max(spell, key=lambda s: (not is_address(s), spell[s], -abs(len(s) - 18)))
     conf = conf_from(top, rival)
     why = f"{len(srcs)} source(s)"
+    if re.match(r"^(tba|tbd|secret|undisclosed|location|private|new york city|nyc|brooklyn|manhattan|queens|online)\b|"
+                r"secret location|location (emailed|tba|revealed|sent)|\(location", disp, re.I):
+        conf *= 0.3
+        why += "; placeholder / secret location"
     if is_address(disp):
         other = [s for (gsup, g2) in sc[1:] for k in g2 for s in cands[k]["spell"] if not is_address(s)]
         if other:
@@ -489,7 +525,7 @@ def choose_price(g, matched, ticket_host: str | None):
         mn, mx = r.price_min, r.price_max
         fr = bool(r.free) if pd.notna(r.free) else None
         if r.source == "resident_advisor" and isinstance(r.price_text, str) and r.price_text.strip() == "0":
-            cands.append((r.source, 0.0, 0.0, True, 0.5, r.obs_id, None, None))
+            cands.append(("ra_zero", 0.0, 0.0, True, 0.5, r.obs_id, None, None))   # RA "0" may mean unset
             continue
         if pt:
             mn = pt.get("min", mn) if pd.isna(mn) else mn
@@ -629,9 +665,11 @@ def choose_status(g, matched, dfeat):
         if verdict != "same" or not node:
             continue
         sts = norm_status(node.get("eventStatus")) + norm_status(node.get("availability"))
+        if tr != "seller":
+            sts = [x for x in sts if x != "low tickets"]
         if sts:
             for s in sts:
-                add(s, "fetch:" + LI.host_of(u), "fetch:" + u[:120], 1.1 if tr == "seller" else 0.8,
+                add(s, "fetch:" + LI.host_of(u), "fetch:" + u[:120], 1.1 if tr == "seller" else 0.6,
                     (rr.get("fetched_at") or "")[:10])
         elif tr == "seller" and (node.get("eventStatus") or node.get("availability")):
             normal_fresh = True
@@ -692,8 +730,10 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool):
         node = matched_by_canon.get(k, (None, None))[0]
         alive = {"live": 1.0, "redirected": 0.95, "blocked": 0.8, "skipped_host_blocked": 0.8, "unchecked": 0.75,
                  "error": 0.5, "dead": 0.0}.get(outcome, 0.5)
-        same = {"same": 1.0, "ambiguous": 0.75, "no_ld": 0.8, "unchecked": 0.8, "same_name_other_date": 0.15,
+        same = {"same": 1.0, "ambiguous": 0.75, "no_ld": 0.9, "unchecked": 0.8, "same_name_other_date": 0.15,
                 "other_event": 0.0}.get(verdict, 0.7)
+        if outcome in ("blocked", "skipped_host_blocked"):
+            same = 0.95   # a block says nothing about whether the page is this event
         path = LI.path_of((r or {}).get("final_url") or u)
         generic = bool(LI.GENERIC_PATH.match(path)) and tr != "seller"
         addon = bool(LI.ADDON_RX.search(path))
@@ -777,6 +817,13 @@ def main():
         rec["start"] = choose_clock(g, matched, "start_local", "startDate", date0, "start") if len(g) else None
         rec["doors"] = choose_clock(g, matched, "doors_local", "doorTime", date0, "doors") if len(g) else None
         rec["end"] = choose_clock(g, matched, "end_local", "endDate", date0, "end") if len(g) else None
+        if rec["doors"]:
+            d_ = hhmm_min(rec["doors"]["value"][-5:])
+            s_ = hhmm_min(rec["start"]["value"][-5:]) if rec["start"] else None
+            bad = (s_ is not None and not (0 <= (s_ - d_) % 1440 <= 240)) or (s_ is None and 11 * 60 <= d_ <= 14 * 60)
+            if bad:
+                rec["doors"]["confidence"] = round(rec["doors"]["confidence"] * 0.2, 3)
+                rec["doors"]["reason"] = (rec["doors"]["reason"] + "; doors implausible vs start (placeholder)")[:200]
         vrec = choose_venue(g, matched) if len(g) else None
         rec["venue_name"] = vrec
         if vrec and vrec.get("room"):

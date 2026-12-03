@@ -18,8 +18,7 @@ YEAR_RX = re.compile(r"(?<![\w$])(20[2-3]\d)(?![\w])")
 MONTHS = r"(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)"
 DAYS = r"(mon(day)?|tue(s(day)?)?|wed(nesday)?|thu(r(s(day)?)?)?|fri(day)?|sat(urday)?|sun(day)?)"
 DATE_RX = re.compile(rf"(\b{DAYS}\.?,?\s+)?\b{MONTHS}\.?\s+\d{{1,2}}(st|nd|rd|th)?\b(,?\s*20\d\d)?|"
-                     rf"\b{DAYS}\.?,?\s+\d{{1,2}}/\d{{1,2}}(/\d{{2,4}})?\b|\b\d{{1,2}}/\d{{1,2}}(/\d{{2,4}})?\b|"
-                     rf"\b{DAYS}\b(?=\s*[-|:@]|\s*$)", re.I)
+                     rf"\b{DAYS}\.?,?\s+\d{{1,2}}/\d{{1,2}}(/\d{{2,4}})?\b|\b(12|0?1)/\d{{1,2}}(/\d{{2,4}})?\b", re.I)
 AGE_TAG_RX = re.compile(r"[\(\[]\s*(all ages|18\s?\+|21\s?\+|16\s?\+|aa)\s*[\)\]]|(?<![\w$])(18|21|16)\s?\+(?!\w)|"
                         r"\ball ages\b", re.I)
 TICKETS_RX = re.compile(r"\b(tickets?|tix|buy now|on sale now|rsvp( now| here| required)?|register( now)?|"
