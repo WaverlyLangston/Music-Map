@@ -174,6 +174,10 @@ class EvCtx:
             self._buf[k] = []
         self.ckpt.set("seen_ids", sorted(self._seen))
         self.ckpt.save()
+        if time.time() - getattr(self, "_last_commit", self.t0) > 1200:  # commit partial progress of long jobs
+            from .__main__ import git_commit
+            git_commit(f"events: {self.source} partial ({self.stats.get('kept', 0)} kept, run {schema.RUN_ID})")
+            self._last_commit = time.time()
         return n
 
     def restore_seen(self):
