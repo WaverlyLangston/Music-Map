@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Trigger event-collection jobs via triggers/events.txt, then (optionally) wait and pull.
+# usage: scripts/run_events.sh "job1 job2+step src@0/2 ..."  [--wait]
+set -e
+cd "$(dirname "$0")/.."
+{ echo "$1"; echo "(First line = jobs for the events workflow; '+' joins steps in one job. $(date -u +%FT%TZ))"; } > triggers/events.txt
+git add -A triggers/ && git commit -qm "trigger events: $1" && git pull -q --rebase -X theirs origin main && git push -q
+SHA=$(git rev-parse HEAD); echo "pushed $SHA"
+[ "$2" = "--wait" ] || exit 0
+API=https://api.github.com/repos/WaverlyLangston/Music-Map/actions/runs
+for i in $(seq 1 120); do
+  sleep 30
+  L=$(curl -s "$API?head_sha=$SHA" | python3 -c "import sys,json;rs=[r for r in json.load(sys.stdin).get('workflow_runs',[]) if r['name']=='events'];print(f\"{rs[0]['status']} {rs[0]['conclusion']} {rs[0]['id']}\" if rs else 'queued')")
+  echo "$(date +%T) $L"
+  case "$L" in completed*) break;; esac
+done
+git pull -q --rebase -X theirs origin main

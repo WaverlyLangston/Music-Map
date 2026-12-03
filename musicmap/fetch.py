@@ -58,8 +58,10 @@ def _key(url: str) -> str:
 
 class Fetcher:
     def __init__(self, source: str, min_interval: float | None = None,
-                 raw_dir: Path | None = None, offline: bool | None = None, persist: bool = True):
+                 raw_dir: Path | None = None, offline: bool | None = None, persist: bool = True,
+                 obey_robots: bool = True):
         self.source = source
+        self.obey_robots = obey_robots  # False: robots.txt is still read and recorded, but not enforced
         self.persist = persist  # False: never write raw pages to disk (citywide collection mode)
         self.min_interval = config.DEFAULT_MIN_INTERVAL_S if min_interval is None else min_interval
         self.raw_dir = (raw_dir or config.RAW) / source
@@ -132,7 +134,7 @@ class Fetcher:
             time.sleep(wait)
         self._last[host] = time.time()
 
-    def post_json(self, url: str, payload: dict, max_age_h: float | None = 12) -> Page:
+    def post_json(self, url: str, payload: dict, max_age_h: float | None = 12, headers: dict | None = None) -> Page:
         """Cached JSON POST (public APIs that ticketing widgets call). Cache key = url + body."""
         key_url = url + "#" + json.dumps(payload, sort_keys=True)
         c = self.cached(key_url)
@@ -143,13 +145,13 @@ class Fetcher:
                 return c
         if self.offline:
             return Page(key_url, 0, "", "", False)
-        if not self.allowed(url):
+        if self.obey_robots and not self.allowed(url):
             self.stats["robots_blocked"] += 1
             return Page(key_url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
         self._throttle(url)
         now = datetime.now(timezone.utc).isoformat()
         try:
-            r = self.s.post(url, json=payload, timeout=45)
+            r = self.s.post(url, json=payload, timeout=45, headers=headers or {})
         except requests.RequestException as e:
             self.stats["errors"] += 1
             return Page(key_url, -1, str(e), now, False)
@@ -172,7 +174,7 @@ class Fetcher:
                 return c
         if self.offline:
             return Page(url, 0, "", "", False)
-        if check_robots and not self.allowed(url):
+        if check_robots and self.obey_robots and not self.allowed(url):
             self.stats["robots_blocked"] += 1
             return Page(url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
         self._throttle(url)

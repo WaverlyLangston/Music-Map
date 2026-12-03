@@ -1,0 +1,113 @@
+name: events
+# NYC music event collection (musicmap/events). All fetching runs here; the dev workspace is offline.
+# Trigger: Actions tab -> Run workflow, or push a change to triggers/events.txt.
+# First line = space-separated JOBS run in parallel (matrix). Steps inside one job are joined by '+'; name@i/n shards.
+# Public outputs are committed to main after each step. Full descriptions, bios and contacts (private) go to the
+# private repo WaverlyLangston/Music-Map-private when the PRIVATE_DATA_TOKEN secret exists, else to a 90-day artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Space-separated jobs; steps within a job joined by '+'"
+        required: true
+        default: "list"
+  push:
+    branches: [main]
+    paths: ["triggers/events.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - id: m
+        env:
+          INPUT_JOBS: ${{ github.event.inputs.jobs }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then J="$INPUT_JOBS"; else J="$(head -n1 triggers/events.txt)"; fi
+          echo "Jobs: $J"
+          python3 -c "import json,sys; print('matrix='+json.dumps({'job': sys.argv[1].split()}))" "$J" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      COLLECT_RUN_ID: ${{ github.run_id }}
+      COLLECT_COMMIT: "1"
+      MUSICMAP_RAW: ${{ github.workspace }}/rawcache
+      JOB: ${{ matrix.job }}
+      TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+      SEATGEEK_CLIENT_ID: ${{ secrets.SEATGEEK_CLIENT_ID }}
+      EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
+      BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
+      JAMBASE_KEY: ${{ secrets.JAMBASE_KEY }}
+      SONGKICK_KEY: ${{ secrets.SONGKICK_KEY }}
+      PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt
+      - id: key
+        run: echo "k=$(echo "$JOB" | md5sum | cut -c1-10)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: rawcache
+          key: events-raw-${{ steps.key.outputs.k }}-${{ github.run_id }}
+          restore-keys: events-raw-${{ steps.key.outputs.k }}-
+      - name: Collect
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          export COLLECT_DEADLINE=$(( $(date +%s) + 19500 ))   # ~5.4 h; job cap is 6 h
+          set -o pipefail
+          python -m musicmap.events $(echo "$JOB" | tr '+' ' ') 2>&1 | tee events_job.log
+      - name: Final commit (incl. log tail)
+        if: always()
+        run: |
+          mkdir -p data/events/logs rawcache
+          tail -n 300 events_job.log > "data/events/logs/$(echo "$JOB" | tr '/@:+' '____' | cut -c1-120).log" || true
+          for d in data/events docs/events; do [ -e "$d" ] && git add -A "$d"; done
+          git diff --cached --quiet || git commit -qm "events: final ($JOB, run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
+      - name: Private store (descriptions, bios, contacts)
+        if: always()
+        run: |
+          n=$(find data/events_private -name '*.parquet' 2>/dev/null | wc -l)
+          echo "private files: $n"
+          [ "$n" -gt 0 ] || exit 0
+          if [ -z "$PRIVATE_DATA_TOKEN" ]; then echo "PRIVATE_DATA_TOKEN not set -> artifact only"; exit 0; fi
+          git clone -q --depth 1 "https://x-access-token:${PRIVATE_DATA_TOKEN}@github.com/WaverlyLangston/Music-Map-private.git" priv || { echo "private repo not reachable -> artifact only"; exit 0; }
+          mkdir -p priv/events && cp -r data/events_private/* priv/events/
+          cd priv && git config user.name "musicmap-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A events && (git diff --cached --quiet || git commit -qm "events private: $JOB (run ${{ github.run_id }})")
+          for i in 1 2 3 4 5; do git pull -q --rebase origin HEAD && git push -q origin HEAD && echo pushed && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-${{ steps.key.outputs.k }}
+          path: data/events_private
+          retention-days: 90
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-${{ steps.key.outputs.k }}
+          path: events_job.log
+          retention-days: 14
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: rawcache
+          key: events-raw-${{ steps.key.outputs.k }}-${{ github.run_id }}

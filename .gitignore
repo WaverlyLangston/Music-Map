@@ -16,3 +16,7 @@ data/dedupe/dedupe.duckdb*
 # display work files
 data/display/work/
 data/display/display.duckdb*
+
+# event collection: private store (full descriptions, bios, contacts) and local DB never go in this public repo
+data/events_private/
+data/events/events.duckdb*
