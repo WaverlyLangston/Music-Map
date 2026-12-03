@@ -1094,9 +1094,8 @@ def eventbrite_api(ctx: EvCtx):
             continue
         cont = None
         while True:
-            params = {"status": "live,started,ended", "order_by": "start_asc", "page_size": 50,
-                      "start_date.range_start": "2026-12-01T00:00:00", "start_date.range_end": "2026-12-31T23:59:59",
-                      "expand": "venue,organizer,ticket_availability,music_properties,category,subcategory,format"}
+            params = {"status": "live", "order_by": "start_asc", "page_size": 50,
+                      "expand": "venue,organizer,ticket_availability,category,subcategory,format"}
             if cont:
                 params["continuation"] = cont
             p = ctx.get(f"{API}/organizers/{oid}/events/", params=params, headers=H, max_age_h=12, raise_blocked=False)
@@ -1106,17 +1105,23 @@ def eventbrite_api(ctx: EvCtx):
                 raise Blocked("http_429 rate limit")
             if not p.ok:
                 ctx.bump(f"org_http_{p.status}")
+                if not ctx.stats.get("first_error"):
+                    ctx.stats["first_error"] = 1
+                    ctx.notes.append(f"org {oid} -> {p.status}: {p.body[:300]}")
                 break
             j = p.json()
             for e in j.get("events", []):
-                if e.get("online_event"):
+                if e.get("online_event") or ((e.get("start") or {}).get("local") or "")[:7] != "2026-12":
                     continue
                 v = e.get("venue") or {}
                 a = v.get("address") or {}
                 o = e.get("organizer") or {}
                 ta = e.get("ticket_availability") or {}
-                mp = e.get("music_properties") or {}
                 desc = (e.get("description") or {}).get("text")
+                mp = {}
+                m2 = ctx.get(f"{API}/events/{e['id']}/", params={"expand": "music_properties"}, headers=H, max_age_h=24, raise_blocked=False)
+                if m2.ok:
+                    mp = m2.json().get("music_properties") or {}
                 d2 = ctx.get(f"{API}/events/{e['id']}/description/", headers=H, max_age_h=24, raise_blocked=False)
                 if d2.ok:
                     desc = d2.json().get("description") or desc
