@@ -38,7 +38,25 @@ def nodes(html: str):
 
 
 def events_in(html: str) -> list[dict]:
-    return [n for n in nodes(html) if types(n) & EVENT_TYPES]
+    """Event nodes, with {"@id": ...}-only references (location, performer, organizer) resolved from the same page."""
+    alln = list(nodes(html))
+    idx = {n["@id"]: n for n in alln if isinstance(n.get("@id"), str) and len(n) > 2}
+
+    def res(v):
+        if isinstance(v, dict) and set(v) <= {"@id", "@type"} and v.get("@id") in idx:
+            return idx[v["@id"]]
+        if isinstance(v, list):
+            return [res(x) for x in v]
+        return v
+    out = []
+    for n in alln:
+        if types(n) & EVENT_TYPES:
+            n = dict(n)
+            for k in ("location", "performer", "organizer", "offers"):
+                if k in n:
+                    n[k] = res(n[k])
+            out.append(n)
+    return out
 
 
 def num(v):

@@ -298,13 +298,15 @@ def songkick(ctx: EvCtx):
         method="jsonld (state concert list; NYC kept by address)")
 def jambase(ctx: EvCtx):
     ctx.loc_required = True
-    for u in ("https://www.jambase.com/concerts/us/new-york",):
+    for u in ("https://www.jambase.com/concerts/us/new-york/concerts-in-new-york-city-area",
+              "https://www.jambase.com/concerts/us/new-york"):
         p = ctx.get(u, max_age_h=12)
         for n in ld.events_in(p.body):
             ev, perfs, venue = ld.to_ev(n, u)
             ev["source_event_id"] = ev["source_url"]
+            ev["extras"]["list_page"] = u
             ctx.add(ev, perfs, venue)
-    ctx.notes.append("only the first state page is served (?page=2 -> 404); per-city pages probed")
+    ctx.notes.append("only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each")
 
 
 # ---------------------------------------------------------------- Club Free Time --
