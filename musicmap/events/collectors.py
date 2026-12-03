@@ -261,36 +261,40 @@ def nycnoise(ctx: EvCtx):
 
 # ---------------------------------------------------------------- Songkick metro calendar --
 @source("songkick", "listing", url="https://www.songkick.com/metro-areas/7644-us-new-york-nyc", tier="1",
-        method="jsonld (metro calendar pages, 50 MusicEvents each; NYC kept by address)")
+        method="jsonld (metro calendar filtered to one day at a time, 50 MusicEvents per page; NYC kept by address)")
 def songkick(ctx: EvCtx):
     ctx.loc_required = True
     base = "https://www.songkick.com/metro-areas/7644-us-new-york-nyc"
-    page = int(ctx.ckpt.get("page", 1))
-    while page <= 400 and not ctx.out_of_time():
-        p = ctx.get(f"{base}?page={page}", max_age_h=12, raise_blocked=False)
-        if is_blocked(p):
-            raise Blocked(f"{is_blocked(p)} page {page}")
-        nodes = ld.events_in(p.body) if p.ok else []
-        if not nodes:
-            break
-        last = None
-        for n in nodes:
-            ev, perfs, venue = ld.to_ev(n, p.url)
-            perfs = _ld_perfs_from_sameas(perfs)
-            for q in perfs:
-                m = re.search(r"/artists/(\d+)", q.get("url") or "")
-                q["id"] = m.group(1) if m else q.get("id")
-            m = re.search(r"/(concerts|festivals)/(\d+)", ev["source_url"])
-            ev["source_event_id"] = m.group(2) if m else ev["source_url"]
-            ev["organizer_name"] = None  # Songkick's organizer = headliner; not a promoter
-            venue["website"] = venue.pop("url", None)
-            ctx.add(ev, perfs, venue)
-            last = ev.get("start")
-        page += 1
-        ctx.ckpt.set("page", page)
-        if last and last[:10] > "2026-12-31":
-            break
-    ctx.stats["pages"] = page - 1
+    # the unfiltered calendar thins out (~300 shows for the whole month); a one-day date filter lists every show
+    for d in DEC:
+        key = f"day:{d}"
+        if ctx.ckpt.done(key) or d < TODAY - timedelta(days=1):
+            continue
+        md = f"{d.month:02d}%2F{d.day:02d}%2F{d.year}"
+        for page in range(1, 40):
+            if ctx.out_of_time():
+                return
+            u = f"{base}?filters%5BminDate%5D={md}&filters%5BmaxDate%5D={md}" + (f"&page={page}" if page > 1 else "")
+            p = ctx.get(u, max_age_h=12, raise_blocked=False)
+            if is_blocked(p):
+                raise Blocked(f"{is_blocked(p)} {d} page {page}")
+            nodes = ld.events_in(p.body) if p.ok else []
+            for n in nodes:
+                ev, perfs, venue = ld.to_ev(n, u)
+                perfs = _ld_perfs_from_sameas(perfs)
+                for q in perfs:
+                    m = re.search(r"/artists/(\d+)", q.get("url") or "")
+                    q["id"] = m.group(1) if m else q.get("id")
+                m = re.search(r"/(concerts|festivals)/(\d+)", ev["source_url"])
+                ev["source_event_id"] = m.group(2) if m else ev["source_url"]
+                ev["organizer_name"] = None  # Songkick's organizer = headliner; not a promoter
+                venue["website"] = venue.pop("url", None)
+                ctx.add(ev, perfs, venue)
+            ctx.bump("pages")
+            if len(nodes) < 50:
+                break
+        ctx.ckpt.mark(key)
+        ctx.flush()
 
 
 # ---------------------------------------------------------------- JamBase --
@@ -560,7 +564,7 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
                      "contacts": [{"kind": "phone", "value": v.get("phone"), "label": "venue"}] if v.get("phone") else []}
             names, _ = schema.split_lineup(e.get("title")) if re.search(r"\b(w/|with|feat\.?)\b", e.get("title") or "", re.I) else ([], [])
             ctx.add(ev, [{"name": n, "name_basis": "title_split"} for n in names], venue)
-        if page >= int(j.get("total_pages") or 1):
+        if not j.get("next_rest_url") or not j.get("events"):
             break
         page += 1
     ctx.stats["pages"] = page
