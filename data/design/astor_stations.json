@@ -1,0 +1,4824 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-03T02:26:34Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 401505767,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 402612886,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 402613531,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 402614163,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 402614605,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 494509181,
+  "tags": {
+    "description": "all F,<F> trains",
+    "level": "0",
+    "name": "Second Ave (F,V)",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 494509182,
+  "tags": {
+    "description": "all F,<F> trains",
+    "level": "0",
+    "name": "Second Ave (F,V)",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 544355306,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10016",
+    "addr:state": "NY",
+    "internet_access": "wlan",
+    "level": "-1",
+    "name": "28th Street",
+    "name:ko": "28번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "404",
+    "short_name": "28 St",
+    "start_date": "1904-10-27",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "limited",
+    "wikidata": "Q939753",
+    "wikimedia_commons": "Category:28th Street (IRT Lexington Avenue Line)",
+    "wikipedia": "en:28th Street station (IRT Lexington Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 544355308,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 544355596,
+  "tags": {
+    "gtfs_stop_code": "R20",
+    "level": "-2",
+    "name": "14th Street–Union Square",
+    "name:ko": "14번가-유니언 스퀘어",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "15",
+    "short_name": "14 St–Union Sq",
+    "start_date": "1917-09-04",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2631031",
+    "wikipedia": "en:14th Street–Union Square station"
+  }
+},
+{
+  "type": "node",
+  "id": 544355768,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10001",
+    "addr:state": "NY",
+    "gtfs_stop_code": "R18",
+    "internet_access": "wlan",
+    "level": "-1",
+    "name": "28th Street",
+    "name:ko": "28번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "13",
+    "short_name": "28 St",
+    "start_date": "1918-01-05",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q1924691",
+    "wikimedia_commons": "Category:28th Street (BMT Broadway Line)",
+    "wikipedia": "en:28th Street station (BMT Broadway Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 591995252,
+  "tags": {
+    "gtfs_stop_code": "M20",
+    "level": "-1",
+    "name": "Canal Street",
+    "name:ko": "캐널 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "104",
+    "short_name": "Canal St",
+    "start_date": "1913-08-04",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2431462",
+    "wikipedia": "en:Canal Street station (New York City Subway)"
+  }
+},
+{
+  "type": "node",
+  "id": 591995518,
+  "tags": {
+    "gtfs_stop_code": "D21",
+    "level": "-3",
+    "name": "Broadway–Lafayette Street",
+    "name:ko": "브로드웨이-라페이예트 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "230",
+    "short_name": "B’way–Lafayette St",
+    "start_date": "1936-01-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q3498651",
+    "wikipedia": "en:Broadway–Lafayette Street/Bleecker Street station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928298,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10013",
+    "addr:state": "NY",
+    "addr:street": "Chambers Street",
+    "check_date": "2023-11-02",
+    "description": "The Chambers Street station is an express station on the IRT Broadway–Seventh Avenue Line of the New York City Subway, located at the intersection of Chambers Street and West Broadway in Lower Manhattan.",
+    "level": "-2",
+    "name": "Chambers Street",
+    "name:en": "Chambers Street",
+    "name:ko": "챔버스 스트리트",
+    "name:ru": "Чеймберс-стрит",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "327",
+    "short_name": "Chambers St",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2235087",
+    "wikipedia": "en:Chambers Street station (IRT Broadway–Seventh Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597928301,
+  "tags": {
+    "gtfs_stop_code": "F16",
+    "level": "-4",
+    "name": "East Broadway",
+    "name:ko": "이스트브로드웨이",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "234",
+    "short_name": "East Broadway",
+    "start_date": "1936-01-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2379602",
+    "wikipedia": "en:East Broadway station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928302,
+  "tags": {
+    "level": "-2",
+    "name": "Grand Street",
+    "name:ko": "그랜드 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "231",
+    "short_name": "Grand St",
+    "start_date": "1967-11-26",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2612361",
+    "wikipedia": "en:Grand Street station (IND Sixth Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597928303,
+  "tags": {
+    "level": "-2",
+    "name": "Bowery",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "103",
+    "start_date": "1913-08-04",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2616059",
+    "wikipedia": "en:Bowery station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928309,
+  "tags": {
+    "alt_name": "West Fourth Street–Washington Square",
+    "gtfs_stop_code": "D19",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "-4;-2",
+    "name": "West 4th Street–Washington Square",
+    "name:ko": "웨스트 4번가-워싱턴 스퀘어",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "167",
+    "short_name": "W 4 St–Wash Sq",
+    "start_date": "1932-09-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2343574",
+    "wikipedia": "en:West Fourth Street–Washington Square station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928311,
+  "tags": {
+    "gtfs_stop_code": "F14",
+    "level": "-2",
+    "name": "2nd Avenue",
+    "name:ko": "2번 애비뉴",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "old_name": "2nd Avenue–Lower East Side",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "232",
+    "short_name": "2 Av",
+    "start_date": "1936-01-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2131874",
+    "wikipedia": "en:Second Avenue station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928312,
+  "tags": {
+    "gtfs_stop_code": "M18",
+    "level": "-1",
+    "name": "Essex Street",
+    "name:ko": "에식스 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "102",
+    "short_name": "Essex St",
+    "start_date": "1908-09-16",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2612358",
+    "wikipedia": "en:Delancey Street/Essex Street station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928328,
+  "tags": {
+    "gtfs_stop_code": "R22",
+    "level": "-1",
+    "name": "Prince Street",
+    "name:ko": "프린스 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "17",
+    "short_name": "Prince St",
+    "start_date": "1917-09-04",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2027571",
+    "wikipedia": "en:Prince Street station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928329,
+  "tags": {
+    "gtfs_stop_code": "R21",
+    "level": "-1",
+    "name": "8th Street–New York University",
+    "name:ko": "8번가-뉴욕 대학교",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "16",
+    "short_name": "8 St–NYU",
+    "start_date": "1917-09-04",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2271693",
+    "wikipedia": "en:Eighth Street–New York University station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928334,
+  "tags": {
+    "gtfs_stop_code": "639",
+    "level": "-1",
+    "name": "Canal Street",
+    "name:ko": "캐널 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "payment:OMNY": "yes",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "410",
+    "short_name": "Canal St",
+    "start_date": "1904-10-27",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2431462",
+    "wikipedia": "en:Canal Street station (New York City Subway)"
+  }
+},
+{
+  "type": "node",
+  "id": 597928338,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10010",
+    "addr:state": "NY",
+    "internet_access": "wlan",
+    "level": "-1",
+    "name": "23rd Street-Baruch College",
+    "name:ko": "23번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "405",
+    "short_name": "23 St-Baruch College",
+    "start_date": "1904-10-27",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2033264",
+    "wikimedia_commons": "Category:23rd Street – Baruch College (IRT Lexington Avenue Line)",
+    "wikipedia": "en:23rd Street–Baruch College station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928340,
+  "tags": {
+    "level": "-1",
+    "name": "Astor Place",
+    "name:ko": "애스터플레이스",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "407",
+    "short_name": "Astor Pl",
+    "start_date": "1904-10-27",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2199564",
+    "wikipedia": "en:Astor Place station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928342,
+  "tags": {
+    "level": "-1",
+    "name": "Bleecker Street",
+    "name:ko": "블리커 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "408",
+    "short_name": "Bleecker St",
+    "start_date": "1904-10-27",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2612992",
+    "wikipedia": "en:Bleecker Street station"
+  }
+},
+{
+  "type": "node",
+  "id": 597928343,
+  "tags": {
+    "level": "-1",
+    "name": "Spring Street",
+    "name:es": "Calle Spring",
+    "name:ko": "스프링 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "409",
+    "short_name": "Spring St",
+    "start_date": "1904-10-27",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2130771",
+    "wikipedia": "en:Spring Street station (IRT Lexington Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937470,
+  "tags": {
+    "level": "-2",
+    "name": "1st Avenue",
+    "name:ko": "1번 애비뉴",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "119",
+    "short_name": "1 Av",
+    "start_date": "1924-06-30",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2590604",
+    "wikipedia": "en:First Avenue station (BMT Canarsie Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937473,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "-2",
+    "name": "Canal Street",
+    "name:ko": "캐널 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "169",
+    "short_name": "Canal St",
+    "start_date": "1932-09-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2612622",
+    "wikipedia": "en:Canal Street station (IND Eighth Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937475,
+  "tags": {
+    "internet_access": "wlan",
+    "level": "-2",
+    "name": "14th Street",
+    "name:ko": "14번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "229",
+    "short_name": "14 St",
+    "start_date": "1940-12-15",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2983355",
+    "wikimedia_commons": "Category:14th Street (IND Sixth Avenue Line)",
+    "wikipedia": "en:14th Street/Sixth Avenue station"
+  }
+},
+{
+  "type": "node",
+  "id": 597937476,
+  "tags": {
+    "level": "-1",
+    "name": "3rd Avenue",
+    "name:ko": "3번 애비뉴",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "118",
+    "short_name": "3 Av",
+    "start_date": "1924-06-30",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2181850",
+    "wikipedia": "en:Third Avenue station (BMT Canarsie Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937480,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "-1",
+    "name": "Spring Street",
+    "name:ko": "스프링 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "168",
+    "short_name": "Spring St",
+    "start_date": "1932-09-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2430804",
+    "wikipedia": "en:Spring Street station (IND Eighth Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937481,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10011",
+    "addr:state": "NY",
+    "internet_access": "wlan",
+    "level": "-1",
+    "name": "23rd Street",
+    "name:en": "23rd Street",
+    "name:ko": "23번가",
+    "name:ru": "23-я стрит",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "320",
+    "short_name": "23 St",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2478033",
+    "wikimedia_commons": "Category:23rd Street (IRT Broadway – Seventh Avenue Line)",
+    "wikipedia": "en:23rd Street station (IRT Broadway–Seventh Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937487,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10014",
+    "addr:state": "NY",
+    "addr:street": "West Houston Street",
+    "check_date": "2024-01-13",
+    "description": "The Houston Street station is a local station on the IRT Broadway–Seventh Avenue Line of the New York City Subway. Located at West Houston and Varick Streets in Greenwich Village, Manhattan, it is served by the 1 train at all times.",
+    "level": "-1",
+    "name": "Houston Street",
+    "name:en": "Houston Street",
+    "name:ko": "휴스턴 스트리트",
+    "name:pronunciation": "ˈhaʊstən stɹiːt",
+    "name:ru": "Хаустон-стрит",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "324",
+    "short_name": "Houston St",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2083213",
+    "wikipedia": "en:Houston Street station (IRT Broadway–Seventh Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937489,
+  "tags": {
+    "internet_access": "wlan",
+    "level": "-1",
+    "name": "18th Street",
+    "name:en": "18th Street",
+    "name:ko": "18번가",
+    "name:ru": "18-я стрит",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "321",
+    "short_name": "18 St",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2515468",
+    "wikimedia_commons": "Category:18th Street (IRT Broadway – Seventh Avenue Line)",
+    "wikipedia": "en:18th Street station (IRT Broadway–Seventh Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597937490,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10013",
+    "addr:state": "NY",
+    "check_date": "2023-11-02",
+    "level": "-1",
+    "name": "Franklin Street",
+    "name:en": "Franklin Street",
+    "name:ko": "프랭클린 스트리트",
+    "name:ru": "Франклин-стрит",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "326",
+    "short_name": "Franklin St",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q1912767",
+    "wikipedia": "en:Franklin Street station (IRT Broadway–Seventh Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 597981952,
+  "tags": {
+    "description": "all N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 597981954,
+  "tags": {
+    "description": "all N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 597981960,
+  "tags": {
+    "description": "all N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 597981962,
+  "tags": {
+    "description": "all N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 597981965,
+  "tags": {
+    "description": "all N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 597981975,
+  "tags": {
+    "description": "all N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 597981978,
+  "tags": {
+    "description": "all N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1279312396,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1279312411,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1289044024,
+  "tags": {
+    "check_date:wheelchair": "2025-04-17",
+    "description": "all J,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1289044031,
+  "tags": {
+    "description": "all J,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1289044035,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1289044036,
+  "tags": {
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1289044046,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1289044048,
+  "tags": {
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2013903253,
+  "tags": {
+    "gtfs_stop_code": "L01",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "-2",
+    "name": "14th Street",
+    "name:ko": "14번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "166",
+    "short_name": "14 St",
+    "start_date": "1932-09-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2612959",
+    "wikimedia_commons": "Category:14th Street – 8th Avenue (New York City Subway)",
+    "wikipedia": "en:14th Street/Eighth Avenue station"
+  }
+},
+{
+  "type": "node",
+  "id": 2014092920,
+  "tags": {
+    "gtfs_stop_code": "R24",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "-1",
+    "name": "City Hall",
+    "name:ko": "시티홀",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "20",
+    "start_date": "1918-01-05",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q660492",
+    "wikipedia": "en:City Hall station (BMT Broadway Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 2045635600,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2045635601,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2045635602,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2052618395,
+  "tags": {
+    "level": "-3",
+    "name": "Park Place",
+    "name:ko": "파크플레이스",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "331",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q16237571",
+    "wikipedia": "en:Chambers Street–World Trade Center/Park Place/Cortlandt Street station"
+  }
+},
+{
+  "type": "node",
+  "id": 2151385464,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2151385465,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2151385466,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2155551103,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2279533101,
+  "tags": {
+    "description": "L trains to 8th Avenue",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2358048554,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2377128201,
+  "tags": {
+    "description": "C,E trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2377128202,
+  "tags": {
+    "description": "C,E trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2377128203,
+  "tags": {
+    "description": "C,E trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2377128204,
+  "tags": {
+    "description": "C,E trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2384821805,
+  "tags": {
+    "check_date:wheelchair": "2024-09-12",
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2384821815,
+  "tags": {
+    "check_date:wheelchair": "2024-09-12",
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2428874576,
+  "tags": {
+    "description": "all J,N,Q,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2428874577,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2428874578,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2428874579,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2428874580,
+  "tags": {
+    "access": "yes",
+    "description": "6,<6> trains Downtown",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2477457637,
+  "tags": {
+    "description": "C,E trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2477457639,
+  "tags": {
+    "description": "C,E trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2477457643,
+  "tags": {
+    "description": "C,E trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2477560552,
+  "tags": {
+    "description": "all PATH trains",
+    "level": "0",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q1055811",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2592307125,
+  "tags": {
+    "description": "L trains to Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "eastbound trains to 1 Av and Brooklyn only",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2592307126,
+  "tags": {
+    "description": "L trains to 8th Avenue",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2592307127,
+  "tags": {
+    "description": "L trains to Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "eastbound trains to 1 Av and Brooklyn only",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2592307128,
+  "tags": {
+    "description": "L trains to 8th Avenue",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611290574,
+  "tags": {
+    "description": "L trains to Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611290578,
+  "tags": {
+    "check_date:wheelchair": "2024-07-18",
+    "description": "L trains to Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611290581,
+  "tags": {
+    "description": "L trains to 8th Avenue",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611341941,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611341945,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611341948,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611341951,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611341954,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611341957,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395792,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395793,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395794,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395795,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395796,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395797,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395798,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395799,
+  "tags": {
+    "description": "all L trains; F,<F>,M trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395800,
+  "tags": {
+    "description": "all L trains; F,<F>,M trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395801,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395802,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395803,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395804,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611395805,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445855,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445860,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445865,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445870,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445878,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445883,
+  "tags": {
+    "entrance": "exit",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445891,
+  "tags": {
+    "check_date:wheelchair": "2024-09-12",
+    "entrance": "exit",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445896,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445901,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445906,
+  "tags": {
+    "check_date:wheelchair": "2025-04-18",
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445911,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445918,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445925,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445930,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2611445949,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3421054401,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3421054406,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3507260982,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "source": "survey",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3573482135,
+  "tags": {
+    "description": "all A,B,C,D,E,F,<F> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3573482136,
+  "tags": {
+    "description": "all A,B,C,D,E,F,<F> trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3584398769,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3584399803,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "name": "Broadway & 23rd Street at Northeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3584399804,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "name": "Broadway & 23rd Street at Northeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3584400445,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "name": "Broadway & 23rd Street at Southeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495477,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495478,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495479,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495480,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495481,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495482,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495483,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495484,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3854495485,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3857366828,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10010",
+    "addr:state": "NY",
+    "gtfs_stop_code": "R19",
+    "internet_access": "wlan",
+    "level": "-1",
+    "name": "23rd Street",
+    "name:ko": "23번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "14",
+    "short_name": "23 St",
+    "start_date": "1918-01-05",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2528147",
+    "wikimedia_commons": "Category:23rd Street (BMT Broadway Line)",
+    "wikipedia": "en:23rd Street station (BMT Broadway Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 3927295942,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3927295945,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3927295947,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3927295948,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4388524487,
+  "tags": {
+    "check_date:wheelchair": "2024-07-17",
+    "description": "all F,<F> trains",
+    "level": "0",
+    "name": "1 Avenue & Houston St",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4388524488,
+  "tags": {
+    "check_date:wheelchair": "2024-07-17",
+    "description": "all F,<F> trains",
+    "level": "0",
+    "name": "Allen St & Houston St",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4388530945,
+  "tags": {
+    "check_date:wheelchair": "2025-04-10",
+    "description": "all F,<F>,J,M,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4388530946,
+  "tags": {
+    "description": "all F,<F>,J,M,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4388530947,
+  "tags": {
+    "check_date:wheelchair": "2025-04-22",
+    "description": "all F,<F>,J,M,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4388530948,
+  "tags": {
+    "description": "all F,<F>,J,M,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4561384263,
+  "tags": {
+    "description": "all 4,5,6,<6>,J,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898669,
+  "tags": {
+    "check_date:wheelchair": "2026-07-07",
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898670,
+  "tags": {
+    "check_date:wheelchair": "2026-06-10",
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898671,
+  "tags": {
+    "check_date:wheelchair": "2026-07-07",
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898672,
+  "tags": {
+    "check_date:wheelchair": "2026-06-10",
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898673,
+  "tags": {
+    "check_date:wheelchair": "2026-06-10",
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898674,
+  "tags": {
+    "check_date:wheelchair": "2026-06-10",
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898675,
+  "tags": {
+    "check_date:wheelchair": "2026-06-07",
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4755898676,
+  "tags": {
+    "check_date:wheelchair": "2026-06-07",
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4763882038,
+  "tags": {
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4763882039,
+  "tags": {
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4763882040,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4763882042,
+  "tags": {
+    "description": "Exit Only",
+    "entrance": "exit",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "entrance",
+    "railway": "subway_entrance",
+    "subway": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4769052587,
+  "tags": {
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4769052588,
+  "tags": {
+    "description": "R,W trains Downtown & Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4769052589,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4983147899,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5022642187,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5022964838,
+  "tags": {
+    "check_date:wheelchair": "2025-04-22",
+    "description": "all F,<F>,J,M,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5022965048,
+  "tags": {
+    "description": "all F,<F>,J,M,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490157,
+  "tags": {
+    "description": "all A,C,E,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490184,
+  "tags": {
+    "covered": "no",
+    "description": "all A,C,E,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490185,
+  "tags": {
+    "description": "all A,C,E,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490193,
+  "tags": {
+    "description": "all A,C,E,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490196,
+  "tags": {
+    "description": "all A,C,E,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490201,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490218,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490220,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490222,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5035490224,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5106257816,
+  "tags": {
+    "level": "-1",
+    "name": "Christopher Street–Stonewall Station",
+    "name:en": "Christopher Street–Stonewall Station",
+    "name:ko": "크리스토퍼 스트리트-스톤월 스테이션",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "old_name": "Christopher Street–Sheridan Square",
+    "old_name:ru": "Кристофер-стрит — Шеридан-сквер",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "323",
+    "short_name": "Christopher St-Stonewall",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q638007",
+    "wikipedia": "en:Christopher Street–Stonewall station"
+  }
+},
+{
+  "type": "node",
+  "id": 5106257819,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10013",
+    "addr:state": "NY",
+    "check_date": "2023-11-03",
+    "description": "The Canal Street station is a local station on the IRT Broadway–Seventh Avenue Line of the New York City Subway, located in Lower Manhattan at the intersection of Canal and Varick Streets. It is served by the 1 train.",
+    "level": "-1",
+    "name": "Canal Street",
+    "name:en": "Canal Street",
+    "name:ko": "캐널 스트리트",
+    "name:ru": "Канал-стрит",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "325",
+    "short_name": "Canal St",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2612622",
+    "wikipedia": "en:Canal Street station (IRT Broadway–Seventh Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 5123029445,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5152343465,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5152343466,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5152343483,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5152343484,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5183782127,
+  "tags": {
+    "description": "all F,<F> trains",
+    "level": "0",
+    "name": "East Broadway (F)",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5183782128,
+  "tags": {
+    "description": "all F,<F> trains",
+    "level": "0",
+    "name": "East Broadway (F)",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5206673582,
+  "tags": {
+    "access": "yes",
+    "description": "all 1,2,3 trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5206675937,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5206675938,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5206675939,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5206675940,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5240162672,
+  "tags": {
+    "description": "all B,D trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5300026277,
+  "tags": {
+    "covered": "yes",
+    "description": "all A,C,E,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5350221083,
+  "tags": {
+    "level": "-1",
+    "name": "9th Street",
+    "name:ko": "9번가",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q908666",
+    "public_transport": "station",
+    "railway": "station",
+    "short_name": "9 St",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q4646684",
+    "wikipedia": "en:Ninth Street station (PATH)"
+  }
+},
+{
+  "type": "node",
+  "id": 5350574432,
+  "tags": {
+    "level": "-2",
+    "name": "14th Street",
+    "name:en": "14th Street",
+    "name:ko": "14번가",
+    "name:ru": "14-я стрит",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "322",
+    "short_name": "14 St",
+    "start_date": "1918-07-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2983355",
+    "wikipedia": "en:14th Street/Sixth Avenue station"
+  }
+},
+{
+  "type": "node",
+  "id": 5353020050,
+  "tags": {
+    "description": "PATH trains Uptown",
+    "level": "0",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q1055811",
+    "railway": "subway_entrance",
+    "wheelchair": "no",
+    "wikidata": "Q4550098",
+    "wikipedia": "en:14th Street station (PATH)"
+  }
+},
+{
+  "type": "node",
+  "id": 5353031435,
+  "tags": {
+    "level": "-2",
+    "name": "14th Street",
+    "name:ko": "14번가-유니언 스퀘어",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "note": "no in-station transfer between platforms",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q1055811",
+    "public_transport": "station",
+    "railway": "station",
+    "short_name": "14 St",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q4550098",
+    "wikipedia": "en:14th Street station (PATH)"
+  }
+},
+{
+  "type": "node",
+  "id": 5407610428,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10011",
+    "addr:state": "NY",
+    "internet_access": "yes",
+    "level": "-1",
+    "name": "23rd Street",
+    "name:ko": "23번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "165",
+    "short_name": "23 St",
+    "start_date": "1932-09-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2612610",
+    "wikimedia_commons": "Category:23rd Street (IND Eighth Avenue Line)",
+    "wikipedia": "en:23rd Street station (IND Eighth Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 5407899882,
+  "tags": {
+    "gtfs_stop_code": "F15",
+    "level": "-3",
+    "name": "Delancey Street",
+    "name:ko": "델런시 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "233",
+    "short_name": "Delancey St",
+    "start_date": "1936-01-01",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2612358",
+    "wikipedia": "en:Delancey Street/Essex Street station"
+  }
+},
+{
+  "type": "node",
+  "id": 5553981244,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10011",
+    "addr:state": "NY",
+    "gtfs_stop_code": "D18",
+    "internet_access": "wlan",
+    "level": "-1",
+    "name": "23rd Street",
+    "name:ko": "23번가",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "note": "no in-station transfer between platforms",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "228",
+    "short_name": "23 St",
+    "start_date": "1940-12-15",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q4631693",
+    "wikimedia_commons": "Category:23rd Street (IND Sixth Avenue Line)",
+    "wikipedia": "en:23rd Street station (IND Sixth Avenue Line)"
+  }
+},
+{
+  "type": "node",
+  "id": 5646503039,
+  "tags": {
+    "check_date:wheelchair": "2026-10-03",
+    "description": "all PATH trains",
+    "level": "0",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q1055811",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5646503045,
+  "tags": {
+    "level": "-2",
+    "name": "Christopher Street",
+    "name:ko": "크리스토퍼 스트리트-스톤월 스테이션",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q908666",
+    "public_transport": "station",
+    "railway": "station",
+    "short_name": "Christopher St",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q5113294",
+    "wikipedia": "en:Christopher Street station (PATH)"
+  }
+},
+{
+  "type": "node",
+  "id": 5799471977,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5799471978,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5799471979,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Broadway & Houston Street at Northeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5799471980,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "name": "Houston Street & Crosby Street at Northeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6330061735,
+  "tags": {
+    "description": "all B,D trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6330061736,
+  "tags": {
+    "description": "all B,D trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6330467671,
+  "tags": {
+    "description": "all F,<F> trains",
+    "level": "0",
+    "name": "East Broadway (F)",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6422132357,
+  "tags": {
+    "description": "all A,B,C,D,E,F,<F> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6422135358,
+  "tags": {
+    "check_date:wheelchair": "2026-10-03",
+    "description": "all A,B,C,D,E,F,<F> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6422135359,
+  "tags": {
+    "check_date:wheelchair": "2026-10-03",
+    "description": "all A,B,C,D,E,F,<F> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6422135360,
+  "tags": {
+    "check_date:wheelchair": "2026-10-06",
+    "description": "all A,B,C,D,E,F,<F> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6562022202,
+  "tags": {
+    "gtfs_stop_code": "R23",
+    "level": "-2",
+    "name": "Canal Street",
+    "name:ko": "캐널 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "18",
+    "short_name": "Canal St",
+    "start_date": "1918-01-05",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2431462",
+    "wikipedia": "en:Canal Street station (New York City Subway)"
+  }
+},
+{
+  "type": "node",
+  "id": 6573371099,
+  "tags": {
+    "level": "-2",
+    "name": "14th Street–Union Square",
+    "name:ko": "14번가-유니언 스퀘어",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "406",
+    "short_name": "14 St–Union Sq",
+    "start_date": "1904-10-27",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2631031",
+    "wikipedia": "en:14th Street–Union Square station"
+  }
+},
+{
+  "type": "node",
+  "id": 7055473788,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "ref": "EL279X",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969896,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Houston Street & Lafayette Street at Southeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969904,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Houston Street & Lafayette Street at Northeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969905,
+  "tags": {
+    "check_date:wheelchair": "2026-06-07",
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Bleecker Street & Lafayette Street at Southwest Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969911,
+  "tags": {
+    "check_date:wheelchair": "2026-06-07",
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Bleecker Street & Lafayette Street at Northwest Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969912,
+  "tags": {
+    "check_date:wheelchair": "2026-06-07",
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Bleecker Street & Lafayette Street at Northeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969917,
+  "tags": {
+    "check_date:wheelchair": "2026-06-07",
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Bleecker Street & Mulberry Street at Southeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969918,
+  "tags": {
+    "check_date:wheelchair": "2026-06-07",
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Bleecker Street & Mulberry Street at Southwest Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7142969928,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "name": "Broadway & Houston Street at Southeast Corner",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7182561620,
+  "tags": {
+    "description": "all 4,5,6,<6>,J,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7182561621,
+  "tags": {
+    "description": "all 4,5,6,<6>,J,Z trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7205235341,
+  "tags": {
+    "description": "L trains to Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7205235342,
+  "tags": {
+    "description": "L trains to Brooklyn",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7205235343,
+  "tags": {
+    "description": "L trains to 8th Avenue",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7207425586,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7218038702,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "-2",
+    "name": "Chambers Street",
+    "name:ko": "챔버스 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "170",
+    "short_name": "Chambers St",
+    "start_date": "1932-09-10",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q16237571",
+    "wikipedia": "en:Chambers Street–World Trade Center/Park Place/Cortlandt Street station"
+  }
+},
+{
+  "type": "node",
+  "id": 7360048856,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7360048857,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7473328365,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7473328369,
+  "tags": {
+    "description": "6,<6> trains Downtown",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7509382446,
+  "tags": {
+    "level": "-1",
+    "name": "23rd Street",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q1055811",
+    "public_transport": "station",
+    "railway": "station",
+    "short_name": "23 St",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q4631704",
+    "wikipedia": "en:23rd Street station (PATH)"
+  }
+},
+{
+  "type": "node",
+  "id": 7523716838,
+  "tags": {
+    "gtfs_stop_code": "L03",
+    "level": "-3",
+    "name": "Union Square",
+    "name:ko": "유니언 스퀘어",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "117",
+    "short_name": "Union Sq",
+    "start_date": "1924-06-30",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2631031",
+    "wikipedia": "en:14th Street–Union Square station"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918696,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918697,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918698,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918699,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918700,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918701,
+  "tags": {
+    "description": "F,<F>,M trains Downtown & Brooklyn; PATH trains to New Jersey",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918702,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens; PATH trains Uptown",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918703,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens; PATH trains Uptown",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918704,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens; PATH trains Uptown",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918705,
+  "tags": {
+    "description": "F,<F>,M trains Uptown & Queens; PATH trains Uptown",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918712,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918713,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918714,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918715,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918716,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918717,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918718,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918719,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918720,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918721,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7578918723,
+  "tags": {
+    "entrance": "exit",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579050375,
+  "tags": {
+    "description": "L trains to Brooklyn",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7579050376,
+  "tags": {
+    "description": "L trains to 8th Avenue",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7579050377,
+  "tags": {
+    "description": "L trains to 8th Avenue",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069136,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069137,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069138,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069139,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069140,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069147,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069148,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069149,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069150,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069151,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069152,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069153,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069154,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069155,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069156,
+  "tags": {
+    "description": "1 trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069159,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069160,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069161,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579069162,
+  "tags": {
+    "description": "1 trains Downtown",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579117449,
+  "tags": {
+    "description": "all A,C,E trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7579132159,
+  "tags": {
+    "description": "all B,D,F,M,6,<6> trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7580823332,
+  "tags": {
+    "description": "6,<6> trains Uptown & The Bronx",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7581160602,
+  "tags": {
+    "description": "all A,C,E,L trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7581537817,
+  "tags": {
+    "description": "all E trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7581537828,
+  "tags": {
+    "description": "all 1,2,3 trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7613305938,
+  "tags": {
+    "gtfs_stop_code": "L01",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "-4",
+    "name": "8th Avenue",
+    "name:ko": "8번 애비뉴",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "115",
+    "short_name": "8 Av",
+    "start_date": "1931-05-30",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q2612959",
+    "wikimedia_commons": "Category:14th Street – 8th Avenue (New York City Subway)",
+    "wikipedia": "en:14th Street/Eighth Avenue station"
+  }
+},
+{
+  "type": "node",
+  "id": 7613305942,
+  "tags": {
+    "internet_access": "wlan",
+    "level": "-3",
+    "name": "6th Avenue",
+    "name:ko": "6번 애비뉴",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "116",
+    "short_name": "6 Av",
+    "start_date": "1924-06-30",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2983355",
+    "wikimedia_commons": "Category:14th Street (IND Sixth Avenue Line)",
+    "wikipedia": "en:14th Street/Sixth Avenue station"
+  }
+},
+{
+  "type": "node",
+  "id": 7613354754,
+  "tags": {
+    "gtfs_stop_code": "R23",
+    "level": "-3",
+    "name": "Canal Street",
+    "name:ko": "캐널 스트리트",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "opening_hours": "24/7",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "19",
+    "short_name": "Canal St",
+    "start_date": "1917-09-04",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q2431462",
+    "wikipedia": "en:Canal Street station (New York City Subway)"
+  }
+},
+{
+  "type": "node",
+  "id": 7668123469,
+  "tags": {
+    "description": "all 4,5,6,<6>,L,N,Q,R,W trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12594433179,
+  "tags": {
+    "addr:city": "New York",
+    "addr:postcode": "10011",
+    "addr:state": "NY",
+    "addr:street": "West 9th Street",
+    "description": "all PATH trains servicing this station",
+    "name": "9th St PATH Station Entrance",
+    "name:ko": "9번가 PATH역",
+    "network": "PATH",
+    "network:wikidata": "Q1055811",
+    "operator": "Port Authority Trans-Hudson",
+    "operator:wikidata": "Q1055811",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12796208735,
+  "tags": {
+    "description": "R,W trains Uptown & Queens",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12881206656,
+  "tags": {
+    "description": "all R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12881206657,
+  "tags": {
+    "description": "all R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12881206658,
+  "tags": {
+    "description": "all R,W trains",
+    "level": "0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14151248748,
+  "tags": {
+    "check_date": "2026-09-04",
+    "description": "C,E trains Downtown & Brooklyn",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14151248767,
+  "tags": {
+    "description": "C,E trains Downtown & Brooklyn",
+    "level": "0",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+  }
+}
+
+  ]
+}
