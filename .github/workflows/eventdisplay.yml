@@ -1,0 +1,75 @@
+name: eventdisplay
+# Event display info (musicmap/eventdisplay): light link check of candidate ticket / info links, and description
+# features read from the private store (no text is committed). All fetching runs here.
+# Trigger: Actions tab -> Run workflow, or push a change to triggers/eventdisplay.txt.
+# First line = space-separated JOBS run in parallel, e.g. "linkcheck@0/12 ... linkcheck@11/12 descscore".
+# Honest User-Agent, >= 2 s per host, blocks logged and never evaded.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Space-separated jobs (linkcheck@i/12, descscore)"
+        required: true
+        default: "descscore"
+  push:
+    branches: [main]
+    paths: ["triggers/eventdisplay.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - id: m
+        env:
+          INPUT_JOBS: ${{ github.event.inputs.jobs }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then J="$INPUT_JOBS"; else J="$(head -n1 triggers/eventdisplay.txt)"; fi
+          echo "Jobs: $J"
+          python3 -c "import json,sys; print('matrix='+json.dumps({'job': sys.argv[1].split()}))" "$J" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      JOB: ${{ matrix.job }}
+      PRIVATE_DATA_TOKEN: ${{ secrets.PRIVATE_DATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt
+      - name: Private store (read-only, descscore only)
+        if: contains(matrix.job, 'descscore')
+        run: |
+          if [ -z "$PRIVATE_DATA_TOKEN" ]; then echo "PRIVATE_DATA_TOKEN not set"; exit 1; fi
+          git clone -q --depth 1 "https://x-access-token:${PRIVATE_DATA_TOKEN}@github.com/WaverlyLangston/Music-Map-private.git" priv
+          ls priv/events | head
+      - name: Run
+        run: |
+          export ED_DEADLINE=$(( $(date +%s) + 19800 ))
+          export PRIV_DIR=priv/events
+          set -o pipefail
+          python -m musicmap.eventdisplay.actions $(echo "$JOB" | tr '+' ' ') 2>&1 | tee ed_job.log
+      - name: Final commit
+        if: always()
+        run: |
+          rm -rf priv
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p data/eventdisplay/logs
+          tail -n 200 ed_job.log > "data/eventdisplay/logs/$(echo "$JOB" | tr '/@:+' '____').log" || true
+          for d in data/eventdisplay/link_checks data/eventdisplay/desc_features.parquet data/eventdisplay/logs; do [ -e "$d" ] && git add -A "$d"; done
+          git diff --cached --quiet || git commit -qm "eventdisplay: $JOB (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*9)); done
