@@ -93,4 +93,4 @@ Start message as in the table above. The playbook was then requested with:
 and answers: venue pipeline only; tag the commit; don't write revised prompts, keep lessons learned instead; organise
 the repo around the process and archive or delete the pilot.
 
-The event pipeline's prompts and planning messages are in [../events/prompts/](../events/prompts/README.md).
+The event pipeline's prompts and planning messages are in [../../events/prompts/](../../events/prompts/README.md).

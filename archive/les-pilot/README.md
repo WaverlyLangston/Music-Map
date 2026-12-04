@@ -34,4 +34,4 @@ Kept from the pilot and still used: `musicmap/fetch.py`, `musicmap/config.py`, `
 - One file or folder: `git checkout ec24ebd -- musicmap/walk`
 - Everything, on a branch: `git switch -c les-pilot ec24ebd`
 
-Lessons from the pilot that still apply are in `docs/playbook/pilot-appendix.md`.
+Lessons from the pilot that still apply are in `docs/playbook/venues/pilot-appendix.md`.

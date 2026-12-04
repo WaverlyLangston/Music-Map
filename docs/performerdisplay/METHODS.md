@@ -8,7 +8,7 @@ settled upstream (stage 4, `docs/performers/`); this stage only portrays. Qualit
 Inputs (read-only): `data/performers/` (`performers`, `performer_names`, `performer_links`, `performer_descriptions`,
 `performer_events`, `performer_registry`, `ledger/entities`, `ledger/link_observations`, `fetch/pages`,
 `fetch/bio_features`, `fetch/mb`) and `data/eventdisplay/event_display.parquet` (displayable events).
-Code `musicmap/performerdisplay/build.py`; outputs `data/performers/display/`; no fetching.
+Code `musicmap/performerdisplay/build.py`; outputs `data/performerdisplay/`; no fetching.
 
 ## Decisions taken as given (Waverly)
 
@@ -73,7 +73,7 @@ Code `musicmap/performerdisplay/build.py`; outputs `data/performers/display/`; n
 9. **Review holds.** `review/display_labels.csv` (Claude's in-session labels) — a `performer` row with verdict `hold`
    keeps the performer off the card (`held_in_review`).
 
-## Outputs (`data/performers/display/`)
+## Outputs (`data/performerdisplay/`)
 
 | File | Rows (Dec) | What |
 |---|---|---|

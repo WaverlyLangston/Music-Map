@@ -1,18 +1,18 @@
-# Stage 5 — Performer display values
+# Stage 3 — Performer display values
 
-Build prompt: [prompts/05-performer-display-prompt.md](prompts/05-performer-display-prompt.md) (Project doc
+Build prompt: [prompts/03-performer-display-prompt.md](prompts/03-performer-display-prompt.md) (Project doc
 `claude/performer-display-prompt.md`). Methods, audit and LOG: [../../performerdisplay/](../../performerdisplay/).
 
 ## What it makes
 For every performer that is **confirmed** or **highly certain** in the performer ledger: the name as the performer
 styles it on their own media, exactly one canonical link per site, best / second bio pointers and every identifier
-(`data/performers/display/`). The app reads the DuckDB view `performer_card`.
+(`data/performerdisplay/`). The app reads the DuckDB view `performer_card`.
 
 ## Run order
 ```bash
-python -m musicmap.performerdisplay.build        # after every performer-stage update (stage 4); ~3 s, no fetching
+python -m musicmap.performerdisplay.build        # after every stage 1 / 2 update; ~3 s, no fetching
 python -m pytest -q tests/test_performerdisplay.py
-# review: every performer with a flag, plus a pass over all names and links -> data/performers/display/review/display_labels.csv
+# review: every performer with a flag, plus a pass over all names and links -> data/performerdisplay/review/display_labels.csv (checks.md)
 ```
 A rerun recomputes every candidate and merges with the stored values: a better value (e.g. a newly verified Spotify
 profile with the performer's own styling) replaces the old one, which goes to `display_history.parquet` with the

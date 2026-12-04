@@ -76,4 +76,4 @@ these when writing the next version. Ordered by priority within each section.
 - `add_repo` may need re-approval; the repo root registered at `/home/claude/music-map` (lowercase) needed a symlink
   to the clone at `/home/claude/Music-Map`.
 
-Event-pipeline lessons are in [events/lessons-learned.md](events/lessons-learned.md).
+Event-pipeline lessons are in [events/lessons-learned.md](../events/lessons-learned.md).

@@ -1,16 +1,20 @@
-# Music Map — NYC live-music venue and event datasets
+# Music Map — NYC live-music venue, event and performer datasets
 
-Two pipelines, each built in three stages:
+Three pipelines, each built in three stages:
 
 ```
-VENUES  collect (Actions)  ->  dedupe (local)  ->  display (local + Actions site check)
-        559k observations      215,735 venues      best name / address / phone / website per music candidate
-EVENTS  collect (Actions)  ->  dedupe (local)  ->  display (local + Actions link check)
-        9,830 observations     6,956 events        best value per field + map fit; 1,332 displayable (Dec 2026)
+VENUES      collect (Actions)  ->  dedupe (local)  ->  display (local + Actions site check)
+            559k observations      215,735 venues      best name / address / phone / website per music candidate
+EVENTS      collect (Actions)  ->  dedupe (local)  ->  display (local + Actions link check)
+            9,830 observations     6,956 events        best value per field + map fit; 1,332 displayable (Dec 2026)
+PERFORMERS  identify (local + Actions fetch)  ->  consolidate (local)  ->  display (local)
+            88 confirmed performers               805 ledger entities      own name styling, one link per site; 100 cards
 ```
 
-**To rerun or improve either pipeline, start at its playbook:** venues [`docs/playbook/`](docs/playbook/README.md),
-events [`docs/playbook/events/`](docs/playbook/events/README.md). Each has the run order, commands, sources,
+**To rerun or improve a pipeline, start at its playbook** — index [`docs/playbook/`](docs/playbook/README.md):
+venues [`docs/playbook/venues/`](docs/playbook/venues/README.md), events
+[`docs/playbook/events/`](docs/playbook/events/README.md), performers
+[`docs/playbook/performers/`](docs/playbook/performers/README.md). Each has the run order, commands, sources,
 decisions and reasoning, results, the original prompts, lessons learned and open decisions. What counts as a music
 event is one numbered list: [`docs/playbook/events/music-scope.md`](docs/playbook/events/music-scope.md).
 
@@ -18,15 +22,16 @@ event is one numbered list: [`docs/playbook/events/music-scope.md`](docs/playboo
 |---|---|
 | `musicmap/collect/`, `musicmap/dedupe/`, `musicmap/display/` | Venue stages |
 | `musicmap/events/`, `musicmap/eventdedupe/`, `musicmap/eventdisplay/` | Event stages |
+| `musicmap/performers/` (identify + ledger), `musicmap/performerdisplay/` | Performer stages |
 | `musicmap/eventscope.py` | The music-event rules (M1–M10) used by event collection and map fit |
 | `musicmap/fetch.py`, `config.py`, `parsers.py` | Shared: polite fetcher (≥2 s/host), settings, page parsers |
-| `.github/workflows/` | Fetching jobs: `collect.yml`, `display.yml`, `events.yml`, `eventdisplay.yml` (`design.yml` = map design work) |
+| `.github/workflows/` | Fetching jobs: `collect.yml`, `display.yml`, `events.yml`, `eventdisplay.yml`, `performers.yml` (`design.yml` = map design work) |
 | `triggers/` | First line of `<workflow>.txt` = jobs to run on push; `explore.txt` = URLs for the venue explore step |
-| `scripts/` | Venues: `run_collect.sh`, `collect_status.sh`, `dedupe_all.sh`. Events: `run_events.sh`, `events_status.sh`, `eventdedupe_all.sh`, `run_eventdisplay.sh`, `eventdisplay_all.sh` |
-| `data/<stage>/` | Outputs of each stage (parquet; DuckDB files are rebuilt and gitignored) |
+| `scripts/` | Venues: `run_collect.sh`, `collect_status.sh`, `dedupe_all.sh`. Events: `run_events.sh`, `events_status.sh`, `eventdedupe_all.sh`, `run_eventdisplay.sh`, `eventdisplay_all.sh`. Performers: `run_performers.sh` |
+| `data/<stage>/` | Outputs of each stage (parquet; DuckDB files are rebuilt and gitignored): `collect`, `dedupe`, `display`, `events`, `eventdedupe`, `eventdisplay`, `performers` (+ `ledger/`), `performerdisplay` |
 | `docs/<stage>/` | Per-stage methods, audits and running logs |
-| `docs/playbook/`, `docs/playbook/events/` | How to do it all again |
-| `tests/` | Smoke tests for both pipelines |
+| `docs/playbook/{venues,events,performers}/` | How to do it all again (index: `docs/playbook/README.md`) |
+| `tests/` | Smoke tests for all three pipelines |
 | `archive/les-pilot/` | Pointer to the first (LES) pilot, removed from `main` |
 
 Local setup: `pip install -r requirements.txt && pytest tests/`.
@@ -160,7 +165,7 @@ Strict, reviewed performer identities for the map, plus a name–link ledger tha
 - **Name–link ledger** (`data/performers/ledger/`): every observed name ↔ website / streaming / platform link pair, by
   source, event and run, so repeated independent sightings can raise confidence over time.
 - Code `musicmap/performers/`, Actions workflow `performers` (fetch, MusicBrainz, bio features), docs
-  `docs/performers/` and playbook `docs/playbook/events/04-performers.md`. Vetting sheet (unlabelled):
+  `docs/performers/` and playbook `docs/playbook/performers/` (01-identify, 02-consolidate). Vetting sheet (unlabelled):
   https://claude.ai/artifact/VAAA3C6sKtrmwFgSbXWj4P
 
 ## Performer display values (Dec 2026)
@@ -175,8 +180,8 @@ What the app shows for each trusted performer (confirmed or highly certain), rer
 - Best / second bio pointers (text private), every identifier per performer (`performer_ids.parquet`), and an
   incremental merge that replaces values when better candidates arrive (old value → `display_history`, vanished
   values kept as `stale`).
-- `python -m musicmap.performerdisplay.build` (~3 s). Outputs `data/performers/display/`, DuckDB view
-  `performer_card`. Docs `docs/performerdisplay/`, playbook `docs/playbook/events/05-performer-display.md`. Review:
+- `python -m musicmap.performerdisplay.build` (~3 s). Outputs `data/performerdisplay/`, DuckDB view
+  `performer_card`. Docs `docs/performerdisplay/`, playbook `docs/playbook/performers/03-display.md`. Review:
   names 100/100, links 196/197 (self-estimated). Vetting sheet: https://claude.ai/artifact/MmHbs18JfzRWSvDnunV9gv
 
 ## Rules (venue stages)

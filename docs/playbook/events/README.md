@@ -2,18 +2,17 @@
 
 How the NYC live-music **event** dataset was built (December 2026 test run, 2026-12-02 → 12-03), and how to build it
 again or better. Start here; everything else is linked. The venue pipeline has its own playbook
-([../README.md](../README.md)); its environment notes (Actions, triggers, tags) apply here too.
+([../venues/README.md](../venues/README.md)); its environment notes (Actions, triggers, tags) apply here too.
 
 | Read | For |
 |---|---|
 | This page | What the pipeline is, ground rules, run order, commands, where things live, results |
 | [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) | Each stage: steps, sources, decisions and why, commands, results |
-| [04-performers.md](04-performers.md) | Stage 4: the performer dataset and name–link ledger |
-| [05-performer-display.md](05-performer-display.md) | Stage 5: performer display values (name styling, one link per site, bio pointers, identifiers) |
+| [../performers/](../performers/README.md) | **Performers** (dataset, name–link ledger, display values): their own playbook, run after this one's display stage |
 | [music-scope.md](music-scope.md) | **What counts as a music event:** the numbered rules (M1–M10), where each is applied, history, weak spots |
 | [lessons-learned.md](lessons-learned.md) | What to change next time. **Read before rerunning.** |
 | [open-decisions.md](open-decisions.md) | Questions still waiting on Waverly |
-| [prompts/](prompts/README.md) | The three build prompts (verbatim) and the planning-chat messages that produced them |
+| [prompts/](prompts/README.md) | The three event build prompts (verbatim) and the planning-chat messages that produced them |
 
 ## The pipeline
 
@@ -75,6 +74,9 @@ python -m musicmap.eventdisplay.review fit_sample | hard_sample ; … calibrate 
 The labels Claude made (pairs, fit, fields, audits) are committed under `data/eventdedupe/review/` and
 `data/eventdisplay/review/` and are reused by a rebuild; a new month needs fresh audits, and new labels only where
 the audit misses.
+
+**Then the performer pipeline** (confirmed performers, ledger, display values) runs on these outputs:
+[../performers/README.md](../performers/README.md).
 
 ## Repo map
 | Path | What |

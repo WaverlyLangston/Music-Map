@@ -2,7 +2,7 @@
 
     python -m musicmap.performerdisplay.build
 
-Reads data/performers/ (read-only), writes data/performers/display/:
+Reads data/performers/ (read-only), writes data/performerdisplay/:
   performer_display.parquet   one row per performer (name, one link per site, bio pointers, identifiers, flags)
   display_fields.parquet      one row per performer x field (value, source, alternatives, confidence, reason, stale)
   display_history.parquet     every replaced value (append-only)
@@ -31,7 +31,7 @@ from musicmap.performers.names import fold, segments
 
 ROOT = Path(__file__).resolve().parents[2]
 IN = ROOT / "data/performers"
-OUT = IN / "display"
+OUT = ROOT / "data/performerdisplay"
 DISPLAY = ROOT / "data/eventdisplay"
 REV = OUT / "review"
 

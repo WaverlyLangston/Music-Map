@@ -30,7 +30,7 @@ unlikely_fit ≥ 0.05, otherwise out.
 ## Where the rules came from
 | Date | Decision | Source |
 |---|---|---|
-| 2026-12-01 | No comedy, karaoke, Broadway, dueling pianos, plays or trivia; DJs only if vinyl or composer; any live music counts | Waverly, venue planning chat ([prompts](../prompts/README.md)) |
+| 2026-12-01 | No comedy, karaoke, Broadway, dueling pianos, plays or trivia; DJs only if vinyl or composer; any live music counts | Waverly, venue planning chat ([prompts](../venues/prompts/README.md)) |
 | 2026-12-02 | Same criteria for events; "use the same vinyl and composer rule for djs as before"; five boroughs, December | Waverly, event collection planning ([prompts/README.md](prompts/README.md)) |
 | 2026-12-03 | Map fit added to display: confidence that an event is "appropriate for my map"; only fit/likely fit displayed | Waverly, event display planning |
 | 2026-12-03 | **v2:** M2 forced out, M5 forced out, M7 also applied at collection, M8 grey areas borderline | Waverly accepted Claude's proposed defaults (playbook request) |

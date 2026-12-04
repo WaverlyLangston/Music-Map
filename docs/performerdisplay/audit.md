@@ -1,7 +1,7 @@
 # Performer display values — review and audit (December 2026)
 
 All figures are **self-estimates**: Claude built the stage, reviewed every performer in session and labelled the
-results (`data/performers/display/review/display_labels.csv`). Unclear counts as wrong.
+results (`data/performerdisplay/review/display_labels.csv`). Unclear counts as wrong.
 
 ## Coverage
 

@@ -16,4 +16,4 @@ Questions that would change the output, waiting on Waverly. Defaults in use are 
 Settled already: single-source out-of-area phones are hidden (display prompt); scope of dedupe is everything;
 display covers music candidates only.
 
-Event-pipeline decisions are in [events/open-decisions.md](events/open-decisions.md).
+Event-pipeline decisions are in [events/open-decisions.md](../events/open-decisions.md).
