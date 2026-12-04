@@ -20,3 +20,7 @@ collection; DJ nights without vinyl, composer or live evidence are out; karaoke 
 ## Performers
 Performer questions (reciprocity, confidence, split ids, display choices, vetting sheets) are in the performer
 playbook: [../performers/open-decisions.md](../performers/open-decisions.md).
+
+## Added 2026-12-04
+- Rebuild the event dedupe with the corrected SmallsLIVE rooms (prep now applies them) to split the 2 remaining mixed
+  events, or leave them on the linking review list.

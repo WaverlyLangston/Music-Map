@@ -46,3 +46,16 @@ This is coverage lost to the rules, not an error.
 Claude Sheet "Event–venue vetting sheet" (100 rows: 22 distance-flagged points, alias/near-name points, lowest
 margins, one row per remaining venue, 12 unmatched events with their top candidate), with Correct / Wrong / Unclear
 dropdowns for venue and place. Copy of the rows: `data/linking/review/vetting_sheet.csv`.
+
+## Second pass (2026-12-04): the first audit was wrong about Smalls
+
+The SmallsLIVE ticket pages showed that DoNYC's "Smalls Jazz Club" covers three rooms. Re-scoring the first audit
+sample against the ticket pages: **292/310 right = 94.2% (Wilson 91.0–96.3)**, not 99.35%; 16 events Claude had judged
+correct were Jazzcultural or Mezzrow shows pinned at Smalls (every stored source agreed, so nothing flagged them).
+The targets were in fact missed.
+
+After the fixes, the same 310 events: 307 mapped, all right (307/307, Wilson 98.8–100); 3 now on the review list.
+All 143 newly mapped or moved points are named by at least one source and backed by the ticket page or the move/rename
+evidence; a sample of 23 was read by hand (all right). Caveat: this is the same sample, re-scored with better ground
+truth, not a fresh one; the remaining risk is any other umbrella label of the same kind (a scan of the 464 single-source points by venue and ticket host found no
+other label whose tickets go to a multi-room operator's site; Juilliard — several halls, one building — is the nearest).

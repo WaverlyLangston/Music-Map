@@ -138,6 +138,10 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
     led = load_ledger()
     led_ok = {(r.key, r.venue_id) for r in led.itertuples(index=False) if r.status == "confirmed"}
     led_rej = {(r.key, r.venue_id) for r in led.itertuples(index=False) if r.status == "rejected"}
+    global ADDR_VENUES
+    Ve = set(V.index[V.eligible])
+    Ka = K[(K.kind == "addr") & K.venue_id.isin(Ve)]
+    ADDR_VENUES = Ka.groupby("key").venue_id.agg(set).to_dict()
     ev_conflict = event_conflicts(obs_by_ev, t)
     out = []
     for r in cands.itertuples(index=False):
@@ -254,6 +258,16 @@ def same_place_dup(best, rv) -> bool:
     return bool(a) and a == b and VLOC.get(best.venue_id, set()) & VLOC.get(rv.venue_id, set()) != set()
 
 
+ADDR_VENUES: dict = {}
+
+
+def same_venue_addr(a, b) -> bool:
+    """both addresses belong to one venue record (its current and a previous address after a move)."""
+    va = set().union(*(ADDR_VENUES.get(k, set()) for k in (a["addr_key"], a["addr_key_geo"]) if k))
+    vb = set().union(*(ADDR_VENUES.get(k, set()) for k in (b["addr_key"], b["addr_key_geo"]) if k))
+    return bool(va & vb)
+
+
 def near_number(a, b) -> bool:
     """same street, house numbers within 4 (one building with several numbers: 1158/1160 Broadway)."""
     if not a or not b:
@@ -283,7 +297,7 @@ def event_conflicts(obs_by_ev, t) -> dict:
             for j in range(i + 1, len(L)):
                 a, b = L[i], L[j]
                 d = hav(a["lat"], a["lon"], b["lat"], b["lon"])
-                if near_number(a["addr_key"], b["addr_key"]) or \
+                if same_venue_addr(a, b) or near_number(a["addr_key"], b["addr_key"]) or \
                         (a["addr_key"] and a["addr_key"] in (b["addr_key"], b["addr_key_geo"])) or \
                         (a["addr_key_geo"] and a["addr_key_geo"] in (b["addr_key"], b["addr_key_geo"])) or \
                         (a["bin"] and a["bin"] == b["bin"]) or (d is not None and d <= t["event_conflict_m"]):

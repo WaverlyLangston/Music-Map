@@ -1,13 +1,14 @@
 # Linking — lessons learned (December 2026)
 
 ## Fix first next time
-1. **Event dedupe merges across neighbouring clubs.** DoNYC "Smalls Jazz Club" listings were merged with Mezzrow and
-   JazzCultural shows (93 performances held back). Fix in the event dedupe: same performer and time at two named
-   venues is two events, not one.
-2. **Venue duplicates and stale records block links:** Cellar Dog, Village Vanguard (7th Ave vs 7th Ave S), Kato Sake
+1. **DONE 2026-12-04 — umbrella venue label, not a dedupe error.** DoNYC files every SmallsLIVE show under "Smalls
+   Jazz Club"; the ticket pages name the room (Smalls 103, Jazzcultural 155, Mezzrow 89). The merges were right; the
+   venue value was wrong, and 49 first-pass points sat at Smalls while every stored source agreed — the audit missed
+   them. Lesson: when one source supplies most events at a venue, check a few against the selling page.
+2. **DONE 2026-12-04 (venuefix) — venue duplicates and stale records block links:** Cellar Dog, Village Vanguard (7th Ave vs 7th Ave S), Kato Sake
    Works (old address), Brooklyn Paramount (1 University Plaza copy), Bowery Palace / The Bowery Electric (rename),
    Saint Vitus (moved to 428 Troutman St; the eligible record is the old address). Feed these to the venue dedupe.
-3. **Smalls carries "Mezzrow" as an alias** (shared smallslive.com) and Terminal 5 holds Music Hall of Williamsburg's
+3. **DONE 2026-12-04 (venuefix relink) — Smalls carried "Mezzrow" as an alias** (shared smallslive.com) and Terminal 5 holds Music Hall of Williamsburg's
    address and DoNYC id. Aliases from shared websites need a check in the venue dedupe.
 
 ## What worked

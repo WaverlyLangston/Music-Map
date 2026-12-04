@@ -44,6 +44,8 @@ GENERIC_NAMES = {"studio", "the studio", "loft", "the loft", "rooftop", "the roo
                  "online", "virtual", "brooklyn", "manhattan", "queens", "new york", "nyc"}
 BORO_NORM = {"manhattan": "Manhattan", "new york": "Manhattan", "brooklyn": "Brooklyn", "queens": "Queens",
              "bronx": "Bronx", "the bronx": "Bronx", "staten island": "Staten Island"}
+# one website for several venues (umbrella operators): never identity
+UMBRELLA_SITES = {"smallslive.com", "bowerypresents.com", "jazz.org", "lincolncenter.org"}
 BIN_BORO = {"1": "Manhattan", "2": "Bronx", "3": "Brooklyn", "4": "Queens", "5": "Staten Island"}
 
 
@@ -129,6 +131,17 @@ def build_events(con) -> tuple[pd.DataFrame, pd.DataFrame]:
     vo = vo.merge(links, on="event_obs_id", how="inner")
     vo = vo[vo.event_id.isin(ev.event_id)].copy()
     vo = vo.astype(object).where(vo.notna(), None)
+    # umbrella venue labels (DoNYC files every SmallsLIVE room under "Smalls Jazz Club"): use the room the ticket page
+    # names and drop the umbrella's ids, URL, BIN, address, phone, website and coordinates
+    from ..events.corrections import PAGE_ADDRESS, ticket_venue_map
+    room = ticket_venue_map(dict(zip(vo.event_obs_id, vo.name_raw)))
+    for i in vo.index[vo.event_obs_id.isin(room)]:
+        rm = room[vo.at[i, "event_obs_id"]]
+        vo.loc[i, ["name_raw", "room_raw", "source_venue_id", "venue_url_on_source", "bin", "phone", "website",
+                   "lat", "lon", "geo_lat", "geo_lon", "geo_label", "zip"]] = [rm] + [None] * 12
+        vo.at[i, "address_raw"] = PAGE_ADDRESS.get(rm)
+        vo.at[i, "street"] = PAGE_ADDRESS.get(rm)
+    print("ticket-page room corrections", len(room))
     rows = []
     for r in vo.itertuples(index=False):
         base, room = N.split_room(r.name_raw)
@@ -241,6 +254,8 @@ def build_venues(con, recs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         V[f"conf_{f}"] = V.venue_id.map(conf[f]) if f in conf else np.nan
 
     def why(r):
+        if r.status == "merged":
+            return "merged_into_other_record"
         if not r.music_candidate:
             return "not_music_candidate"
         if r.possibly_closed is True:
@@ -306,7 +321,7 @@ def build_venues(con, recs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     loc = V.set_index("venue_id")[["d_lat", "v_lat"]]
     for kind in ("phone", "site"):
         g = K[K.kind == kind].groupby("key").venue_id.nunique()
-        bad = set(g[g >= 3].index)
+        bad = set(g[g >= 3].index) | (UMBRELLA_SITES if kind == "site" else set())
         K.loc[(K.kind == kind) & K.key.isin(bad), "kind"] = kind + "_shared"
     return V, K
 

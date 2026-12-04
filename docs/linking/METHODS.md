@@ -21,6 +21,35 @@ Audit (self-estimates, [audit.md](audit.md)): right venue and right place 308/31
 97.7%) before the last rule change; both errors were one class (DoNYC "Smalls" listings merged with Mezzrow /
 JazzCultural shows) and are now held back; remaining sample 307/307, lower bound 98.8%.
 
+## Second pass (2026-12-04, after the SmallsLIVE and venue fixes) — current result
+
+| | events |
+|---|---|
+| In scope | 1,332 performances |
+| **Mapped** | **1,168 (87.7%)** on 151 venues (Manhattan 813, Brooklyn 327, Queens 21, Staten Island 4, Bronx 3) |
+| Review | 164: one signal only 90 · venue ineligible 32 · no candidate 16 · constraint conflict 14 · ambiguous 12 |
+
+What changed:
+- **SmallsLIVE rooms.** DoNYC files every SmallsLIVE show under "Smalls Jazz Club"; the ticket page
+  (smallslive.com/events/<id>) names the room. Fetched all 349 (Actions step `ticketvenue`): Smalls 103, Jazzcultural
+  155, Mezzrow 89, 2 dead. They agree with NYC Jazz Record / Songkick / allevents on 285 of 287 events where those name
+  a room. Corrected observations use the room's name (and Jazzcultural's address, which its page states); DoNYC's
+  umbrella venue id, URL, BIN, address and coordinates are dropped. **49 points of the first pass were wrong**
+  (30 Jazzcultural and 19 Mezzrow shows pinned at Smalls, DoNYC the only source) — every source in our data agreed, so
+  rules and audit could not see it.
+- **Venue corrections** (`data/venuefix/corrections.csv`, applied by `python -m musicmap.venuefix apply`): Saint Vitus
+  move, Bowery Electric → Bowery Palace, duplicates of Brooklyn Paramount, Cellar Dog, Village Vanguard, Kato Sake Works,
+  ShapeShifter Lab, Music Hall of Williamsburg, Pianos' Mezzanine room, the Smalls licence record; Music Hall of
+  Williamsburg's observations moved off Terminal 5; the "Mezzrow" observation moved off Smalls.
+- **Rules:** a venue's current and previous addresses count as one place when checking whether sources agree;
+  umbrella websites (smallslive.com, bowerypresents.com, jazz.org, lincolncenter.org) never count as identity; merged
+  records are ineligible (their observations now sit on the kept record).
+- Of the 1,074 first-pass points, 1,025 keep their venue; 30 move (Smalls → JazzCultural), 19 go to review (DoNYC-only
+  Mezzrow shows: the page names the room but no second source places it); 143 events are newly mapped or moved
+  (JazzCultural 64, Mezzrow 61, Saint Vitus 12, Bowery Palace 3, Pianos 2, Brooklyn Paramount 1).
+
+The first-pass result below is kept for the record.
+
 ## Step 0: address normaliser fix
 
 `musicmap/dedupe/norm.py` `UNIT_RX` had no word boundary after the unit keyword, so "Steinway St" lost "ste" + "inway"

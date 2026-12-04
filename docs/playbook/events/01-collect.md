@@ -83,3 +83,12 @@ By type: listing 5,117, aggregator 1,456, ticketing 1,472, editorial 985, API 20
 Borough: Manhattan 5,558, Brooklyn 2,996, Queens 571, Bronx 54, Staten Island 31. Venue geocoded 78% (BIN 76%).
 Dropped at collection: 3,975 outside December, 293 outside NYC / unplaceable, 50 undated, 462 clearly out of scope
 (327 generic DJ nights). Headliners: 977 stated, 2,932 single performer, 2,094 inferred from order.
+
+## Umbrella venue labels: `ticketvenue` step (added 2026-12-04)
+DoNYC files every SmallsLIVE show under "Smalls Jazz Club", but the foundation runs three rooms (Smalls, Mezzrow,
+Jazzcultural). Run `scripts/run_events.sh ticketvenue --wait` after collection: it fetches each smallslive.com/events
+ticket page (robots honoured, ≥2 s per host) and writes `data/events/corrections/ticket_venue.parquet` (room named on
+the page). December 2026: 349 pages → Smalls 103, Jazzcultural 155, Mezzrow 89, 2 dead; agrees with NYC Jazz Record,
+Songkick and allevents on 285 of 287 events. The event dedupe prep, the event display build and the linking prep all
+use the room instead of the umbrella label (`musicmap/events/corrections.py`). Add other umbrella labels to
+`UMBRELLAS` in `musicmap/events/ticketvenue.py` when they turn up.

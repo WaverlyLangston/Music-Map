@@ -106,3 +106,7 @@ python -m musicmap.display review | calibrate | audit:<k> | vetting
 | Display | Shown for music candidates: name 55.9%, address+pin 20.6%, phone 14.6%, website 16.4%; 1,499 possibly closed | Precision (unclear = wrong): name 93.2%, address 92.9%, phone 94.4%, website 91.2%; target 97% / LB 93% **not met**; decided errors 4 of 385 |
 
 Human checks still pending: the display vetting sheet (100 venues) — see [open-decisions.md](open-decisions.md).
+
+## Stage 4 — curated corrections (2026-12-04)
+Reviewed merges, moves and renames on top of dedupe + display: [04-corrections.md](04-corrections.md)
+(`python -m musicmap.venuefix apply`, idempotent; also runs after every dedupe and display build).

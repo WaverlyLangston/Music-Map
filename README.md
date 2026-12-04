@@ -186,15 +186,17 @@ What the app shows for each trusted performer (confirmed or highly certain), rer
 
 ## Event–venue linking (Dec 2026)
 Each displayable performance gets one confirmed venue and that venue's display pin, or a place on a review list.
-- **1,074 of 1,330 performances mapped (80.8%)** on 150 venues; 256 on the review list (constraint conflict 108,
-  one signal only 73, venue ineligible 32, ambiguous 27, no candidate 16).
+- **1,168 of 1,332 performances mapped (87.7%)** on 151 venues; 164 on the review list (one signal only 90, venue
+  ineligible 32, no candidate 16, constraint conflict 14, ambiguous 12). Second pass after fixing DoNYC's SmallsLIVE
+  umbrella label (ticket pages name Smalls / Mezzrow / Jazzcultural) and 17 curated venue corrections
+  (`data/venuefix/`, Saint Vitus move, Bowery Palace rename, duplicates).
 - Rule: ≥2 independent signals (name, stated address/BIN, platform venue id, website, phone; NYC Jazz Record's Club
   Directory as one signal), eligible venue (music candidate, name + address + pin shown, not possibly closed), a
   2.0-point margin, event sources agreeing on one place, and the event's venue name matching the venue's shown name.
 - Step 0: fixed the dedupe address `UNIT_RX` bug ("Steinway St" → "st"); 958 music candidates' keys change but no
   venue had been merged across streets, so no dedupe/display rerun.
-- Audit (self-estimated): right venue and place 308/310 = 99.35% (Wilson LB 97.7%); the one error class
-  (Smalls/Mezzrow event merges) is now held back.
+- Audit (self-estimated): the first pass looked like 99.35% but was 94.2% (LB 91.0%) once ticket pages showed 49
+  Jazzcultural/Mezzrow shows pinned at Smalls; the same sample after the fixes is 307/307 (LB 98.8%).
 - `scripts/run_linking.sh` (~4 min). Outputs `data/linking/` (`event_points.parquet` GeoParquet + `.geojson`,
   `review_unmatched.parquet`, `pair_decisions.parquet`, `venue_link_ledger.parquet`), DuckDB views `map_points`,
   `unmatched_review`, `flagged_points`. Docs `docs/linking/`, playbook `docs/playbook/linking/`.

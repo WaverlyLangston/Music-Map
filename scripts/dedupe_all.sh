@@ -9,3 +9,4 @@ python -c "from musicmap.dedupe import pairs; pairs.run($IT)"
 python -m musicmap.dedupe.calibrate
 python -c "from musicmap.dedupe import cluster; cluster.run($IT)"
 python -c "from musicmap.dedupe import merge; merge.run($IT)" 2>&1 | grep -v '^chunk'
+python -m musicmap.venuefix apply   # curated merges/moves (data/venuefix/corrections.csv); also re-applied after every display build

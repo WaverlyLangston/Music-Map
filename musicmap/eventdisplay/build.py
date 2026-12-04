@@ -79,6 +79,15 @@ def load():
                         any_value(website) website, any_value(city) city, any_value(lat) lat,
                         any_value(lon) lon from ov group by 1) v on v.event_obs_id = o.event_obs_id
     """).df()
+    # umbrella venue labels: DoNYC's "Smalls Jazz Club" covers three SmallsLIVE rooms; use the room its ticket page names
+    from ..events.corrections import ticket_venue_map
+    room = ticket_venue_map(dict(zip(obs.obs_id, obs.venue_raw)))
+    sel = obs.obs_id.isin(room)
+    global ROOM_FIX, UMBRELLA_LABELS
+    UMBRELLA_LABELS = {key(clean_venue(v) or "") for v in obs.loc[sel, "venue_raw"].dropna()} - {""}
+    ROOM_FIX = dict(zip(obs.loc[sel, "obs_id"], obs.loc[sel, "obs_id"].map(room)))
+    obs.loc[sel, "venue_raw"] = obs.loc[sel, "obs_id"].map(room)
+    obs.loc[sel, ["room_raw", "venue_web", "lat", "lon"]] = None
     perf = c.execute("""
       select k.event_obs_id obs_id, k.source, k.name_raw, k.performer_key, k.role, k.role_basis, k.link_basis,
              k.name_variants, k.link_evidence, p.billing_order, p.name_basis, p.performer_url_on_source purl
@@ -471,8 +480,18 @@ def fmt_time(t: str) -> str:
     return f"{h12}{':' + m if m != '00' else ''} {ap}"
 
 
+ROOM_FIX: dict = {}
+UMBRELLA_LABELS: set = set()
+
+
 def choose_venue(g, matched):
     cands = defaultdict(lambda: {"srcs": set(), "obs": [], "spell": Counter()})
+    fixed = [o for o in g["obs_id"] if o in ROOM_FIX]
+    for o in fixed:                               # the ticket page that named the room counts as a fetched source
+        v = clean_venue(ROOM_FIX[o])
+        cands[key(v)]["srcs"].add("fetch:smallslive.com")
+        cands[key(v)]["obs"].append("ticketpage:" + o)
+        cands[key(v)]["spell"][v] += 1.0
     for r in g.itertuples():
         v = clean_venue(r.venue_raw)
         if not v:
@@ -484,6 +503,8 @@ def choose_venue(g, matched):
     for u, tr, node, verdict, rr in matched:
         if verdict == "same" and node and node.get("location"):
             v = clean_venue(node["location"])
+            if fixed and v and key(v) in UMBRELLA_LABELS:
+                continue                          # the listing page repeats the umbrella label
             if v and not is_address(v):
                 k = key(v)
                 cands[k]["srcs"].add("fetch:" + LI.host_of(u))

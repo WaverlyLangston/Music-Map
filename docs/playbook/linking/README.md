@@ -12,7 +12,8 @@ Lessons: [lessons-learned.md](lessons-learned.md). Choices for Waverly: [open-de
 
 ## Run order
 
-Needs the venue pipeline (dedupe + display) and the event pipeline (dedupe + display) done for the month.
+Needs the venue pipeline (dedupe + display + `venuefix`) and the event pipeline (collect + `ticketvenue` + dedupe +
+display) done for the month.
 
 ```bash
 pip install -r requirements.txt geopandas
@@ -29,5 +30,7 @@ python -m pytest -q tests         # includes tests/test_norm_address.py
 
 ## December 2026 result
 
-1,330 performances → **1,074 mapped (80.8%)**, 256 on the review list. Audit 308/310 right venue and place at the
-first audit (Wilson LB 97.7%), the one error class then held back. Full numbers: [01-link.md](01-link.md).
+Second pass (current): 1,332 performances → **1,168 mapped (87.7%)**, 164 on the review list, after fixing DoNYC's
+SmallsLIVE umbrella label and 17 venue corrections. The first pass (1,074 mapped) had 49 wrong points at Smalls that
+its audit missed; re-scored, its audit was 94.2% (LB 91.0%). The same sample now: 307/307. Details:
+[`docs/linking/METHODS.md`](../../linking/METHODS.md), [`audit.md`](../../linking/audit.md).

@@ -26,6 +26,9 @@ def main(argv):
             run(int(m.group(1) or 0), int(m.group(2) or 1))
         elif step == "build":
             from .build import run
+            import atexit
+            from ..venuefix.__main__ import apply as _venuefix
+            atexit.register(_venuefix)    # curated venue corrections (data/venuefix/corrections.csv) go on top
             run()
         elif step == "review":
             from .review import sample

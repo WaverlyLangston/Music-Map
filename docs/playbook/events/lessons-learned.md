@@ -76,3 +76,11 @@ Actions mechanics.
 ## Performers
 Performer lessons (dataset, ledger, display values) moved to the performer playbook:
 [../performers/lessons-learned.md](../performers/lessons-learned.md).
+
+## Added 2026-12-04 (from event–venue linking)
+- **A listing site's venue page can be an umbrella.** DoNYC's "Smalls Jazz Club" holds every SmallsLIVE show; 244 of
+  349 were at Mezzrow or Jazzcultural. The event dedupe merges were right (same performer, date and time); the venue
+  value was wrong, and the event display showed "Smalls Jazz Club" for 139 shows at other rooms. Fixed with the
+  `ticketvenue` step and `python -m musicmap.eventdedupe.venuefix` (patch of current outputs; a full rebuild applies it
+  in prep). Two events still join a late Smalls listing to a Jazzcultural set (Justin Robinson, Dec 11–12): a full
+  rebuild should split them.

@@ -24,3 +24,10 @@
 - 2026-12-04 Permit "event location" records (street-segment names) clutter candidate lists; filter entity_kind event_location from candidates.
 - 2026-12-04 Cache name-similarity per (event name, venue) to cut scoring time.
 - 2026-12-04 Feed review-list fixes (venue duplicates, aliases, missing DIY venues) back to the venue pipeline before the next month's run.
+
+## Second pass (2026-12-04)
+- 2026-12-04 Potential issue: DoNYC's "Smalls Jazz Club" is an umbrella for Smalls, Mezzrow and Jazzcultural; 49 first-pass points were wrong and the audit missed them because every stored source agreed.
+- 2026-12-04 Potential issue: two events still merge a late-night Smalls listing (Songkick, 23:55) with a Jazzcultural set (22:30) — Justin Robinson, Dec 11–12; held as ambiguous; a full event-dedupe rebuild with the corrected venues should split them.
+- 2026-12-04 Went well: fetching the 349 ticket pages (Actions, ~13 min) settled the rooms; 285/287 agree with other sources.
+- 2026-12-04 Went well: venue merges/moves as a reviewed corrections file (ids stable, idempotent) instead of a full dedupe rerun.
+- 2026-12-04 Could be improved: audits should include "same-source-only" concentration checks (one source, one label, many events) and verify a few against the selling page.

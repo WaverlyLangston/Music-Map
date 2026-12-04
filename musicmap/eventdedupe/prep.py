@@ -32,6 +32,9 @@ PLACE_GENERIC = {"music", "jazz", "live", "dj", "djs", "party", "xmas", "christm
                  "entertainment", "nights", "club", "bar", "lounge", "rooftop", "fun", "vibes", "edition"}
 
 
+TICKET_ROOM: dict = {}
+
+
 def jl(s):
     if not isinstance(s, str) or not s:
         return None
@@ -108,6 +111,9 @@ def perf_rows(pf: pd.DataFrame) -> pd.DataFrame:
 
 
 def build():
+    global TICKET_ROOM
+    from ..events.corrections import ticket_venue_map
+    TICKET_ROOM = ticket_venue_map()
     WORK.mkdir(parents=True, exist_ok=True)
     ev, pf, vn = load()
     vn = vn.drop_duplicates("event_obs_id").set_index("event_obs_id")
@@ -144,8 +150,12 @@ def build():
         sets = []
         if r.source == "nycjazzrecord" and ex.get("same_line_sets") in (1, "1"):
             sets = N.parse_times_text(ex.get("times_text"))
-        # venue
+        # venue (an umbrella label such as DoNYC's "Smalls Jazz Club" for every SmallsLIVE room is replaced by the
+        # room its ticket page names; the umbrella's ids, URL, BIN and website are then not this event's)
         vname = v.name_raw if v is not None else None
+        if v is not None and r.event_obs_id in TICKET_ROOM and N.norm_venue(TICKET_ROOM[r.event_obs_id])[0] \
+                != N.norm_venue(vname)[0]:
+            vname, v = TICKET_ROOM[r.event_obs_id], None
         vn_n, room = N.norm_venue(vname)
         if v is not None and isinstance(v.room_raw, str) and v.room_raw:
             room = v.room_raw

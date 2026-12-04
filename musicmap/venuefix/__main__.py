@@ -1,0 +1,126 @@
+"""Curated venue corrections, applied on top of the venue dedupe and display outputs.
+
+    python -m musicmap.venuefix apply      # idempotent; run after scripts/dedupe_all.sh and after a display build
+
+data/venuefix/corrections.csv holds one reviewed decision per row (who, when, why, evidence):
+  merge       venue_id is the same business as target_id (duplicate record, a move, a rename, a room record):
+              its observations move to target_id; the record stays with status 'merged' and merged_into
+  relink_obs  the listed observations (';'-separated) were clustered into venue_id but belong to target_id
+  successor   venue_id closed and target_id now occupies its place (sets successor/predecessor ids)
+
+Venue ids never change: merged records keep their id with merged_into, so anything that referenced them still
+resolves. Writes data/venuefix/venue_id_crosswalk.parquet (old id -> kept id) and data/venuefix/applied.parquet.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+VF = ROOT / "data/venuefix"
+DD = ROOT / "data/dedupe"
+DSP = ROOT / "data/display"
+
+
+def _lst(x):
+    return list(x) if isinstance(x, (list, np.ndarray)) else []
+
+
+def _regroup_values(vv: pd.DataFrame, vids: set) -> pd.DataFrame:
+    """combine rows of the given venues that now share (venue_id, field, value_norm)."""
+    sel = vv.venue_id.isin(vids)
+    keep, todo = vv[~sel], vv[sel]
+    rows = []
+    for _, g in todo.groupby(["venue_id", "field", todo.value_norm.fillna(todo.value.astype(str))], sort=False):
+        r = g.iloc[0].copy()
+        if len(g) > 1:
+            src = sorted({s for x in g.sources for s in _lst(x)})
+            obs = sorted({s for x in g.obs_ids for s in _lst(x)})
+            r["sources"], r["obs_ids"] = src, obs
+            r["n_sources"], r["n_obs"] = len(src), len(obs)
+            r["first_seen"], r["last_seen"] = g.first_seen.min(), g.last_seen.max()
+            r["is_best"] = bool(g.is_best.any())
+        rows.append(r)
+    return pd.concat([keep, pd.DataFrame(rows)], ignore_index=True)
+
+
+def apply():
+    C = pd.read_csv(VF / "corrections.csv", dtype=str).fillna("")
+    L = pd.read_parquet(DD / "links.parquet")
+    V = pd.read_parquet(DD / "venues.parquet")
+    VV = pd.read_parquet(DD / "venue_values.parquet")
+    D = pd.read_parquet(DSP / "venue_display.parquet")
+    F = pd.read_parquet(DSP / "display_fields.parquet")
+    if "merged_into" not in V:
+        V["merged_into"] = pd.Series([None] * len(V), dtype="object")
+    if "merged_into" not in D:
+        D["merged_into"] = pd.Series([None] * len(D), dtype="object")
+    log, xw, touched = [], [], set()
+    for c in C.itertuples(index=False):
+        if c.action == "merge":
+            moved = L.venue_id == c.venue_id
+            n = int(moved.sum())
+            L.loc[moved, "venue_id"] = c.target_id
+            L.loc[moved, "key_or_reason"] = f"venuefix {c.id}: " + c.reason[:120]
+            mv = VV.venue_id == c.venue_id
+            VV.loc[mv, "venue_id"] = c.target_id
+            VV.loc[mv, "is_best"] = False
+            i = V.venue_id == c.venue_id
+            V.loc[i, ["status", "merged_into", "music_candidate"]] = ["merged", c.target_id, False]
+            j = D.venue_id == c.venue_id
+            D.loc[j, ["name", "address", "phone", "website", "lat", "lon"]] = None
+            D.loc[j, ["status", "merged_into", "possibly_closed"]] = ["merged", c.target_id, False]
+            k = F.venue_id == c.venue_id
+            F.loc[k, "show"] = False
+            F.loc[k, "reason"] = f"merged into {c.target_id} ({c.id})"
+            touched |= {c.venue_id, c.target_id}
+            xw.append(dict(old_id=c.venue_id, new_id=c.target_id, action="merge", correction=c.id, reason=c.reason))
+            log.append(dict(id=c.id, action=c.action, obs_moved=n, venue_rows=int(i.sum()), display_rows=int(j.sum())))
+        elif c.action == "relink_obs":
+            obs = set(c.obs_ids.split(";"))
+            m = L.obs_id.isin(obs) & (L.venue_id.isin([c.venue_id, c.target_id]))
+            L.loc[m, "venue_id"] = c.target_id
+            L.loc[m, "key_or_reason"] = f"venuefix {c.id}: " + c.reason[:120]
+            # move or split venue_values rows carried by those observations
+            src = VV[VV.venue_id == c.venue_id]
+            new_rows, drop = [], []
+            for idx, r in src.iterrows():
+                o = set(_lst(r.obs_ids))
+                if not o & obs:
+                    continue
+                stay, go = o - obs, o & obs
+                r2 = r.copy()
+                r2["venue_id"], r2["obs_ids"], r2["n_obs"], r2["is_best"] = c.target_id, sorted(go), len(go), False
+                new_rows.append(r2)
+                if stay:
+                    VV.at[idx, "obs_ids"], VV.at[idx, "n_obs"] = sorted(stay), len(stay)
+                else:
+                    drop.append(idx)
+            VV = pd.concat([VV.drop(index=drop), pd.DataFrame(new_rows)], ignore_index=True)
+            touched |= {c.venue_id, c.target_id}
+            xw.append(dict(old_id=c.venue_id, new_id=c.target_id, action="relink_obs", correction=c.id,
+                           reason=c.reason))
+            log.append(dict(id=c.id, action=c.action, obs_moved=int(m.sum()), venue_rows=len(new_rows),
+                            display_rows=0))
+        elif c.action == "successor":
+            V.loc[V.venue_id == c.venue_id, "successor_id"] = c.target_id
+            V.loc[V.venue_id == c.target_id, "predecessor_id"] = c.venue_id
+            V.loc[V.venue_id == c.venue_id, "status"] = "closed"
+            log.append(dict(id=c.id, action=c.action, obs_moved=0, venue_rows=1, display_rows=0))
+    VV = _regroup_values(VV, touched)
+    L.to_parquet(DD / "links.parquet", index=False)
+    V.to_parquet(DD / "venues.parquet", index=False)
+    VV.to_parquet(DD / "venue_values.parquet", index=False)
+    D.to_parquet(DSP / "venue_display.parquet", index=False)
+    F.to_parquet(DSP / "display_fields.parquet", index=False)
+    pd.DataFrame(xw).to_parquet(VF / "venue_id_crosswalk.parquet", index=False)
+    A = pd.DataFrame(log)
+    A.to_parquet(VF / "applied.parquet", index=False)
+    print(A.to_string(index=False))
+
+
+if __name__ == "__main__":
+    {"apply": apply}[(sys.argv[1:] or ["apply"])[0]]()

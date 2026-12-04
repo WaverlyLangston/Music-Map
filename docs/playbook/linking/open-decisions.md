@@ -2,10 +2,9 @@
 
 Options to raise coverage without losing accuracy, roughly by events gained per unit of risk.
 
-1. **Fix the Smalls/Mezzrow/JazzCultural event merge** in the event dedupe (≈93 events). No rule change here; most
-   would then map cleanly. *Recommended.*
-2. **Fix the venue duplicates and the Saint Vitus move** in the venue dedupe/display (≈20–30 events: Saint Vitus 12,
-   Bowery Palace 3, Pianos 2, Dizzy's Club / Jazz at Lincoln Center addresses 13).
+1. ~~Fix the Smalls/Mezzrow/JazzCultural event merge~~ — **done 2026-12-04** (umbrella label fixed from ticket pages).
+2. ~~Fix the venue duplicates and the Saint Vitus move~~ — **done 2026-12-04** (`data/venuefix/corrections.csv`).
+   Still open: Dizzy's Club / Jazz at Lincoln Center addresses (10 events).
 3. **Loosen eligibility for venues whose only failure is "address not shown"** when the event's own stated address
    matches the venue's stored address (≈15 events: Jazz at Lincoln Center, CMS, Ernest Records, Seeds, The Record
    Shop). The pin would come from the venue's stored coordinates, not a shown address.
