@@ -208,7 +208,10 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
         dir_only = [x for x in strong if x != "name" and sig[x][3] == "nycjazzrecord_dir"]
         if len(dir_only) > 1:                 # one directory row = one signal, however many facts it carries
             strong = [x for x in strong if x not in dir_only] + ["directory"]
-        n_strong = len(strong) + (1 if "ledger" in sig and strong else 0)
+        # a ledger key built from the listing's own name (+ address) restates those facts: it adds a signal only when
+        # the key is a platform venue id, which is independent of the name
+        led_pid = "ledger" in sig and "|" not in str(sig["ledger"][1])
+        n_strong = len(strong) + (1 if led_pid and strong else 0)
         score = sum(W["name_" + sig["name"][0]] if s == "name" else W[s] for s in sig if s in W or s == "name")
         # event geocode (geocode of a stated address first, then source coordinates)
         pts = [(o["lat"], o["lon"]) for o in obs if o["lat"] is not None and not (isinstance(o["lat"], float)

@@ -10,10 +10,13 @@ Options to raise coverage without losing accuracy, roughly by events gained per 
    Shop). The pin would come from the venue's stored coordinates, not a shown address.
 4. **Decide on "possibly closed" venues that still have December events** (14 events: Cassette 8, The Wood Shop 5,
    The Green Room 42): events are strong evidence the venue is open; clearing the flag would map them.
-5. **Add a name + same-source-history signal** for name-only listings (NYC Noise, NYC Jazz Record lines without a
-   directory entry: Cafe Wha? 13, The Laundromat 8, Scholes Street Studio 4…): once a ledger key is confirmed in one
-   month, a later month could accept name + ledger. Currently the ledger is never a second signal on its own by
-   design; this would change that rule.
+5. **Name-only listings and the ledger.** The ledger maps an event-side venue key to a venue: a platform venue id
+   (`donyc:<slug>`, `omr:<slug>`, `ra:<id>`, `dice:<slug>`) or, when a listing has none, `source|name|address`.
+   A confirmed entry from an earlier run counts as one signal during scoring (stage 2), never alone. Keys built from
+   the name do not count beside that same name (the same fact twice; fixed in code 2026-12-04). The option: accept
+   name + a confirmed *name* key for listing sources that only ever give names (NYC Noise, NYC Jazz Record lines with no
+   directory entry) once that key was confirmed through co-listed events in earlier months. Gains ≈30 events a month
+   (Cafe Wha?, The Laundromat, Scholes Street Studio…); risk: a name reused by another place.
 6. **Light verification fetching** (ticket-page JSON-LD, venue contact page) for review cases, to add a location
    signal where the listing had none.
 7. **Add missing venues** surfaced by the review list (The Club Room, P.I.T., Blank Forms on Lafayette, Juna, Casa
