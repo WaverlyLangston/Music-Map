@@ -28,6 +28,26 @@ def _n(x):
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else x
 
 
+def performer_cards() -> dict:
+    """event_id -> JSON list of trusted performers' display values (performer pipeline, display_ok only)."""
+    pd_ = ROOT / "data/performerdisplay"
+    if not (pd_ / "performer_display_events.parquet").exists():
+        return {}
+    pe = pd.read_parquet(pd_ / "performer_display_events.parquet")
+    pf = pd.read_parquet(pd_ / "performer_display.parquet")
+    pf = pf[pf.display_ok]
+    cols = ["website_url", "spotify_url", "bandcamp_url", "youtube_url", "apple_music_url", "soundcloud_url"]
+    card = {r.performer_id: {"performer_id": r.performer_id, "name": r.display_name,
+                             **{c.replace("_url", ""): getattr(r, c) for c in cols if isinstance(getattr(r, c), str)}}
+            for r in pf.itertuples(index=False)}
+    out = {}
+    for e, g in pe.sort_values(["event_id", "billing_order"]).groupby("event_id"):
+        cs = [dict(card[p], role=r) for p, r in zip(g.performer_id, g.role) if p in card]
+        if cs:
+            out[e] = json.dumps(cs)
+    return out
+
+
 def zcta_lookup(points: gpd.GeoDataFrame) -> pd.Series:
     g = json.loads((ROOT / "data/collect/ref/modzcta.geojson").read_text())
     z = gpd.GeoDataFrame([{"zcta": f["properties"]["modzcta"], "geometry": shape(f["geometry"])}
@@ -78,6 +98,7 @@ def build(t=None):
             signals=r.signals, method="rule", distance_m=dist, distance_flag=bool(dflag),
             flags=",".join(flags), reason=reason[:200]))
     P = pd.DataFrame(rows)
+    P["performer_cards"] = P.event_id.map(performer_cards())
     for c in ("performers",):
         P[c] = P[c].map(lambda x: json.dumps(list(x)) if isinstance(x, (list, np.ndarray)) else x)
     G = gpd.GeoDataFrame(P, geometry=[Point(xy) for xy in zip(P.lon, P.lat)], crs="EPSG:4326")
@@ -88,7 +109,9 @@ def build(t=None):
     G.to_file(OUT / "event_points.geojson", driver="GeoJSON")
 
     # ---------------------------------------------------------------- review --
-    U = D[D.decision != "match"].merge(ev[["event_id", "name", "date", "start", "venue_name", "parent_id",
+    from . import closedcheck
+    C = closedcheck.run(D, S, t, TODAY)
+    U = D[(D.decision != "match") & ~D.event_id.isin(C.event_id)].merge(ev[["event_id", "name", "date", "start", "venue_name", "parent_id",
                                            "same_night_group", "series_id"]], on="event_id")
     obs_g = eo.groupby("event_id")
     urows = []
@@ -135,8 +158,18 @@ def build(t=None):
     L = ledger(eo, D, S, hard)
     L.to_parquet(OUT / "venue_link_ledger.parquet", index=False)
 
+    # accumulating ledgers: event-source venue ids (from mapped events only) and rooms/aliases
+    from . import ledgers
+    K = pd.read_parquet(WORK / "venue_keys.parquet")
+    Vr = V.reset_index()
+    ido = ledgers.observe_ids(eo, D, K)
+    IDS = ledgers.summarize_ids(ido)
+    ledgers.id_report(IDS, G)
+    REL = ledgers.observe_relations(eo, D, S, K, Vr)
+
     review_md(R, G)
     duck(G, R, PD)
+    print(f"closed-venue review {len(C)}  id ledger {len(IDS)} ids  relation observations {len(REL)}")
     print(f"points {len(G)}  review {len(R)}  pairs {len(PD)}  ledger {len(L)} "
           f"({L.status.value_counts().to_dict()})")
     return G, R, PD, L
@@ -222,12 +255,18 @@ def duck(G, R, PD) -> None:
         p.unlink()
     con = duckdb.connect(str(p))
     for name, f in [("event_points", "event_points.parquet"), ("review", "review_unmatched.parquet"),
-                    ("pairs", "pair_decisions.parquet"), ("ledger", "venue_link_ledger.parquet")]:
+                    ("pairs", "pair_decisions.parquet"), ("ledger", "venue_link_ledger.parquet"),
+                    ("closed_review", "closed_venue_review.parquet"), ("venue_ids", "ledger/venue_ids.parquet"),
+                    ("venue_relations", "ledger/venue_relations.parquet")]:
+        if not (OUT / f).exists():
+            continue
         con.execute(f"create table {name} as select * exclude (geometry) from '{OUT / f}'" if name == "event_points"
                     else f"create table {name} as select * from '{OUT / f}'")
+    # the final dataset: confident events x confident venues x confident match, with trusted performers' cards.
+    # The map shows the venue only (no room); `room` stays in event_points as data.
     con.execute("""create view map_points as select event_id, venue_id, lat, lon, event_name, date, start, doors,
-        performers, ticket_url, info_url, price, age_policy, status, venue_name, venue_address, venue_website, room,
-        parent_id, same_night_group, series_id, borough, zcta, match_confidence, distance_flag, flags
+        performers, performer_cards, ticket_url, info_url, price, age_policy, status, venue_name, venue_address,
+        venue_website, parent_id, same_night_group, series_id, borough, zcta, match_confidence, distance_flag, flags
         from event_points""")
     con.execute("create view unmatched_review as select * from review")
     con.execute("create view flagged_points as select * from event_points where distance_flag or flags <> ''")

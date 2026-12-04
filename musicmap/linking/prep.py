@@ -260,6 +260,8 @@ def build_venues(con, recs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
             return "not_music_candidate"
         if r.possibly_closed is True:
             return "possibly_closed"
+        if r.status == "closed":                      # venue dataset says closed (licence end, RIP note, …)
+            return "closed"
         if not isinstance(r.d_name, str):
             return "name_not_shown"
         if not isinstance(r.d_address, str) or r.address_withheld is True:
@@ -311,6 +313,22 @@ def build_venues(con, recs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                          where field in ('name','alt_name','dba','legal_name')""").df()
     for r in vn.itertuples(index=False):
         add(r.venue_id, "name", N.norm_name(r.value), r.src, None)
+    # confirmed rooms/aliases (4+ events in earlier runs, never another confirmed venue's own name): extra names
+    from .ledgers import confirmed_relations, load_ids
+    own = {}
+    for vid, kind, key, *_ in keys:
+        if kind == "name" and key:
+            own.setdefault(key, set()).add(vid)
+    elig = set(V.venue_id[V.eligible])
+    for r in confirmed_relations().itertuples(index=False):
+        if not ((own.get(r.name_norm, set()) & elig) - {r.venue_id}):
+            add(r.venue_id, "name", r.name_norm, "relation_ledger", None)
+    # event-source venue ids the venue dataset doesn't carry, once highly certain in earlier runs
+    ids = load_ids()
+    have = {k for _, kind, k, *_ in keys if kind == "pid"}
+    for r in ids[ids.status == "highly_certain"].itertuples(index=False):
+        if r.pid not in have:
+            add(r.venue_id, "pid", r.pid, "id_ledger", None)
     K = pd.DataFrame(keys, columns=["venue_id", "kind", "key", "source", "obs_id", "extra"]).drop(columns="extra")
     K = K.drop_duplicates(["venue_id", "kind", "key", "source", "obs_id"])
     names = K[K.kind == "name"].copy()

@@ -33,6 +33,8 @@ OUT = ROOT / "data/linking"
 WORK = OUT / "work"
 THRESH = OUT / "thresholds.json"
 PIN: dict = {}
+IDS: dict = {}          # pid -> (venue_id, status) from the id ledger (earlier runs)
+RELNAMES: dict = {}     # venue_id -> confirmed room/alias names (relation ledger, earlier runs)
 VNAME: dict = {}
 VLOC: dict = {}
 LEDGER = OUT / "venue_link_ledger.parquet"
@@ -41,7 +43,8 @@ DEFAULT_T = {"min_signals": 2, "min_margin": 3.0, "distance_flag_m": 75, "near_n
              "low_name_sim": 0.5, "spatial_m": 250, "zip_conflict_m": 400,
              "display_name_sim": 0.6, "event_conflict_m": 250}
 W = {"name_exact": 3.0, "name_loose": 2.6, "name_near": 2.0, "name_generic": 0.5, "location": 3.0, "platform": 4.0,
-     "website": 2.5, "phone": 2.5, "ledger": 1.0}
+     "website": 2.5, "phone": 2.5, "ledger": 1.0,
+     "platform_certain_bonus": 1.5}     # an event-source venue id seen with this venue on 4+ earlier events
 
 
 def near_name(a: str, b: str) -> bool:
@@ -132,6 +135,11 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
     vkeys = defaultdict(lambda: defaultdict(dict))        # venue -> kind -> key -> [sources]
     for r in K.itertuples(index=False):
         vkeys[r.venue_id][r.kind].setdefault(r.key, set()).add(r.source)
+    global IDS, RELNAMES
+    from .ledgers import confirmed_relations, load_ids
+    ids = load_ids()
+    IDS = {r.pid: (r.venue_id, r.status) for r in ids.itertuples(index=False)}
+    RELNAMES = confirmed_relations().groupby("venue_id").name_norm.agg(set).to_dict()
     eo["pids"] = eo.pids.map(lambda x: list(x) if x is not None else [])
     eo = eo.astype(object).where(eo.notna(), None)
     obs_by_ev = {e: g.to_dict("records") for e, g in eo.groupby("event_id")}
@@ -182,8 +190,10 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
                     if "location" not in sig or sig["location"][0] != "addr":
                         sig["location"] = ("addr", o["address_raw"] or ak, ak, o["source"])
             for p in o["pids"] or []:
-                if p in vk.get("pid", {}):
-                    sig.setdefault("platform", ("pid", p, p, o["source"]))
+                if p in vk.get("pid", {}) and IDS.get(p, ("", ""))[1] != "conflict":
+                    hc = IDS.get(p) == (v, "highly_certain")
+                    if "platform" not in sig or hc:
+                        sig["platform"] = ("pid_highly_certain" if hc else "pid", p, p, o["source"])
             if o["site"] and o["site"] in vk.get("site", {}):
                 sig.setdefault("website", ("domain", o["website"], o["site"], o["source"]))
             if o["phone"] and o["phone"] in vk.get("phone", {}):
@@ -213,6 +223,8 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
         led_pid = "ledger" in sig and "|" not in str(sig["ledger"][1])
         n_strong = len(strong) + (1 if led_pid and strong else 0)
         score = sum(W["name_" + sig["name"][0]] if s == "name" else W[s] for s in sig if s in W or s == "name")
+        if sig.get("platform", ("",))[0] == "pid_highly_certain":
+            score += W["platform_certain_bonus"]
         # event geocode (geocode of a stated address first, then source coordinates)
         pts = [(o["lat"], o["lon"]) for o in obs if o["lat"] is not None and not (isinstance(o["lat"], float)
                                                                                   and math.isnan(o["lat"]))]
@@ -240,7 +252,7 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
             cons.append("ledger rejected")
         dname = vr.d_name if isinstance(vr.d_name, str) else vr.v_name
         dn = N.split_room(dname)[0] or N.norm_name(dname) if isinstance(dname, str) else ""
-        display_sim = max((1.0 if en == dn else N.name_sim(en, dn) for o in obs
+        display_sim = max((1.0 if en == dn or en in RELNAMES.get(v, ()) else N.name_sim(en, dn) for o in obs
                            for en in {o["name_base"], o["name_n"]} - {"", None}), default=0.0)
         out.append(dict(
             event_id=e, venue_id=v, display_sim=round(display_sim, 3), name_dissent="; ".join(sorted(set(dissent))), event_conflict=ev_conflict.get(e, ""), via=r.via, n_signals=n_strong, strong=",".join(strong), score=round(score, 2),

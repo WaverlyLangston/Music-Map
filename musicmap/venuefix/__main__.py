@@ -7,6 +7,8 @@ data/venuefix/corrections.csv holds one reviewed decision per row (who, when, wh
               its observations move to target_id; the record stays with status 'merged' and merged_into
   relink_obs  the listed observations (';'-separated) were clustered into venue_id but belong to target_id
   successor   venue_id closed and target_id now occupies its place (sets successor/predecessor ids)
+  set_status  outcome of a closed-venue review (docs/linking/closed_venue_review.md): target_id is `open` or
+              `closed`; `open` also clears the display stage's possibly_closed flag
 
 Venue ids never change: merged records keep their id with merged_into, so anything that referenced them still
 resolves. Writes data/venuefix/venue_id_crosswalk.parquet (old id -> kept id) and data/venuefix/applied.parquet.
@@ -105,6 +107,15 @@ def apply():
                            reason=c.reason))
             log.append(dict(id=c.id, action=c.action, obs_moved=int(m.sum()), venue_rows=len(new_rows),
                             display_rows=0))
+        elif c.action == "set_status":                # outcome of a closed-venue review: target_id holds open|closed
+            st = c.target_id.strip().lower()
+            V.loc[V.venue_id == c.venue_id, "status"] = st
+            j = D.venue_id == c.venue_id
+            D.loc[j, "status"] = st
+            if st == "open":
+                D.loc[j, "possibly_closed"] = False
+            log.append(dict(id=c.id, action=c.action, obs_moved=0, venue_rows=int((V.venue_id == c.venue_id).sum()),
+                            display_rows=int(j.sum())))
         elif c.action == "successor":
             V.loc[V.venue_id == c.venue_id, "successor_id"] = c.target_id
             V.loc[V.venue_id == c.target_id, "predecessor_id"] = c.venue_id

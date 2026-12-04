@@ -190,6 +190,10 @@ Each displayable performance gets one confirmed venue and that venue's display p
   ineligible 32, no candidate 16, constraint conflict 14, ambiguous 12). Second pass after fixing DoNYC's SmallsLIVE
   umbrella label (ticket pages name Smalls / Mezzrow / Jazzcultural) and 17 curated venue corrections
   (`data/venuefix/`, Saint Vitus move, Bowery Palace rename, duplicates).
+- **Current (with end-of-stage add-ons):** 1,161 mapped; 150 unmatched review; 21 at venues marked closed go to a
+  separate closed-venue review (`docs/linking/closed_venue_review.md`). Accumulating ledgers in `data/linking/ledger/`:
+  event-source venue ids (accuracy in `docs/linking/id_accuracy.md`) and rooms/aliases (confirmed at 4+ events, 2+
+  sources). The map dataset (`map_points`) carries trusted performers' cards and shows the venue only, no room.
 - Rule: ≥2 independent signals (name, stated address/BIN, platform venue id, website, phone; NYC Jazz Record's Club
   Directory as one signal), eligible venue (music candidate, name + address + pin shown, not possibly closed), a
   2.0-point margin, event sources agreeing on one place, and the event's venue name matching the venue's shown name.

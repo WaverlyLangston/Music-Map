@@ -6,6 +6,7 @@ performance one venue and that venue's display pin, or a place on the review lis
 | Stage | File | Code | Data | Docs |
 |---|---|---|---|---|
 | 1 link | [01-link.md](01-link.md) | `musicmap/linking/` (`prep`, `match`, `outputs`, `checkmap`) | `data/linking/` | `docs/linking/` |
+| 1a end-of-stage checks (run inside `outputs`) | [01-link.md](01-link.md#end-of-stage-add-ons) | `closedcheck`, `ledgers` | `data/linking/closed_venue_review.parquet`, `data/linking/ledger/` | `closed_venue_review.md`, `id_accuracy.md` |
 
 Prompt (verbatim): [prompts/event-venue-linking-prompt.md](prompts/event-venue-linking-prompt.md).
 Lessons: [lessons-learned.md](lessons-learned.md). Choices for Waverly: [open-decisions.md](open-decisions.md).

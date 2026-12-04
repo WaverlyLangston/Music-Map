@@ -21,6 +21,45 @@ Audit (self-estimates, [audit.md](audit.md)): right venue and right place 308/31
 97.7%) before the last rule change; both errors were one class (DoNYC "Smalls" listings merged with Mezzrow /
 JazzCultural shows) and are now held back; remaining sample 307/307, lower bound 98.8%.
 
+## Add-ons at the end of the linking stage (2026-12-04, current result)
+
+**Result now:** 1,332 performances → **1,161 mapped** · 150 on the unmatched review list · **21 on the closed-venue
+review** (separate). The 7 points that left the map were at venues the venue dataset calls closed (Downtown Music
+Gallery 5, National Jazz Museum in Harlem 1, Hostos Center 1); they are now on the closed-venue review.
+
+**Final dataset = what users see.** `event_points` (view `map_points`) is the only output shown, and only on the map:
+confident events (event pipeline) × confident venues (venue pipeline: name, address and pin shown, not closed or
+possibly closed) × a confident match, with trusted performers' display values (`performer_cards`, from the performer
+pipeline, display_ok only; 168 events have one). The map shows the venue only; the event's room stays in
+`event_points.room` as data and is not in `map_points`. If a venue's address isn't confident, its events aren't shown.
+
+**1. Closed-venue check** (`musicmap/linking/closedcheck.py`). Confident events with no good match among confirmed
+venues that do match, by the full map rule (2+ signals, margin, no constraint, sources agree), a venue marked closed
+(`status = closed`) or possibly closed (website check) → `data/linking/closed_venue_review.parquet` and
+[`closed_venue_review.md`](closed_venue_review.md), grouped by venue. Not on the map, not on the unmatched list. After
+review, record `set_status open|closed` in `data/venuefix/corrections.csv`; the next run matches them normally.
+Eligibility now also excludes `status = closed` (before, only possibly closed).
+
+**2. Rooms and aliases ledger** (`musicmap/linking/ledgers.py`, `data/linking/ledger/relation_observations.parquet` →
+`venue_relations.parquet`). Observed on confident events that a source names differently from the confirmed venue
+they map to, or that their stated address places at a confirmed venue (one observation per venue, name and event, with
+the event's date and time). Tiers by distinct events: 1 single · 2 probable · 3 very likely · 4+ highly certain.
+**Confirmed** = 4+ events named so by 2+ sources and never `conflict` (the name is another venue record's own name, or
+is seen at another venue). Confirmed names become extra names of the venue on later runs (name signal; the
+shown-name check accepts them). First run: 11 candidate pairs, 4 conflicts (e.g. "Jazz at Lincoln Center" at Dizzy's
+Club, "The Wood Shop" at The Meadows), none confirmed.
+
+**3. Event-source venue id ledger** (`ledgers.py`, `id_observations.parquet` → `venue_ids.parquet`,
+[`id_accuracy.md`](id_accuracy.md)). Built only from mapped events (never from the relations ledger). Per id: the venue,
+distinct events, whether the venue dataset carries the id for that venue (`agree`), for another (`disagree`), or not at
+all (`unlinked`), and how consistent the event sources' name and address are. Tiers 1–4+ as above; an id seen with two
+venues is `conflict` and never counts. Effect on matching (from earlier runs only): a highly-certain id adds +1.5 to
+the score; a highly-certain id the venue dataset doesn't carry (Eventbrite, RA) becomes a platform signal; conflict ids
+are ignored. First run: 200 ids — DoNYC 77 (41 highly certain), Oh My Rockness 56 (30), Dice 24 (13), Eventbrite 39
+(unlinked), RA 4; no conflicts.
+
+All three ledgers read only entries from earlier days, so a run never confirms itself.
+
 ## Second pass (2026-12-04, after the SmallsLIVE and venue fixes) — current result
 
 | | events |

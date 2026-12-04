@@ -1,15 +1,15 @@
 # Unmatched displayable performances — review list (2026-12-04)
 
-164 of 1332 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+150 of 1311 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
 | one_signal_only | 90 |
-| venue_ineligible | 32 |
+| venue_ineligible | 19 |
 | no_candidate | 16 |
-| constraint_conflict | 14 |
+| constraint_conflict | 13 |
 | ambiguous | 12 |
 
 ## Recurring event-side venues (likely missing from or weak in the venue dataset)
@@ -21,42 +21,39 @@
 | The Roxy Lounge at Roxy Hotel | 12 | constraint_conflict | The Django | True | name,directory |
 | The Club Room | 11 | one_signal_only | The Club Room | False | directory |
 | Dizzy’s Club | 9 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
-| Cassette | 8 | venue_ineligible | Cassette | False | name,location,platform,website |
 | the laundromat | 8 | one_signal_only | The Laundromat | False | name |
-| The Wood Shop | 5 | venue_ineligible | The Wood Shop | False | name,location,platform |
 | Birdland | 5 | one_signal_only | Birdland | False | name |
-| scholes st. studio | 4 | one_signal_only | Scholes Street Studio | True | name |
 | Jazz at Lincoln Center | 4 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
-| p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
+| scholes st. studio | 4 | one_signal_only | Scholes Street Studio | True | name |
 | lowlands | 3 | one_signal_only | Lowlands Bar | True | name |
-| Seeds | 3 | venue_ineligible | Seeds | False | name,location |
 | Chamber Music Society of Lincoln Center | 3 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
-| st. michael's church | 2 | one_signal_only | Saint Michael's Russian Catholic Church | False | name |
+| Seeds | 3 | venue_ineligible | Seeds | False | name,location |
+| p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
 | light & sound design | 2 | one_signal_only | Light & Sound Design | False | name |
 | fringe records | 2 | one_signal_only | Fringe Records | True | name |
 | big bar | 2 | one_signal_only | BIG BAR | False | name |
-| The Record Shop | 2 | venue_ineligible | The Record Shop | False | name,directory |
+| st. michael's church | 2 | one_signal_only | Saint Michael's Russian Catholic Church | False | name |
 | Jazzcultural | 2 | ambiguous | Smalls Jazz Club | True | name,location,website |
 | the old american can factory | 2 | one_signal_only | The Old American Can Factory | True | name |
 | roulette | 2 | one_signal_only | Roulette | False | name |
-| Ernest Records | 1 | venue_ineligible | Ernest Records | False | name,location,platform |
+| The Record Shop | 2 | venue_ineligible | The Record Shop | False | name,directory |
+| Casa Clara | 1 | no_candidate | — | None | nan |
 | Dizzys Club Coca-Cola | 1 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
 | Brooklyn Paramount | 1 | constraint_conflict | Irving Plaza | True | name,location,platform,website,phone |
-| Casa Clara | 1 | no_candidate | — | None | nan |
-| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
-| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
+| Bethel Woods | 1 | venue_ineligible | Bethel Woods | False | name,platform |
 | 360 Record Shop | 1 | venue_ineligible | The Record Shop | False | name,location |
+| Big Bar | 1 | venue_ineligible | BIG BAR | False | name,location |
 | 304 bond | 1 | no_candidate | — | None | nan |
-| The Green Room at Yotel | 1 | venue_ineligible | The Green Room 42 | False | name,directory |
 | Tarrytown Music Hall | 1 | one_signal_only | Tarrytown Music Hall | False | name |
 | New York Public Library for the Performing Arts -Bruno Walter Auditorium | 1 | one_signal_only | CENTRAL PARK WEST between WEST 65 STREET and WEST 64 STREET | False | location |
 | G's Louise | 1 | no_candidate | — | None | nan |
-| InterContinental New York Barclay’s Club | 1 | venue_ineligible | InterContinental New York Barclay’s Club | False | name,directory |
-| Greenwich House Music School | 1 | one_signal_only | Greenwich House Music School | True | name |
+| Ernest Records | 1 | venue_ineligible | Ernest Records | False | name,location,platform |
 | Good Shepard Church | 1 | venue_ineligible | Good Shepard Church | False | name,directory |
-| Jamaica Center for Arts and Learning | 1 | constraint_conflict | Jamaica Center for Arts and Learning | True | name,directory |
-| Big Bar | 1 | venue_ineligible | BIG BAR | False | name,location |
-| Bethel Woods | 1 | venue_ineligible | Bethel Woods | False | name,platform |
+| Greenwich House Music School | 1 | one_signal_only | Greenwich House Music School | True | name |
+| InterContinental New York Barclay’s Club | 1 | venue_ineligible | InterContinental New York Barclay’s Club | False | name,directory |
+| Jamaica Center for Arts and Learning | 1 | venue_ineligible | Jamaica Center for Arts and Learning | False | name,directory |
+| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
+| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
 | empire stage | 1 | one_signal_only | Empire Stage | True | name |
 | Trinity Lutheran Church, Staten Island | 1 | one_signal_only | Trinity Lutheran Church | False | location |
 | church of st. mary the virgin | 1 | one_signal_only | The Church of Saint Mary the Virgin | True | name |
@@ -65,7 +62,7 @@
 | blank forms on lafayette | 1 | no_candidate | — | None | nan |
 | king killer studios | 1 | one_signal_only | King Killer Studios | True | name |
 | juna | 1 | no_candidate | — | None | nan |
-| issue project room | 1 | one_signal_only | ISSUE Project Room | True | name |
+| issue project room | 1 | one_signal_only | ISSUE Project Room | False | name |
 | giorno poetry systems | 1 | no_candidate | — | None | nan |
 | figure 8 studios | 1 | no_candidate | — | None | nan |
 | flux iv | 1 | one_signal_only | Flux Factory | True | name |
@@ -100,7 +97,6 @@
 | 2026-12-03 | Jon Regen Quartet | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2026-12-06 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2026-12-07 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
-| 2026-12-10 | Thursday Night Jazz Presents: Tyreek McDole | Jamaica Center for Arts and Learning | constraint_conflict | event sources disagree on venue: eventbrite:Jamaica Performing Arts Center @ 153-10 Jamaica Avenue, Jamaica, NY 11432, J | Jamaica Center for Arts and Learning |
 | 2026-12-10 | Jon Regen Quartet | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2026-12-13 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2026-12-14 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
@@ -216,34 +212,21 @@
 | 2026-12-29 | Vinyl After Hours | Mezzrow | one_signal_only | best has name only | Mezzrow |
 | 2026-12-30 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-30 | Vinyl After Hours | Mezzrow | one_signal_only | best has name only | Mezzrow |
-| 2026-12-01 | Bob Bellerue, Invisible Scissors, Katie Porter/Laura Ortman/ | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
 | 2026-12-02 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2026-12-02 | Beethoven Piano Sonatas III | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
-| 2026-12-03 | Foyer Red, Oddy Knocky, Like a Doll | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
 | 2026-12-03 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
-| 2026-12-04 | Simon Hanes, Grape Wayne, Whenwolves | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
 | 2026-12-04 | Jonathan Moritz High Standard Trio with Shayna Dulberger, Ch | InterContinental New York Barclay’s Club | venue_ineligible | venue_ineligible: name_not_shown | InterContinental New York Barclay’s Club |
-| 2026-12-04 | Austeria - The Fields of Asphodel Tour | The Wood Shop | venue_ineligible | venue_ineligible: possibly_closed | The Wood Shop |
 | 2026-12-04 | David Chesky Trio | Good Shepard Church | venue_ineligible | venue_ineligible: name_not_shown | Good Shepard Church |
 | 2026-12-04 | Alex Hamburger Trio | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-05 | TBA (🌀 notaflof) | 360 Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
-| 2026-12-05 | Temple of The Fuzz Witch, Restless Spirit, False Gods, Ruste | The Wood Shop | venue_ineligible | venue_ineligible: possibly_closed | The Wood Shop |
 | 2026-12-06 | Devin Gray | Big Bar | venue_ineligible | venue_ineligible: not_music_candidate | BIG BAR |
-| 2026-12-07 | Plastic, Andrew Danforth, Warrn "Trae" Crudup & Ayumi Ishito | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
-| 2026-12-08 | Possessed by Paul James, Coleman Williams | The Wood Shop | venue_ineligible | venue_ineligible: possibly_closed | The Wood Shop |
-| 2026-12-08 | Moon Mullins, Luke Bergman, Charlotte Greve | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
+| 2026-12-10 | Thursday Night Jazz Presents: Tyreek McDole | Jamaica Center for Arts and Learning | venue_ineligible | venue_ineligible: closed | Jamaica Center for Arts and Learning |
 | 2026-12-11 | Jake Samuel | Ernest Records | venue_ineligible | venue_ineligible: address_not_shown | Ernest Records |
-| 2026-12-12 | Mortician, Immortal Suffering, Fermented Mess, Encryption, D | The Wood Shop | venue_ineligible | venue_ineligible: possibly_closed | The Wood Shop |
-| 2026-12-14 | Ebba, Aggie Miller, Maya Keren | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
-| 2026-12-15 | Nisa (Album Release), Jane Paknia | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
 | 2026-12-16 | Stephan Crump | Seeds | venue_ineligible | venue_ineligible: address_not_shown | Seeds |
 | 2026-12-17 | Stephan Crump | Seeds | venue_ineligible | venue_ineligible: address_not_shown | Seeds |
 | 2026-12-18 | A Big Band Holiday to Remember featuring Remember Jones | Bethel Woods | venue_ineligible | venue_ineligible: address_not_shown | Bethel Woods |
 | 2026-12-18 | Angela Morris Big Band | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-18 | Stephan Crump | Seeds | venue_ineligible | venue_ineligible: address_not_shown | Seeds |
-| 2026-12-18 | Travess, Lillie Gazer, Sam Cope, Early Worm | Cassette | venue_ineligible | venue_ineligible: possibly_closed | Cassette |
-| 2026-12-18 | Corinne | The Green Room at Yotel | venue_ineligible | venue_ineligible: possibly_closed | The Green Room 42 |
-| 2026-12-20 | away with words, Me+you, Shimmering, allison, Brickarms | The Wood Shop | venue_ineligible | venue_ineligible: possibly_closed | The Wood Shop |
 | 2026-12-26 | Carlos Henriquez Nonet | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-28 | Carlos Henriquez Nonet | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-29 | Carlos Henriquez Nonet | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |

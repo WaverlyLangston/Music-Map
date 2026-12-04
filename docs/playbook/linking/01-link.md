@@ -36,3 +36,17 @@ venue's shown name. Details and reasons: [`docs/linking/METHODS.md`](../../linki
 Recurring unmatched event-side venues: Mezzrow 59, JazzCultural 34, Cafe Wha? 13, Roxy Lounge at Roxy Hotel 12, Saint
 Vitus 12, The Club Room 11, Dizzy's Club 9, Cassette 8, The Laundromat 8, The Wood Shop 5, Birdland 5 (name-only
 lines), Jazz at Lincoln Center 4, Scholes Street Studio 4. Full list: [`docs/linking/review_unmatched.md`](../../linking/review_unmatched.md).
+
+## End-of-stage add-ons
+
+Run inside `python -m musicmap.linking.outputs` (no extra command):
+
+| Add-on | Reads | Writes | Feeds back |
+|---|---|---|---|
+| Closed-venue check | decisions, scored pairs | `closed_venue_review.parquet`, `docs/linking/closed_venue_review.md` | person reviews → `set_status` in `data/venuefix/corrections.csv` |
+| Rooms/aliases ledger | confident events placed at a confirmed venue by match or address, named differently | `ledger/relation_observations.parquet`, `ledger/venue_relations.parquet` | confirmed names (4+ events, 2+ sources, no conflict) → extra venue names in `prep` |
+| Venue id ledger | mapped events' event-source venue ids | `ledger/id_observations.parquet`, `ledger/venue_ids.parquet`, `docs/linking/id_accuracy.md` | highly-certain ids → +1.5 score; unlinked highly-certain ids → platform signal; conflict ids ignored |
+
+Rules: observations accumulate across runs (deduplicated by event); a run reads only entries from earlier days; the
+relations ledger never feeds the id ledger. The final dataset (`event_points`, view `map_points`) adds trusted
+performers' cards and leaves the room out of the map view.

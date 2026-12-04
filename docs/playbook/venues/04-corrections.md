@@ -18,3 +18,9 @@ three observations moved off Terminal 5; the "Mezzrow" site observation moved of
 
 Add a row when a review finds a duplicate or a move; cite the evidence. Prefer fixing the dedupe rule when the same
 kind of error recurs (e.g. shared operator websites joined Terminal 5 and Music Hall of Williamsburg).
+
+## `set_status` — outcome of a closed-venue review (added 2026-12-04)
+The linking stage lists confident upcoming events at venues marked closed or possibly closed
+(`docs/linking/closed_venue_review.md`). After checking a venue, add a row `set_status` with `target_id` = `open` or
+`closed` and the evidence. `open` sets the venue status and clears the display stage's `possibly_closed`, so the next
+linking run can match its events.
