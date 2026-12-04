@@ -111,9 +111,9 @@ def apply():
             V.loc[V.venue_id == c.venue_id, "status"] = "closed"
             log.append(dict(id=c.id, action=c.action, obs_moved=0, venue_rows=1, display_rows=0))
     VV = _regroup_values(VV, touched)
-    L.to_parquet(DD / "links.parquet", index=False)
-    V.to_parquet(DD / "venues.parquet", index=False)
-    VV.to_parquet(DD / "venue_values.parquet", index=False)
+    L.to_parquet(DD / "links.parquet", index=False, compression="zstd")
+    V.to_parquet(DD / "venues.parquet", index=False, compression="zstd")
+    VV.to_parquet(DD / "venue_values.parquet", index=False, compression="zstd")
     D.to_parquet(DSP / "venue_display.parquet", index=False)
     F.to_parquet(DSP / "display_fields.parquet", index=False)
     pd.DataFrame(xw).to_parquet(VF / "venue_id_crosswalk.parquet", index=False)
