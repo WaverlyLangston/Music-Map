@@ -5,6 +5,7 @@ Steps:
   <source>[@i/n]          run one event collector (optionally shard i of n)
   reset:<source>[@i/n]    clear a collector's checkpoint
   images:<source>         free OCR (Tesseract) of flyer images for that source's thin observations already collected
+  ticketvenue             fetch umbrella-venue ticket pages (SmallsLIVE) -> data/events/corrections/ticket_venue.parquet
   geocode                 GeoSearch venue addresses not yet cached (data/events/geocache) and apply to venue rows
   summary                 data/events/sources.parquet + docs/events/sources.md + data/events/events.duckdb
   keys                    report which API-key secrets are present (names only) -> data/events/stats/_keys.json
@@ -134,6 +135,9 @@ def main(argv):
                 st_path = schema.STATS_DIR / f"_images_{src}.json"
                 st_path.write_text(json.dumps({**out, "notes": ctx.notes, "run_id": schema.RUN_ID,
                                                "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1))
+            elif s == "ticketvenue":
+                from .ticketvenue import run
+                out = run(deadline=DEADLINE - 300)
             elif s == "geocode":
                 from .geo import run
                 out = run(deadline=DEADLINE - 300)
