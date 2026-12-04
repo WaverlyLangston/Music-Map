@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -31,6 +32,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/linking"
 WORK = OUT / "work"
 THRESH = OUT / "thresholds.json"
+PIN: dict = {}
+VNAME: dict = {}
+VLOC: dict = {}
 LEDGER = OUT / "venue_link_ledger.parquet"
 
 DEFAULT_T = {"min_signals": 2, "min_margin": 3.0, "distance_flag_m": 75, "near_name_sim": 0.88,
@@ -103,7 +107,10 @@ def candidates(con, t) -> pd.DataFrame:
 # ------------------------------------------------------------------ signals --
 def load_ledger() -> pd.DataFrame:
     if LEDGER.exists():
-        return pd.read_parquet(LEDGER)
+        L = pd.read_parquet(LEDGER)
+        # entries written by today's run are not evidence for today's run (no self-confirmation)
+        from datetime import date
+        return L[L.first_seen < date.today().isoformat()] if "first_seen" in L else L
     return pd.DataFrame(columns=["key", "venue_id", "status"])
 
 
@@ -182,6 +189,16 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
                 sig.setdefault("ledger", ("confirmed", k, v, "ledger"))
             if (k, v) in led_rej:
                 sig["ledger_rejected"] = ("rejected", k, v, "ledger")
+        # a source naming a different, specific venue for this event (event dedupe may have merged two shows)
+        dissent = []
+        for o in obs:
+            en = o["name_base"] or o["name_n"]
+            if not en or o["generic"] or re.match(r"^\d", en) or en in P.BORO_NORM or "," in (o["name_raw"] or ""):
+                continue
+            if en in vk.get("name", {}) or (o["name_loose"] and o["name_loose"] in vk.get("name_loose", {})):
+                continue
+            if max((N.name_sim(en, vn) for vn in vnames), default=0.0) < t["low_name_sim"]:
+                dissent.append(f"{o['source']}:{o['name_raw']}")
         strong = [s for s in ("name", "location", "platform", "website", "phone") if s in sig
                   and not (s == "name" and sig[s][0] == "generic")]
         dir_only = [x for x in strong if x != "name" and sig[x][3] == "nycjazzrecord_dir"]
@@ -202,7 +219,8 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
         dist = hav(elat, elon, plat, plon)
         # borough / ZIP constraint
         # borough only from observations that state an address (name-only listings default to Manhattan)
-        eb = {o["borough"] for o in obs if o["borough"] and (o["has_stated_addr"] or o["zip"])}
+        eb = {o["borough"] for o in obs if o["borough"] and (o["has_stated_addr"] or o["zip"])
+              and o["source"] != "nycjazzrecord_dir"}
         ez = {o["zip"] for o in obs if o["zip"]}
         vb = vr.borough_best if isinstance(vr.borough_best, str) else None
         vz = vr.zip_best if isinstance(vr.zip_best, str) else None
@@ -218,7 +236,7 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
         display_sim = max((1.0 if en == dn else N.name_sim(en, dn) for o in obs
                            for en in {o["name_base"], o["name_n"]} - {"", None}), default=0.0)
         out.append(dict(
-            event_id=e, venue_id=v, display_sim=round(display_sim, 3), event_conflict=ev_conflict.get(e, ""), via=r.via, n_signals=n_strong, strong=",".join(strong), score=round(score, 2),
+            event_id=e, venue_id=v, display_sim=round(display_sim, 3), name_dissent="; ".join(sorted(set(dissent))), event_conflict=ev_conflict.get(e, ""), via=r.via, n_signals=n_strong, strong=",".join(strong), score=round(score, 2),
             name_level=sig.get("name", (None,))[0], name_sim=round(name_sim_best, 3), generic_name=generic_only,
             distance_m=None if dist is None else round(dist, 1), event_lat=elat, event_lon=elon,
             constraints=";".join(cons), eligible=bool(vr.eligible), ineligible_reason=vr.ineligible_reason,
@@ -226,6 +244,14 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
                                  "venue_value": str(x[2]) if x[2] is not None else None, "source": x[3]}
                                 for s, x in sig.items()])))
     return pd.DataFrame(out)
+
+
+def same_place_dup(best, rv) -> bool:
+    """An ineligible record of the same place (room record, unpinned duplicate): same base name and it shares the
+    best venue's location key. Not a rival; the eligible record carries the point."""
+    a = VNAME.get(best.venue_id, "")
+    b = VNAME.get(rv.venue_id, "")
+    return bool(a) and a == b and VLOC.get(best.venue_id, set()) & VLOC.get(rv.venue_id, set()) != set()
 
 
 def near_number(a, b) -> bool:
@@ -274,6 +300,16 @@ def event_conflicts(obs_by_ev, t) -> dict:
 def decide(S: pd.DataFrame, t) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Per event: best candidate, margin, decision. Returns (pair_decisions, event_decisions)."""
     ev = pd.read_parquet(WORK / "events.parquet")
+    Vp = pd.read_parquet(WORK / "venues.parquet", columns=["venue_id", "d_lat", "d_lon", "v_lat", "v_lon"])
+    global PIN, VNAME, VLOC
+    Vn = pd.read_parquet(WORK / "venues.parquet", columns=["venue_id", "d_name", "v_name"])
+    VNAME = {r.venue_id: (N.split_room(r.d_name if isinstance(r.d_name, str) else r.v_name)[0] or "")
+             for r in Vn.itertuples(index=False) if isinstance(r.d_name, str) or isinstance(r.v_name, str)}
+    Kl = pd.read_parquet(WORK / "venue_keys.parquet")
+    Kl = Kl[Kl.kind.isin(["addr", "bin"]) & Kl.venue_id.isin(set(S.venue_id))]
+    VLOC = Kl.groupby("venue_id").key.agg(set).to_dict()
+    PIN = {r.venue_id: ((r.d_lat if r.d_lat == r.d_lat else r.v_lat), (r.d_lon if r.d_lon == r.d_lon else r.v_lon))
+           for r in Vp.itertuples(index=False)}
     S = S.sort_values(["event_id", "n_signals", "score"], ascending=[True, False, False]).copy()
     S["rank"] = S.groupby("event_id").cumcount() + 1
     S["decision"] = "nonmatch"
@@ -330,6 +366,10 @@ def decide(S: pd.DataFrame, t) -> tuple[pd.DataFrame, pd.DataFrame]:
             continue
         best = bestE
         idx = best.name
+        if bestI is not None and same_place_dup(best, bestI):
+            nxt = I[I.venue_id != bestI.venue_id]
+            nxt = nxt[[not same_place_dup(best, x) for x in nxt.itertuples()]] if len(nxt) else nxt
+            bestI = nxt.iloc[0] if len(nxt) else None
         rivals = [x for x in (secE, bestI) if x is not None]
         margin = best.score - max((x.score for x in rivals), default=0.0)
         if best.constraints:
@@ -354,6 +394,27 @@ def decide(S: pd.DataFrame, t) -> tuple[pd.DataFrame, pd.DataFrame]:
         if best.event_conflict:
             rows.append(dict(event_id=e, venue_id=None, decision="unmatched", unmatched_reason="constraint_conflict",
                              margin=margin, detail="event sources disagree on venue: " + best.event_conflict))
+            S.loc[idx, ["decision", "reason"]] = ["review", "event_sources_disagree"]
+            continue
+        # another eligible venue whose shown name is exactly what a source calls this event's venue, with its own
+        # second signal, at a different place (Smalls vs Mezzrow 60 m apart) -> the sources disagree
+        twin = None
+        for rv in E[(E.venue_id != best.venue_id) & (E.display_sim >= 0.999) & (E.n_signals >= ms)
+                    & E.strong.str.contains("location")].itertuples():
+            d = hav(PIN.get(best.venue_id, (None, None))[0], PIN.get(best.venue_id, (None, None))[1],
+                    PIN.get(rv.venue_id, (None, None))[0], PIN.get(rv.venue_id, (None, None))[1])
+            if d is None or d > 25:
+                twin = rv
+                break
+        if twin is not None:
+            rows.append(dict(event_id=e, venue_id=None, decision="unmatched", unmatched_reason="constraint_conflict",
+                             margin=margin, detail=f"sources name two venues: {twin.venue_id} ({twin.strong}) also "
+                                                   f"matches by its shown name"))
+            S.loc[[idx, twin.Index], ["decision", "reason"]] = ["review", "event_sources_disagree"]
+            continue
+        if best.name_dissent:
+            rows.append(dict(event_id=e, venue_id=None, decision="unmatched", unmatched_reason="constraint_conflict",
+                             margin=margin, detail="another source names a different venue: " + best.name_dissent))
             S.loc[idx, ["decision", "reason"]] = ["review", "event_sources_disagree"]
             continue
         if best.display_sim < t["display_name_sim"] and best.n_signals < 3:

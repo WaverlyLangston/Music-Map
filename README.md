@@ -184,6 +184,22 @@ What the app shows for each trusted performer (confirmed or highly certain), rer
   `performer_card`. Docs `docs/performerdisplay/`, playbook `docs/playbook/performers/03-display.md`. Review:
   names 100/100, links 196/197 (self-estimated). Vetting sheet: https://claude.ai/artifact/MmHbs18JfzRWSvDnunV9gv
 
+## Event–venue linking (Dec 2026)
+Each displayable performance gets one confirmed venue and that venue's display pin, or a place on a review list.
+- **1,074 of 1,330 performances mapped (80.8%)** on 150 venues; 256 on the review list (constraint conflict 108,
+  one signal only 73, venue ineligible 32, ambiguous 27, no candidate 16).
+- Rule: ≥2 independent signals (name, stated address/BIN, platform venue id, website, phone; NYC Jazz Record's Club
+  Directory as one signal), eligible venue (music candidate, name + address + pin shown, not possibly closed), a
+  2.0-point margin, event sources agreeing on one place, and the event's venue name matching the venue's shown name.
+- Step 0: fixed the dedupe address `UNIT_RX` bug ("Steinway St" → "st"); 958 music candidates' keys change but no
+  venue had been merged across streets, so no dedupe/display rerun.
+- Audit (self-estimated): right venue and place 308/310 = 99.35% (Wilson LB 97.7%); the one error class
+  (Smalls/Mezzrow event merges) is now held back.
+- `scripts/run_linking.sh` (~4 min). Outputs `data/linking/` (`event_points.parquet` GeoParquet + `.geojson`,
+  `review_unmatched.parquet`, `pair_decisions.parquet`, `venue_link_ledger.parquet`), DuckDB views `map_points`,
+  `unmatched_review`, `flagged_points`. Docs `docs/linking/`, playbook `docs/playbook/linking/`.
+  Check map: https://claude.ai/artifact/W1bfVnWKCFwnqLNihW2388 · Vetting sheet: https://claude.ai/artifact/DvN1acVC1nMmWp1egafrhN
+
 ## Rules (venue stages)
 Identifies as `MusicMapPilotBot/0.1`; obeys robots.txt (including on every redirect hop) and skips Crawl-delay > 20 s;
 ≥2 s between requests per host (3 s for venue websites); no Ticketmaster or SeatGeek data; no API keys or paid sources;

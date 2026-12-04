@@ -60,7 +60,7 @@ def is_generic(n: str) -> bool:
     c = N.core(n)
     if len(n.split()) >= 3:          # "music hall of williamsburg", "brooklyn music kitchen": specific as a whole
         return False
-    return not c or len(c.replace(" ", "")) <= 3
+    return not c or c.replace(" ", "").isdigit()
 
 
 # Harlem avenue co-names: sources use either name for the same address

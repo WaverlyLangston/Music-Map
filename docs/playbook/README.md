@@ -1,6 +1,6 @@
 # Music Map playbooks — index
 
-Three pipelines, each with its own playbook (run order, commands, sources, decisions and reasoning, results, the
+Four pipelines, each with its own playbook (run order, commands, sources, decisions and reasoning, results, the
 original prompts verbatim, lessons learned, open decisions). Start at the one you need.
 
 | Pipeline | Playbook | Stages | Code | Data | Docs per stage |
@@ -8,10 +8,11 @@ original prompts verbatim, lessons learned, open decisions). Start at the one yo
 | **Venues** | [venues/](venues/README.md) | 1 collect · 2 dedupe · 3 display | `musicmap/collect`, `dedupe`, `display` | `data/collect`, `dedupe`, `display` | `docs/collect`, `dedupe`, `display` |
 | **Events** | [events/](events/README.md) | 1 collect · 2 dedupe · 3 display + map fit | `musicmap/events`, `eventdedupe`, `eventdisplay`, `eventscope.py` | `data/events`, `eventdedupe`, `eventdisplay` | `docs/events`, `eventdedupe`, `eventdisplay` |
 | **Performers** | [performers/](performers/README.md) | 1 identify · 2 consolidate (ledger) · 3 display | `musicmap/performers`, `performerdisplay` | `data/performers` (+ `ledger/`), `performerdisplay` | `docs/performers`, `performerdisplay` |
+| **Linking** | [linking/](linking/README.md) | 1 link events → venues → map points (link ledger) | `musicmap/linking` | `data/linking` | `docs/linking` |
 
 ```
-VENUES      collect -> dedupe -> display                                   (venue linkage of events: not built yet)
-EVENTS      collect -> dedupe -> display + map fit  ->  1,332 displayable events
+VENUES      collect -> dedupe -> display  ─────────────┐
+EVENTS      collect -> dedupe -> display + map fit  ───┴─> LINKING -> 1,074 map points (+256 review)
 PERFORMERS                                   reads  ->  identify -> consolidate -> display  ->  performer cards
 ```
 

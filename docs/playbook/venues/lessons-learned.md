@@ -4,6 +4,13 @@ Compiled from the three stage LOGs, audits and run records. The prompts were del
 these when writing the next version. Ordered by priority within each section.
 
 ## Fix first (bugs and known errors in the current data)
+0. **Done 2026-12-04 (linking Step 0):** the `UNIT_RX` address bug below is fixed in `musicmap/dedupe/norm.py`
+   (tests `tests/test_norm_address.py`); measured impact: no venue had been merged across streets, so no rerun. Venue
+   display errors found while linking: Jazz at Lincoln Center records show 3 Columbus Circle / 10 Lincoln Center Plaza
+   (it is 10 Columbus Circle); duplicates Cellar Dog, Village Vanguard (7th Ave vs 7th Ave S), Brooklyn Paramount
+   (1 University Plaza); Saint Vitus moved to 428 Troutman St; Kato Sake Works old address (5 Central Ave); Smalls
+   carries "Mezzrow" as an alias; Terminal 5 still holds Music Hall of Williamsburg. See
+   `docs/playbook/linking/lessons-learned.md`.
 1. **Dedupe address bug.** `musicmap/dedupe/norm.py` `UNIT_RX` has no word boundary after the unit keyword, so
    "Steinway St" normalises to "st" and "Flatbush Ave" to "ave" (also Sterling, Stewart, Flushing, Florence…).
    Address keys and same-address rules may have merged different venues on such streets. Fix the regex, rerun the

@@ -1,0 +1,33 @@
+# Linking playbook — events → venues → map points
+
+Fourth pipeline. Reads the event and venue pipelines' outputs (never writes them) and gives each displayable
+performance one venue and that venue's display pin, or a place on the review list with the reason.
+
+| Stage | File | Code | Data | Docs |
+|---|---|---|---|---|
+| 1 link | [01-link.md](01-link.md) | `musicmap/linking/` (`prep`, `match`, `outputs`, `checkmap`) | `data/linking/` | `docs/linking/` |
+
+Prompt (verbatim): [prompts/event-venue-linking-prompt.md](prompts/event-venue-linking-prompt.md).
+Lessons: [lessons-learned.md](lessons-learned.md). Choices for Waverly: [open-decisions.md](open-decisions.md).
+
+## Run order
+
+Needs the venue pipeline (dedupe + display) and the event pipeline (dedupe + display) done for the month.
+
+```bash
+pip install -r requirements.txt geopandas
+scripts/run_linking.sh            # prep (~1 min) → match (~2.5 min) → outputs → check-map data
+python -m pytest -q tests         # includes tests/test_norm_address.py
+```
+
+- `prep` rebuilds the dedupe prep with the fixed address normaliser into `data/linking/work/` (gitignored, ~180 MB).
+- `match` reads `data/linking/thresholds.json` and `venue_link_ledger.parquet` (only entries from earlier days count).
+- `outputs` writes the map points, review list, pair decisions, ledger (merged with the old one: rejections kept,
+  first_seen kept) and `linking.duckdb` (views `map_points`, `unmatched_review`, `flagged_points`).
+- Check map: `data/linking/checkmap/index.html` + `data.json` + `zcta.json`; republish to the check-map artifact.
+- No fetching. If verification fetching is added later, it goes in Actions like the other stages.
+
+## December 2026 result
+
+1,330 performances → **1,074 mapped (80.8%)**, 256 on the review list. Audit 308/310 right venue and place at the
+first audit (Wilson LB 97.7%), the one error class then held back. Full numbers: [01-link.md](01-link.md).
