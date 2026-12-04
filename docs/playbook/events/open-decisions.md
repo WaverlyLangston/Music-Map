@@ -20,3 +20,8 @@ music) are kept with the rules in [music-scope.md](music-scope.md#open-questions
 
 Settled 2026-12-03 (now rules M2, M5, M7, M8 in [music-scope.md](music-scope.md)): outside-NYC events dropped at
 collection; DJ nights without vinyl, composer or live evidence are out; karaoke always out; grey areas borderline.
+
+## Performer display values (2026-12-04)
+- **Held highly-certain performers (15):** none of their links shows their name. Default: off the card (`display_ok = false`). Alternative: show the name only, with no links.
+- **Website-only all-caps styling** (JON McLAUGHLIN, CRENSHAW): kept per the stated rule (a name field on their only own profile) and flagged. Alternative: let a mixed-case listing form win when the only own-media evidence is a website.
+- **Vetting sheet:** https://claude.ai/artifact/MmHbs18JfzRWSvDnunV9gv (115 performers, unlabelled).
