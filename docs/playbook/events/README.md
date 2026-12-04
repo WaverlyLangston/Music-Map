@@ -9,6 +9,7 @@ again or better. Start here; everything else is linked. The venue pipeline has i
 | This page | What the pipeline is, ground rules, run order, commands, where things live, results |
 | [01-collect.md](01-collect.md) · [02-dedupe.md](02-dedupe.md) · [03-display.md](03-display.md) | Each stage: steps, sources, decisions and why, commands, results |
 | [04-performers.md](04-performers.md) | Stage 4: the performer dataset and name–link ledger |
+| [05-performer-display.md](05-performer-display.md) | Stage 5: performer display values (name styling, one link per site, bio pointers, identifiers) |
 | [music-scope.md](music-scope.md) | **What counts as a music event:** the numbered rules (M1–M10), where each is applied, history, weak spots |
 | [lessons-learned.md](lessons-learned.md) | What to change next time. **Read before rerunning.** |
 | [open-decisions.md](open-decisions.md) | Questions still waiting on Waverly |

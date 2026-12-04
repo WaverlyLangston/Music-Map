@@ -163,6 +163,22 @@ Strict, reviewed performer identities for the map, plus a name–link ledger tha
   `docs/performers/` and playbook `docs/playbook/events/04-performers.md`. Vetting sheet (unlabelled):
   https://claude.ai/artifact/VAAA3C6sKtrmwFgSbXWj4P
 
+## Performer display values (Dec 2026)
+What the app shows for each trusted performer (confirmed or highly certain), rerunnable after every performer update.
+- **115 performers** (88 confirmed, 27 highly certain); **100 on the card**. 15 highly-certain performers are held
+  because no link of theirs shows their name (`identity_unverified`).
+- **Name as the performer styles it** on their own website / Bandcamp / Spotify / YouTube, listings only as a
+  tie-break or fallback; `name_confidence` high 84, medium 16. 3 names changed from the performer dataset.
+- **One link per site**, canonical form (website root after redirects, `open.spotify.com/artist/<id>`,
+  `<name>.bandcamp.com`, YouTube `channel/<id>` or the performer's `@handle`): 197 links; a site with two different
+  links is left blank and flagged (1). Instagram and ticketing pages out for now.
+- Best / second bio pointers (text private), every identifier per performer (`performer_ids.parquet`), and an
+  incremental merge that replaces values when better candidates arrive (old value → `display_history`, vanished
+  values kept as `stale`).
+- `python -m musicmap.performerdisplay.build` (~3 s). Outputs `data/performers/display/`, DuckDB view
+  `performer_card`. Docs `docs/performerdisplay/`, playbook `docs/playbook/events/05-performer-display.md`. Review:
+  names 100/100, links 196/197 (self-estimated). Vetting sheet: https://claude.ai/artifact/MmHbs18JfzRWSvDnunV9gv
+
 ## Rules (venue stages)
 Identifies as `MusicMapPilotBot/0.1`; obeys robots.txt (including on every redirect hop) and skips Crawl-delay > 20 s;
 ≥2 s between requests per host (3 s for venue websites); no Ticketmaster or SeatGeek data; no API keys or paid sources;
