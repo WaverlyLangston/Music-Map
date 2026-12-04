@@ -1,0 +1,278 @@
+idx,stratum,event_id,venue_id,venue_name,venue_address,eligible,strong,n_signals,score,name_level,distance_m,rank,judgement,note
+0,same_name_diff_addr,e_17eee36663fa5513,v_f2e9032588bb,Bar LunAtico,"486 Halsey St, Brooklyn, NY 11233",True,"name,directory",2,11.0,exact,,1,Y,
+1,same_name_diff_addr,e_4773ba7e7cba78d0,v_1205f1b20c0b,Bar Bayeux,"1066 Nostrand Ave, Brooklyn, NY 11225",True,"name,directory",2,8.5,exact,,1,Y,
+2,same_name_diff_addr,e_bbd65c6e82ece18b,v_155a2ce5dd10,Jazz at Lincoln Center |,"10 Lincoln Center Plaza, New York, NY 10023",False,name,1,3.0,exact,,3,N,Dizzys is a room of JALC but different venue record
+3,same_name_diff_addr,e_9e0407704dd7b1e7,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,dup
+4,same_name_diff_addr,e_643a21b7f34d100d,v_770d41a132fd,Cellar Dog,"75 Christopher St, Basement, New York, NY 10014",True,"name,directory",2,8.5,exact,,2,Y,
+5,same_name_diff_addr,e_88482f8637b70185,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,dup
+6,same_name_diff_addr,e_800dd1abf14d2db0,v_d4aa008dacfb,Mezzrow,"163 W 10th St, New York, NY 10014",True,"name,directory",2,8.5,exact,68.9,2,U,event sources say Smalls and Mezzrow
+7,same_name_diff_addr,e_2ba21e07f407b97e,v_74fd7bf6b186,Peck Slip Social,"36 Peck Slip, New York, NY 10038",True,"name,directory",2,11.0,exact,,1,Y,
+8,same_name_diff_addr,e_6fc71bc66be22574,v_1205f1b20c0b,Bar Bayeux,"1066 Nostrand Ave, Brooklyn, NY 11225",True,"name,directory",2,8.5,exact,,1,Y,
+9,same_name_diff_addr,e_0a6e6563e1353ae6,v_48e1685f53bc,Birdland,,False,name,1,3.0,exact,,2,U,no address
+10,same_name_diff_addr,e_4cbc20637e51a2ed,v_48e1685f53bc,Birdland,,False,name,1,3.0,exact,,2,U,no address
+11,same_name_diff_addr,e_c8194090200d3c42,v_38dbd89f75c1,Village Vanguard,"178 7th Ave, New York, NY 10014",True,"name,website",2,5.5,exact,,2,Y,dup record same place
+12,same_name_diff_addr,e_80496a904cb5c82b,v_c2f69a49af17,All Saints Episcopal Church,"214-35 40th Ave, Queens, NY 11361",True,name,1,3.0,exact,,3,N,other church in Queens
+13,same_name_diff_addr,e_40a61ecb94d8a495,v_1fc8ba7e8857,The Record Shop,"360 Van Brunt St., Brooklyn",False,"name,directory",2,11.0,exact,,1,Y,
+14,same_name_diff_addr,e_af51ed9264e7643d,v_34350ee811c8,The Marquee,547 West 21st Street,False,name,1,3.0,exact,465.9,3,N,old Marquee address
+15,same_name_diff_addr,e_82d9ddd90dee99bc,v_4deaac411757,Village Vanguard,,False,name,1,3.0,exact,,3,U,no address
+16,same_name_diff_addr,e_4229c2867881bf81,v_4f1e9c69cc2d,Shrine,"368 Broadway New York, NY, 10013 United States",False,name,1,3.0,exact,11854.0,2,N,other Shrine
+17,same_name_diff_addr,e_7f1113e891b956c1,v_f2e9032588bb,Bar LunAtico,"486 Halsey St, Brooklyn, NY 11233",True,"name,directory",2,11.0,exact,,1,Y,
+18,same_name_diff_addr,e_0b43b733f9b31118,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,Roxy Lounge vs Django same hotel
+19,same_name_diff_addr,e_372bdfa45ebac947,v_7116135df43d,Birdland,"1678 Broadway, New York, NY 10019",False,name,1,3.0,exact,702.8,3,N,old Birdland address
+20,same_name_diff_addr,e_6d38018f0dfce551,v_e19d59485aaa,Village Vanguard,"178 7th Ave S, New York, NY 10014",True,"name,directory",2,8.5,exact,,1,Y,
+21,same_name_diff_addr,e_99712ce30af1973c,v_155a2ce5dd10,Jazz at Lincoln Center |,"10 Lincoln Center Plaza, New York, NY 10023",False,name,1,3.0,exact,475.2,3,N,JALC record has wrong address
+22,same_name_diff_addr,e_577ebeff256ae1c7,v_8cf3fb24ed14,The Ear Inn,"326 Spring St, New York, NY 10013",True,"name,directory",2,11.0,exact,,1,Y,
+23,same_name_diff_addr,e_48878d5045b173f5,v_eeb3b10ce2d4,Zinc Bar,"82 W 3rd St, Basement, New York, NY 10012",True,"name,directory",2,11.0,exact,,1,Y,
+24,same_name_diff_addr,e_e4abfba7b3d9c1bc,v_08435fd0cd15,Five Spot Jazz,"231 E 9th St, New York, NY 10003",True,"name,directory",2,11.0,exact,,1,Y,
+25,same_name_diff_addr,e_cf83a567226ec33e,v_08435fd0cd15,Five Spot Jazz,"231 E 9th St, New York, NY 10003",True,"name,directory",2,11.0,exact,,1,Y,
+26,same_name_diff_addr,e_eda305a3db749032,v_7e0fa4eada51,Roulette,228 W. Broadway,False,"name,website",2,5.5,exact,,2,N,old Roulette address
+27,same_name_diff_addr,e_1424794951262c6a,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,dup
+28,same_name_diff_addr,e_2aaecf35a90589e2,v_2a4daad46af3,Spiga Ristorante & Cocktail Bar,"808 Lexington Ave, New York, NY 10065",True,"name,directory",2,11.0,exact,,1,Y,
+29,same_name_diff_addr,e_4a5707ddefab3ec7,v_48e1685f53bc,Birdland,,False,name,1,3.0,exact,,2,U,
+30,same_name_diff_addr,e_c9f911915548cc80,v_7116135df43d,Birdland,"1678 Broadway, New York, NY 10019",False,name,1,3.0,exact,702.8,3,N,old address
+31,same_name_diff_addr,e_181eb721a8ca2520,v_936547907e8e,Ornithology Jazz Club,"6 Suydam St, Brooklyn, NY 11221",True,"name,directory",2,11.0,exact,,1,Y,
+32,same_name_diff_addr,e_2abde5a246cd630a,v_3bdd31b998f4,Red Rooster Harlem,"310 Lenox Ave, New York, NY 10027",True,"name,directory",2,11.0,exact,,1,Y,Lenox=Malcolm X
+33,same_name_diff_addr,e_c8918a2b123c1214,v_7116135df43d,Birdland,"1678 Broadway, New York, NY 10019",False,name,1,3.0,exact,702.8,3,N,old address
+34,same_name_diff_addr,e_9e1abe5dad9e5bf1,v_38dbd89f75c1,Village Vanguard,"178 7th Ave, New York, NY 10014",True,"name,website",2,5.5,exact,,2,Y,
+35,same_name_diff_addr,e_4b6772cf63fa1ef2,v_cab2b1ef19c6,Kato Sake Works,"379 Troutman St, Brooklyn, NY 11237",True,"name,directory",2,11.0,exact,,1,Y,
+36,same_name_diff_addr,e_eff11849fcb4b298,v_59d4c680045c,Close Up,"154 Orchard St, New York, NY 10002",True,"name,directory",2,11.0,exact,,1,Y,
+37,same_name_diff_addr,e_a149c1ecbba1c063,v_3bdd31b998f4,Red Rooster Harlem,"310 Lenox Ave, New York, NY 10027",True,"name,directory",2,11.0,exact,,1,Y,
+38,same_name_diff_addr,e_484551bf2cf6e668,v_f5238798bc2f,Zürcher Gallery,"33 Bleecker St, New York, NY 10012",True,"name,directory",2,8.5,exact,,1,Y,
+39,same_name_diff_addr,e_e6594dc32d75c8f8,v_1205f1b20c0b,Bar Bayeux,"1066 Nostrand Ave, Brooklyn, NY 11225",True,"name,directory",2,8.5,exact,,1,Y,
+40,shared_building,e_79665cd9088bceee,v_07d65ba1706e,"159 PIONEER STREET, PIONEER STREET between VAN BRUNT STREET and CONOVER STREET, CONOVER STREET between PIONEER STREET and KING STREET, KING STREET between CONOVER STREET and VAN BRUNT STREET","159 PIONEER STREET, PIONEER STREET between VAN BRUNT STREET and CONOVER STREET, CONOVER STREET between PIONEER STREET and KING STREET, KING STREET between CONOVER STREET and VAN BRUNT STREET",False,location,1,3.0,,0.0,3,N,permit segment
+41,shared_building,e_eb1fad6030827136,v_cb471bdb299d,Purslane,"233 Butler St, Brooklyn, NY 11217",True,location,1,3.0,,0.0,3,N,restaurant inside Public Records
+42,shared_building,e_470236fb0c711599,v_ec92f81289ef,Bushwick Coffee House,"44 WILSON AVE, BROOKLYN, NY, 11237",False,location,1,3.0,,0.0,3,N,other business same bldg
+43,shared_building,e_275902295788fced,v_6eebcb38da75,Jupiter Disco,"1237 Flushing Ave, Brooklyn, NY 11237",True,location,1,3.0,,,2,N,neighbour
+44,shared_building,e_3e8810db1d796eff,v_6d901870cc83,CARNE BY ALLORA,"112, WEST 25 STREET, Manhattan, NY, 10001",False,location,1,3.0,,23.3,2,N,other business
+45,shared_building,e_6b1bfacc5b935b7e,v_2542e24af987,Biny Karaoke Bar & Lounge,"393 CANAL ST, NEW YORK, NY, 10013",False,location,1,3.0,,,2,N,
+46,shared_building,e_28170d3366a6d276,v_1e20b3ee6934,The Red Party,217 E Houston St,False,location,1,3.0,,0.0,2,N,
+47,shared_building,e_7f0ab263abde06e3,v_4db2cfa3a442,MOON WALKERS RESTAURANT CORP.,"101, AVENUE A, NEW YORK, NY, 10009",False,location,1,3.0,,25.8,3,N,
+48,shared_building,e_af5c8a3036a53e0c,v_50ec0838f1b0,Tea Lounge,837 Union St,False,location,1,3.0,,,3,N,
+49,shared_building,e_9ff4c957d61c67aa,v_986cbcaf9835,Martini Monday's NYC,2128 Frederick Douglass Blvd,False,location,1,3.0,,,2,N,
+50,shared_building,e_6a760bae0353565d,v_1a6867067ed6,RIDER,"80 N 6TH ST, SUITE B, BROOKLYN, NY, 11249",False,location,1,3.0,,0.0,2,N,
+51,shared_building,e_3c3ddb51ca45b59e,v_2eb1d21f62cd,The Muse Hotel,"130 W 46th St, New York, NY, 10036",False,location,1,3.0,,,2,N,hotel not bar
+52,shared_building,e_ddbb6a6be0f452bd,v_2542e24af987,Biny Karaoke Bar & Lounge,"393 CANAL ST, NEW YORK, NY, 10013",False,location,1,3.0,,,2,N,
+53,shared_building,e_3e5817890c49d32e,v_2993420dbd0d,Big Apple Circus,Lincoln Center Plz,False,location,1,3.0,,232.5,3,N,
+54,shared_building,e_f5b8bd5e7768d812,v_33677933ad56,LILY POND,"183, WEST 10 STREET, Manhattan, NY, 10014",False,location,1,3.0,,15.4,3,N,
+55,shared_building,e_ca1801768c44a7ea,v_2c857fd4c453,Wicked Willy's,"149 Bleecker St, New York, NY 10012",True,location,1,3.0,,0.0,3,N,
+56,shared_building,e_363e19ff12a7698c,v_09ca16b575f9,RED FEATHER,"82 W 3RD ST, PORTION OF FIRST AND CELLAR FL, NEW YORK, NY, 10012",False,location,1,3.0,,,2,N,
+57,shared_building,e_a7cc044c812e852c,v_ad0c90b89e02,Center For Traditional Music,32 Broadway,False,location,1,3.0,,,3,N,
+58,shared_building,e_a264cb80d5baf3cc,v_68e956da2859,S.W. MONTE INC.,"217, E HOUSTON ST, NEW YORK, NY, 10002",False,location,1,3.0,,31.9,3,N,
+59,shared_building,e_e5463608e12acda6,v_1cfb53a548a4,LEGEND WEST VILLAGE LLC,"82 W 3RD ST, NEW YORK, NY, 10012",False,location,1,3.0,,,3,N,
+60,shared_building,e_0529027238ec5acf,v_50544bf0ea64,IBERIA DISCOVER GEORGIA INC.,"154 ORCHARD ST, STORE C,D, NEW YORK, NY, 10002",False,location,1,3.0,,,2,N,
+61,shared_building,e_1f5c940908123c88,v_066521df4841,Spit and Vigor Tiny Baby Blackbox Theater,115 MacDougal St #3c,False,location,1,3.0,,0.0,3,N,
+62,shared_building,e_5b30b15434ff7981,v_50544bf0ea64,IBERIA DISCOVER GEORGIA INC.,"154 ORCHARD ST, STORE C,D, NEW YORK, NY, 10002",False,location,1,3.0,,0.0,2,N,
+63,shared_building,e_6bc5bacf24344ba7,v_1948fb4dd5cb,287 Gallery,"287 10th Ave, New York, NY 10001",False,location,1,3.0,,15.3,2,N,
+64,shared_building,e_5457ab62085d189b,v_04fe87f65465,TRIBECA GRAND HOTEL INC,"32, WHITE ST, NEW YORK, NY, 10013",False,location,1,3.0,,,3,N,
+65,shared_building,e_a72cb03acd90d044,v_4ef9d751d2bf,Olya,147 Bleecker St,False,location,1,3.0,,0.0,2,N,
+66,shared_building,e_8b33c374beacc255,v_9239c7aed6b0,Bodycraft Pilates,"376 9th Street, Brooklyn, New York 11230",False,location,1,3.0,,,2,N,
+67,shared_building,e_b4762c24d5d37c34,v_23f1d51e4d90,DLS EVENTS LLC,"149 7th St, Brooklyn, NY, 11215",False,location,1,3.0,,0.0,3,N,
+68,shared_building,e_6a3991b412898d65,v_66a83b2faa7d,SUSPENDERS RESTAURANT,"108 GREENWICH ST, 1ST FLOOR, NEW YORK, NY, 10006",False,location,1,3.0,,,3,N,
+69,shared_building,e_84c3f22b274d5395,v_09ca16b575f9,RED FEATHER,"82 W 3RD ST, PORTION OF FIRST AND CELLAR FL, NEW YORK, NY, 10012",False,location,1,3.0,,,2,N,
+70,shared_building,e_d689ae8c68ef7032,v_321fe773a0f4,The Easy Way Listening LLC,"130 W 46th St, Basement, New York, NY, 10036",False,location,1,3.0,,,3,U,maybe operator LLC
+71,shared_building,e_0ac931f45e2213b9,v_20b84b41126d,GoodFeather at HARTA138,"140 Wilson Ave, Brooklyn, NY 11237",False,location,1,3.0,,0.0,2,N,
+72,shared_building,e_fa5cd5f8ae015ff7,v_fa52f56cb0ce,SOSA AND ZUCO LLC,"325, FRANKLIN AVENUE, Brooklyn, NY, 11238",False,location,1,3.0,,22.5,3,U,maybe operator LLC
+73,shared_building,e_7bd9e5601bd88698,v_2914163e16e3,CVS/PHARMACY #2435,"75 CHRISTOPHER ST, GROUND LEVEL, NEW YORK, NY, 10014",False,location,1,3.0,,,3,N,
+74,shared_building,e_2a61b0a8632978a3,v_03fe67f5c4c6,"""Odd Birdz""","115 Macdougal Street, - The Players Theatre",False,location,1,3.0,,0.0,2,N,
+75,shared_building,e_f4d7b4f72d556c20,v_2ef86208ddc9,Retrofret Vintage Guitars,233 Butler St,False,location,1,3.0,,0.0,2,N,
+76,shared_building,e_e6d68de2b4a100ba,v_618e0c89a440,Paper Planes,154 Orchard St,False,location,1,3.0,,,3,N,
+77,shared_building,e_ed242922692a0067,v_1e20b3ee6934,The Red Party,217 E Houston St,False,location,1,3.0,,0.0,2,N,
+78,shared_building,e_6c9d3e21f1d87d58,v_9239c7aed6b0,Bodycraft Pilates,"376 9th Street, Brooklyn, New York 11230",False,location,1,3.0,,,2,N,
+79,shared_building,e_32dcd763b5a080b5,v_1e05482d7a7f,ST VIDAS,"1120 MANHATTAN AVENUE, BROOKLYN, NY, 11222",False,location,1,3.0,,4318.9,3,N,old address licence
+80,shared_building_near_name,e_6ee847038ce2b876,v_bb90f9e01697,Pianos: The Mezzanine,"158 Ludlow St, New York, NY 10002, USA",False,"name,location",2,5.0,near,0.0,2,Y,room record of Pianos
+81,shared_building_near_name,e_9953965f69bf95ae,v_4228ddeb82e7,"Webster Hall: 125 East 11th Street , EAST 11 STREET between 3 AVENUE and 4 AVENUE, 3 AVENUE between EAST 11 STREET and EAST 12 STREET","Webster Hall: 125 East 11th Street , EAST 11 STREET between 3 AVENUE and 4 AVENUE, 3 AVENUE between EAST 11 STREET and EAST 12 STREET",False,"name,location",2,5.0,near,614.3,2,N,permit segment
+82,shared_building_near_name,e_024024ae1f9aaa3c,v_015d20ff604a,"Madison Square Garden Theater: 4 Pennsylvania Plaza , WEST 31 STREET between 7 AVENUE and 8 AVENUE, 8 AVENUE between WEST 31 STREET and WEST 33 STREET, 8 AVENUE between WEST 27 STREET and WEST 28 STREET, 8 AVENUE between WEST 28 STREET and WEST 29 STREET, 8 AVENUE between WEST 29 STREET and WEST 30 ","Madison Square Garden Theater: 4 Pennsylvania Plaza , WEST 31 STREET between 7 AVENUE and 8 AVENUE, 8 AVENUE between WEST 31 STREET and WEST 33 STREET, 8 AVENUE between WEST 27 STREET and WEST 28 STREET, 8 AVENUE between WEST 28 STREET and WEST 29 STREET, 8 AVENUE between WEST 29 STREET and WEST 30 ",False,"name,location",2,5.0,near,0.0,2,N,permit
+83,shared_building_near_name,e_e2f85dd54206e952,v_95e4140e9525,Gramercy Theatre: 127 East 23rd Street,Gramercy Theatre: 127 East 23rd Street,False,"name,location",2,5.0,near,0.0,3,N,permit
+84,shared_building_near_name,e_adec954e5acbc26f,v_d74dda96ac9b,First Unitarian Church,"48 Monroe Place Brooklyn, NY 11201",False,"name,location,website",3,7.5,near,43.7,2,Y,church second address
+85,shared_building_near_name,e_1e4c63304e2f70d6,v_0032bb7aac35,"Manhattan Center - Hammerstein Ballroom: 311 West 34th Street , WEST 35 STREET between 8 AVENUE and 9 AVENUE","Manhattan Center - Hammerstein Ballroom: 311 West 34th Street , WEST 35 STREET between 8 AVENUE and 9 AVENUE",False,"name,location",2,5.0,near,0.0,2,N,permit
+86,shared_building_near_name,e_252e8f2dc662381a,v_7002fa73a051,168 DELANCEY STREET between CLINTON STREET and ATTORNEY STREET,168 DELANCEY STREET between CLINTON STREET and ATTORNEY STREET,False,"name,location",2,5.0,near,,2,N,permit
+87,shared_building_near_name,e_cb0bbeb608068183,v_1024aec7f4ae,"David Geffen Hall - Lincoln Center: 10 Lincoln Center Plaza , WEST 65 STREET between BROADWAY and AMSTERDAM AVENUE, David Geffen Hall - Lincoln Center: 10 Lincoln Center Plaza","David Geffen Hall - Lincoln Center: 10 Lincoln Center Plaza , WEST 65 STREET between BROADWAY and AMSTERDAM AVENUE, David Geffen Hall - Lincoln Center: 10 Lincoln Center Plaza",False,"name,location",2,5.0,near,0.0,3,N,permit
+88,shared_building_near_name,e_a3ee5bf2a620448e,v_f2a67085eea8,"2A, BERLIN 25, OLD FLINGS","25 AVENUE A, NEW YORK, NY, 10009",False,"name,location",2,5.0,near,0.0,2,Y,licence dba of Berlin
+89,shared_building_near_name,e_c8a019276974140c,v_798694fe6eaa,Alice Tully Hall,"1941 Broadway, New York, NY 10023",True,"name,location",2,5.0,near,0.0,2,Y,CMS plays Alice Tully Hall
+90,shared_building_near_name,e_024024ae1f9aaa3c,v_034d480612f3,"Madison Square Garden: 4 Pennsylvania Plaza , WEST 33 STREET between 7 AVENUE and 8 AVENUE, WEST 33 STREET between 8 AVENUE and 9 AVENUE, WEST 31 STREET between 7 AVENUE and 8 AVENUE, WEST 31 STREET between BROADWAY and 5 AVENUE, EAST 31 STREET between 5 AVENUE and MADISON AVENUE","Madison Square Garden: 4 Pennsylvania Plaza , WEST 33 STREET between 7 AVENUE and 8 AVENUE, WEST 33 STREET between 8 AVENUE and 9 AVENUE, WEST 31 STREET between 7 AVENUE and 8 AVENUE, WEST 31 STREET between BROADWAY and 5 AVENUE, EAST 31 STREET between 5 AVENUE and MADISON AVENUE",False,"name,location",2,5.0,near,0.0,3,N,permit
+91,shared_building_near_name,e_8e795055b3635ab2,v_4228ddeb82e7,"Webster Hall: 125 East 11th Street , EAST 11 STREET between 3 AVENUE and 4 AVENUE, 3 AVENUE between EAST 11 STREET and EAST 12 STREET","Webster Hall: 125 East 11th Street , EAST 11 STREET between 3 AVENUE and 4 AVENUE, 3 AVENUE between EAST 11 STREET and EAST 12 STREET",False,"name,location",2,5.0,near,614.3,2,N,permit
+92,shared_building_near_name,e_d88bebf98c80d79f,v_0254d0f862c8,"Beacon Theatre: 2124 Broadway , AMSTERDAM AVENUE between WEST 73 STREET and WEST 74 STREET, AMSTERDAM AVENUE between WEST 74 STREET and WEST 75 STREET, AMSTERDAM AVENUE between WEST 75 STREET and WEST 76 STREET, WEST 75 STREET between AMSTERDAM AVENUE and BROADWAY, WEST 74 STREET between AMSTERDAM A","Beacon Theatre: 2124 Broadway , AMSTERDAM AVENUE between WEST 73 STREET and WEST 74 STREET, AMSTERDAM AVENUE between WEST 74 STREET and WEST 75 STREET, AMSTERDAM AVENUE between WEST 75 STREET and WEST 76 STREET, WEST 75 STREET between AMSTERDAM AVENUE and BROADWAY, WEST 74 STREET between AMSTERDAM A",False,"name,location",2,5.0,near,0.0,3,N,permit
+93,shared_building_near_name,e_a471fc486c5e3e27,v_375814ef17c4,FINI PIZZA,"620 ATLANTIC AVE, GROUND FL UNIT, BROOKLYN, NY, 11217",False,"name,location",2,5.0,near,103.0,2,N,pizza in arena
+94,shared_building_near_name,e_f13c1b9997189702,v_3d677a7e593d,"Gramercy Theatre: 127 East 23rd Street , LEXINGTON AVENUE between EAST 23 STREET and EAST 24 STREET","Gramercy Theatre: 127 East 23rd Street , LEXINGTON AVENUE between EAST 23 STREET and EAST 24 STREET",False,"name,location",2,5.0,near,0.0,2,N,permit
+95,shared_building_near_name,e_22ee9eaca6d7ea9b,v_bec7d727d48f,"Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET","Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET",False,"name,location",2,5.0,near,0.0,2,N,permit
+96,shared_building_near_name,e_18080b91c50da3b6,v_4228ddeb82e7,"Webster Hall: 125 East 11th Street , EAST 11 STREET between 3 AVENUE and 4 AVENUE, 3 AVENUE between EAST 11 STREET and EAST 12 STREET","Webster Hall: 125 East 11th Street , EAST 11 STREET between 3 AVENUE and 4 AVENUE, 3 AVENUE between EAST 11 STREET and EAST 12 STREET",False,"name,location",2,5.0,near,614.3,2,N,permit
+97,shared_building_near_name,e_118e1de5512a80f6,v_f224781e02f5,99 SCOTT AVE between DEAD END and RANDOLPH ST,99 SCOTT AVE between DEAD END and RANDOLPH ST,False,"name,location",2,5.0,near,,3,N,permit
+98,shared_building_near_name,e_c108d914c81824f5,v_5e983972b301,Pioneer Works Art Foundation,"159 Pioneer Street, Brooklyn, 11231",False,"name,location",2,5.0,near,35.7,2,Y,org record same place
+99,shared_building_near_name,e_32cefad7dbb39c05,v_034d480612f3,"Madison Square Garden: 4 Pennsylvania Plaza , WEST 33 STREET between 7 AVENUE and 8 AVENUE, WEST 33 STREET between 8 AVENUE and 9 AVENUE, WEST 31 STREET between 7 AVENUE and 8 AVENUE, WEST 31 STREET between BROADWAY and 5 AVENUE, EAST 31 STREET between 5 AVENUE and MADISON AVENUE","Madison Square Garden: 4 Pennsylvania Plaza , WEST 33 STREET between 7 AVENUE and 8 AVENUE, WEST 33 STREET between 8 AVENUE and 9 AVENUE, WEST 31 STREET between 7 AVENUE and 8 AVENUE, WEST 31 STREET between BROADWAY and 5 AVENUE, EAST 31 STREET between 5 AVENUE and MADISON AVENUE",False,"name,location",2,5.0,near,0.0,3,N,permit
+100,shared_building_near_name,e_aa19ac5d692d1868,v_015d20ff604a,"Madison Square Garden Theater: 4 Pennsylvania Plaza , WEST 31 STREET between 7 AVENUE and 8 AVENUE, 8 AVENUE between WEST 31 STREET and WEST 33 STREET, 8 AVENUE between WEST 27 STREET and WEST 28 STREET, 8 AVENUE between WEST 28 STREET and WEST 29 STREET, 8 AVENUE between WEST 29 STREET and WEST 30 ","Madison Square Garden Theater: 4 Pennsylvania Plaza , WEST 31 STREET between 7 AVENUE and 8 AVENUE, 8 AVENUE between WEST 31 STREET and WEST 33 STREET, 8 AVENUE between WEST 27 STREET and WEST 28 STREET, 8 AVENUE between WEST 28 STREET and WEST 29 STREET, 8 AVENUE between WEST 29 STREET and WEST 30 ",False,"name,location",2,5.0,near,0.0,2,N,permit
+101,shared_building_near_name,e_7109637d941fd4ff,v_bec7d727d48f,"Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET","Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET",False,"name,location",2,5.0,near,0.0,2,N,permit
+102,shared_building_near_name,e_8726f6677f3c2f32,v_0d3680d8372a,INES CARNEGIE,"152, WEST 57 STREET, Manhattan, NY, 10019",False,"name,location",2,5.0,near,56.8,3,N,other licence
+103,shared_building_near_name,e_aa19ac5d692d1868,v_034d480612f3,"Madison Square Garden: 4 Pennsylvania Plaza , WEST 33 STREET between 7 AVENUE and 8 AVENUE, WEST 33 STREET between 8 AVENUE and 9 AVENUE, WEST 31 STREET between 7 AVENUE and 8 AVENUE, WEST 31 STREET between BROADWAY and 5 AVENUE, EAST 31 STREET between 5 AVENUE and MADISON AVENUE","Madison Square Garden: 4 Pennsylvania Plaza , WEST 33 STREET between 7 AVENUE and 8 AVENUE, WEST 33 STREET between 8 AVENUE and 9 AVENUE, WEST 31 STREET between 7 AVENUE and 8 AVENUE, WEST 31 STREET between BROADWAY and 5 AVENUE, EAST 31 STREET between 5 AVENUE and MADISON AVENUE",False,"name,location",2,5.0,near,0.0,3,N,permit
+104,shared_building_near_name,e_91786cd858f65051,v_0254d0f862c8,"Beacon Theatre: 2124 Broadway , AMSTERDAM AVENUE between WEST 73 STREET and WEST 74 STREET, AMSTERDAM AVENUE between WEST 74 STREET and WEST 75 STREET, AMSTERDAM AVENUE between WEST 75 STREET and WEST 76 STREET, WEST 75 STREET between AMSTERDAM AVENUE and BROADWAY, WEST 74 STREET between AMSTERDAM A","Beacon Theatre: 2124 Broadway , AMSTERDAM AVENUE between WEST 73 STREET and WEST 74 STREET, AMSTERDAM AVENUE between WEST 74 STREET and WEST 75 STREET, AMSTERDAM AVENUE between WEST 75 STREET and WEST 76 STREET, WEST 75 STREET between AMSTERDAM AVENUE and BROADWAY, WEST 74 STREET between AMSTERDAM A",False,"name,location",2,5.0,near,0.0,3,N,permit
+105,shared_building_near_name,e_01db33e48f944417,v_bec7d727d48f,"Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET","Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET",False,"name,location",2,5.0,near,0.0,2,N,permit
+106,shared_building_near_name,e_32cefad7dbb39c05,v_015d20ff604a,"Madison Square Garden Theater: 4 Pennsylvania Plaza , WEST 31 STREET between 7 AVENUE and 8 AVENUE, 8 AVENUE between WEST 31 STREET and WEST 33 STREET, 8 AVENUE between WEST 27 STREET and WEST 28 STREET, 8 AVENUE between WEST 28 STREET and WEST 29 STREET, 8 AVENUE between WEST 29 STREET and WEST 30 ","Madison Square Garden Theater: 4 Pennsylvania Plaza , WEST 31 STREET between 7 AVENUE and 8 AVENUE, 8 AVENUE between WEST 31 STREET and WEST 33 STREET, 8 AVENUE between WEST 27 STREET and WEST 28 STREET, 8 AVENUE between WEST 28 STREET and WEST 29 STREET, 8 AVENUE between WEST 29 STREET and WEST 30 ",False,"name,location",2,5.0,near,0.0,2,N,permit
+107,shared_building_near_name,e_342621bfd6f79a04,v_bb90f9e01697,Pianos: The Mezzanine,"158 Ludlow St, New York, NY 10002, USA",False,"name,location,website",3,7.5,near,0.0,2,Y,room record
+108,shared_building_near_name,e_b7e2a78667623a6a,v_845019d5a623,Kaufmann Concert Hall,"1395 Lexington Ave, New York, NY 10128",True,"name,location",2,5.0,near,0.0,2,Y,
+109,shared_building_near_name,e_ff428aa567c0585b,v_0254d0f862c8,"Beacon Theatre: 2124 Broadway , AMSTERDAM AVENUE between WEST 73 STREET and WEST 74 STREET, AMSTERDAM AVENUE between WEST 74 STREET and WEST 75 STREET, AMSTERDAM AVENUE between WEST 75 STREET and WEST 76 STREET, WEST 75 STREET between AMSTERDAM AVENUE and BROADWAY, WEST 74 STREET between AMSTERDAM A","Beacon Theatre: 2124 Broadway , AMSTERDAM AVENUE between WEST 73 STREET and WEST 74 STREET, AMSTERDAM AVENUE between WEST 74 STREET and WEST 75 STREET, AMSTERDAM AVENUE between WEST 75 STREET and WEST 76 STREET, WEST 75 STREET between AMSTERDAM AVENUE and BROADWAY, WEST 74 STREET between AMSTERDAM A",False,"name,location",2,5.0,near,0.0,3,N,permit
+110,generic_name,e_470236fb0c711599,v_3bf7042a593e,The Guest Room Bushwick,44 Wilson Ave,False,location,1,3.0,,0.0,2,N,
+111,generic_name,e_b5270e0e5c381ce8,v_0e1e72b008b7,Freedom Party Nyc,"158 Bleecker St, New York, NY 10012",True,location,1,3.0,,0.0,2,N,promoter series
+112,generic_name,e_4751c3ed81de88cc,v_f4c5f3986cf1,UNDERWORLD,16-47 Weirfield St,False,location,1,3.0,,59.5,2,U,
+113,generic_name,e_25fc5a7920a0d89e,v_066521df4841,Spit and Vigor Tiny Baby Blackbox Theater,115 MacDougal St #3c,False,location,1,3.0,,0.0,3,N,
+114,generic_name,e_7c714ed6c0047880,v_1e05482d7a7f,ST VIDAS,"1120 MANHATTAN AVENUE, BROOKLYN, NY, 11222",False,location,1,3.0,,4318.9,3,N,
+115,generic_name,e_bb2ee1b75262d05e,v_292d75df7d5e,The Meadows,"17 Meadow St, Brooklyn, NY 11206",True,location,1,3.0,,23.2,2,N,neighbour
+116,generic_name,e_efc096e59e1ced6d,v_17ba6c2a2f68,Möge Tee,168 Bleecker St,False,location,1,3.0,,0.0,3,N,
+117,generic_name,e_65a7c9d56b9471f7,v_2c857fd4c453,Wicked Willy's,"149 Bleecker St, New York, NY 10012",True,location,1,3.0,,0.0,3,N,
+118,generic_name,e_40f8c66e973c0161,v_1e20b3ee6934,The Red Party,217 E Houston St,False,location,1,3.0,,0.0,2,N,
+119,generic_name,e_1a9e6870c85143b4,v_9239c7aed6b0,Bodycraft Pilates,"376 9th Street, Brooklyn, New York 11230",False,location,1,3.0,,,2,N,
+120,generic_name,e_540300e7f710bfc4,v_af9c2a851270,Paul's Cocktail Lounge,2 6th Ave,False,directory,1,5.5,,,2,N,
+121,generic_name,e_90b63be0f5eced25,v_03fe67f5c4c6,"""Odd Birdz""","115 Macdougal Street, - The Players Theatre",False,location,1,3.0,,0.0,2,N,
+122,generic_name,e_ffbaf57ea65c9a57,v_2993420dbd0d,Big Apple Circus,Lincoln Center Plz,False,location,1,3.0,,232.5,3,N,
+123,generic_name,e_6ee847038ce2b876,v_d20b507bb556,158 LUDLOW REST. LLC.,"158, LUDLOW STREET, NEW YORK, NY, 10002",False,location,1,3.0,,21.7,3,Y,operator licence of Pianos
+124,generic_name,e_e37f89c415622d74,v_066521df4841,Spit and Vigor Tiny Baby Blackbox Theater,115 MacDougal St #3c,False,location,1,3.0,,0.0,3,N,
+125,generic_name,e_e0b4fcd29b598782,v_04fe87f65465,TRIBECA GRAND HOTEL INC,"32, WHITE ST, NEW YORK, NY, 10013",False,location,1,3.0,,,3,N,
+126,generic_name,e_5b06c6a3f36b13b8,v_4cd94013b93b,After Hours,245 Madison Ave,False,location,1,3.0,,,3,N,
+127,generic_name,e_53e2af1433ec09af,v_09820ca5c4b1,"431 WEST 16 STREET, WEST 16 STREET between 10 AVENUE and 9 AVENUE, WEST 12 STREET between 8 AVENUE and WEST 4 STREET, WEST 12 STREET between 8 AVENUE and WEST 4 STREET, WEST 4 STREET between JANE STREET and WEST 12 STREET, JANE STREET between WEST 4 STREET and GREENWICH STREET, WEST 4 STREET between","431 WEST 16 STREET, WEST 16 STREET between 10 AVENUE and 9 AVENUE, WEST 12 STREET between 8 AVENUE and WEST 4 STREET, WEST 12 STREET between 8 AVENUE and WEST 4 STREET, WEST 4 STREET between JANE STREET and WEST 12 STREET, JANE STREET between WEST 4 STREET and GREENWICH STREET, WEST 4 STREET between",False,location,1,3.0,,0.0,2,N,permit
+128,generic_name,e_ddbb6a6be0f452bd,v_d4178d2d544b,The Club Room,"310 W Broadway, New York, NY 10013",False,directory,1,6.0,generic,,1,Y,
+129,generic_name,e_3b2e5ad78d45abc6,v_ad0c90b89e02,Center For Traditional Music,32 Broadway,False,location,1,3.0,,,3,N,
+130,rooms,e_a83ea2efac872fc7,v_e9d3459ed447,99 SCOTT AVE between RANDOLPH ST and DEAD END,99 SCOTT AVE between RANDOLPH ST and DEAD END,False,"name,location",2,5.0,near,,2,N,permit
+131,rooms,e_a83ea2efac872fc7,v_dc01ebc248b5,99 Scott,"99 Scott Ave, Brooklyn, NY 11237",True,"name,location,platform",3,10.0,exact,0.0,1,Y,
+132,rooms,e_118e1de5512a80f6,v_dc01ebc248b5,99 Scott,"99 Scott Ave, Brooklyn, NY 11237",True,"name,location,platform",3,10.0,exact,0.0,1,Y,
+133,rooms,e_118e1de5512a80f6,v_e9d3459ed447,99 SCOTT AVE between RANDOLPH ST and DEAD END,99 SCOTT AVE between RANDOLPH ST and DEAD END,False,"name,location",2,5.0,near,,2,N,permit
+134,renamed_moved,e_ff0026d486956bdf,v_66b1e8567eda,Zankel Hall,"881 7th Ave, New York, NY 10019",True,"name,location",2,5.0,near,0.0,3,N,other hall same building
+135,renamed_moved,e_9d496d23dec5d414,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+136,renamed_moved,e_9ae66d20020635d3,v_f96941845ecf,HENSAM ENTERPRISES INC,"200, VARICK STREET, NEW YORK, NY, 10014",False,"name,location",2,5.6,loose,73.1,2,U,probably SOBs operator
+137,renamed_moved,e_46cc12f19d8b6472,v_66b1e8567eda,Zankel Hall,"881 7th Ave, New York, NY 10019",True,"name,location",2,5.0,near,0.0,3,N,
+138,renamed_moved,e_a63842488c972b33,v_375814ef17c4,FINI PIZZA,"620 ATLANTIC AVE, GROUND FL UNIT, BROOKLYN, NY, 11217",False,"name,location",2,5.0,near,103.0,2,N,
+139,renamed_moved,e_ed73a23b754e2b4e,v_375814ef17c4,FINI PIZZA,"620 ATLANTIC AVE, GROUND FL UNIT, BROOKLYN, NY, 11217",False,"name,location",2,5.0,near,103.0,2,N,
+140,renamed_moved,e_549f9ec98ab29400,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+141,renamed_moved,e_383d80d368b83dc5,v_f96941845ecf,HENSAM ENTERPRISES INC,"200, VARICK STREET, NEW YORK, NY, 10014",False,"name,location",2,5.6,loose,73.1,2,U,
+142,renamed_moved,e_8283230c1094b255,v_1e5d1aaec4a2,Smalls Jazz Club,"183 W 10th St, New York, NY 10014",True,"name,website",2,5.5,exact,,2,N,
+143,renamed_moved,e_46cc12f19d8b6472,v_6143fb5c7c5d,Weill Recital Hall,"57th Street & 7th Avenue, New York (NYC), NY 10019",False,"name,location",2,5.0,near,26.5,2,N,other hall
+144,renamed_moved,e_6c4c050b45660322,v_eb0fd9b696f4,ST LUCIAN PARADISE,"1272 BROADWAY, BROOKLYN, NY, 11221",False,"name,location",2,5.0,near,0.0,3,N,
+145,renamed_moved,e_ff0026d486956bdf,v_6143fb5c7c5d,Weill Recital Hall,"57th Street & 7th Avenue, New York (NYC), NY 10019",False,"name,location",2,5.0,near,26.5,2,N,
+146,renamed_moved,e_442e041823c98aed,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+147,renamed_moved,e_75e380bea84f0119,v_1e5d1aaec4a2,Smalls Jazz Club,"183 W 10th St, New York, NY 10014",True,"name,website",2,5.5,exact,,2,N,
+148,renamed_moved,e_d15e1c16f3bcc826,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+149,renamed_moved,e_960230da359f2ed2,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+150,renamed_moved,e_6124cb1a88b2c726,v_375814ef17c4,FINI PIZZA,"620 ATLANTIC AVE, GROUND FL UNIT, BROOKLYN, NY, 11217",False,"name,location",2,5.0,near,103.0,2,N,
+151,renamed_moved,e_cb0bbeb608068183,v_0f41d3338def,Danny Elfman's Music From The Films Of Tim Burton,10 Lincoln Center Plz,False,"name,location",2,5.0,near,0.0,2,N,
+152,renamed_moved,e_9b3a4f55c23ff734,v_75d36b4d8d44,Terminal 5,"610 W 56th St, New York, NY 10019",True,"location,platform",2,7.5,generic,6622.1,1,N,Terminal5 false merge
+153,renamed_moved,e_131fa292b3bc33fd,v_75d36b4d8d44,Terminal 5,"610 W 56th St, New York, NY 10019",True,"location,platform",2,7.5,generic,6622.1,1,N,
+154,renamed_moved,e_207b5ef1aaed3043,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+155,renamed_moved,e_b500fa054783437c,v_375814ef17c4,FINI PIZZA,"620 ATLANTIC AVE, GROUND FL UNIT, BROOKLYN, NY, 11217",False,"name,location",2,5.0,near,103.0,2,N,
+156,renamed_moved,e_4557584ce2342c60,v_4cbdd89be60e,Bar Thalia,"2537 Broadway, New York, NY 10025",True,"name,location",2,6.0,exact,0.0,2,N,bar in same building
+157,renamed_moved,e_3de9686109b9008f,v_f96941845ecf,HENSAM ENTERPRISES INC,"200, VARICK STREET, NEW YORK, NY, 10014",False,"name,location",2,5.6,loose,73.1,2,U,
+158,renamed_moved,e_c803ec4372a70ee8,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+159,renamed_moved,e_402a36700eb2e91f,v_29e267888a7f,ROBATAYA,"231, EAST 9 STREET, Manhattan, NY, 10003",False,"location,phone",2,5.5,,0.0,2,N,
+160,renamed_moved,e_cde9b76c5c846083,v_75d36b4d8d44,Terminal 5,"610 W 56th St, New York, NY 10019",True,"location,platform",2,7.5,generic,6622.1,1,N,
+161,renamed_moved,e_2455d545285332fb,v_0f41d3338def,Danny Elfman's Music From The Films Of Tim Burton,10 Lincoln Center Plz,False,"name,location",2,5.0,near,0.0,3,N,
+162,far_geocode,e_62b774f13a1765f5,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,venue moved event at Troutman
+163,far_geocode,e_b0364281de70a111,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,record has wrong address
+164,far_geocode,e_aa0f678b27c5fe6b,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+165,far_geocode,e_33e99f11efa8115c,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+166,far_geocode,e_4089e8b74d5c2324,v_558b52e9af0c,Brooklyn Bowl,"61 Wythe Ave, Brooklyn, NY 11249",True,"name,location,platform,website",4,12.5,exact,146.6,1,Y,
+167,far_geocode,e_7908d7c9120c70eb,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+168,far_geocode,e_46696297d0b9f95f,v_3bc40935e70d,Aaron Davis Hall,129 Convent Ave,False,"name,location",2,5.0,near,84.6,1,Y,
+169,far_geocode,e_ed7da576c2f000c9,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform",3,10.0,exact,2159.4,1,N,
+170,far_geocode,e_fa2400e47e8846b5,v_558b52e9af0c,Brooklyn Bowl,"61 Wythe Ave, Brooklyn, NY 11249",True,"name,location,platform,website",4,12.5,exact,146.6,1,Y,
+171,far_geocode,e_8f2caf044c78e958,v_75d36b4d8d44,Terminal 5,"610 W 56th St, New York, NY 10019",True,"location,platform",2,7.5,generic,6622.1,1,N,
+172,far_geocode,e_436b6d7533cb3144,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+173,far_geocode,e_79973a63e5c6d949,v_558b52e9af0c,Brooklyn Bowl,"61 Wythe Ave, Brooklyn, NY 11249",True,"name,location,platform,website",4,12.5,exact,146.6,1,Y,
+174,far_geocode,e_1c3eef25267b3b50,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+175,far_geocode,e_507ffcc028681502,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+176,far_geocode,e_97884c84882ac585,v_34b63fdbb102,Webster Hall,"125 E 11th St, New York, NY 10003",True,"name,location,platform,website",4,12.5,exact,614.3,1,Y,event geocode off
+177,far_geocode,e_d08b092ccc04102a,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+178,far_geocode,e_2c4ca8b38726e647,v_918e3aa1bee8,Kaufman Music Center,"129 W 67th St, New York, NY 10023",True,"name,location,platform",3,10.0,exact,7045.8,1,Y,event geocode off
+179,far_geocode,e_ad542351a02725e3,v_558b52e9af0c,Brooklyn Bowl,"61 Wythe Ave, Brooklyn, NY 11249",True,"name,location,platform,website",4,12.5,exact,146.6,1,Y,
+180,far_geocode,e_a30ad68f12400459,v_a2d82d8862e4,Brooklyn Paramount,"385 Flatbush Ave, Brooklyn, NY 11201",True,"name,location,platform",3,10.0,exact,82.4,1,Y,
+181,far_geocode,e_18080b91c50da3b6,v_34b63fdbb102,Webster Hall,"125 E 11th St, New York, NY 10003",True,"name,location,platform",3,10.0,exact,614.3,1,Y,
+182,far_geocode,e_4c7b37e546442036,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+183,far_geocode,e_99712ce30af1973c,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+184,far_geocode,e_46fd179247497d32,v_cc4c5ec7e2d4,Skinny Dennis,"152 Metropolitan Ave, Brooklyn, NY 11249",True,"name,location,website",3,8.5,exact,368.5,1,Y,
+185,far_geocode,e_5d5120e0d14fb9bf,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+186,far_geocode,e_7c714ed6c0047880,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform",3,10.0,exact,4318.9,1,N,
+187,far_geocode,e_8e795055b3635ab2,v_34b63fdbb102,Webster Hall,"125 E 11th St, New York, NY 10003",True,"name,location,platform,website",4,12.5,exact,614.3,1,Y,
+188,far_geocode,e_586ae98ea358c4b7,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+189,far_geocode,e_f45d4bbb5deb0b73,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+190,far_geocode,e_1297c3ffdfb1ac3f,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+191,far_geocode,e_32dcd763b5a080b5,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+192,far_geocode,e_6ac5faf6cabdc69f,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+193,far_geocode,e_6a4cb04bcc2ce038,v_558b52e9af0c,Brooklyn Bowl,"61 Wythe Ave, Brooklyn, NY 11249",True,"name,location,platform,phone",4,12.5,exact,293.1,1,Y,
+194,far_geocode,e_9a7db46276dbc676,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+195,far_geocode,e_af7cccb33d0f7832,v_c4c8ea236852,Saint Vitus Bar,"1120 Manhattan Ave, Brooklyn, NY 11222",True,"name,location,platform,website",4,12.5,exact,4318.9,1,N,
+196,far_geocode,e_7569c0ce236e13fa,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+197,far_geocode,e_b732f474537e6e06,v_918e3aa1bee8,Kaufman Music Center,"129 W 67th St, New York, NY 10023",True,"name,location,platform",3,10.0,exact,7045.8,1,Y,
+198,far_geocode,e_a2fb4a0413b40eba,v_34b63fdbb102,Webster Hall,"125 E 11th St, New York, NY 10003",True,"name,location,platform,website",4,12.5,exact,614.3,1,Y,
+199,near_tie,e_c330236788f4a389,v_1e5d1aaec4a2,Smalls Jazz Club,"183 W 10th St, New York, NY 10014",True,"name,location,platform,phone",4,12.5,exact,0.0,1,U,event merged two venues
+200,near_tie,e_d2b58992b2ba29cb,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+201,near_tie,e_55ed3c3fa16fc399,v_e19d59485aaa,Village Vanguard,"178 7th Ave S, New York, NY 10014",True,"name,directory",2,8.5,exact,,1,Y,
+202,near_tie,e_82d9ddd90dee99bc,v_38dbd89f75c1,Village Vanguard,"178 7th Ave, New York, NY 10014",True,"name,website",2,5.5,exact,,2,Y,
+203,near_tie,e_7b7bcb162fb8898d,v_cab2b1ef19c6,Kato Sake Works,"379 Troutman St, Brooklyn, NY 11237",True,"name,directory",2,11.0,exact,,1,Y,
+204,near_tie,e_8dca10fa579ba21e,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+205,near_tie,e_82d9ddd90dee99bc,v_e19d59485aaa,Village Vanguard,"178 7th Ave S, New York, NY 10014",True,"name,directory",2,8.5,exact,,1,Y,
+206,near_tie,e_f95d48795b01b3f7,v_1e5d1aaec4a2,Smalls Jazz Club,"183 W 10th St, New York, NY 10014",True,"name,location,platform,phone",4,12.5,exact,0.0,1,U,event merged Smalls and Jazzcultural
+207,near_tie,e_445c717352e4dfab,v_e19d59485aaa,Village Vanguard,"178 7th Ave S, New York, NY 10014",True,"name,directory",2,8.5,exact,,1,Y,
+208,near_tie,e_55ed3c3fa16fc399,v_38dbd89f75c1,Village Vanguard,"178 7th Ave, New York, NY 10014",True,"name,website",2,5.5,exact,,2,Y,dup
+209,near_tie,e_e61d50a2da194ee6,v_1998562feca1,Dizzy's Club,"10 Columbus Circle, New York, NY 10019",True,"name,location",2,6.0,exact,,1,Y,
+210,near_tie,e_acd9966deccffba8,v_312a414e67c8,INTERCONTINENTAL BANQUET KITCHEN NEW YORK BARCLAY,"111, EAST 48 STREET, Manhattan, NY, 10017",False,"name,location",2,5.0,near,,2,U,hotel outlet licence
+211,near_tie,e_8dca10fa579ba21e,v_770d41a132fd,Cellar Dog,"75 Christopher St, Basement, New York, NY 10014",True,"name,directory",2,8.5,exact,,2,Y,
+212,near_tie,e_6cbfd0835fddd1cf,v_1998562feca1,Dizzy's Club,"10 Columbus Circle, New York, NY 10019",True,"name,location",2,6.0,exact,,1,Y,
+213,near_tie,e_a04c7ed9c21c6ec6,v_770d41a132fd,Cellar Dog,"75 Christopher St, Basement, New York, NY 10014",True,"name,directory",2,8.5,exact,,2,Y,
+214,near_tie,e_13ead8f7b58508dc,v_770d41a132fd,Cellar Dog,"75 Christopher St, Basement, New York, NY 10014",True,"name,directory",2,8.5,exact,,2,Y,
+215,near_tie,e_4a5707ddefab3ec7,v_6ce4f88a0047,Birdland,"315 W 44th St, New York, NY 10036",True,"name,location",2,6.0,exact,0.0,1,Y,
+216,near_tie,e_7b7bcb162fb8898d,v_98b87a54a914,Kato Sake Works,"5 Central Ave, Brooklyn, NY 11206",True,"name,directory",2,8.0,exact,,2,N,old address
+217,near_tie,e_4470b877c1416a83,v_1e5d1aaec4a2,Smalls Jazz Club,"183 W 10th St, New York, NY 10014",True,"name,location,platform,phone",4,12.5,exact,0.0,1,U,
+218,near_tie,e_0cd8d3d453954566,v_1998562feca1,Dizzy's Club,"10 Columbus Circle, New York, NY 10019",True,"name,location",2,6.0,exact,,1,Y,
+219,near_tie,e_f10b6c4cb0740926,v_f58690b5041b,Jazz at Lincoln Center |,"3 Columbus Circle, New York, 10019",False,"name,location,platform",3,10.0,exact,216.7,1,P,
+220,near_tie,e_f26cb9ed8d1567ce,v_243bc57fa4f4,Bowery Palace,"327 Bowery, New York, NY 10003",True,"name,location,platform",3,10.0,exact,0.0,1,Y,
+221,near_tie,e_6afe9150359b4c59,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+222,near_tie,e_37af85c164e4dbbb,v_e19d59485aaa,Village Vanguard,"178 7th Ave S, New York, NY 10014",True,"name,directory",2,8.5,exact,,1,Y,
+223,near_tie,e_15705b455db30053,v_1e5d1aaec4a2,Smalls Jazz Club,"183 W 10th St, New York, NY 10014",True,"name,location,platform,phone",4,12.5,exact,0.0,1,U,
+224,near_tie,e_6cf4f5a49d00217e,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+225,near_tie,e_914adc5764cfe3ee,v_7620bde1fdc7,The Bowery Electric,"327 Bowery, New York, NY 10003",True,"name,location,platform",3,10.0,exact,306.8,1,U,renamed Bowery Electric to Bowery Palace
+226,near_tie,e_643a21b7f34d100d,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+227,near_tie,e_9da55d7b933ce6fb,v_6b21ab283597,Brooklyn Music Kitchen,"177 Vanderbilt Ave, Brooklyn, NY 11205",True,"location,platform",2,7.5,generic,0.0,1,Y,
+228,near_tie,e_d981c9642ecca5c8,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+229,near_tie,e_88482f8637b70185,v_770d41a132fd,Cellar Dog,"75 Christopher St, Basement, New York, NY 10014",True,"name,directory",2,8.5,exact,,2,Y,
+230,near_tie,e_81e6656cab1b5aa3,v_98b87a54a914,Kato Sake Works,"5 Central Ave, Brooklyn, NY 11206",True,"name,directory",2,8.0,exact,,2,N,old address
+231,near_tie,e_c4491ae8669e493a,v_a2d82d8862e4,Brooklyn Paramount,"385 Flatbush Ave, Brooklyn, NY 11201",True,"name,location,platform",3,10.0,exact,37.2,1,Y,
+232,near_tie,e_7bd9e5601bd88698,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+233,near_tie,e_8250fcc9982ba072,v_323cb0428732,Chelsea Table & Stage,"152 W 26th St, New York, NY 10001",True,"name,location",2,6.0,exact,0.0,1,Y,
+234,near_tie,e_6d38018f0dfce551,v_38dbd89f75c1,Village Vanguard,"178 7th Ave, New York, NY 10014",True,"name,website",2,5.5,exact,,2,Y,
+235,near_tie,e_2408268ea61c7588,v_38dbd89f75c1,Village Vanguard,"178 7th Ave, New York, NY 10014",True,"name,website",2,5.5,exact,,2,Y,
+236,ineligible,e_a0b7a5f87feb2468,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,2,Y,licence record
+237,ineligible,e_3210f3a5432f2181,v_bb90f9e01697,Pianos: The Mezzanine,"158 Ludlow St, New York, NY 10002, USA",False,"name,location,platform",3,10.0,exact,0.0,2,Y,room record
+238,ineligible,e_7339d4a1bfaceb23,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,3,U,
+239,ineligible,e_21b6cb84efa79981,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+240,ineligible,e_69eb1329776af077,v_3dd0c73a334a,"Irving Plaza: 17 Irving Place , IRVING PLACE between EAST 15 STREET and EAST 16 STREET, EAST 15 STREET between UNION SQUARE EAST and IRVING PLACE","Irving Plaza: 17 Irving Place , IRVING PLACE between EAST 15 STREET and EAST 16 STREET, EAST 15 STREET between UNION SQUARE EAST and IRVING PLACE",False,"name,location",2,5.0,near,0.0,3,N,permit
+241,ineligible,e_9ba93e4a6f94b38d,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,2,Y,
+242,ineligible,e_ec4c5e573fc9fe2c,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,3,U,
+243,ineligible,e_b732f474537e6e06,v_e6f74cb24cd8,Elaine Kaufman Cultural Center/Lucy Moses School for Music & Dance,"129 West 67th Street, New York, 10023",False,"name,location",2,5.0,near,7013.2,2,Y,same org
+244,ineligible,e_a00205b3277a4e24,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,3,U,
+245,ineligible,e_0376594f91f684a1,v_1fc8ba7e8857,The Record Shop,"360 Van Brunt St., Brooklyn",False,"name,location",2,6.0,exact,0.0,1,Y,
+246,ineligible,e_0c0d4ab24cd62b43,v_95e4140e9525,Gramercy Theatre: 127 East 23rd Street,Gramercy Theatre: 127 East 23rd Street,False,"name,location",2,5.0,near,0.0,3,N,permit
+247,ineligible,e_92f696c6757da5e1,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,2,Y,
+248,ineligible,e_2f1389bae1487761,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,3,U,
+249,ineligible,e_8f9e410cc8f7a413,v_04af15624cf5,Cassette,"68-38 Forest Ave, Queens, NY 11385",False,"name,location,platform,website",4,12.5,exact,0.0,1,Y,
+250,ineligible,e_fae819476879a3e5,v_d74dda96ac9b,First Unitarian Church,"48 Monroe Place Brooklyn, NY 11201",False,"name,location,website",3,7.5,near,43.7,2,Y,
+251,ineligible,e_4ae3143c62015a17,v_bec7d727d48f,"Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET","Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET",False,"name,location",2,5.0,near,0.0,2,N,permit
+252,ineligible,e_684a7269866afefa,v_bec7d727d48f,"Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET","Bowery Ballroom: 6 Delancey Street , DELANCEY STREET between BOWERY and CHRYSTIE STREET, CHRYSTIE STREET between DELANCEY STREET and RIVINGTON STREET",False,"name,location",2,5.0,near,0.0,2,N,permit
+253,ineligible,e_2f4b52cefe9953af,v_b9aa5efb0f06,SMALLS JAZZ CLUB,"183 W 10TH ST, AKA 233 W 4TH ST, NEW YORK, NY, 10014",False,"name,location",2,6.0,exact,0.0,3,U,
+254,ineligible,e_c8a019276974140c,v_cf2989dd22c2,Chamber Music Society of Lincoln Center,"1941 Broadway, New York, NY, 10023",False,"name,location,platform",3,10.0,exact,0.0,1,Y,
+255,directory,e_fb09f4c40ebc5fff,v_6f7aaaaff6e6,JazzCultural,"349 W 46th St, New York, NY 10036",True,"name,directory",2,8.5,exact,3131.9,2,U,
+256,directory,e_b30a38ff3247c334,v_29ff82fb9f17,Downtown Music Gallery,"13 Monroe St, New York, NY 10002",True,"name,directory",2,11.0,exact,,1,Y,
+257,directory,e_29893223f8e4e4fa,v_df6f501425d8,Barbès,"376 9th St, Brooklyn, NY 11215",True,"name,directory",2,11.0,exact,,1,Y,
+258,directory,e_9cc9a555cbac8dc6,v_770d41a132fd,Cellar Dog,"75 Christopher St, Basement, New York, NY 10014",True,"name,directory",2,8.5,exact,,2,Y,
+259,directory,e_c23e3d9eb9cc9718,v_98b87a54a914,Kato Sake Works,"5 Central Ave, Brooklyn, NY 11206",True,"name,directory",2,8.0,exact,,2,N,old address
+260,directory,e_63b4fb2fc4bba5f1,v_af9c2a851270,Paul's Cocktail Lounge,2 6th Ave,False,directory,1,5.5,,,2,N,
+261,directory,e_91ef8c796002b2f8,v_6f7aaaaff6e6,JazzCultural,"349 W 46th St, New York, NY 10036",True,"name,directory",2,8.5,exact,3131.9,2,U,
+262,directory,e_aaaec27ad10afcdd,v_315730df33f4,OPERA America,"330 7th Ave, 7th Fl, New York, NY 10001",True,"name,directory",2,11.0,exact,,1,Y,
+263,directory,e_c9442492af6c946f,v_936547907e8e,Ornithology Jazz Club,"6 Suydam St, Brooklyn, NY 11221",True,"name,directory",2,11.0,exact,,1,Y,
+264,directory,e_4bc41bc830acc079,v_59d4c680045c,Close Up,"154 Orchard St, New York, NY 10002",True,"name,directory",2,11.0,exact,,1,Y,
+265,directory,e_7d76ed989124c807,v_1e5d1aaec4a2,Smalls Jazz Club,"183 W 10th St, New York, NY 10014",True,"name,directory",2,11.0,exact,,1,Y,
+266,directory,e_75558b7512ec314b,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,Y,
+267,directory,e_6e95cf2be4d270c0,v_44e9b91c0aae,Sony Hall,"235 W 46th St, New York, NY 10036",True,"name,location,platform,directory",4,15.0,exact,0.0,1,Y,
+268,directory,e_4470b877c1416a83,v_6f7aaaaff6e6,JazzCultural,"349 W 46th St, New York, NY 10036",True,"name,directory",2,8.5,exact,3131.9,2,U,
+269,directory,e_ac04321a85ef5a7d,v_1d2e47084b69,Cellar Dog,75 Christopher St. at 7th Ave.,False,"name,directory",2,8.5,exact,,1,Y,
+270,directory,e_7bd9e5601bd88698,v_770d41a132fd,Cellar Dog,"75 Christopher St, Basement, New York, NY 10014",True,"name,directory",2,8.5,exact,,2,Y,
+271,directory,e_8283230c1094b255,v_d4aa008dacfb,Mezzrow,"163 W 10th St, New York, NY 10014",True,"name,directory",2,8.5,exact,,1,Y,
+272,directory,e_f5b4dd1fc35537c2,v_af9c2a851270,Paul's Cocktail Lounge,2 6th Ave,False,directory,1,5.5,,,2,N,
+273,directory,e_a024a70ae009c3ce,v_de0cae92a0f8,The Django,"2 6th Ave, Basement, New York, NY 10007",True,"name,directory",2,11.0,exact,,1,U,
+274,directory,e_7618c8e1984f1ace,v_16dd8b8496f9,The Pocket Jazz Club,"130 W 46th St, New York, NY 10036",True,"name,directory",2,11.0,exact,,1,Y,
+275,directory,e_3f14fd428166529c,v_6f7aaaaff6e6,JazzCultural,"349 W 46th St, New York, NY 10036",True,"name,directory",2,8.5,exact,3131.9,2,U,
+276,directory,e_4489c07df31e896e,v_536b1aba45a1,ShapeShifter Lab,"837 Union St, Brooklyn, NY 11215",True,"name,directory",2,11.0,exact,,1,Y,

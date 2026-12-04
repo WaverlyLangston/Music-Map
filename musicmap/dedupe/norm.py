@@ -117,8 +117,17 @@ STREET_ABBR = {"street": "st", "str": "st", "avenue": "ave", "av": "ave", "avenu
                "fourth": "4", "fifth": "5", "sixth": "6", "seventh": "7", "eighth": "8", "ninth": "9",
                "tenth": "10", "eleventh": "11", "twelfth": "12", "bway": "broadway", "b way": "broadway",
                "americas": "6", "of": ""}
-UNIT_RX = re.compile(r"\b(suite|ste|unit|apt|fl|floor|flr|rm|room|store|space|bsmt|basement|ground fl|#)\s*"
-                     r"([a-z0-9-]+)\b", re.I)
+# Unit keyword must end at a word boundary (or run straight into the unit number: "Fl3", "Ste200"), otherwise
+# "Steinway St" -> "ste"+"inway" and "Flatbush Ave" -> "fl"+"atbush" lost their street name (fixed 2026-12-04,
+# linking Step 0; see docs/linking/METHODS.md). "#" needs no boundary.
+UNIT_RX = re.compile(r"(?:\b(suite|ste|unit|apt|fl|floor|flr|rm|room|store|space|bsmt|basement)(?:\b\.?|(?=\d))"
+                     r"\s*(?:#\s*)?|(#)\s*)([a-z0-9][a-z0-9-]*)\b", re.I)
+
+
+FLOOR_RX = re.compile(r"\b\d{1,2}(st|nd|rd|th)?\s*(fl|floor|flr)\b\.?|\b(ground|lower|upper|main|top)\s+"
+                      r"(fl|floor|flr|level)\b\.?", re.I)
+STREET_TYPES = {"st", "ave", "blvd", "pl", "rd", "dr", "pkwy", "ln", "sq", "ter", "ct", "plz", "expy", "hwy", "tpke",
+                "way", "loop", "aly", "slip", "walk", "row", "path", "oval", "crescent", "cres"}
 
 
 def norm_street(s) -> str:
@@ -127,6 +136,7 @@ def norm_street(s) -> str:
         return ""
     s = s.replace("b'way", "broadway").replace("bway", "broadway")
     s = s.replace("avenue of the americas", "6 ave").replace("ave of the americas", "6 ave")
+    s = FLOOR_RX.sub(" ", s)
     s = UNIT_RX.sub(" ", s)
     s = re.sub(r"[^a-z0-9 -]+", " ", s)
     s = re.sub(r"\b(\d+)(st|nd|rd|th)\b", r"\1", s)
@@ -145,14 +155,40 @@ def parse_addr(street_or_raw) -> tuple[str, str, str | None]:
     unit = None
     mu = UNIT_RX.search(fold(street_or_raw))
     if mu:
-        unit = f"{mu.group(1).lower().replace('#', 'unit')} {mu.group(2).lower()}"
+        kw = (mu.group(1) or "unit").lower()
+        unit = f"{kw} {mu.group(3).lower()}"
     m = re.match(r"\s*(\d+[a-z]?(?:-\d+[a-z]?)?)\s+(.*)$", s)
     if not m:
         return "", norm_street(s.split(",")[0]), unit
     hn, rest = m.group(1), m.group(2).split(",")[0]
     rest = re.sub(r"\(.*?\)", " ", rest)
     rest = re.split(r"\b(btw|between|at|near|corner of|nr)\b", rest)[0]
-    return hn, norm_street(rest), unit
+    return hn, trim_after_type(norm_street(rest)), unit
+
+
+LOCALITY = {"flushing", "brooklyn", "queens", "bronx", "manhattan", "ny", "nyc", "new", "york", "astoria", "jamaica",
+            "corona", "elmhurst", "woodside", "sunnyside", "ridgewood", "bayside", "forest", "hills", "long",
+            "island", "city", "lic", "staten", "jackson", "heights", "far", "rockaway", "whitestone", "maspeth",
+            "middle", "village", "glendale", "college", "point", "fresh", "meadows", "rego", "park", "kew",
+            "gardens", "ozone", "richmond", "hill", "woodhaven", "howard", "beach", "arverne", "hollis",
+            "queens", "village", "rosedale", "springfield", "laurelton", "cambria", "st", "albans", "oakland",
+            "douglaston", "little", "neck", "glen", "oaks", "floral", "bellerose", "east", "elmhurst"}
+
+
+def trim_after_type(st: str) -> str:
+    """'bowne st flushing' -> 'bowne st': drop a postal locality left after the street type when the source had
+    no comma. Only trailing tokens that are all locality words are dropped ('w loop rd', 'park ave s' unchanged).
+    Added 2026-12-04 (linking Step 0)."""
+    toks = st.split()
+    for i, t in enumerate(toks):
+        if i > 0 and t in STREET_TYPES:
+            j = i + 1
+            if j < len(toks) and len(toks[j]) == 1 and toks[j].isalpha():
+                j += 1
+            tail = toks[j:]
+            if tail and all(x in LOCALITY for x in tail):
+                return " ".join(toks[:j])
+    return st
 
 
 def street_tokens(st: str) -> set[str]:
