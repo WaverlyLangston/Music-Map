@@ -12,13 +12,14 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 16,
+ "runtime_s": 6,
  "notes": "",
  "stats": {
   "requests": 1,
   "dropped_no_music_word": 655,
   "seen": 5,
-  "dropped_no_date": 5
+  "kept": 5,
+  "scope_keep": 5
  },
  "fetch": {
   "fetched": 1,
@@ -26,8 +27,8 @@
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47579304829",
- "finished_at": "2026-12-05T22:53:40+00:00",
+ "run_id": "47579511617",
+ "finished_at": "2026-12-05T22:55:51+00:00",
  "history": [
   {
    "run_id": "47579119265",
@@ -42,6 +43,13 @@
    "runtime_s": 16,
    "finished_at": "2026-12-05T22:53:40+00:00",
    "kept": 0
+  },
+  {
+   "run_id": "47579511617",
+   "status": "done",
+   "runtime_s": 6,
+   "finished_at": "2026-12-05T22:55:51+00:00",
+   "kept": 5
   }
  ]
 }
