@@ -1,0 +1,66 @@
+
+===== nycgovparks_events =====
+{
+ "source": "nycgovparks_events",
+ "shard": null,
+ "source_type": "gov",
+ "tier": "1",
+ "url": "https://data.cityofnewyork.us/d/w3wp-dpdi",
+ "found_how": "Waverly (2026-12-05): government event data",
+ "method": "api (Socrata, NYC Parks public events, next ~14 days; rows whose title or categories have a music word)",
+ "robots": {
+  "data.cityofnewyork.us": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 16,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "dropped_no_music_word": 655,
+  "seen": 5,
+  "dropped_no_date": 5
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47579304829",
+ "finished_at": "2026-12-05T22:53:40+00:00"
+}
+----- nycgovparks_events done in 16s
+[commit] events: nycgovparks_events (run 47579304829)
+
+===== geocode =====
+{
+ "todo": 0,
+ "geocoded_now": 0,
+ "with_bin_now": 0,
+ "files": 20,
+ "rows": 9987,
+ "geocoded": 7768,
+ "with_bin": 7528
+}
+----- geocode done in 3s
+
+===== summary =====
+master sources: 139 sources, 88 sites, 59 used
+{
+ "sources": 74,
+ "by_status": {
+  "done": 23,
+  "blocked": 19,
+  "skipped": 18,
+  "empty": 7,
+  "needs_key": 6,
+  "partial": 1
+ },
+ "events": 9987,
+ "performers": 13062,
+ "venues": 9987
+}
+----- summary done in 1s
+[commit] events: summary (run 47579304829)
