@@ -3,7 +3,7 @@
 The dedupe's `norm.UNIT_RX` has no word boundary after the unit keyword, so street names that start with a unit
 word lose their name: "Steinway St" -> "st" ("ste" + "inway"), "Flatbush Ave" -> "ave" ("fl" + "atbush"),
 "Stewart", "Sterling", "Flushing", "Florence", "Rmz"… The display stage re-parses every address with the
-boundary fixed (and leaves the dedupe code and data untouched; see docs/display/LOG.md).
+boundary fixed (and leaves the dedupe code and data untouched; see docs/venues/3-display/log.md).
 """
 from __future__ import annotations
 

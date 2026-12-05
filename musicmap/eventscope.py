@@ -1,6 +1,6 @@
 """What counts as a "music event" for the map: the rules in one place.
 
-The human-readable list, with history and open questions, is docs/playbook/events/music-scope.md. Rule ids (M1…)
+The human-readable list, with history and open questions, is docs/events/music-scope.md. Rule ids (M1…)
 match that page; code that applies a rule cites its id. Change a rule here and on that page together.
 
 Where each rule is applied:

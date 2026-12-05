@@ -1,4 +1,4 @@
-"""Sources table (data/events/sources.parquet + docs/events/sources.md), coverage stats and the DuckDB rebuild."""
+"""Sources table (data/events/sources.parquet, then the master list docs/sources.md), coverage stats and the DuckDB rebuild."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,6 @@ import pandas as pd
 
 from . import schema
 
-DOCS = schema.config.ROOT / "docs" / "events"
 
 
 def _stats() -> dict:
@@ -99,25 +98,12 @@ def run() -> dict:
 
 
 def write_md(df, ev, pf, vn):
-    DOCS.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    L = [f"# Event collection — sources\n", f"_Generated {now} by `python -m musicmap.events summary`._\n",
-         f"Totals: **{len(ev):,} event observations**, {len(pf):,} performer rows, {len(vn):,} venue rows "
-         f"from {ev['source'].nunique() if len(ev) else 0} sources. Status of {len(df)} sources: "
-         + ", ".join(f"{k} {v}" for k, v in df["status"].value_counts().items()) + ".\n",
-         "Tier: 1 = DIY / small listings, 2 = ticketing platforms, 3 = large ticketing and keyed APIs. "
-         "`december_nyc_found` = sightings dated 2026-12-01..31 inside the five boroughs; `kept_after_scope` = after the "
-         "music-scope filter (borderline kept and tagged). Percentages are of kept events (venue/performer columns: of those rows).\n"]
-    cols = ["tier", "source", "source_type", "status", "method", "robots", "key_needed", "december_nyc_found", "kept_after_scope",
-            "dropped_scope", "pct_start_time", "pct_doors", "pct_performers", "pct_performer_ids", "pct_venue_id", "pct_address",
-            "pct_geocode_bin", "pct_ticket_url", "pct_price", "pct_genre", "pct_description", "runtime_s", "url", "found_how", "terms", "notes"]
-    cols = [c for c in cols if c in df.columns]
-    L.append("| " + " | ".join(cols) + " |")
-    L.append("|" + "---|" * len(cols))
-    for r in df[cols].itertuples(index=False):
-        L.append("| " + " | ".join("" if (v is None or (isinstance(v, float) and pd.isna(v))) else str(v).replace("|", "/").replace("\n", " ")
-                                   for v in r) + " |")
-    (DOCS / "sources.md").write_text("\n".join(L) + "\n")
+    """refresh the master source list (data/sources/, docs/sources.md); never fails the collection run."""
+    try:
+        from .. import sources
+        sources.build()
+    except Exception as e:  # noqa: BLE001
+        print(f"[sources] master list not rebuilt: {e}")
 
 
 def build_db():

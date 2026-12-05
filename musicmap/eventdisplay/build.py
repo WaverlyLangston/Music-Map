@@ -24,7 +24,7 @@ FIELDS = ["name", "performers", "date", "start", "doors", "end", "venue_name", "
 DEFAULT_THR = {"name": 0.70, "performers": 0.70, "date": 0.90, "start": 0.95, "doors": 0.95, "end": 0.97,
                "venue_name": 0.70, "room": 0.70, "ticket_url": 0.70, "info_url": 0.70, "price": 0.80,
                "age_policy": 0.80, "status": 0.80, "performer_each": 0.60}
-# measured start-time reliability (docs/eventdedupe/date_reliability.md, start within 30 min of the selling page)
+# measured start-time reliability (docs/events/2-dedupe/date-reliability.md, start within 30 min of the selling page)
 TIME_REL = {"donyc": 0.96, "songkick": 0.95, "ohmyrockness": 0.92, "nycnoise": 0.96, "jambase": 0.97,
             "nycjazzrecord": 0.88, "salsavida": 0.9, "brooklynpaper_events": 0.9, "clubfreetime": 0.9,
             "allevents": 0.85, "amny_events": 0.88, "classicalvoice": 0.92}

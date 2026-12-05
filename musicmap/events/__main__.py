@@ -7,7 +7,7 @@ Steps:
   images:<source>         free OCR (Tesseract) of flyer images for that source's thin observations already collected
   ticketvenue             fetch umbrella-venue ticket pages (SmallsLIVE) -> data/events/corrections/ticket_venue.parquet
   geocode                 GeoSearch venue addresses not yet cached (data/events/geocache) and apply to venue rows
-  summary                 data/events/sources.parquet + docs/events/sources.md + data/events/events.duckdb
+  summary                 data/events/sources.parquet + docs/sources.md + data/events/events.duckdb
   keys                    report which API-key secrets are present (names only) -> data/events/stats/_keys.json
   list                    print registered collectors
 """
@@ -35,7 +35,7 @@ def git_commit(msg: str):
         return
     root = str(schema.config.ROOT)
     sh = lambda *a: subprocess.run(list(a), cwd=root, capture_output=True, text=True)  # noqa: E731
-    for d in ("data/events", "docs/events"):
+    for d in ("data/events", "data/sources", "docs/events/1-collect", "docs/sources.md"):
         if (schema.config.ROOT / d).exists():
             sh("git", "add", "-A", d)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:

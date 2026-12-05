@@ -1,4 +1,4 @@
-"""DuckDB views and the missing-data / fit report (docs/eventdisplay/missing.md).
+"""DuckDB views and the missing-data / fit report (docs/events/3-display/missing.md).
 
   python -m musicmap.eventdisplay.report
 """

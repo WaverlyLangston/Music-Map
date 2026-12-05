@@ -28,7 +28,7 @@ def main(argv):
             from .build import run
             import atexit
             from ..venuefix.__main__ import apply as _venuefix
-            atexit.register(_venuefix)    # curated venue corrections (data/venuefix/corrections.csv) go on top
+            atexit.register(_venuefix)    # curated venue corrections (data/curated/venues.csv) go on top
             run()
         elif step == "review":
             from .review import sample

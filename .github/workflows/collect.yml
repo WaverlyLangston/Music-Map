@@ -74,7 +74,7 @@ jobs:
         run: |
           mkdir -p data/collect/logs rawcache
           tail -n 400 collect_job.log > "data/collect/logs/$(echo "$JOB" | tr '/@:+' '____' | cut -c1-120).log" || true
-          for d in data/collect docs/collect; do [ -e "$d" ] && git add -A "$d"; done
+          for d in data/collect data/sources docs/venues/1-collect docs/sources.md; do [ -e "$d" ] && git add -A "$d"; done
           git diff --cached --quiet || git commit -qm "collect: final ($JOB, run ${{ github.run_id }})"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
       - uses: actions/upload-artifact@v4

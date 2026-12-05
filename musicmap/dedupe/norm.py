@@ -119,7 +119,7 @@ STREET_ABBR = {"street": "st", "str": "st", "avenue": "ave", "av": "ave", "avenu
                "americas": "6", "of": ""}
 # Unit keyword must end at a word boundary (or run straight into the unit number: "Fl3", "Ste200"), otherwise
 # "Steinway St" -> "ste"+"inway" and "Flatbush Ave" -> "fl"+"atbush" lost their street name (fixed 2026-12-04,
-# linking Step 0; see docs/linking/METHODS.md). "#" needs no boundary.
+# linking Step 0; see docs/linking/methods.md). "#" needs no boundary.
 UNIT_RX = re.compile(r"(?:\b(suite|ste|unit|apt|fl|floor|flr|rm|room|store|space|bsmt|basement)(?:\b\.?|(?=\d))"
                      r"\s*(?:#\s*)?|(#)\s*)([a-z0-9][a-z0-9-]*)\b", re.I)
 

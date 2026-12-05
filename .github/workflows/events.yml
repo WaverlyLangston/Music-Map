@@ -80,7 +80,7 @@ jobs:
         run: |
           mkdir -p data/events/logs rawcache
           tail -n 300 events_job.log > "data/events/logs/$(echo "$JOB" | tr '/@:+' '____' | cut -c1-120).log" || true
-          for d in data/events docs/events; do [ -e "$d" ] && git add -A "$d"; done
+          for d in data/events data/sources docs/events/1-collect docs/sources.md; do [ -e "$d" ] && git add -A "$d"; done
           git diff --cached --quiet || git commit -qm "events: final ($JOB, run ${{ github.run_id }})"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
       - name: Private store (descriptions, bios, contacts)

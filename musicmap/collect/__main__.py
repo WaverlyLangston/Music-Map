@@ -6,7 +6,7 @@ Steps:
   reset:<source>[@i/n]    clear a collector's checkpoint (next run starts fresh)
   geocode[@i/n]           GeoSearch every not-yet-cached address (shard i of n)
   geoapply                refresh geo_* columns on all observation files from the cache
-  summary                 sources.parquet + docs/collect/sources.md + DuckDB rebuild
+  summary                 sources.parquet + docs/sources.md + DuckDB rebuild
   list                    print registered sources
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ def git_commit(msg: str):
         return
     root = str(schema.config.ROOT)
     sh = lambda *a: subprocess.run(list(a), cwd=root, capture_output=True, text=True)
-    for d in ("data/collect", "docs/collect"):
+    for d in ("data/collect", "data/sources", "docs/venues/1-collect", "docs/sources.md"):
         if (schema.config.ROOT / d).exists():
             sh("git", "add", "-A", d)
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:

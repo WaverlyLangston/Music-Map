@@ -1,7 +1,9 @@
-"""Accumulating ledgers of the linking stage (data/linking/ledger/). Each run adds observations; confidence grows with
+"""Accumulating ledgers updated at the end of each linking run. Each run adds observations; confidence grows with
 independent events, as in the performer ledger: 1 single · 2 probable · 3 very likely · 4+ highly certain.
 
-1. Venue ids from event sources  (id_observations.parquet -> venue_ids.parquet, docs/linking/id_accuracy.md)
+1. Venue ids from event sources — part of the EVENT pipeline's data (data/eventdedupe/venue_id_ledger/:
+   id_observations.parquet -> venue_ids.parquet; report docs/events/2-dedupe/venue-id-accuracy.md). Written here
+   because only a linking run knows which events matched a confirmed venue with high confidence.
    Observed only from high-confidence matches (mapped events). For every event-side venue id on a mapped event:
    which venue the event mapped to, and whether the venue dataset already carries that id for the same venue
    (`agree`), for another venue (`disagree`), or not at all (`unlinked`). An id seen with one venue on 4+ events and
@@ -9,7 +11,8 @@ independent events, as in the performer ledger: 1 single · 2 probable · 3 very
    match.py: a highly-certain id from an earlier run weighs more than an unseen id; an id the venue dataset doesn't
    carry becomes a platform signal for its venue once highly certain; conflict ids never count.
 
-2. Venue relations — rooms and aliases  (relation_observations.parquet -> venue_relations.parquet)
+2. Venue relations — rooms and aliases  (data/linking/ledger/: relation_observations.parquet -> venue_relations.parquet;
+   Waverly's additions and rejections in data/curated/aliases.csv always win)
    From confident events whose own sources place them at a confirmed venue by address (or that mapped there) while a
    source names the venue differently: (venue, other name) observed on that event's date and time. Same 1–4 tiers by
    distinct events. A name also used by another venue, or that is another eligible venue's own name, is `conflict`.
@@ -32,8 +35,9 @@ from ..dedupe import norm as N
 from . import prep as P
 
 ROOT = Path(__file__).resolve().parents[2]
-LED = ROOT / "data/linking/ledger"
-DOCS = ROOT / "docs/linking"
+LED = ROOT / "data/linking/ledger"                       # rooms / aliases
+IDLED = ROOT / "data/eventdedupe/venue_id_ledger"        # event-source venue ids (event pipeline data)
+IDDOC = ROOT / "docs/events/2-dedupe/venue-id-accuracy.md"
 TODAY = date.today().isoformat()
 TIERS = {1: "single", 2: "probable", 3: "very_likely"}
 
@@ -70,8 +74,8 @@ def observe_ids(eo, D, K) -> pd.DataFrame:
                              first_seen=TODAY))
     obs = pd.DataFrame(rows, columns=["pid", "platform", "venue_id", "event_id", "source", "state",
                                       "event_venue_name", "event_address", "event_date", "first_seen"])
-    LED.mkdir(parents=True, exist_ok=True)
-    return _append(LED / "id_observations.parquet", obs, ["pid", "event_id"])
+    IDLED.mkdir(parents=True, exist_ok=True)
+    return _append(IDLED / "id_observations.parquet", obs, ["pid", "event_id"])
 
 
 def summarize_ids(obs: pd.DataFrame) -> pd.DataFrame:
@@ -91,7 +95,7 @@ def summarize_ids(obs: pd.DataFrame) -> pd.DataFrame:
                         top_name=g.event_venue_name.dropna().mode().iat[0] if g.event_venue_name.notna().any() else None,
                         first_seen=g.first_seen.min(), last_seen=g.first_seen.max()))
     S = pd.DataFrame(out)
-    S.to_parquet(LED / "venue_ids.parquet", index=False)
+    S.to_parquet(IDLED / "venue_ids.parquet", index=False)
     return S
 
 
@@ -119,17 +123,25 @@ def id_report(S: pd.DataFrame, G: pd.DataFrame) -> None:
         lines += ["", "## Conflict ids (never used as a signal)", "", "| id | venues | events |", "|---|---|---|"]
         for r in c.itertuples(index=False):
             lines.append(f"| {r.pid} | {r.n_venues} | {r.n_events} |")
-    (DOCS / "id_accuracy.md").write_text("\n".join(lines) + "\n")
+    IDDOC.write_text("\n".join(lines) + "\n")
 
 
 def load_ids() -> pd.DataFrame:
     """venue_ids from earlier runs only (an id's confidence is never evidence for the run that observed it)."""
-    p = LED / "id_observations.parquet"
-    if not p.exists():
-        return pd.DataFrame(columns=["pid", "venue_id", "status"])
-    obs = pd.read_parquet(p)
-    obs = obs[obs.first_seen < TODAY]
-    return summarize_ids(obs) if len(obs) else pd.DataFrame(columns=["pid", "venue_id", "status"])
+    from ..curated import source_venue_ids
+    p = IDLED / "id_observations.parquet"
+    S = pd.DataFrame(columns=["pid", "venue_id", "status"])
+    if p.exists():
+        obs = pd.read_parquet(p)
+        obs = obs[obs.first_seen < TODAY]
+        if len(obs):
+            S = summarize_ids(obs)
+    C = source_venue_ids()          # Waverly's decisions win: confirm -> highly certain, reject -> never used
+    if len(C):
+        S = S[~S.pid.isin(C.pid)]
+        C = C.assign(status=C.action.map({"confirm": "highly_certain", "reject": "conflict"}))
+        S = pd.concat([S, C[["pid", "venue_id", "status"]]], ignore_index=True)
+    return S
 
 
 # ------------------------------------------------------------------- rooms / aliases --
@@ -202,11 +214,35 @@ def summarize_relations(obs, K, V, elig) -> pd.DataFrame:
                         placed_by=",".join(sorted(set(g.placed_by))), first_seen=g.first_seen.min(),
                         last_seen=g.first_seen.max()))
     R = pd.DataFrame(out)
+    from ..curated import aliases
+    add, rej = aliases()            # Waverly's decisions win over the counts
+    if len(R) and rej:
+        R.loc[[(v, n) in rej for v, n in zip(R.venue_id, R.name_norm)], ["status", "conflict_reason"]] = \
+            ["rejected", "curated"]
+    if len(add):
+        known = set(zip(R.venue_id, R.name_norm)) if len(R) else set()
+        R = pd.concat([R, pd.DataFrame([dict(venue_id=a.venue_id, venue_name=disp.get(a.venue_id), name_norm=a.name_norm,
+                                             name_raw=a.name, kind=a.kind or "alias", n_events=0, n_sources=0,
+                                             tier="curated", status="confirmed", placed_by="curated",
+                                             first_seen=TODAY, last_seen=TODAY)
+                                        for a in add.itertuples(index=False) if (a.venue_id, a.name_norm) not in known])],
+                      ignore_index=True)
+        R.loc[[(v, n) in set(zip(add.venue_id, add.name_norm)) for v, n in zip(R.venue_id, R.name_norm)],
+              ["status", "placed_by"]] = ["confirmed", "curated"]
     R.to_parquet(LED / "venue_relations.parquet", index=False)
     return R
 
 
 def confirmed_relations() -> pd.DataFrame:
+    """confirmed rooms/aliases: from earlier runs' counts, plus Waverly's additions, minus her rejections."""
+    from ..curated import aliases
+    add, rej = aliases()
+    R = _ledger_confirmed()
+    R = pd.concat([R, add[["venue_id", "name_norm"]]], ignore_index=True).drop_duplicates()
+    return R[[(v, n) not in rej for v, n in zip(R.venue_id, R.name_norm)]] if rej else R
+
+
+def _ledger_confirmed() -> pd.DataFrame:
     """confirmed rooms/aliases from earlier runs: (venue_id, name_norm)."""
     p = LED / "relation_observations.parquet"
     if not p.exists():
@@ -219,5 +255,5 @@ def confirmed_relations() -> pd.DataFrame:
     if not rel.exists():
         return pd.DataFrame(columns=["venue_id", "name_norm"])
     R = pd.read_parquet(rel)
-    R = R[(R.status == "confirmed") & (R.first_seen < TODAY)]
+    R = R[(R.status == "confirmed") & (R.first_seen < TODAY) & (R.placed_by != "curated")]
     return R[["venue_id", "name_norm"]]

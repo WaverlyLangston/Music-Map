@@ -17,7 +17,7 @@ OUT = ROOT / "data/performers"
 WORK = OUT / "work"
 DOCS = ROOT / "docs/performers"
 
-# source -> family (see docs/performers/source_families.md; measured in families.py)
+# source -> family (see docs/performers/1-identify/source-families.md; measured in families.py)
 FAMILY = {
     "donyc": "donyc", "songkick": "songkick", "resident_advisor": "dice_ra", "dice": "dice_ra", "eventbrite": "eventbrite",
     "eventbrite_api": "eventbrite", "nycjazzrecord": "nycjazzrecord", "ohmyrockness": "ohmyrockness",

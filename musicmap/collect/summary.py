@@ -1,4 +1,4 @@
-"""Sources table (data/collect/sources.parquet + docs/collect/sources.md) and DuckDB rebuild."""
+"""Sources table (data/collect/sources.parquet, then the master list docs/sources.md) and DuckDB rebuild."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,6 @@ import pandas as pd
 from .. import config
 from . import schema
 
-DOCS = config.ROOT / "docs" / "collect"
 DUCKDB = schema.COLLECT / "collect.duckdb"
 STATUS_RANK = {"done": 0, "empty": 1, "skipped": 2, "partial": 3, "blocked": 4, "error": 5}
 
@@ -75,20 +74,7 @@ def run() -> dict:
         S.loc[(S["status"] == "done") & (S["observations"] == 0), "status"] = "empty"
     S = S.sort_values(["group", "source"], na_position="last")
     S.to_parquet(schema.COLLECT / "sources.parquet", index=False)
-    DOCS.mkdir(parents=True, exist_ok=True)
-    cols = ["group", "source", "source_type", "status", "observations", "records_fetched", "with_geocode", "with_phone",
-            "with_website", "with_music_evidence", "runtime_s", "robots", "method", "url", "notes"]
-    cols = [c for c in cols if c in S]
-    md = [f"# Citywide collection — sources\n", f"_Generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC by `python -m musicmap.collect summary`._\n",
-          f"Total observations: **{len(O):,}** across **{S['source'].nunique()}** sources.\n",
-          "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
-    for r in S[cols].itertuples(index=False):
-        md.append("| " + " | ".join(str(x if pd.notna(x) else "").replace("|", "/").replace("\n", " ")[:220] for x in r) + " |")
-    if len(O):
-        md += ["", "## Observations by borough", "", "| borough | observations |", "|---|---|"]
-        for b, n in O["borough"].fillna("(none)").value_counts().items():
-            md.append(f"| {b} | {n:,} |")
-    (DOCS / "sources.md").write_text("\n".join(md) + "\n")
+    _master()
     rebuild_duckdb()
     return {"sources": len(S), "observations": len(O)}
 
@@ -140,3 +126,12 @@ def report(top: int = 40) -> str:
             if names:
                 lines.append(f"\n{st.capitalize()}: " + ", ".join(names))
     return "\n".join(lines)
+
+
+def _master():
+    """refresh the master source list (data/sources/, docs/sources.md); never fails the collection run."""
+    try:
+        from .. import sources
+        sources.build()
+    except Exception as e:  # noqa: BLE001
+        print(f"[sources] master list not rebuilt: {e}")

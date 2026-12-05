@@ -1,7 +1,7 @@
 """Linking stage 3: map points, review list, pair decisions, link ledger, DuckDB views.
 
 Writes data/linking/{event_points.parquet (GeoParquet), event_points.geojson, review_unmatched.parquet,
-pair_decisions.parquet, venue_link_ledger.parquet}, docs/linking/review_unmatched.md and data/linking/linking.duckdb.
+pair_decisions.parquet, venue_link_ledger.parquet}, docs/linking/review-unmatched.md and data/linking/linking.duckdb.
 """
 from __future__ import annotations
 
@@ -34,7 +34,8 @@ def performer_cards() -> dict:
     if not (pd_ / "performer_display_events.parquet").exists():
         return {}
     pe = pd.read_parquet(pd_ / "performer_display_events.parquet")
-    pf = pd.read_parquet(pd_ / "performer_display.parquet")
+    from ..curated import apply_performers
+    pf = apply_performers(pd.read_parquet(pd_ / "performer_display.parquet"))
     pf = pf[pf.display_ok]
     cols = ["website_url", "spotify_url", "bandcamp_url", "youtube_url", "apple_music_url", "soundcloud_url"]
     card = {r.performer_id: {"performer_id": r.performer_id, "name": r.display_name,
@@ -246,7 +247,7 @@ def review_md(R: pd.DataFrame, G) -> None:
         det = str(r.detail).replace("|", "/")[:120]
         lines.append(f"| {r.date} | {str(r.event_name).replace('|', '/')[:60]} | {r.ev_venue} | "
                      f"{r.unmatched_reason} | {det} | {r.top_venue_name or '—'} |")
-    (DOCS / "review_unmatched.md").write_text("\n".join(lines) + "\n")
+    (DOCS / "review-unmatched.md").write_text("\n".join(lines) + "\n")
 
 
 def duck(G, R, PD) -> None:
@@ -256,7 +257,7 @@ def duck(G, R, PD) -> None:
     con = duckdb.connect(str(p))
     for name, f in [("event_points", "event_points.parquet"), ("review", "review_unmatched.parquet"),
                     ("pairs", "pair_decisions.parquet"), ("ledger", "venue_link_ledger.parquet"),
-                    ("closed_review", "closed_venue_review.parquet"), ("venue_ids", "ledger/venue_ids.parquet"),
+                    ("closed_review", "closed_venue_review.parquet"), ("venue_ids", "../eventdedupe/venue_id_ledger/venue_ids.parquet"),
                     ("venue_relations", "ledger/venue_relations.parquet")]:
         if not (OUT / f).exists():
             continue

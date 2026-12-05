@@ -1,7 +1,7 @@
 """Stage 9: merge clusters into events; relations; values with provenance; date/time conflicts; source reliability.
 
 Outputs in data/eventdedupe/: events.parquet, event_values*.parquet, links.parquet, relations.parquet,
-date_conflicts.parquet, registry.parquet; docs/eventdedupe/date_reliability.md.
+date_conflicts.parquet, registry.parquet; docs/events/2-dedupe/date-reliability.md.
 """
 from __future__ import annotations
 
@@ -470,7 +470,7 @@ def top_title_norm(gt):
 
 
 def write_reliability(rs: pd.DataFrame, conf: pd.DataFrame):
-    p = ROOT / "docs/eventdedupe/date_reliability.md"
+    p = ROOT / "docs/events/2-dedupe/date-reliability.md"
     p.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# Per-source date and time reliability (self-measured)", "",
              "Each source's date and start time compared with the event's own ticketing page (Eventbrite, Dice,",

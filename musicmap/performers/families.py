@@ -1,4 +1,4 @@
-"""Measure which sources copy or syndicate each other (December data) -> docs/performers/source_families.md.
+"""Measure which sources copy or syndicate each other (December data) -> docs/performers/1-identify/source-families.md.
 
   python -m musicmap.performers.families
 
@@ -45,9 +45,9 @@ def build():
                          same_names=round(same_names, 3), shared_anchor_links=len(la & lb)))
     df = pd.DataFrame(rows).sort_values("common_events", ascending=False)
     df.to_csv(WORK / "source_overlap.csv", index=False)
-    DOCS.mkdir(parents=True, exist_ok=True)
+    (DOCS / "1-identify").mkdir(parents=True, exist_ok=True)
     fam = pd.Series(FAMILY).rename_axis("source").rename("family").reset_index()
-    with open(DOCS / "source_families.md", "w") as f:
+    with open(DOCS / "1-identify" / "source-families.md", "w") as f:
         f.write("# Source families (performer stage)\n\nTwo sources are **independent** for performer link evidence "
                 "only if they are in different families. Families group sources that copy or syndicate each other, "
                 "measured on the December 2026 data (`python -m musicmap.performers.families`).\n\n"

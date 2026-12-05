@@ -1170,3 +1170,84 @@ for _n, _k, _u, _terms in (
         fn.__name__ = n
         return fn
     source(_n, "api", url=_u, tier="3", key=_k, terms=_terms, method="api")(_mk())
+
+
+# ---------------------------------------------------------------- NYC government (Socrata) --
+# Both datasets are read through the public Socrata API (no key). Neither is music-only, so each row goes through the
+# same scope rules (M1-M10) as every other source; rows whose title has no music word are not even offered.
+GOV_MUSIC_RX = re.compile(r"\b(concerts?|music|musical|jazz|band|orchestra|symphon\w*|choir|chorus|choral|gospel|salsa|"
+                          r"recital|opera|dj|hip.?hop|reggae|soca|steel ?pan|bluegrass|folk|quartet|trio|ensemble|"
+                          r"singers?|songs?|live sounds?|summerstage|bandshell)\b", re.I)
+
+
+def _socrata(ctx: EvCtx, dataset: str, where: str, page: int = 5000):
+    off = 0
+    while not ctx.out_of_time():
+        p = ctx.get(f"https://data.cityofnewyork.us/resource/{dataset}.json", raise_blocked=False, max_age_h=12,
+                    params={"$where": where, "$limit": page, "$offset": off, "$order": ":id"})
+        if not p.ok:
+            ctx.notes.append(f"{dataset} offset {off} -> {p.status}")
+            return
+        rows = p.json()
+        yield from rows
+        if len(rows) < page:
+            return
+        off += page
+
+
+def _pick(r: dict, *keys):
+    for k in keys:
+        v = r.get(k)
+        if isinstance(v, dict):
+            v = v.get("url") or v.get("human_address")
+        if v not in (None, ""):
+            return v
+    return None
+
+
+@source("nyc_permitted_events", "gov", url="https://data.cityofnewyork.us/d/tvpp-9vvx", tier="1",
+        found_how="Waverly (2026-12-05): government permits with future dates",
+        method="api (Socrata, NYC Permitted Event Information: CECM/SAPO/Parks permits, next ~12 months; "
+               "rows from today on whose event name has a music word)")
+def nyc_permitted_events(ctx: EvCtx):
+    where = f"start_date_time >= '{TODAY.isoformat()}T00:00:00'"
+    for r in _socrata(ctx, "tvpp-9vvx", where):
+        name = r.get("event_name") or ""
+        if not GOV_MUSIC_RX.search(name):
+            ctx.bump("dropped_no_music_word")
+            continue
+        loc = (r.get("event_location") or "").strip() or None
+        ev = {"source_event_id": f"{r.get('event_id')}|{r.get('start_date_time')}",
+              "source_url": "https://data.cityofnewyork.us/d/tvpp-9vvx", "fetch_method": "api", "title": name,
+              "start": r.get("start_date_time"), "end": r.get("end_date_time"), "category": r.get("event_type"),
+              "free": None, "extras": {"agency": r.get("event_agency"), "permit_id": r.get("event_id"),
+                                       "street_closure": r.get("street_closure_type"),
+                                       "community_board": r.get("community_board")}}
+        venue = {"name": loc, "address_raw": loc, "borough": r.get("event_borough"), "city": "New York"}
+        ctx.add(ev, [], venue)
+
+
+@source("nycgovparks_events", "gov", url="https://data.cityofnewyork.us/d/w3wp-dpdi", tier="1",
+        found_how="Waverly (2026-12-05): government event data",
+        method="api (Socrata, NYC Parks public events, next ~14 days; rows whose title or categories have a music word)")
+def nycgovparks_events(ctx: EvCtx):
+    for r in _socrata(ctx, "w3wp-dpdi", "1=1"):
+        title = _pick(r, "title", "event_name", "name") or ""
+        cats = _pick(r, "categories", "category", "event_category") or ""
+        if not GOV_MUSIC_RX.search(f"{title} {cats}"):
+            ctx.bump("dropped_no_music_word")
+            continue
+        d = _pick(r, "startdate", "start_date", "date", "start_date_time")
+        t = _pick(r, "starttime", "start_time")
+        start = f"{str(d)[:10]}T{t}" if d and t and re.fullmatch(r"\d{1,2}:\d\d(:\d\d)?", str(t)) else d
+        url = _pick(r, "url", "link")
+        ev = {"source_event_id": url or f"{title}|{start}|{_pick(r, 'location_name', 'locationname', 'location')}",
+              "source_url": url or "https://data.cityofnewyork.us/d/w3wp-dpdi", "fetch_method": "api", "title": title,
+              "start": start, "end": _pick(r, "enddate", "end_date"), "category": cats, "free": True,
+              "description": _pick(r, "description", "snippet"),
+              "extras": {"parks_categories": cats, "park_id": _pick(r, "park_id", "parkid", "gispropnum")}}
+        loc = _pick(r, "location_name", "locationname", "location", "park_name", "parknames")
+        venue = {"name": loc if isinstance(loc, str) else None, "address_raw": _pick(r, "address", "street_address"),
+                 "borough": _pick(r, "borough"), "zip": _pick(r, "zip", "zipcode"),
+                 "lat": _pick(r, "lat", "latitude"), "lon": _pick(r, "lon", "lng", "longitude"), "city": "New York"}
+        ctx.add(ev, [], venue)

@@ -4,9 +4,9 @@ Confident (displayable) events with no good match among confirmed venues, whose 
 dataset calls closed (`status = closed`) or possibly closed (display: dead or wrong website), by the same rule a map
 point needs (2+ independent signals, unique by the margin, no hard constraint, sources agreeing). These events are not
 mapped and not on the unmatched review list: they go to data/linking/closed_venue_review.parquet (one row per event)
-and docs/linking/closed_venue_review.md (grouped by venue) for a person to check whether the venue is really closed.
+and docs/linking/closed-venue-review.md (grouped by venue) for a person to check whether the venue is really closed.
 
-After review, record the outcome in data/venuefix/corrections.csv (action `set_status`, `open` or `closed`). The next
+After review, record the outcome in data/curated/venues.csv (action `set_status`, `open` or `closed`). The next
 run then matches those events like any other, and they are shown only after passing the rest of the process.
 """
 from __future__ import annotations
@@ -59,11 +59,11 @@ def run(D: pd.DataFrame, S: pd.DataFrame, t: dict, today: str) -> pd.DataFrame:
     C.to_parquet(OUT / "closed_venue_review.parquet", index=False)
     lines = [f"# Upcoming events at venues marked closed — venue review ({today})", "",
              f"{len(C)} confident events match a venue the venue dataset calls closed or possibly closed. They are not "
-             "on the map. Check each venue; record the outcome in `data/venuefix/corrections.csv` (`set_status`). "
+             "on the map. Check each venue; record the outcome in `data/curated/venues.csv` (`set_status`). "
              "Events then go through the normal process on the next run.", "",
              "| venue | address | why marked closed | events | sources | dates |", "|---|---|---|---|---|---|"]
     for (vid, vn, va, ce), g in C.groupby(["venue_id", "venue_name", "venue_address", "closed_evidence"], dropna=False):
         lines.append(f"| {vn} (`{vid}`) | {va} | {ce} | {len(g)} | {', '.join(sorted(set(','.join(g.event_sources).split(','))))} "
                      f"| {g.date.min()} – {g.date.max()} |")
-    (DOCS / "closed_venue_review.md").write_text("\n".join(lines) + "\n")
+    (DOCS / "closed-venue-review.md").write_text("\n".join(lines) + "\n")
     return C

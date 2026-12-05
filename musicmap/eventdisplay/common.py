@@ -12,7 +12,7 @@ OBS = ROOT / "data/events/observations"
 OUT = ROOT / "data/eventdisplay"
 WORK = OUT / "work"          # gitignored scratch
 REVIEW = OUT / "review"      # in-session judgements (committed)
-DOCS = ROOT / "docs/eventdisplay"
+DOCS = ROOT / "docs/events/3-display"
 
 # Source trust for display values (event data). Selling platforms > curated music listings > aggregators.
 SELLERS = {"dice", "eventbrite", "eventbrite_api", "humanitix", "humanitix_events", "partiful", "resident_advisor"}

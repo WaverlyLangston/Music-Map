@@ -298,7 +298,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
                 "method": "rule", "features": json.dumps(f)}
     z = W.get("bias", 0) + sum(W.get(k, 0) * v for k, v in f.items())
     p = 1 / (1 + math.exp(-z))
-    # hard rules on top of the model (ids: musicmap/eventscope.py, docs/playbook/events/music-scope.md)
+    # hard rules on top of the model (ids: musicmap/eventscope.py, docs/events/music-scope.md)
     forced = None
     if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):   # M2
         p, forced = min(p, 0.04), "out"

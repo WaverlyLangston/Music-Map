@@ -11,7 +11,7 @@ OBS_GLOB = str(ROOT / "data/collect/observations/*.parquet")
 OUT = ROOT / "data/display"
 WORK = OUT / "work"            # gitignored scratch
 REVIEW = OUT / "review"        # in-session judgements (committed)
-DOCS = ROOT / "docs/display"
+DOCS = ROOT / "docs/venues/3-display"
 
 # ------------------------------------------------------------------ source tiers --
 # Tier names are what the METHODS doc talks about; weights are per field (see score.py).

@@ -38,7 +38,7 @@ for _p in (OBS / "events", OBS / "performers", OBS / "venues", OBS / "image_extr
     _p.mkdir(parents=True, exist_ok=True)
 
 RUN_ID = os.environ.get("COLLECT_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%S")
-SOURCE_TYPES = {"aggregator", "listing", "ticketing", "api", "editorial"}
+SOURCE_TYPES = {"aggregator", "listing", "ticketing", "api", "editorial", "gov"}
 
 EVENT_COLS = [
     "event_obs_id", "source", "source_type", "source_event_id", "source_url", "fetch_method", "fetched_at", "run_id",
@@ -252,7 +252,7 @@ def scope_tag(text: str, genres: list | None, category: str | None, n_performers
     excl = [x for x in excl if not (x == "theatre" and re.search(r"\b(theat(er|re)\b.*\b(music|concert|band|jazz))", blob, re.I))]
     dj = cs.dj_evidence(blob)
     live = bool(LIVE_RX.search(blob)) or bool(genres and any(LIVE_RX.search(str(g)) for g in genres))
-    # rule ids: musicmap/eventscope.py and docs/playbook/events/music-scope.md
+    # rule ids: musicmap/eventscope.py and docs/events/music-scope.md
     if set(excl) & {"karaoke", "trivia", "dueling_pianos"}:                        # M2: out even with live music
         decision, why = "drop", "always_out:" + ",".join(sorted(set(excl) & {"karaoke", "trivia", "dueling_pianos"}))
     elif excl and not live and not source_is_music:                               # M6
