@@ -2,7 +2,7 @@
 
 _Generated 2026-12-05 by `python -m musicmap.sources` from each stage's run table and outputs; data: `data/sources/master_sources.parquet`. Edit sources in code (collectors), not here._
 
-**59 sources in use** on 34 sites; 80 more were tried and are blocked, skipped, empty or waiting for a key (last section). Performer identity links are counted per site (performer websites, Spotify, …), not per performer; the links themselves live in the performer datasets.
+**60 sources in use** on 34 sites; 79 more were tried and are blocked, skipped, empty or waiting for a key (last section). Performer identity links are counted per site (performer websites, Spotify, …), not per performer; the links themselves live in the performer datasets.
 
 Columns per process — **Venues:** obs = observations · venues = venues it is part of (music candidates / core) · shown = display values that cite it. **Events:** obs = observations kept · events = unique events (share also seen elsewhere) · displayable · on map · shown = display values that cite it. **Performers:** sightings = name–link sightings · anchors = identity links of confirmed performers · cards = links shown. **Linking:** event-site venue ids seen on mapped events (highly certain / conflict).
 
@@ -47,6 +47,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NYC Open Data | `march_inspections` | venues | V: name | 55 ·  (/) ·  |  |  |  |
 | NYC Open Data | `nyc_permitted_events` | events,venues | V: name, address+pin, BIN, music evidence; E: name, date, venue, start, venue address | 898 · 897 (255/0) · 255 | 13 ·  () ·  ·  ·  |  |  |
 | NYC Open Data | `nyc_permitted_events_hist` | venues | V: name, address+pin, BIN, music evidence | 135,864 · 62,007 (5,205/0) · 4,369 |  |  |  |
+| NYC Open Data | `nycgovparks_events` | events | E: name, date, venue, price, description |  | 5 ·  () ·  ·  ·  |  |  |
 | NYC Open Data | `nycha_facilities` | venues | V: name, address+pin, BIN, music evidence | 441 · 367 (7/3) · 11 |  |  |  |
 | NYC Open Data | `parks_events_archive` | venues | V: name, address+pin, BIN, music evidence | 4,069 · 3,807 (966/90) · 374 |  |  |  |
 | NYC Open Data | `parks_events_upcoming` | venues | V: name, music evidence | 203 · 184 (35/7) · 9 |  |  |  |
@@ -109,7 +110,6 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NYC Open Data | `dob_co_bis` | venues | empty |  |
 | NYC Open Data | `dob_co_now` | venues | empty |  |
 | NYC Open Data | `dob_jobs_now` | venues | empty |  |
-| NYC Open Data | `nycgovparks_events` | events,venues | blocked / done | free, no key |
 | nycclassical.com | `nycclassical_acma` | venues | empty |  |
 | nycgo.com | `nycgo` | events | empty |  |
 | nypl.org | `nypl_events` | venues | empty |  |
