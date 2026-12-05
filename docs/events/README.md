@@ -107,4 +107,7 @@ bios, contacts) lives only in the private repo `WaverlyLangston/Music-Map-privat
 | Dedupe | 6,956 events: 6,417 performances, 316 series, 80 festivals, 143 listing-only; 27% seen by 2+ sources | Residual duplicates 3.1% [1.8–5.3] (target 3%, narrowly missed); false merges 0.45% [0.08–2.5] (met) |
 | Display | 1,332 displayable; shown: date 94.6%, venue 86.1%, start 70.4%, name 64.9%, performers 53.6%, ticket 50.1%, price 31.0% | Date, start, venue, links, price 100%; name 99.5%; **performers 92.8% [88.3–95.7] (target 97% missed)**; displayed events in scope 98.3% [95.2–99.4] |
 
+**2026-12-05:** NYC government event data collected (`nyc_permitted_events` 13, `nycgovparks_events` 5 December
+events). They are in `data/events/observations/` and enter dedupe, display and linking at the next event run.
+
 Human check still pending: the 100-event vetting sheet — see [open-decisions.md](open-decisions.md).
