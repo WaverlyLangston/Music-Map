@@ -1,0 +1,101 @@
+
+===== nyc_permitted_events =====
+{
+ "source": "nyc_permitted_events",
+ "shard": null,
+ "source_type": "gov",
+ "tier": "1",
+ "url": "https://data.cityofnewyork.us/d/tvpp-9vvx",
+ "found_how": "Waverly (2026-12-05): government permits with future dates",
+ "method": "api (Socrata, NYC Permitted Event Information: CECM/SAPO/Parks permits, next ~12 months; rows from today on whose event name has a music word)",
+ "robots": {
+  "data.cityofnewyork.us": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 4,
+ "notes": "",
+ "stats": {
+  "requests": 2,
+  "dropped_no_music_word": 5847,
+  "seen": 34,
+  "dropped_date_outside_window": 21,
+  "kept": 13,
+  "scope_keep": 13
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47579119265",
+ "finished_at": "2026-12-05T22:51:23+00:00"
+}
+----- nyc_permitted_events done in 4s
+[commit] events: nyc_permitted_events (run 47579119265)
+
+===== nycgovparks_events =====
+{
+ "source": "nycgovparks_events",
+ "shard": null,
+ "source_type": "gov",
+ "tier": "1",
+ "url": "https://data.cityofnewyork.us/d/w3wp-dpdi",
+ "found_how": "Waverly (2026-12-05): government event data",
+ "method": "api (Socrata, NYC Parks public events, next ~14 days; rows whose title or categories have a music word)",
+ "robots": {
+  "data.cityofnewyork.us": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "empty",
+ "runtime_s": 0,
+ "notes": "w3wp-dpdi offset 0 -> 503",
+ "stats": {
+  "requests": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47579119265",
+ "finished_at": "2026-12-05T22:51:25+00:00"
+}
+----- nycgovparks_events done in 0s
+[commit] events: nycgovparks_events (run 47579119265)
+
+===== geocode =====
+{
+ "todo": 7,
+ "geocoded_now": 7,
+ "with_bin_now": 5,
+ "files": 20,
+ "rows": 9987,
+ "geocoded": 7768,
+ "with_bin": 7528
+}
+----- geocode done in 8s
+[commit] events: geocode (run 47579119265)
+
+===== summary =====
+master sources: 139 sources, 88 sites, 59 used
+{
+ "sources": 74,
+ "by_status": {
+  "done": 22,
+  "blocked": 19,
+  "skipped": 18,
+  "empty": 8,
+  "needs_key": 6,
+  "partial": 1
+ },
+ "events": 9987,
+ "performers": 13062,
+ "venues": 9987
+}
+----- summary done in 1s
+[commit] events: summary (run 47579119265)
