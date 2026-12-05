@@ -45,7 +45,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NYC Open Data | `dohmh` | venues | V: name, address+pin, BIN, phone | 31,486 · 30,424 (1,827/1,494) · 5,261 |  |  |  |
 | NYC Open Data | `library_computer_centers` | venues | V: name, address+pin, BIN, phone, music evidence | 411 · 218 (13/10) · 30 |  |  |  |
 | NYC Open Data | `march_inspections` | venues | V: name | 55 ·  (/) ·  |  |  |  |
-| NYC Open Data | `nyc_permitted_events` | venues | V: name, address+pin, BIN, music evidence | 898 · 897 (255/0) · 255 |  |  |  |
+| NYC Open Data | `nyc_permitted_events` | events,venues | V: name, address+pin, BIN, music evidence; E: name, date, venue, start, venue address | 898 · 897 (255/0) · 255 | 13 ·  () ·  ·  ·  |  |  |
 | NYC Open Data | `nyc_permitted_events_hist` | venues | V: name, address+pin, BIN, music evidence | 135,864 · 62,007 (5,205/0) · 4,369 |  |  |  |
 | NYC Open Data | `nycha_facilities` | venues | V: name, address+pin, BIN, music evidence | 441 · 367 (7/3) · 11 |  |  |  |
 | NYC Open Data | `parks_events_archive` | venues | V: name, address+pin, BIN, music evidence | 4,069 · 3,807 (966/90) · 374 |  |  |  |
@@ -109,7 +109,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NYC Open Data | `dob_co_bis` | venues | empty |  |
 | NYC Open Data | `dob_co_now` | venues | empty |  |
 | NYC Open Data | `dob_jobs_now` | venues | empty |  |
-| NYC Parks | `nycgovparks_events` | venues | blocked |  |
+| NYC Open Data | `nycgovparks_events` | events,venues | blocked / empty | free, no key |
 | nycclassical.com | `nycclassical_acma` | venues | empty |  |
 | nycgo.com | `nycgo` | events | empty |  |
 | nypl.org | `nypl_events` | venues | empty |  |
