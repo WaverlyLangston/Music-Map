@@ -1183,8 +1183,13 @@ GOV_MUSIC_RX = re.compile(r"\b(concerts?|music|musical|jazz|band|orchestra|symph
 def _socrata(ctx: EvCtx, dataset: str, where: str, page: int = 5000):
     off = 0
     while not ctx.out_of_time():
-        p = ctx.get(f"https://data.cityofnewyork.us/resource/{dataset}.json", raise_blocked=False, max_age_h=12,
-                    params={"$where": where, "$limit": page, "$offset": off, "$order": ":id"})
+        for attempt in range(4):                   # Socrata answers 5xx now and then: back off and retry
+            p = ctx.get(f"https://data.cityofnewyork.us/resource/{dataset}.json", raise_blocked=False, max_age_h=12,
+                        params={"$where": where, "$limit": page, "$offset": off, "$order": ":id"})
+            if p.ok or not (p.status >= 500 or p.status == -1):
+                break
+            import time
+            time.sleep(30 * (attempt + 1))
         if not p.ok:
             ctx.notes.append(f"{dataset} offset {off} -> {p.status}")
             return
