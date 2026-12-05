@@ -11,11 +11,14 @@
  },
  "key": "",
  "terms": "",
- "status": "empty",
- "runtime_s": 0,
- "notes": "w3wp-dpdi offset 0 -> 503",
+ "status": "done",
+ "runtime_s": 16,
+ "notes": "",
  "stats": {
-  "requests": 1
+  "requests": 1,
+  "dropped_no_music_word": 655,
+  "seen": 5,
+  "dropped_no_date": 5
  },
  "fetch": {
   "fetched": 1,
@@ -23,14 +26,21 @@
   "robots_blocked": 0,
   "errors": 0
  },
- "run_id": "47579119265",
- "finished_at": "2026-12-05T22:51:25+00:00",
+ "run_id": "47579304829",
+ "finished_at": "2026-12-05T22:53:40+00:00",
  "history": [
   {
    "run_id": "47579119265",
    "status": "empty",
    "runtime_s": 0,
    "finished_at": "2026-12-05T22:51:25+00:00",
+   "kept": 0
+  },
+  {
+   "run_id": "47579304829",
+   "status": "done",
+   "runtime_s": 16,
+   "finished_at": "2026-12-05T22:53:40+00:00",
    "kept": 0
   }
  ]
