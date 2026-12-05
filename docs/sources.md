@@ -109,7 +109,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NYC Open Data | `dob_co_bis` | venues | empty |  |
 | NYC Open Data | `dob_co_now` | venues | empty |  |
 | NYC Open Data | `dob_jobs_now` | venues | empty |  |
-| NYC Open Data | `nycgovparks_events` | events,venues | blocked / empty | free, no key |
+| NYC Open Data | `nycgovparks_events` | events,venues | blocked / done | free, no key |
 | nycclassical.com | `nycclassical_acma` | venues | empty |  |
 | nycgo.com | `nycgo` | events | empty |  |
 | nypl.org | `nypl_events` | venues | empty |  |
