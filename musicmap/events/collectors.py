@@ -1242,10 +1242,13 @@ def nycgovparks_events(ctx: EvCtx):
         if not GOV_MUSIC_RX.search(f"{title} {cats}"):
             ctx.bump("dropped_no_music_word")
             continue
-        d = _pick(r, "startdate", "start_date", "date", "start_date_time")
+        url = _pick(r, "url", "link")
+        d = _pick(r, "startdate", "start_date", "date", "start_date_time", "event_date")
+        m = re.search(r"/events/(\d{4})/(\d\d)/(\d\d)/", str(url or ""))
+        if not d and m:                            # the dataset's event pages carry the date in the path
+            d = "-".join(m.groups())
         t = _pick(r, "starttime", "start_time")
         start = f"{str(d)[:10]}T{t}" if d and t and re.fullmatch(r"\d{1,2}:\d\d(:\d\d)?", str(t)) else d
-        url = _pick(r, "url", "link")
         ev = {"source_event_id": url or f"{title}|{start}|{_pick(r, 'location_name', 'locationname', 'location')}",
               "source_url": url or "https://data.cityofnewyork.us/d/w3wp-dpdi", "fetch_method": "api", "title": title,
               "start": start, "end": _pick(r, "enddate", "end_date"), "category": cats, "free": True,
