@@ -1,0 +1,37 @@
+{
+ "source": "nycgovparks_events",
+ "shard": null,
+ "source_type": "gov",
+ "tier": "1",
+ "url": "https://data.cityofnewyork.us/d/w3wp-dpdi",
+ "found_how": "Waverly (2026-12-05): government event data",
+ "method": "api (Socrata, NYC Parks public events, next ~14 days; rows whose title or categories have a music word)",
+ "robots": {
+  "data.cityofnewyork.us": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "empty",
+ "runtime_s": 0,
+ "notes": "w3wp-dpdi offset 0 -> 503",
+ "stats": {
+  "requests": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47579119265",
+ "finished_at": "2026-12-05T22:51:25+00:00",
+ "history": [
+  {
+   "run_id": "47579119265",
+   "status": "empty",
+   "runtime_s": 0,
+   "finished_at": "2026-12-05T22:51:25+00:00",
+   "kept": 0
+  }
+ ]
+}
