@@ -1,0 +1,223 @@
+"""Shared extraction core: intermediate event dicts (from any tier) -> contract observations.
+
+Adapters return *raw items*: plain dicts with any of
+  title, start (ISO datetime, aware or naive-local), date (ISO date or text), time_text, doors_text, end,
+  event_url, ticket_url, source_event_id, price_text | price_min/price_max/price_advance/price_door/free,
+  performers [{name, role?, links?, bio?}] (in listed order), performers_text, description, status_text,
+  age_text, room, source_url, url_role, extras
+`build()` normalises them per docs/venuesites/data-contract.md.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+
+from dateutil import parser as dp
+
+from ..events import price as PR
+from ..events.schema import excerpt, text_hash, clean_text
+from .settings import NIGHT_CUTOFF_HOUR, TZ, WINDOW_END, WINDOW_START
+
+CONTRACT_VERSION = 1
+NY = ZoneInfo(TZ)
+OBS_COLS = ["obs_id", "run_id", "fetched_at", "venue_id", "room", "source_url", "url_role", "tier", "adapter",
+            "adapter_version", "config_version", "source_event_id", "event_url", "ticket_url", "ticket_platform",
+            "date", "start_local", "doors_local", "end_local", "date_raw", "time_raw",
+            "price_min", "price_max", "price_advance", "price_door", "free", "currency", "price_raw",
+            "performers", "performers_raw", "title", "description_len", "description_hash", "description_excerpt",
+            "performer_text_n", "age_restriction", "age_raw", "status", "status_raw", "in_window", "extras",
+            "contract_version"]
+
+TIME_RX = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b|\b(\d{1,2}):(\d{2})\b|\b(noon|midnight)\b", re.I)
+STATUS_MAP = [("cancel", "cancelled"), ("postpon", "postponed"), ("sold out", "sold_out"), ("soldout", "sold_out"),
+              ("rescheduled", "postponed"), ("moved", "moved"), ("eventscheduled", "scheduled")]
+AGE_RX = re.compile(r"\b(all ages|(?:16|18|21)\s?\+|(?:16|18|21) (?:and|&) (?:over|up))", re.I)
+
+
+def _h(*p) -> str:
+    return hashlib.sha1("|".join(str(x) for x in p).encode()).hexdigest()[:20]
+
+
+def times_in(text: str | None) -> list[str]:
+    """'8:30 & 10:30 PM' -> ['20:30', '22:30']; a bare 'h:mm' borrows a following am/pm marker."""
+    if not text:
+        return []
+    out = []
+    t = text.lower().replace("–", "-")
+    marks = [m for m in TIME_RX.finditer(t)]
+    trailing = re.findall(r"([ap])\.?\s*m\b", t)
+    last_ampm = trailing[-1] if trailing else None
+    for m in marks:
+        if m.group(6):
+            out.append("12:00" if m.group(6) == "noon" else "00:00")
+            continue
+        if m.group(1):
+            h, mi, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3)
+        else:
+            h, mi, ap = int(m.group(4)), int(m.group(5)), None
+            if h > 12:
+                out.append(f"{h:02d}:{mi:02d}")
+                continue
+            ap = last_ampm or ("p" if 1 <= h <= 11 else None)   # venue sets: '8:30, 10:30' are evening
+        if h > 12 or mi > 59:
+            continue
+        if ap == "p" and h != 12:
+            h += 12
+        if ap == "a" and h == 12:
+            h = 0
+        out.append(f"{h:02d}:{mi:02d}")
+    return list(dict.fromkeys(out))
+
+
+def night_of(d: date, hhmm: str | None) -> date:
+    """A start before 06:00 belongs to the previous night."""
+    if hhmm and int(hhmm[:2]) < NIGHT_CUTOFF_HOUR:
+        return d - timedelta(days=1)
+    return d
+
+
+def parse_start(v, default_year: int | None = None) -> tuple[date | None, str | None]:
+    """ISO datetime (aware -> converted to New York; naive -> taken as local) or date text -> (date, 'HH:MM'|None)."""
+    if v is None or v == "":
+        return None, None
+    if isinstance(v, (int, float)):
+        d = datetime.fromtimestamp(v / 1000 if v > 1e12 else v, tz=ZoneInfo("UTC")).astimezone(NY)
+        return d.date(), d.strftime("%H:%M")
+    s = str(v).strip()
+    has_time = bool(re.search(r"\d{1,2}:\d{2}|T\d{2}|\d\s*[ap]\.?m", s, re.I))
+    try:
+        dflt = datetime(default_year or WINDOW_START.year, 1, 1)
+        d = dp.parse(s, default=dflt, fuzzy=True)
+    except (ValueError, OverflowError):
+        return None, None
+    if d.tzinfo is not None:
+        d = d.astimezone(NY)
+    if not has_time:
+        return d.date(), None
+    hhmm = d.strftime("%H:%M")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}T00:00(:00)?(\.0+)?(Z|[+-]00:?00)?", s):   # date-only in disguise
+        return d.date(), None
+    return d.date(), hhmm
+
+
+def norm_status(*texts) -> tuple[str, str | None]:
+    raw = " ".join(t for t in texts if isinstance(t, str) and t).strip() or None
+    low = (raw or "").lower().replace("https://schema.org/", "").replace("http://schema.org/", "")
+    for k, v in STATUS_MAP:
+        if k in low:
+            return v, raw
+    return "scheduled", raw
+
+
+def norm_price(item: dict) -> dict:
+    out = {"price_min": item.get("price_min"), "price_max": item.get("price_max"),
+           "price_advance": item.get("price_advance"), "price_door": item.get("price_door"),
+           "free": item.get("free"), "currency": item.get("currency") or None, "price_raw": item.get("price_text")}
+    txt = item.get("price_text")
+    if txt and out["price_min"] is None:
+        p = PR.parse(txt)
+        if p:
+            out["price_min"], out["price_max"] = p.get("min"), p.get("max")
+            out["free"] = out["free"] if out["free"] is not None else (True if p.get("free") else None)
+            if p.get("adv") is not None:
+                out["price_advance"] = p["adv"]
+            if p.get("door") is not None:
+                out["price_door"] = p["door"]
+    if out["price_min"] is not None and out["price_max"] is None:
+        out["price_max"] = out["price_min"]
+    if out["price_min"] is not None and out["currency"] is None:
+        out["currency"] = "USD"
+    if out["price_min"] == 0 and out["price_max"] == 0 and out["free"] is None:
+        out["free"] = True
+    return out
+
+
+def norm_performers(item: dict) -> list[dict]:
+    ps = []
+    for i, p in enumerate(item.get("performers") or []):
+        if isinstance(p, str):
+            p = {"name": p}
+        n = clean_text(p.get("name"))
+        if not n:
+            continue
+        ps.append({"name": n, "role": p.get("role") or "unknown", "order": i,
+                   **({"instrument": p["instrument"]} if p.get("instrument") else {}),
+                   "links": {k: v for k, v in (p.get("links") or {}).items() if v} or None})
+    # stated roles win; otherwise first = headliner, rest support, last of >=3 opener (event pipeline billing rule)
+    if ps and all(p["role"] == "unknown" for p in ps) and item.get("billing_rule", True):
+        ps[0]["role"] = "headliner"
+        for p in ps[1:]:
+            p["role"] = "support"
+        if len(ps) >= 3:
+            ps[-1]["role"] = "opener"
+    return ps
+
+
+def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tier: int, adapter: str,
+          adapter_version: int, config_version: int, url_role: str, rooms: dict | None = None,
+          time_rule: str = "first") -> tuple[list[dict], list[dict]]:
+    """-> (public observations, private text rows). `rooms`: room name -> venue_id for umbrella sites."""
+    obs, priv = [], []
+    for it in items:
+        d, hhmm = parse_start(it.get("start")) if it.get("start") else (None, None)
+        date_raw = it.get("date_raw") or (str(it.get("start")) if it.get("start") else it.get("date"))
+        if d is None and it.get("date"):
+            d, hhmm2 = parse_start(it.get("date"))
+            hhmm = hhmm or hhmm2
+        tt = it.get("time_text")
+        times = times_in(tt) if tt else []
+        if hhmm is None and times:
+            hhmm = times[0] if time_rule == "first" else None
+        if d is None:
+            continue
+        night = night_of(d, hhmm)
+        doors = (times_in(it.get("doors_text")) or [None])[0] if it.get("doors_text") else None
+        if it.get("doors"):
+            _, doors = parse_start(it["doors"])
+        end = None
+        if it.get("end"):
+            _, end = parse_start(it["end"])
+        desc = clean_text(it.get("description"))
+        perfs = norm_performers(it)
+        status, status_raw = norm_status(it.get("status_text"), it.get("title") if re.search(
+            r"\b(cancel+ed|postponed|sold out)\b", it.get("title") or "", re.I) else None)
+        age_raw = it.get("age_text")
+        m = AGE_RX.search(age_raw or "") or AGE_RX.search(desc or "")
+        room = it.get("room")
+        vid = (rooms or {}).get(room, venue_id) if room else venue_id
+        key = it.get("source_event_id") or it.get("event_url") or it.get("title")
+        oid = _h(vid, it.get("source_url"), key, night, hhmm)
+        o = dict(obs_id=oid, run_id=run_id, fetched_at=it.get("fetched_at") or fetched_at, venue_id=vid, room=room,
+                 source_url=it.get("source_url"), url_role=it.get("url_role") or url_role, tier=tier, adapter=adapter,
+                 adapter_version=adapter_version, config_version=config_version,
+                 source_event_id=str(it["source_event_id"]) if it.get("source_event_id") is not None else None,
+                 event_url=it.get("event_url"), ticket_url=it.get("ticket_url"),
+                 ticket_platform=it.get("ticket_platform"), date=night.isoformat(), start_local=hhmm,
+                 doors_local=doors, end_local=end, date_raw=date_raw, time_raw=tt,
+                 **norm_price(it), performers=json.dumps(perfs, ensure_ascii=False) if perfs else None,
+                 performers_raw=it.get("performers_text"), title=clean_text(it.get("title")),
+                 description_len=len(desc) if desc else None, description_hash=text_hash(desc),
+                 description_excerpt=excerpt(desc), performer_text_n=sum(1 for p in it.get("performers") or []
+                                                                           if isinstance(p, dict) and p.get("bio")),
+                 age_restriction=(m.group(1).lower().replace(" and over", "+").replace(" & over", "+")
+                                  .replace(" and up", "+").replace(" ", "") if m else None),
+                 age_raw=age_raw, status=status, status_raw=status_raw,
+                 in_window=WINDOW_START <= night <= WINDOW_END,
+                 extras=json.dumps(it.get("extras"), ensure_ascii=False, default=str) if it.get("extras") else None,
+                 contract_version=CONTRACT_VERSION)
+        obs.append(o)
+        bios = [{"name": p.get("name"), "bio": clean_text(p.get("bio"))} for p in it.get("performers") or []
+                if isinstance(p, dict) and p.get("bio")]
+        if desc or bios:
+            priv.append({"obs_id": oid, "venue_id": vid, "description": desc,
+                         "performer_bios": json.dumps(bios, ensure_ascii=False) if bios else None})
+    # one obs per id (a page listing a show twice keeps the first)
+    seen, out = set(), []
+    for o in obs:
+        if o["obs_id"] not in seen:
+            seen.add(o["obs_id"])
+            out.append(o)
+    return out, priv

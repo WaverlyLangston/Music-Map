@@ -1,0 +1,41 @@
+"""Venue-site extraction: fixture tests per adapter / bespoke parser."""
+import json
+from pathlib import Path
+
+from musicmap.venuesite.extract import build, times_in, parse_start
+from musicmap.venuesite.bespoke.smallslive import parse_event
+
+FX = Path(__file__).parent / "fixtures/venuesites"
+ROOMS = {"Smalls": "v_1e5d1aaec4a2", "Mezzrow": "v_d4aa008dacfb", "Jazzcultural": "v_6f7aaaaff6e6"}
+
+
+def _b(items, vid="v_1e5d1aaec4a2"):
+    return build(items, venue_id=vid, run_id="t", fetched_at="x", tier=4, adapter="t", adapter_version=1,
+                 config_version=1, url_role="venue_calendar", rooms=ROOMS)[0]
+
+
+def test_times():
+    assert times_in("Sets at 7:30 PM & 9:00 PM") == ["19:30", "21:00"]
+    assert times_in("8:30, 10:30 pm") == ["20:30", "22:30"]
+    assert times_in("From 11:55 PM - 4:00 AM") == ["23:55", "04:00"]
+    assert parse_start("2026-12-05T02:00:00Z") == (__import__("datetime").date(2026, 12, 4), "21:00")
+
+
+def test_smallslive_two_sets():
+    its = parse_event((FX / "smallslive_kanan.html").read_text(), "https://www.smallslive.com/events/34592-x/",
+                      "2026-12-07T21:00:00+00:00")
+    o = _b(its)
+    assert [x["start_local"] for x in o] == ["18:00", "19:30"]
+    assert all(x["venue_id"] == "v_d4aa008dacfb" and x["date"] == "2026-12-29" for x in o)
+    assert o[0]["ticket_url"].endswith("14388284") and o[1]["ticket_url"].endswith("14388564")
+    p = json.loads(o[0]["performers"])
+    assert [x["name"] for x in p] == ["Michael Kanan", "Bill Crow", "Steve Little"] and p[0]["role"] == "headliner"
+    assert o[0]["price_min"] is None and o[0]["free"] is None
+
+
+def test_smallslive_after_midnight_range():
+    its = parse_event((FX / "smallslive_jam.html").read_text(), "https://www.smallslive.com/events/34443-x/",
+                      "2026-12-07T21:00:00+00:00")
+    o = _b(its)
+    assert len(o) == 1 and o[0]["date"] == "2026-11-30" and o[0]["start_local"] == "23:55"
+    assert o[0]["end_local"] == "04:00" and o[0]["free"] is None and o[0]["venue_id"] == "v_1e5d1aaec4a2"

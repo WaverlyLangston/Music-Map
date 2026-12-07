@@ -1,0 +1,14 @@
+# SmallsLIVE: one site for Smalls, Mezzrow and Jazzcultural (rooms map to their venues)
+venue_id: v_1e5d1aaec4a2
+name: SmallsLIVE (Smalls, Mezzrow, Jazzcultural)
+config_version: 1
+status: building
+rooms: {Smalls: v_1e5d1aaec4a2, Mezzrow: v_d4aa008dacfb, Jazzcultural: v_6f7aaaaff6e6}
+min_interval: 2
+sources:
+  - adapter: bespoke
+    bespoke: smallslive
+    tier: 4
+    url_role: venue_calendar
+    stride: 25
+note: calendar JSON is under /search/ (robots-disallowed); walks the events sitemap (newest show date first) and event pages. No price on the site.

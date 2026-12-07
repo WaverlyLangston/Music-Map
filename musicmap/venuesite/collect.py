@@ -1,0 +1,179 @@
+"""Run venue-site collectors from config/venuesites/<venue_id>.yaml (Actions), or reparse cached pages offline.
+
+Config (one file per collector; an umbrella site lists its rooms):
+  venue_id: v_...            # collector id = the main venue
+  name: Smalls
+  config_version: 1
+  rooms: {Smalls: v_..., Mezzrow: v_...}      # optional: room label -> venue_id
+  sources:                   # one or more pages/feeds, cheapest tier that passes acceptance
+    - adapter: jsonld | tribe | squarespace | ical | html | bespoke
+      tier: 1..4
+      url_role: venue_calendar | third_party_listing
+      urls: [...]            # {year} {mm} {start} {end} placeholders expand over the window
+      ...adapter options (pagination, detail, html selectors, bespoke module)
+  min_interval: 2            # seconds between requests to a host (robots crawl-delay wins if larger)
+
+Outputs: data/venuesites/observations/<venue_id>.parquet (append-only by run_id), runs/<run_id>/<venue_id>.json,
+private text and raw pages under $MUSICMAP_PRIVATE/venuesites/.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+import traceback
+from datetime import datetime, timezone
+
+import pandas as pd
+import yaml
+
+from . import adapters as AD
+from . import platforms as PF
+from .extract import OBS_COLS, build
+from .settings import CONFIG, DATA, PRIVATE
+
+RUN_ID = os.environ.get("COLLECT_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%S")
+OBS = DATA / "observations"
+RUNS = DATA / "runs"
+
+
+def load(vid: str) -> dict:
+    return yaml.safe_load((CONFIG / f"{vid}.yaml").read_text())
+
+
+def _write_obs(vid: str, rows: list[dict], sources: set[str]):
+    OBS.mkdir(parents=True, exist_ok=True)
+    fn = OBS / f"{vid}.parquet"
+    new = pd.DataFrame(rows, columns=OBS_COLS)
+    if fn.exists():
+        old = pd.read_parquet(fn)
+        old = old[~((old.run_id == RUN_ID))]
+        new = pd.concat([old, new], ignore_index=True) if len(new) else old
+    new.to_parquet(fn, index=False)
+
+
+def _write_private(vid: str, rows: list[dict]):
+    if not rows:
+        return
+    d = PRIVATE / "text"
+    d.mkdir(parents=True, exist_ok=True)
+    fn = d / f"{vid}.parquet"
+    new = pd.DataFrame(rows)
+    if fn.exists():
+        new = pd.concat([pd.read_parquet(fn), new]).drop_duplicates("obs_id", keep="last")
+    new.to_parquet(fn, index=False)
+
+
+def health(vid: str, obs: list[dict], stats: dict, fingerprint: list[str]) -> list[str]:
+    flags = []
+    df = pd.DataFrame(obs)
+    inw = df[df.in_window] if len(df) else df
+    prev = sorted((RUNS).glob(f"*/{vid}.json"))
+    prev = [p for p in prev if p.parent.name != RUN_ID]
+    if prev:
+        pj = json.loads(prev[-1].read_text())
+        if pj.get("in_window", 0) and len(inw) < 0.6 * pj["in_window"]:
+            flags.append(f"count_drop {pj['in_window']}->{len(inw)}")
+        if pj.get("fingerprint") and fingerprint and set(pj["fingerprint"]) != set(fingerprint):
+            flags.append(f"fingerprint_change {pj['fingerprint']}->{fingerprint}")
+    if len(inw):
+        for f in ("date", "title"):
+            share = inw[f].isna().mean()
+            if share > 0.10:
+                flags.append(f"empty_{f} {share:.0%}")
+    else:
+        flags.append("no_in_window_events")
+    if stats.get("robots_blocked"):
+        flags.append(f"robots_blocked {stats['robots_blocked']}")
+    bad = sum(v for k, v in stats.get("statuses", {}).items() if k not in ("200",))
+    if bad:
+        flags.append(f"http_non200 {bad}")
+    return flags
+
+
+def run_one(vid: str, offline: bool = False) -> dict:
+    cfg = load(vid)
+    ctx = AD.Ctx(vid, offline=offline, min_interval=float(cfg.get("min_interval", 2.0)))
+    t0 = time.time()
+    all_obs, all_priv, fp, per_source = [], [], [], []
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for s in cfg.get("sources") or []:
+        name = s["adapter"]
+        try:
+            items = AD.ADAPTERS[name](ctx, s)
+            err = None
+        except Exception as e:  # noqa: BLE001
+            items, err = [], f"{type(e).__name__}: {e}"
+            traceback.print_exc()
+        for it in items:
+            it.setdefault("url_role", s.get("url_role", "venue_calendar"))
+        obs, priv = build(items, venue_id=vid, run_id=RUN_ID, fetched_at=now, tier=int(s.get("tier", 1)),
+                          adapter=name if name != "bespoke" else f"bespoke:{s['bespoke']}",
+                          adapter_version=AD.ADAPTER_VERSIONS.get(name, s.get("adapter_version", 1)),
+                          config_version=int(cfg.get("config_version", 1)),
+                          url_role=s.get("url_role", "venue_calendar"), rooms=cfg.get("rooms"),
+                          time_rule=s.get("time_rule", "first"))
+        all_obs += obs
+        all_priv += priv
+        per_source.append({"adapter": name, "items": len(items), "obs": len(obs),
+                           "in_window": sum(o["in_window"] for o in obs), "error": err})
+    for u in list(ctx.pages)[:3]:
+        c = ctx.f.cached(u)
+        if c and c.body:
+            fp += PF.platforms_in_html(c.body)
+    fp = sorted(set(fp))
+    _write_obs(vid, all_obs, set())
+    _write_private(vid, all_priv)
+    st = {**ctx.stats, "seconds": round(time.time() - t0, 1)}
+    df = pd.DataFrame(all_obs, columns=OBS_COLS)
+    inw = df[df.in_window == True]  # noqa: E712
+    fill = {c: round(float(inw[c].notna().mean()), 3) for c in
+            ("start_local", "doors_local", "price_min", "performers", "ticket_url", "event_url", "title",
+             "description_len", "age_restriction")} if len(inw) else {}
+    rec = {"run_id": RUN_ID, "venue_id": vid, "offline": offline, "finished_at": datetime.now(timezone.utc).isoformat(),
+           "observations": len(df), "in_window": int(len(inw)), "per_source": per_source, "fill": fill,
+           "fingerprint": fp, **{k: st[k] for k in ("requests", "bytes", "seconds", "cache_hits", "robots_blocked",
+                                                   "statuses", "errors")}}
+    rec["health_flags"] = health(vid, all_obs, st, fp)
+    (RUNS / RUN_ID).mkdir(parents=True, exist_ok=True)
+    (RUNS / RUN_ID / f"{vid}.json").write_text(json.dumps(rec, indent=1, default=str))
+    print(vid, cfg.get("name"), {k: rec[k] for k in ("observations", "in_window", "requests", "bytes", "seconds",
+                                                      "health_flags")}, flush=True)
+    return rec
+
+
+def run(vids: list[str], offline: bool = False):
+    for v in vids:
+        try:
+            run_one(v, offline)
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+    status_table()
+
+
+def status_table() -> pd.DataFrame:
+    rows = []
+    acc = {}
+    ap = DATA / "acceptance.csv"
+    if ap.exists():
+        A = pd.read_csv(ap, dtype=str).fillna("")
+        acc = {r.venue_id: r._asdict() for r in A.itertuples(index=False)}
+    for f in sorted(CONFIG.glob("v_*.yaml")):
+        cfg = yaml.safe_load(f.read_text())
+        vid = cfg["venue_id"]
+        runs = sorted(RUNS.glob(f"*/{vid}.json"), key=lambda p: p.stat().st_mtime)
+        last = json.loads(runs[-1].read_text()) if runs else {}
+        a = acc.get(vid, {})
+        rows.append({"venue_id": vid, "name": cfg.get("name"), "rooms": json.dumps(cfg.get("rooms")) if cfg.get("rooms") else None,
+                     "tiers": ",".join(str(s.get("tier")) for s in cfg.get("sources") or []),
+                     "adapters": ",".join(s["adapter"] + (f":{s['bespoke']}" if s.get("bespoke") else "") for s in cfg.get("sources") or []),
+                     "config_version": cfg.get("config_version"), "status": cfg.get("status", "building"),
+                     "n_runs": len(runs), "last_run": last.get("run_id"), "last_in_window": last.get("in_window"),
+                     "last_requests": last.get("requests"), "last_bytes": last.get("bytes"),
+                     "last_seconds": last.get("seconds"), "health_flags": "; ".join(last.get("health_flags") or []),
+                     "acceptance": a.get("verdict"), "recall_est": a.get("recall"), "precision_est": a.get("precision"),
+                     "stable": a.get("stable"), "checked_by": a.get("checked_by"), "note": cfg.get("note")})
+    T = pd.DataFrame(rows)
+    T.to_parquet(DATA / "venue_status.parquet", index=False)
+    T.to_csv(DATA / "venue_status.csv", index=False)
+    return T
