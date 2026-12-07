@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: app-checks-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   checks:
@@ -72,9 +72,14 @@ jobs:
       - name: Playwright checks
         id: e2e
         continue-on-error: true
-        run: npm run e2e
+        run: npm run e2e -- --grep-invert "load budget"
         env:
           E2E_WORKERS: 2
+
+      - name: Load budget (alone, one worker)
+        id: load
+        continue-on-error: true
+        run: npm run e2e:load
 
       - name: Summary
         if: always()
@@ -121,7 +126,7 @@ jobs:
           echo "Published to branch app-checks"
 
       - name: Fail when checks failed
-        if: steps.e2e.outcome == 'failure'
+        if: steps.e2e.outcome == 'failure' || steps.load.outcome == 'failure'
         run: |
           echo "::error::Playwright checks failed — see the summary and the app-checks branch."
           exit 1

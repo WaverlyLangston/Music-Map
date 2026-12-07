@@ -15,6 +15,7 @@ npm test             # Vitest (pure logic: src/**/*.test.ts)
 npm run build        # -> dist/ ; BASE_PATH=./ npm run build for the native wrap
 npm run preview      # serve dist/ (service worker active)
 npm run icons        # regenerate public/icons/*.png + favicon.svg (sharp); outputs are committed
+npm run e2e          # Playwright checks (app/e2e; needs the map assets + a build): docs/app/checks.md
 npm run e2e:accounts # Playwright: guest build has no Supabase; mocked-Supabase sign-in merge + sync (needs Chromium)
 ```
 Accounts are off unless `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set (e.g. in `app/.env.local`, git-ignored;

@@ -1,12 +1,11 @@
-// Turn e2e/results/results.json (Playwright JSON reporter) into e2e/results/summary.md: one row per test and
+// Turn e2e/results/results*.json (Playwright JSON reporter; the load run writes results-load.json) into e2e/results/summary.md: one row per test and
 // viewport with pass / fail / expected-fail / skipped, the first lines of each failure, soft findings and the load
 // numbers. Used by .github/workflows/app-checks.yml (step summary + the app-checks branch).
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), 'results');
-const r = JSON.parse(readFileSync(join(DIR, 'results.json'), 'utf8'));
 const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, '');
 const rows = [];
 const walk = (suite, file) => {
@@ -28,7 +27,10 @@ const walk = (suite, file) => {
   }
   for (const s of suite.suites ?? []) walk(s, file ?? suite.title);
 };
-for (const s of r.suites) walk(s, s.title);
+for (const f of readdirSync(DIR).filter((f) => /^results.*\.json$/.test(f)).sort()) {
+  const r = JSON.parse(readFileSync(join(DIR, f), 'utf8'));
+  for (const s of r.suites) walk(s, s.title);
+}
 
 const count = (st) => rows.filter((x) => x.status === st).length;
 const mark = { passed: 'pass', failed: '**FAIL**', timedOut: '**FAIL (timeout)**', 'expected-fail': 'known gap', skipped: 'skip', interrupted: 'interrupted' };

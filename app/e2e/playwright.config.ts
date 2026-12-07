@@ -3,6 +3,7 @@
  * (map assets from the app-assets branch in public/data/). WebGL runs on SwiftShader so headless CI can draw the map.
  *
  *   cd app && npm run build && npm run e2e            (E2E_BASE_URL=… to test another server, e.g. the live site)
+ *   npm run e2e:load                                   (load budget alone, one worker: the numbers that count)
  */
 import { defineConfig } from '@playwright/test';
 
@@ -28,7 +29,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: Number(process.env.E2E_WORKERS ?? 2),
   retries: 0,
-  reporter: [['list'], ['json', { outputFile: './results/results.json' }]],
+  reporter: [['list'], ['json', { outputFile: `./results/${process.env.E2E_RESULTS ?? 'results'}.json` }]],
   use: {
     baseURL: BASE,
     timezoneId: 'America/New_York',
