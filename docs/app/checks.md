@@ -39,18 +39,21 @@ E2E_BASE_URL=https://waverlylangston.github.io/Music-Map/ npm run e2e   # agains
 | Unit (Vitest) | `src/**/*.test.ts` | today rule (`time.test.ts`, `mapdata.test.ts`), zoom rule + search view + fallback (`zoom.test.ts`), routing (`astar`, `graph`, `stubs`), train rule (`train.test.ts`), search filters (`search.test.ts`), merge + sync (`saves.test.ts`, `sync.test.ts`), prompt, profile lists, session, card placement (`map/layout.test.ts`). |
 
 ## Latest results
-Run 2026-12-07 (Actions run [47865695312](https://github.com/WaverlyLangston/Music-Map/actions/runs/47865695312),
-commit `dbb5ef0`; full table on the `app-checks` branch `README.md` / `results/summary.md`) and locally the same day.
+2026-12-07: Actions runs [47865695312](https://github.com/WaverlyLangston/Music-Map/actions/runs/47865695312)
+(after `pages`, commit `dbb5ef0`: 74 pass, 0 fail, 3 known gaps) and
+[47869563497](https://github.com/WaverlyLangston/Music-Map/actions/runs/47869563497) (dispatch, commit `2f0f521`:
+71 pass, 3 fail — two NYE overlap cases and an axe contrast reading taken mid-fade, since fixed in the test), plus
+local runs the same day. Full table of the latest run: `app-checks` branch, `README.md` / `results/summary.md`.
 
 | group | 390×844 | 360×780 | 1440×900 | notes |
 |---|---|---|---|---|
 | First load: today rule, zoom rule, origin/fallback, card text | pass (15/15) | pass (7/7) | pass (7/7) | |
-| Cards: hard overlaps (cards, composition dots, you-dot, routes, edges) | pass in CI; **1/15 local** | pass | pass | NYE 23:30 with a random fallback point in the West Village jazz cluster can still put a card over a route/dot (5 dense venues within ~300 m). |
+| Cards: hard overlaps (cards, composition dots, you-dot, routes, edges) | **fail 0–2/15** (varies by run) | pass | pass | NYE 23:30 when the random fallback point lands in the West Village jazz cluster: a card over a neighbour's dot/route (5 venues within ~300 m). Before the layout fix: 5/15. |
 | Cards: soft overlaps (stubs, tubes, signs, other venues' dots) | reported on 6/15 | 3/7 | 0/7 | mostly another venue's dot or a tube under a card on dense nights (annotations in the summary) |
 | Text ≥ 11 px (all pages, sheets, panels) | pass | pass | pass | fixed (was 9.5–10.5 px) |
 | Pan fade, glow, reset, tap-to-route, tap empty, search zoom (address, venue, outside NYC), show on map | pass | pass | pass | |
 | State: tab switch / reload / new session; star → Saved → Upcoming; attended; "Did you go?"; back button | pass | pass | pass | known gap below (expected-fail test) |
-| axe (WCAG 2.1 A/AA), serious/critical | pass | pass | pass | fixed card label mismatch |
+| axe (WCAG 2.1 A/AA), serious/critical | pass | pass | pass | fixed card label mismatch; scans now wait for slide/fade-in animations |
 | Console errors/warnings | pass | pass | pass | |
 | Vitest | 106 pass (14 files) | | | added `mapdata.test.ts`, `map/layout.test.ts` |
 
@@ -58,7 +61,7 @@ commit `dbb5ef0`; full table on the `app-checks` branch `README.md` / `results/s
 
 | where | first map paint (target < 3 s) | full composition | MapLibre first render | transferred before first paint |
 |---|---|---|---|---|
-| Actions (ubuntu-latest) | 2.95 s (pass, barely) | 10.7 s | 1.8 s | JS 338 KB, tiles 139 KB, app data 125 KB, fonts 51 KB |
+| Actions (ubuntu-latest), 2 runs | 2.95 s / 2.91 s (pass, barely) | 10.7 s | 1.8–1.9 s | JS 338 KB, tiles 139 KB, app data 125 KB, fonts 51 KB |
 | Workspace, run alone | **3.5 s (fail)** | 12.5 s | 1.8 s | same |
 | Workspace, unthrottled | 1.3 s | 3.3 s | 0.4 s | |
 

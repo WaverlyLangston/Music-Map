@@ -9,6 +9,8 @@ import type { Page, TestInfo } from '@playwright/test';
 const NOW = '2026-12-12T19:00';
 
 async function scan(page: Page, info: TestInfo, name: string): Promise<void> {
+  // let slide/fade-in animations finish (contrast measured mid-fade is not what users read)
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || (a.effect?.getTiming().iterations ?? 1) === Infinity), null, { timeout: 5000 }).catch(() => {});
   const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const bad = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   const lines = bad.map((v) => `${v.impact} ${v.id}: ${v.help} — ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
