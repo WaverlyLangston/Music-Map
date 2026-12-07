@@ -10,6 +10,7 @@ map design is drafted separately and will become a visualization stage after lin
 3 PERFORMERS  identify ─> consolidate (name–link ledger) ─> display ────────────┘    + core datasets
                                                                                     + master source list
 5 VISUALIZATION   map design drafts (docs/design/) — becomes a stage after linking once a design is final
+6 APP             phone-first web app on GitHub Pages (app/, docs/app/) — reads the linking outputs
 ```
 
 Every stage keeps one row per sighting first, then one row per real thing (venue, event, performer) with every value
@@ -50,6 +51,7 @@ earlier stages, so a later stage can be rerun alone (e.g. linking after you add 
 | **3 Performers** | After each event run | Actions: `scripts/run_performers.sh "fetch+bioscore mb" --wait`; local: `python -m musicmap.performers.gate`, review, `…performers.build`, `…performers.ledger`, `…performerdisplay.build` | "Read docs/performers/README.md and run the performer pipeline on <month>'s displayable events; review every proposal; update the ledger and display values." |
 | **4 Linking** | After events + performers, and after you add curated facts | `bash scripts/run_linking.sh` (~4 min; also rebuilds `data/core/` and the master source list) | "Read docs/linking/README.md and link <month>'s events to venues; audit a fresh sample; list closed-venue and unmatched reviews." |
 | **5 Map design** | Until a design is final | — | "Read the Project doc claude/tuned-in-dusk-map-prompt.md and continue the Dusk map design." ([docs/design/](docs/design/README.md)) |
+| **6 App (website)** | After each linking run (data refresh is automatic) and when changing the app | `cd app && npm ci && npm run dev`; deploy = push to `main` (`pages` workflow); map assets: `triggers/app-assets.txt` ([docs/app/](docs/app/README.md)) | "Read claude/music-map-playbook.md and docs/app/README.md, then continue the app build from docs/app/open-decisions.md." |
 
 **Adding what you know.** Edit a file in `data/curated/` ([format and examples](data/curated/README.md)), then:
 `python -m musicmap.curated check` (validates ids), and rerun from the stage it affects — venues:

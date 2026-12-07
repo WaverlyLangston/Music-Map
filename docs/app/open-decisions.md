@@ -7,3 +7,15 @@
   email magic links on, set Site URL / redirect URLs to `https://waverlylangston.github.io/Music-Map/` (+ `/**`,
   localhost for dev), then add repo Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` and re-run
   the `pages` workflow. Optional later: own SMTP (Supabase's built-in sender is rate-limited to a few emails an hour).
+- **Desktop proportions** — choose between the provisional layout and the two alternatives (screenshots in the
+  Project record `claude/app-build-record.md`).
+- **App name** ("Tuned in" is the working name), **account menu contents**, **attendance beyond self-report**.
+- **Apple / Google developer accounts** before store builds (the native wrap).
+
+## Data issues seen from the app
+- One event lists performers "the House of 1 · 000 Drums" — "1,000 Drums" was split at its comma upstream (performer
+  string in `event_points`). Fix in the performer / event display stage, not in the app.
+- 36% of mapped events have no start time; about 80% have no price. Both show as "time not listed" / "price not
+  listed".
+- The data covers December 2026 only. From 1 January the app shows "no shows loaded yet" until the pipelines run for
+  January.
