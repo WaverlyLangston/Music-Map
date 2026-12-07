@@ -35,10 +35,15 @@ const ITEMS: { id: PageId; label: string; icon: () => preact.JSX.Element }[] = [
   },
 ];
 
-/** Bottom bar: profile (left), map (centre, default), search (right). */
+/**
+ * Bottom bar: profile (left), map (centre, default), search (right). Desktop layouts restyle the same bar (centred
+ * bottom bar; layout A: left rail; layout B: top bar with brand and labels).
+ */
 export function NavBar({ page, onSelect }: { page: PageId; onSelect: (p: PageId) => void }) {
   return (
     <nav class="navbar" aria-label="Main">
+      {/* brand: shown only in desktop layout B's top bar */}
+      <span class="nav-brand name" aria-hidden="true">Tuned in</span>
       {ITEMS.map((it) => (
         <button
           key={it.id}
@@ -48,6 +53,7 @@ export function NavBar({ page, onSelect }: { page: PageId; onSelect: (p: PageId)
           onClick={() => onSelect(it.id)}
         >
           {it.icon()}
+          <span class="nav-label" aria-hidden="true">{it.label}</span>
         </button>
       ))}
     </nav>

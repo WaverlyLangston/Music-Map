@@ -75,15 +75,33 @@ export function duskStyle(pmtilesUrl: string): StyleSpecification {
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': INK, 'line-width': 3, 'line-opacity': 0, 'line-opacity-transition': { duration: 300 } },
       },
+      // Line circles: a flat opening into the tube (lies on the street, in perspective) with an upright, readable
+      // line disc standing in it.
+      {
+        id: 'line-openings',
+        type: 'symbol',
+        source: 'circles',
+        layout: {
+          'icon-image': ['concat', 'lo-', ['get', 'ref']],
+          'icon-size': 1,
+          'icon-pitch-alignment': 'map',
+          'icon-rotation-alignment': 'map',
+          'icon-allow-overlap': true,
+          'icon-ignore-placement': true,
+        },
+        paint: { 'icon-opacity': 0, 'icon-opacity-transition': { duration: 300 } },
+      },
       {
         id: 'line-circles',
         type: 'symbol',
         source: 'circles',
         layout: {
           'icon-image': ['concat', 'lc-', ['get', 'ref']],
-          'icon-size': 1.25,
-          'icon-pitch-alignment': 'map',
-          'icon-rotation-alignment': 'map',
+          'icon-size': 1,
+          'icon-anchor': 'bottom',
+          'icon-offset': [0, 7],
+          'icon-pitch-alignment': 'viewport',
+          'icon-rotation-alignment': 'viewport',
           'icon-allow-overlap': true,
           'icon-ignore-placement': true,
         },

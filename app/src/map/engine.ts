@@ -12,7 +12,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { Protocol } from 'pmtiles';
 import { duskStyle } from './style';
 import { StaticLayer } from './staticLayer';
-import { Occupancy, placeCard, type Pt } from './layout';
+import { Occupancy, placeCards, type Pt } from './layout';
 import type { TubesLayer, TubeSpec } from './tubes';
 import { meters, offset, type LonLat } from '../logic/geo';
 import type { TrainOption } from '../routing/train';
@@ -20,6 +20,8 @@ import type { Street } from '../routing/astar';
 import './map.css';
 
 export const PITCH = 52;
+/** Keep in step with tubes.ts TUBE_DEPTH_PX (that module is a lazy chunk). */
+const TUBE_DEPTH_PX = 150;
 const NYC_BOUNDS: [LonLat, LonLat] = [[-74.45, 40.4], [-73.5, 41.05]];
 
 export interface CompItem {
@@ -175,6 +177,8 @@ export class MapEngine {
       this.o.onCamera(this.camera());
     });
     this.map.on('click', (e) => this.onClick(e));
+    // the container changes size with desktop layouts (column/panels) and window resizes: lay the composition out again
+    this.map.on('resize', () => { if (this.shown) this.queueLayout(); });
   }
 
   whenReady(): Promise<void> {
@@ -257,18 +261,36 @@ export class MapEngine {
 
   /**
    * Solve and move to a camera that shows `points` (venues) and the origin inside the screen minus `insets`, tilted
-   * 52°, north up, the origin about a third of the way down. `minSpan` metres across is the closest zoom.
+   * 52°, north up. `extra` (route vertices) must fit the same rectangle; `deep` (tube slices, drawn TUBE_DEPTH_PX
+   * below the street) must fit the screen with their shafts. The origin starts about a third of the way down; once
+   * the zoom is found the whole composition is centred in the free area (so a wide, flat composition sits in the
+   * middle of the screen instead of leaving the bottom empty). `minSpan` metres across is the closest zoom.
    */
-  frame(origin: LonLat, points: LonLat[], insets: Insets, opts: { animate?: boolean; minSpan?: number; maxZoom?: number } = {}): void {
+  frame(origin: LonLat, points: LonLat[], insets: Insets, opts: { animate?: boolean; minSpan?: number; maxZoom?: number; extra?: LonLat[]; deep?: LonLat[][] } = {}): void {
     const map = this.map;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     if (W < 10 || H < 10) return;
     const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: 0 };
     const minSpan = opts.minSpan ?? 450;
-    const pts = [origin, ...points, offset(origin, -minSpan / 2, 0), offset(origin, minSpan / 2, 0)];
+    const pts = [origin, ...points, ...(opts.extra ?? []), offset(origin, -minSpan / 2, 0), offset(origin, minSpan / 2, 0)];
+    // tube points resampled every ~40 m; their ends are line circles at street level
+    const deep: LonLat[] = [];
+    for (const line of opts.deep ?? []) {
+      if (line.length < 2) continue;
+      pts.push(line[0], line[line.length - 1]);
+      for (let i = 1; i < line.length; i++) {
+        const a = line[i - 1], b = line[i];
+        const n = Math.max(1, Math.ceil(meters(a, b) / 40));
+        for (let k = 0; k < n; k++) deep.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+      }
+      deep.push(line[line.length - 1]);
+    }
     const rect = { l: insets.left, t: insets.top, r: W - insets.right, b: H - insets.bottom };
+    // tubes may reach into the bottom card padding (not under a sheet)
+    const deepRect = { l: 10, t: insets.top, r: W - 10, b: H - Math.max(14, insets.bottom - 70) };
     if (rect.r - rect.l < 40 || rect.b - rect.t < 40) return;
     this.solving = true;
+    const sinP = Math.sin((PITCH * Math.PI) / 180);
     const place = (z: number, ty: number, txf: number) => {
       map.jumpTo({ center: origin, zoom: z, pitch: PITCH, bearing: 0 });
       const tx = rect.l + txf * (rect.r - rect.l), tyPx = ty * H;
@@ -278,33 +300,67 @@ export class MapEngine {
         map.jumpTo({ center: c });
       }
     };
-    const fits = () => pts.every((p) => {
-      const s = map.project(p);
-      return s.x >= rect.l && s.x <= rect.r && s.y >= rect.t && s.y <= rect.b;
-    });
+    // Screen extent of everything at the current camera: surface points, and tube points dropped by the tube depth
+    // (depth = TUBE_DEPTH_PX at the origin's scale; a vertical drop shows as depth · sin(pitch) · local scale).
+    const extent = () => {
+      let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity, ok = true;
+      for (const p of pts) {
+        const s = map.project(p);
+        if (s.x < rect.l || s.x > rect.r || s.y < rect.t || s.y > rect.b) ok = false;
+        l = Math.min(l, s.x); r = Math.max(r, s.x); t = Math.min(t, s.y); b = Math.max(b, s.y);
+      }
+      if (deep.length) {
+        const k0 = this.pxPerM(origin);
+        for (const p of deep) {
+          const s = map.project(p);
+          const drop = TUBE_DEPTH_PX * sinP * (this.pxPerM(p) / k0);
+          const y = s.y + drop + 12, x0 = s.x - 12, x1 = s.x + 12;
+          if (x0 < deepRect.l || x1 > deepRect.r || y > deepRect.b) ok = false;
+          l = Math.min(l, x0); r = Math.max(r, x1); b = Math.max(b, y - 12);
+        }
+      }
+      return { ok, l, t, r, b };
+    };
     const solveZ = (ty: number, txf: number) => {
       let lo = 10.5, hi = opts.maxZoom ?? 16.6;
       place(lo, ty, txf);
-      if (!fits()) return lo;
+      if (!extent().ok) return lo;
       for (let i = 0; i < 10; i++) {
         const mid = (lo + hi) / 2;
         place(mid, ty, txf);
-        if (fits()) lo = mid; else hi = mid;
+        if (extent().ok) lo = mid; else hi = mid;
       }
       return lo;
     };
-    // The origin sits about a third of the way down, centred; it may slide sideways or lower when that lets the
-    // shows fill the screen (small preference penalties keep it near the design position).
+    // The origin starts a little above the middle; it may slide sideways or lower when that lets the shows fill
+    // the screen (small preference penalties keep it near the design position).
     let best = { z: -Infinity, score: -Infinity, ty: 0.36, tx: 0.5 };
     for (const ty of [0.36, 0.46, 0.56]) for (const tx of [0.5, 0.36, 0.64, 0.24, 0.76]) {
       const z = solveZ(ty, tx);
-      const score = z - 0.6 * Math.abs(tx - 0.5) - 0.8 * Math.abs(ty - 0.36);
+      const score = z - 0.6 * Math.abs(tx - 0.5) - 0.3 * Math.abs(ty - 0.4);
       if (score > best.score) best = { z, score, ty, tx };
     }
-    place(best.z, best.ty, best.tx);
+    // Centre the composition in the free area: shift the origin by half the difference of the margins, re-solve.
+    let { z, ty, tx } = best;
+    for (let k = 0; k < 4; k++) {
+      place(z, ty, tx);
+      const e = extent();
+      const dy = ((rect.b - e.b) - (e.t - rect.t)) / 2;
+      const dx = ((rect.r - e.r) - (e.l - rect.l)) / 2;
+      if (Math.abs(dy) < 6 && Math.abs(dx) < 6) break;
+      const ty2 = Math.max(0.2, Math.min(0.8, ty + dy / H));
+      const tx2 = Math.max(0.05, Math.min(0.95, tx + dx / Math.max(1, rect.r - rect.l)));
+      const z2 = solveZ(ty2, tx2);
+      // lower on screen is nearer the camera (bigger), so the zoom drops a little for the same on-screen size
+      if (z2 < z - 0.4) break;
+      z = z2; ty = ty2; tx = tx2;
+    }
+    place(z, ty, tx);
     const end = { center: map.getCenter(), zoom: map.getZoom() };
     map.jumpTo(start);
     this.solving = false;
+    const moved = Math.abs(end.zoom - start.zoom) > 0.01 || meters([end.center.lng, end.center.lat], [start.center.lng, start.center.lat]) > 2;
+    if (!moved) return;
     if (opts.animate && !reduced()) map.easeTo({ ...end, pitch: PITCH, bearing: 0, duration: 700 });
     else map.jumpTo({ ...end, pitch: PITCH, bearing: 0 });
   }
@@ -396,6 +452,7 @@ export class MapEngine {
       ['route-shadow', 'line-opacity', 0.75],
       ['stubs', 'line-opacity', 1],
       ['line-circles', 'icon-opacity', 1],
+      ['line-openings', 'icon-opacity', 1],
     ] as const) {
       this.map.setPaintProperty(id, `${prop}-transition`, { duration: ms, delay: 0 });
       this.map.setPaintProperty(id, prop, v * full);
@@ -547,22 +604,33 @@ export class MapEngine {
     // tubes: nudge each (≤ 60 m) so on screen it doesn't cover walking routes, then mark pipes, shafts, circles
     const center = this.origin ?? [map.getCenter().lng, map.getCenter().lat] as LonLat;
     const mPerPx = 1 / Math.max(1e-6, this.pxPerM(center));
-    const depth = 150 * mPerPx; // keep in step with TUBE_DEPTH_PX
+    const depth = TUBE_DEPTH_PX * mPerPx;
     const routeOcc = new Occupancy(W, H, 6);
     for (const l of routeScr) routeOcc.markLine(l, 12);
-    this.tubeNudges = this.tubeSpecs.map((t) => this.bestNudge(t, depth, routeOcc));
+    // Tubes that share a station (e.g. two rides from the same stop) share their nudge, so they rise through one
+    // shaft and one opening.
+    this.tubeNudges = [];
+    this.tubeSpecs.forEach((t, i) => {
+      const ends = (x: TubeSpec) => [x.coords[0], x.coords[x.coords.length - 1]];
+      const j = this.tubeSpecs.slice(0, i).findIndex((u) => ends(u).some((a) => ends(t).some((b) => meters(a, b) < 40)));
+      this.tubeNudges.push(j >= 0 ? this.tubeNudges[j] : this.bestNudge(t, depth, routeOcc));
+    });
     this.circles = [];
     this.tubeSpecs.forEach((t, i) => {
       const [dx, dy] = this.tubeNudges[i];
       const pts = t.coords.map((p) => offset(p, dx, dy));
       const deep = pts.map((p) => this.projectDeep(p, depth));
       occ.markLine(deep, 13);
+      signOcc.markLine(deep, 6);
       for (const end of [pts[0], pts[pts.length - 1]]) {
         const top = this.project(end), bottom = this.projectDeep(end, depth);
         occ.markLine([top, bottom], 10);
-        occ.markCircle(top[0], top[1], 14);
-        signOcc.markCircle(top[0], top[1], 13);
-        this.circles.push({ ref: t.ref, at: end });
+        occ.markCircle(top[0], top[1], 18); // the opening
+        occ.markCircle(top[0], top[1] - 12, 14); // the upright disc
+        signOcc.markLine([top, bottom], 9);
+        signOcc.markCircle(top[0], top[1], 18);
+        signOcc.markCircle(top[0], top[1] - 12, 14);
+        if (!this.circles.some((c) => c.ref === t.ref && meters(c.at, end) < 40)) this.circles.push({ ref: t.ref, at: end });
       }
     });
     if (this.tubes) this.tubes.setTubes({ center, mPerPx }, this.tubeSpecs, this.tubeNudges);
@@ -594,17 +662,14 @@ export class MapEngine {
       }
     }
 
-    // cards, nearest first
-    for (const it of this.items) {
-      const el = this.cardEl(it);
-      this.overlay.appendChild(el);
-      const w = el.offsetWidth, h = el.offsetHeight;
-      const a = this.project([it.lon, it.lat]);
-      const p = placeCard(occ, a, w, h, it.here ? 13 : 9);
-      occ.markRect(p.x - 2, p.y - 2, p.x + w + 2, p.y + h + 2, 2);
-      occ.markLine([p.leader[0], p.leader[1]], 2);
-      this.cards.push({ id: it.id, el, dx: p.x - a[0], dy: p.y - a[1], lead: [[p.leader[0][0] - a[0], p.leader[0][1] - a[1]], [p.leader[1][0] - a[0], p.leader[1][1] - a[1]]], at: [it.lon, it.lat] });
-    }
+    // cards (several placement orders tried; the cheapest set wins)
+    const els = this.items.map((it) => { const el = this.cardEl(it); this.overlay.appendChild(el); return el; });
+    const anchors = this.items.map((it) => this.project([it.lon, it.lat]));
+    const placed = placeCards(occ, this.items.map((it, i) => ({ anchor: anchors[i], w: els[i].offsetWidth, h: els[i].offsetHeight, dotR: it.here ? 13 : 9 })));
+    this.items.forEach((it, i) => {
+      const p = placed[i], a = anchors[i];
+      this.cards.push({ id: it.id, el: els[i], dx: p.x - a[0], dy: p.y - a[1], lead: [[p.leader[0][0] - a[0], p.leader[0][1] - a[1]], [p.leader[1][0] - a[0], p.leader[1][1] - a[1]]], at: [it.lon, it.lat] });
+    });
     for (let i = 0; i < this.cards.length; i++) {
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       this.svg.appendChild(l);
@@ -658,28 +723,59 @@ export class MapEngine {
     });
   }
 
+  /** Line disc (upright, `lc-`) and the opening it stands in (flat on the street, `lo-`), drawn per line. */
   private async addCircleImage(ref: string): Promise<void> {
     this.lcImages.add(ref);
     try { await document.fonts.load('700 20px Overpass'); } catch { /* fallback font */ }
     const spec = this.tubeSpecs.find((t) => t.ref === ref);
-    const S = 48, cv = document.createElement('canvas');
+    const colour = spec?.color ?? '#9F9D9E';
+    // disc: 23 CSS px, Overpass 700, dark letter on the yellow lines
+    const S = 46, cv = document.createElement('canvas');
     cv.width = cv.height = S;
     const x = cv.getContext('2d')!;
     x.beginPath();
-    x.arc(S / 2, S / 2, S / 2 - 3, 0, Math.PI * 2);
-    x.fillStyle = spec?.color ?? '#9F9D9E';
+    x.arc(S / 2, S / 2, S / 2 - 2.5, 0, Math.PI * 2);
+    x.fillStyle = colour;
     x.fill();
     x.lineWidth = 2.5;
-    x.strokeStyle = 'rgba(28,24,36,0.85)';
+    x.strokeStyle = 'rgba(28,24,36,0.9)';
     x.stroke();
+    // a soft top highlight so the disc reads as a glossy token like the tube
+    const hl = x.createLinearGradient(0, 0, 0, S);
+    hl.addColorStop(0, 'rgba(255,255,255,0.28)');
+    hl.addColorStop(0.5, 'rgba(255,255,255,0)');
+    x.fillStyle = hl;
+    x.beginPath();
+    x.arc(S / 2, S / 2, S / 2 - 4, 0, Math.PI * 2);
+    x.fill();
     const yellow = /^[NQRW]$/.test(ref);
     x.fillStyle = yellow ? '#1C1824' : '#FFFFFF';
-    x.font = `700 ${ref.length > 1 ? 15 : 24}px Overpass, Arial, sans-serif`;
+    x.font = `700 ${ref.length > 1 ? 16 : 26}px Overpass, Arial, sans-serif`;
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     x.fillText(ref, S / 2, S / 2 + 2);
-    const img = x.getImageData(0, 0, S, S);
-    if (!this.map.hasImage(`lc-${ref}`)) this.map.addImage(`lc-${ref}`, img, { pixelRatio: 2 });
+    if (!this.map.hasImage(`lc-${ref}`)) this.map.addImage(`lc-${ref}`, x.getImageData(0, 0, S, S), { pixelRatio: 2 });
+    // opening: a dark hole with a rim in the line colour, 34 CSS px across before perspective
+    const O = 68, ov = document.createElement('canvas');
+    ov.width = ov.height = O;
+    const y = ov.getContext('2d')!;
+    const g = y.createRadialGradient(O / 2, O / 2, 2, O / 2, O / 2, O / 2 - 4);
+    g.addColorStop(0, 'rgba(8,6,12,0.95)');
+    g.addColorStop(0.7, 'rgba(12,10,16,0.9)');
+    g.addColorStop(1, 'rgba(12,10,16,0.6)');
+    y.fillStyle = g;
+    y.beginPath();
+    y.arc(O / 2, O / 2, O / 2 - 4, 0, Math.PI * 2);
+    y.fill();
+    y.lineWidth = 4;
+    y.strokeStyle = colour;
+    y.stroke();
+    y.lineWidth = 1.5;
+    y.strokeStyle = 'rgba(239,230,218,0.55)';
+    y.beginPath();
+    y.arc(O / 2, O / 2, O / 2 - 1.5, 0, Math.PI * 2);
+    y.stroke();
+    if (!this.map.hasImage(`lo-${ref}`)) this.map.addImage(`lo-${ref}`, y.getImageData(0, 0, O, O), { pixelRatio: 2 });
   }
 
   private placeSign(st: Street, signOcc: Occupancy, occ: Occupancy): boolean {

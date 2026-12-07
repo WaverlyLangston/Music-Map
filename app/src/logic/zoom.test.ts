@@ -58,10 +58,10 @@ describe('firstView (zoom rule)', () => {
 
 describe('searchView', () => {
   const span: [number, number] = [1600, 1600];
-  it('keeps the first-load span when it holds 5 or fewer shows', () => {
-    const c = [cand('a', 300), cand('b', 500), cand('far', 4000, 3000, 3000)];
+  it('keeps the first-load span when it holds 3 to 5 shows', () => {
+    const c = [cand('a', 300), cand('b', 500), cand('c', 700), cand('far', 4000, 3000, 3000)];
     const v = searchView(O, c, span);
-    expect(v.ids).toEqual(['a', 'b']);
+    expect(v.ids).toEqual(['a', 'b', 'c']);
     const [w, h] = spanOf(v.bounds);
     expect(Math.round(w)).toBe(1600);
     expect(Math.round(h)).toBe(1600);
@@ -71,6 +71,14 @@ describe('searchView', () => {
     const v = searchView(O, c, span);
     expect(v.ids).toEqual(['a', 'b', 'c', 'd', 'e']);
     expect(spanOf(v.bounds)[1]).toBeLessThan(1600);
+  });
+  it('widens to the nearest 3 when the span holds only 1 or 2', () => {
+    const c = [cand('a', 300), cand('b', 500), cand('far', 4000, 3000, 3000), cand('farther', 5000, 3600, 3600)];
+    const v = searchView(O, c, span);
+    expect(v.ids).toEqual(['a', 'b', 'far']);
+    const [w, h] = spanOf(v.bounds);
+    expect(w).toBeGreaterThan(1600);
+    expect(h).toBeGreaterThan(1600);
   });
   it('falls back to the first-load rule when the span holds none', () => {
     const v = searchView(O, [cand('x', 2000, 1500, 1500), cand('y', 2300, 1700, 1600), cand('z', 2900, 2000, 1900)], span);

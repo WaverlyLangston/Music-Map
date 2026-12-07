@@ -1,0 +1,298 @@
+/*
+ * Desktop layouts (docs/app/spec.md "Desktop", open). `<html data-layout>` is set by src/state/layout.ts:
+ *   phone    — everything below 900 px wide (or 560 px tall): the phone layout, untouched by this file
+ *   desktop  — provisional: the map fills the window, phone-width sheets anchored bottom left, search and profile
+ *              a centred column, the bottom bar kept with its three emblems grouped in the centre
+ *   a        — split view: slim left nav rail, a persistent left column (search / profile / dot sheet) beside the map
+ *   b        — map-centred: top bar (brand, map search, tabs), pages and sheets as a stack of right-hand panels
+ */
+.nav-label,
+.nav-brand {
+  display: none;
+}
+.map-peek {
+  display: none;
+}
+
+/* ================= provisional ================= */
+[data-layout='desktop'] .navbar {
+  grid-template-columns: repeat(3, 96px);
+  justify-content: center;
+}
+[data-layout='desktop'] .sheet {
+  left: 16px;
+  right: auto;
+  bottom: 16px;
+  width: 400px;
+  --sheet-half: min(62%, 560px);
+  --sheet-full: calc(100% - 32px);
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+[data-layout='desktop'] .page-search .sheet,
+[data-layout='desktop'] .page-profile .sheet {
+  bottom: calc(var(--nav-h) + 16px);
+  --sheet-half: min(62vh, 560px);
+  --sheet-full: calc(100vh - var(--nav-h) - 32px);
+}
+
+/* ================= shared by A and B ================= */
+[data-layout='a'] .page-map[hidden],
+[data-layout='b'] .page-map[hidden] {
+  /* the map stays on screen (not interactive) beside the other pages; .map-peek returns to it */
+  visibility: visible;
+}
+[data-layout='a'] .map-peek,
+[data-layout='b'] .map-peek {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: rgba(20, 17, 26, 0.18);
+  cursor: pointer;
+}
+[data-layout='a'] .page-search,
+[data-layout='a'] .page-profile,
+[data-layout='b'] .page-search,
+[data-layout='b'] .page-profile {
+  z-index: 4;
+  background: var(--bg);
+}
+[data-layout='a'] .sheet-handle,
+[data-layout='b'] .sheet-handle {
+  /* panels are full height: no half / full toggle */
+  display: none;
+}
+[data-layout='a'] .sheet-grab,
+[data-layout='b'] .sheet-grab {
+  padding-top: 12px;
+  cursor: default;
+}
+[data-layout='a'] .sheet,
+[data-layout='b'] .sheet {
+  animation-name: panel-in;
+}
+
+/* ================= A: rail + column + map ================= */
+[data-layout='a'] {
+  --rail-w: 72px;
+  --col-w: 440px;
+}
+[data-layout='a'] .shell {
+  flex-direction: row;
+}
+[data-layout='a'] .navbar {
+  order: -1;
+  width: var(--rail-w);
+  height: auto;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 64px;
+  align-content: start;
+  padding: 16px 0;
+  border-top: 0;
+  border-right: 1px solid var(--line);
+}
+[data-layout='a'] .nav-item {
+  width: 56px;
+  height: 56px;
+}
+[data-layout='a'] .nav-item.is-active::after {
+  bottom: auto;
+  left: 2px;
+  top: 26px;
+}
+/* rail order top to bottom: map, search, profile */
+[data-layout='a'] .nav-item[aria-label='Map'] {
+  order: 0;
+}
+[data-layout='a'] .nav-item[aria-label='Search'] {
+  order: 1;
+}
+[data-layout='a'] .nav-item[aria-label='Profile'] {
+  order: 2;
+}
+[data-layout='a'] .page-search,
+[data-layout='a'] .page-profile {
+  right: auto;
+  width: var(--col-w);
+  border-right: 1px solid var(--line);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.35);
+}
+[data-layout='a'] .page-map[hidden] {
+  left: var(--col-w);
+}
+[data-layout='a'] .map-peek {
+  left: var(--col-w);
+  right: 0;
+}
+/* the dot sheet becomes the left column */
+[data-layout='a'] .page-map .sheet {
+  left: 0;
+  right: auto;
+  top: 0;
+  bottom: 0;
+  width: var(--col-w);
+  height: auto !important;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.35);
+}
+/* the event sheet of search / profile stacks beside the column, over the map */
+[data-layout='a'] .page-search .sheet,
+[data-layout='a'] .page-profile .sheet {
+  position: fixed;
+  left: calc(var(--rail-w) + var(--col-w) + 12px);
+  right: auto;
+  top: 12px;
+  bottom: 12px;
+  width: 400px;
+  height: auto !important;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+[data-layout='a'] .page-profile .subpage {
+  position: fixed;
+  left: var(--rail-w);
+  right: auto;
+  top: 0;
+  bottom: 0;
+  width: var(--col-w);
+}
+[data-layout='a'] .toast-host {
+  bottom: 24px;
+  left: var(--rail-w);
+}
+
+/* ================= B: top bar + map + right panels ================= */
+[data-layout='b'] {
+  --top-h: 60px;
+  --panel-w: 560px;
+}
+[data-layout='b'] .navbar {
+  order: -1;
+  height: var(--top-h);
+  grid-template-columns: 1fr repeat(3, auto);
+  column-gap: 4px;
+  padding: 0 16px 0 20px;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+[data-layout='b'] .nav-brand {
+  display: block;
+  justify-self: start;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink);
+}
+[data-layout='b'] .nav-item {
+  display: inline-flex;
+  gap: 8px;
+  width: auto;
+  height: 44px;
+  padding: 0 12px;
+}
+[data-layout='b'] .nav-item svg {
+  width: 20px;
+  height: 20px;
+}
+[data-layout='b'] .nav-label {
+  display: inline;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+[data-layout='b'] .nav-item.is-active::after {
+  bottom: 2px;
+  left: 50%;
+}
+[data-layout='b'] .nav-item[aria-label='Map'] {
+  order: 1;
+}
+[data-layout='b'] .nav-item[aria-label='Search'] {
+  order: 2;
+}
+[data-layout='b'] .nav-item[aria-label='Profile'] {
+  order: 3;
+}
+/* the map's search bar sits in the top bar */
+[data-layout='b'] .map-search-wrap {
+  position: fixed;
+  top: 8px;
+  z-index: 36;
+  width: min(440px, calc(100vw - 640px));
+}
+[data-layout='b'] .map-search-wrap .searchbar {
+  height: 44px;
+}
+[data-layout='b'] .page-search,
+[data-layout='b'] .page-profile {
+  left: auto;
+  width: var(--panel-w);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.35);
+}
+[data-layout='b'] .map-peek {
+  left: 0;
+  right: var(--panel-w);
+}
+/* the dot sheet: a floating panel on the right */
+[data-layout='b'] .page-map .sheet {
+  left: auto;
+  right: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 400px;
+  height: auto !important;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+/* the event sheet of search / profile stacks left of the panel */
+[data-layout='b'] .page-search .sheet,
+[data-layout='b'] .page-profile .sheet {
+  position: fixed;
+  left: auto;
+  right: calc(var(--panel-w) + 12px);
+  top: calc(var(--top-h) + 12px);
+  bottom: 12px;
+  width: 400px;
+  height: auto !important;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+[data-layout='b'] .page-profile .subpage {
+  position: fixed;
+  left: auto;
+  right: 0;
+  top: var(--top-h);
+  bottom: 0;
+  width: var(--panel-w);
+}
+[data-layout='b'] .side-panel {
+  top: var(--top-h);
+}
+[data-layout='b'] .toast-host {
+  bottom: 24px;
+}
+
+/* ================= map chrome on desktop ================= */
+[data-layout='desktop'] .map-attrib,
+[data-layout='a'] .map-attrib,
+[data-layout='b'] .map-attrib {
+  left: 50%;
+  transform: translateX(-50%);
+}
+[data-layout='b'] .map-reset {
+  /* the dot sheet panel takes the right edge */
+  right: auto;
+  left: calc(16px + var(--safe-left));
+}
+/* beside another page the map is a backdrop: no search bar or reset button of its own */
+[data-layout='a'] .page-map[hidden] .map-search-wrap,
+[data-layout='a'] .page-map[hidden] .map-reset,
+[data-layout='b'] .page-map[hidden] .map-search-wrap,
+[data-layout='b'] .page-map[hidden] .map-reset {
+  visibility: hidden;
+}

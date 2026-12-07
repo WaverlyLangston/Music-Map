@@ -8,7 +8,8 @@ installed for the map milestone. Live at https://waverlylangston.github.io/Music
 ```bash
 cd app
 npm ci
-npm run dev          # http://localhost:5173/Music-Map/   (add ?now=2026-12-12T19:00 to fix "now")
+npm run dev          # http://localhost:5173/Music-Map/   (add ?now=2026-12-12T19:00 to fix "now";
+                     #  on a wide window ?layout=a / ?layout=b show the two alternative desktop layouts)
 npm run typecheck
 npm test             # Vitest (pure logic: src/**/*.test.ts)
 npm run build        # -> dist/ ; BASE_PATH=./ npm run build for the native wrap
@@ -35,6 +36,8 @@ src/map/                    map engine (MapLibre), static layer, three.js tubes,
 src/components/             NavBar, SearchBar, Sheet, SidePanel, Subpage, Popup, Toast, Star, focus trap,
                             EventSheet (EventBlock / EventSheet / VenueSheet), EventRow, DidYouGo
 src/state/session.ts        per-session page state (sessionStorage)
+src/state/layout.ts         phone / desktop layout (+ test-only ?layout=a|b), mirrored to <html data-layout>;
+                            styles in src/components/desktop.css
 src/state/history.ts        tabs, ?p= URL, history entries for overlays
 src/state/saves.ts          stars / attended / prompt state (localStorage; Supabase user_events shape; merge())
 src/state/account.ts        Supabase auth (magic link, lazy-loaded only when configured), account signal, sign out

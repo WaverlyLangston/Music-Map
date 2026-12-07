@@ -74,13 +74,18 @@ export function spanOf(b: [LonLat, LonLat]): [number, number] {
  * After a search: keep the first-load view's span (`span` = [width, height] metres) centred on the new origin.
  * If that span would hold more than `want` shows, zoom in to the nearest `want` (the first-load rule); if it holds
  * none, fall back to the first-load rule too (so the composition is never empty when there are shows nearby).
+ * If it holds fewer than `atLeast` (but some), widen it just enough to include the nearest `atLeast` — the same
+ * "at least 3" rule as the first load (decision 2026-12-07, M8).
  */
 export function searchView(origin: LonLat, cands: ZoomCandidate[], span: [number, number], rule: ZoomRule = ZOOM_RULE): ViewChoice {
   const hw = span[0] / 2 / mPerDegLon(origin[1]), hh = span[1] / 2 / M_PER_DEG_LAT;
   const inside = sortByWalk(origin, cands).filter((c) => Math.abs(c.lon - origin[0]) <= hw && Math.abs(c.lat - origin[1]) <= hh);
   if (inside.length > rule.want || inside.length === 0) return firstView(origin, cands, rule);
-  return {
-    ids: inside.map((c) => c.id),
-    bounds: [[origin[0] - hw, origin[1] - hh], [origin[0] + hw, origin[1] + hh]],
-  };
+  const box: [LonLat, LonLat] = [[origin[0] - hw, origin[1] - hh], [origin[0] + hw, origin[1] + hh]];
+  if (inside.length >= rule.atLeast) return { ids: inside.map((c) => c.id), bounds: box };
+  // widen: the nearest `atLeast` by walking distance (the ones inside are among them unless a farther-looking
+  // venue is a shorter walk — walking order wins, as on the first load)
+  const chosen = sortByWalk(origin, cands).slice(0, rule.atLeast);
+  const pts: LonLat[] = [box[0], box[1], ...chosen.map((c) => [c.lon, c.lat] as LonLat)];
+  return { ids: chosen.map((c) => c.id), bounds: boundsOf(pts, rule.minSpanMeters) };
 }

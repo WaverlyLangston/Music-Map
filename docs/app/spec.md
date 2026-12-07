@@ -128,8 +128,11 @@ today in start order, each with:
 
 ## Desktop (open)
 Waverly hasn't settled desktop proportions. Provisional: the map fills the window; sheets and panels are about
-phone width, anchored; search and profile are a centred column (max ~960 px) using the full table columns. The build
-shows two alternative desktop layouts for Waverly to choose from.
+phone width, anchored bottom left; search and profile are a centred column (max ~960 px) using the full table columns;
+the bottom bar stays, its emblems grouped in the centre. The build shows two alternative desktop layouts for Waverly to
+choose from (test-only URL switch): `?layout=a` — split view, slim left nav rail and a persistent left column (search,
+profile, dot sheet) beside an always-visible map; `?layout=b` — map-centred, top bar (name, map search, tabs) with
+search, profile and sheets as a stack of right-hand panels.
 
 ## Out of scope for now
 Genre and event type; payments; push notifications; dedicated venue and performer pages; sharing; automatic
@@ -143,3 +146,9 @@ Desktop proportions · account menu contents · app name · how attendance is co
   "time not listed"; doors time is used when it is the only time.
 - No headliner field in the data: performers keep listing order.
 - Cancelled and postponed events are hidden; "sold out" is shown as a tag.
+
+## Build decisions (2026-12-07, M8)
+- **Search keeps "at least 3":** after a search, if the kept home span would hold only one or two venues with shows,
+  it widens just enough to include the nearest 3 (by walking distance) — the same rule as the first load.
+- **Framing:** the composition (origin, venues, routes, tubes with their shafts, room for cards) is centred in the
+  free area between the search bar and the nav bar; the origin may sit lower than a third of the way down.

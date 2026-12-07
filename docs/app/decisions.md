@@ -121,3 +121,32 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
 - 2026-12-07 — **Search:** venue names/aliases first (prefix > word start > substring), then NYC GeoSearch
   autocomplete (250 ms debounce, aborts, results outside NYC dropped); submit = exact venue, else GeoSearch `search`;
   friendly messages for no match and for network failure. A searched venue's own card reads "here".
+- 2026-12-07 — **M8 map polish — framing:** `engine.frame()` now also fits the drawn walking routes (thinned vertices)
+  and each tube slice with its shafts (tube points dropped by `TUBE_DEPTH_PX · sin(pitch)` at the local scale must stay on
+  screen; tubes may reach into the bottom card padding, never under a sheet). After the zoom is solved the whole
+  composition is centred in the free area (origin moves up/down/sideways, re-solved; a zoom loss ≤ 0.4 is accepted
+  because lower on screen is nearer the camera), so wide, flat compositions no longer leave the bottom 35–40 % empty.
+  `compose()` reframes once routes and trains are known; tapping a dot reframes with its route and tube.
+- 2026-12-07 — **Search keeps "at least 3":** after a search, a home span that holds only 1–2 venues widens just enough
+  to include the nearest 3 by walking distance (`searchView`), consistent with the first-load zoom rule. (Spec: Build
+  decisions.)
+- 2026-12-07 — **Cards:** placement scores every 4 px grid position within 150 px of the dot with a summed-area table:
+  cover soft cells 12 each, hard (chrome, other cards, edge) 480, leader 0.45 per px, leader crossing drawn cells 18 each,
+  +3 below the dot. Several orders (given, reverse, edge-first, 5 fixed shuffles) and two re-placement passes pick the
+  cheapest set. Tube pipes, shafts, openings and discs are card obstacles; signs avoid shafts and pipes too.
+- 2026-12-07 — **Tubes sharing a station** share their nudge and draw one opening (two rides from Astor Pl rise through
+  one shaft).
+- 2026-12-07 — **Line circles:** a flat opening on the street (`line-openings`, map-pitched: dark hole, rim in the line
+  colour, 34 px) with an upright, readable 23 px glossy line disc standing in it (`line-circles`, viewport-aligned,
+  anchored at its foot). Replaces the single flat, squashed disc.
+- 2026-12-07 — **Desktop (M8):** `src/state/layout.ts` sets `<html data-layout>`: `phone` below 900 × 560 px, else
+  `desktop` (provisional) or the test-only `?layout=a|b` alternatives (ignored on phones); CSS in
+  `components/desktop.css`. Provisional = simplest faithful translation: map fills the window, the bottom bar kept with
+  its emblems grouped in the centre, phone-width (400 px) sheets anchored bottom left as floating cards, search and
+  profile the existing centred 960 px column with the full table. **A (split view):** slim left nav rail (map, search,
+  profile), a persistent 440 px left column holding search / profile / the dot sheet, the map beside it (always visible;
+  clicking it returns to the map tab), event sheets stack beside the column. **B (map-centred):** top bar with brand,
+  the map's search bar and labelled tabs; search / profile as a 560 px right-hand panel over the map; the dot sheet a
+  floating right panel; event sheets stack left of the panel. Result rows switch between phone and wide columns by the
+  list's own width (container query `rows`, 728 px) instead of the window, so columns and panels get the phone rows.
+  The account menu's second panel is capped at 440 px on wide screens (phones unchanged).

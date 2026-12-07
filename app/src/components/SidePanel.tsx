@@ -19,7 +19,8 @@ interface SidePanelProps {
 }
 
 export const MENU_WIDTH = 'max(16.667vw, 220px)';
-export const SECOND_WIDTH = 'min(calc(100vw - 48px), max(50vw, 320px))';
+// about half the page on phones and tablets (wider as needed to stay readable); capped near phone width on desktop
+export const SECOND_WIDTH = 'min(calc(100vw - 48px), max(min(50vw, 440px), 320px))';
 
 /** Panel sliding in from the right edge, for the account menu and its second panel. */
 export function SidePanel({ open, onClose, label, width = MENU_WIDTH, level = 0, right = '0px', scrim = true, children }: SidePanelProps) {

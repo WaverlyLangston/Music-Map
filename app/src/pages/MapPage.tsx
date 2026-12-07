@@ -22,6 +22,7 @@ import { createRoutingClient, type RoutingClient } from '../routing/client';
 import type { RouteResult } from '../routing/worker';
 import type { MapEngine, CompItem, Insets } from '../map/engine';
 import { autocomplete, lookup, type Place } from '../map/geosearch';
+import { layout, mapAlwaysShown } from '../state/layout';
 import './pages.css';
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -72,6 +73,8 @@ export function MapPage({ visible }: { visible: boolean }) {
   const searchRef = useRef<HTMLDivElement>(null);
   const resetRef = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(!!engine);
+  // desktop layouts A/B keep the map on screen beside the other pages
+  const drawn = visible || mapAlwaysShown(layout.value);
   const [homeReady, setHomeReady] = useState(!!m.home);
   const [suggest, setSuggest] = useState<Suggestion[]>([]);
   const [suggestOpen, setSuggestOpen] = useState(false);
@@ -88,7 +91,7 @@ export function MapPage({ visible }: { visible: boolean }) {
 
   // ---- engine: created the first time the map page is visible, never re-created on tab switches
   useEffect(() => {
-    if (!visible || engine || engineLoading || !rootRef.current) return;
+    if (!drawn || engine || engineLoading || !rootRef.current) return;
     const root = rootRef.current;
     engineLoading = import('../map/engine').then((mod) => {
       engine = new mod.MapEngine({
@@ -109,7 +112,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       setReady(true);
       return engine;
     });
-  }, [visible]);
+  }, [drawn]);
 
   // ---- today's shows (recomputed when the data arrives)
   useEffect(() => {
@@ -168,18 +171,30 @@ export function MapPage({ visible }: { visible: boolean }) {
 
   // ---- keep the map sized when the page becomes visible again
   useEffect(() => {
-    if (visible) engine?.resize();
-  }, [visible]);
+    if (drawn) engine?.resize();
+  }, [drawn, layout.value]);
 
   // ------------------------------------------------------------------------------------------------------------
 
+  /** Free area for the composition: below the search bar, clear of the reset button and the open sheet. */
   function insets(withSheet: boolean): Insets {
     const root = rootRef.current;
     const H = root?.clientHeight ?? 700;
     const sb = searchRef.current;
-    const top = sb ? sb.getBoundingClientRect().bottom - (root?.getBoundingClientRect().top ?? 0) : 60;
-    if (withSheet) return { top: top + 58, left: 50, right: 50, bottom: H * 0.5 + 34 };
-    return { top: top + 62, left: 26, right: 26, bottom: 84 };
+    const rootTop = root?.getBoundingClientRect().top ?? 0;
+    const top = Math.max(0, sb ? sb.getBoundingClientRect().bottom - rootTop : 60);
+    const lay = layout.value;
+    if (lay === 'phone') {
+      if (withSheet) return { top: top + 58, left: 50, right: 50, bottom: H * 0.5 + 34 };
+      return { top: top + 62, left: 20, right: 20, bottom: 84 };
+    }
+    // desktop: the sheet is a phone-width panel at the side (provisional and A: left; B: right)
+    const SHEET = 400 + 16 + 40;
+    const base = { top: top + 70, left: 60, right: 60, bottom: 96 };
+    if (!withSheet) return base;
+    if (lay === 'b') return { ...base, right: SHEET };
+    if (lay === 'a') return { ...base, left: 440 + 40 };
+    return { ...base, left: SHEET };
   }
 
   function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number } = {}): CompItem {
@@ -263,6 +278,8 @@ export function MapPage({ visible }: { visible: boolean }) {
     }
     baseItems.current = items;
     if (session.value.map.selectedVenue) return; // a tapped venue's route is showing; base returns on deselect
+    // Reframe with what will actually be drawn: walking routes and tube slices (with their shafts) on screen too.
+    if (!opts.keepCamera) eng.frame(o, items.map((i) => [i.lon, i.lat] as LonLat), insets(false), { animate: true, ...drawnExtent(items) });
     await eng.setComposition(items);
     if (session.value.map.mode === 'browse') { eng.setCompositionVisible(false); eng.setGlow(true); }
     eng.warmTubes();
@@ -286,7 +303,20 @@ export function MapPage({ visible }: { visible: boolean }) {
     eng.setGlow(session.value.map.mode === 'browse');
     const r = here ? null : await getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
     if (my !== token.current) return;
-    await eng.setComposition([itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 })]);
+    const item = itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 });
+    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], ins, { animate: true, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]) });
+    await eng.setComposition([item]);
+  }
+
+  /** Route vertices (thinned) and tube slices of composition items, for framing. */
+  function drawnExtent(items: CompItem[]): { extra: LonLat[]; deep: LonLat[][] } {
+    const extra: LonLat[] = [];
+    for (const it of items) {
+      const c = it.route?.coords ?? [];
+      for (let i = 0; i < c.length; i += 4) extra.push(c[i]);
+      if (c.length) extra.push(c[c.length - 1]);
+    }
+    return { extra, deep: items.filter((i) => i.train && i.train.tube.length > 1).map((i) => i.train!.tube) };
   }
 
   function deselect(closeSheet: boolean) {
