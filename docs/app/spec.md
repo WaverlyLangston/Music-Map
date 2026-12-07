@@ -1,0 +1,145 @@
+# App UI spec — "Tuned in" (working name)
+
+Repo copy of the Project doc `claude/app-ui-spec.md` (keep the two in sync). The single source of truth for the web
+build and the app wrap. Map look: Project doc `claude/tuned-in-dusk-map-prompt.md`. Updated 2026-12-06.
+When a decision changes, update this file (and the Project doc) before building on it.
+
+## Platform plan
+- **One codebase, web first.** Build a responsive web app (installable PWA), perfect it at phone width, then wrap the
+  same build with Capacitor for iOS and Android. Look and features are identical; mobile web should be
+  indistinguishable from the app except for native-only details (status bar, permissions dialogs, store packaging).
+- **Free stack only:** TypeScript + Vite, MapLibre GL JS (tilted map), three.js custom layer (subway tubes),
+  static data files and vector tiles served from GitHub Pages, Supabase free tier for accounts, NYC GeoSearch for
+  addresses. No paid services.
+
+## Definitions
+- **Now / time zone:** all times are America/New_York.
+- **Today:** events on the current calendar date that have not started yet, plus events that start before 6:00 am on
+  the next calendar date (the pipeline's 6 am rule), so the evening is caught. Started events drop off.
+- **Future events:** today (as defined) and every later date.
+- **Event:** one performance from the final linked dataset (`data/linking/event_points.parquet` / core datasets).
+  Only these events are shown anywhere in the app.
+- **Dot:** one per venue with at least one event in range. The map shows venues only, never rooms.
+- **Origin:** the point walks are measured from — the user's location, a searched point, or the fallback point.
+
+## Navigation
+- Bottom bar, three small emblems: **left = profile**, **centre = map (default page)**, **right = search**.
+- Each page keeps its last state for the session (map camera and origin, open sheet, search text, filters, scroll
+  position, open subpage). A new session (app closed or browser tab closed) opens every page at its default.
+- Subpages (full history lists, account panels) get browser history entries, so the device back gesture works.
+
+## Map page
+### First load
+1. Ask for location. If granted and inside the five boroughs, the origin is the user's location.
+2. **Fallback:** if location is denied, unavailable or outside NYC, pick a random point near a cluster of venues with
+   shows today (e.g. a street intersection within a short walk of 3+ such venues) and treat it exactly as if it were
+   the user's location (same "you" marker, same composition). Pick a new random point each new session.
+3. **Zoom rule:** sort today's events by walking distance from the origin. Fit the origin plus the venues of the
+   nearest 5 events, with comfortable padding for cards. Cap the view at about a 30-minute walk (~2.4 km). If fewer
+   than 3 events fall inside the cap, widen just enough to include the nearest 3. Never zoom closer than a few blocks.
+4. Draw the full **Dusk composition** for those events, as in `claude/tuned-in-dusk-map-prompt.md`: tilted plane,
+   north up, soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
+   with line circles, NYC street signs, cards (venue, up to two acts, `8:00 PM | 4 min walk`, `or (6) 9 min`).
+
+### Moving around
+- When the user pans or zooms, the composition fades: cards, route clearings, signs and tubes hide. The static stays,
+  and dots for every venue with events today glow through it.
+- **Tap a dot:** draw that venue's walking route (and the train option where it isn't slower) from the current
+  origin, clear the static along it, show its card, and open the dot sheet. Tapping empty map closes them.
+- **Reset button:** small, lower right above the nav bar. Returns to the first-load view: origin back to the user's
+  location (or fallback point), search cleared, full composition redrawn.
+
+### Search bar
+- Floats across the top centre of the map, not attached to anything. Faint placeholder text "search". A small
+  magnifying-glass indicator inside its right end submits; so does Return (`enterkeyhint="search"`, so phone
+  keyboards show a search key on the web too).
+- Suggestions while typing: venue names (and confirmed aliases) from the dataset first, then NYC addresses from
+  NYC GeoSearch. Unknown or outside-NYC input gets a short, friendly message.
+- **On submit:** the origin moves to the venue or address (marked with a small search pin; the "you" dot stays where
+  it is). The view keeps the same span as the first-load view. Exception: if that span would contain more than 5
+  events, zoom in to the nearest 5 (the first-load rule). Redraw the full composition from the new origin.
+
+### Dot sheet
+Bottom sheet (half height, draggable to full). Header: venue name, address in small type. Then the venue's events
+today in start order, each with:
+- event name, when it isn't just the performer names
+- up to three performers, headliner first (then "+ N more")
+- start date and time
+- cover charge / ticket price ("free" when free, "price not listed" when unknown)
+- link to buy tickets or to the event page
+- star (save). Once starred, an **"attended?"** checkbox appears beside it; it can be ticked once the event has
+  started.
+
+## Search page
+- Top: a search bar styled like the map's, then filters: **venue**, **performer**, **date** (default today onward),
+  **time** (start after / before), and a **Saved** toggle that shows only future starred events.
+- Free text matches venue, performer and event names. Scope: all future events. Sorted by start, soonest first.
+- **Results, one row per unique event.**
+  - Wide screens: star · venue (event name below if any) · performers · date and start time · link · price.
+  - Phone: three columns — (1) venue name with event name below if any; (2) performer names; (3) date/time with
+    price below. A small star at the row's start. Tapping a row opens the event sheet (same layout as the dot sheet,
+    one event, plus "show on map").
+- Clear empty states ("no shows match", "nothing saved yet").
+
+## Profile page
+- Account button at the top right.
+- **Upcoming:** starred future events, soonest first. Shows the first 5; tapping the title opens the full list.
+- **Recent shows:** the five most recent past events marked attended, most recent first. Tapping the title opens a
+  long-scroll history page with a back button at the top left.
+- **Performers seen:** performers from attended events (trusted performer card when the performer id is known,
+  otherwise the name as listed), with times seen and last seen; the 5 most recent, title opens the full list.
+- On phones, lists use the same three-column row pattern as search results.
+- **"Did you go?" prompt:** the first time the app opens on a day after a starred event's night (6 am rule), a small
+  popup asks "Did you go to [event] at [venue]?" — Yes / No / Ask me later. Several pending events are shown one after
+  another. Yes/No set the attended record; each event is asked once unless "ask me later".
+- **Account menu:** the account button opens a panel of options down the right side, pushed over the right sixth of
+  the page (with a minimum width so labels fit). Options for now: Profile, App settings, Account settings, Sign in /
+  Sign out, About & data. Choosing one pushes out a second panel covering about half of the underlying page (on
+  phones, widen it as needed to stay readable). Contents are placeholders except Sign in / Sign out.
+
+## Accounts and privacy
+- **Guest mode** works fully: stars, attended marks and prompt state stay on the device. Signing in is optional;
+  on sign-in, device data merges into the account.
+- **Supabase Auth** (email magic link first; Google / Apple later). Table `user_events(user_id, event_id, starred_at,
+  attended, attended_set_at, prompt_state, snapshot)` with row-level security so each user reads and writes only
+  their own rows. Only the public anon key appears in client code; no service key in the repo or the app.
+- Location is used on the device only and never stored or sent anywhere except the geocoder query the user types.
+- Each saved row keeps a small snapshot (venue, event name, performers, start) so history survives if an event later
+  leaves the dataset.
+- Payments / subscription: out of scope; leave a placeholder in the account menu.
+
+## Data
+- **Export:** a script turns the core datasets into static files for the app (`events`, `venues`, `performers`,
+  search index), future events only, public fields only (nothing from `Music-Map-private`). It runs at the end of
+  every linking run. Performer order = headliner first where the source gives it, otherwise listing order.
+- **Basemap:** lean NYC vector tiles built from OpenStreetMap in GitHub Actions (streets with names and class, water,
+  parks, subway routes with line colours, stations) as one PMTiles file, small enough for GitHub Pages (target ≤50 MB).
+- **Walking routes:** a compact NYC pedestrian graph (trunk roads dropped) built from the same OSM extract; A* in a
+  web worker at 80 m/min. Train option per the design doc's rule (walk to station + 3 min wait + 1.8 min per stop +
+  walk out; only where not slower than walking).
+- The data currently covers December 2026 only. Empty days must look intentional. A test-only URL override
+  (`?now=2026-12-12T19:00`) sets "now".
+
+## Look
+- Dusk palette and type from the design doc: background `#1C1824`, cards `rgba(36,31,46,.92)` with 6 px radius,
+  Instrument Serif names, DM Mono details, Overpass street signs, coral `#F2917E` "you" dot.
+- UI chrome (nav bar, search bar, sheets, panels, tables) uses the same dark plum card style. Dark theme only.
+- Gentle fades; respect reduced motion. Tap targets ≥44 px; text contrast WCAG AA.
+
+## Desktop (open)
+Waverly hasn't settled desktop proportions. Provisional: the map fills the window; sheets and panels are about
+phone width, anchored; search and profile are a centred column (max ~960 px) using the full table columns. The build
+shows two alternative desktop layouts for Waverly to choose from.
+
+## Out of scope for now
+Genre and event type; payments; push notifications; dedicated venue and performer pages; sharing; automatic
+attendance detection.
+
+## Open decisions
+Desktop proportions · account menu contents · app name · how attendance is confirmed beyond self-report.
+
+## Build decisions (2026-12-07, from the data check)
+- Events with no start time (36%) count as today for their whole listing date, sort after timed events and read
+  "time not listed"; doors time is used when it is the only time.
+- No headliner field in the data: performers keep listing order.
+- Cancelled and postponed events are hidden; "sold out" is shown as a tag.
