@@ -16,6 +16,7 @@ from musicmap.eventdedupe.norm import canon_url, unwrap
 from musicmap.eventdisplay import fit as FIT
 from musicmap.eventdisplay import linkinfo as LI
 from musicmap.eventdisplay import signals as S
+from musicmap.events import price as PR
 from musicmap.eventdisplay.common import AGGREGATORS, CURATED, OUT, REVIEW, SELLERS, WORK, con, trust
 from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar)
 
@@ -432,11 +433,23 @@ def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str
             if twin in cands:
                 cands[twin]["srcs"] |= cands[t]["srcs"]
                 cands[twin]["obs"] += cands[t]["obs"]
+                cands[twin]["rel"] += cands[t]["rel"]
                 swaps.append(f"{t}->{twin}")
+                del cands[t]
+    # UTC twins (rule T6): a page time written in UTC reads 5 h (4 h in summer) later than New York time
+    for t in list(cands):
+        for off in (5, 4):
+            twin = f"{(int(t[:2]) - off) % 24:02d}{t[2:]}"
+            if t in cands and twin in cands and twin != t and int(t[:2]) < 6:
+                cands[twin]["srcs"] |= cands[t]["srcs"]
+                cands[twin]["obs"] += cands[t]["obs"]
+                cands[twin]["rel"] += cands[t]["rel"]
+                swaps.append(f"{t}->{twin} (UTC)")
                 del cands[t]
     def p_of(c):
         return 1 - float(np.prod([1 - r for r in c["rel"]]))
-    ranked = sorted(cands.items(), key=lambda kv: (-max(kv[1]["rel"]), -len(kv[1]["srcs"])))
+    if field == "start":
+        return _start_rule(cands, g, date, swaps)
     # the selling page wins; otherwise the most reliable support
     best_t, best = max(cands.items(), key=lambda kv: (any(r >= 0.99 for r in kv[1]["rel"]), p_of(kv[1]),
                                                       len(kv[1]["srcs"])))
@@ -458,10 +471,6 @@ def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str
         reason += f"; conflicting {','.join(conflict)}"
     if swaps:
         reason += f"; AM/PM swap resolved ({','.join(swaps)})"
-    h = int(best_t[:2])
-    if field == "start" and 6 <= h <= 10 and not any(r >= 0.99 for r in best["rel"]):
-        conf *= 0.9
-        reason += "; early-morning start"
     if field == "end":
         conf *= 0.97
     srcs = sorted(best["srcs"])
@@ -471,6 +480,92 @@ def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str
                 reason=reason[:200], alternatives_n=len(rivals), agreement=round(len(best["srcs"]) /
                                                                                  sum(len(c["srcs"]) for c in cands.values()), 3),
                 alternatives=[t for t, _ in rivals][:3], swaps=swaps)
+
+
+# Start-time rule (docs/rules.md T1-T5): 1) a ticket seller's time; 2) otherwise a time every source that gives one
+# agrees on (two or more sources = "agree", one source = "single"); 3) any disagreement (sellers among themselves, or
+# non-seller sources with no seller time) -> no time shown and the event is flagged for review. Exact clock times are
+# compared (an AM/PM twin 12 h apart is the same time). The later set times a jazz calendar lists for the same act
+# are not a disagreement.
+START_CONF = {"seller": 0.99, "agree": 0.97, "single": 0.95, "conflict": 0.3}
+
+
+# a fetched page on a listing site's own domain is that source again, not a second source
+OWN_DOMAIN = {"donyc.com": "donyc", "songkick.com": "songkick", "ohmyrockness.com": "ohmyrockness",
+              "allevents.in": "allevents", "nyc-noise.com": "nycnoise", "jambase.com": "jambase",
+              "clubfreetime.com": "clubfreetime", "dice.fm": "dice", "eventbrite.com": "eventbrite",
+              "ra.co": "resident_advisor", "ticketweb.com": "ticketweb_events", "nycjazzrecord.com": "nycjazzrecord"}
+SAME_SITE = {"eventbrite_api": "eventbrite", "humanitix_events": "humanitix"}
+
+
+def independent_sources(srcs) -> set:
+    out = set()
+    for s in srcs:
+        s = OWN_DOMAIN.get(s[6:], s[6:]) if s.startswith("fetch:") else s
+        out.add(SAME_SITE.get(s, s))
+    return out
+
+
+def _set_times(g) -> list[list[str]]:
+    out = []
+    for x in g["extras"].dropna():
+        try:
+            ex = json.loads(x) if isinstance(x, str) else x
+        except (TypeError, json.JSONDecodeError):
+            continue
+        st = (ex or {}).get("set_times") if isinstance(ex, dict) else None
+        if isinstance(st, list) and len(st) > 1:
+            out.append([str(t)[:5] for t in st])
+    return out
+
+
+def _start_rule(cands, g, date, swaps):
+    sellers = {t: c for t, c in cands.items() if any(r >= 0.99 for r in c["rel"])}
+    sets = _set_times(g)
+    later_sets = {t for st in sets for t in st[1:]}
+    if sellers:
+        pool, tier = sellers, "seller"
+    else:
+        pool = {t: c for t, c in cands.items() if t not in later_sets} or cands
+        tier = None
+    if len(pool) > 1:
+        tier = "conflict"
+        best_t, best = max(pool.items(), key=lambda kv: (len(kv[1]["srcs"]), max(kv[1]["rel"])))
+    else:
+        (best_t, best), = pool.items()
+        if tier is None:
+            tier = "agree" if len(independent_sources(best["srcs"])) >= 2 else "single"
+    conf = START_CONF[tier]
+    h = int(best_t[:2])
+    reason = f"{tier}: {len(best['srcs'])} source(s)"
+    if tier == "conflict":
+        reason += "; times disagree " + ",".join(sorted(pool))
+    if tier in ("agree", "single") and 6 <= h <= 10:   # T5: an early-morning time from a listing is usually a placeholder
+        conf *= 0.9
+        reason += "; early-morning start"
+    if swaps:
+        reason += f"; AM/PM swap resolved ({','.join(swaps)})"
+    st = next((x for x in sets if x[0] == best_t), None) if tier != "conflict" else None
+    srcs = sorted(best["srcs"])
+    rivals = [t for t in cands if t != best_t]
+    return dict(value=f"{date}T{best_t}" if date else best_t,
+                display_value=fmt_time(best_t), confidence=round(conf, 4), sources=srcs,
+                obs_ids=best["obs"], method="fetch_confirmed" if any(s.startswith("fetch:") for s in srcs) else "rule",
+                reason=reason[:200], alternatives_n=len(rivals),
+                agreement=round(len(best["srcs"]) / sum(len(c["srcs"]) for c in cands.values()), 3),
+                alternatives=rivals[:3], swaps=swaps, tier=tier, set_times=st)
+
+
+def fmt_times(ts: list[str]) -> str:
+    """['19:00','20:45','22:15'] -> '7, 8:45 & 10:15 pm'; mixed am/pm keeps each marker."""
+    parts = []
+    for i, t in enumerate(ts):
+        h, m = int(t[:2]), t[3:5]
+        ap = "am" if h < 12 else "pm"
+        nxt = ts[i + 1] if i + 1 < len(ts) else None
+        same_ap_next = nxt is not None and ((int(nxt[:2]) < 12) == (h < 12))
+        parts.append(f"{h % 12 or 12}{':' + m if m != '00' else ''}" + ("" if same_ap_next else f" {ap}"))
+    return ", ".join(parts[:-1]) + " & " + parts[-1] if len(parts) > 1 else parts[0]
 
 
 def fmt_time(t: str) -> str:
@@ -570,6 +665,12 @@ PRICE_RX = re.compile(r"\$?\s?(\d+(?:\.\d\d)?)")
 
 
 def parse_price_text(t: str | None):
+    p = PR.parse(t)
+    if p is not None:
+        p = dict(p)
+        if p.get("max") is None:
+            p["max"] = p["min"]
+        return p
     if not isinstance(t, str) or not t.strip():
         return None
     s = t.lower()
@@ -626,39 +727,80 @@ def choose_price(g, matched, ticket_host: str | None):
                 cands.append(("fetch:" + LI.host_of(u), 0.0, 0.0, True, 1.2, "fetch:" + u[:120], None, None))
     if not cands:
         return None
-    # group by (rounded min, max)
-    grp = defaultdict(list)
-    for cnd in cands:
-        grp[(round(cnd[1]), round(cnd[2]))].append(cnd)
-    # merge groups within $1
-    sc = sorted(grp.items(), key=lambda kv: -sum(x[4] for x in kv[1]))
-    (mn, mx), best = sc[0]
-    sup = sum(max(x[4] for x in best if x[0] == s) for s in {x[0] for x in best})
-    rival = sum(x[4] for kv in sc[1:] for x in kv[1]
-                if not (abs(kv[0][0] - mn) <= 1 and abs(kv[0][1] - mx) <= 1))
-    seller = any(x[0] in SELLERS or x[0].startswith("fetch:") for x in best)
-    conf = conf_from(sup, rival, k=1.3)
-    if seller and not rival:
-        conf = max(conf, 0.9)
-    if best[0][3] or (mn == 0 and mx == 0):
+    return _price_rule(cands, ticket_host)
+
+
+# Price rule (docs/rules.md P1-P6): same order as start times. 1) ticket sellers' prices; 2) otherwise the prices of
+# the other sources when they all agree; a source saying "free" shows "Free" (a seller's price beats it). Prices agree
+# when equal (within $1) or when one is a range that includes the other (the range is shown). Any disagreement ->
+# no price shown, event flagged for review. Resident Advisor's "0" means "not set" and is ignored.
+PRICE_CONF = {"seller": 0.99, "agree": 0.97, "free": 0.95, "single": 0.9, "conflict": 0.3}
+
+
+def _merge_prices(cs):
+    """All candidates agree -> (min, max); else None."""
+    cs = sorted(cs, key=lambda c: -((c[2] if c[2] is not None else c[1]) - c[1]))   # widest range first
+    cur = (cs[0][1], cs[0][2])
+    for c in cs[1:]:
+        cur = PR.covers(cur, (c[1], c[2]))
+        if cur is None:
+            return None
+    return cur
+
+
+def _price_rule(cands, ticket_host):
+    cands = [c for c in cands if c[0] != "ra_zero"]
+    if not cands:
+        return None
+    is_seller = (lambda c: c[0] in SELLERS or c[0].startswith("fetch:"))
+    sellers = [c for c in cands if is_seller(c)]
+    others = [c for c in cands if not is_seller(c)]
+    flags = []
+    if sellers:
+        pool, tier = sellers, "seller"
+        rng = _merge_prices(pool)
+        if rng is None and len(independent_sources({c[0] for c in pool})) == 1:
+            # one seller, its listing and its own page differ (fees, price tiers): show the span of its prices (P3)
+            rng = (min(c[1] for c in pool), max(c[2] for c in pool))
+            flags.append("one seller, several prices")
+        if rng is None:
+            tier = "conflict"
+    else:
+        free_c = [c for c in others if c[3]]
+        if free_c:
+            pool, tier, rng = free_c, "free", (0.0, 0.0)
+            if any(not c[3] and c[1] > 0 for c in others):
+                flags.append("free vs priced")
+        else:
+            pool = others
+            rng = _merge_prices(pool)
+            tier = "conflict" if rng is None else (
+                "agree" if len(independent_sources({c[0] for c in pool})) >= 2 else "single")
+    srcs = sorted({c[0] for c in pool})
+    if tier == "conflict":
+        vals = sorted({(c[1], c[2]) for c in pool})
+        return dict(value=json.dumps({"candidates": vals}), display_value=None, confidence=PRICE_CONF[tier],
+                    sources=srcs, obs_ids=[c[5] for c in pool], method="rule",
+                    reason=("conflict: prices disagree " + "; ".join(f"{a:g}-{b:g}" for a, b in vals))[:200],
+                    alternatives_n=len(vals) - 1, agreement=0.0, alternatives=[f"{a:g}-{b:g}" for a, b in vals[:4]],
+                    tier=tier)
+    mn, mx = rng
+    if mn == 0 and (mx or 0) == 0:
         rsvp = ticket_host and re.search(r"partiful|eventbrite|lu\.?ma|withfriends|posh", ticket_host or "")
         disp = "Free w/ RSVP" if rsvp else "Free"
     else:
-        exact = [x for x in best if x[0] in SELLERS or x[0].startswith("fetch:")] or best
-        a, b = min(x[1] for x in exact), max(x[2] for x in exact)
-        disp = fmt_money(a) if abs(a - b) < 0.5 else f"{fmt_money(a)}–{fmt_money(b).lstrip('$')}"
-        adv = next((x[6] for x in best if x[6]), None)
-        door = next((x[7] for x in best if x[7]), None)
+        disp = PR.display(mn, mx)
+        adv = next((c[6] for c in pool if c[6]), None)
+        door = next((c[7] for c in pool if c[7]), None)
         if adv and door and adv != door:
-            disp = f"{fmt_money(adv)} adv / {fmt_money(door)} door"
-    srcs = sorted({x[0] for x in best})
-    return dict(value=json.dumps({"min": mn, "max": mx}), display_value=disp, confidence=round(conf, 3),
-                sources=srcs, obs_ids=[x[5] for x in best], method="fetch_confirmed" if any(
-                    s.startswith("fetch:") for s in srcs) else "rule",
-                reason=(f"{len(srcs)} source(s)" + (", selling platform" if seller else "") +
-                        (f"; disagreeing prices (support {rival:.2f})" if rival else ""))[:200],
-                alternatives_n=len(sc) - 1, agreement=round(sup / (sup + rival), 3),
-                alternatives=[f"{a}-{b}" for (a, b), _ in sc[1:4]])
+            disp = f"{PR.money(adv)} adv / {PR.money(door)} door"
+    others_vals = sorted({(c[1], c[2]) for c in cands} - {(mn, mx)})
+    return dict(value=json.dumps({"min": mn, "max": mx}), display_value=disp, confidence=PRICE_CONF[tier],
+                sources=srcs, obs_ids=[c[5] for c in pool],
+                method="fetch_confirmed" if any(x.startswith("fetch:") for x in srcs) else "rule",
+                reason=(f"{tier}: {len(srcs)} source(s)" + (f"; {', '.join(flags)}" if flags else ""))[:200],
+                alternatives_n=len(others_vals), agreement=round(len(pool) / len(cands), 3),
+                alternatives=[f"{a:g}-{b:g}" for a, b in others_vals[:4]], tier=tier, flags=flags)
 
 
 AGE_NORM = {"all_ages": "all ages", "all ages": "all ages", "21+": "21+", "18+": "18+", "16+": "16+",
@@ -988,7 +1130,12 @@ def main():
         fit_ok = fr["fit_class"] in ("fit", "likely_fit")
         reasons = [f"missing:{f}" for f in req_missing] + ([] if fit_ok else [f"fit:{fr['fit_class']}"])
         disp = (lambda f: rec[f]["display_value"] if rec.get(f) and shown.get(f) else None)
-        needs_review = bool((e.review_flag if isinstance(e.review_flag, str) else None) or
+        time_conflict = bool(rec["start"] and rec["start"].get("tier") == "conflict")
+        price_conflict = bool(rec["price"] and (rec["price"].get("tier") == "conflict" or
+                                                       "free vs priced" in (rec["price"].get("flags") or [])))
+        st_ = rec["start"].get("set_times") if rec["start"] and shown.get("start") else None
+        needs_review = bool((e.review_flag if isinstance(e.review_flag, str) else None) or time_conflict or
+                            price_conflict or
                             (rec["date"] and rec["date"]["confidence"] < 0.9 and fit_ok) or
                             fr["fit_class"] == "borderline" or
                             (rec["name"] and rec["name"]["alternatives_n"] and rec["name"]["agreement"] < 0.6))
@@ -996,6 +1143,9 @@ def main():
         ev_rows.append({
             "event_id": e.event_id, "event_kind": e.event_kind, "scope": e.scope,
             "name": disp("name"), "performers": disp("performers"), "date": disp("date"), "start": disp("start"),
+            "times_text": fmt_times(st_) if st_ else None, "start_rule": (rec["start"] or {}).get("tier"),
+            "price_rule": (rec["price"] or {}).get("tier"), "time_conflict": time_conflict,
+            "price_conflict": price_conflict,
             "doors": disp("doors"), "end": disp("end"), "venue_name": disp("venue_name"), "room": disp("room"),
             "ticket_url": disp("ticket_url"), "info_url": disp("info_url"), "price": disp("price"),
             "age_policy": disp("age_policy"), "status": disp("status"),
@@ -1024,6 +1174,19 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     fd.to_parquet(OUT / "display_fields.parquet", index=False)
     ed.to_parquet(OUT / "event_display.parquet", index=False)
+    # review list (rules T4, P5): displayable events whose sources disagree on start time or price
+    rv = ed[(ed["time_conflict"] | ed["price_conflict"]) & ed["displayable"]]
+    alt = fd[fd["field"].isin(["start", "price"])].set_index(["event_id", "field"])
+    rows = []
+    for r in rv.itertuples():
+        for f, on in (("start", r.time_conflict), ("price", r.price_conflict)):
+            if on and (r.event_id, f) in alt.index:
+                a = alt.loc[(r.event_id, f)]
+                rows.append({"event_id": r.event_id, "date": r.date, "venue": r.venue_name, "name": r.name,
+                             "field": f, "reason": a["reason"], "sources": a["sources"], "values": a["value"]})
+    REVIEW.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows, columns=["event_id", "date", "venue", "name", "field", "reason", "sources", "values"]) \
+        .sort_values(["field", "date", "venue"]).to_csv(REVIEW / "time_price_conflicts.csv", index=False)
     fm.to_parquet(OUT / "map_fit.parquet", index=False)
     pd.DataFrame(link_choice).to_parquet(WORK / "link_choice.parquet", index=False)
     write_desc_choice(ev, obs, dfeat_df, ck)

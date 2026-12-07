@@ -416,7 +416,7 @@ def resident_advisor(ctx: EvCtx):
 # (first act, first time); one act with several times is one event with several sets; all performers on a line are
 # equal (no headliner).
 NJR_PRICE = r"(?:\s*(\$\d+(?:\.\d\d)?(?:\s*[-–]\s*\$?\d+(?:\.\d\d)?)?\s*\+?|free))?"
-NJR_QUOTED = re.compile(r'^[“"‘\']\s*(.+?)\s*[”"’\']\s*:?\s*(.*)$')
+NJR_QUOTED = re.compile(r'^[“”"‘’\']\s*(.+?)\s*[”“"’\']\s*:?\s*(.*)$')
 
 
 def njr_times(text: str) -> list[str]:
@@ -450,6 +450,9 @@ def njr_items(who: str, times_text: str, price: str | None, date: str):
     elif len(acts) == len(times):
         plan = [(a, [t]) for a, t in zip(acts, times)]
         pairing = "paired_in_order"
+    elif len(times) == 1:
+        plan = [(a, times if i == 0 else []) for i, a in enumerate(acts)]   # the one time is the first act's
+        pairing = "first_act_only"
     else:
         plan = [(a, []) for a in acts]       # can't tell which time belongs to which act: no time (review)
         pairing = "unpaired"
