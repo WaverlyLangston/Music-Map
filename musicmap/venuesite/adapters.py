@@ -442,3 +442,11 @@ def bespoke(ctx: Ctx, cfg: dict) -> list[dict]:
 
 ADAPTERS = {"tw_wp": tw_wp, "jsonld": jsonld, "tribe": tribe, "squarespace": squarespace, "ical": ical, "html": html,
             "bespoke": bespoke}
+
+
+def resolve(name: str):
+    """Built-in adapter, or a platform module in musicmap/venuesite/plat/<name>.py."""
+    if name in ADAPTERS:
+        return ADAPTERS[name], ADAPTER_VERSIONS.get(name, 1)
+    mod = importlib.import_module(f".plat.{name}", __package__)
+    return mod.collect, getattr(mod, "VERSION", 1)

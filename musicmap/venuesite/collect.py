@@ -99,17 +99,23 @@ def run_one(vid: str, offline: bool = False) -> dict:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for s in cfg.get("sources") or []:
         name = s["adapter"]
+        ver = 1
         try:
-            items = AD.ADAPTERS[name](ctx, s)
+            fn, ver = AD.resolve(name)
+            items = fn(ctx, s)
             err = None
         except Exception as e:  # noqa: BLE001
             items, err = [], f"{type(e).__name__}: {e}"
             traceback.print_exc()
         for it in items:
             it.setdefault("url_role", s.get("url_role", "venue_calendar"))
+        if name == "bespoke":
+            ver = s.get("adapter_version", 1)
+        elif "ver" not in dir():
+            ver = 1
         obs, priv = build(items, venue_id=vid, run_id=RUN_ID, fetched_at=now, tier=int(s.get("tier", 1)),
                           adapter=name if name != "bespoke" else f"bespoke:{s['bespoke']}",
-                          adapter_version=AD.ADAPTER_VERSIONS.get(name, s.get("adapter_version", 1)),
+                          adapter_version=ver,
                           config_version=int(cfg.get("config_version", 1)),
                           url_role=s.get("url_role", "venue_calendar"), rooms=cfg.get("rooms"),
                           time_rule=s.get("time_rule", "first"))
