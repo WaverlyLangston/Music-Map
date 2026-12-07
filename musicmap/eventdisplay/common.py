@@ -15,7 +15,7 @@ REVIEW = OUT / "review"      # in-session judgements (committed)
 DOCS = ROOT / "docs/events/3-display"
 
 # Source trust for display values (event data). Selling platforms > curated music listings > aggregators.
-SELLERS = {"dice", "eventbrite", "eventbrite_api", "humanitix", "humanitix_events", "partiful", "resident_advisor"}
+SELLERS = {"dice", "eventbrite", "eventbrite_api", "humanitix", "humanitix_events", "partiful", "resident_advisor", "ticketweb_events"}
 CURATED = {"donyc", "ohmyrockness", "nycjazzrecord", "nycnoise", "songkick", "jambase", "salsavida",
            "classicalvoice", "clubfreetime"}
 AGGREGATORS = {"allevents", "amny_events", "brooklynpaper_events"}

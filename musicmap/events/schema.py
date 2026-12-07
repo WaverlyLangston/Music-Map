@@ -353,6 +353,8 @@ def assign_roles(perfs: list[dict]) -> list[dict]:
                 break
         if role:
             p["role"], p["role_basis"] = role, "stated"
+        elif re.search(r"equal billing", rs, re.I):   # rule E-NJR3: listed as equals, no headliner
+            p["role"], p["role_basis"] = "performer", "stated_equal"
         elif p.get("is_headline") is True:
             p["role"], p["role_basis"] = "headliner", "headline_field"
         elif p.get("is_headline") is False and any(q.get("is_headline") for q in perfs):
@@ -498,6 +500,10 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     if basis in ("none",):
         extras["location_basis"] = "source_scope_only"
     pt = ev.get("price_text")
+    # price text -> numbers at collection (rule P1, docs/rules.md), so later stages never drop a text-only price
+    from .price import fill as _price_fill
+    ev["price_min"], ev["price_max"], ev["free"] = _price_fill(ev.get("price_min"), ev.get("price_max"),
+                                                               ev.get("free"), pt, source)
     erow = {
         "event_obs_id": eid, "source": source, "source_type": source_type, "source_event_id": sid,
         "source_url": cs.norm_url(ev.get("source_url")), "fetch_method": ev.get("fetch_method"),

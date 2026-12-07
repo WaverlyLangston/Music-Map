@@ -411,6 +411,66 @@ def resident_advisor(ctx: EvCtx):
 
 
 # ---------------------------------------------------------------- NYC Jazz Record calendar PDF --
+# One calendar line: ["Event name":] performers (comma-separated); act 2; ...  <venue>  <times> [price]
+# Rules (docs/rules.md E-NJR1..3): acts separated by ';' are separate performances, paired with the times in order
+# (first act, first time); one act with several times is one event with several sets; all performers on a line are
+# equal (no headliner).
+NJR_PRICE = r"(?:\s*(\$\d+(?:\.\d\d)?(?:\s*[-–]\s*\$?\d+(?:\.\d\d)?)?\s*\+?|free))?"
+NJR_QUOTED = re.compile(r'^[“"‘\']\s*(.+?)\s*[”"’\']\s*:?\s*(.*)$')
+
+
+def njr_times(text: str) -> list[str]:
+    """'6, 7:30, 9 pm' -> ['18:00','19:30','21:00']; '11:30 pm, 12:15 am' -> ['23:30','00:15'] (each time takes the
+    next am/pm marker after it)."""
+    out, pending = [], []
+    for m in re.finditer(r"(\d{1,2})(?::(\d\d))?\s*(am|pm)?", text, re.I):
+        pending.append((int(m.group(1)), m.group(2) or "00"))
+        if m.group(3):
+            ap = m.group(3).lower()
+            for h, mm in pending:
+                out.append(f"{h % 12 + (12 if ap == 'pm' else 0):02d}:{mm}")
+            pending = []
+    return out
+
+
+def njr_performers(text: str) -> list[str]:
+    """'A, B and C' / 'A with B, C' -> ['A','B','C'] (all equal)."""
+    t = re.sub(r"\s+with\s+", ", ", text.strip(" ;,"))
+    parts = [x.strip(" ,;") for x in re.split(r",\s+|\s+and\s+(?=[A-Z])", t)]
+    return [x for x in parts if x and len(x) > 1]
+
+
+def njr_items(who: str, times_text: str, price: str | None, date: str):
+    """Calendar line -> [(item, performers)]; item = {act, ev: observation fields}."""
+    acts = [x.strip() for x in re.split(r";\s*", who) if x.strip()]
+    times = njr_times(times_text)
+    if len(acts) == 1:
+        plan = [(acts[0], times)]
+        pairing = "single_act"
+    elif len(acts) == len(times):
+        plan = [(a, [t]) for a, t in zip(acts, times)]
+        pairing = "paired_in_order"
+    else:
+        plan = [(a, []) for a in acts]       # can't tell which time belongs to which act: no time (review)
+        pairing = "unpaired"
+    out = []
+    for i, (act, ts) in enumerate(plan):
+        m = NJR_QUOTED.match(act)
+        title, ptext = (m.group(1), m.group(2) or "") if m else (act, act)
+        names = njr_performers(ptext) if ptext else []
+        start = None
+        if ts:   # a first set after midnight is on the next calendar day (the listing date stays the night)
+            from datetime import date as _d, timedelta
+            day = (_d.fromisoformat(date) + timedelta(days=1)).isoformat() if ts[0] < "06:00" else date
+            start = f"{day}T{ts[0]}:00"
+        ev = {"title": title, "start": start, "price_text": price,
+              "extras": {"times_text": times_text, "set_times": ts, "act_index": i, "acts_on_line": len(acts),
+                         "time_pairing": pairing, "event_name_quoted": bool(m)}}
+        perfs = [{"name": n, "name_basis": "calendar_line", "role_stated": "performer (equal billing)"} for n in names]
+        out.append(({"act": act, "ev": ev}, perfs))
+    return out
+
+
 @source("nycjazzrecord", "editorial", url="https://nycjazzrecord.com/", tier="1",
         method="pdf (monthly print 'Event Calendar' linked from the homepage menu; text parsed line by line)")
 def nycjazzrecord(ctx: EvCtx):
@@ -483,7 +543,7 @@ def nycjazzrecord(ctx: EvCtx):
                 buf = l2.lstrip("•ê●• \t")
             else:
                 buf = (buf + " " + l2).strip()
-            tm = re.search(TIME + r"(?:\s*(\$[\d\-–]+\+?|free))?\s*$", buf, re.I)
+            tm = re.search(TIME + NJR_PRICE + r"\s*$", buf, re.I)
             if not tm:
                 continue
             body = buf[:tm.start()].strip()
@@ -493,7 +553,7 @@ def nycjazzrecord(ctx: EvCtx):
                 who = body[: -len(venue)].strip(" ;,")
                 venue = body[-len(venue):]
             elif lay and len(lay) >= 2:
-                cols = [c for c in lay if not re.fullmatch(TIME + r"(?:\s*(\$[\d\-–]+\+?|free))?", c, re.I)]
+                cols = [c for c in lay if not re.fullmatch(TIME + NJR_PRICE, c, re.I)]
                 vcol = re.sub(TIME + r".*$", "", cols[-1], flags=re.I).strip() if cols else ""
                 if vcol and body.endswith(vcol) and len(cols) >= 2:
                     venue, who = vcol, body[: -len(vcol)].strip(" ;,")
@@ -502,25 +562,10 @@ def nycjazzrecord(ctx: EvCtx):
             else:
                 parts = re.split(r"\s{2,}|\t", body)
                 who, venue = (" ".join(parts[:-1]).strip(), parts[-1].strip()) if len(parts) > 1 else (body, None)
-            times = re.findall(r"\d{1,2}(?::\d\d)?", tm.group(1))
-            ap = re.search(r"(am|pm)", tm.group(1), re.I).group(1).lower()
-            h0 = times[0]
-            hh, mm = (h0.split(":") + ["00"])[:2]
-            hh = int(hh) % 12 + (12 if ap == "pm" else 0)
             price = tm.group(2) if tm.lastindex and tm.lastindex >= 2 else None
-            names = [x.strip() for x in re.split(r";\s+", who) if x.strip()]
-            for i, nm in enumerate(names):  # "A; B" = separate sets at the same venue
-                mlead = re.match(r"^(.*?)\s+with\s+(.*)$", nm)
-                lead, sidemen = (mlead.group(1), mlead.group(2)) if mlead else (nm, None)
-                ev = {"source_event_id": f"{cur_date}|{venue}|{nm}"[:200], "source_url": cal, "fetch_method": "pdf",
-                      "title": nm, "date": cur_date, "start": f"{cur_date}T{hh:02d}:{mm}:00" if i == 0 else None,
-                      "price_text": price, "category": "jazz calendar listing",
-                      "extras": {"times_text": tm.group(1), "set_index": i, "same_line_sets": len(names),
-                                 "sidemen_text": sidemen}}
-                perfs = [{"name": lead, "name_basis": "calendar_line", "role_stated": "headliner"}]
-                if sidemen:
-                    perfs += [{"name": x.strip(), "name_basis": "calendar_with_list", "role_stated": "support"}
-                              for x in re.split(r",\s+|\s+and\s+", sidemen) if x.strip()]
+            for i, (item, perfs) in enumerate(njr_items(who, tm.group(1), price, cur_date)):
+                ev = {"source_event_id": f"{cur_date}|{venue}|{item['act']}"[:200], "source_url": cal,
+                      "fetch_method": "pdf", "category": "jazz calendar listing", "date": cur_date, **item["ev"]}
                 ctx.add(ev, perfs, {"name": venue, "city": "New York"})
             buf = ""
     ctx.stats["pdf_pages"] = len(pages)
@@ -906,6 +951,7 @@ PLATFORM_PAGES = {
     "posh": r"posh\.vip/e/",
     "partiful": r"partiful\.com/e/",
     "venuepilot": r"tickets\.venuepilot\.com/e/",
+    "ticketweb_events": r"ticketweb\.com/event/",   # its search/listing pages block us (HTTP 530); event pages open
 }
 
 

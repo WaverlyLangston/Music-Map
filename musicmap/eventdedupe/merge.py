@@ -18,17 +18,17 @@ from .perfkeys import UF
 from .prep import OUT, ROOT, WORK, jl
 
 SELLER_SOURCES = {"eb": {"eventbrite", "eventbrite_api"}, "dice": {"dice"}, "ra": {"resident_advisor"},
-                  "hx": {"humanitix", "humanitix_events"}, "pf": {"partiful"}}
+                  "hx": {"humanitix", "humanitix_events"}, "pf": {"partiful"}, "tw": {"ticketweb_events"}}
 # fallback order for date/time when no seller page is in the cluster (replaced by measured reliability below)
-DATE_RANK = ["dice", "eventbrite_api", "eventbrite", "resident_advisor", "ohmyrockness", "songkick", "donyc", "jambase",
+DATE_RANK = ["dice", "ticketweb_events", "eventbrite_api", "eventbrite", "resident_advisor", "ohmyrockness", "songkick", "donyc", "jambase",
              "nycnoise", "salsavida", "nycjazzrecord", "brooklynpaper_events", "amny_events", "humanitix_events",
              "humanitix", "partiful", "clubfreetime", "classicalvoice", "allevents"]
-TITLE_RANK = ["ohmyrockness", "dice", "resident_advisor", "donyc", "eventbrite_api", "eventbrite", "songkick", "jambase",
+TITLE_RANK = ["ohmyrockness", "dice", "ticketweb_events", "resident_advisor", "donyc", "eventbrite_api", "eventbrite", "songkick", "jambase",
               "nycnoise", "nycjazzrecord", "salsavida", "humanitix_events", "brooklynpaper_events", "amny_events",
               "partiful", "humanitix", "clubfreetime", "classicalvoice", "allevents"]
 PERF_RANK = ["songkick", "resident_advisor", "dice", "donyc", "ohmyrockness", "jambase", "eventbrite", "nycnoise",
              "nycjazzrecord", "eventbrite_api", "brooklynpaper_events"]
-VENUE_RANK = ["dice", "resident_advisor", "ohmyrockness", "donyc", "songkick", "eventbrite_api", "eventbrite", "jambase",
+VENUE_RANK = ["dice", "ticketweb_events", "resident_advisor", "ohmyrockness", "donyc", "songkick", "eventbrite_api", "eventbrite", "jambase",
               "nycnoise", "nycjazzrecord", "brooklynpaper_events", "amny_events", "salsavida", "humanitix_events",
               "humanitix", "partiful", "allevents", "clubfreetime", "classicalvoice"]
 BILL: dict = {}
