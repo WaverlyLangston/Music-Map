@@ -17,7 +17,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      OSM_URL: https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf
+      # New York State extract: Geofabrik first, then the openstreetmap.fr mirror of the same extract
+      OSM_URLS: >-
+        https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf
+        https://download.openstreetmap.fr/extracts/north-america/us/new_york-latest.osm.pbf
       WATER_URL: https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip
       UA: "musicmap-app-assets/1.0 (+https://github.com/WaverlyLangston/Music-Map)"
     steps:
@@ -32,7 +35,15 @@ jobs:
       - name: Download OpenStreetMap
         run: |
           mkdir -p "$RUNNER_TEMP/src"
-          curl -sSfL -A "$UA" --retry 6 --retry-delay 60 --retry-all-errors -o "$RUNNER_TEMP/src/ny.osm.pbf" "$OSM_URL"
+          ok=""
+          for u in $OSM_URLS; do
+            for ipv in -4 -6; do
+              if curl -sSfL $ipv -A "$UA" --retry 3 --retry-delay 30 --retry-all-errors --connect-timeout 20 \
+                   -o "$RUNNER_TEMP/src/ny.osm.pbf" "$u"; then ok="$u"; break 2; fi
+            done
+          done
+          [ -n "$ok" ] || { echo "no OSM source reachable"; exit 1; }
+          echo "OSM_URL=$ok" >> "$GITHUB_ENV"; echo "OSM from $ok"
           curl -sSfL -A "$UA" --retry 6 --retry-delay 60 --retry-all-errors -o "$RUNNER_TEMP/src/water.zip" "$WATER_URL"
           ls -la "$RUNNER_TEMP/src"
       - name: Build
