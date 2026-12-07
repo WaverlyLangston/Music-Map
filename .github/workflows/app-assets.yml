@@ -1,0 +1,62 @@
+name: app-assets
+# Heavy map assets for the web app (vector tiles, walking graph, subway data) from OpenStreetMap.
+# Output: force-pushed as one commit to the orphan branch `app-assets` (layout: tiles/ graph/ transit/ MANIFEST.json).
+# Trigger: Actions tab -> Run workflow, or push a change to triggers/app-assets.txt. Docs: docs/app/data-pipeline.md
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["triggers/app-assets.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: app-assets
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OSM_URL: https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf
+      WATER_URL: https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip
+      UA: "musicmap-app-assets/1.0 (+https://github.com/WaverlyLangston/Music-Map)"
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq osmium-tool tippecanoe gdal-bin unzip >/dev/null
+          pip install --quiet osmium
+          tippecanoe --version; osmium --version | head -1; ogr2ogr --version
+      - name: Download OpenStreetMap
+        run: |
+          mkdir -p "$RUNNER_TEMP/src"
+          curl -sSfL -A "$UA" --retry 4 --retry-delay 30 -o "$RUNNER_TEMP/src/ny.osm.pbf" "$OSM_URL"
+          curl -sSfL -A "$UA" --retry 4 --retry-delay 30 -o "$RUNNER_TEMP/src/water.zip" "$WATER_URL"
+          ls -la "$RUNNER_TEMP/src"
+      - name: Build
+        env:
+          WORK: ${{ runner.temp }}/work
+        run: |
+          mkdir -p "$WORK"
+          bash scripts/build_app_assets.sh "$RUNNER_TEMP/src/ny.osm.pbf" "$RUNNER_TEMP/src/water.zip" "$RUNNER_TEMP/out"
+      - name: Keep the filtered extracts for debugging
+        uses: actions/upload-artifact@v4
+        with:
+          name: osm-filtered
+          retention-days: 3
+          path: |
+            ${{ runner.temp }}/work/subway.osm.pbf
+            ${{ runner.temp }}/work/highways.osm.pbf
+      - name: Push to the app-assets branch
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          big=$(find "$OUT" -type f -size +95M)
+          if [ -n "$big" ]; then echo "file too big for GitHub: $big"; exit 1; fi
+          cd "$OUT"
+          git init -q -b app-assets
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "app assets from $(python3 -c 'import json;print(json.load(open("MANIFEST.json"))["osm_timestamp"])') (run ${{ github.run_id }}, ${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" app-assets:app-assets
