@@ -32,8 +32,8 @@ jobs:
       - name: Download OpenStreetMap
         run: |
           mkdir -p "$RUNNER_TEMP/src"
-          curl -sSfL -A "$UA" --retry 4 --retry-delay 30 -o "$RUNNER_TEMP/src/ny.osm.pbf" "$OSM_URL"
-          curl -sSfL -A "$UA" --retry 4 --retry-delay 30 -o "$RUNNER_TEMP/src/water.zip" "$WATER_URL"
+          curl -sSfL -A "$UA" --retry 6 --retry-delay 60 --retry-all-errors -o "$RUNNER_TEMP/src/ny.osm.pbf" "$OSM_URL"
+          curl -sSfL -A "$UA" --retry 6 --retry-delay 60 --retry-all-errors -o "$RUNNER_TEMP/src/water.zip" "$WATER_URL"
           ls -la "$RUNNER_TEMP/src"
       - name: Build
         env:
