@@ -1,0 +1,2017 @@
+{
+ "venue_id": "v_e29c290a6778",
+ "venue_name": "Drom",
+ "probed_at": "2026-12-07T21:08:41+00:00",
+ "pages": [
+  {
+   "url": "https://dromnyc.com/events/",
+   "final_url": "https://dromnyc.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 105974,
+   "blocked": null,
+   "title": "Events - Dromnyc.com",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "eventbrite",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "dromnyc.com",
+    "files.cymbal.co",
+    "inkindscript.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 133,
+    "eventish": 35,
+    "eventish_sample": [
+     "https://dromnyc.com/event/anatolian-folk-ensemble/",
+     "https://dromnyc.com/event/apap-showcase-afro-andean-funk-2/",
+     "https://dromnyc.com/event/blinding-lights-the-weeknd-dance-party-nyc/",
+     "https://dromnyc.com/event/brazil-music-club-presented-by-nyc-winter-jazz-fest/",
+     "https://dromnyc.com/event/brendan-james-w-jordan-frye/",
+     "https://dromnyc.com/event/club-crank-charli-vs-slayyyter-nite/",
+     "https://dromnyc.com/event/consider-the-source-2/",
+     "https://dromnyc.com/event/dj-proleter-nyc-debut/",
+     "https://dromnyc.com/event/erika-matsuo-birthday-concert/",
+     "https://dromnyc.com/event/fanoos-ensemble-apap-showcase/",
+     "https://dromnyc.com/event/fantcha-cesaria-evora-15-year-anniversary/",
+     "https://dromnyc.com/event/flamenco-jazz-jam-6/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 7662,
+   "dec_dates_in_text": 18,
+   "seconds": 0.45,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TC92XRQ"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://dromnyc.com/wp-json/wc/store/v1/cart",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/select-shipping-rate",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/update-customer"
+   ],
+   "skeleton": [
+    {
+     "ul[class=navbar-nav me-auto mb-2 mb-md-0 id=menu-main-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i]": [
+        {
+         "a[class=nav-link active href=/events/]": [
+          "'Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/calendar/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/menu/]": [
+          "'Menu'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-has-]": [
+        {
+         "a[class=nav-link dropdown-toggle href=#]": [
+          "'About'"
+         ]
+        },
+        {
+         "ul[class=dropdown-menu depth_0]": [
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/about/]": [
+              "'DromNYC'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/venue-specs/]": [
+              "'Venue Specs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/faq/]": [
+              "'FAQ'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/gallery/]": [
+              "'Gallery'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/event/membership/]": [
+          "'MEMBERSHIP'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/world-cup-music-fest/]": [
+          "'WORLD CUP MUSIC FEST'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/drom-music/]": [
+          "'Drom Music'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/contact/]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/donate/]": [
+          "'Donate'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=featured-box]": [
+      {
+       "a[href=https://dromnyc.com/event/max-pollak-group-holiday-show/]": [
+        "img[class=attachment-post-thumbnail size-post-thumbnail wp-post-image]"
+       ]
+      },
+      {
+       "p[class=event-date mt-3]": [
+        "'Wed, Dec 9  - Doors: 6:30 PM'"
+       ]
+      },
+      {
+       "h5[class=featured-title]": [
+        {
+         "a[href=https://dromnyc.com/event/max-pollak-group-holiday-show/]": [
+          "'CANCELED \u2013 Max Pollak Group Holiday Show'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=event-text mt-3]": [
+        "'Celebrate the holidays with Max Pollak's'"
+       ]
+      },
+      {
+       "div[class=text-center]": [
+        {
+         "a[class=btn btn-primary href=https://dromnyc.com/event/max-pollak-group-holiday-show/]": [
+          "'Buy Tickets'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://dromnyc.com",
+   "final_url": "https://dromnyc.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 70092,
+   "blocked": null,
+   "title": "Drom NYC - Your Journey Through a World of Music",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "dromnyc.com",
+    "files.cymbal.co",
+    "inkindscript.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 50,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://dromnyc.com/event/consider-the-source-2/",
+     "https://dromnyc.com/event/gowanus-music-club-2/",
+     "https://dromnyc.com/event/max-pollak-group-holiday-show/",
+     "https://dromnyc.com/event/membership/",
+     "https://dromnyc.com/event/nuci-nebieridze-georgian-jazz-project/",
+     "https://dromnyc.com/event/secret-planet/",
+     "https://dromnyc.com/event/sertab-erener/",
+     "https://dromnyc.com/event/the-black-parade-emo-pop-punk-nite-manhattan-edition/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3217,
+   "dec_dates_in_text": 3,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TC92XRQ"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://dromnyc.com/wp-json/wc/store/v1/cart",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/select-shipping-rate",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/update-customer"
+   ],
+   "skeleton": [
+    {
+     "ul[class=navbar-nav me-auto mb-2 mb-md-0 id=menu-main-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/events/]": [
+          "'Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/calendar/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/menu/]": [
+          "'Menu'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-has-]": [
+        {
+         "a[class=nav-link dropdown-toggle href=#]": [
+          "'About'"
+         ]
+        },
+        {
+         "ul[class=dropdown-menu depth_0]": [
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/about/]": [
+              "'DromNYC'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/venue-specs/]": [
+              "'Venue Specs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/faq/]": [
+              "'FAQ'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/gallery/]": [
+              "'Gallery'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/event/membership/]": [
+          "'MEMBERSHIP'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/world-cup-music-fest/]": [
+          "'WORLD CUP MUSIC FEST'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/drom-music/]": [
+          "'Drom Music'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/contact/]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/donate/]": [
+          "'Donate'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=p-2 flex-grow-4 order-2]": [
+      {
+       "p[class=event-date]": [
+        "'Wednesday, Doors: 6:30 PM'"
+       ]
+      },
+      {
+       "h3[class=event-title m-0]": [
+        {
+         "a[href=https://dromnyc.com/event/max-pollak-group-holiday-show/]": [
+          "'CANCELED \u2013 Max Pollak Group Holiday Show'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=event-text mt-3]": [
+        "'Celebrate the holidays with Max Pollak's'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://dice.fm/event/6ac95a5e27ad220001b4357f",
+   "final_url": "https://dice.fm/event/6ac95a5e27ad220001b4357f",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 342543,
+   "blocked": null,
+   "title": "Consider The Source Tickets | Dec 12 | DROM, New York | DICE",
+   "jsonld_types": {
+    "MusicEvent": 1,
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "url": "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-dr",
+    "name": "Consider The Source",
+    "startDate": "2026-12-12T19:00:00-05:00",
+    "endDate": "2026-12-12T23:00:00-05:00",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "DROM",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "85 Avenue A, New York, NY 10009, USA",
+      "addressLocality": "New York",
+      "addressCountry": "US"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.72525,
+      "longitude": -73.9844492
+     },
+     "url": "https://dice.fm/venue/drom-megw"
+    },
+    "image": [
+     3,
+     "https://dice-media.imgix.net/attachments/2026-10-09/77ca1d41"
+    ],
+    "description": "Consider the Source brings their signature sci-fi fusion to ",
+    "offers": {
+     "@type": "AggregateOffer",
+     "priceCurrency": "USD",
+     "lowPrice": "23.49",
+     "highPrice": "23.49"
+    },
+    "doorTime": "2026-12-12T19:00:00-05:00",
+    "performer": [
+     0
+    ],
+    "organizer": {
+     "@type": "Organization",
+     "name": "DROM"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Consider The Source",
+     "startDate": "2026-12-12T19:00:00-05:00",
+     "doorTime": "2026-12-12T19:00:00-05:00",
+     "venue": "DROM",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "doorTime",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/event/[permName]",
+    "pageProps_keys": [
+     "headerProps",
+     "loaded",
+     "statusCode",
+     "_nextI18Next",
+     "initialState"
+    ],
+    "buildId": "re-mSqymcdiefSipMWNV2",
+    "eventish_dicts": 0,
+    "shape": {
+     "headerProps": {
+      "theme": "dark",
+      "disableAutoHide": true
+     },
+     "loaded": true,
+     "statusCode": 200,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     },
+     "initialState": "{\"auth\":{\"isValidating\":true,\"isRestored\":false,\"isNewUser\":"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 44,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets",
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=ca",
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=de",
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=en-US",
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=es",
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=fr",
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=it",
+     "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=pt"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1769,
+   "dec_dates_in_text": 3,
+   "seconds": 0.44,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/download_the_app?lng=en-US",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=ca",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=de",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=en-US",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=es",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=fr",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=it",
+    "https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-york-tickets?lng=pt"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=Dropdown__SMenuItems-sc-25cfaa93-3 gXMydp id=headlessui-menu-items-_R_8rbm_]": [
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_6orbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'English'"
+       ]
+      },
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_aorbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'English (United States)'"
+       ]
+      },
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_eorbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'Fran\u00e7ais'"
+       ]
+      },
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_iorbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'Espa\u00f1ol'"
+       ]
+      },
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_morbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'Catal\u00e0'"
+       ]
+      },
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_qorbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'Italiano'"
+       ]
+      },
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_uorbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'Portugu\u00eas'"
+       ]
+      },
+      {
+       "a[class=Dropdown__SMenuItemLink-sc-25cfaa93-5 kUFsNE id=headlessui-menu-item-_R_12orbm_ href=https://dice.fm/event/xe85qm-consider-the-source-12th-dec-drom-new-yor]": [
+        "'Deutsch'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-12T19:00:00-05:00"
+   ],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://dromnyc.com/calendar/",
+   "final_url": "https://dromnyc.com/calendar/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1087653,
+   "blocked": null,
+   "title": "Calendar - Dromnyc.com",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "dromnyc.com",
+    "files.cymbal.co",
+    "inkindscript.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 31,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://dromnyc.com/event/membership/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 569,
+   "dec_dates_in_text": 0,
+   "seconds": 1.43,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TC92XRQ"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://dromnyc.com/wp-json/wc/store/v1/cart",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/select-shipping-rate",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/update-customer"
+   ],
+   "skeleton": [
+    {
+     "ul[class=navbar-nav me-auto mb-2 mb-md-0 id=menu-main-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/events/]": [
+          "'Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page current-menu-]": [
+        {
+         "a[class=nav-link active href=https://dromnyc.com/calendar/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/menu/]": [
+          "'Menu'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-has-]": [
+        {
+         "a[class=nav-link dropdown-toggle href=#]": [
+          "'About'"
+         ]
+        },
+        {
+         "ul[class=dropdown-menu depth_0]": [
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/about/]": [
+              "'DromNYC'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/venue-specs/]": [
+              "'Venue Specs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/faq/]": [
+              "'FAQ'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/gallery/]": [
+              "'Gallery'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/event/membership/]": [
+          "'MEMBERSHIP'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/world-cup-music-fest/]": [
+          "'WORLD CUP MUSIC FEST'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/drom-music/]": [
+          "'Drom Music'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/contact/]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/donate/]": [
+          "'Donate'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Calendar')"
+  },
+  {
+   "url": "https://dromnyc.com/event/membership/",
+   "final_url": "https://dromnyc.com/event/membership/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 74046,
+   "blocked": null,
+   "title": "DROM Membership Options - Dromnyc.com",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 2,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 2,
+    "Product": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "dromnyc.com",
+    "files.cymbal.co",
+    "inkindscript.com",
+    "js.stripe.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 37,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://dromnyc.com/event/membership/",
+     "https://dromnyc.com/event/membership/#tab-description",
+     "https://dromnyc.com/event/membership/#theme-main"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2347,
+   "dec_dates_in_text": 0,
+   "seconds": 1.61,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TC92XRQ"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://dromnyc.com/wp-json/wc/store/v1/cart",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/select-shipping-rate",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/update-customer"
+   ],
+   "skeleton": [
+    {
+     "ul[class=navbar-nav me-auto mb-2 mb-md-0 id=menu-main-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/events/]": [
+          "'Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/calendar/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/menu/]": [
+          "'Menu'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-has-]": [
+        {
+         "a[class=nav-link dropdown-toggle href=#]": [
+          "'About'"
+         ]
+        },
+        {
+         "ul[class=dropdown-menu depth_0]": [
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/about/]": [
+              "'DromNYC'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/venue-specs/]": [
+              "'Venue Specs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/faq/]": [
+              "'FAQ'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/gallery/]": [
+              "'Gallery'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i]": [
+        {
+         "a[class=nav-link active href=/event/membership/]": [
+          "'MEMBERSHIP'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/world-cup-music-fest/]": [
+          "'WORLD CUP MUSIC FEST'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/drom-music/]": [
+          "'Drom Music'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/contact/]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/donate/]": [
+          "'Donate'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('MEMBERSHIP')"
+  },
+  {
+   "url": "https://dromnyc.com/about/drom-music/",
+   "final_url": "https://dromnyc.com/about/drom-music/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 66349,
+   "blocked": null,
+   "title": "Drom Music - Dromnyc.com",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "dromnyc.com",
+    "files.cymbal.co",
+    "inkindscript.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://dromnyc.com/event/membership/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3656,
+   "dec_dates_in_text": 0,
+   "seconds": 1.95,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TC92XRQ"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://dromnyc.com/wp-json/wc/store/v1/cart",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/select-shipping-rate",
+    "https://dromnyc.com/wp-json/wc/store/v1/cart/update-customer"
+   ],
+   "skeleton": [
+    {
+     "ul[class=navbar-nav me-auto mb-2 mb-md-0 id=menu-main-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/events/]": [
+          "'Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/calendar/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/menu/]": [
+          "'Menu'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-has-]": [
+        {
+         "a[class=nav-link dropdown-toggle href=#]": [
+          "'About'"
+         ]
+        },
+        {
+         "ul[class=dropdown-menu depth_0]": [
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page current-page-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/about/]": [
+              "'DromNYC'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/venue-specs/]": [
+              "'Venue Specs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/faq/]": [
+              "'FAQ'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+            {
+             "a[class=dropdown-item href=https://dromnyc.com/gallery/]": [
+              "'Gallery'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom nav-item nav-i]": [
+        {
+         "a[class=nav-link href=/event/membership/]": [
+          "'MEMBERSHIP'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/world-cup-music-fest/]": [
+          "'WORLD CUP MUSIC FEST'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page current-menu-]": [
+        {
+         "a[class=nav-link active href=https://dromnyc.com/about/drom-music/]": [
+          "'Drom Music'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/contact/]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page nav-item nav-]": [
+        {
+         "a[class=nav-link href=https://dromnyc.com/about/donate/]": [
+          "'Donate'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Drom Music')"
+  },
+  {
+   "url": "https://dice.fm/browse?lng=en-US",
+   "final_url": "https://dice.fm/browse?lng=en-US",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 339967,
+   "blocked": null,
+   "title": "Popular Events in Durham | DICE",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/browse/[...slug]",
+    "pageProps_keys": [
+     "currency",
+     "city",
+     "events",
+     "primaryFilters",
+     "secondaryFilters",
+     "primaryFilterSlug",
+     "secondaryFilterSlug",
+     "nextCursor",
+     "_nextI18Next",
+     "initialState"
+    ],
+    "buildId": "re-mSqymcdiefSipMWNV2",
+    "eventish_dicts": 1,
+    "shape": {
+     "currency": "USD",
+     "city": {
+      "code": "durham",
+      "id": "69dfd95419ee4e6912ef71b9",
+      "name": "Durham",
+      "location": {
+       "lat": 36.0017056,
+       "lng": -78.883559,
+       "place": "America/Los_Angeles"
+      },
+      "country_code": "US",
+      "perm_name": "durham",
+      "state_code": null,
+      "country_id": "US",
+      "country_name": "United States of America",
+      "country_perm_name": "united-states-of-america",
+      "viewport": {
+       "northeast": {
+        "lat": null,
+        "lng": null
+       },
+       "southwest": {
+        "lat": null,
+        "lng": null
+       }
+      }
+     },
+     "events": [
+      1,
+      {
+       "id": "6a961722f63e3a0001866d3c",
+       "name": "James Tonic: The Safety Tour",
+       "status": "on-sale",
+       "images": {
+        "square": "https://dice-media.imgix.net/attachments/2026-06-29/58b030ad"
+       },
+       "dates": {
+        "timezone": "America/New_York",
+        "announcement_date": "2026-06-22T00:00:00-04:00",
+        "sale_end_date": "2027-01-17T19:00:00-05:00",
+        "sale_start_date": "2026-06-22T00:00:00-04:00",
+        "event_start_date": "2027-01-17T18:00:00-05:00",
+        "event_end_date": "2027-01-17T21:00:00-05:00",
+        "pre_sale_start_date": null,
+        "is_multi_days_event": false
+       },
+       "venues": [
+        1,
+        {
+         "id": "19619",
+         "name": "Rialto Theater",
+         "address": "1620 Glenwood Avenue, Raleigh, North Carolina 27608, United ",
+         "city": {
+          "id": "str",
+          "name": "str",
+          "location": "dict",
+          "country_code": "str",
+          "country_id": "str",
+          "country_name": "str"
+         },
+         "space_name": null
+        }
+       ],
+       "price": {
+        "currency": "USD",
+        "amount": null,
+        "amount_from": 6075
+       },
+       "impression_id": "147e6677eaf6da96:0",
+       "reasoning": null,
+       "acquisition_type": "purchase",
+       "event_tag": null
+      }
+     ],
+     "primaryFilters": [
+      1,
+      {
+       "id": "music:gig",
+       "name": "Gigs",
+       "activateLink": "/browse/durham-69dfd95419ee4e6912ef71b9/music/gig",
+       "clearLink": "/browse/durham-69dfd95419ee4e6912ef71b9",
+       "active": false
+      }
+     ],
+     "secondaryFilters": null,
+     "primaryFilterSlug": null,
+     "secondaryFilterSlug": null,
+     "nextCursor": null,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     },
+     "initialState": "{\"auth\":{\"isValidating\":true,\"isRestored\":false,\"isNewUser\":"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://dice.fm/event/6a961722f63e3a0001866d3c?lng=en-US"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 702,
+   "dec_dates_in_text": 0,
+   "seconds": 0.22,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9/music/gig?lng=en-US",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9?lng=ca",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9?lng=de",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9?lng=en-US",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9?lng=es",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9?lng=fr",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9?lng=it",
+    "https://dice.fm/browse/durham-69dfd95419ee4e6912ef71b9?lng=pt",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6a961722f63e3a0001866d3c?lng=en-US]": [
+      {
+       "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+        "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+       ]
+      },
+      {
+       "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+        {
+         "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+          "'James Tonic: The Safety Tour'"
+         ]
+        },
+        {
+         "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+          "'Sun, Jan 17, 2027'"
+         ]
+        },
+        {
+         "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+          "'Rialto Theater'"
+         ]
+        },
+        {
+         "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+          "'From $60.75'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Browse events')"
+  }
+ ]
+}

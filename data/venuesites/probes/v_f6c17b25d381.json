@@ -1,0 +1,1109 @@
+{
+ "venue_id": "v_f6c17b25d381",
+ "venue_name": "The Jazz Gallery",
+ "probed_at": "2026-12-07T21:08:41+00:00",
+ "pages": [
+  {
+   "url": "https://jazzgallery.org/calendar",
+   "final_url": "https://jazzgallery.org/calendar",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 396577,
+   "blocked": null,
+   "title": "What's On At TJG \u2014 The Jazz Gallery",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "pagead2.googlesyndication.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 637,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://jazzgallery.org/calendar/hannah-marks-dec-9-10-2026?format=ical",
+     "https://jazzgallery.org/calendar/sabeth-perez-dec-11-2026?format=ical",
+     "https://jazzgallery.org/calendar/lawrence-fields-dec-12-2026?format=ical",
+     "https://jazzgallery.org/calendar/tyshaw-sorey-dec-16-19-2026?format=ical",
+     "https://jazzgallery.org/calendar/jcs-dec-21-2026?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 21738,
+   "dec_dates_in_text": 26,
+   "seconds": 0.38,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36369",
+    "https://ci.ovationtix.com/36369/store/giftCard"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/hannah-marks-dec-9-10-2026]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "a[class=eventlist-column-date href=/calendar/hannah-marks-dec-9-10-2026]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'9'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-enddate]": [
+              "'to Dec 10'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "div[class=eventlist-cats]": [
+          {
+           "a[href=?category=Livestream]": [
+            "'Livestream'"
+           ]
+          },
+          "','",
+          {
+           "a[href=?category=Live+Show]": [
+            "'Live Show'"
+           ]
+          },
+          "','",
+          {
+           "a[href=?category=FREE+for+members]": [
+            "'FREE for members'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/hannah-marks-dec-9-10-2026]": [
+            "'TJG Residency Commission '26 presents Ha'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-09]": [
+              "'Wed, Dec 9, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-12hr datetime=2026-12-09]": [
+                "'7:00\u202fPM'"
+               ]
+              },
+              {
+               "time[class=event-time-24hr datetime=2026-12-09]": [
+                "'19:00'"
+               ]
+              }
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-date datetime=2026-12-10]": [
+              "'Thu, Dec 10, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-12hr datetime=2026-12-10]": [
+                "'10:00\u202fPM'"
+               ]
+              },
+              {
+               "time[class=event-time-24hr datetime=2026-12-10]": [
+                "'22:00'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+            "'The Jazz Gallery'",
+            {
+             "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=www.jazzgallery.org  ]": [
+              "'(map)'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=TJG%20Reside]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/hannah-marks-dec-9-10-2026?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'Hannah Marks'",
+            {
+             "em": [
+              "'-double bass'"
+             ]
+            },
+            "'\ufeff'",
+            "br",
+            "'\ufeffMatt Mitchell'",
+            {
+             "em": [
+              "'-piano'"
+             ]
+            },
+            "br",
+            "'Gregg Belisle-Chi'",
+            {
+             "em": [
+              "'-guitar'"
+             ]
+            },
+            "br",
+            "'Tom Rainey'",
+            {
+             "em": [
+              "'-drums'"
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "strong": [
+              "'Sets at 7pm + 9pm ET'"
+             ]
+            },
+            "br",
+            {
+             "a[href=/calendar/hannah-marks-dec-11-12-2026]": [
+              {
+               "strong": [
+                {
+                 "em": [
+                  "'TICKETS & MORE INFO'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-button-element--primary href=/calendar/hannah-marks-dec-9-10-2026]": [
+          "'View Event \u2192'"
+         ]
+        },
+        {
+         "div[class=eventlist-actions]": [
+          {
+           "span[class=sqs-simple-like]": [
+            "span[class=like-icon]",
+            "span[class=like-count]"
+           ]
+          },
+          "span[class=squarespace-social-buttons inline-style]"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "div[class=eventlist-cats]": [
+        {
+         "a[href=?category=Livestream]": [
+          "'Livestream'"
+         ]
+        },
+        "','",
+        {
+         "a[href=?category=Live+Show]": [
+          "'Live Show'"
+         ]
+        },
+        "','",
+        {
+         "a[href=?category=FREE+for+members]": [
+          "'FREE for members'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/hannah-marks-dec-9-10-2026]": [
+          "'TJG Residency Commission '26 presents Ha'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-09]": [
+            "'Wed, Dec 9, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-12-09]": [
+              "'7:00\u202fPM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-12-09]": [
+              "'19:00'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-date datetime=2026-12-10]": [
+            "'Thu, Dec 10, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-12-10]": [
+              "'10:00\u202fPM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-12-10]": [
+              "'22:00'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+          "'The Jazz Gallery'",
+          {
+           "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=www.jazzgallery.org  ]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=TJG%20Reside]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/hannah-marks-dec-9-10-2026?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'Hannah Marks'",
+          {
+           "em": [
+            "'-double bass'"
+           ]
+          },
+          "'\ufeff'",
+          "br",
+          "'\ufeffMatt Mitchell'",
+          {
+           "em": [
+            "'-piano'"
+           ]
+          },
+          "br",
+          "'Gregg Belisle-Chi'",
+          {
+           "em": [
+            "'-guitar'"
+           ]
+          },
+          "br",
+          "'Tom Rainey'",
+          {
+           "em": [
+            "'-drums'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          {
+           "strong": [
+            "'Sets at 7pm + 9pm ET'"
+           ]
+          },
+          "br",
+          {
+           "a[href=/calendar/hannah-marks-dec-11-12-2026]": [
+            {
+             "strong": [
+              {
+               "em": [
+                "'TICKETS & MORE INFO'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-button-element--primary href=/calendar/hannah-marks-dec-9-10-2026]": [
+        "'View Event \u2192'"
+       ]
+      },
+      {
+       "div[class=eventlist-actions]": [
+        {
+         "span[class=sqs-simple-like]": [
+          "span[class=like-icon]",
+          "span[class=like-count]"
+         ]
+        },
+        "span[class=squarespace-social-buttons inline-style]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://jazzgallery.org",
+   "final_url": "https://jazzgallery.org",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 181246,
+   "blocked": null,
+   "title": "The Jazz Gallery",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "pagead2.googlesyndication.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 123,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5680,
+   "dec_dates_in_text": 0,
+   "seconds": 1.58,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [
+    "https://widget.qobuz.com/playlist/52953866?zone=US-en"
+   ],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36369",
+    "https://ci.ovationtix.com/36369/store/donations/42882",
+    "https://ci.ovationtix.com/36369/store/giftCard"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://jazzgallery.org/faq",
+   "final_url": "https://jazzgallery.org/faq",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 147956,
+   "blocked": null,
+   "title": "FAQs \u2014 The Jazz Gallery",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "pagead2.googlesyndication.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 117,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5232,
+   "dec_dates_in_text": 0,
+   "seconds": 1.84,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36369",
+    "https://ci.ovationtix.com/36369/store/giftCard"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('GROUP TICKET SALES')"
+  },
+  {
+   "url": "https://jazzgallery.org/events",
+   "final_url": "https://jazzgallery.org/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 274607,
+   "blocked": null,
+   "title": "NoMad Jazz Festival \u2014 The Jazz Gallery",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "pagead2.googlesyndication.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 185,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3206,
+   "dec_dates_in_text": 0,
+   "seconds": 2.33,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36369",
+    "https://ci.ovationtix.com/36369/store/giftCard"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "https://jazzgallery.org/calendar?category=Livestream",
+   "final_url": "https://jazzgallery.org/calendar?category=Livestream",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 395544,
+   "blocked": null,
+   "title": "What's On At TJG \u2014 The Jazz Gallery",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "pagead2.googlesyndication.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 645,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://jazzgallery.org/calendar/hannah-marks-dec-9-10-2026?format=ical",
+     "https://jazzgallery.org/calendar/sabeth-perez-dec-11-2026?format=ical",
+     "https://jazzgallery.org/calendar/lawrence-fields-dec-12-2026?format=ical",
+     "https://jazzgallery.org/calendar/tyshaw-sorey-dec-16-19-2026?format=ical",
+     "https://jazzgallery.org/calendar/jcs-dec-21-2026?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 21476,
+   "dec_dates_in_text": 26,
+   "seconds": 1.63,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36369",
+    "https://ci.ovationtix.com/36369/store/giftCard"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/hannah-marks-dec-9-10-2026]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "a[class=eventlist-column-date href=/calendar/hannah-marks-dec-9-10-2026]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'9'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-enddate]": [
+              "'to Dec 10'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "div[class=eventlist-cats]": [
+          {
+           "a[href=?category=Livestream]": [
+            "'Livestream'"
+           ]
+          },
+          "','",
+          {
+           "a[href=?category=Live+Show]": [
+            "'Live Show'"
+           ]
+          },
+          "','",
+          {
+           "a[href=?category=FREE+for+members]": [
+            "'FREE for members'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/hannah-marks-dec-9-10-2026]": [
+            "'TJG Residency Commission '26 presents Ha'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-09]": [
+              "'Wed, Dec 9, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-12hr datetime=2026-12-09]": [
+                "'7:00\u202fPM'"
+               ]
+              },
+              {
+               "time[class=event-time-24hr datetime=2026-12-09]": [
+                "'19:00'"
+               ]
+              }
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-date datetime=2026-12-10]": [
+              "'Thu, Dec 10, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-12hr datetime=2026-12-10]": [
+                "'10:00\u202fPM'"
+               ]
+              },
+              {
+               "time[class=event-time-24hr datetime=2026-12-10]": [
+                "'22:00'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+            "'The Jazz Gallery'",
+            {
+             "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=www.jazzgallery.org  ]": [
+              "'(map)'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=TJG%20Reside]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/hannah-marks-dec-9-10-2026?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'Hannah Marks'",
+            {
+             "em": [
+              "'-double bass'"
+             ]
+            },
+            "'\ufeff'",
+            "br",
+            "'\ufeffMatt Mitchell'",
+            {
+             "em": [
+              "'-piano'"
+             ]
+            },
+            "br",
+            "'Gregg Belisle-Chi'",
+            {
+             "em": [
+              "'-guitar'"
+             ]
+            },
+            "br",
+            "'Tom Rainey'",
+            {
+             "em": [
+              "'-drums'"
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "strong": [
+              "'Sets at 7pm + 9pm ET'"
+             ]
+            },
+            "br",
+            {
+             "a[href=/calendar/hannah-marks-dec-11-12-2026]": [
+              {
+               "strong": [
+                {
+                 "em": [
+                  "'TICKETS & MORE INFO'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-button-element--primary href=/calendar/hannah-marks-dec-9-10-2026]": [
+          "'View Event \u2192'"
+         ]
+        },
+        {
+         "div[class=eventlist-actions]": [
+          {
+           "span[class=sqs-simple-like]": [
+            "span[class=like-icon]",
+            "span[class=like-count]"
+           ]
+          },
+          "span[class=squarespace-social-buttons inline-style]"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "div[class=eventlist-cats]": [
+        {
+         "a[href=?category=Livestream]": [
+          "'Livestream'"
+         ]
+        },
+        "','",
+        {
+         "a[href=?category=Live+Show]": [
+          "'Live Show'"
+         ]
+        },
+        "','",
+        {
+         "a[href=?category=FREE+for+members]": [
+          "'FREE for members'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/hannah-marks-dec-9-10-2026]": [
+          "'TJG Residency Commission '26 presents Ha'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-09]": [
+            "'Wed, Dec 9, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-12-09]": [
+              "'7:00\u202fPM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-12-09]": [
+              "'19:00'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-date datetime=2026-12-10]": [
+            "'Thu, Dec 10, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-12-10]": [
+              "'10:00\u202fPM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-12-10]": [
+              "'22:00'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+          "'The Jazz Gallery'",
+          {
+           "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=www.jazzgallery.org  ]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=TJG%20Reside]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/hannah-marks-dec-9-10-2026?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'Hannah Marks'",
+          {
+           "em": [
+            "'-double bass'"
+           ]
+          },
+          "'\ufeff'",
+          "br",
+          "'\ufeffMatt Mitchell'",
+          {
+           "em": [
+            "'-piano'"
+           ]
+          },
+          "br",
+          "'Gregg Belisle-Chi'",
+          {
+           "em": [
+            "'-guitar'"
+           ]
+          },
+          "br",
+          "'Tom Rainey'",
+          {
+           "em": [
+            "'-drums'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          {
+           "strong": [
+            "'Sets at 7pm + 9pm ET'"
+           ]
+          },
+          "br",
+          {
+           "a[href=/calendar/hannah-marks-dec-11-12-2026]": [
+            {
+             "strong": [
+              {
+               "em": [
+                "'TICKETS & MORE INFO'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-button-element--primary href=/calendar/hannah-marks-dec-9-10-2026]": [
+        "'View Event \u2192'"
+       ]
+      },
+      {
+       "div[class=eventlist-actions]": [
+        {
+         "span[class=sqs-simple-like]": [
+          "span[class=like-icon]",
+          "span[class=like-count]"
+         ]
+        },
+        "span[class=squarespace-social-buttons inline-style]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Livestream')"
+  },
+  {
+   "url": "https://jazzgallery.org/residency-commission",
+   "final_url": "https://jazzgallery.org/residency-commission",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 143528,
+   "blocked": null,
+   "title": "Residency Commission \u2014 The Jazz Gallery",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "pagead2.googlesyndication.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 187,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5087,
+   "dec_dates_in_text": 0,
+   "seconds": 1.56,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36369",
+    "https://ci.ovationtix.com/36369/store/giftCard"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Residency Commission')"
+  }
+ ]
+}

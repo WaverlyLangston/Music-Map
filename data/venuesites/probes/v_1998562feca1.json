@@ -1,0 +1,682 @@
+{
+ "venue_id": "v_1998562feca1",
+ "venue_name": "Dizzy's Club",
+ "probed_at": "2026-12-07T21:08:41+00:00",
+ "pages": [
+  {
+   "url": "https://www.jazz.org/dizzys-club/",
+   "final_url": "https://www.jazz.org/dizzys-club/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 320055,
+   "blocked": null,
+   "title": "Dizzys | Jazz at Lincoln Center",
+   "jsonld_types": {
+    "EntertainmentBusiness": 1,
+    "SiteNavigationElement": 45,
+    "None": 2,
+    "WebSite": 1,
+    "BreadcrumbList": 1,
+    "MusicEvent": 50
+   },
+   "jsonld_first_shape": {
+    "@type": "MusicEvent",
+    "name": "Holidays, The Ted Nash Big Band featuring special guest Kris",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": {
+     "@type": "ImageObject",
+     "url": "https://jazz.org/wp-content/uploads/2026/11/Ted-Nash-Holiday",
+     "width": 1920,
+     "height": 1280
+    },
+    "description": "Acclaimed saxophonist and former JLCO member Ted Nash return",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "name": "Dizzy's Club - Jazz at Lincoln Center",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Broadway at 60th Street",
+      "addressLocality": "New York",
+      "postalCode": "10019",
+      "addressRegion": "NY",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      }
+     },
+     "Geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "40.7686693",
+      "longitude": "-73.98281659999999"
+     }
+    },
+    "startDate": "2026-12-07 19:00:00",
+    "endDate": "2026-12-07 22:10:00",
+    "offers": {
+     "@type": "Offer",
+     "price": "24",
+     "availability": "InStock",
+     "priceCurrency": "USD",
+     "validFrom": "2026-07-10 22:10:00",
+     "url": "https://ticketing.jazz.org/21915/"
+    },
+    "performer": {
+     "@type": "MusicGroup",
+     "name": "Holidays, The Ted Nash Big Band featuring special guest Kris",
+     "genre": "Jazz"
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Dizzy's Club - Jazz at Lincoln Center",
+     "url": "https://jazz.org/dizzys"
+    }
+   },
+   "jsonld_events": 50,
+   "jsonld_sample": [
+    {
+     "name": "Holidays, The Ted Nash Big Band featuring special guest Kristen Lee Sergeant",
+     "startDate": "2026-12-07 19:00:00",
+     "doorTime": null,
+     "venue": "Dizzy's Club - Jazz at Lincoln Center",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate"
+     ]
+    },
+    {
+     "name": "Bluesday: Marvin Sewell",
+     "startDate": "2026-12-08 19:00:00",
+     "doorTime": null,
+     "venue": "Dizzy's Club - Jazz at Lincoln Center",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate"
+     ]
+    },
+    {
+     "name": "Ulysses Owens, Jr. Big Band",
+     "startDate": "2026-12-09 19:00:00",
+     "doorTime": null,
+     "venue": "Dizzy's Club - Jazz at Lincoln Center",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "jazz.org",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 184,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5524,
+   "dec_dates_in_text": 11,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jazz.org/feed/",
+    "https://jazz.org/wp-json/",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fdizzys%2F",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fdizzys%2F&#038;format=xml",
+    "https://jazz.org/wp-json/wp/v2/pages/3767"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-07 19:00:00",
+    "2026-12-08 19:00:00",
+    "2026-12-09 19:00:00"
+   ],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://jazz.org/",
+   "final_url": "https://jazz.org/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 328129,
+   "blocked": null,
+   "title": "Jazz at Lincoln Center |",
+   "jsonld_types": {
+    "Organization": 1,
+    "SiteNavigationElement": 45,
+    "None": 1,
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 113,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://jazz.org/concert/big-band-holidays-the-jazz-at-lincoln-center-orchestra-with-vocalists-catherine-russell-and-georgia-heers/",
+     "https://jazz.org/concert/big-band-holidays-the-jazz-at-lincoln-center-orchestra/",
+     "https://jazz.org/concert/unity-jazz-festival/",
+     "https://jazz.org/concert/wynton-marsalis-quintet/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6856,
+   "dec_dates_in_text": 5,
+   "seconds": 0.1,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jazz.org/feed/",
+    "https://jazz.org/wp-json/",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2F",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2F&#038;format=xml",
+    "https://jazz.org/wp-json/wp/v2/pages/3294"
+   ],
+   "skeleton": [
+    {
+     "div[class=content]": [
+      {
+       "h1[class=nitro-lazy]": [
+        "'Big Band Holidays'",
+        "br",
+        "'The Jazz at Lincoln Center Orchestra'"
+       ]
+      },
+      {
+       "p": [
+        "'New York\u2019s favorite holiday tradition re'",
+        {
+         "strong": [
+          "'Jazz at Lincoln Center Orchestra'"
+         ]
+        },
+        "'brings the spirit of the season to life '",
+        {
+         "strong": [
+          "'Georgia Heers'"
+         ]
+        },
+        "'joins the orchestra alongside acclaimed '",
+        {
+         "strong": [
+          "'Catherine Russell'"
+         ]
+        },
+        "'for an unforgettable celebration of holi'"
+       ]
+      },
+      {
+       "div[class=concert--buttons]": [
+        {
+         "a[class=button teal href=https://jazz.org/concert/big-band-holidays-the-jazz-at-lincoln-center-]": [
+          "'BUY TICKETS'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    null
+   ],
+   "jsonld_dates": [],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://jazz.org/calendar",
+   "final_url": "https://jazz.org/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 397514,
+   "blocked": null,
+   "title": "Calendar | Jazz at Lincoln Center",
+   "jsonld_types": {
+    "SiteNavigationElement": 45,
+    "None": 1,
+    "WebSite": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 79,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6097,
+   "dec_dates_in_text": 0,
+   "seconds": 9.94,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jazz.org/feed/",
+    "https://jazz.org/wp-json/",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fconcerts-events%2Fcalendar%2F",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fconcerts-events%2Fcalendar%2F&#038;format=xml",
+    "https://jazz.org/wp-json/wp/v2/pages/5449"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://jazz.org/ticketing-policies/",
+   "final_url": "https://jazz.org/ticketing-policies/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 241653,
+   "blocked": null,
+   "title": "Ticketing Policies | Jazz at Lincoln Center",
+   "jsonld_types": {
+    "SiteNavigationElement": 45,
+    "None": 1,
+    "WebSite": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 79,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2130,
+   "dec_dates_in_text": 0,
+   "seconds": 9.75,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jazz.org/feed/",
+    "https://jazz.org/wp-json/",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fticketing-policies%2F",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fticketing-policies%2F&#038;format=xml",
+    "https://jazz.org/wp-json/wp/v2/pages/8661"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Ticketing Policies')"
+  },
+  {
+   "url": "https://jazz.org/support-us/gala2027/",
+   "final_url": "https://jazz.org/support-us/gala2027/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 257102,
+   "blocked": null,
+   "title": "Gala 2027 \u2013 Save the Date | Jazz at Lincoln Center",
+   "jsonld_types": {
+    "SiteNavigationElement": 45,
+    "None": 1,
+    "WebSite": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 80,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2077,
+   "dec_dates_in_text": 0,
+   "seconds": 9.96,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jazz.org/feed/",
+    "https://jazz.org/wp-json/",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fsupport-us%2Fgala2027%2F",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fsupport-us%2Fgala2027%2F&#038;format=xml",
+    "https://jazz.org/wp-json/wp/v2/pages/30956"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Galas & Special Events')"
+  },
+  {
+   "url": "https://jazz.org/concerts-events/",
+   "final_url": "https://jazz.org/concerts-events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 306341,
+   "blocked": null,
+   "title": "26-27 Season Concerts | Jazz at Lincoln Center",
+   "jsonld_types": {
+    "SiteNavigationElement": 45,
+    "None": 1,
+    "WebSite": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 145,
+    "eventish": 22,
+    "eventish_sample": [
+     "https://jazz.org/concert/big-band-holidays-the-jazz-at-lincoln-center-orchestra-with-vocalists-catherine-russell-and-georgia-heers/",
+     "https://jazz.org/concert/call-and-response-the-jazz-at-lincoln-center-orchestra-with-wynton-marsalis/",
+     "https://jazz.org/concert/cecile-mclorin-salvant/",
+     "https://jazz.org/concert/celebrating-john-coltrane-at-100/",
+     "https://jazz.org/concert/dianne-reeves/",
+     "https://jazz.org/concert/eliane-elias-jobim-centennial-celebration/",
+     "https://jazz.org/concert/elio-villafranca-florentina/",
+     "https://jazz.org/concert/emmet-cohen-and-friends/",
+     "https://jazz.org/concert/family-concert-what-is-freedom/",
+     "https://jazz.org/concert/folk-blues-and-spirituals-the-jazz-at-lincoln-center-orchestra-with-wynton-marsalis/",
+     "https://jazz.org/concert/gerry-mulligan-centennial-mulligan-and-me/",
+     "https://jazz.org/concert/heroines-desire-and-the-pursuit-of-happiness-the-jazz-at-lincoln-center-orchestra-with-wynton-marsalis/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 22611,
+   "dec_dates_in_text": 1,
+   "seconds": 10.15,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jazz.org/feed/",
+    "https://jazz.org/wp-json/",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fconcerts-events%2F26-27-season-concerts%2F",
+    "https://jazz.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjazz.org%2Fconcerts-events%2F26-27-season-concerts%2F&#038;format=xml",
+    "https://jazz.org/wp-json/wp/v2/pages/32244"
+   ],
+   "skeleton": [
+    {
+     "div[class=concert]": [
+      {
+       "a[href=https://jazz.org/concert/big-band-holidays-the-jazz-at-lincoln-center-]": [
+        {
+         "div[class=concert--image nitro-lazy]": [
+          {
+           "div[class=concert--image--date]": [
+            "'Dec 15\u201320'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=concert--title]": [
+        "'Big Band Holidays'",
+        "br",
+        "'The Jazz at Lincoln Center Orchestra wit'"
+       ]
+      },
+      {
+       "div[class=concert--description]": [
+        {
+         "p": [
+          "'Celebrate the holiday season with the'",
+          {
+           "strong": [
+            "'Jazz at Lincoln Center Orchestra'"
+           ]
+          },
+          "'(JLCO) and'",
+          {
+           "em": [
+            "'Big Band Holidays'"
+           ]
+          },
+          "', a can\u2019t-miss tradition now in its 13th'",
+          {
+           "strong": [
+            "'Chris Crenshaw'"
+           ]
+          },
+          "', the JLCO enlivens festive favorites th'",
+          {
+           "em": [
+            "'Big Band Holidays'"
+           ]
+          },
+          "'introduces rising star'",
+          {
+           "strong": [
+            "'Georgia Heers'"
+           ]
+          },
+          "', whose vibrant voice brings youthful en'",
+          {
+           "strong": [
+            "'Catherine Russell'"
+           ]
+          },
+          "', whose dazzling career and masterful in'"
+         ]
+        },
+        {
+         "p": [
+          "'Please note that the Sunday 2pm concert '"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=concert--buttons]": [
+        {
+         "a[class=button blue href=https://jazz.org/concert/big-band-holidays-the-jazz-at-lincoln-center-]": [
+          "'LEARN MORE'"
+         ]
+        },
+        {
+         "a[class=button red href=https://ticketing.jazz.org/20667/]": [
+          "'BUY TICKETS'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=concert]": [
+      {
+       "a[href=https://jazz.org/concert/wynton-marsalis-quintet/]": [
+        {
+         "div[class=concert--image nitro-lazy]": [
+          {
+           "div[class=concert--image--date]": [
+            "'Jan 7\u20139'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=concert--title]": [
+        "'Wynton Marsalis Quintet'"
+       ]
+      },
+      {
+       "div[class=concert--description]": [
+        {
+         "p": [
+          {
+           "strong": [
+            "'Wynton Marsalis Quintet'"
+           ]
+          },
+          "'\u2019s music features exploratory improvisin'",
+          {
+           "em": [
+            "'Black Codes from the Underground'"
+           ]
+          },
+          "'to the'",
+          {
+           "em": [
+            "'Integrity Suite'"
+           ]
+          },
+          "'(played before the U.S. Supreme Court in'",
+          {
+           "strong": [
+            "'Marcus Roberts'"
+           ]
+          },
+          "', bassist'",
+          {
+           "strong": [
+            "'Reginald Veal'"
+           ]
+          },
+          "', drummer'",
+          {
+           "strong": [
+            "'Jason Marsalis'"
+           ]
+          },
+          "', and tenor saxophonist'",
+          {
+           "strong": [
+            "'Branford Marsalis'"
+           ]
+          },
+          "'.'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=concert--buttons]": [
+        {
+         "a[class=button blue href=https://jazz.org/concert/wynton-marsalis-quintet/]": [
+          "'LEARN MORE'"
+         ]
+        },
+        {
+         "a[class=button red href=https://ticketing.jazz.org/20685/]": [
+          "'BUY TICKETS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('View Season')"
+  }
+ ]
+}

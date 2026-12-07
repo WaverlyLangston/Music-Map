@@ -1,0 +1,689 @@
+{
+ "venue_id": "v_de0cae92a0f8",
+ "venue_name": "The Django",
+ "probed_at": "2026-12-07T21:08:41+00:00",
+ "pages": [
+  {
+   "url": "https://www.roxyhotelnyc.com/event-spaces/",
+   "final_url": "https://www.roxyhotelnyc.com/event-spaces/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 137061,
+   "blocked": null,
+   "title": "Private Events | The Roxy Hotel NYC | Luxury Boutique Event Spaces in Tribeca",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Hotel": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.google.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 79,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3816,
+   "dec_dates_in_text": 0,
+   "seconds": 0.17,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TDGLNMS"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://thedjangonyc.com",
+   "final_url": "https://thedjangonyc.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 482540,
+   "blocked": null,
+   "title": "The Django Jazz Club NYC | Live Jazz Club & Restaurant in NYC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "WebSite": 1,
+    "NightClub": 1,
+    "Restaurant": 1,
+    "BarOrPub": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.google.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 90,
+    "eventish": 20,
+    "eventish_sample": [
+     "https://www.thedjangonyc.com/events/ace-6/?selected_date=2026-12-16",
+     "https://www.thedjangonyc.com/events/alex-minasian-13-copy/?selected_date=2026-12-10",
+     "https://www.thedjangonyc.com/events/anita-donndorff-12/?selected_date=2026-12-15",
+     "https://www.thedjangonyc.com/events/april-varner-30/?selected_date=2026-12-07",
+     "https://www.thedjangonyc.com/events/brandon-goldberg-5/?selected_date=2026-12-13",
+     "https://www.thedjangonyc.com/events/brent-canter-4/?selected_date=2026-12-16",
+     "https://www.thedjangonyc.com/events/closed-94/?selected_date=2026-12-09",
+     "https://www.thedjangonyc.com/events/closed-95/?selected_date=2026-12-12",
+     "https://www.thedjangonyc.com/events/closed-98-copy/?selected_date=2026-12-08",
+     "https://www.thedjangonyc.com/events/closed-98/?selected_date=2026-12-07",
+     "https://www.thedjangonyc.com/events/closed-99/?selected_date=2026-12-17",
+     "https://www.thedjangonyc.com/events/conrad-korsch-17/?selected_date=2026-12-13"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 17912,
+   "dec_dates_in_text": 21,
+   "seconds": 0.73,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5XFNLS"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=hero-slider__text-container]": [
+      {
+       "div[class=hero-slider__title]": [
+        "'A Very Cortez Christmas'"
+       ]
+      },
+      {
+       "div[class=hero-slider__description]": [
+        "'Come for a night of Holiday cheer with f'"
+       ]
+      },
+      {
+       "div[class=hero-slider__date]": [
+        "'Thursday, December 10'"
+       ]
+      },
+      {
+       "div[class=hero-slider__time]": [
+        "'7:00PM    |    8:45PM'"
+       ]
+      },
+      {
+       "div[class=event__ctas]": [
+        {
+         "a[class=details-container href=https://resy.com/cities/new-york-ny/venues/the-django?date=2026-12-10&]": [
+          "'Reserve'"
+         ]
+        },
+        {
+         "a[class=details-container href=https://www.thedjangonyc.com/events/richard-cortez-2/?selected_date=20]": [
+          "'Details'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "article[class=event_card swiper-slide]": [
+      "img[class=event__featured-image]",
+      {
+       "h3[class=event__title]": [
+        "'Closed for a Private Event Until 9:45 PM'"
+       ]
+      },
+      {
+       "div[class=event__info]": [
+        {
+         "p[class=event__date]": [
+          "'Monday, December  7'"
+         ]
+        },
+        {
+         "div[class=event__times]": [
+          {
+           "p[class=event_card__time-pair]": [
+            {
+             "span": [
+              "'7:00PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event__ctas]": [
+        {
+         "a[class=details-container href=https://www.thedjangonyc.com/events/closed-98/?selected_date=2026-12-0]": [
+          "'Details'"
+         ]
+        },
+        {
+         "a[class=details-container href=https://resy.com/cities/ny/the-django?date=2026-12-07&seats=2]": [
+          "'Reserve'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.roxyhotelnyc.com/event-spaces/roxy-bar/",
+   "final_url": "https://www.roxyhotelnyc.com/event-spaces/roxy-bar/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 139521,
+   "blocked": null,
+   "title": "Roxy Bar | Private Events in Downtown Manhattan | Roxy Hotel",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Hotel": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.google.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 79,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2603,
+   "dec_dates_in_text": 0,
+   "seconds": 0.82,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TDGLNMS"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Roxy Bar Be a part of the downtown scene')"
+  },
+  {
+   "url": "https://www.roxyhotelnyc.com/event-spaces/the-django/",
+   "final_url": "https://www.roxyhotelnyc.com/event-spaces/the-django/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 140768,
+   "blocked": null,
+   "title": "TriBeCa NYC Private Events | The Django Jazz Club & Restaurant",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Hotel": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.google.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 78,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2608,
+   "dec_dates_in_text": 0,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TDGLNMS"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('The Django They say jazz sounds best in ')"
+  },
+  {
+   "url": "https://www.roxyhotelnyc.com/event-spaces/roxy-cinema/",
+   "final_url": "https://www.roxyhotelnyc.com/event-spaces/roxy-cinema/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 138822,
+   "blocked": null,
+   "title": "Movie Theater & Private Screening Room in TriBeCa New York | Roxy Cinema",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Hotel": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.google.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 78,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2775,
+   "dec_dates_in_text": 0,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TDGLNMS"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Roxy Cinema With plush red velvet seatin')"
+  },
+  {
+   "url": "https://thedjangonyc.com/events",
+   "final_url": "https://thedjangonyc.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 406450,
+   "blocked": null,
+   "title": "Events | The Django NYC | Live Jazz & Private Parties in Tribeca",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "NightClub": 1,
+    "Restaurant": 1,
+    "BarOrPub": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.google.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 124,
+    "eventish": 47,
+    "eventish_sample": [
+     "https://resy.com/cities/new-york-ny/venues/the-django/events/nye-2027-countdown-to-midnite-2026-12-31-7",
+     "https://resy.com/cities/new-york-ny/venues/the-django/events/nye-2027-opening-act-2026-12-31-6",
+     "https://www.thedjangonyc.com/events/abe-fogle-8/?selected_date=2026-12-23",
+     "https://www.thedjangonyc.com/events/ace-6/?selected_date=2026-12-16",
+     "https://www.thedjangonyc.com/events/adam-stein-2/?selected_date=2026-12-21",
+     "https://www.thedjangonyc.com/events/alex-minasian-13-copy/?selected_date=2026-12-10",
+     "https://www.thedjangonyc.com/events/allan-bezama-14/?selected_date=2026-12-23",
+     "https://www.thedjangonyc.com/events/allison-young/?selected_date=2026-12-28",
+     "https://www.thedjangonyc.com/events/anita-donndorff-12/?selected_date=2026-12-15",
+     "https://www.thedjangonyc.com/events/april-varner-30/?selected_date=2026-12-07",
+     "https://www.thedjangonyc.com/events/april-varner-nye-2/?selected_date=2026-12-31",
+     "https://www.thedjangonyc.com/events/april-varner-nye/?selected_date=2026-12-31"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5723,
+   "dec_dates_in_text": 70,
+   "seconds": 0.1,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5XFNLS"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=event_card]": [
+      "img[class=event__featured-image]",
+      {
+       "h3[class=event__title]": [
+        "'Closed for a Private Event Until 9:45 PM'"
+       ]
+      },
+      {
+       "div[class=event__info]": [
+        {
+         "p[class=event__date]": [
+          "'Monday, December  7'"
+         ]
+        },
+        {
+         "div[class=event__times]": [
+          {
+           "p[class=event_card__time-pair]": [
+            {
+             "span": [
+              "'7:00PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event__ctas]": [
+        {
+         "a[class=details-container href=https://www.thedjangonyc.com/events/closed-98/?selected_date=2026-12-0]": [
+          "'Details'"
+         ]
+        },
+        {
+         "a[class=details-container href=https://resy.com/cities/ny/the-django?date=2026-12-07&seats=2]": [
+          "'Reserve'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "article[class=event_card]": [
+      "img[class=event__featured-image]",
+      {
+       "h3[class=event__title]": [
+        "'April Varner's \"Winter in New York\"'"
+       ]
+      },
+      {
+       "div[class=event__info]": [
+        {
+         "p[class=event__date]": [
+          "'Monday, December  7'"
+         ]
+        },
+        {
+         "div[class=event__times]": [
+          {
+           "p[class=event_card__time-pair]": [
+            {
+             "span": [
+              "'10:15PM'"
+             ]
+            },
+            {
+             "span[class=time-divider]": [
+              "'|'"
+             ]
+            },
+            {
+             "span": [
+              "'11:30PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event__ctas]": [
+        {
+         "a[class=details-container href=https://www.thedjangonyc.com/events/april-varner-30/?selected_date=202]": [
+          "'Details'"
+         ]
+        },
+        {
+         "a[class=details-container href=https://resy.com/cities/ny/the-django?date=2026-12-07&seats=2]": [
+          "'Reserve'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('Schedule')"
+  },
+  {
+   "url": "https://www.thedjangonyc.com/events/",
+   "final_url": "https://www.thedjangonyc.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 406450,
+   "blocked": null,
+   "title": "Events | The Django NYC | Live Jazz & Private Parties in Tribeca",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "NightClub": 1,
+    "Restaurant": 1,
+    "BarOrPub": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.google.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 124,
+    "eventish": 47,
+    "eventish_sample": [
+     "https://resy.com/cities/new-york-ny/venues/the-django/events/nye-2027-countdown-to-midnite-2026-12-31-7",
+     "https://resy.com/cities/new-york-ny/venues/the-django/events/nye-2027-opening-act-2026-12-31-6",
+     "https://www.thedjangonyc.com/events/abe-fogle-8/?selected_date=2026-12-23",
+     "https://www.thedjangonyc.com/events/ace-6/?selected_date=2026-12-16",
+     "https://www.thedjangonyc.com/events/adam-stein-2/?selected_date=2026-12-21",
+     "https://www.thedjangonyc.com/events/alex-minasian-13-copy/?selected_date=2026-12-10",
+     "https://www.thedjangonyc.com/events/allan-bezama-14/?selected_date=2026-12-23",
+     "https://www.thedjangonyc.com/events/allison-young/?selected_date=2026-12-28",
+     "https://www.thedjangonyc.com/events/anita-donndorff-12/?selected_date=2026-12-15",
+     "https://www.thedjangonyc.com/events/april-varner-30/?selected_date=2026-12-07",
+     "https://www.thedjangonyc.com/events/april-varner-nye-2/?selected_date=2026-12-31",
+     "https://www.thedjangonyc.com/events/april-varner-nye/?selected_date=2026-12-31"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5723,
+   "dec_dates_in_text": 70,
+   "seconds": 0.13,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5XFNLS"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=event_card]": [
+      "img[class=event__featured-image]",
+      {
+       "h3[class=event__title]": [
+        "'Closed for a Private Event Until 9:45 PM'"
+       ]
+      },
+      {
+       "div[class=event__info]": [
+        {
+         "p[class=event__date]": [
+          "'Monday, December  7'"
+         ]
+        },
+        {
+         "div[class=event__times]": [
+          {
+           "p[class=event_card__time-pair]": [
+            {
+             "span": [
+              "'7:00PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event__ctas]": [
+        {
+         "a[class=details-container href=https://www.thedjangonyc.com/events/closed-98/?selected_date=2026-12-0]": [
+          "'Details'"
+         ]
+        },
+        {
+         "a[class=details-container href=https://resy.com/cities/ny/the-django?date=2026-12-07&seats=2]": [
+          "'Reserve'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "article[class=event_card]": [
+      "img[class=event__featured-image]",
+      {
+       "h3[class=event__title]": [
+        "'April Varner's \"Winter in New York\"'"
+       ]
+      },
+      {
+       "div[class=event__info]": [
+        {
+         "p[class=event__date]": [
+          "'Monday, December  7'"
+         ]
+        },
+        {
+         "div[class=event__times]": [
+          {
+           "p[class=event_card__time-pair]": [
+            {
+             "span": [
+              "'10:15PM'"
+             ]
+            },
+            {
+             "span[class=time-divider]": [
+              "'|'"
+             ]
+            },
+            {
+             "span": [
+              "'11:30PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event__ctas]": [
+        {
+         "a[class=details-container href=https://www.thedjangonyc.com/events/april-varner-30/?selected_date=202]": [
+          "'Details'"
+         ]
+        },
+        {
+         "a[class=details-container href=https://resy.com/cities/ny/the-django?date=2026-12-07&seats=2]": [
+          "'Reserve'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "why": "linked from venue site ('View Line-Up')"
+  }
+ ]
+}
