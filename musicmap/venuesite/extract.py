@@ -34,7 +34,7 @@ OBS_COLS = ["obs_id", "run_id", "fetched_at", "venue_id", "room", "source_url", 
 TIME_RX = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b|\b(\d{1,2}):(\d{2})\b|\b(noon|midnight)\b", re.I)
 STATUS_MAP = [("cancel", "cancelled"), ("postpon", "postponed"), ("sold out", "sold_out"), ("soldout", "sold_out"),
               ("rescheduled", "postponed"), ("moved", "moved"), ("eventscheduled", "scheduled")]
-AGE_RX = re.compile(r"\b(all ages|(?:16|18|21)\s?\+|(?:16|18|21) (?:and|&) (?:over|up))", re.I)
+AGE_RX = re.compile(r"(?<![$\d.])\b(all ages|\d{1,2}\s?\+|(?:16|18|21) (?:and|&) (?:over|up))", re.I)
 
 
 def _h(*p) -> str:

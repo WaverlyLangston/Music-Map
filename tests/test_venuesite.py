@@ -39,3 +39,16 @@ def test_smallslive_after_midnight_range():
     o = _b(its)
     assert len(o) == 1 and o[0]["date"] == "2026-11-30" and o[0]["start_local"] == "23:55"
     assert o[0]["end_local"] == "04:00" and o[0]["free"] is None and o[0]["venue_id"] == "v_1e5d1aaec4a2"
+
+
+def test_tw_wp_sets():
+    from musicmap.venuesite.adapters import _tw_sections
+    its = _tw_sections((FX / "tw_wp_birdland.html").read_text(), "https://www.birdlandjazz.com/tm-event/x/", 2026,
+                       "2026-12-07T21:00:00+00:00")
+    o = _b(its, vid="v_6ce4f88a0047")
+    assert [(x["date"], x["start_local"], x["doors_local"]) for x in o] == [("2026-12-08", "19:00", "17:30"),
+                                                                             ("2026-12-08", "21:30", "21:00")]
+    assert o[0]["price_min"] is None and o[1]["price_min"] == 56.06 and o[1]["price_max"] == 66.36
+    assert [p["name"] for p in json.loads(o[0]["performers"])] == ["Emmet Cohen", "Ron Carter"]
+    assert o[1]["ticket_url"].startswith("https://www.ticketweb.com/") and o[0]["age_restriction"] == "10+"
+    assert o[0]["age_raw"] == "Ages 10+"

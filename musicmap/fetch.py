@@ -161,6 +161,33 @@ class Fetcher:
             self._store(page)
         return page
 
+    def post_form(self, url: str, data: dict, max_age_h: float | None = 6, headers: dict | None = None) -> Page:
+        """Cached form POST (WordPress admin-ajax calendars). Cache key = url + sorted form fields."""
+        key_url = url + "#form:" + json.dumps(data, sort_keys=True)
+        c = self.cached(key_url)
+        if c is not None:
+            age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(c.fetched_at)).total_seconds() / 3600
+            if self.offline or max_age_h is None or age_h <= max_age_h:
+                self.stats["cache_hits"] += 1
+                return c
+        if self.offline:
+            return Page(key_url, 0, "", "", False)
+        if self.obey_robots and not self.allowed(url):
+            self.stats["robots_blocked"] += 1
+            return Page(key_url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
+        self._throttle(url)
+        now = datetime.now(timezone.utc).isoformat()
+        try:
+            r = self.s.post(url, data=data, timeout=45, headers=headers or {})
+        except requests.RequestException as e:
+            self.stats["errors"] += 1
+            return Page(key_url, -1, str(e), now, False)
+        page = Page(key_url, r.status_code, r.text, now, False, r.headers.get("content-type", ""))
+        self.stats["fetched"] += 1
+        if r.status_code < 500 and self.persist:
+            self._store(page)
+        return page
+
     # ---------- main ----------
     def get(self, url: str, max_age_h: float | None = None, params: dict | None = None,
             headers: dict | None = None, check_robots: bool = True, timeout: float = 45) -> Page:

@@ -1,0 +1,12 @@
+# Birdland: Jazz Club (upstairs) and Theater (downstairs), one site; robots.txt crawl-delay 10 s
+venue_id: v_6ce4f88a0047
+name: Birdland (Jazz Club + Theater)
+config_version: 1
+status: building
+min_interval: 10
+sources:
+  - adapter: tw_wp
+    tier: 2
+    url_role: venue_calendar
+    calendar_url: https://www.birdlandjazz.com/calendar/
+note: TicketWeb WordPress plugin; rooms kept in the room field (same address, one venue id). The second dedupe record v_48e1685f53bc (no display record) is not used.

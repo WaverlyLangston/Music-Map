@@ -25,7 +25,7 @@ from ..events import ld
 from ..fetch import Fetcher
 from .settings import PRIVATE, WINDOW_END, WINDOW_START
 
-ADAPTER_VERSIONS = {"jsonld": 1, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
+ADAPTER_VERSIONS = {"tw_wp": 1, "jsonld": 1, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
 
 
 class Ctx:
@@ -52,6 +52,20 @@ class Ctx:
         if not p.ok and len(self.stats["errors"]) < 10:
             self.stats["errors"].append(f"{p.status} {p.url[:120]}")
         self.pages[p.url] = p.fetched_at
+        return p
+
+    def post_form(self, url: str, data: dict, max_age_h: float | None = 6):
+        t0 = time.time()
+        p = self.f.post_form(url, data, max_age_h=max_age_h)
+        self.stats["seconds"] += time.time() - t0
+        if p.from_cache:
+            self.stats["cache_hits"] += 1
+        else:
+            self.stats["requests"] += 1
+            self.stats["bytes"] += len(p.body or "")
+        self.stats["statuses"][str(p.status)] = self.stats["statuses"].get(str(p.status), 0) + 1
+        if not p.ok and len(self.stats["errors"]) < 10:
+            self.stats["errors"].append(f"{p.status} POST {url[:100]}")
         return p
 
     def get_json(self, url: str, params: dict | None = None, **kw):
@@ -256,6 +270,92 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
     return items
 
 
+def _tw_sections(html: str, page_url: str, year_hint: int, fetched_at: str | None) -> list[dict]:
+    """TicketWeb WordPress plugin event page: one .combine_events_info per set (date, time, doors, age, price, buy)."""
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for sec in soup.select(".tw-section"):
+        title = _sel_text(sec, ".tw-name")
+        perfs = [x.get_text(" ", strip=True) for x in sec.select(".tw-attractions span")]
+        room = _sel_text(sec, ".tw-venue-name")
+        desc_el = soup.select_one(".tw-description")
+        desc = desc_el.get_text("\n", strip=True) if desc_el else None
+        sets = sec.select(".combine_events_info") or [sec]
+        for c in sets:
+            dtxt = _sel_text(c, ".tw-event-date") or ""
+            ttxt = _sel_text(c, ".tw-event-time") or ""
+            buy = c.select_one("a.tw-buy-tix-btn[href]")
+            btxt = buy.get_text(" ", strip=True) if buy else ""
+            out.append({"title": title, "date": f"{dtxt.replace('@', '').strip()} {year_hint}",
+                        "time_text": ttxt, "doors_text": _sel_text(c, ".tw-event-door-time"),
+                        "price_text": (_sel_text(c, ".tw-price") or "").strip() or None,
+                        "age_text": _sel_text(c, ".tw-age-restriction"),
+                        "ticket_url": buy["href"] if buy else None, "ticket_platform": "ticketweb" if buy else None,
+                        "source_event_id": (re.search(r"/(\d{6,})", buy["href"]).group(1)
+                                            if buy and re.search(r"/(\d{6,})", buy["href"]) else None),
+                        "status_text": ("sold out" if re.search(r"sold\s*out", btxt, re.I) else
+                                        ("sales ended" if "ended" in btxt.lower() else None)),
+                        "performers": [{"name": n} for n in perfs], "performers_text": _sel_text(sec, ".tw-attractions"),
+                        "description": desc, "room": room, "event_url": page_url, "source_url": page_url,
+                        "fetched_at": fetched_at, "date_raw": dtxt})
+    return out
+
+
+def tw_wp(ctx: Ctx, cfg: dict) -> list[dict]:
+    """TicketWeb WordPress plugin ('tw-' classes, /tm-event/ pages): calendar via admin-ajax
+    (get_events_artist_calendar, public page nonce), then each run's event page once for every set's price/doors/age/
+    buy link (a run page lists all its sets)."""
+    from html import unescape
+    cal = cfg["calendar_url"]
+    p = ctx.get(cal)
+    if not p.ok:
+        return []
+    nonce = re.search(r"nonce:\s*'([0-9a-f]+)'", p.body)
+    params = re.search(r"params:\s*'(\{.*?\})'", p.body)
+    ajax = re.search(r"url:\s*'(https?://[^']+admin-ajax\.php)'", p.body)
+    if not (nonce and ajax):
+        ctx.stats["errors"].append("tw_wp: no nonce/ajax url on calendar page")
+        return []
+    r = ctx.post_form(ajax.group(1), {"action": "get_events_artist_calendar", "nonce": nonce.group(1),
+                                      "start": WINDOW_START.isoformat(), "end": (WINDOW_END + timedelta(days=1)).isoformat(),
+                                      "params": params.group(1) if params else "{}"})
+    try:
+        evs = json.loads(r.body).get("events", []) if r.ok else []
+    except json.JSONDecodeError:
+        evs = []
+    wanted = []   # (date, hhmm, title, url)
+    for e in evs:
+        d = e.get("start", "")[:10]
+        for m in re.finditer(r'href="([^"]+)"[^>]*>\s*([0-9:]+\s*[AP]M)', e.get("times") or ""):
+            wanted.append((d, m.group(2), unescape(e.get("title") or ""), m.group(1),
+                           re.sub(r"<[^>]+>", "", unescape(e.get("venue") or "")).strip()))
+    from .extract import times_in
+    covered, items = set(), []
+    for d, t, title, url, room in wanted:
+        hh = (times_in(t) or [None])[0]
+        if (d, hh, title) in covered:
+            continue
+        q = ctx.get(url)
+        secs = _tw_sections(q.body, q.url, int(d[:4]), q.fetched_at) if q.ok else []
+        from .extract import parse_start
+        for it in secs:
+            dd, _ = parse_start(it["date"])
+            if dd is None:
+                continue
+            # the run page gives a year-less date: take the year that puts it nearest the calendar date
+            it["date"] = dd.isoformat()
+            k = (dd.isoformat(), (times_in(it["time_text"]) or [None])[0], it["title"])
+            if k in covered or not (WINDOW_START <= dd <= WINDOW_END):
+                continue
+            covered.add(k)
+            items.append(it)
+        if (d, hh, title) not in covered:      # calendar lists a set the run page doesn't: keep the calendar facts
+            covered.add((d, hh, title))
+            items.append({"title": title, "date": d, "time_text": t, "event_url": url, "source_url": r.url,
+                          "room": room or None, "fetched_at": r.fetched_at})
+    return items
+
+
 # ------------------------------------------------------------------ tier 3 ---------
 def _sel_text(el, sel):
     if not sel:
@@ -340,5 +440,5 @@ def bespoke(ctx: Ctx, cfg: dict) -> list[dict]:
     return mod.collect(ctx, cfg)
 
 
-ADAPTERS = {"jsonld": jsonld, "tribe": tribe, "squarespace": squarespace, "ical": ical, "html": html,
+ADAPTERS = {"tw_wp": tw_wp, "jsonld": jsonld, "tribe": tribe, "squarespace": squarespace, "ical": ical, "html": html,
             "bespoke": bespoke}
