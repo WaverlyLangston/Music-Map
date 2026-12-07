@@ -74,3 +74,50 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
 - 2026-12-07 — **Sign-out keeps a device copy:** pending changes get ≤ 3 s to push, then the local session
   (`scope: 'local'`, this device only) and the sync bookkeeping are cleared; the saves stay on the device as guest data
   (nothing deleted). Signing in again — same or another account — merges them in like any first sign-in.
+- 2026-12-07 — **Map page (M4) structure:** `pages/MapPage.tsx` decides what to show (origin, items, mode, selection,
+  search); `map/engine.ts` (MapLibre, lazy chunk) decides how: camera solving, fades, tube nudging, card/sign layout.
+  three.js (`map/tubes.ts`) is a second lazy chunk, loaded only when a train option is drawn (or warmed after the
+  first composition). The walk graph worker starts after MapLibre's first render, so tiles load first. MapLibre 6
+  needs its worker file: `setWorkerUrl(…maplibre-gl-worker.mjs?url)`.
+- 2026-12-07 — **Camera:** pitch 52, bearing 0, rotation/pitch gestures off. The camera is solved by trial `jumpTo`s
+  (binary search on zoom) so the origin sits ~36 % down the screen, centred, and every chosen venue fits inside the
+  screen minus card padding (top: search bar + 62 px, sides 26, bottom 84). The origin may slide sideways (to 24/76 %)
+  or lower (to 56 %) when that zooms in noticeably (small preference penalties). Min span 450 m across.
+- 2026-12-07 — **Zoom rule** (`logic/zoom.ts`, tested): candidates are one per venue (its next show today), so "the
+  nearest 5" are five places; cap 2.4 km walking; at least 3 (widening past the cap); min span 450 m. Search keeps the
+  home view's span (bounds metres) unless it holds > 5 venues (→ nearest 5) or none (→ first-load rule). Camera is
+  framed first from straight-line ×1.25 estimates, then reframed if walking distances change the set.
+- 2026-12-07 — **Fallback origin** (`logic/fallback.ts`): venues with shows today; cluster = venues within 700 m;
+  pick a cluster head with 3+ (weighted by size; biggest clusters on quiet nights), centroid + up to 140 m random
+  jitter, snapped onto the street graph (`nearest` worker call). Stored as `session.map.home` (kind `fallback`), so tab
+  switches and reloads keep it; a new session picks again. NYC test = rough five-borough polygon (`logic/geo.ts`).
+- 2026-12-07 — **Static:** a 2D MapLibre custom layer, full-screen fragment shader (value-noise TV snow at ~1.15 CSS
+  px grain, plum-grey, alpha 0.42, gentle large-scale variation). The clearing comes from a 1/3-resolution screen
+  mask canvas redrawn every frame (routes projected and stroked in 4 widening, fading passes: 10/18/28/40 m with
+  pixel minimums 12/21/32/46 px so it reads at the composition zoom; stubs 10/18 m; origin thinning = radial gradient
+  of max(300 m, 80 px)), uploaded as a texture and sampled with a 9-tap blur — soft edges, cheap on phones.
+- 2026-12-07 — **Routes/stubs:** GeoJSON line layers above the static: route #EFE6DA 3 px over a blurred dark shadow;
+  stubs (first 28 m of each named street meeting the route, `routing/stubs.ts` in the worker) 2.2 px with a fading
+  line-gradient. Basemap streets #3E3749 at 0.6 under the static; water #130F1A, parks #221D2A, both translucent
+  so tubes read beneath them.
+- 2026-12-07 — **Tubes:** three.js custom layer in local metres around the origin (one model matrix onto MapLibre's
+  mercator `mainMatrix`). Depth = 150 CSS px and diameter = 16 CSS px converted to metres at the composition zoom
+  (perspective-aware px/m at the origin). One swept TubeGeometry per train option: shaft down → quadratic bend →
+  centripetal Catmull-Rom along the stop-to-stop slice → bend → shaft up (no joints). Glossy shader (wrapped diffuse,
+  tight specular toward the tilted camera, rim), back-face additive halo, floor glow ribbons in the line colour at
+  1.75× depth, faint grid floor fading out, dark veil at half depth. The tube scene clears depth before/after itself.
+  Each tube may be shifted by ≤ 60 m (25 candidates) to minimise on-screen overlap with walking routes (underground
+  points projected with the last frame's matrix). Line circles = flat (`icon-pitch-alignment: map`) symbol icons
+  drawn on a canvas per line (Overpass 700; dark letter on N/Q/R/W).
+- 2026-12-07 — **Cards and signs:** DOM overlay, positioned every frame from geo anchors + screen offsets. Layout runs
+  on `idle`: an occupancy grid (4 px) of chrome (hard), routes, stubs, pipes, shafts, circles, dots, signs and
+  earlier cards (hard); each card tries 16 directions × 8 gaps and takes the cheapest (overlap ≫ leader crossing >
+  gap). Signs: each destination's two longest named stretches ≥ 45 m, one sign per street name across routes, slid
+  along the stretch to avoid dots/circles/other signs, rotated to the street's screen angle (kept readable).
+- 2026-12-07 — **Modes:** user pan/zoom (`movestart` with an originalEvent) → `mode: 'browse'`: composition fades
+  (320 ms; instant with reduced motion), every venue with shows today glows. Tapping a dot routes from the current
+  origin (and frames origin + venue above the half sheet), shows its card/route only and opens the `VenueSheet`;
+  empty-map tap / back / close returns to the base mode. Reset restores home and the first-load view.
+- 2026-12-07 — **Search:** venue names/aliases first (prefix > word start > substring), then NYC GeoSearch
+  autocomplete (250 ms debounce, aborts, results outside NYC dropped); submit = exact venue, else GeoSearch `search`;
+  friendly messages for no match and for network failure. A searched venue's own card reads "here".

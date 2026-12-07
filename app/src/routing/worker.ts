@@ -6,9 +6,10 @@
 import { WalkGraph, type LonLat, type WalkMeta } from './graph';
 import { route, routeMany, type ManyOptions, type Route } from './astar';
 import { planTrain, type SubwayData, type TrainOption } from './train';
+import { crossStubs } from './stubs';
 
-export interface RouteRequest { from: LonLat; to: LonLat; train?: boolean }
-export interface RouteResult extends Route { train: TrainOption | null }
+export interface RouteRequest { from: LonLat; to: LonLat; train?: boolean; /** also return cross-street stubs */ stubs?: boolean }
+export interface RouteResult extends Route { train: TrainOption | null; stubs?: LonLat[][] }
 export interface ManyRequest extends ManyOptions { from: LonLat; targets: LonLat[] }
 
 export class Router {
@@ -22,7 +23,14 @@ export class Router {
       train = planTrain(this.subway, req.from, req.to, r.minutes,
         (o, pts) => routeMany(this.graph, o, pts, { geometry: false, maxMeters: 2500 }).map((x) => x?.meters ?? null));
     }
-    return { ...r, train };
+    const out: RouteResult = { ...r, train };
+    if (req.stubs) out.stubs = crossStubs(this.graph, r.coords);
+    return out;
+  }
+
+  /** Nearest point on the street graph (null when nothing within ~1.5 km). */
+  nearest(p: LonLat): LonLat | null {
+    return this.graph.snap(p[0], p[1])?.point ?? null;
   }
 
   routeMany(req: ManyRequest): (Route | null)[] {
@@ -62,7 +70,8 @@ if (isWorker) {
       }
       if (!router) throw new Error('routing worker not initialised');
       const r = await router;
-      const result = type === 'route' ? r.route(args) : type === 'routeMany' ? r.routeMany(args) : undefined;
+      const result = type === 'route' ? r.route(args) : type === 'routeMany' ? r.routeMany(args)
+        : type === 'nearest' ? r.nearest(args.point) : undefined;
       if (result === undefined) throw new Error('unknown message ' + type);
       scope.postMessage({ id, ok: true, result });
     } catch (err) {

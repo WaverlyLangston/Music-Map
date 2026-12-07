@@ -45,6 +45,11 @@ export class RoutingClient {
     return this.call('routeMany', { ...opts, from, targets });
   }
 
+  async nearest(point: LonLat): Promise<LonLat | null> {
+    await this.ready;
+    return this.call('nearest', { point });
+  }
+
   terminate() { this.worker.terminate(); }
 }
 

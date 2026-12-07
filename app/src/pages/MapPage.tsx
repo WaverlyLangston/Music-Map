@@ -1,58 +1,448 @@
+/**
+ * Map page (spec "Map page"): first load with geolocation or the fallback origin, the zoom rule, the Dusk
+ * composition, fade + glowing dots on pan/zoom, tap a dot (route, card, dot sheet), reset, search (venues + NYC
+ * GeoSearch addresses) and "show on map". The map engine (MapLibre, three.js) is loaded lazily; the walk graph
+ * loads in the routing worker after the first basemap paint.
+ */
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { Page } from './Page';
 import { SearchBar } from '../components/SearchBar';
-import { Sheet } from '../components/Sheet';
-import { Star } from '../components/Star';
-import { showToast } from '../components/Toast';
-import { session, updatePage, setScroll } from '../state/session';
+import { VenueSheet } from '../components/EventSheet';
+import { session, updatePage, setScroll, type Origin } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
-import { formatDate, todayDate } from '../logic/time';
-import { useState } from 'preact/hooks';
+import { consumeMapFocus } from '../state/mapFocus';
+import { appData, appDataError, ensureAppData } from '../data/store';
+import { dataUrl, type AppEvent, type Venue } from '../data/load';
+import { compareByStart } from '../logic/time';
+import { firstView, searchView, spanOf, type ZoomCandidate } from '../logic/zoom';
+import { fallbackPoint } from '../logic/fallback';
+import { inNYC, meters, type LonLat } from '../logic/geo';
+import { todayIndex, cardActs, cardTime, venueMatches, exactVenue, type TodayIndex } from '../logic/mapdata';
+import { createRoutingClient, type RoutingClient } from '../routing/client';
+import type { RouteResult } from '../routing/worker';
+import type { MapEngine, CompItem, Insets } from '../map/engine';
+import { autocomplete, lookup, type Place } from '../map/geosearch';
 import './pages.css';
 
-/**
- * Map page — placeholder for milestone 4 (the Dusk map). Shows the Dusk background, the floating search bar in
- * its final position, the reset button, and a sample dot sheet so the sheet/back behaviour can be tried.
- */
+// ---------------------------------------------------------------------------------------------------------------
+// singletons (the map page stays mounted for the whole session)
+
+let router: RoutingClient | null = null;
+function getRouter(): RoutingClient {
+  if (!router) router = createRoutingClient(new URL(dataUrl(''), location.href).href);
+  return router;
+}
+
+let engine: MapEngine | null = null;
+let engineLoading: Promise<MapEngine> | null = null;
+
+const DEFAULT_HOME: LonLat = [-73.9903, 40.7359]; // Union Square, if there is nothing at all to go on
+
+function getPosition(timeout: number): Promise<LonLat | null> {
+  return new Promise((resolve) => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) return resolve(null);
+    const t = setTimeout(() => resolve(null), timeout + 500);
+    navigator.geolocation.getCurrentPosition(
+      (p) => { clearTimeout(t); resolve([p.coords.longitude, p.coords.latitude]); },
+      () => { clearTimeout(t); resolve(null); },
+      { enableHighAccuracy: false, timeout, maximumAge: 120000 },
+    );
+  });
+}
+
+const lonlat = (o: Origin | Venue): LonLat => [o.lon, o.lat];
+
+interface Suggestion {
+  kind: 'venue' | 'place';
+  label: string;
+  sub?: string;
+  lon: number;
+  lat: number;
+  venueId?: string;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+
 export function MapPage({ visible }: { visible: boolean }) {
   const s = session.value;
+  const m = s.map;
+  const data = appData.value;
   const sheet = s.layers.map.find((l) => l.kind === 'sheet');
-  const [demoStar, setDemoStar] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const resetRef = useRef<HTMLButtonElement>(null);
+  const [ready, setReady] = useState(!!engine);
+  const [homeReady, setHomeReady] = useState(!!m.home);
+  const [suggest, setSuggest] = useState<Suggestion[]>([]);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [focusEvent, setFocusEvent] = useState<string | null>(null);
+  const token = useRef(0);
+  const baseItems = useRef<CompItem[]>([]);
+  const today = useRef<TodayIndex | null>(null);
+  const msgTimer = useRef<ReturnType<typeof setTimeout>>();
+  const geoAbort = useRef<AbortController | null>(null);
+  const geoTimer = useRef<ReturnType<typeof setTimeout>>();
+
+  useEffect(() => ensureAppData(), []);
+
+  // ---- engine: created the first time the map page is visible, never re-created on tab switches
+  useEffect(() => {
+    if (!visible || engine || engineLoading || !rootRef.current) return;
+    const root = rootRef.current;
+    engineLoading = import('../map/engine').then((mod) => {
+      engine = new mod.MapEngine({
+        container: root,
+        dataBase: new URL(dataUrl(''), location.href).href,
+        camera: session.value.map.camera,
+        onTapVenue: (id) => void selectVenue(id, { fit: true }),
+        onTapEmpty: () => deselect(true),
+        onUserMove: onUserMove,
+        onCamera: (c) => updatePage('map', { camera: c }),
+        chrome: () => [searchRef.current, resetRef.current, root.parentElement?.querySelector('.sheet')].filter(Boolean) as Element[],
+        onFirstPaint: () => {
+          getRouter(); // start loading the walk graph once the basemap is drawing
+          (window as unknown as { __mapFirstPaint?: number }).__mapFirstPaint = performance.now();
+        },
+      });
+      (window as unknown as { __tunedInMap?: MapEngine }).__tunedInMap = engine; // tests and debugging
+      setReady(true);
+      return engine;
+    });
+  }, [visible]);
+
+  // ---- today's shows (recomputed when the data arrives)
+  useEffect(() => {
+    if (!data) return;
+    today.current = todayIndex(data.events.events, data.venueById);
+    if (ready && engine) void engine.setTodayVenues(today.current.venues.map((v) => ({ id: v.id, lon: v.lon, lat: v.lat })));
+  }, [data, ready]);
+
+  // ---- home: the user's location in NYC, else this session's fallback point
+  useEffect(() => {
+    if (!ready || !data || session.value.map.home) return;
+    let alive = true;
+    (async () => {
+      const pos = await getPosition(7000);
+      let home: Origin;
+      if (pos && inNYC(pos)) home = { lon: pos[0], lat: pos[1], kind: 'user' };
+      else {
+        const idx = today.current ?? todayIndex(data.events.events, data.venueById);
+        const p = fallbackPoint(idx.venues) ?? DEFAULT_HOME;
+        engine?.setMarkers(p, null, p); // show "you" early; snapped onto a street below
+        const snapped = await getRouter().nearest(p).catch(() => null);
+        const q = snapped && meters(snapped, p) < 300 ? snapped : p;
+        home = { lon: q[0], lat: q[1], kind: 'fallback' };
+      }
+      if (!alive) return;
+      updatePage('map', { home, origin: home, camera: null, mode: 'composition' });
+      setHomeReady(true);
+    })();
+    return () => { alive = false; };
+  }, [ready, data]);
+
+  // ---- first composition (or restore after a reload)
+  useEffect(() => {
+    if (!ready || !data || !homeReady || !engine) return;
+    const st = session.value.map;
+    if (!st.origin) return;
+    if (st.camera) {
+      engine.jumpTo(st.camera);
+      void compose(st.origin.kind === 'search' ? 'search' : 'first', { keepCamera: true });
+      if (st.selectedVenue && session.value.layers.map.some((l) => l.id === `dot:${st.selectedVenue}`)) void selectVenue(st.selectedVenue, { fit: false });
+    } else void compose('first');
+  }, [ready, data, homeReady]);
+
+  // ---- "show on map" from search / profile
+  const focusSeq = m.focusRequest?.seq;
+  useEffect(() => {
+    if (!m.focusRequest || !ready || !data || !homeReady) return;
+    const req = consumeMapFocus();
+    if (req) void selectVenue(req.venueId, { fit: true, eventId: req.eventId });
+  }, [focusSeq, ready, data, homeReady]);
+
+  // ---- the sheet was closed (back gesture, close button, drag): drop the selection too
+  useEffect(() => {
+    if (!sheet && session.value.map.selectedVenue) deselect(false);
+  }, [!!sheet]);
+
+  // ---- keep the map sized when the page becomes visible again
+  useEffect(() => {
+    if (visible) engine?.resize();
+  }, [visible]);
+
+  // ------------------------------------------------------------------------------------------------------------
+
+  function insets(withSheet: boolean): Insets {
+    const root = rootRef.current;
+    const H = root?.clientHeight ?? 700;
+    const sb = searchRef.current;
+    const top = sb ? sb.getBoundingClientRect().bottom - (root?.getBoundingClientRect().top ?? 0) : 60;
+    if (withSheet) return { top: top + 58, left: 50, right: 50, bottom: H * 0.5 + 34 };
+    return { top: top + 62, left: 26, right: 26, bottom: 84 };
+  }
+
+  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number } = {}): CompItem {
+    const events = today.current?.byVenue.get(v.id) ?? [];
+    const e = opts.event ?? events[0];
+    return {
+      id: v.id,
+      lon: v.lon,
+      lat: v.lat,
+      name: v.name,
+      acts: cardActs(e),
+      time: cardTime(e),
+      walkMin: opts.here ? 0 : r ? r.minutes : opts.estimate ?? null,
+      here: opts.here,
+      route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs } : null,
+      train: !opts.here && r?.train && r.train.minutes <= r.minutes ? r.train : null,
+    };
+  }
+
+  /** Draw the composition from the current origin. kind 'first' = zoom rule; 'search' = keep the home span. */
+  async function compose(kind: 'first' | 'search', opts: { keepCamera?: boolean } = {}) {
+    const eng = engine;
+    const d = appData.value;
+    const st = session.value.map;
+    const origin = st.origin;
+    if (!eng || !d || !origin) return;
+    const my = ++token.current;
+    const idx = today.current ?? todayIndex(d.events.events, d.venueById);
+    today.current = idx;
+    const o = lonlat(origin);
+    const home = st.home ? lonlat(st.home) : o;
+    eng.setMarkers(home, origin.kind === 'search' ? o : null, o);
+    void eng.setTodayVenues(idx.venues.map((v) => ({ id: v.id, lon: v.lon, lat: v.lat })));
+    eng.setGlow(st.mode === 'browse');
+
+    if (!idx.venues.length) {
+      eng.showQuiet('no shows tonight|try search for another night');
+      if (!opts.keepCamera) eng.frame(o, [], insets(false), { minSpan: 1400 });
+      baseItems.current = [];
+      await eng.setComposition([]);
+      return;
+    }
+    eng.showQuiet(null);
+
+    // Distances: a quick straight-line estimate frames the camera right away; walking distances replace it
+    // as soon as the routing worker has the graph.
+    const estimate = (v: Venue) => meters(o, [v.lon, v.lat]) * 1.25;
+    const choose = (cands: ZoomCandidate[]) => (kind === 'search' && st.homeSpan ? searchView(o, cands, st.homeSpan) : firstView(o, cands));
+    const estCands: ZoomCandidate[] = idx.venues.map((v) => ({ id: v.id, lon: v.lon, lat: v.lat, meters: estimate(v) }));
+    let view = choose(estCands);
+    const framePts = (ids: string[]) => ids.map((id) => d.venueById.get(id)!).map((v) => [v.lon, v.lat] as LonLat);
+    if (!opts.keepCamera) eng.frame(o, framePts(view.ids), insets(false));
+
+    const r = getRouter();
+    let walk: (number | null)[] | null = null;
+    try {
+      const res = await r.routeMany(o, idx.venues.map((v) => [v.lon, v.lat] as LonLat), { maxMeters: 6000, geometry: false });
+      walk = res.map((x) => x?.meters ?? null);
+    } catch { walk = null; }
+    if (my !== token.current) return;
+    const cands: ZoomCandidate[] = idx.venues.map((v, i) => ({ id: v.id, lon: v.lon, lat: v.lat, meters: walk ? walk[i] : estimate(v) }));
+    const v2 = choose(cands);
+    if (kind === 'first' && origin.kind !== 'search') updatePage('map', { homeSpan: spanOf(v2.bounds) });
+    if (!opts.keepCamera && v2.ids.join() !== view.ids.join()) eng.frame(o, framePts(v2.ids), insets(false), { animate: true });
+    view = v2;
+
+    const searchVenue = st.searchVenue;
+    const routes = await Promise.all(view.ids.map((id) => {
+      if (id === searchVenue) return Promise.resolve(null);
+      const v = d.venueById.get(id)!;
+      return walk ? r.route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null) : Promise.resolve(null);
+    }));
+    if (my !== token.current) return;
+    const items = view.ids.map((id, i) => {
+      const v = d.venueById.get(id)!;
+      return itemFor(v, routes[i], { here: id === searchVenue, estimate: estimate(v) / 80 });
+    });
+    if (searchVenue && !view.ids.includes(searchVenue)) {
+      const sv = d.venueById.get(searchVenue);
+      if (sv && idx.byVenue.has(searchVenue)) items.unshift(itemFor(sv, null, { here: true }));
+    }
+    baseItems.current = items;
+    if (session.value.map.selectedVenue) return; // a tapped venue's route is showing; base returns on deselect
+    await eng.setComposition(items);
+    if (session.value.map.mode === 'browse') { eng.setCompositionVisible(false); eng.setGlow(true); }
+    eng.warmTubes();
+  }
+
+  async function selectVenue(id: string, opts: { fit: boolean; eventId?: string | null }) {
+    const eng = engine;
+    const d = appData.value;
+    const st = session.value.map;
+    const v = d?.venueById.get(id);
+    if (!eng || !d || !v || !st.origin) return;
+    const my = ++token.current;
+    setFocusEvent(opts.eventId ?? null);
+    updatePage('map', { selectedVenue: id });
+    openLayer({ kind: 'sheet', id: `dot:${id}` }, 'map');
+    const o = lonlat(st.origin);
+    const here = st.searchVenue === id;
+    const event = opts.eventId ? d.eventById.get(opts.eventId) : undefined;
+    const ins = insets(true);
+    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], ins, { animate: true, maxZoom: 16.2, minSpan: 500 });
+    eng.setGlow(session.value.map.mode === 'browse');
+    const r = here ? null : await getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
+    if (my !== token.current) return;
+    await eng.setComposition([itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 })]);
+  }
+
+  function deselect(closeSheet: boolean) {
+    const st = session.value.map;
+    if (!st.selectedVenue) return;
+    token.current++;
+    updatePage('map', { selectedVenue: null });
+    if (closeSheet && session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    const eng = engine;
+    if (!eng) return;
+    if (st.mode === 'browse') {
+      void eng.setComposition([]);
+      eng.setGlow(true);
+    } else void eng.setComposition(baseItems.current);
+  }
+
+  function onUserMove() {
+    const st = session.value.map;
+    if (st.mode !== 'browse') updatePage('map', { mode: 'browse' });
+    if (!st.selectedVenue) engine?.setCompositionVisible(false);
+    engine?.setGlow(true);
+  }
+
+  function reset() {
+    const st = session.value.map;
+    if (!st.home) return;
+    token.current++;
+    if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    updatePage('map', { origin: st.home, searchText: '', selectedVenue: null, searchVenue: null, mode: 'composition', camera: null });
+    setSuggestOpen(false);
+    setMessage(null);
+    void compose('first');
+  }
+
+  // ---- search
+
+  function say(text: string) {
+    setMessage(text);
+    clearTimeout(msgTimer.current);
+    msgTimer.current = setTimeout(() => setMessage(null), 4500);
+  }
+
+  function onSearchInput(text: string) {
+    updatePage('map', { searchText: text });
+    setMessage(null);
+    const d = appData.value;
+    const venues = d ? venueMatches(d.venues, text) : [];
+    const vs: Suggestion[] = venues.map((v) => ({ kind: 'venue', label: v.name, sub: v.address, lon: v.lon, lat: v.lat, venueId: v.id }));
+    setSuggest(vs);
+    setSuggestOpen(!!text.trim());
+    clearTimeout(geoTimer.current);
+    geoAbort.current?.abort();
+    if (text.trim().length < 3) return;
+    geoTimer.current = setTimeout(async () => {
+      const ac = new AbortController();
+      geoAbort.current = ac;
+      try {
+        const places = await autocomplete(text.trim(), ac.signal);
+        if (ac.signal.aborted) return;
+        const ps: Suggestion[] = places.slice(0, 4).map((p) => ({ kind: 'place', label: p.label, lon: p.lon, lat: p.lat }));
+        setSuggest([...vs, ...ps]);
+      } catch {
+        /* offline or blocked: venue suggestions still work */
+      }
+    }, 250);
+  }
+
+  async function goToSearch(sg: Suggestion) {
+    token.current++;
+    geoAbort.current?.abort();
+    clearTimeout(geoTimer.current);
+    setSuggestOpen(false);
+    setMessage(null);
+    if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    (document.activeElement as HTMLElement | null)?.blur?.();
+    updatePage('map', {
+      origin: { lon: sg.lon, lat: sg.lat, kind: 'search', label: sg.label },
+      searchText: sg.label,
+      searchVenue: sg.venueId ?? null,
+      selectedVenue: null,
+      mode: 'composition',
+    });
+    await compose('search');
+  }
+
+  async function onSearchSubmit(text: string) {
+    const q = text.trim();
+    if (!q) return;
+    const d = appData.value;
+    const v = d ? exactVenue(d.venues, q) ?? (suggest[0]?.kind === 'venue' && suggest[0].label.toLowerCase().startsWith(q.toLowerCase()) ? d.venueById.get(suggest[0].venueId!) : null) : null;
+    if (v) return goToSearch({ kind: 'venue', label: v.name, lon: v.lon, lat: v.lat, venueId: v.id });
+    let place: Place | null = null;
+    try {
+      place = await lookup(q);
+    } catch {
+      setSuggestOpen(false);
+      return say("Address search isn't reachable right now — try a venue name.");
+    }
+    if (!place) {
+      setSuggestOpen(false);
+      return say("Couldn't find that in New York City — try a venue or a street address.");
+    }
+    return goToSearch({ kind: 'place', label: place.label, lon: place.lon, lat: place.lat });
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+
+  const selected = m.selectedVenue && data ? data.venueById.get(m.selectedVenue) ?? null : null;
+  const sheetEvents = (() => {
+    if (!selected || !data) return [];
+    const list = [...(today.current?.byVenue.get(selected.id) ?? [])];
+    const fe = focusEvent ? data.eventById.get(focusEvent) : undefined;
+    if (fe && fe.v === selected.id && !list.includes(fe)) list.push(fe);
+    return list.sort(compareByStart);
+  })();
 
   return (
     <Page id="map" visible={visible} label="Map" class="map-page">
-      <div class="map-canvas" aria-hidden="true">
-        <div class="map-static" />
-        <div class="you-dot" />
+      <div ref={rootRef} class="map-root" aria-label="Map of tonight's shows" role="region" />
+
+      <div ref={searchRef} class="map-search-wrap">
+        <SearchBar
+          class="map-search"
+          label="Search venues or NYC addresses"
+          value={m.searchText}
+          onInput={onSearchInput}
+          onSubmit={(v) => void onSearchSubmit(v)}
+        />
+        {suggestOpen && suggest.length > 0 && (
+          <ul class="map-suggest card" role="listbox" aria-label="Suggestions">
+            {suggest.map((sg, i) => (
+              <li key={`${sg.kind}:${sg.label}:${i}`} role="option" aria-selected="false">
+                <button type="button" class="map-suggest-item" onClick={() => void goToSearch(sg)}>
+                  <span class={sg.kind === 'venue' ? 'name map-suggest-venue' : 'map-suggest-place'}>{sg.label}</span>
+                  {sg.sub && <span class="faint map-suggest-sub">{sg.sub}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {message && (
+          <p class="map-message card" role="status">
+            {message}
+          </p>
+        )}
       </div>
 
-      <SearchBar
-        class="map-search"
-        label="Search venues or NYC addresses"
-        value={s.map.searchText}
-        onInput={(v) => updatePage('map', { searchText: v })}
-        onSubmit={(v) => v.trim() && showToast('Search moves the origin once the map is built (milestone 4).')}
-      />
-
-      <div class="placeholder map-note card">
-        <h1>The map goes here</h1>
-        <p>
-          Milestone 4: a tilted Dusk map of the shows closest to you {formatDate(todayDate())} — walking routes on real
-          streets, glossy subway tubes, NYC street signs and cards with venue, acts, time and walk minutes. Tap a dot for
-          its route and sheet.
+      {appDataError.value && (
+        <p class="map-message map-error card" role="alert">
+          Couldn't load tonight's shows. <button class="btn" onClick={() => ensureAppData()}>Try again</button>
         </p>
-        <button class="btn" onClick={() => openLayer({ kind: 'sheet', id: 'dot:sample' })}>
-          Preview a dot sheet
-        </button>
-      </div>
+      )}
 
-      <button
-        class="icon-btn card map-reset"
-        aria-label="Reset view"
-        onClick={() => {
-          updatePage('map', { searchText: '', selectedVenue: null, camera: null });
-          showToast('View reset');
-        }}
-      >
+      <p class="map-attrib faint">© OpenStreetMap</p>
+
+      <button ref={resetRef} class="icon-btn card map-reset" aria-label="Reset view" onClick={reset}>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
           <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
           <path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke-linecap="round" />
@@ -60,36 +450,15 @@ export function MapPage({ visible }: { visible: boolean }) {
         </svg>
       </button>
 
-      <Sheet
-        open={!!sheet}
+      <VenueSheet
+        open={!!sheet && !!selected}
         full={!!sheet?.full}
         onFullChange={(full) => patchTopLayer({ full }, 'map')}
         onClose={() => closeLayer('map')}
-        label="Sample venue"
-        header={
-          <>
-            <h2 class="name">Sample venue</h2>
-            <p>123 Example St, Manhattan</p>
-          </>
-        }
         onScroll={(y) => setScroll('sheet:map', y)}
-      >
-        <div class="sample-event">
-          <div class="sample-row">
-            <div>
-              <div class="name sample-act">First Act, Second Act</div>
-              <div class="dim">{formatDate(todayDate())} · 8:00 PM</div>
-              <div class="faint">price not listed</div>
-            </div>
-            <Star on={demoStar} onToggle={setDemoStar} label="sample event" />
-          </div>
-          <p class="placeholder">
-            The real dot sheet (milestone 4) lists the venue's events today in start order with performers, time, price,
-            ticket link, star and "attended?". Drag the handle up for full height; drag down, press Esc or use the back
-            gesture to close.
-          </p>
-        </div>
-      </Sheet>
+        venue={selected}
+        events={sheetEvents}
+      />
     </Page>
   );
 }

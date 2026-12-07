@@ -1,0 +1,820 @@
+/**
+ * The Dusk map engine: MapLibre (PMTiles basemap), the static custom layer, the three.js tube layer (lazy), the
+ * route/stub/dot/line-circle GeoJSON layers and a DOM overlay for the flat cards, leaders and street signs.
+ *
+ * The page (MapPage.tsx) decides *what* to show (origin, composition items, browse mode, selection); the engine
+ * decides *how*: camera solving (tilted, north up, origin a third of the way down), fades, tube nudging and the
+ * screen-space layout of signs and cards. Loaded with a dynamic import so MapLibre is its own chunk.
+ */
+import { Map as MapLibreMap, Marker, MercatorCoordinate, addProtocol, setWorkerUrl, type GeoJSONSource, type Map as MLMap, type MapMouseEvent } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import { Protocol } from 'pmtiles';
+import { duskStyle } from './style';
+import { StaticLayer } from './staticLayer';
+import { Occupancy, placeCard, type Pt } from './layout';
+import type { TubesLayer, TubeSpec } from './tubes';
+import { meters, offset, type LonLat } from '../logic/geo';
+import type { TrainOption } from '../routing/train';
+import type { Street } from '../routing/astar';
+import './map.css';
+
+export const PITCH = 52;
+const NYC_BOUNDS: [LonLat, LonLat] = [[-74.45, 40.4], [-73.5, 41.05]];
+
+export interface CompItem {
+  id: string;
+  lon: number;
+  lat: number;
+  name: string;
+  /** up to two acts, already joined */
+  acts: string;
+  /** '8:00 PM' | 'time not listed' */
+  time: string;
+  walkMin: number | null;
+  /** the searched venue itself (origin is here) */
+  here?: boolean;
+  route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][] } | null;
+  train: TrainOption | null;
+}
+
+export interface DotVenue {
+  id: string;
+  lon: number;
+  lat: number;
+}
+
+export interface CameraState {
+  center: [number, number];
+  zoom: number;
+  bearing: number;
+  pitch: number;
+}
+
+export interface EngineOptions {
+  container: HTMLElement;
+  dataBase: string; // absolute URL of the data folder (…/data/)
+  camera: CameraState | null;
+  onTapVenue: (id: string) => void;
+  onTapEmpty: () => void;
+  onUserMove: () => void;
+  onCamera: (c: CameraState) => void;
+  /** Elements the cards must not cover (search bar, reset button, open sheet). */
+  chrome: () => Element[];
+  onFirstPaint?: () => void;
+}
+
+export interface Insets {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
+const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FADE_MS = 320;
+
+let protocolAdded = false;
+
+interface PlacedCard { id: string; el: HTMLElement; dx: number; dy: number; lead: [Pt, Pt]; at: LonLat }
+interface PlacedSign { el: HTMLElement; at: LonLat; along: LonLat; w: number }
+
+export class MapEngine {
+  readonly map: MLMap;
+  private o: EngineOptions;
+  private overlay: HTMLDivElement;
+  private svg: SVGSVGElement;
+  private staticLayer: StaticLayer;
+  private tubes: TubesLayer | null = null;
+  private tubesLoading: Promise<void> | null = null;
+  private youMarker: Marker;
+  private pinMarker: Marker;
+  private origin: LonLat | null = null;
+  private items: CompItem[] = [];
+  private shown = false; // composition target state
+  private compAlpha = 0; // animated 0..1 (mask clearing)
+  private alphaAnim = 0;
+  private cards: PlacedCard[] = [];
+  private signs: PlacedSign[] = [];
+  private circles: { ref: string; at: LonLat }[] = [];
+  private tubeNudges: [number, number][] = [];
+  private tubeSpecs: TubeSpec[] = [];
+  private layoutQueued = false;
+  private solving = false;
+  private styleReady: Promise<void>;
+  private todayDots: DotVenue[] = [];
+  private compIds = new Set<string>();
+  private lcImages = new Set<string>();
+  private quiet: HTMLElement | null = null;
+
+  constructor(o: EngineOptions) {
+    this.o = o;
+    if (!protocolAdded) {
+      setWorkerUrl(maplibreWorkerUrl);
+      const protocol = new Protocol();
+      addProtocol('pmtiles', protocol.tile);
+      protocolAdded = true;
+    }
+    const cam = o.camera;
+    this.map = new MapLibreMap({
+      container: o.container,
+      style: duskStyle(`${o.dataBase}tiles/nyc.pmtiles`),
+      center: cam?.center ?? [-73.985, 40.735],
+      zoom: cam?.zoom ?? 13.2,
+      pitch: PITCH,
+      bearing: 0,
+      maxPitch: 60,
+      minZoom: 10.5,
+      maxZoom: 18,
+      maxBounds: NYC_BOUNDS,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      attributionControl: false,
+      fadeDuration: 0,
+      renderWorldCopies: false,
+      pixelRatio: Math.min(2, typeof devicePixelRatio === 'number' ? devicePixelRatio : 1),
+      canvasContextAttributes: { antialias: true },
+    });
+    this.map.touchZoomRotate.disableRotation();
+    this.map.keyboard.disableRotation();
+
+    this.overlay = document.createElement('div');
+    this.overlay.className = 'map-overlay';
+    this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    this.svg.setAttribute('class', 'map-leaders');
+    this.overlay.appendChild(this.svg);
+    o.container.appendChild(this.overlay);
+
+    const you = document.createElement('div');
+    you.className = 'you-dot';
+    you.setAttribute('aria-hidden', 'true');
+    this.youMarker = new Marker({ element: you, pitchAlignment: 'viewport', rotationAlignment: 'viewport' });
+    const pin = document.createElement('div');
+    pin.className = 'search-pin';
+    pin.setAttribute('aria-hidden', 'true');
+    pin.innerHTML = '<svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 29c0 0 9-10.2 9-17.2A9 9 0 0 0 2 11.8C2 18.8 11 29 11 29z" fill="#EFE6DA" stroke="#1C1824" stroke-width="1.4"/><circle cx="11" cy="11.6" r="3.4" fill="#1C1824"/></svg>';
+    this.pinMarker = new Marker({ element: pin, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' });
+
+    this.staticLayer = new StaticLayer((ctx) => this.paintMask(ctx));
+
+    this.styleReady = new Promise((resolve) => {
+      this.map.on('load', () => {
+        this.map.addLayer(this.staticLayer, 'stubs');
+        resolve();
+      });
+    });
+    this.map.once('render', () => o.onFirstPaint?.());
+    this.map.on('render', () => this.positionOverlay());
+    this.map.on('movestart', (e) => {
+      if (this.solving) return;
+      if ((e as { originalEvent?: Event }).originalEvent) this.o.onUserMove();
+    });
+    this.map.on('moveend', () => {
+      if (this.solving) return;
+      this.o.onCamera(this.camera());
+    });
+    this.map.on('click', (e) => this.onClick(e));
+  }
+
+  whenReady(): Promise<void> {
+    return this.styleReady;
+  }
+
+  camera(): CameraState {
+    const c = this.map.getCenter();
+    return { center: [c.lng, c.lat], zoom: this.map.getZoom(), bearing: 0, pitch: this.map.getPitch() };
+  }
+
+  resize(): void {
+    this.map.resize();
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+  // markers and dots
+
+  setMarkers(you: LonLat | null, pin: LonLat | null, origin: LonLat | null): void {
+    this.origin = origin;
+    if (you) this.youMarker.setLngLat(you).addTo(this.map);
+    else this.youMarker.remove();
+    if (pin) this.pinMarker.setLngLat(pin).addTo(this.map);
+    else this.pinMarker.remove();
+    this.map.triggerRepaint();
+  }
+
+  async setTodayVenues(list: DotVenue[]): Promise<void> {
+    this.todayDots = list;
+    await this.styleReady;
+    this.updateDots();
+  }
+
+  private updateDots(): void {
+    const src = this.map.getSource('dots') as GeoJSONSource | undefined;
+    src?.setData({
+      type: 'FeatureCollection',
+      features: this.todayDots.map((v) => ({
+        type: 'Feature',
+        properties: { id: v.id, comp: this.compIds.has(v.id) ? 1 : 0 },
+        geometry: { type: 'Point', coordinates: [v.lon, v.lat] },
+      })),
+    });
+  }
+
+  /** Browse mode: every venue with shows today glows through the static. */
+  setGlow(on: boolean): void {
+    this.styleReady.then(() => {
+      const d = reduced() ? 0 : FADE_MS;
+      this.map.setPaintProperty('dots-glow', 'circle-opacity-transition', { duration: d });
+      this.map.setPaintProperty('dots-glow', 'circle-opacity', on ? 0.42 : 0);
+      this.map.setPaintProperty('dots', 'circle-opacity', on ? 0.95 : ['case', ['==', ['get', 'comp'], 1], 1, 0.5]);
+      this.map.setPaintProperty('dots', 'circle-radius', on ? 3.4 : ['case', ['==', ['get', 'comp'], 1], 3.6, 2.6]);
+    });
+  }
+
+  showQuiet(text: string | null): void {
+    if (!text) { this.quiet?.remove(); this.quiet = null; return; }
+    if (!this.quiet) {
+      this.quiet = document.createElement('div');
+      this.quiet.className = 'map-quiet mcard';
+      this.overlay.appendChild(this.quiet);
+    }
+    this.quiet.innerHTML = '';
+    const [a, b] = text.split('|');
+    const t = document.createElement('div');
+    t.className = 'mcard-name';
+    t.textContent = a;
+    this.quiet.appendChild(t);
+    if (b) {
+      const s = document.createElement('div');
+      s.className = 'mcard-meta';
+      s.textContent = b;
+      this.quiet.appendChild(s);
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+  // camera
+
+  /**
+   * Solve and move to a camera that shows `points` (venues) and the origin inside the screen minus `insets`, tilted
+   * 52°, north up, the origin about a third of the way down. `minSpan` metres across is the closest zoom.
+   */
+  frame(origin: LonLat, points: LonLat[], insets: Insets, opts: { animate?: boolean; minSpan?: number; maxZoom?: number } = {}): void {
+    const map = this.map;
+    const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
+    if (W < 10 || H < 10) return;
+    const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: 0 };
+    const minSpan = opts.minSpan ?? 450;
+    const pts = [origin, ...points, offset(origin, -minSpan / 2, 0), offset(origin, minSpan / 2, 0)];
+    const rect = { l: insets.left, t: insets.top, r: W - insets.right, b: H - insets.bottom };
+    if (rect.r - rect.l < 40 || rect.b - rect.t < 40) return;
+    this.solving = true;
+    const place = (z: number, ty: number, txf: number) => {
+      map.jumpTo({ center: origin, zoom: z, pitch: PITCH, bearing: 0 });
+      const tx = rect.l + txf * (rect.r - rect.l), tyPx = ty * H;
+      for (let k = 0; k < 2; k++) {
+        const s = map.project(origin);
+        const c = map.unproject([W / 2 + (s.x - tx), H / 2 + (s.y - tyPx)]);
+        map.jumpTo({ center: c });
+      }
+    };
+    const fits = () => pts.every((p) => {
+      const s = map.project(p);
+      return s.x >= rect.l && s.x <= rect.r && s.y >= rect.t && s.y <= rect.b;
+    });
+    const solveZ = (ty: number, txf: number) => {
+      let lo = 10.5, hi = opts.maxZoom ?? 16.6;
+      place(lo, ty, txf);
+      if (!fits()) return lo;
+      for (let i = 0; i < 10; i++) {
+        const mid = (lo + hi) / 2;
+        place(mid, ty, txf);
+        if (fits()) lo = mid; else hi = mid;
+      }
+      return lo;
+    };
+    // The origin sits about a third of the way down, centred; it may slide sideways or lower when that lets the
+    // shows fill the screen (small preference penalties keep it near the design position).
+    let best = { z: -Infinity, score: -Infinity, ty: 0.36, tx: 0.5 };
+    for (const ty of [0.36, 0.46, 0.56]) for (const tx of [0.5, 0.36, 0.64, 0.24, 0.76]) {
+      const z = solveZ(ty, tx);
+      const score = z - 0.6 * Math.abs(tx - 0.5) - 0.8 * Math.abs(ty - 0.36);
+      if (score > best.score) best = { z, score, ty, tx };
+    }
+    place(best.z, best.ty, best.tx);
+    const end = { center: map.getCenter(), zoom: map.getZoom() };
+    map.jumpTo(start);
+    this.solving = false;
+    if (opts.animate && !reduced()) map.easeTo({ ...end, pitch: PITCH, bearing: 0, duration: 700 });
+    else map.jumpTo({ ...end, pitch: PITCH, bearing: 0 });
+  }
+
+  jumpTo(c: CameraState): void {
+    this.map.jumpTo({ center: c.center, zoom: c.zoom, pitch: PITCH, bearing: 0 });
+  }
+
+  /** Is the point inside the screen minus insets? */
+  inView(p: LonLat, insets: Insets): boolean {
+    const s = this.map.project(p);
+    const c = this.map.getContainer();
+    return s.x >= insets.left && s.x <= c.clientWidth - insets.right && s.y >= insets.top && s.y <= c.clientHeight - insets.bottom;
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+  // composition
+
+  /** Show these items (routes, trains, cards, signs). The layout runs once the camera settles, then fades in. */
+  async setComposition(items: CompItem[]): Promise<void> {
+    await this.styleReady;
+    this.items = items;
+    this.compIds = new Set(items.map((i) => i.id));
+    this.updateDots();
+    this.clearOverlay();
+    const routes = items.filter((i) => i.route && i.route.coords.length > 1);
+    (this.map.getSource('routes') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: routes.map((i) => ({ type: 'Feature', properties: { id: i.id }, geometry: { type: 'LineString', coordinates: i.route!.coords } })),
+    });
+    (this.map.getSource('stubs') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: routes.flatMap((i) => (i.route!.stubs ?? []).filter((s) => s.length > 1).map((s) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates: s } }))),
+    });
+    this.tubeSpecs = items.filter((i) => i.train && i.train.tube.length > 1).map((i) => ({ ref: i.train!.ref, color: i.train!.muted ?? i.train!.colour ?? '#9F9D9E', coords: i.train!.tube }));
+    (this.map.getSource('circles') as GeoJSONSource).setData({ type: 'FeatureCollection', features: [] });
+    this.setLayerOpacity(0, 0);
+    this.tubes?.fade(0, 0);
+    this.compAlpha = 0;
+    this.shown = items.length > 0;
+    if (this.tubeSpecs.length) void this.loadTubes();
+    this.queueLayout();
+  }
+
+  /** Fade the composition out (user pan/zoom) or back in. */
+  setCompositionVisible(on: boolean): void {
+    if (on === this.shown) return;
+    this.shown = on;
+    if (on) this.queueLayout();
+    else this.applyVisibility();
+  }
+
+  get compositionVisible(): boolean {
+    return this.shown;
+  }
+
+  private loadTubes(): Promise<void> {
+    if (!this.tubesLoading) {
+      this.tubesLoading = import('./tubes').then(async (m) => {
+        await this.styleReady;
+        this.tubes = new m.TubesLayer();
+        this.map.addLayer(this.tubes, 'water');
+        this.queueLayout();
+      });
+    }
+    return this.tubesLoading;
+  }
+
+  /** Preload three.js (after the first map is up) so the first train option draws without a wait. */
+  warmTubes(): void {
+    void this.loadTubes();
+  }
+
+  private queueLayout(): void {
+    if (this.layoutQueued) return;
+    this.layoutQueued = true;
+    const run = () => {
+      this.layoutQueued = false;
+      if (this.map.isMoving()) { this.queueLayout(); return; }
+      this.layout();
+    };
+    this.map.once('idle', run);
+    this.map.triggerRepaint();
+  }
+
+  private setLayerOpacity(v: number, ms: number): void {
+    for (const [id, prop, full] of [
+      ['route', 'line-opacity', 1],
+      ['route-shadow', 'line-opacity', 0.75],
+      ['stubs', 'line-opacity', 1],
+      ['line-circles', 'icon-opacity', 1],
+    ] as const) {
+      this.map.setPaintProperty(id, `${prop}-transition`, { duration: ms, delay: 0 });
+      this.map.setPaintProperty(id, prop, v * full);
+    }
+  }
+
+  private applyVisibility(): void {
+    const ms = reduced() ? 0 : FADE_MS;
+    const on = this.shown;
+    this.setLayerOpacity(on ? 1 : 0, ms);
+    this.tubes?.fade(on ? 1 : 0, ms);
+    this.overlay.classList.toggle('is-hidden', !on);
+    this.overlay.style.transitionDuration = `${ms}ms`;
+    // animate the mask clearing
+    cancelAnimationFrame(this.alphaAnim);
+    const from = this.compAlpha, to = on ? 1 : 0, t0 = performance.now();
+    const step = () => {
+      const k = ms ? Math.min(1, (performance.now() - t0) / ms) : 1;
+      this.compAlpha = from + (to - from) * k;
+      this.map.triggerRepaint();
+      if (k < 1) this.alphaAnim = requestAnimationFrame(step);
+    };
+    step();
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+  // projection helpers
+
+  private project(p: LonLat): Pt {
+    const s = this.map.project(p);
+    return [s.x, s.y];
+  }
+
+  /** Screen position of a point `depth` metres below the street (camera ray through it, met with the ground). */
+  private projectDeep(p: LonLat, depth: number): Pt {
+    const M = this.staticLayer.matrix;
+    if (!M) return this.project(p);
+    const P = MercatorCoordinate.fromLngLat({ lng: p[0], lat: p[1] }, -depth);
+    const x = M[0] * P.x + M[4] * P.y + M[8] * P.z + M[12];
+    const y = M[1] * P.x + M[5] * P.y + M[9] * P.z + M[13];
+    const w = M[3] * P.x + M[7] * P.y + M[11] * P.z + M[15];
+    const c = this.map.getContainer();
+    return [((x / w + 1) / 2) * c.clientWidth, ((1 - y / w) / 2) * c.clientHeight];
+  }
+
+  private pxPerM(p: LonLat): number {
+    const a = this.project(p), b = this.project(offset(p, 10, 0));
+    return Math.hypot(b[0] - a[0], b[1] - a[1]) / 10;
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+  // the static's mask: routes/stubs clear it (red), the origin thins it (green)
+
+  private paintMask(ctx: CanvasRenderingContext2D): void {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (this.origin) {
+      const c = this.project(this.origin);
+      const ex0 = Math.abs(this.project(offset(this.origin, 300, 0))[0] - c[0]);
+      const ny0 = Math.abs(this.project(offset(this.origin, 0, 300))[1] - c[1]);
+      const ex = Math.max(ex0, 80), ny = ny0 * (ex / Math.max(1, ex0));
+      if (ex > 2 && ex < 5000) {
+        ctx.save();
+        ctx.translate(c[0], c[1]);
+        ctx.scale(1, Math.max(0.2, ny / ex));
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, ex);
+        g.addColorStop(0, 'rgb(0,150,0)');
+        g.addColorStop(0.55, 'rgb(0,95,0)');
+        g.addColorStop(1, 'rgb(0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, ex, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+    const a = this.compAlpha;
+    if (a <= 0.01) return;
+    const passes = (line: LonLat[], widths: number[], alphas: number[], minPx: number[]) => {
+      if (line.length < 2) return;
+      const scr = line.map((p) => this.project(p));
+      const CH = 6;
+      for (let s = 0; s < scr.length - 1; s += CH) {
+        const end = Math.min(scr.length - 1, s + CH);
+        const k = this.pxPerM(line[Math.floor((s + end) / 2)]);
+        widths.forEach((w, i) => {
+          ctx.strokeStyle = `rgba(255,0,0,${alphas[i] * a})`;
+          ctx.lineWidth = Math.max(minPx[i], w * k);
+          ctx.beginPath();
+          ctx.moveTo(scr[s][0], scr[s][1]);
+          for (let j = s + 1; j <= end; j++) ctx.lineTo(scr[j][0], scr[j][1]);
+          ctx.stroke();
+        });
+      }
+    };
+    for (const it of this.items) {
+      if (!it.route) continue;
+      passes(it.route.coords, [40, 28, 18, 10], [0.2, 0.28, 0.34, 0.5], [46, 32, 21, 12]);
+      for (const s of it.route.stubs ?? []) passes(s, [18, 10], [0.3, 0.45], [14, 8]);
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+  // layout: tube nudges, line circles, signs, cards
+
+  private clearOverlay(): void {
+    for (const c of this.cards) c.el.remove();
+    for (const s of this.signs) s.el.remove();
+    this.cards = [];
+    this.signs = [];
+    this.svg.innerHTML = '';
+    this.overlay.classList.add('is-hidden');
+    this.overlay.style.transitionDuration = '0ms';
+  }
+
+  private chromeRects(): DOMRect[] {
+    const base = this.map.getContainer().getBoundingClientRect();
+    return this.o.chrome().map((el) => {
+      const r = el.getBoundingClientRect();
+      return new DOMRect(r.left - base.left, r.top - base.top, r.width, r.height);
+    }).filter((r) => r.width > 0 && r.height > 0);
+  }
+
+  private layout(): void {
+    if (!this.shown) { this.applyVisibility(); return; }
+    const map = this.map;
+    const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
+    this.clearOverlay();
+    const occ = new Occupancy(W, H); // what cards must avoid
+    const signOcc = new Occupancy(W, H); // what signs must avoid (they sit on their street)
+    for (const r of this.chromeRects()) {
+      occ.markRect(r.left - 6, r.top - 6, r.right + 6, r.bottom + 6, 2);
+      signOcc.markRect(r.left - 4, r.top - 4, r.right + 4, r.bottom + 4, 2);
+    }
+    // safe margins at the screen edge
+    occ.markRect(0, 0, W, 4, 2); occ.markRect(0, H - 4, W, H, 2); occ.markRect(0, 0, 4, H, 2); occ.markRect(W - 4, 0, W, H, 2);
+
+    // routes and stubs
+    const routeScr: Pt[][] = [];
+    for (const it of this.items) {
+      if (!it.route) continue;
+      const line = it.route.coords.map((p) => this.project(p));
+      routeScr.push(line);
+      occ.markLine(line, 7);
+      for (const s of it.route.stubs ?? []) occ.markLine(s.map((p) => this.project(p)), 4);
+    }
+
+    // tubes: nudge each (≤ 60 m) so on screen it doesn't cover walking routes, then mark pipes, shafts, circles
+    const center = this.origin ?? [map.getCenter().lng, map.getCenter().lat] as LonLat;
+    const mPerPx = 1 / Math.max(1e-6, this.pxPerM(center));
+    const depth = 150 * mPerPx; // keep in step with TUBE_DEPTH_PX
+    const routeOcc = new Occupancy(W, H, 6);
+    for (const l of routeScr) routeOcc.markLine(l, 12);
+    this.tubeNudges = this.tubeSpecs.map((t) => this.bestNudge(t, depth, routeOcc));
+    this.circles = [];
+    this.tubeSpecs.forEach((t, i) => {
+      const [dx, dy] = this.tubeNudges[i];
+      const pts = t.coords.map((p) => offset(p, dx, dy));
+      const deep = pts.map((p) => this.projectDeep(p, depth));
+      occ.markLine(deep, 13);
+      for (const end of [pts[0], pts[pts.length - 1]]) {
+        const top = this.project(end), bottom = this.projectDeep(end, depth);
+        occ.markLine([top, bottom], 10);
+        occ.markCircle(top[0], top[1], 14);
+        signOcc.markCircle(top[0], top[1], 13);
+        this.circles.push({ ref: t.ref, at: end });
+      }
+    });
+    if (this.tubes) this.tubes.setTubes({ center, mPerPx }, this.tubeSpecs, this.tubeNudges);
+    void this.setCircles();
+
+    // dots (every venue with shows today in view), you, pin
+    for (const v of this.todayDots) {
+      const s = this.project([v.lon, v.lat]);
+      if (s[0] < -20 || s[1] < -20 || s[0] > W + 20 || s[1] > H + 20) continue;
+      const r = this.compIds.has(v.id) ? 10 : 6;
+      occ.markCircle(s[0], s[1], r);
+      signOcc.markCircle(s[0], s[1], r, this.compIds.has(v.id) ? 2 : 1);
+    }
+    if (this.origin) {
+      const s = this.project(this.origin);
+      occ.markCircle(s[0], s[1], 14);
+      signOcc.markCircle(s[0], s[1], 12, 2);
+    }
+
+    // signs: each destination's two longest named stretches; a street shared by several routes signed once
+    const signed = new Set<string>();
+    for (const it of this.items) {
+      const streets = (it.route?.streets ?? []).filter((s) => s.sign && s.meters >= 45 && s.coords.length > 1);
+      const top = [...streets].sort((a, b) => b.meters - a.meters).slice(0, 2);
+      for (const st of top) {
+        if (signed.has(st.sign!)) continue;
+        const placed = this.placeSign(st, signOcc, occ);
+        if (placed) signed.add(st.sign!);
+      }
+    }
+
+    // cards, nearest first
+    for (const it of this.items) {
+      const el = this.cardEl(it);
+      this.overlay.appendChild(el);
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const a = this.project([it.lon, it.lat]);
+      const p = placeCard(occ, a, w, h, it.here ? 13 : 9);
+      occ.markRect(p.x - 2, p.y - 2, p.x + w + 2, p.y + h + 2, 2);
+      occ.markLine([p.leader[0], p.leader[1]], 2);
+      this.cards.push({ id: it.id, el, dx: p.x - a[0], dy: p.y - a[1], lead: [[p.leader[0][0] - a[0], p.leader[0][1] - a[1]], [p.leader[1][0] - a[0], p.leader[1][1] - a[1]]], at: [it.lon, it.lat] });
+    }
+    for (let i = 0; i < this.cards.length; i++) {
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      this.svg.appendChild(l);
+    }
+    this.positionOverlay();
+    this.applyVisibility();
+  }
+
+  private bestNudge(t: TubeSpec, depth: number, routeOcc: Occupancy): [number, number] {
+    if (!routeOcc.g.some((v) => v)) return [0, 0];
+    const cands: [number, number][] = [[0, 0]];
+    for (const d of [20, 40, 60]) for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2;
+      cands.push([Math.round(Math.cos(a) * d), Math.round(Math.sin(a) * d)]);
+    }
+    let best: [number, number] = [0, 0], bc = Infinity;
+    const sample: LonLat[] = [];
+    // resample the tube every ~15 m
+    for (let i = 1; i < t.coords.length; i++) {
+      const a = t.coords[i - 1], b = t.coords[i];
+      const n = Math.max(1, Math.ceil(meters(a, b) / 15));
+      for (let k = 0; k < n; k++) sample.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+    }
+    sample.push(t.coords[t.coords.length - 1]);
+    for (const [dx, dy] of cands) {
+      let c = Math.hypot(dx, dy) * 0.02;
+      for (const p of sample) {
+        const s = this.projectDeep(offset(p, dx, dy), depth);
+        const cx = Math.floor(s[0] / routeOcc.cell), cy = Math.floor(s[1] / routeOcc.cell);
+        if (cx >= 0 && cy >= 0 && cx < routeOcc.cols && cy < routeOcc.rows && routeOcc.g[cy * routeOcc.cols + cx]) c += 1;
+      }
+      for (const end of [t.coords[0], t.coords[t.coords.length - 1]]) {
+        const e = offset(end, dx, dy);
+        const top = this.project(e), bot = this.projectDeep(e, depth);
+        for (let k = 0; k <= 6; k++) {
+          const x = top[0] + ((bot[0] - top[0]) * k) / 6, y = top[1] + ((bot[1] - top[1]) * k) / 6;
+          const cx = Math.floor(x / routeOcc.cell), cy = Math.floor(y / routeOcc.cell);
+          if (cx >= 0 && cy >= 0 && cx < routeOcc.cols && cy < routeOcc.rows && routeOcc.g[cy * routeOcc.cols + cx]) c += 1;
+        }
+      }
+      if (c < bc - 0.01) { bc = c; best = [dx, dy]; }
+    }
+    return best;
+  }
+
+  private async setCircles(): Promise<void> {
+    for (const c of this.circles) if (!this.lcImages.has(c.ref)) await this.addCircleImage(c.ref);
+    (this.map.getSource('circles') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: this.circles.map((c) => ({ type: 'Feature', properties: { ref: c.ref }, geometry: { type: 'Point', coordinates: c.at } })),
+    });
+  }
+
+  private async addCircleImage(ref: string): Promise<void> {
+    this.lcImages.add(ref);
+    try { await document.fonts.load('700 20px Overpass'); } catch { /* fallback font */ }
+    const spec = this.tubeSpecs.find((t) => t.ref === ref);
+    const S = 48, cv = document.createElement('canvas');
+    cv.width = cv.height = S;
+    const x = cv.getContext('2d')!;
+    x.beginPath();
+    x.arc(S / 2, S / 2, S / 2 - 3, 0, Math.PI * 2);
+    x.fillStyle = spec?.color ?? '#9F9D9E';
+    x.fill();
+    x.lineWidth = 2.5;
+    x.strokeStyle = 'rgba(28,24,36,0.85)';
+    x.stroke();
+    const yellow = /^[NQRW]$/.test(ref);
+    x.fillStyle = yellow ? '#1C1824' : '#FFFFFF';
+    x.font = `700 ${ref.length > 1 ? 15 : 24}px Overpass, Arial, sans-serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText(ref, S / 2, S / 2 + 2);
+    const img = x.getImageData(0, 0, S, S);
+    if (!this.map.hasImage(`lc-${ref}`)) this.map.addImage(`lc-${ref}`, img, { pixelRatio: 2 });
+  }
+
+  private placeSign(st: Street, signOcc: Occupancy, occ: Occupancy): boolean {
+    const el = document.createElement('div');
+    el.className = 'msign';
+    el.textContent = st.sign!;
+    this.overlay.appendChild(el);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    let total = 0;
+    const segs: number[] = [];
+    for (let i = 1; i < st.coords.length; i++) { const d = meters(st.coords[i - 1], st.coords[i]); segs.push(d); total += d; }
+    const at = (f: number): { p: LonLat; q: LonLat } => {
+      let m = total * f;
+      for (let i = 0; i < segs.length; i++) {
+        if (m <= segs[i] || i === segs.length - 1) {
+          const a = st.coords[i], b = st.coords[i + 1];
+          const k = segs[i] > 0 ? Math.min(1, m / segs[i]) : 0;
+          return { p: [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], q: b };
+        }
+        m -= segs[i];
+      }
+      return { p: st.coords[0], q: st.coords[1] };
+    };
+    let best: { p: LonLat; q: LonLat; ang: number; c: number; s: Pt } | null = null;
+    for (const f of [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74]) {
+      const { p, q } = at(f);
+      const s = this.project(p);
+      const ang = this.screenAngle(p, q);
+      const c = signOcc.costRotRect(s[0], s[1], w + 4, h + 4, ang) + Math.abs(f - 0.5) * 4;
+      if (!best || c < best.c) best = { p, q, ang, c, s };
+    }
+    if (!best || best.c >= 40) { el.remove(); return false; }
+    signOcc.markRotRect(best.s[0], best.s[1], w + 6, h + 6, best.ang);
+    occ.markRotRect(best.s[0], best.s[1], w + 6, h + 6, best.ang, 2);
+    this.signs.push({ el, at: best.p, along: best.q, w });
+    return true;
+  }
+
+  /** On-screen angle of the street from p towards q, kept readable (−90°..90°). */
+  private screenAngle(p: LonLat, q: LonLat): number {
+    const a = this.project(p);
+    // a point 12 m along the street keeps the angle local
+    const d = meters(p, q);
+    const f = d > 0 ? Math.min(1, 12 / d) : 0;
+    const b = this.project([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]);
+    let ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    if (ang > Math.PI / 2) ang -= Math.PI;
+    if (ang < -Math.PI / 2) ang += Math.PI;
+    return ang;
+  }
+
+  private cardEl(it: CompItem): HTMLElement {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'mcard';
+    el.setAttribute('aria-label', `${it.name}, ${it.time}${it.walkMin != null ? `, ${Math.max(1, Math.round(it.walkMin))} minute walk` : ''}`);
+    el.addEventListener('click', (e) => { e.stopPropagation(); this.o.onTapVenue(it.id); });
+    const name = document.createElement('div');
+    name.className = 'mcard-name';
+    name.textContent = it.name;
+    el.appendChild(name);
+    if (it.acts) {
+      const acts = document.createElement('div');
+      acts.className = 'mcard-acts';
+      acts.textContent = it.acts;
+      el.appendChild(acts);
+    }
+    const meta = document.createElement('div');
+    meta.className = 'mcard-meta';
+    const walk = it.here ? 'here' : it.walkMin != null ? `${Math.max(1, Math.round(it.walkMin))} min walk` : '';
+    meta.textContent = walk ? `${it.time} | ${walk}` : it.time;
+    el.appendChild(meta);
+    if (it.train) {
+      const t = document.createElement('div');
+      t.className = 'mcard-train';
+      const b = document.createElement('span');
+      b.className = 'bullet';
+      b.style.background = it.train.muted ?? it.train.colour ?? '#9F9D9E';
+      if (/^[NQRW]$/.test(it.train.ref)) b.style.color = '#1C1824';
+      b.textContent = it.train.ref === 'SIR' ? 'SIR' : it.train.ref;
+      t.append('or ', b, ` ${Math.max(1, Math.round(it.train.minutes))} min`);
+      el.appendChild(t);
+    }
+    return el;
+  }
+
+  /** Keep cards, leaders and signs attached to the map every frame. */
+  private positionOverlay(): void {
+    const lines = this.svg.children;
+    this.cards.forEach((c, i) => {
+      const a = this.project(c.at);
+      c.el.style.transform = `translate(${Math.round(a[0] + c.dx)}px, ${Math.round(a[1] + c.dy)}px)`;
+      const l = lines[i] as SVGLineElement | undefined;
+      if (l) {
+        l.setAttribute('x1', String(a[0] + c.lead[0][0]));
+        l.setAttribute('y1', String(a[1] + c.lead[0][1]));
+        l.setAttribute('x2', String(a[0] + c.lead[1][0]));
+        l.setAttribute('y2', String(a[1] + c.lead[1][1]));
+      }
+    });
+    for (const s of this.signs) {
+      const p = this.project(s.at);
+      const ang = this.screenAngle(s.at, s.along);
+      s.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) rotate(${((ang * 180) / Math.PI).toFixed(2)}deg) translate(-50%, -50%)`;
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------------------------
+  // taps
+
+  private onClick(e: MapMouseEvent): void {
+    const { x, y } = e.point;
+    const R = 22;
+    const feats = this.map.queryRenderedFeatures([[x - R, y - R], [x + R, y + R]], { layers: ['dots'] });
+    let best: string | null = null, bd = Infinity;
+    for (const f of feats) {
+      const g = f.geometry as unknown as { coordinates: LonLat };
+      const s = this.project(g.coordinates);
+      const d = Math.hypot(s[0] - x, s[1] - y);
+      if (d < bd) { bd = d; best = String(f.properties?.id); }
+    }
+    if (best) this.o.onTapVenue(best);
+    else this.o.onTapEmpty();
+  }
+
+  /** For tests/debug: metres per CSS px at the screen centre. */
+  metersPerPx(): number {
+    const c = this.map.getCenter();
+    return (40075016.686 * Math.cos((c.lat * Math.PI) / 180)) / (512 * 2 ** this.map.getZoom());
+  }
+
+  destroy(): void {
+    this.map.remove();
+    this.overlay.remove();
+  }
+}
+
+

@@ -30,7 +30,8 @@ typecheck, tests and `npm run build`, then deploys `dist/` with `actions/deploy-
 ## Layout
 ```
 src/main.tsx, App.tsx       shell: three pages kept mounted + bottom nav + toasts
-src/pages/                  MapPage (placeholder until milestone 4), SearchPage, ProfilePage, Page container
+src/pages/                  MapPage (Dusk map), SearchPage, ProfilePage, Page container
+src/map/                    map engine (MapLibre), static layer, three.js tubes, card/sign layout, GeoSearch
 src/components/             NavBar, SearchBar, Sheet, SidePanel, Subpage, Popup, Toast, Star, focus trap,
                             EventSheet (EventBlock / EventSheet / VenueSheet), EventRow, DidYouGo
 src/state/session.ts        per-session page state (sessionStorage)

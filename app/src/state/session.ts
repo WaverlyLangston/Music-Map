@@ -46,6 +46,12 @@ export interface MapPageState {
   searchText: string;
   /** "Show on map" from an event sheet elsewhere: the map should focus this venue, then call consumeMapFocus(). */
   focusRequest: MapFocusRequest | null;
+  /** 'composition' = the Dusk composition is drawn; 'browse' = the user moved the map (glowing dots only). */
+  mode: 'composition' | 'browse';
+  /** Span [width, height] in metres of the first-load view (search keeps it). */
+  homeSpan: [number, number] | null;
+  /** The searched venue (its own card reads "here"), when the origin is a searched venue. */
+  searchVenue: string | null;
 }
 
 export interface MapFocusRequest {
@@ -99,7 +105,7 @@ export function defaultSession(): SessionState {
   return {
     v: 1,
     page: DEFAULT_PAGE,
-    map: { camera: null, origin: null, home: null, selectedVenue: null, searchText: '', focusRequest: null },
+    map: { camera: null, origin: null, home: null, selectedVenue: null, searchText: '', focusRequest: null, mode: 'composition', homeSpan: null, searchVenue: null },
     search: {
       text: '',
       filters: { venue: '', performer: '', dateFrom: null, dateTo: null, after: null, before: null, saved: false },
