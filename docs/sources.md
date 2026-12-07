@@ -1,8 +1,8 @@
 # Master source list
 
-_Generated 2026-12-05 by `python -m musicmap.sources` from each stage's run table and outputs; data: `data/sources/master_sources.parquet`. Edit sources in code (collectors), not here._
+_Generated 2026-12-07 by `python -m musicmap.sources` from each stage's run table and outputs; data: `data/sources/master_sources.parquet`. Edit sources in code (collectors), not here._
 
-**60 sources in use** on 34 sites; 79 more were tried and are blocked, skipped, empty or waiting for a key (last section). Performer identity links are counted per site (performer websites, Spotify, …), not per performer; the links themselves live in the performer datasets.
+**61 sources in use** on 35 sites; 79 more were tried and are blocked, skipped, empty or waiting for a key (last section). Performer identity links are counted per site (performer websites, Spotify, …), not per performer; the links themselves live in the performer datasets.
 
 Columns per process — **Venues:** obs = observations · venues = venues it is part of (music candidates / core) · shown = display values that cite it. **Events:** obs = observations kept · events = unique events (share also seen elsewhere) · displayable · on map · shown = display values that cite it. **Performers:** sightings = name–link sightings · anchors = identity links of confirmed performers · cards = links shown. **Linking:** event-site venue ids seen on mapped events (highly certain / conflict).
 
@@ -34,7 +34,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NY State Open Data | `nysla_inactive` | venues | V: name, address+pin, BIN, music evidence | 29,998 · 27,419 (1,161/530) · 1,727 |  |  |  |
 | NY State Open Data | `nysla_pending` | venues | V: name, address+pin, BIN, music evidence | 1,727 · 1,680 (60/30) · 102 |  |  |  |
 | ny.com | `nycom` | venues | V: name, address+pin, BIN, phone, website, music evidence | 51 · 51 (51/29) · 119 |  |  |  |
-| NYC Jazz Record | `nycjazzrecord` | events,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, price | 126 · 124 (124/106) · 432 | 982 · 980 (44%) · 665 · 609 · 3,673 |  |  |
+| NYC Jazz Record | `nycjazzrecord` | events,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, price | 126 · 124 (124/106) · 432 | 1,971 · 980 (44%) · 665 · 609 · 3,673 |  |  |
 | NYC Noise | `nycnoise` | events | E: name, date, venue, start, performers, ticket link, description |  | 233 · 233 (52%) · 106 · 46 · 1,404 |  |  |
 | NYC Open Data | `dcla_cig` | venues | V: name, music evidence | 414 · 13 (1/0) · 20 |  |  |  |
 | NYC Open Data | `dcla_orgs` | venues | V: name, address+pin, BIN, phone, music evidence | 2,535 · 1,752 (641/0) · 1,952 |  |  |  |
@@ -64,6 +64,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | salsavida.com | `salsavida` | events | E: name, date, venue, start, venue address, ticket link, price, description |  | 19 · 19 (16%) · 0 · 0 · 75 |  |  |
 | Songkick | `songkick` | events,performers,venues | V: name, address+pin, BIN, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue address, ticket link, description; P: performer names, performer links | 193 · 167 (167/126) · 370 | 1,287 · 1,274 (61%) · 504 · 484 · 5,993 | 3,968 sightings |  |
 | Spotify | `spotify` | performers | P: identity link, name styling, platform id |  |  | 3 anchors · 3 cards |  |
+| TicketWeb | `ticketweb_events` | events | E: name, date, venue, start, performers, venue id, venue address, ticket link, price, description |  | 87 ·  () ·  ·  ·  |  |  |
 | Time Out | `timeout` | venues | V: name, address+pin, BIN, music evidence | 49 · 48 (48/27) · 63 |  |  |  |
 | Venue websites | `venue_sites` | venues | V: name, address+pin, BIN, phone, website, music evidence | 42,048 · 39,900 (15,110/4,981) · 20,238 |  |  |  |
 | Wikipedia | `wikipedia` | venues | V: name, address+pin, BIN, website, music evidence | 1,047 · 496 (496/100) · 487 |  |  |  |
