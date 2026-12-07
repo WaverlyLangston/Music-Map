@@ -38,3 +38,9 @@ data/performerdisplay/performerdisplay.duckdb*
 # linking work files and local DB
 data/linking/work/
 data/linking/linking.duckdb*
+
+# web app map assets: built by the app-assets workflow onto the orphan branch `app-assets`
+# (local copy: bash scripts/fetch_app_assets.sh)
+app/public/data/tiles/
+app/public/data/graph/
+app/public/data/transit/
