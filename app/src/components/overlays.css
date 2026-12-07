@@ -1,0 +1,103 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--scrim);
+  animation: fade-in var(--t-med) var(--ease);
+}
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) 12px;
+  background: var(--card-solid);
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.4);
+  outline: none;
+  overflow-y: auto;
+  animation: panel-in var(--t-med) var(--ease);
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.toast-host {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  max-width: min(90vw, 420px);
+  padding: 10px 14px;
+  font-size: 13px;
+  pointer-events: auto;
+  animation: fade-in var(--t-med) var(--ease);
+}
+
+.popup-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--scrim);
+  animation: fade-in var(--t-med) var(--ease);
+}
+.popup.card {
+  background: var(--card-solid);
+}
+.popup {
+  width: min(100%, 360px);
+  padding: 20px;
+  outline: none;
+}
+.popup h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.popup-body {
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+.popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.popup-actions .btn {
+  flex: 1 1 auto;
+}
+
+.star {
+  color: var(--ink-dim);
+}
+.star[aria-pressed='true'] {
+  color: var(--coral);
+}
+.star svg {
+  transition: transform var(--t-fast) var(--ease);
+}
+.star:active svg {
+  transform: scale(0.85);
+}

@@ -1,0 +1,84 @@
+name: pages
+
+# Builds the web app (app/) and deploys it to GitHub Pages: https://waverlylangston.github.io/Music-Map/
+# The heavy map assets (tiles/, graph/, transit/) come from the orphan branch `app-assets` (built by the
+# app-assets workflow) and are checked out into app/public/data/ before the build; the small app data
+# (app/public/data/app/) is committed on main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [app-assets]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check out map assets (app-assets branch, if it exists)
+        working-directory: .
+        run: |
+          if git ls-remote --exit-code --heads origin app-assets >/dev/null 2>&1; then
+            git fetch --depth=1 origin app-assets
+            mkdir -p app/public/data
+            for d in tiles graph transit; do
+              if git cat-file -e FETCH_HEAD:$d 2>/dev/null; then
+                rm -rf "app/public/data/$d"
+                git archive FETCH_HEAD "$d" | tar -x -C app/public/data
+                echo "added data/$d: $(du -sh app/public/data/$d | cut -f1)"
+              else
+                echo "app-assets has no $d/ yet"
+              fi
+            done
+          else
+            echo "No app-assets branch yet: building without map assets."
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          BASE_PATH: /Music-Map/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

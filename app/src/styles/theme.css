@@ -1,0 +1,162 @@
+/* Dusk theme — dark only. Palette and type from the Dusk design (docs/app/spec.md "Look"). */
+:root {
+  color-scheme: dark;
+
+  --bg: #1c1824; /* plum night */
+  --card: rgba(36, 31, 46, 0.92);
+  --card-solid: #241f2e;
+  --card-raised: #2d2738;
+  --radius: 6px;
+  --coral: #f2917e; /* "you" dot, active, stars */
+  --sign: #00704a; /* NYC street-sign green */
+  --ink: #efe6da; /* off-white text: 13.9:1 on --bg */
+  --ink-dim: #b9afc0; /* secondary text: ~8:1 on --bg */
+  --ink-faint: #9b91a3; /* placeholders / hints: 5.7:1 on --bg, 4.7:1 on raised cards (AA) */
+  --line: rgba(239, 230, 218, 0.12);
+  --line-strong: rgba(239, 230, 218, 0.24);
+  --scrim: rgba(12, 10, 16, 0.55);
+  --focus: #f6b3a5;
+
+  --font-name: 'Instrument Serif', 'Times New Roman', serif; /* venue and performer names */
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; /* details and all UI chrome */
+  --font-sign: 'Overpass', 'Helvetica Neue', Arial, sans-serif; /* street signs */
+
+  --nav-h: 60px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 160ms;
+  --t-med: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--coral);
+}
+
+.name {
+  font-family: var(--font-name);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.dim {
+  color: var(--ink-dim);
+}
+
+.faint {
+  color: var(--ink-faint);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--line);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Plain buttons in the chrome style */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--card-solid);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.btn:hover {
+  background: var(--card-raised);
+}
+.btn.primary {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #1c1824;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+}
+.icon-btn:hover {
+  background: rgba(239, 230, 218, 0.06);
+}

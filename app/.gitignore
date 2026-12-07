@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dev-dist/
+# Heavy map assets come from the app-assets branch (scripts/fetch_app_assets.sh); never commit them to main.
+public/data/tiles/
+public/data/graph/
+public/data/transit/
