@@ -9,3 +9,9 @@ public/data/transit/
 # local env (Supabase values for dev)
 .env.local
 .env.*.local
+
+# Playwright checks (app/e2e): outputs
+e2e/screenshots/
+e2e/results/
+test-results/
+playwright-report/

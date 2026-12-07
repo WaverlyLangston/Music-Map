@@ -37,6 +37,11 @@ function getRouter(): RoutingClient {
 let engine: MapEngine | null = null;
 let engineLoading: Promise<MapEngine> | null = null;
 
+const DEBUG = typeof location !== 'undefined' && new URLSearchParams(location.search).get('debug') === '1';
+let firstPaintAt: number | null = null;
+/** Last zoom-rule result (debug hook): kind, origin, chosen venue ids with walking metres, today's venue count. */
+let lastView: { kind: string; origin: LonLat; ids: string[]; meters: (number | null)[]; all: [string, number | null][]; todayVenues: number; todayEvents: string[] } | null = null;
+
 const DEFAULT_HOME: LonLat = [-73.9903, 40.7359]; // Union Square, if there is nothing at all to go on
 
 function getPosition(timeout: number): Promise<LonLat | null> {
@@ -105,10 +110,18 @@ export function MapPage({ visible }: { visible: boolean }) {
         chrome: () => [searchRef.current, resetRef.current, root.parentElement?.querySelector('.sheet')].filter(Boolean) as Element[],
         onFirstPaint: () => {
           getRouter(); // start loading the walk graph once the basemap is drawing
-          (window as unknown as { __mapFirstPaint?: number }).__mapFirstPaint = performance.now();
+          firstPaintAt = performance.now();
         },
       });
-      (window as unknown as { __tunedInMap?: MapEngine }).__tunedInMap = engine; // tests and debugging
+      if (DEBUG) {
+        // test hook (?debug=1 only): engine geometry + what the page chose
+        (window as unknown as { __tunedin?: unknown }).__tunedin = {
+          engine,
+          snapshot: () => engine!.debugSnapshot(),
+          view: () => lastView,
+          firstPaintAt: () => firstPaintAt,
+        };
+      }
       setReady(true);
       return engine;
     });
@@ -232,6 +245,7 @@ export function MapPage({ visible }: { visible: boolean }) {
 
     if (!idx.venues.length) {
       eng.showQuiet('no shows tonight|try search for another night');
+      if (DEBUG) lastView = { kind, origin: o, ids: [], meters: [], all: [], todayVenues: 0, todayEvents: [] };
       if (!opts.keepCamera) eng.frame(o, [], insets(false), { minSpan: 1400 });
       baseItems.current = [];
       await eng.setComposition([]);
@@ -260,6 +274,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     if (kind === 'first' && origin.kind !== 'search') updatePage('map', { homeSpan: spanOf(v2.bounds) });
     if (!opts.keepCamera && v2.ids.join() !== view.ids.join()) eng.frame(o, framePts(v2.ids), insets(false), { animate: true });
     view = v2;
+    if (DEBUG) lastView = { kind, origin: o, ids: v2.ids, meters: v2.ids.map((id) => cands.find((c) => c.id === id)!.meters), all: cands.map((c) => [c.id, c.meters]), todayVenues: idx.venues.length, todayEvents: [...idx.byVenue.values()].flat().map((e) => e.id) };
 
     const searchVenue = st.searchVenue;
     const routes = await Promise.all(view.ids.map((id) => {
@@ -330,7 +345,12 @@ export function MapPage({ visible }: { visible: boolean }) {
     if (st.mode === 'browse') {
       void eng.setComposition([]);
       eng.setGlow(true);
-    } else void eng.setComposition(baseItems.current);
+    } else {
+      // back to the composition's own framing (the tapped venue's framing may leave composition venues off screen)
+      const o = st.origin;
+      if (o && baseItems.current.length) eng.frame(lonlat(o), baseItems.current.map((i) => [i.lon, i.lat] as LonLat), insets(false), { animate: true, ...drawnExtent(baseItems.current) });
+      void eng.setComposition(baseItems.current);
+    }
   }
 
   function onUserMove() {

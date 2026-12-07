@@ -70,8 +70,10 @@ describe('today rule', () => {
   it('keeps events later today', () => {
     expect(isToday(ev('2026-12-12', '2026-12-12T20:00'), t)).toBe(true);
   });
-  it('keeps an event starting this minute, drops started ones', () => {
-    expect(isToday(ev('2026-12-12', '2026-12-12T19:00'), t)).toBe(true);
+  it('drops an event starting this minute (it has started, as hasStarted says) and earlier ones', () => {
+    expect(isToday(ev('2026-12-12', '2026-12-12T19:01'), t)).toBe(true);
+    expect(isToday(ev('2026-12-12', '2026-12-12T19:00'), t)).toBe(false);
+    expect(hasStarted(ev('2026-12-12', '2026-12-12T19:00'), t)).toBe(true);
     expect(isToday(ev('2026-12-12', '2026-12-12T18:59'), t)).toBe(false);
   });
   it('keeps events before 06:00 on the next calendar date', () => {

@@ -1,0 +1,127 @@
+name: app-checks
+
+# Playwright checks of the web app (app/e2e, docs/app/checks.md) against `vite preview` of a production build with the
+# map assets from the `app-assets` branch. Screenshots, the JSON results and a summary are force-pushed as one commit
+# to the orphan branch `app-checks` (and kept as a run artifact). Runs after a successful `pages` deploy, on manual
+# dispatch, and on pull requests touching the app (no branch push for PRs).
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [pages]
+    types: [completed]
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/app-checks.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-checks-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
+
+      - name: Check out map assets (app-assets branch)
+        working-directory: .
+        run: |
+          if git ls-remote --exit-code --heads origin app-assets >/dev/null 2>&1; then
+            git fetch --depth=1 origin app-assets
+            mkdir -p app/public/data
+            for d in tiles graph transit; do
+              if git cat-file -e FETCH_HEAD:$d 2>/dev/null; then
+                rm -rf "app/public/data/$d"
+                git archive FETCH_HEAD "$d" | tar -x -C app/public/data
+                echo "added data/$d: $(du -sh app/public/data/$d | cut -f1)"
+              else
+                echo "::warning::app-assets has no $d/"
+              fi
+            done
+          else
+            echo "::error::No app-assets branch: the map checks need tiles, graph and transit."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          BASE_PATH: /Music-Map/
+
+      - name: Playwright checks
+        id: e2e
+        continue-on-error: true
+        run: npm run e2e
+        env:
+          E2E_WORKERS: 2
+
+      - name: Summary
+        if: always()
+        run: |
+          node e2e/summary.mjs > /dev/null || echo "no results"
+          if [ -f e2e/results/summary.md ]; then cat e2e/results/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-checks
+          path: |
+            app/e2e/screenshots
+            app/e2e/results
+          retention-days: 14
+
+      - name: Publish screenshots to the app-checks branch (one commit, force-pushed)
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          OUT="$RUNNER_TEMP/app-checks"
+          rm -rf "$OUT" && mkdir -p "$OUT"
+          [ -d e2e/screenshots ] && cp -r e2e/screenshots "$OUT/"
+          mkdir -p "$OUT/results"
+          cp e2e/results/*.json e2e/results/summary.md "$OUT/results/" 2>/dev/null || true
+          SRC_SHA=$(git rev-parse HEAD)
+          {
+            echo "# app-checks"
+            echo
+            echo "Latest Playwright run of \`app/e2e\` (one force-pushed commit, no history)."
+            echo "Source commit: $SRC_SHA · run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            [ -f "$OUT/results/summary.md" ] && cat "$OUT/results/summary.md"
+          } > "$OUT/README.md"
+          cd "$OUT"
+          git init -q -b app-checks
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "app-checks for $SRC_SHA (run $GITHUB_RUN_ID)"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:app-checks
+          echo "Published to branch app-checks"
+
+      - name: Fail when checks failed
+        if: steps.e2e.outcome == 'failure'
+        run: |
+          echo "::error::Playwright checks failed — see the summary and the app-checks branch."
+          exit 1

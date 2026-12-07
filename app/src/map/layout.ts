@@ -10,7 +10,14 @@
 
 export type Pt = [number, number];
 
-/** 0 = free, 1 = soft (map drawing: avoid), 2 = hard (UI chrome, off-screen: never). */
+/**
+ * 0 = free, 1 = soft (map drawing: avoid), 3 = firm (tubes: avoid strongly), 2 = hard (UI chrome, routes, composition
+ * dots, other cards, off-screen: never). A cell keeps its strongest mark (hard > firm > soft).
+ */
+export const FIRM = 3;
+const RANK = [0, 1, 3, 2];
+/** Covering cost per cell of a mark. */
+const weight = (v: number) => (v === 2 ? 40 : v === FIRM ? 10 : v);
 export class Occupancy {
   readonly cols: number;
   readonly rows: number;
@@ -25,7 +32,7 @@ export class Occupancy {
   private set(cx: number, cy: number, v: number) {
     if (cx < 0 || cy < 0 || cx >= this.cols || cy >= this.rows) return;
     const i = cy * this.cols + cx;
-    if (this.g[i] < v) this.g[i] = v;
+    if (RANK[this.g[i]] < RANK[v]) this.g[i] = v;
   }
 
   clone(): Occupancy {
@@ -71,7 +78,7 @@ export class Occupancy {
     }
   }
 
-  /** Cost of covering a rectangle: soft cells 1 each, hard cells / outside the screen 40 each. */
+  /** Cost of covering a rectangle: soft cells 1 each, firm 10, hard cells / outside the screen 40 each. */
   costRect(x0: number, y0: number, x1: number, y1: number): number {
     const c = this.cell;
     let s = 0;
@@ -79,7 +86,7 @@ export class Occupancy {
       for (let cx = Math.floor(x0 / c); cx <= Math.floor((x1 - 0.01) / c); cx++) {
         if (cx < 0 || cy < 0 || cx >= this.cols || cy >= this.rows) { s += 40; continue; }
         const v = this.g[cy * this.cols + cx];
-        s += v === 2 ? 40 : v;
+        s += weight(v);
       }
     return s;
   }
@@ -92,7 +99,7 @@ export class Occupancy {
       const cx = Math.floor(px / this.cell), cy = Math.floor(py / this.cell);
       if (cx < 0 || cy < 0 || cx >= this.cols || cy >= this.rows) { s += 40; continue; }
       const v = this.g[cy * this.cols + cx];
-      s += v === 2 ? 40 : v;
+      s += weight(v);
     }
     return s;
   }
@@ -135,7 +142,7 @@ function integral(occ: Occupancy): Float64Array {
     let row = 0;
     for (let x = 0; x < occ.cols; x++) {
       const v = occ.g[y * occ.cols + x];
-      row += v === 2 ? 40 : v;
+      row += weight(v);
       I[(y + 1) * C + x + 1] = I[y * C + x + 1] + row;
     }
   }
@@ -143,7 +150,7 @@ function integral(occ: Occupancy): Float64Array {
 }
 
 /** Leader length (px) beyond which a card is not considered. */
-const MAX_LEAD = 150;
+const MAX_LEAD = 240;
 /** Cost per px of leader: cards hug their dot unless that covers something. */
 const LEAD_COST = 0.45;
 /** Cost per drawn cell a leader crosses (routes, tubes, other leaders). */

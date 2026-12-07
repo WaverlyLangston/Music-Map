@@ -150,3 +150,15 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   floating right panel; event sheets stack left of the panel. Result rows switch between phone and wide columns by the
   list's own width (container query `rows`, 728 px) instead of the window, so columns and panels get the phone rows.
   The account menu's second panel is capped at 440 px on wide screens (phones unchanged).
+- 2026-12-07 — **Checks (M9, independent tester):** Playwright suite in `app/e2e/` (run: `npm run e2e`; CI:
+  `.github/workflows/app-checks.yml`, screenshots on the orphan branch `app-checks`); details and latest results in
+  `docs/app/checks.md`. Test hook `window.__tunedin` only with `?debug=1` (engine `debugSnapshot()`: projected dots,
+  routes, stubs, tubes, card/sign rects; page `view()`: zoom-rule inputs and choice); replaces the always-on
+  `window.__tunedInMap`. Cards carry `data-id`.
+- 2026-12-07 — **Fixes from the checks:** "today"/"future" now drop an event at its start minute (it has started, as
+  `hasStarted` already said — the map showed 8 pm shows at 8 pm while their "attended?" box was enabled). Map text
+  ≥ 11 px (card acts/meta, train line, signs, attribution, sold-out tag, table heads were 9.5–10.5 px; card max width
+  212 px). Card layout: routes, composition dots and the you-dot are hard obstacles (were soft), tubes/shafts/openings
+  a new *firm* tier (cost 10/cell), leaders may reach 240 px (was 150) — hard overlaps on the test nights fell from 5/15
+  to ≤ 1/15 compositions. Closing a dot sheet reframes to the composition (cards of off-screen venues piled up at the
+  screen edge before). Map cards drop their `aria-label` (axe label-content-name-mismatch).

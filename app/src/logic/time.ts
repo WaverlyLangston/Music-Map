@@ -118,12 +118,12 @@ export function todayDate(at: Date = now()): string {
 /**
  * Today: events on the current calendar date that have not started yet, plus events that start before 06:00 on the
  * next calendar date. Events with no start time count as today for their whole listing date.
- * An event starting this very minute still counts (it has not started yet).
+ * An event starting this very minute has started (consistent with `hasStarted`), so it drops off.
  */
 export function isToday(e: Timed, at: Date = now()): boolean {
   const { date: today, wall } = nyParts(at);
   if (!e.startAt) return e.date === today;
-  if (e.startAt < wall) return false;
+  if (e.startAt <= wall) return false;
   const day = e.startAt.slice(0, 10);
   if (day === today) return true;
   return day === addDays(today, 1) && e.startAt.slice(11, 16) < NIGHT_ENDS;
@@ -133,7 +133,7 @@ export function isToday(e: Timed, at: Date = now()): boolean {
 export function isFuture(e: Timed, at: Date = now()): boolean {
   const { date: today, wall } = nyParts(at);
   if (!e.startAt) return e.date >= today;
-  return e.startAt >= wall;
+  return e.startAt > wall;
 }
 
 /** Has the event started (untimed events: once their listing date has begun)? */

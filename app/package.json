@@ -10,6 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "icons": "node tools/make-icons.mjs",
+    "e2e": "playwright test -c e2e",
+    "e2e:summary": "node e2e/summary.mjs",
     "e2e:accounts": "node e2e/accounts.mjs"
   },
   "dependencies": {
@@ -24,6 +26,8 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.11",
     "@types/three": "^0.187.0",

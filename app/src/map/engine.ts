@@ -12,7 +12,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { Protocol } from 'pmtiles';
 import { duskStyle } from './style';
 import { StaticLayer } from './staticLayer';
-import { Occupancy, placeCards, type Pt } from './layout';
+import { FIRM, Occupancy, placeCards, type Pt } from './layout';
 import type { TubesLayer, TubeSpec } from './tubes';
 import { meters, offset, type LonLat } from '../logic/geo';
 import type { TrainOption } from '../routing/train';
@@ -108,6 +108,9 @@ export class MapEngine {
   private compIds = new Set<string>();
   private lcImages = new Set<string>();
   private quiet: HTMLElement | null = null;
+  /** Number of completed composition layouts and when the first one finished (performance.now()); for tests. */
+  layoutSeq = 0;
+  firstLayoutAt: number | null = null;
 
   constructor(o: EngineOptions) {
     this.o = o;
@@ -597,7 +600,7 @@ export class MapEngine {
       if (!it.route) continue;
       const line = it.route.coords.map((p) => this.project(p));
       routeScr.push(line);
-      occ.markLine(line, 7);
+      occ.markLine(line, 6, 2); // walking routes: cards never cover them (spec), treated like chrome
       for (const s of it.route.stubs ?? []) occ.markLine(s.map((p) => this.project(p)), 4);
     }
 
@@ -620,13 +623,13 @@ export class MapEngine {
       const [dx, dy] = this.tubeNudges[i];
       const pts = t.coords.map((p) => offset(p, dx, dy));
       const deep = pts.map((p) => this.projectDeep(p, depth));
-      occ.markLine(deep, 13);
+      occ.markLine(deep, 11, FIRM); // tubes: cards avoid them strongly (Dusk brief)
       signOcc.markLine(deep, 6);
       for (const end of [pts[0], pts[pts.length - 1]]) {
         const top = this.project(end), bottom = this.projectDeep(end, depth);
-        occ.markLine([top, bottom], 10);
-        occ.markCircle(top[0], top[1], 18); // the opening
-        occ.markCircle(top[0], top[1] - 12, 14); // the upright disc
+        occ.markLine([top, bottom], 9, FIRM);
+        occ.markCircle(top[0], top[1], 18, FIRM); // the opening
+        occ.markCircle(top[0], top[1] - 12, 14, FIRM); // the upright disc
         signOcc.markLine([top, bottom], 9);
         signOcc.markCircle(top[0], top[1], 18);
         signOcc.markCircle(top[0], top[1] - 12, 14);
@@ -640,13 +643,13 @@ export class MapEngine {
     for (const v of this.todayDots) {
       const s = this.project([v.lon, v.lat]);
       if (s[0] < -20 || s[1] < -20 || s[0] > W + 20 || s[1] > H + 20) continue;
-      const r = this.compIds.has(v.id) ? 10 : 6;
-      occ.markCircle(s[0], s[1], r);
-      signOcc.markCircle(s[0], s[1], r, this.compIds.has(v.id) ? 2 : 1);
+      const comp = this.compIds.has(v.id);
+      occ.markCircle(s[0], s[1], comp ? 10 : 6, comp ? 2 : 1); // composition dots: never covered
+      signOcc.markCircle(s[0], s[1], comp ? 10 : 6, comp ? 2 : 1);
     }
     if (this.origin) {
       const s = this.project(this.origin);
-      occ.markCircle(s[0], s[1], 14);
+      occ.markCircle(s[0], s[1], 14, 2); // the you-dot: never covered
       signOcc.markCircle(s[0], s[1], 12, 2);
     }
 
@@ -676,6 +679,8 @@ export class MapEngine {
     }
     this.positionOverlay();
     this.applyVisibility();
+    this.layoutSeq++;
+    if (this.firstLayoutAt == null) this.firstLayoutAt = performance.now();
   }
 
   private bestNudge(t: TubeSpec, depth: number, routeOcc: Occupancy): [number, number] {
@@ -831,7 +836,8 @@ export class MapEngine {
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'mcard';
-    el.setAttribute('aria-label', `${it.name}, ${it.time}${it.walkMin != null ? `, ${Math.max(1, Math.round(it.walkMin))} minute walk` : ''}`);
+    el.dataset.id = it.id;
+    // no aria-label: the visible text (name, acts, time | walk, train) is the accessible name (WCAG 2.5.3)
     el.addEventListener('click', (e) => { e.stopPropagation(); this.o.onTapVenue(it.id); });
     const name = document.createElement('div');
     name.className = 'mcard-name';
@@ -899,6 +905,48 @@ export class MapEngine {
     }
     if (best) this.o.onTapVenue(best);
     else this.o.onTapEmpty();
+  }
+
+  /**
+   * Test hook (exposed as window.__tunedin only with ?debug=1): what is drawn, in map-container CSS px.
+   * Dots are every venue with shows today that is on screen (r = drawn circle radius); routes and stubs are the
+   * projected walking lines; tubes are the projected underground pipes, shafts the street-to-pipe segments.
+   */
+  debugSnapshot() {
+    const W = this.map.getContainer().clientWidth, H = this.map.getContainer().clientHeight;
+    const center = this.origin ?? [this.map.getCenter().lng, this.map.getCenter().lat] as LonLat;
+    const depth = TUBE_DEPTH_PX / Math.max(1e-6, this.pxPerM(center));
+    const pts = (l: LonLat[]) => l.map((p) => this.project(p));
+    const tubes = this.tubeSpecs.map((t, i) => {
+      const [dx, dy] = this.tubeNudges[i] ?? [0, 0];
+      const c = t.coords.map((p) => offset(p, dx, dy));
+      return {
+        ref: t.ref,
+        pipe: c.map((p) => this.projectDeep(p, depth)),
+        shafts: [c[0], c[c.length - 1]].map((e) => [this.project(e), this.projectDeep(e, depth)]),
+      };
+    });
+    const base = this.map.getContainer().getBoundingClientRect();
+    const rect = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
+    return {
+      W, H,
+      shown: this.shown,
+      layoutSeq: this.layoutSeq,
+      camera: this.camera(),
+      origin: this.origin ? this.project(this.origin) : null,
+      items: this.items.map((i) => ({ id: i.id, name: i.name, acts: i.acts, time: i.time, walkMin: i.walkMin, here: !!i.here, train: i.train ? { ref: i.train.ref, minutes: i.train.minutes } : null, at: this.project([i.lon, i.lat]) })),
+      dots: this.todayDots.map((v) => ({ id: v.id, at: this.project([v.lon, v.lat]), r: this.compIds.has(v.id) ? 3.6 : 2.6, comp: this.compIds.has(v.id) }))
+        .filter((d) => d.at[0] >= 0 && d.at[1] >= 0 && d.at[0] <= W && d.at[1] <= H),
+      routes: this.items.filter((i) => i.route).map((i) => ({ id: i.id, line: pts(i.route!.coords), stubs: (i.route!.stubs ?? []).map(pts) })),
+      tubes,
+      cards: this.cards.map((c) => ({ id: c.id, ...rect(c.el) })),
+      signs: this.signs.map((s) => ({ text: s.el.textContent, ...rect(s.el), center: this.project(s.at), angle: this.screenAngle(s.at, s.along), sw: s.el.offsetWidth, sh: s.el.offsetHeight })),
+    };
+  }
+
+  /** Screen position (map-container CSS px) of a point. */
+  projectPoint(p: LonLat): Pt {
+    return this.project(p);
   }
 
   /** For tests/debug: metres per CSS px at the screen centre. */
