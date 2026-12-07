@@ -46,9 +46,10 @@ def test_njr_one_act_many_sets_and_quoted_name():
     assert all(p["role_stated"] == "performer (equal billing)" for p in perfs)
 
 
-def test_njr_unpaired_times_get_no_time():
+def test_njr_unpaired_times_first_act_gets_first_time():
     items = njr_items("A1; B2; C3", "7, 9 pm", "$20", "2026-12-01")
-    assert all(i["ev"]["start"] is None and i["ev"]["extras"]["time_pairing"] == "unpaired" for i, _ in items)
+    assert [i["ev"]["start"] for i, _ in items] == ["2026-12-01T19:00:00", None, None]
+    assert all(i["ev"]["extras"]["time_pairing"] == "unpaired" for i, _ in items)
 
 
 def test_njr_one_time_many_acts_goes_to_first_act():

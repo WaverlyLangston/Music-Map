@@ -453,8 +453,8 @@ def njr_items(who: str, times_text: str, price: str | None, date: str):
     elif len(times) == 1:
         plan = [(a, times if i == 0 else []) for i, a in enumerate(acts)]   # the one time is the first act's
         pairing = "first_act_only"
-    else:
-        plan = [(a, []) for a in acts]       # can't tell which time belongs to which act: no time (review)
+    else:   # can't tell how the times split: the first act gets the first time, the others none (E-NJR1)
+        plan = [(a, times[:1] if i == 0 else []) for i, a in enumerate(acts)]
         pairing = "unpaired"
     out = []
     for i, (act, ts) in enumerate(plan):
