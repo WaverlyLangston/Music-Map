@@ -1,0 +1,44 @@
+{
+ "run_id": "47921040625",
+ "venue_id": "v_6ce4f88a0047",
+ "offline": false,
+ "finished_at": "2026-12-07T21:22:16.222490+00:00",
+ "observations": 113,
+ "in_window": 113,
+ "per_source": [
+  {
+   "adapter": "tw_wp",
+   "items": 113,
+   "obs": 113,
+   "in_window": 113,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 1.0,
+  "price_min": 0.92,
+  "performers": 1.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.956,
+  "age_restriction": 1.0
+ },
+ "fingerprint": [
+  "eventon",
+  "ticketweb_widget",
+  "wordpress",
+  "wp_tw_ticketing"
+ ],
+ "requests": 28,
+ "bytes": 7790829,
+ "seconds": 270.6,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 28
+ },
+ "errors": [],
+ "health_flags": []
+}
