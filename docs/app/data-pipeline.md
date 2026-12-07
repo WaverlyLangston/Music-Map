@@ -55,10 +55,10 @@ shared by the tiles and the walk graph's street-name table.
 ### Build of 2026-12-07 (OSM extract 2026-12-06T21:21Z)
 | File | Size | Contents |
 |---|---|---|
-| `tiles/nyc.pmtiles` | SIZE_TILES | z10–15; water, park, street, subway, station |
-| `graph/walk.bin` | SIZE_BIN | GRAPH_STATS |
-| `graph/walk.json` | SIZE_WJSON | layout + street-name table (gzips well) |
-| `transit/subway.json` | SIZE_SUBWAY | SUBWAY_STATS |
+| `tiles/nyc.pmtiles` | 14.8 MB | z10–15; water, park, street (165k ways), subway, station; largest tile 320 KB (z11) |
+| `graph/walk.bin` | 6.1 MB | 209,467 nodes, 302,406 edges, 115,758 shape points, 12,012 street names; 41,419 dead-end links; 3 components (Manhattan/Bronx/Brooklyn/Queens 180,909 nodes, Staten Island 26,267, Governors Island 2,291) |
+| `graph/walk.json` | 388 KB | layout + street-name table (gzips well) |
+| `transit/subway.json` | 173 KB | 24 lines (1–7, A–Z, S, SIR), 27 routes, 440 stations, 1,974 entrances (18 stations without) |
 
 ## Decisions and why
 - **tippecanoe over tilemaker/planetiler:** an apt package on the runner, reads the GeoJSON our own Python writes (so
@@ -70,7 +70,13 @@ shared by the tiles and the walk graph's street-name table.
   them, so routes read as street names and the graph stays ~5 MB. Path-like dead ends (park paths, bridge walkways —
   they end on the dropped sidewalks) are joined to the nearest edge within 30 m by an unnamed link, splitting that
   edge; road dead ends only join a bigger component. Components under 300 nodes are dropped; Staten Island is its
-  own component (no walkable bridge), and the router keeps both ends of a route in one component.
+  own component (no walkable bridge), and the router keeps both ends of a route in one component. Tunnels, indoor
+  and negative-level ways (station passages, Grand Central's concourses) are dropped: they are not street walking
+  and they attracted snapping.
+- **Router checks (real graph, Node):** decode ~200 ms; A* 15–60 ms per route; `routeMany` to all 148 venues ~30 ms.
+  Astor Pl → Webster Hall 397 m / 5.0 min (4 Av, E 11 St; the brief guessed 6–9 min, the test accepts 4–9);
+  Astor Pl → Brooklyn Steel 6.8 km over the Williamsburg Bridge (train offered: L 3 Av → Graham Av, 31 min).
+  Unnamed pieces under 25 m fold into the neighbouring street in `streets`.
 - **Quantisation:** node and shape coordinates are uint16 offsets of 1e-5° from the bbox corner (~1 m), lengths are
   measured on the full OSM geometry before Douglas–Peucker (1.5 m) shape simplification.
 - **Subway routes:** one representative direction per line pattern; part-time variants dropped when a full-time one

@@ -76,7 +76,7 @@ street-sign abbreviation of `name` ('East 4th Street' → 'E 4 St', 'Fourth Aven
 'Lafayette St'; rules in `scripts/app_assets/nycsign.py`).
 
 ## `graph/walk.bin` + `graph/walk.json`
-Pedestrian graph (motorways, trunks without foot access, sidewalks and crossings dropped — street centre lines stand in
+Pedestrian graph (motorways, trunks without foot access, tunnels/indoor ways, sidewalks and crossings dropped — street centre lines stand in
 for their sidewalks), degree-2 nodes contracted where the street name does not change. Undirected.
 
 `walk.json`: `{ version: 1, nodes, edges, geomPoints, quant: 1e-5, origin: [lon0, lat0], bbox: [W,S,E,N],
@@ -98,7 +98,7 @@ Read by `app/src/routing/graph.ts`; routing in a web worker (`app/src/routing/wo
 - `route({from:[lon,lat], to:[lon,lat], train?=true}) → { meters, minutes, coords: [[lon,lat]…],
   streets: [{ name, sign, meters, coords }], train: TrainOption | null } | null` — `coords` start/end at the given
   points (the off-street legs are included in `meters`); consecutive pieces of one street are merged in `streets`
-  (`name` null for unnamed paths).
+  and unnamed pieces under 25 m fold into a neighbour (`name`/`sign` null for longer unnamed paths).
 - `routeMany(from, targets[], {maxMeters?=4000, geometry?=true}) → (Route | null)[]` for the nearest-events pass
   (one bounded Dijkstra; `train` is not computed; `coords`/`streets` empty when `geometry: false`).
 

@@ -67,6 +67,16 @@ describe('route (A*)', () => {
     expect(near[1]!.coords).toEqual([]);
   });
 
+  it('folds short unnamed pieces into the neighbouring street', () => {
+    const pts: LonLat[] = [[-73.99, 40.73], [-73.9888, 40.73], [-73.98868, 40.73], [-73.98748, 40.73], [-73.98628, 40.73]];
+    const g = WalkGraph.fromArrays(pts, [{ u: 0, v: 1, name: 1 }, { u: 1, v: 2 }, { u: 2, v: 3, name: 1 },
+      { u: 3, v: 4 }], names);
+    const r = route(g, pts[0], pts[4])!;
+    // 1st St, a 10 m unnamed join, 1st St again, then 100 m unnamed path (kept: longer than the fold limit)
+    expect(r.streets.map((s) => s.name)).toEqual(['1st Street', null]);
+    expect(r.streets[0].meters).toBeGreaterThan(205);
+  });
+
   it('stays inside the origin component', () => {
     const g = WalkGraph.fromArrays([...nodes, [-73.985, 40.733], [-73.9845, 40.733]],
       [...edges, { u: 9, v: 10 }], names);

@@ -160,8 +160,40 @@ function build(g: WalkGraph, from: LonLat, to: LonLat, s0: Snap, s1: Snap,
   if (!coords.length) push([s0.point, s1.point]);
   if (tail > 1) push([to]);
   meters += lead + tail;
-  for (const s of streets) s.meters = Math.round(s.meters);
-  return { meters: Math.round(meters), minutes: meters / WALK_M_PER_MIN, coords, streets };
+  const merged = foldShortUnnamed(streets);
+  for (const s of merged) s.meters = Math.round(s.meters);
+  return { meters: Math.round(meters), minutes: meters / WALK_M_PER_MIN, coords, streets: merged };
+}
+
+/** Unnamed pieces shorter than this (crossing islands, joins between paths and streets) fold into a neighbour. */
+export const FOLD_UNNAMED_M = 25;
+
+function foldShortUnnamed(streets: Street[]): Street[] {
+  const out: Street[] = [];
+  for (const s of streets) {
+    const last = out[out.length - 1];
+    if (last && (last.name === s.name || (s.name === null && s.meters < FOLD_UNNAMED_M))) {
+      last.meters += s.meters;
+      for (const p of s.coords.slice(1)) last.coords.push(p);
+    } else if (last && last.name === null && last.meters < FOLD_UNNAMED_M) {
+      // a short unnamed piece before this street joins it
+      s.meters += last.meters;
+      s.coords = [...last.coords, ...s.coords.slice(1)];
+      out[out.length - 1] = s;
+    } else {
+      out.push(s);
+    }
+  }
+  // folding can make two pieces of the same street adjacent again
+  const res: Street[] = [];
+  for (const s of out) {
+    const last = res[res.length - 1];
+    if (last && last.name === s.name) {
+      last.meters += s.meters;
+      for (const p of s.coords.slice(1)) last.coords.push(p);
+    } else res.push(s);
+  }
+  return res;
 }
 
 /** Same-edge case: walk straight along the shared edge. */
