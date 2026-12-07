@@ -1,0 +1,121 @@
+
+===== reset:nycjazzrecord =====
+{
+ "reset": "nycjazzrecord"
+}
+----- reset:nycjazzrecord done in 0s
+[commit] events: reset:nycjazzrecord (run 47916156359)
+
+===== nycjazzrecord =====
+{
+ "source": "nycjazzrecord",
+ "shard": null,
+ "source_type": "editorial",
+ "tier": "1",
+ "url": "https://nycjazzrecord.com/",
+ "found_how": "prompt list",
+ "method": "pdf (monthly print 'Event Calendar' linked from the homepage menu; text parsed line by line)",
+ "robots": {
+  "nycjazzrecord.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 4,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "calendar_pdf": "https://nycjazzrecord.com/wp-content/uploads/2026/11/34-43.pdf",
+  "directory_venues": 196,
+  "seen": 989,
+  "kept": 989,
+  "scope_keep": 989,
+  "pdf_pages": 10
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47916156359",
+ "finished_at": "2026-12-07T20:52:22+00:00"
+}
+----- nycjazzrecord done in 4s
+[commit] events: nycjazzrecord (run 47916156359)
+
+===== ticketweb_events =====
+{
+ "source": "ticketweb_events",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "ticketweb\\.com/event/",
+ "found_how": "ticket links captured by other sources and the venue crawl",
+ "method": "jsonld / embedded_json on event pages linked from other sources",
+ "robots": {
+  "ticketweb.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "partial",
+ "runtime_s": 219,
+ "notes": "blocked: http_403 at https://ticketweb.com/event/queers-of-noise-holigay-edition-bowery-palace-tickets/14427314?REFERRAL_ID=tmfeedbuyat234705&wt.mc_id=aff_BUYAT_234705&camefrom=CFC_BUYAT_234705",
+ "stats": {
+  "urls": 220,
+  "requests": 110,
+  "seen": 107,
+  "dropped_scope": 5,
+  "dropped_scope_always_out_karaoke": 4,
+  "kept": 87,
+  "scope_borderline": 35,
+  "dropped_outside_nyc": 13,
+  "scope_keep": 52,
+  "dropped_scope_generic_dj_without_live_music": 1,
+  "dropped_no_date": 1,
+  "dropped_location_unknown": 1,
+  "blocked_http_403": 1
+ },
+ "fetch": {
+  "fetched": 110,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47916156359",
+ "finished_at": "2026-12-07T20:56:03+00:00"
+}
+----- ticketweb_events done in 219s
+[commit] events: ticketweb_events (run 47916156359)
+
+===== geocode =====
+{
+ "todo": 1,
+ "geocoded_now": 1,
+ "with_bin_now": 0,
+ "files": 22,
+ "rows": 11068,
+ "geocoded": 7845,
+ "with_bin": 7605
+}
+----- geocode done in 3s
+[commit] events: geocode (run 47916156359)
+
+===== summary =====
+master sources: 140 sources, 88 sites, 61 used
+{
+ "sources": 75,
+ "by_status": {
+  "done": 23,
+  "blocked": 19,
+  "skipped": 18,
+  "empty": 7,
+  "needs_key": 6,
+  "partial": 2
+ },
+ "events": 11068,
+ "performers": 16146,
+ "venues": 11068
+}
+----- summary done in 1s
+[commit] events: summary (run 47916156359)
