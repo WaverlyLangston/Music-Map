@@ -88,17 +88,36 @@ def fold_name(s: str) -> str:
     return " ".join(s.split())
 
 
+GENERIC = {"st", "av", "pl", "sq", "blvd", "rd", "pkwy", "the", "and", "of", "ctr", "e", "w", "n", "s", "east", "west",
+           "north", "south"}
+
+
 def name_like(a: str, b: str) -> bool:
-    fa, fb = set(fold_name(a).split()), set(fold_name(b).split())
-    if not fa or not fb:
+    """Same station name? Street numbers must agree; generic words ('St', 'Av', …) do not count."""
+    ta, tb = fold_name(a).split(), fold_name(b).split()
+    na, nb = {t for t in ta if t.isdigit()}, {t for t in tb if t.isdigit()}
+    if na and nb and not (na & nb):
         return False
-    return len(fa & fb) / min(len(fa), len(fb)) >= 0.5
+    wa = {t for t in ta if not t.isdigit() and t not in GENERIC}
+    wb = {t for t in tb if not t.isdigit() and t not in GENERIC}
+    if not wa or not wb:
+        return bool(na & nb)
+    return len(wa & wb) / min(len(wa), len(wb)) >= 0.5
 
 
 def display_name(n: str) -> str:
     """'14th Street–Union Square' -> '14 St–Union Sq' (MTA style)."""
+    def one(p: str) -> str:
+        s = sign(p) or p
+        toks, orig = s.split(), p.split()
+        # keep a leading direction word unless a street number follows ('South Ferry', but 'E 149 St')
+        if len(toks) >= 2 and toks[0] in ("E", "W", "N", "S") and orig and orig[0].lower() in (
+                "east", "west", "north", "south") and not toks[1][:1].isdigit():
+            toks[0] = orig[0]
+        return " ".join(toks)
+
     parts = re.split(r"(\s*[–—/-]\s*)", n)
-    return "".join(p if re.fullmatch(r"\s*[–—/-]\s*", p) else (sign(p) or p) for p in parts)
+    return "".join(p if re.fullmatch(r"\s*[–—/-]\s*", p) else one(p) for p in parts)
 
 
 def simplify(pts, keep, tol_m=3.0):
@@ -380,8 +399,8 @@ def main(argv=None):
         with open(ld / "station.geojsonl", "w", encoding="utf-8") as f:
             for s in data["stations"]:
                 f.write(json.dumps({"type": "Feature", "properties": {"name": s["name"], "lines": ",".join(s["lines"])},
-                                    "geometry": {"type": "Point", "coordinates": [s["lon"], s["lat"]]},
-                                    "tippecanoe": {"minzoom": 11}}, separators=(",", ":"), ensure_ascii=False) + "\n")
+                                    "geometry": {"type": "Point", "coordinates": [s["lon"], s["lat"]]}},
+                                   separators=(",", ":"), ensure_ascii=False) + "\n")
     print(f"subway: {len(rels)} route=subway relations, {len(data['routes'])} routes kept for "
           f"{len(data['lines'])} lines ({' '.join(data['lines'])}), {len(data['stations'])} stations, "
           f"{n_ent} entrances")

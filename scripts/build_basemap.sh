@@ -23,9 +23,24 @@ if [ "$WATERZIP" != "-" ]; then
 fi
 wc -l "$LAYERS"/*.geojsonl
 
+# Minimum zoom per class via feature filters (per-feature "tippecanoe":{"minzoom"} members make tippecanoe 2.49 drop
+# almost every feature). street: motorway/trunk/primary z10, secondary z11, tertiary z12, minor z13, service/path z14;
+# park: big kinds z10, small kinds z12; station z11.
+FILTER='{
+ "street": ["any", ["in", "class", "motorway", "trunk", "primary"],
+   ["all", [">=", "$zoom", 11], ["==", "class", "secondary"]],
+   ["all", [">=", "$zoom", 12], ["==", "class", "tertiary"]],
+   ["all", [">=", "$zoom", 13], ["==", "class", "minor"]],
+   [">=", "$zoom", 14]],
+ "park": ["any", ["in", "kind", "park", "cemetery", "golf_course", "nature_reserve", "forest", "wood"],
+   [">=", "$zoom", 12]],
+ "station": [">=", "$zoom", 11]
+}'
+IFS=, read -r W S E N <<< "$BBOX"
 tippecanoe -q -o "$OUT/tiles/nyc.pmtiles" --force \
   -n "Music Map NYC basemap" -A "© OpenStreetMap contributors" \
   -Z10 -z15 -r1 --no-feature-limit --drop-densest-as-needed --simplification=2 \
+  --clip-bounding-box="$W,$S,$E,$N" -j "$FILTER" \
   -L water:"$LAYERS/water.geojsonl" -L park:"$LAYERS/park.geojsonl" -L street:"$LAYERS/street.geojsonl" \
   -L subway:"$LAYERS/subway.geojsonl" -L station:"$LAYERS/station.geojsonl"
 ls -la "$OUT/tiles"

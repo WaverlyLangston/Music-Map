@@ -8,7 +8,9 @@ Writes newline-delimited GeoJSON for tippecanoe (scripts/build_basemap.sh):
                            the sea/harbour/tidal rivers come from the OSM coastline water polygons, added by the shell
   OUT_DIR/park.geojsonl    parks, gardens, playgrounds, cemeteries, woods, grass  (kind)
   OUT_DIR/street.geojsonl  streets and paths (name, sign = NYC street-sign abbreviation, class); sidewalks and
-                           crossings left out. Each feature has a tippecanoe minzoom by class.
+                           crossings left out. Minimum zooms per class are applied by tippecanoe -j filters in
+                           scripts/build_basemap.sh (per-feature "tippecanoe" minzoom members make tippecanoe 2.49 drop
+                           nearly everything).
 """
 from __future__ import annotations
 
@@ -26,8 +28,6 @@ STREET_CLASS = {
     "living_street": "minor", "road": "minor", "service": "service", "pedestrian": "path", "footway": "path",
     "path": "path", "steps": "path", "cycleway": "path", "track": "path",
 }
-MINZOOM = {"motorway": 10, "trunk": 10, "primary": 10, "secondary": 11, "tertiary": 12, "minor": 13, "service": 14,
-           "path": 14}
 PARK = {("leisure", "park"), ("leisure", "garden"), ("leisure", "nature_reserve"), ("leisure", "golf_course"),
         ("leisure", "recreation_ground"), ("leisure", "playground"), ("leisure", "dog_park"),
         ("landuse", "cemetery"), ("landuse", "forest"), ("landuse", "grass"), ("landuse", "meadow"),
@@ -66,10 +66,8 @@ def main(pbf: str, out: str):
     gj = osmium.geom.GeoJSONFactory()
     counts = {"water": 0, "park": 0, "street": 0}
 
-    def feat(geom: str, props: dict, minzoom: int | None = None) -> str:
+    def feat(geom: str, props: dict) -> str:
         f = {"type": "Feature", "properties": props, "geometry": json.loads(geom)}
-        if minzoom is not None:
-            f["tippecanoe"] = {"minzoom": minzoom}
         return json.dumps(f, separators=(",", ":"), ensure_ascii=False) + "\n"
 
     class H(osmium.SimpleHandler):
@@ -81,7 +79,7 @@ def main(pbf: str, out: str):
                 g = gj.create_linestring(w)
             except Exception:  # noqa: BLE001 - invalid/missing locations
                 return
-            fs.write(feat(g, p, MINZOOM[p["class"]]))
+            fs.write(feat(g, p))
             counts["street"] += 1
 
         def area(self, a):
@@ -102,8 +100,7 @@ def main(pbf: str, out: str):
                 fw.write(feat(g, {}))
                 counts["water"] += 1
             else:
-                fp.write(feat(g, {"kind": kind}, 10 if kind in ("park", "cemetery", "golf_course", "nature_reserve",
-                                                                "forest", "wood") else 12))
+                fp.write(feat(g, {"kind": kind}))
                 counts["park"] += 1
 
     H().apply_file(pbf, locations=True, idx="flex_mem")

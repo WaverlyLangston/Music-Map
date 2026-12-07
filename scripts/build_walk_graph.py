@@ -12,8 +12,9 @@ permission, footway=sidewalk|crossing (the street centre line stands in for its 
 names; this keeps the graph small), area:highway, indoor corridors.
 
 Graph: nodes where ways meet or end; chains of degree-2 nodes are contracted into one edge when the street name is the
-same on both sides, keeping the polyline (Douglas–Peucker, 1.5 m). Dangling path ends within 30 m of another
-component are joined to it by a short unnamed link (park paths in OSM usually end on the excluded sidewalks).
+same on both sides, keeping the polyline (Douglas–Peucker, 1.5 m). Dead ends of path-like ways within 30 m of
+another edge are joined to its nearest point by a short unnamed link (in OSM park paths and bridge walkways usually
+end on the excluded sidewalks); dead ends of roads only to a bigger component.
 Components smaller than --min-component nodes are dropped.
 
 Binary layout (little-endian, every block starts on a 4-byte boundary; offsets/counts are in walk.json):
@@ -48,6 +49,7 @@ ROADS = {"residential", "living_street", "unclassified", "tertiary", "tertiary_l
 PATHS = {"footway", "path", "pedestrian", "steps", "track"}
 SERVICE_DROP = {"driveway", "parking_aisle", "drive-through", "emergency_access"}
 FOOT_OK = {"yes", "designated", "permissive"}
+PATHLIKE = PATHS | {"cycleway", "service"}
 
 
 def walkable(t) -> bool:
@@ -130,7 +132,7 @@ def read_ways(pbf: str, bbox):
                 pts.append((n.location.lon, n.location.lat))
             if len(ids) < 2:
                 return
-            ways.append((ids, pts, t.get("name")))
+            ways.append((ids, pts, t.get("name"), t.get("highway") in PATHLIKE))
 
     H().apply_file(pbf, locations=True, idx="flex_mem")
     W, S, E, N = bbox
@@ -139,18 +141,132 @@ def read_ways(pbf: str, bbox):
     return ways
 
 
+def link_dead_ends(edges, node_xy, components, link_m=30.0):
+    """Join dead ends to the nearest point of another edge within link_m metres: for path-like dead ends (footway,
+    path, steps, cycleway, service, …) to any edge — in OSM they usually end on an excluded sidewalk, e.g. the
+    Williamsburg Bridge path — and for any dead end to an edge of a bigger component (islands). The target edge is
+    split at the projected point. Returns (edges, node_xy, number of links)."""
+    n = len(node_xy)
+    deg = [0] * n
+    own = [-1] * n
+    for ei, e in enumerate(edges):
+        for k in (0, 1):
+            deg[e[k]] += 1
+            own[e[k]] = ei
+    comp = components(n, edges)
+    size = {}
+    for c in comp:
+        size[c] = size.get(c, 0) + 1
+    cell = 0.0005  # ~50 m
+    grid = {}
+    for ei, e in enumerate(edges):
+        pts = e[2]
+        for k in range(len(pts) - 1):
+            (x0, y0), (x1, y1) = pts[k], pts[k + 1]
+            for gx in range(math.floor(min(x0, x1) / cell), math.floor(max(x0, x1) / cell) + 1):
+                for gy in range(math.floor(min(y0, y1) / cell), math.floor(max(y0, y1) / cell) + 1):
+                    grid.setdefault((gx, gy), []).append(ei)
+    splits = {}  # edge -> [(along_m, new node index, point)]
+    new_nodes = []
+    links = []
+    m_lat = 111320.0
+    for i in range(n):
+        if deg[i] != 1:
+            continue
+        x, y = node_xy[i]
+        pathlike = edges[own[i]][4]
+        kx = math.cos(math.radians(y)) * m_lat
+        cx, cy = math.floor(x / cell), math.floor(y / cell)
+        best = None
+        seen = set()
+        for gx in (cx - 1, cx, cx + 1):
+            for gy in (cy - 1, cy, cy + 1):
+                for ei in grid.get((gx, gy), ()):
+                    if ei in seen or ei == own[i]:
+                        continue
+                    seen.add(ei)
+                    e = edges[ei]
+                    if e[0] == i or e[1] == i:
+                        continue
+                    other = comp[e[0]]
+                    if other == comp[i]:
+                        if not pathlike:
+                            continue
+                    elif size[other] < size[comp[i]] and not pathlike:
+                        continue
+                    pts = e[2]
+                    acc = 0.0
+                    for k in range(len(pts) - 1):
+                        (x0, y0), (x1, y1) = pts[k], pts[k + 1]
+                        ax, ay, bx, by = x0 * kx, y0 * m_lat, x1 * kx, y1 * m_lat
+                        px, py = x * kx, y * m_lat
+                        dx, dy = bx - ax, by - ay
+                        L2 = dx * dx + dy * dy
+                        t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+                        d = math.hypot(px - ax - t * dx, py - ay - t * dy)
+                        seg = math.sqrt(L2)
+                        if d < link_m and (best is None or d < best[0]):
+                            best = (d, ei, acc + t * seg, (x0 + t * (x1 - x0), y0 + t * (y1 - y0)))
+                        acc += seg
+        if best is None:
+            continue
+        d, ei, along, P = best
+        e = edges[ei]
+        total = sum(math.hypot((e[2][k + 1][0] - e[2][k][0]) * kx, (e[2][k + 1][1] - e[2][k][1]) * m_lat)
+                    for k in range(len(e[2]) - 1))
+        if along < 3:
+            target = e[0]
+        elif total - along < 3:
+            target = e[1]
+        else:
+            target = n + len(new_nodes)
+            new_nodes.append(P)
+            splits.setdefault(ei, []).append((along, target, P))
+        links.append((i, target))
+    node_xy = node_xy + new_nodes
+    alias = {}
+    for ei, lst in splits.items():
+        a, b, pts, ni, pl = edges[ei]
+        k = math.cos(math.radians(pts[0][1])) * m_lat
+        cum = [0.0]
+        for j in range(len(pts) - 1):
+            cum.append(cum[-1] + math.hypot((pts[j + 1][0] - pts[j][0]) * k, (pts[j + 1][1] - pts[j][1]) * m_lat))
+        lst.sort()
+        pieces, cur_pts, cur_node, j = [], [pts[0]], a, 0
+        last_along = -1e9
+        for along, node, P in lst:
+            if along - last_along < 1.0:
+                alias[node] = cur_node  # same point as the previous split
+                continue
+            while j + 1 < len(pts) and cum[j + 1] <= along:
+                j += 1
+                cur_pts.append(pts[j])
+            cur_pts.append(P)
+            pieces.append([cur_node, node, cur_pts, ni, pl])
+            cur_pts, cur_node, last_along = [P], node, along
+        cur_pts += pts[j + 1:]
+        pieces.append([cur_node, b, cur_pts, ni, pl])
+        edges[ei] = pieces[0]
+        edges.extend(pieces[1:])
+    for i, target in links:
+        target = alias.get(target, target)
+        if target != i:
+            edges.append([i, target, [node_xy[i], node_xy[target]], 0, True])
+    return edges, node_xy, len(links)
+
+
 def build(ways, min_component: int = 300, link_m: float = 30.0):
     t0 = time.time()
     use = {}
-    for ids, _, _ in ways:
+    for ids, _, _, _ in ways:
         for i, nid in enumerate(ids):
             c = use.get(nid, 0)
             use[nid] = c + (2 if i == 0 or i == len(ids) - 1 else 1)
     names = [None]
     name_idx = {None: 0}
     # split ways into segments between graph nodes (used twice or more, or way ends)
-    segs = []  # [a_osm, b_osm, pts, name_i]
-    for ids, pts, nm in ways:
+    segs = []  # [a_osm, b_osm, pts, name_i, pathlike]
+    for ids, pts, nm, pl in ways:
         ni = name_idx.get(nm)
         if ni is None:
             ni = name_idx[nm] = len(names)
@@ -159,7 +275,7 @@ def build(ways, min_component: int = 300, link_m: float = 30.0):
         for i in range(1, len(ids)):
             if use[ids[i]] >= 2 or i == len(ids) - 1:
                 if ids[start] != ids[i] or i - start > 1:
-                    segs.append([ids[start], ids[i], pts[start:i + 1], ni])
+                    segs.append([ids[start], ids[i], pts[start:i + 1], ni, pl])
                 start = i
     print(f"  {len(ways)} ways -> {len(segs)} segments ({time.time() - t0:.0f}s)", flush=True)
 
@@ -169,7 +285,6 @@ def build(ways, min_component: int = 300, link_m: float = 30.0):
         adj.setdefault(s[0], []).append(si)
         adj.setdefault(s[1], []).append(si)
     dead = [False] * len(segs)
-    changed = True
     for nid in list(adj.keys()):
         lst = adj[nid]
         lst = [s for s in lst if not dead[s]]
@@ -177,7 +292,7 @@ def build(ways, min_component: int = 300, link_m: float = 30.0):
         if len(lst) != 2 or lst[0] == lst[1]:
             continue
         a, b = segs[lst[0]], segs[lst[1]]
-        if a[3] != b[3]:
+        if a[3] != b[3] or a[4] != b[4]:
             continue
         # orient a to end at nid and b to start at nid
         if a[1] != nid:
@@ -204,7 +319,7 @@ def build(ways, min_component: int = 300, link_m: float = 30.0):
             if k not in node_id:
                 node_id[k] = len(node_xy)
                 node_xy.append(p)
-    edges = [[node_id[s[0]], node_id[s[1]], s[2], s[3]] for s in segs]
+    edges = [[node_id[s[0]], node_id[s[1]], s[2], s[3], s[4]] for s in segs]
     del segs, node_id
 
     def components(n, es):
@@ -222,37 +337,10 @@ def build(ways, min_component: int = 300, link_m: float = 30.0):
                 parent[ra] = rb
         return [find(i) for i in range(n)]
 
-    # join dangling ends of small components to a different component nearby
+    n0 = len(node_xy)
+    edges, node_xy, links = link_dead_ends(edges, node_xy, components, link_m)
     n = len(node_xy)
-    deg = [0] * n
-    for e in edges:
-        deg[e[0]] += 1
-        deg[e[1]] += 1
-    comp = components(n, edges)
-    size = {}
-    for c in comp:
-        size[c] = size.get(c, 0) + 1
-    cell = 0.0005  # ~50 m
-    grid = {}
-    for i, (x, y) in enumerate(node_xy):
-        grid.setdefault((int(x / cell), int(y / cell)), []).append(i)
-    links = 0
-    for i, (x, y) in enumerate(node_xy):
-        if deg[i] != 1:
-            continue
-        cx, cy = int(x / cell), int(y / cell)
-        best, bj = link_m, -1
-        for gx in (cx - 1, cx, cx + 1):
-            for gy in (cy - 1, cy, cy + 1):
-                for j in grid.get((gx, gy), ()):
-                    if comp[j] == comp[i]:
-                        continue
-                    d = hav(x, y, node_xy[j][0], node_xy[j][1])
-                    if d < best:
-                        best, bj = d, j
-        if bj >= 0 and size[comp[bj]] >= size[comp[i]]:
-            edges.append([i, bj, [node_xy[i], node_xy[bj]], 0])
-            links += 1
+    print(f"  dead-end links: {links} ({len(node_xy) - n0} edge splits) ({time.time() - t0:.0f}s)", flush=True)
     comp = components(n, edges)
     size = {}
     for c in comp:
@@ -266,7 +354,7 @@ def build(ways, min_component: int = 300, link_m: float = 30.0):
             nodes.append(node_xy[i])
     edges = [[remap[e[0]], remap[e[1]], e[2], e[3]] for e in edges if keep_node[e[0]]]
     big = sorted(size.values(), reverse=True)
-    print(f"  {links} dangling links; components kept: {sum(1 for v in big if v >= min_component)} "
+    print(f"  components kept: {sum(1 for v in big if v >= min_component)} "
           f"(largest {big[:5]}); {len(nodes)} nodes, {len(edges)} edges ({time.time() - t0:.0f}s)", flush=True)
     return nodes, edges, names
 
@@ -295,7 +383,7 @@ def write(nodes, edges, names, out: Path, bbox, meta: dict | None = None):
         nd.extend(q(p))
     U, V, L, NM, NG = array("I"), array("I"), array("f"), array("H"), array("H")
     G = array("H")
-    for a, b, pts, ni in edges:
+    for a, b, pts, ni in (e[:4] for e in edges):
         length = sum(hav(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]) for i in range(len(pts) - 1))
         mid = simplify(pts)[1:-1]
         if len(mid) > 65535:
