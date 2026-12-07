@@ -1,0 +1,55 @@
+{
+ "built_at": "2026-12-07T06:15:24Z",
+ "osm_source": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+ "osm_timestamp": "2026-12-06T21:21:20Z",
+ "bbox": [
+  -74.27,
+  40.48,
+  -73.68,
+  40.93
+ ],
+ "commit": "e72d7614f49fa8050e2cfb25bc04ed4f6667c137",
+ "files": {
+  "graph/walk.bin": 6139396,
+  "graph/walk.json": 388114,
+  "tiles/nyc.pmtiles": 14775377,
+  "transit/subway.json": 173272
+ },
+ "walk_graph": {
+  "nodes": 209467,
+  "edges": 302406,
+  "streetNames": 12012
+ },
+ "subway": {
+  "lines": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "J",
+   "L",
+   "M",
+   "N",
+   "Q",
+   "R",
+   "S",
+   "SIR",
+   "W",
+   "Z"
+  ],
+  "stations": 440,
+  "routes": 27,
+  "entrances": 1974
+ },
+ "license": "Data © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)"
+}
