@@ -14,7 +14,10 @@ npm test             # Vitest (pure logic: src/**/*.test.ts)
 npm run build        # -> dist/ ; BASE_PATH=./ npm run build for the native wrap
 npm run preview      # serve dist/ (service worker active)
 npm run icons        # regenerate public/icons/*.png + favicon.svg (sharp); outputs are committed
+npm run e2e:accounts # Playwright: guest build has no Supabase; mocked-Supabase sign-in merge + sync (needs Chromium)
 ```
+Accounts are off unless `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set (e.g. in `app/.env.local`, git-ignored;
+in CI from the repo's Actions variables). Setup: `../supabase/README.md`.
 Map assets for local dev: `bash scripts/fetch_app_assets.sh` (fills `public/data/tiles|graph|transit`, git-ignored).
 The small app data (`public/data/app/*.json`) is committed by the export script.
 
@@ -33,6 +36,9 @@ src/components/             NavBar, SearchBar, Sheet, SidePanel, Subpage, Popup,
 src/state/session.ts        per-session page state (sessionStorage)
 src/state/history.ts        tabs, ?p= URL, history entries for overlays
 src/state/saves.ts          stars / attended / prompt state (localStorage; Supabase user_events shape; merge())
+src/state/account.ts        Supabase auth (magic link, lazy-loaded only when configured), account signal, sign out
+src/state/sync.ts           account sync engine: merge on first sign-in, change queue (localStorage), retries
+src/components/AccountPanel Sign in / Sign out panel of the account menu
 src/state/mapFocus.ts       requestMapFocus(venueId, eventId) / consumeMapFocus() for "show on map"
 src/logic/time.ts           America/New_York time rules (today, future, night, formatting), ?now= override
 src/logic/search.ts         search filtering; logic/prompt.ts "Did you go?"; logic/profile.ts profile lists;
@@ -70,6 +76,9 @@ tools/make-icons.mjs        icon generator
   works offline); `*.pmtiles` **NetworkOnly** — PMTiles reads byte ranges and a SW cache can't reliably store or
   serve 206 partial responses, so tiles rely on the browser HTTP cache; `data/graph|transit/*` CacheFirst (whole
   files, 7 days).
+- **Accounts:** see `docs/app/decisions.md` (M7 bullets): build-variable switch, implicit-flow magic link captured
+  before the router touches the URL, merge on first sign-in, queued debounced upserts/deletes, sign-out keeps the
+  device copy as guest data.
 - **Type:** Instrument Serif for names, DM Mono for details *and* all UI chrome (one consistent voice with the Dusk
   cards), Overpass 700 reserved for street signs. Fonts are self-hosted via Fontsource.
 - **Theme:** dark only; CSS variables in `src/styles/theme.css`; text colours checked for WCAG AA on the plum

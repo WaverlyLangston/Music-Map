@@ -372,3 +372,42 @@ button.menu-item:hover,
 .popup-when {
   margin: 0;
 }
+
+/* Account button + Sign in panel (accounts milestone) */
+.account-btn {
+  position: relative;
+}
+.account-btn.is-signed-in {
+  color: var(--coral);
+}
+.account-dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.account-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.account-panel p {
+  margin: 0;
+}
+.account-field {
+  width: 100%;
+  flex: none;
+}
+.account-email {
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-all;
+}
+.account-error {
+  color: var(--coral);
+}

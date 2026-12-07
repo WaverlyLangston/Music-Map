@@ -68,6 +68,10 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /Music-Map/
+          # Accounts (Supabase): repo Actions *variables* (public values; see supabase/README.md).
+          # Unset → empty → guest-only build with no Supabase code. Secrets of the same name work too.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

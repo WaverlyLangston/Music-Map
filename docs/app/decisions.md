@@ -55,3 +55,22 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
 - 2026-12-07 — **Overlays on scrolling pages** (search/profile sheets, profile subpages) are `position: fixed` above the
   nav bar so they don't scroll with the page content. Map focus from other pages: `requestMapFocus(venueId, eventId)`
   → `session.map.focusRequest` (map consumes with `consumeMapFocus()`). Shared data signal: `data/store.ts`.
+- 2026-12-07 — **Accounts (M7) switch on by build variables:** `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (repo
+  Actions variables, or secrets of the same name, passed to `npm run build` in `pages.yml`). Unset → `ACCOUNTS_ENABLED`
+  is a compile-time false, the `import('@supabase/supabase-js')` is dead code and guest builds ship no Supabase chunk
+  (checked by `npm run e2e:accounts`). Table + RLS: `supabase/migrations/0001_user_events.sql`; setup steps:
+  `supabase/README.md`. The anon key is public by design; no service key anywhere.
+- 2026-12-07 — **Magic link, implicit flow:** the link carries tokens in the URL hash, so it works even when opened in
+  another browser (PKCE would need the same browser). `captureAuthCallback()` runs before `initHistory()` (whose
+  `replaceState` would drop the hash), strips only auth parameters (keeps `?p=` / `?now=` and `history.state`), and
+  `setSession()` installs the tokens (`detectSessionInUrl: false`). Redirect = base URL + `?p=profile`.
+- 2026-12-07 — **Sync (`state/sync.ts`, testable with a fake client):** first sign-in of a user on a device →
+  `merge(device, account)`, written to both (only rows that differ are upserted, every row with the user's id). Later
+  opens with the same user → the account wins, except rows changed here and not yet pushed; rows synced before and
+  gone from the account were deleted on another device and go here too (no resurrection). Every saves change queues
+  its event id (localStorage `tunedin.syncq.v1`, per uid) and is pushed debounced (800 ms): row present → upsert, gone →
+  delete; failures retry with backoff (2 s → 60 s) and on the `online` event, one friendly toast per failure streak.
+  Sync bookkeeping: `tunedin.account.v1` (uid + synced ids).
+- 2026-12-07 — **Sign-out keeps a device copy:** pending changes get ≤ 3 s to push, then the local session
+  (`scope: 'local'`, this device only) and the sync bookkeeping are cleared; the saves stay on the device as guest data
+  (nothing deleted). Signing in again — same or another account — merges them in like any first sign-in.

@@ -12,6 +12,8 @@ import { viewOf, viewOfSnapshot, type EventView } from '../logic/events';
 import { upcomingRows, attendedRows, performersSeen, type PerformerSeen } from '../logic/profile';
 import { formatDate, isFuture, now } from '../logic/time';
 import type { PerformersFile } from '../data/load';
+import { AccountPanel } from '../components/AccountPanel';
+import { account } from '../state/account';
 import './pages.css';
 
 const PREVIEW = 5;
@@ -31,8 +33,6 @@ const MENU = [
   { id: 'about', label: 'About & data' },
   { id: 'subscription', label: 'Subscription (coming later)' },
 ] as const;
-
-const HAS_ACCOUNTS = !!import.meta.env.VITE_SUPABASE_URL;
 
 /** The live event when it is still in the dataset, otherwise the saved snapshot. */
 function viewFor(row: SaveRow, data: AppDataPlus | null): EventView {
@@ -107,19 +107,7 @@ function EventRows({ list, data, onOpen }: { list: SaveRow[]; data: AppDataPlus 
 
 function PanelBody({ id }: { id: string }) {
   const data = appData.value;
-  const count = Object.keys(saves.value).length;
-  if (id === 'sign-in')
-    return HAS_ACCOUNTS ? (
-      <p class="dim">Sign in with an email link — arriving with the accounts milestone. Your saves on this device will merge into your account.</p>
-    ) : (
-      <p class="dim">
-        Accounts are coming soon — your saves stay on this device.
-        <br />
-        <span class="faint">
-          {count} saved {count === 1 ? 'show' : 'shows'} on this device.
-        </span>
-      </p>
-    );
+  if (id === 'sign-in') return <AccountPanel />;
   if (id === 'about')
     return (
       <div class="dim">
@@ -152,6 +140,8 @@ export function ProfilePage({ visible }: { visible: boolean }) {
   const subpage = layers.find((l) => l.kind === 'subpage');
   const menuOpen = layers.some((l) => l.kind === 'panel' && l.id === 'account');
   const second = layers.find((l) => l.kind === 'panel' && l.id.startsWith('account/'));
+  const signedIn = account.value.status === 'signed-in';
+  const menuLabel = (m: (typeof MENU)[number]) => (m.id === 'sign-in' && signedIn ? 'Sign out' : m.label);
   const secondItem = second && MENU.find((m) => `account/${m.id}` === second.id);
   const section = subpage && SECTIONS.find((x) => x.id === subpage.id);
   const sheet = layers.find((l) => l.kind === 'sheet' && l.id.startsWith('event:'));
@@ -179,12 +169,17 @@ export function ProfilePage({ visible }: { visible: boolean }) {
       <div class="profile-col">
         <header class="profile-head">
           <h1 class="name">Your shows</h1>
-          <button class="icon-btn" aria-label="Account menu" aria-haspopup="dialog" onClick={() => openLayer({ kind: 'panel', id: 'account' }, 'profile')}>
+          <button
+            class={`icon-btn account-btn${signedIn ? ' is-signed-in' : ''}`}
+            aria-label={signedIn ? `Account menu, signed in${account.value.email ? ` as ${account.value.email}` : ''}` : 'Account menu'}
+            aria-haspopup="dialog"
+            onClick={() => openLayer({ kind: 'panel', id: 'account' }, 'profile')}>
             <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
               <circle cx="12" cy="12" r="9" />
               <circle cx="12" cy="10" r="3" />
               <path d="M6.5 18.2c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3" stroke-linecap="round" />
             </svg>
+            {signedIn && <span class="account-dot" aria-hidden="true" />}
           </button>
         </header>
 
@@ -230,7 +225,7 @@ export function ProfilePage({ visible }: { visible: boolean }) {
               aria-current={second?.id === `account/${m.id}` ? 'true' : undefined}
               onClick={() => (second ? patchTopLayer({ id: `account/${m.id}` }, 'profile') : openLayer({ kind: 'panel', id: `account/${m.id}` }, 'profile'))}
             >
-              {m.label}
+              {menuLabel(m)}
             </button>
           ))}
         </nav>
@@ -239,7 +234,7 @@ export function ProfilePage({ visible }: { visible: boolean }) {
       <SidePanel
         open={!!secondItem}
         onClose={() => closeLayer('profile')}
-        label={secondItem?.label ?? ''}
+        label={secondItem ? menuLabel(secondItem) : ''}
         width={SECOND_WIDTH}
         right={`clamp(0px, calc(100vw - ${SECOND_WIDTH}), ${MENU_WIDTH})`}
         level={1}
@@ -251,7 +246,7 @@ export function ProfilePage({ visible }: { visible: boolean }) {
               <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
-          <h2 class="name">{secondItem?.label}</h2>
+          <h2 class="name">{secondItem && menuLabel(secondItem)}</h2>
         </header>
         <div class="panel-body">{secondItem && <PanelBody id={secondItem.id} />}</div>
       </SidePanel>
