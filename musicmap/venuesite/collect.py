@@ -111,8 +111,6 @@ def run_one(vid: str, offline: bool = False) -> dict:
             it.setdefault("url_role", s.get("url_role", "venue_calendar"))
         if name == "bespoke":
             ver = s.get("adapter_version", 1)
-        elif "ver" not in dir():
-            ver = 1
         obs, priv = build(items, venue_id=vid, run_id=RUN_ID, fetched_at=now, tier=int(s.get("tier", 1)),
                           adapter=name if name != "bespoke" else f"bespoke:{s['bespoke']}",
                           adapter_version=ver,

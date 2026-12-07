@@ -1,0 +1,20 @@
+# Venue sites — platforms: fingerprints and adapters
+
+Fingerprints: `musicmap/venuesite/platforms.py` (`HOST_PLATFORM` for URLs, `HTML_FP` for pages). Adapters:
+`musicmap/venuesite/adapters.py` (built-in) and `musicmap/venuesite/plat/<name>.py` (one module per platform).
+
+| Platform | Fingerprint | Adapter | How it reads | Venues |
+|---|---|---|---|---|
+| schema.org JSON-LD | `"@type":"Event"` in ld+json | `jsonld` (tier 1) | list page(s) + event pages for missing fields | |
+| TicketWeb WordPress plugin | `tw-` classes, `/tm-event/` pages | `tw_wp` (tier 2) | calendar page → nonce → `admin-ajax.php` `get_events_artist_calendar` (window) → each run's `/tm-event/` page once (lists every set: date, time, doors, age, price, buy link) | Birdland |
+| The Events Calendar (WordPress) | `tribe-events`, `/wp-json/tribe/events/v1/` | `tribe` (tier 2) | REST API with start/end dates | |
+| Squarespace events | `eventlist-event`, `static1.squarespace.com` | `squarespace` (tier 2) | collection JSON `?format=json` | |
+| iCal | `BEGIN:VCALENDAR` | `ical` (tier 2) | .ics feed | |
+| SmallsLIVE | smallslive.com | `bespoke: smallslive` (tier 4) | events sitemap (newest show date first) + event pages; `/search/` is robots-disallowed | Smalls, Mezzrow, Jazzcultural |
+
+Discovery (2026-12-07, top 40, from Actions): TicketWeb WP plugin on Birdland, Jazzcultural, Mercury Lounge
+(mercuryeastpresents.com), Berlin, Blue Note (`/nyc/tm-event/`); Squarespace on Jazz Gallery, Bar LunAtico,
+Terra Blues, Five Spot, Cellar Dog, Bar Bayeux, Baby's All Right; Wix events on Barbès, Groove, Close Up, Cafe Wha?,
+Sour Mouse; VenuePilot widgets on Close Up, The Bitter End, Roulette; Dice venue pages for Sour Mouse, Baby's All
+Right, TV Eye, Mad Bar, Drom, The Bell House. Blocked or unreachable from Actions: Zinc Bar (no response),
+Brooklyn Bowl (429), Juilliard (403), The Bell House (429), TV Eye (403), Mezzrow's own domain (no response).
