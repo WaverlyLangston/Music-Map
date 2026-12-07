@@ -9,7 +9,8 @@ Which ways: highway = footway, path, pedestrian, steps, track, residential, livi
 tertiary/secondary/primary (+ _link), service (not driveways / parking aisles), cycleway only with foot=yes|designated;
 trunk only with foot=yes|designated; never motorway. Dropped: foot=no|private, access=no|private without a foot
 permission, footway=sidewalk|crossing (the street centre line stands in for its sidewalks, so routes carry street
-names; this keeps the graph small), area:highway, indoor corridors.
+names; this keeps the graph small), area:highway, indoor ways, tunnels and underground / negative-level ways (station
+passages, concourses — they are not street walking and attract snapping).
 
 Graph: nodes where ways meet or end; chains of degree-2 nodes are contracted into one edge when the street name is the
 same on both sides, keeping the polyline (Douglas–Peucker, 1.5 m). Dead ends of path-like ways within 30 m of
@@ -30,6 +31,7 @@ Edges are undirected (walking ignores oneway).
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import math
 import struct
@@ -61,7 +63,11 @@ def walkable(t) -> bool:
         return False
     if t.get("access") in ("no", "private") and foot not in FOOT_OK:
         return False
-    if t.get("area:highway") or t.get("indoor") == "yes":
+    if t.get("area:highway") or t.get("indoor") not in (None, "no"):
+        return False
+    # underground: station passages, concourses, road tunnels (a building passage at street level is fine)
+    if t.get("tunnel") in ("yes", "culvert") or t.get("location") == "underground" \
+            or (t.get("level") or "").startswith("-"):
         return False
     if hw in ("footway", "path") and t.get("footway") in ("sidewalk", "crossing"):
         return False
@@ -144,8 +150,9 @@ def read_ways(pbf: str, bbox):
 def link_dead_ends(edges, node_xy, components, link_m=30.0):
     """Join dead ends to the nearest point of another edge within link_m metres: for path-like dead ends (footway,
     path, steps, cycleway, service, …) to any edge — in OSM they usually end on an excluded sidewalk, e.g. the
-    Williamsburg Bridge path — and for any dead end to an edge of a bigger component (islands). The target edge is
-    split at the projected point. Returns (edges, node_xy, number of links)."""
+    Williamsburg Bridge path — and for any dead end to an edge of a bigger component (islands). Edges reachable within
+    3 x link_m of the dead end are not candidates (no little loops among stubs). The target edge is split at the
+    projected point. Returns (edges, node_xy, number of links)."""
     n = len(node_xy)
     deg = [0] * n
     own = [-1] * n
@@ -157,6 +164,32 @@ def link_dead_ends(edges, node_xy, components, link_m=30.0):
     size = {}
     for c in comp:
         size[c] = size.get(c, 0) + 1
+    adj = [[] for _ in range(n)]
+    elen = []
+    for ei, e in enumerate(edges):
+        adj[e[0]].append(ei)
+        adj[e[1]].append(ei)
+        elen.append(sum(hav(*e[2][k], *e[2][k + 1]) for k in range(len(e[2]) - 1)))
+
+    def local_edges(i, limit):
+        """Edges reachable from node i within `limit` metres: linking into them would only make a little loop."""
+        best = {i: 0.0}
+        heap = [(0.0, i)]
+        out = set()
+        while heap:
+            d, x = heapq.heappop(heap)
+            if d > best.get(x, 1e18):
+                continue
+            for ei in adj[x]:
+                out.add(ei)
+                e = edges[ei]
+                y = e[1] if e[0] == x else e[0]
+                nd = d + elen[ei]
+                if nd <= limit and nd < best.get(y, 1e18):
+                    best[y] = nd
+                    heapq.heappush(heap, (nd, y))
+        return out
+
     cell = 0.0005  # ~50 m
     grid = {}
     for ei, e in enumerate(edges):
@@ -178,11 +211,11 @@ def link_dead_ends(edges, node_xy, components, link_m=30.0):
         kx = math.cos(math.radians(y)) * m_lat
         cx, cy = math.floor(x / cell), math.floor(y / cell)
         best = None
-        seen = set()
+        seen = local_edges(i, 3 * link_m)
         for gx in (cx - 1, cx, cx + 1):
             for gy in (cy - 1, cy, cy + 1):
                 for ei in grid.get((gx, gy), ()):
-                    if ei in seen or ei == own[i]:
+                    if ei in seen:
                         continue
                     seen.add(ei)
                     e = edges[ei]
