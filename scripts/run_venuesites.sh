@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Trigger venue-site jobs via triggers/venuesites.txt, then (optionally) wait and pull.
+# usage: scripts/run_venuesites.sh "discover,top:20 collect,v_1e5d1aaec4a2,v_d4aa008dacfb+emit"  [--wait]
+#   jobs are space-separated (run in parallel); steps inside a job joined by '+'; words inside a step by ','
+set -e
+cd "$(dirname "$0")/.."
+{ echo "$1"; echo "(First line = jobs for the venuesites workflow. $(date -u +%FT%TZ))"; } > triggers/venuesites.txt
+git add -A triggers/ && git commit -qm "trigger venuesites: $1" && git pull -q --rebase -X theirs origin main && git push -q
+SHA=$(git rev-parse HEAD); echo "pushed $SHA"
+[ "$2" = "--wait" ] || exit 0
+API=https://api.github.com/repos/WaverlyLangston/Music-Map/actions/runs
+for i in $(seq 1 240); do
+  sleep 30
+  L=$(curl -s "$API?head_sha=$SHA" | python3 -c "import sys,json;rs=[r for r in json.load(sys.stdin).get('workflow_runs',[]) if r['name']=='venuesites'];print(f\"{rs[0]['status']} {rs[0]['conclusion']} {rs[0]['id']}\" if rs else 'queued')")
+  echo "$(date +%T) $L"
+  case "$L" in completed*) break;; esac
+done
+git pull -q --rebase -X theirs origin main
