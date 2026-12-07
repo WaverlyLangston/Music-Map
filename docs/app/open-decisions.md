@@ -19,3 +19,11 @@
   listed".
 - The data covers December 2026 only. From 1 January the app shows "no shows loaded yet" until the pipelines run for
   January.
+
+## From the test pass (2026-12-07; details in checks.md)
+- **Same-night "attended" (medium):** a timed show that has started leaves Upcoming, search and the map, so it can't be ticked as attended until the next morning's "Did you go?" prompt. Option: keep started shows in Upcoming (with the checkbox) until 06:00.
+- **After midnight (low/medium):** between 00:00 and 06:00 cards show the coming evening's shows with no day name, so they read like tonight. Option: prefix the day ("Sat 6:30 PM").
+- **Dense clusters (medium):** leaders up to 240 px and occasional card overlaps at 390 px (West Village, late New Year's Eve).
+- **Browse mode (low):** route dots keep their rings after the fade.
+- **Data (low):** a comedy show (Jerry Seinfeld) passes the music filter.
+- **Load (medium):** first map paint 2.9–3.5 s on throttled 4G (target 3 s); routes need the ~6 MB walk graph, so the full composition takes ~11 s on 4G. Option: split the walk graph into tiles by area.
