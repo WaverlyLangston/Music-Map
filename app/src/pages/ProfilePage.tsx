@@ -1,15 +1,27 @@
+import { useEffect } from 'preact/hooks';
 import { Page } from './Page';
 import { Subpage } from '../components/Subpage';
 import { SidePanel, MENU_WIDTH, SECOND_WIDTH } from '../components/SidePanel';
-import { session } from '../state/session';
+import { EventRow, EventRowHead } from '../components/EventRow';
+import { EventSheet } from '../components/EventSheet';
+import { session, setScroll } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
+import { saves, type SaveRow } from '../state/saves';
+import { appData, ensureAppData, type AppDataPlus } from '../data/store';
+import { viewOf, viewOfSnapshot, type EventView } from '../logic/events';
+import { upcomingRows, attendedRows, performersSeen, type PerformerSeen } from '../logic/profile';
+import { formatDate, isFuture, now } from '../logic/time';
+import type { PerformersFile } from '../data/load';
 import './pages.css';
 
-const SECTIONS = [
-  { id: 'upcoming', title: 'Upcoming', empty: 'Nothing saved yet. Star a show on the map or in search and it appears here.' },
-  { id: 'history', title: 'Recent shows', empty: 'Shows you mark as attended appear here, most recent first.' },
-  { id: 'performers', title: 'Performers seen', empty: 'Performers from the shows you attended, with times seen and last seen.' },
-] as const;
+const PREVIEW = 5;
+
+type SectionId = 'upcoming' | 'history' | 'performers';
+const SECTIONS: { id: SectionId; title: string; full: string; empty: string }[] = [
+  { id: 'upcoming', title: 'Upcoming', full: 'Upcoming', empty: 'Nothing saved yet. Star a show on the map or in search and it appears here.' },
+  { id: 'history', title: 'Recent shows', full: 'Shows you went to', empty: 'Shows you mark as attended appear here, most recent first.' },
+  { id: 'performers', title: 'Performers seen', full: 'Performers seen', empty: 'Performers from the shows you attended, with times seen and last seen.' },
+];
 
 const MENU = [
   { id: 'profile', label: 'Profile' },
@@ -17,69 +29,210 @@ const MENU = [
   { id: 'account-settings', label: 'Account settings' },
   { id: 'sign-in', label: 'Sign in' },
   { id: 'about', label: 'About & data' },
+  { id: 'subscription', label: 'Subscription (coming later)' },
 ] as const;
 
-/**
- * Profile page — placeholder for milestone 6. Section titles open their full-list subpages and the account button
- * opens the side menu and its second panel, so the history/back behaviour can be tried now.
- */
+const HAS_ACCOUNTS = !!import.meta.env.VITE_SUPABASE_URL;
+
+/** The live event when it is still in the dataset, otherwise the saved snapshot. */
+function viewFor(row: SaveRow, data: AppDataPlus | null): EventView {
+  const e = data?.eventById.get(row.event_id);
+  return e ? viewOf(e, data!.venueById.get(e.v)) : viewOfSnapshot(row);
+}
+
+const LINK_ORDER = ['website', 'bandcamp', 'spotify', 'youtube', 'soundcloud', 'instagram'];
+const rank = (k: string) => (LINK_ORDER.includes(k) ? LINK_ORDER.indexOf(k) : LINK_ORDER.length);
+
+function PerformerCell({ p, performers }: { p: PerformerSeen; performers: PerformersFile | undefined }) {
+  const known = p.pid ? performers?.[p.pid] : undefined;
+  if (!known) return <div class="name perf-name">{p.name}</div>;
+  const links = Object.entries(known.links ?? {})
+    .filter(([, url]) => !!url)
+    .sort(([a], [b]) => rank(a) - rank(b));
+  return (
+    <div class="perf-card">
+      <div class="name perf-name">{known.name}</div>
+      {links.length > 0 && (
+        <ul class="perf-links" aria-label={`${known.name} links`}>
+          {links.slice(0, 4).map(([kind, url]) => (
+            <li key={kind}>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                {kind}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function PerformerRows({ list, performers }: { list: PerformerSeen[]; performers: PerformersFile | undefined }) {
+  return (
+    <>
+      <div class="prow prow-head" aria-hidden="true">
+        <div>performer</div>
+        <div>times seen</div>
+        <div>last seen</div>
+      </div>
+      <ol class="erows" aria-label="Performers seen">
+        {list.map((p) => (
+          <li key={p.key} class="prow">
+            <PerformerCell p={p} performers={performers} />
+            <div class="dim">
+              {p.times}
+              <span class="faint"> {p.times === 1 ? 'time' : 'times'}</span>
+            </div>
+            <div class="dim">{formatDate(p.last)}</div>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+function EventRows({ list, data, onOpen }: { list: SaveRow[]; data: AppDataPlus | null; onOpen: (id: string) => void }) {
+  return (
+    <>
+      <EventRowHead />
+      <ol class="erows">
+        {list.map((r) => (
+          <EventRow key={r.event_id} event={viewFor(r, data)} onOpen={onOpen} />
+        ))}
+      </ol>
+    </>
+  );
+}
+
+function PanelBody({ id }: { id: string }) {
+  const data = appData.value;
+  const count = Object.keys(saves.value).length;
+  if (id === 'sign-in')
+    return HAS_ACCOUNTS ? (
+      <p class="dim">Sign in with an email link — arriving with the accounts milestone. Your saves on this device will merge into your account.</p>
+    ) : (
+      <p class="dim">
+        Accounts are coming soon — your saves stay on this device.
+        <br />
+        <span class="faint">
+          {count} saved {count === 1 ? 'show' : 'shows'} on this device.
+        </span>
+      </p>
+    );
+  if (id === 'about')
+    return (
+      <div class="dim">
+        <p>Tuned in shows live music across New York City's five boroughs: the venues, the walk, the train.</p>
+        {data && (
+          <p class="faint">
+            Listings {formatDate(data.events.range.from)} – {formatDate(data.events.range.to)} · updated {data.events.generated_at.slice(0, 10)} ·{' '}
+            {data.venues.length} venues.
+          </p>
+        )}
+        <p class="faint">Map data © OpenStreetMap contributors.</p>
+      </div>
+    );
+  if (id === 'subscription') return <p class="dim">Subscriptions are coming later. Everything is free for now.</p>;
+  return <p class="faint">Placeholder — contents to be decided.</p>;
+}
+
+/** Profile: upcoming saves, recent shows, performers seen; account menu; full-list subpages. */
 export function ProfilePage({ visible }: { visible: boolean }) {
   const layers = session.value.layers.profile;
+  const data = appData.value;
+  const rows = saves.value;
+  useEffect(ensureAppData, []);
+
+  const at = now();
+  const upcoming = upcomingRows(rows, at);
+  const attended = attendedRows(rows, at);
+  const seen = performersSeen(attended);
+
   const subpage = layers.find((l) => l.kind === 'subpage');
   const menuOpen = layers.some((l) => l.kind === 'panel' && l.id === 'account');
   const second = layers.find((l) => l.kind === 'panel' && l.id.startsWith('account/'));
   const secondItem = second && MENU.find((m) => `account/${m.id}` === second.id);
   const section = subpage && SECTIONS.find((x) => x.id === subpage.id);
+  const sheet = layers.find((l) => l.kind === 'sheet' && l.id.startsWith('event:'));
+  const sheetRow = sheet ? rows[sheet.id.slice(6)] : undefined;
+  const sheetEvent: EventView | null = (() => {
+    if (!sheet) return null;
+    const id = sheet.id.slice(6);
+    const e = data?.eventById.get(id);
+    if (e) return viewOf(e, data!.venueById.get(e.v));
+    return sheetRow ? viewOfSnapshot(sheetRow) : null;
+  })();
+
+  const openEvent = (id: string) => openLayer({ kind: 'sheet', id: `event:${id}` }, 'profile');
+  const counts: Record<SectionId, number> = { upcoming: upcoming.length, history: attended.length, performers: seen.length };
+
+  const list = (id: SectionId, n?: number) => {
+    if (!counts[id]) return null;
+    if (id === 'performers') return <PerformerRows list={n ? seen.slice(0, n) : seen} performers={data?.performers} />;
+    const src = id === 'upcoming' ? upcoming : attended;
+    return <EventRows list={n ? src.slice(0, n) : src} data={data} onOpen={openEvent} />;
+  };
 
   return (
     <Page id="profile" visible={visible} label="Profile">
-      <header class="profile-head">
-        <h1 class="name">Your shows</h1>
-        <button class="icon-btn" aria-label="Account menu" aria-haspopup="dialog" onClick={() => openLayer({ kind: 'panel', id: 'account' }, 'profile')}>
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="10" r="3" />
-            <path d="M6.5 18.2c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3" stroke-linecap="round" />
-          </svg>
-        </button>
-      </header>
+      <div class="profile-col">
+        <header class="profile-head">
+          <h1 class="name">Your shows</h1>
+          <button class="icon-btn" aria-label="Account menu" aria-haspopup="dialog" onClick={() => openLayer({ kind: 'panel', id: 'account' }, 'profile')}>
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M6.5 18.2c1.3-2 3.2-3 5.5-3s4.2 1 5.5 3" stroke-linecap="round" />
+            </svg>
+          </button>
+        </header>
 
-      {SECTIONS.map((sec) => (
-        <section key={sec.id} class="profile-section" aria-labelledby={`sec-${sec.id}`}>
-          <h2 id={`sec-${sec.id}`}>
-            <button class="section-title" onClick={() => openLayer({ kind: 'subpage', id: sec.id }, 'profile')}>
-              <span class="name">{sec.title}</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </h2>
-          <p class="faint section-empty">{sec.empty}</p>
-        </section>
-      ))}
-
-      <p class="placeholder profile-note">
-        Milestone 6 fills these lists (first five each), the "attended?" checkbox and the "Did you go?" prompt. Saves stay
-        on this device until accounts arrive.
-      </p>
+        {SECTIONS.map((sec) => (
+          <section key={sec.id} class="profile-section" aria-labelledby={`sec-${sec.id}`}>
+            <h2 id={`sec-${sec.id}`}>
+              <button class="section-title" onClick={() => openLayer({ kind: 'subpage', id: sec.id }, 'profile')}>
+                <span class="name">{sec.title}</span>
+                {counts[sec.id] > 0 && <span class="section-count faint">{counts[sec.id]}</span>}
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="sr-only">, see all</span>
+              </button>
+            </h2>
+            {list(sec.id, PREVIEW) ?? <p class="faint section-empty">{sec.empty}</p>}
+          </section>
+        ))}
+      </div>
 
       {section && (
-        <Subpage title={section.title} onBack={() => closeLayer('profile')} scrollKey={`profile/${section.id}`}>
-          <p class="faint">{section.empty}</p>
-          <p class="placeholder">The full, long-scroll list goes here (milestone 6). Back returns to your profile.</p>
+        <Subpage title={section.full} onBack={() => closeLayer('profile')} scrollKey={`profile/${section.id}`}>
+          <div class="profile-col">{list(section.id) ?? <p class="faint section-empty">{section.empty}</p>}</div>
         </Subpage>
       )}
+
+      <EventSheet
+        open={!!sheet}
+        event={sheetEvent}
+        full={!!sheet?.full}
+        onFullChange={(full) => patchTopLayer({ full }, 'profile')}
+        onClose={() => closeLayer('profile')}
+        onScroll={(y) => setScroll('sheet:profile', y)}
+        canShowOnMap={!!sheetEvent && isFuture(sheetEvent, at)}
+      />
 
       <SidePanel open={menuOpen} onClose={() => closeLayer('profile')} label="Account menu" width={MENU_WIDTH}>
         <nav class="menu" aria-label="Account">
           {MENU.map((m) => (
-            <button key={m.id} class={`menu-item${second?.id === `account/${m.id}` ? ' is-active' : ''}`} onClick={() => (second ? patchTopLayer({ id: `account/${m.id}` }, 'profile') : openLayer({ kind: 'panel', id: `account/${m.id}` }, 'profile'))}>
+            <button
+              key={m.id}
+              class={`menu-item${second?.id === `account/${m.id}` ? ' is-active' : ''}${m.id === 'subscription' ? ' dim' : ''}`}
+              aria-current={second?.id === `account/${m.id}` ? 'true' : undefined}
+              onClick={() => (second ? patchTopLayer({ id: `account/${m.id}` }, 'profile') : openLayer({ kind: 'panel', id: `account/${m.id}` }, 'profile'))}
+            >
               {m.label}
             </button>
           ))}
-          <div class="menu-item faint" aria-disabled="true">
-            Subscription <span class="tag">later</span>
-          </div>
         </nav>
       </SidePanel>
 
@@ -100,11 +253,7 @@ export function ProfilePage({ visible }: { visible: boolean }) {
           </button>
           <h2 class="name">{secondItem?.label}</h2>
         </header>
-        <p class="placeholder">
-          {secondItem?.id === 'sign-in'
-            ? 'Sign in with an email link once accounts are connected (milestone 7). Until then everything works in guest mode on this device.'
-            : 'Placeholder — contents to be decided.'}
-        </p>
+        <div class="panel-body">{secondItem && <PanelBody id={secondItem.id} />}</div>
       </SidePanel>
     </Page>
   );

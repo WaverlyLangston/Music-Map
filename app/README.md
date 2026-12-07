@@ -27,12 +27,17 @@ typecheck, tests and `npm run build`, then deploys `dist/` with `actions/deploy-
 ## Layout
 ```
 src/main.tsx, App.tsx       shell: three pages kept mounted + bottom nav + toasts
-src/pages/                  MapPage, SearchPage, ProfilePage (placeholders until milestones 4–6), Page container
-src/components/             NavBar, SearchBar, Sheet, SidePanel, Subpage, Popup, Toast, Star, focus trap
+src/pages/                  MapPage (placeholder until milestone 4), SearchPage, ProfilePage, Page container
+src/components/             NavBar, SearchBar, Sheet, SidePanel, Subpage, Popup, Toast, Star, focus trap,
+                            EventSheet (EventBlock / EventSheet / VenueSheet), EventRow, DidYouGo
 src/state/session.ts        per-session page state (sessionStorage)
 src/state/history.ts        tabs, ?p= URL, history entries for overlays
+src/state/saves.ts          stars / attended / prompt state (localStorage; Supabase user_events shape; merge())
+src/state/mapFocus.ts       requestMapFocus(venueId, eventId) / consumeMapFocus() for "show on map"
 src/logic/time.ts           America/New_York time rules (today, future, night, formatting), ?now= override
-src/data/load.ts            typed loaders for data/app/*.json
+src/logic/search.ts         search filtering; logic/prompt.ts "Did you go?"; logic/profile.ts profile lists;
+                            logic/events.ts event view model + display rules
+src/data/load.ts            typed loaders for data/app/*.json; data/store.ts shared appData signal
 src/routing/                walking/train routing (separate work stream)
 tools/make-icons.mjs        icon generator
 ```

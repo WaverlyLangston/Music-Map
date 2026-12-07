@@ -44,6 +44,15 @@ export interface MapPageState {
   home: Origin | null; // the session's user location or fallback point (reset returns here)
   selectedVenue: string | null; // venue whose route/card/dot sheet is shown
   searchText: string;
+  /** "Show on map" from an event sheet elsewhere: the map should focus this venue, then call consumeMapFocus(). */
+  focusRequest: MapFocusRequest | null;
+}
+
+export interface MapFocusRequest {
+  venueId: string;
+  eventId: string | null;
+  /** Increments on every request, so asking for the same venue twice still registers. */
+  seq: number;
 }
 
 export interface SearchFilters {
@@ -59,6 +68,10 @@ export interface SearchFilters {
 export interface SearchPageState {
   text: string;
   filters: SearchFilters;
+  /** Which filter editor is open under the chips (null = none). */
+  openFilter: 'venue' | 'performer' | 'date' | 'time' | null;
+  /** Result rows rendered so far (the list grows as you scroll); kept so scroll restores after a reload. */
+  limit: number;
 }
 
 export interface ProfilePageState {
@@ -79,15 +92,19 @@ export interface SessionState {
 }
 
 export const STORAGE_KEY = 'tunedin.session.v1';
+/** Search results render in steps of this many rows. */
+export const SEARCH_PAGE_SIZE = 120;
 
 export function defaultSession(): SessionState {
   return {
     v: 1,
     page: DEFAULT_PAGE,
-    map: { camera: null, origin: null, home: null, selectedVenue: null, searchText: '' },
+    map: { camera: null, origin: null, home: null, selectedVenue: null, searchText: '', focusRequest: null },
     search: {
       text: '',
       filters: { venue: '', performer: '', dateFrom: null, dateTo: null, after: null, before: null, saved: false },
+      openFilter: null,
+      limit: SEARCH_PAGE_SIZE,
     },
     profile: { promptsShown: [] },
     layers: { map: [], search: [], profile: [] },

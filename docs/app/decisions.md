@@ -42,3 +42,16 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
 - 2026-12-07 — **Router:** snapping to the nearest edge point (grid index); the destination is snapped within the
   origin's component; off-street legs count in `meters`; `routeMany` is one bounded Dijkstra (default 4 km). Train
   options are computed in `route` only, with stations within 1.5 km (8 nearest) of each end.
+- 2026-12-07 — **Saves (M5/6):** `app/src/state/saves.ts`, localStorage `tunedin.saves.v1`, one row per event shaped like
+  Supabase `user_events` (+ optional `snapshot.pids` for performer cards). Unstar deletes the row unless attended is set.
+  Attended only once started (`hasStarted`, `?now=` aware). `merge(device, account)`: latest `starred_at` (stars union),
+  attended by later `attended_set_at` (set beats null, tie → true), prompt_state asked > later > pending, device snapshot.
+- 2026-12-07 — **"Did you go?":** due from 06:00 on the day after the event's night (`isNightOver`; night = listing
+  date, or the previous date for 00:00–05:59 starts); once per app open (session `promptsShown`); "Ask me later"
+  stores the day in localStorage `tunedin.prompt.v1` and re-asks on a later calendar day; oldest show first.
+- 2026-12-07 — **Search:** time filters use the night clock (00:00–05:59 counts after 23:59) and drop untimed events;
+  date filter is the listing date, never before today. Results render in steps of 120 rows (IntersectionObserver +
+  "show more"), rows use `content-visibility:auto`. Filter editors open one at a time under the chips.
+- 2026-12-07 — **Overlays on scrolling pages** (search/profile sheets, profile subpages) are `position: fixed` above the
+  nav bar so they don't scroll with the page content. Map focus from other pages: `requestMapFocus(venueId, eventId)`
+  → `session.map.focusRequest` (map consumes with `consumeMapFocus()`). Shared data signal: `data/store.ts`.
