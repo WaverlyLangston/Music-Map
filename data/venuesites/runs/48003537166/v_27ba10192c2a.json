@@ -1,0 +1,43 @@
+{
+ "run_id": "48003537166",
+ "venue_id": "v_27ba10192c2a",
+ "offline": false,
+ "finished_at": "2026-12-08T06:38:26.709663+00:00",
+ "observations": 66,
+ "in_window": 62,
+ "per_source": [
+  {
+   "adapter": "squarespace_events",
+   "items": 66,
+   "obs": 66,
+   "in_window": 62,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.0,
+  "performers": 0.226,
+  "ticket_url": 0.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "jsonld_event",
+  "squarespace",
+  "squarespace_events"
+ ],
+ "requests": 54,
+ "bytes": 15887254,
+ "seconds": 106.5,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 54
+ },
+ "errors": [],
+ "health_flags": []
+}
