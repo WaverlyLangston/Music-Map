@@ -55,7 +55,7 @@ def stability(cid: str) -> dict:
     # a field that changed between runs on the same slot: either the site edited it (check live) or the parser wobbles
     changed = {}
     for f in FIELDS:
-        x, y = ia.loc[both, f].astype(str), ib.loc[both, f].astype(str)
+        x, y = ia.loc[both, f].fillna("").astype(str), ib.loc[both, f].fillna("").astype(str)
         d = (x != y)
         if d.any():
             changed[f] = {"n": int(d.sum()), "examples": [(str(k), x[k], y[k]) for k in list(d[d].index)[:3]]}
