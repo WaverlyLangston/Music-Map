@@ -55,3 +55,9 @@ def test_njr_unpaired_times_first_act_gets_first_time():
 def test_njr_one_time_many_acts_goes_to_first_act():
     items = njr_items("Alpha Trio; Beta Duo", "7:30 pm", None, "2026-12-01")
     assert [i["ev"]["start"] for i, _ in items] == ["2026-12-01T19:30:00", None]
+
+
+def test_ticketweb_title_cleaned():
+    from musicmap.events.collectors import clean_platform_title
+    assert clean_platform_title("Tickets for Chris Botti | TicketWeb - Blue Note Jazz Club in New York, US") == "Chris Botti"
+    assert clean_platform_title("Chris Botti") == "Chris Botti"

@@ -1,16 +1,16 @@
-# Unmatched displayable performances — review list (2026-12-04)
+# Unmatched displayable performances — review list (2026-12-07)
 
-150 of 1311 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+163 of 1375 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| one_signal_only | 90 |
-| venue_ineligible | 19 |
+| one_signal_only | 95 |
+| venue_ineligible | 26 |
 | no_candidate | 16 |
+| ambiguous | 13 |
 | constraint_conflict | 13 |
-| ambiguous | 12 |
 
 ## Recurring event-side venues (likely missing from or weak in the venue dataset)
 
@@ -20,23 +20,23 @@
 | Cafe Wha? | 13 | one_signal_only | Cafe Wha? | True | name |
 | The Roxy Lounge at Roxy Hotel | 12 | constraint_conflict | The Django | True | name,directory |
 | The Club Room | 11 | one_signal_only | The Club Room | False | directory |
-| Dizzy’s Club | 9 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
+| Dizzy’s Club | 10 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
+| Birdland | 10 | one_signal_only | Birdland | False | name |
+| Jazz at Lincoln Center | 10 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | the laundromat | 8 | one_signal_only | The Laundromat | False | name |
-| Birdland | 5 | one_signal_only | Birdland | False | name |
-| Jazz at Lincoln Center | 4 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | scholes st. studio | 4 | one_signal_only | Scholes Street Studio | True | name |
-| lowlands | 3 | one_signal_only | Lowlands Bar | True | name |
+| The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,directory |
 | Chamber Music Society of Lincoln Center | 3 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
 | Seeds | 3 | venue_ineligible | Seeds | False | name,location |
 | p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
-| light & sound design | 2 | one_signal_only | Light & Sound Design | False | name |
+| lowlands | 3 | one_signal_only | Lowlands Bar | True | name |
 | fringe records | 2 | one_signal_only | Fringe Records | True | name |
 | big bar | 2 | one_signal_only | BIG BAR | False | name |
 | st. michael's church | 2 | one_signal_only | Saint Michael's Russian Catholic Church | False | name |
-| Jazzcultural | 2 | ambiguous | Smalls Jazz Club | True | name,location,website |
+| light & sound design | 2 | one_signal_only | Light & Sound Design | False | name |
 | the old american can factory | 2 | one_signal_only | The Old American Can Factory | True | name |
 | roulette | 2 | one_signal_only | Roulette | False | name |
-| The Record Shop | 2 | venue_ineligible | The Record Shop | False | name,directory |
+| Jazzcultural | 2 | ambiguous | Smalls Jazz Club | True | name,location,website |
 | Casa Clara | 1 | no_candidate | — | None | nan |
 | Dizzys Club Coca-Cola | 1 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
 | Brooklyn Paramount | 1 | constraint_conflict | Irving Plaza | True | name,location,platform,website,phone |
@@ -92,6 +92,7 @@
 | 2026-12-12 | Ulysses Owens, Jr. Big Band | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-12 | Justin Robinson | Jazzcultural | ambiguous | next v_6f7aaaaff6e6 name,location,website score 8.5 | Smalls Jazz Club |
 | 2026-12-13 | Ulysses Owens, Jr. Big Band | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
+| 2026-12-16 | The Pan-American Nutcracker Suite | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-27 | Carlos Henriquez Nonet | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-02 | Turnover | Brooklyn Paramount | constraint_conflict | event sources disagree on venue: allevents:Brooklyn Paramount @ 385 Flatbush Ave. Extension,New York, New York, New York | Irving Plaza |
 | 2026-12-03 | Jon Regen Quartet | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
@@ -197,17 +198,22 @@
 | 2026-12-20 | T. J. Borden solo | 440 Gallery | one_signal_only | best has directory only | 440 Gallery |
 | 2026-12-20 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-20 | Macbeth | the laundromat | one_signal_only | best has name only | The Laundromat |
+| 2026-12-21 | A Swinging Birdland Christmas | Birdland | one_signal_only | best has name only | Birdland |
 | 2026-12-21 | Vinyl After Hours | Mezzrow | one_signal_only | best has name only | Mezzrow |
 | 2026-12-22 | Vinyl After Hours | Mezzrow | one_signal_only | best has name only | Mezzrow |
 | 2026-12-22 | Tim Berne / Aliya Ultan / Brandon Seabrook / Trevor Dunn / T | lowlands | one_signal_only | best has name only | Lowlands Bar |
+| 2026-12-23 | Christmas with Champian | Birdland | one_signal_only | best has name only | Birdland |
 | 2026-12-23 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-23 | Vinyl After Hours | Mezzrow | one_signal_only | best has name only | Mezzrow |
 | 2026-12-23 | MJ Songstress | The Club Room | one_signal_only | best has directory only | The Club Room |
+| 2026-12-24 | Christmas with Champian | Birdland | one_signal_only | best has name only | Birdland |
 | 2026-12-25 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
+| 2026-12-25 | Christmas with Champian | Birdland | one_signal_only | best has name only | Birdland |
 | 2026-12-26 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-27 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-27 | Birdland Latin Jazz Orchestra with David DeJesus | Birdland | one_signal_only | best has name only | Birdland |
 | 2026-12-27 | Anita Donndorff | The Club Room | one_signal_only | best has directory only | The Club Room |
+| 2026-12-28 | Holiday Interludes | Birdland | one_signal_only | best has name only | Birdland |
 | 2026-12-28 | Vinyl After Hours | Mezzrow | one_signal_only | best has name only | Mezzrow |
 | 2026-12-29 | Vinyl After Hours | Mezzrow | one_signal_only | best has name only | Mezzrow |
 | 2026-12-30 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
@@ -215,18 +221,25 @@
 | 2026-12-02 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2026-12-02 | Beethoven Piano Sonatas III | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2026-12-03 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
+| 2026-12-04 | Jazz Flute Fest | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-04 | Jonathan Moritz High Standard Trio with Shayna Dulberger, Ch | InterContinental New York Barclay’s Club | venue_ineligible | venue_ineligible: name_not_shown | InterContinental New York Barclay’s Club |
+| 2026-12-04 | Samantha Kochis Trio | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-04 | David Chesky Trio | Good Shepard Church | venue_ineligible | venue_ineligible: name_not_shown | Good Shepard Church |
-| 2026-12-04 | Alex Hamburger Trio | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-05 | TBA (🌀 notaflof) | 360 Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-06 | Devin Gray | Big Bar | venue_ineligible | venue_ineligible: not_music_candidate | BIG BAR |
 | 2026-12-10 | Thursday Night Jazz Presents: Tyreek McDole | Jamaica Center for Arts and Learning | venue_ineligible | venue_ineligible: closed | Jamaica Center for Arts and Learning |
 | 2026-12-11 | Jake Samuel | Ernest Records | venue_ineligible | venue_ineligible: address_not_shown | Ernest Records |
+| 2026-12-15 | Big Band Holidays | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
+| 2026-12-16 | Big Band Holidays | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-16 | Stephan Crump | Seeds | venue_ineligible | venue_ineligible: address_not_shown | Seeds |
+| 2026-12-17 | Big Band Holidays | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-17 | Stephan Crump | Seeds | venue_ineligible | venue_ineligible: address_not_shown | Seeds |
+| 2026-12-18 | Big Band Holidays | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-18 | A Big Band Holiday to Remember featuring Remember Jones | Bethel Woods | venue_ineligible | venue_ineligible: address_not_shown | Bethel Woods |
 | 2026-12-18 | Angela Morris Big Band | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-18 | Stephan Crump | Seeds | venue_ineligible | venue_ineligible: address_not_shown | Seeds |
+| 2026-12-19 | Big Band Holidays | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
+| 2026-12-20 | Big Band Holidays | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-26 | Carlos Henriquez Nonet | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-28 | Carlos Henriquez Nonet | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2026-12-29 | Carlos Henriquez Nonet | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |

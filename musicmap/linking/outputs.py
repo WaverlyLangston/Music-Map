@@ -91,6 +91,7 @@ def build(t=None):
         rows.append(dict(
             event_id=r.event_id, venue_id=r.venue_id, lat=float(v.d_lat), lon=float(v.d_lon),
             event_name=r.name, date=r.date, start=r.start, doors=r.doors, performers=r.performers,
+            times_text=_n(getattr(r, "times_text", None)),
             ticket_url=r.ticket_url, info_url=r.info_url, price=r.price, age_policy=r.age_policy, status=r.status,
             venue_name=v.d_name, venue_address=v.d_address, venue_website=_n(v.d_website),
             room=_n(r.room) or rooms.get(r.event_id), parent_id=r.parent_id, same_night_group=r.same_night_group,
@@ -265,7 +266,7 @@ def duck(G, R, PD) -> None:
                     else f"create table {name} as select * from '{OUT / f}'")
     # the final dataset: confident events x confident venues x confident match, with trusted performers' cards.
     # The map shows the venue only (no room); `room` stays in event_points as data.
-    con.execute("""create view map_points as select event_id, venue_id, lat, lon, event_name, date, start, doors,
+    con.execute("""create view map_points as select event_id, venue_id, lat, lon, event_name, date, start, doors, times_text,
         performers, performer_cards, ticket_url, info_url, price, age_policy, status, venue_name, venue_address,
         venue_website, parent_id, same_night_group, series_id, borough, zcta, match_confidence, distance_flag, flags
         from event_points""")

@@ -54,3 +54,24 @@ def test_cards_tolerant():
     assert cards[0]["performer_id"] == "pf_1"
     assert ex.parse_cards(float("nan")) == []
     assert ex.parse_cards("not json") == []
+
+
+def test_show_block_is_ready_to_display():
+    import pandas as pd
+    pts = pd.DataFrame([
+        dict(event_id="e1", venue_id="v1", lat=40.7, lon=-74.0, event_name="Kenny Barron Trio", date="2026-12-12",
+             start="7:30 pm", doors=None, times_text="7:30, 9:30 pm", performers="Kenny Barron Trio",
+             performer_cards=None, ticket_url="dice.fm/x", info_url=None, price="$45–55", status=None,
+             venue_name="Village Vanguard", venue_address="178 7th Ave S", venue_website=None, borough="Manhattan"),
+        dict(event_id="e2", venue_id="v1", lat=40.7, lon=-74.0, event_name="Holiday Jam", date="2026-12-13",
+             start=None, doors=None, times_text=None, performers="A · B · C · D", performer_cards=None,
+             ticket_url=None, info_url=None, price=None, status=None, venue_name="Village Vanguard",
+             venue_address="178 7th Ave S", venue_website=None, borough="Manhattan"),
+    ])
+    out = ex.build(pts, pd.DataFrame(columns=["performer_id"]), None, None)
+    a, b = (e["show"] for e in out["events"])
+    assert a["name"] is None and a["performers"] == "Kenny Barron Trio"     # name only repeats the performer
+    assert a["time"] == "7:30 & 9:30 PM" and a["cardTime"] == "7:30 PM" and a["price"] == "$45–55"
+    assert a["link"] == {"href": "https://dice.fm/x", "label": "tickets"}
+    assert b["name"] == "Holiday Jam" and b["performers"] == "A, B, C + 1 more" and b["card"] == "A, B"
+    assert b["time"] == "time not listed" and b["price"] == "price not listed" and b["link"] is None

@@ -2,11 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { todayIndex, cardActs, cardTime, venueMatches, exactVenue } from './mapdata';
 import { nyWallToInstant } from './time';
 import type { AppEvent, Venue } from '../data/load';
+import type { EventShow } from '../data/load';
+/** Test show block, built the way scripts/export_app_data.py does for these fields. */
+const show = (startAt: string | null, performers: string[], name: string | null): EventShow => {
+  const t = startAt ? `${Number(startAt.slice(11, 13)) % 12 || 12}:${startAt.slice(14, 16)} ${Number(startAt.slice(11, 13)) < 12 ? 'AM' : 'PM'}` : 'time not listed';
+  return { name, performers: performers.join(', ') || null, card: performers.slice(0, 2).join(', ') || null, cardTime: t, day: '', time: t, when: t, price: 'price not listed', link: null, label: '', search: [name ?? '', ...performers].join(' ') };
+};
 
 const at = (wall: string) => nyWallToInstant(wall.slice(0, 10), wall.slice(11, 16));
 const venue = (id: string, name: string, aliases: string[] = []): Venue => ({ id, name, address: '', borough: 'Manhattan', lat: 40.73, lon: -73.99, website: null, aliases });
 const ev = (id: string, v: string, date: string, startAt: string | null, performers: string[] = ['A'], name: string | null = null): AppEvent => ({
-  id, v, name, performers, pids: performers.map(() => null), date, start: startAt?.slice(11) ?? null, doors: null, startAt, price: null, ticket: null, info: null, soldOut: false,
+  id, v, performers, pids: performers.map(() => null), date, startAt, soldOut: false, show: show(startAt, performers, name),
 });
 
 const V = [venue('v1', 'Webster Hall'), venue('v2', 'The Bowery Ballroom', ['Bowery Ballroom']), venue('v3', 'Blue Note')];
@@ -43,7 +49,7 @@ describe('todayIndex (the map\'s "today")', () => {
 describe('card text', () => {
   it('shows up to two acts, else the event name', () => {
     expect(cardActs(ev('a', 'v1', '2026-12-12', null, ['One', 'Two', 'Three']))).toBe('One, Two');
-    expect(cardActs(ev('a', 'v1', '2026-12-12', null, [], 'Holiday Jam'))).toBe('Holiday Jam');
+    expect(cardActs(ev('a', 'v1', '2026-12-12', null, [], 'Holiday Jam'))).toBe(''); // no fallback to the event name
     expect(cardActs(undefined)).toBe('');
   });
   it('time reads 8:00 PM or "time not listed"', () => {

@@ -23,11 +23,12 @@ export type Loc = 'astor' | 'denied' | 'boston';
 // ---------------------------------------------------------------------------------------------------------------
 // data (the same static files the app reads)
 
-export interface Ev { id: string; v: string; name: string | null; performers: string[]; date: string; start: string | null; startAt: string | null; price: string | null }
+export interface Ev { id: string; v: string; performers: string[]; date: string; startAt: string | null; show: { name: string | null; time: string; price: string; label: string } }
 export interface Venue { id: string; name: string; address: string; lat: number; lon: number }
 const appData = join(HERE, '..', 'public', 'data', 'app');
-export const EVENTS: Ev[] = JSON.parse(readFileSync(join(appData, 'events.json'), 'utf8')).events;
-export const VENUES: Venue[] = JSON.parse(readFileSync(join(appData, 'venues.json'), 'utf8'));
+const APP = JSON.parse(readFileSync(join(appData, 'app.json'), 'utf8'));
+export const EVENTS: Ev[] = APP.events;
+export const VENUES: Venue[] = APP.venues;
 export const VENUE = new Map(VENUES.map((v) => [v.id, v]));
 
 const addDays = (d: string, n: number) => {

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Export the web app's small data files from the linking stage's map points.
+"""Export the web app's one data file from the linking stage's map points.
 
-Writes app/public/data/app/{events,venues,performers,search}.json as described in docs/app/data-contract.md.
+Writes app/public/data/app/app.json as described in docs/app/data-contract.md: venues, performers and events, where
+each event carries a `show` block with the exact text for every slot the app displays (rules A1-A9 in docs/rules.md).
+The app only places these strings; a null or empty value means the slot shows nothing.
 
     python scripts/export_app_data.py              # events from the 1st of the current month (America/New_York)
     python scripts/export_app_data.py --all        # every event in the map points
@@ -154,6 +156,64 @@ def month_start_ny(now: datetime | None = None) -> str:
 
 # ---------------------------------------------------------------------------------------------------------------------
 
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fmt_day(d: str) -> str:
+    """'2026-12-12' -> 'Sat Dec 12'."""
+    x = Date.fromisoformat(d)
+    return f"{DAYS[x.weekday()]} {MONTHS[x.month - 1]} {x.day}"
+
+
+def fmt_clock(hhmm: str) -> str:
+    """'20:00' -> '8:00 PM' (the app's clock style)."""
+    h, m = int(hhmm[:2]), hhmm[3:5]
+    return f"{h % 12 or 12}:{m} {'AM' if h < 12 else 'PM'}"
+
+
+def fmt_sets(times: list[str]) -> str:
+    """['19:00','20:45','22:15'] -> '7:00, 8:45 & 10:15 PM'; a set past midnight keeps its own AM."""
+    parts = []
+    for i, t in enumerate(times):
+        h = int(t[:2])
+        nxt = times[i + 1] if i + 1 < len(times) else None
+        same = nxt is not None and ((int(nxt[:2]) < 12) == (h < 12))
+        parts.append(f"{h % 12 or 12}:{t[3:5]}" + ("" if same else f" {'AM' if h < 12 else 'PM'}"))
+    return ", ".join(parts[:-1]) + " & " + parts[-1] if len(parts) > 1 else parts[0]
+
+
+def set_times(times_text, first: str | None) -> list[str]:
+    """'7, 8:45 & 10:15 pm' (event display's times_text) -> ['19:00','20:45','22:15'], only when it starts at `first`."""
+    t = clean(times_text)
+    if not t or not first:
+        return []
+    out, pending = [], []
+    for m in re.finditer(r"(\d{1,2})(?::(\d\d))?\s*(am|pm)?", t, re.I):
+        pending.append((int(m.group(1)), m.group(2) or "00"))
+        if m.group(3):
+            for h, mm in pending:
+                out.append(f"{h % 12 + (12 if m.group(3).lower() == 'pm' else 0):02d}:{mm}")
+            pending = []
+    return out if out and out[0] == first and len(out) > 1 else []
+
+
+def performers_line(perfs: list[str], n: int = 3) -> str | None:
+    """Up to n performers, then '+ N more' (A3)."""
+    if not perfs:
+        return None
+    s = ", ".join(perfs[:n])
+    return s + (f" + {len(perfs) - n} more" if len(perfs) > n else "")
+
+
+def price_text(price) -> str:
+    """A6: 'Free' / the listed price / 'price not listed'."""
+    p = clean(price)
+    if not p:
+        return "price not listed"
+    return "Free" if re.match(r"^free\b", p, re.I) and "rsvp" not in p.lower() else p
+
+
 def build(points, performers_df, aliases_df, date_from: str | None) -> dict:
     core_perf = {}
     for r in performers_df.to_dict("records"):
@@ -173,8 +233,23 @@ def build(points, performers_df, aliases_df, date_from: str | None) -> dict:
         rows = [r for r in rows if str(r["date"]) >= date_from]
     rows.sort(key=lambda r: (str(r["date"]), r["event_id"]))
 
-    events, used_perf, venues = [], set(), {}
-    search = []
+    venues = {}
+    for r in rows:
+        vid = r["venue_id"]
+        if vid not in venues:
+            venues[vid] = {"id": vid, "name": clean(r.get("venue_name")), "address": clean(r.get("venue_address")),
+                           "borough": clean(r.get("borough")), "lat": round(float(r["lat"]), 6),
+                           "lon": round(float(r["lon"]), 6), "website": url(r.get("venue_website")), "aliases": []}
+    if aliases_df is not None and len(aliases_df):
+        for a in aliases_df.to_dict("records"):
+            if (clean(a.get("status")) or "confirmed") != "confirmed":
+                continue
+            v = venues.get(a.get("venue_id"))
+            nm = clean(a.get("name_raw"))
+            if v and nm and nm not in v["aliases"] and nm != v["name"]:
+                v["aliases"].append(nm)
+
+    events, used_perf = [], set()
     for r in rows:
         perfs = split_performers(r.get("performers"))
         by_name = {}
@@ -186,45 +261,46 @@ def build(points, performers_df, aliases_df, date_from: str | None) -> dict:
         used_perf.update(p for p in pids if p)
         start, doors = parse_time(r.get("start")), parse_time(r.get("doors"))
         name = clean(r.get("event_name"))
-        if name and is_just_performers(name, perfs):
+        if name and is_just_performers(name, perfs):   # A1: a name that only repeats the performers is not shown
             name = None
-        ev = {
-            "id": r["event_id"], "v": r["venue_id"], "name": name, "performers": perfs, "pids": pids,
-            "date": str(r["date"]), "start": start, "doors": doors,
-            "startAt": start_at(str(r["date"]), start, doors),
-            "price": clean(r.get("price")), "ticket": url(r.get("ticket_url")), "info": url(r.get("info_url")),
-            "soldOut": (clean(r.get("status")) or "").lower() == "sold out",
-        }
-        events.append(ev)
-        vid = r["venue_id"]
-        if vid not in venues:
-            venues[vid] = {"id": vid, "name": clean(r.get("venue_name")), "address": clean(r.get("venue_address")),
-                           "borough": clean(r.get("borough")), "lat": round(float(r["lat"]), 6),
-                           "lon": round(float(r["lon"]), 6), "website": url(r.get("venue_website")), "aliases": []}
-        text = " ".join(x for x in [r.get("venue_name"), clean(r.get("event_name")), " ".join(perfs)] if x)
-        search.append({"id": ev["id"], "t": fold(text)})
-
-    if aliases_df is not None and len(aliases_df):
-        for a in aliases_df.to_dict("records"):
-            if (clean(a.get("status")) or "confirmed") != "confirmed":
-                continue
-            v = venues.get(a.get("venue_id"))
-            nm = clean(a.get("name_raw"))
-            if v and nm and nm not in v["aliases"] and nm != v["name"]:
-                v["aliases"].append(nm)
-        for ev, s in zip(events, search):  # aliases are searchable too
-            al = venues[ev["v"]]["aliases"]
-            if al:
-                s["t"] = fold(s["t"] + " " + " ".join(al))
+        at = start_at(str(r["date"]), start, doors)
+        sets = set_times(r.get("times_text"), start)
+        venue = venues[r["venue_id"]]
+        day = fmt_day(at[:10] if at else str(r["date"]))
+        if sets:
+            time = fmt_sets(sets)
+        elif at:
+            time = fmt_clock(at[11:16])
+        else:
+            time = "time not listed"
+        tix, info = url(r.get("ticket_url")), url(r.get("info_url"))
+        link = {"href": tix, "label": "tickets"} if tix else ({"href": info, "label": "event page"} if info else None)
+        title = name or performers_line(perfs, 2) or venue["name"]
+        search_text = " ".join(x for x in [venue["name"], *venue["aliases"], clean(r.get("event_name")),
+                                           " ".join(perfs)] if x)
+        events.append({
+            "id": r["event_id"], "v": r["venue_id"], "date": str(r["date"]), "startAt": at,
+            "performers": perfs, "pids": pids, "soldOut": (clean(r.get("status")) or "").lower() == "sold out",
+            "show": {
+                "name": name,                                   # event name line; null = nothing
+                "performers": performers_line(perfs),           # performers line (always in the same place)
+                "card": ", ".join(perfs[:2]) or None,           # map card's acts line
+                "cardTime": fmt_clock(at[11:16]) if at else "time not listed",
+                "day": day, "time": time, "when": f"{day} · {time}",
+                "price": price_text(r.get("price")),
+                "link": link,
+                "label": f"{title} at {venue['name']}",         # accessible name for star / link buttons
+                "search": fold(search_text),
+            },
+        })
 
     dates = [e["date"] for e in events]
-    meta = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "tz": TZ,
-            "range": {"from": date_from or (min(dates) if dates else None), "to": max(dates) if dates else None}}
     return {
-        "events": {**meta, "events": events},
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "tz": TZ,
+        "range": {"from": date_from or (min(dates) if dates else None), "to": max(dates) if dates else None},
         "venues": sorted(venues.values(), key=lambda v: v["id"]),
         "performers": {k: core_perf[k] for k in sorted(used_perf)},
-        "search": search,
+        "events": events,
     }
 
 
@@ -247,13 +323,16 @@ def main(argv=None) -> int:
 
     od = Path(a.out)
     od.mkdir(parents=True, exist_ok=True)
-    for k, v in out.items():
-        (od / f"{k}.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
-                                      encoding="utf-8")
-    ev = out["events"]["events"]
-    print(f"app data: {len(ev)} events ({out['events']['range']['from']} .. {out['events']['range']['to']}), "
-          f"{len(out['venues'])} venues, {len(out['performers'])} performers, "
-          f"{sum(e['name'] is None for e in ev)} names nulled -> {od}")
+    for old in ("events", "venues", "performers", "search"):   # the four files this one replaced
+        (od / f"{old}.json").unlink(missing_ok=True)
+    (od / "app.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+                                 encoding="utf-8")
+    ev = out["events"]
+    sh = [e["show"] for e in ev]
+    print(f"app data: {len(ev)} events ({out['range']['from']} .. {out['range']['to']}), {len(out['venues'])} venues, "
+          f"{len(out['performers'])} performers; name shown {sum(bool(x['name']) for x in sh)}, "
+          f"time listed {sum(x['time'] != 'time not listed' for x in sh)}, "
+          f"price listed {sum(x['price'] != 'price not listed' for x in sh)} -> {od / 'app.json'}")
     return 0
 
 

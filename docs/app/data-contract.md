@@ -1,12 +1,13 @@
 # App data contract
 
-What the build scripts produce and the app reads. The scripts and the app are built separately, so keep this file
+What the build scripts produce and the app reads. The event data is one file that specifies everything the app shows. The scripts and the app are built separately, so keep this file
 in sync with both. Paths are relative to the app's `data/` folder at runtime (`<base>/data/…`). How to rebuild,
 sizes and decisions: [data-pipeline.md](data-pipeline.md).
 
 ## Where files live
-- `scripts/export_app_data.py` writes `app/public/data/app/` (events, venues, performers, search). It is small (<1 MB)
-  and committed to `main`, and rebuilt at the end of `scripts/run_linking.sh`.
+- `scripts/export_app_data.py` writes **one file**, `app/public/data/app/app.json` (~0.8 MB, served gzipped). It is
+  committed to `main` and rebuilt at the end of `scripts/run_linking.sh`. It is the end of the data pipeline: it says
+  exactly what the app shows (rules A1–A9 in [docs/rules.md](../rules.md)).
 - The heavy map assets (`tiles/`, `graph/`, `transit/`) are built by the `app-assets` workflow and force-pushed to the
   orphan branch **`app-assets`** (one commit, no history growth; also `MANIFEST.json` + `README.md` at its root). The
   `pages` workflow checks that branch out into `app/public/data/` before `vite build`. For local dev:
@@ -14,50 +15,44 @@ sizes and decisions: [data-pipeline.md](data-pipeline.md).
 
 All JSON is compact (no whitespace), UTF-8, no NaN.
 
-## `app/events.json`
+## `app/app.json`
 ```json
 { "generated_at": "2026-12-07T05:00:00Z", "tz": "America/New_York",
   "range": { "from": "2026-12-01", "to": "2026-12-31" },
+  "venues": [ { "id": "v_…", "name": "…", "address": "…", "borough": "…", "lat": 40.7, "lon": -73.9,
+                "website": "url" | null, "aliases": [] } ],
+  "performers": { "pf_…": { "name": "…", "links": { "website": "…", "bandcamp": "…", "spotify": "…" } } },
   "events": [ {
     "id": "e_…", "v": "v_…",
-    "name": "Event title or null when it is just the performer names",
-    "performers": ["Headliner", "Second", "…"],      // listing order (no headliner field in the data)
-    "pids": ["pf_…" | null, …],                       // same length as performers; trusted performer id or null
-    "date": "2026-12-12",                             // the listing date = the night of the show
-    "start": "20:00" | null, "doors": "19:00" | null, // 24 h local time
-    "startAt": "2026-12-12T20:00" | null,             // local wall-clock start (start, else doors) on the real calendar day
-    "price": "Free" | "$15" | null, "ticket": "url" | null, "info": "url" | null,
-    "soldOut": true | false
+    "date": "2026-12-12",                      // the listing date = the night of the show
+    "startAt": "2026-12-12T20:00" | null,      // local start on the real calendar day (for "tonight" and sorting)
+    "performers": ["Headliner", "…"],          // listing order (performer filter, "performers seen")
+    "pids": ["pf_…" | null, …],                // same length as performers; trusted performer id or null
+    "soldOut": false,
+    "show": {                                  // exactly what the app shows; null = show nothing
+      "name": "Event name" | null,             // A1: null when the name only repeats the performers
+      "performers": "A, B, C + 2 more" | null, // A2-A3
+      "card": "A, B" | null,                   // map card's acts line
+      "cardTime": "8:00 PM" | "time not listed",
+      "day": "Sat Dec 12",
+      "time": "8:00 PM" | "7:00, 8:45 & 10:15 PM" | "time not listed",   // A4
+      "when": "Sat Dec 12 · 8:00 PM",
+      "price": "$15" | "$45–55" | "Free" | "price not listed",          // A6
+      "link": { "href": "url", "label": "tickets" | "event page" } | null, // A7
+      "label": "<name or performers> at <venue>", // accessible name for buttons
+      "search": "folded venue + aliases + event name + performers"        // A9
+    }
   } ] }
 ```
 - **Which events.** By default every event from the **1st of the current month** (America/New_York) on, so `?now=`
-  testing across the month works; `range.from` is that date and `range.to` the last exported date. `--from YYYY-MM-DD`
-  sets another start, `--all` exports everything (`range.from` = earliest date). The app filters to "tonight/upcoming"
-  itself. Cancelled and postponed events are dropped; sold-out ones are kept with `soldOut: true`. Sorted by date, id.
-- **Times.** Source strings ('8 pm', '7:30 pm', '12 am', '12 pm') become `HH:MM`. `date` is the *night* of the show:
-  the event pipeline files after-midnight starts (before 06:00) under the evening before, so a `start` (else `doors`)
-  before `06:00` gets `startAt` on `date + 1` (e.g. date 2026-12-12, start "00:30" → startAt "2026-12-13T00:30").
-  From 06:00 on, `startAt` is on `date` (the two 11 am GatherNYC Sunday concerts are on their listed day).
-- **name** is null when, after folding (lower-case, accents, '&'/'+' → 'and', punctuation, a leading 'the'), the event
-  name is made only of performer names and joiners ('with', 'and', 'featuring', 'feat', 'ft', 'w', 'x', 'plus', 'vs',
-  'b2b', 'special guest(s)'): the names, a subset, or a concatenation of them.
-- **pids**: a performer id is given only when the event's performer card names that performer and the id is in
-  `data/core/performers.parquet` (confirmed / highly certain).
-- URLs without a scheme get `https://`.
-
-## `app/venues.json`
-`[{ "id": "v_…", "name": "…", "address": "…", "borough": "…", "lat": 40.7, "lon": -73.9, "website": "url" | null,
-"aliases": [] }]` — only venues with at least one exported event, sorted by id. `aliases` are confirmed rows of
-`data/core/venue_aliases.parquet` (none yet).
-
-## `app/performers.json`
-`{ "pf_…": { "name": "…", "links": { "website": "…", "bandcamp": "…", "spotify": "…", "youtube": "…",
-"apple_music": "…", "soundcloud": "…", "tidal": "…", "deezer": "…", "audiomack": "…" } } }` — only performers
-referenced by an exported event's `pids`; only links that exist.
-
-## `app/search.json`
-`[{ "id": "e_…", "t": "normalised venue + event name + performers text" }]` (lower-case, accents folded, punctuation to
-spaces, '&' → 'and'; venue aliases appended). The event name is included even when `name` is null in events.json.
+  testing across the month works; `--from YYYY-MM-DD` sets another start, `--all` exports everything. The app filters
+  to "tonight/upcoming" itself. Cancelled and postponed events are dropped; sold-out ones are kept (A8).
+- **Times.** `startAt` is the start (else doors) on the real calendar day: a start before 06:00 is on `date + 1`.
+- **Venues** are only those with at least one exported event; `aliases` are confirmed rows of
+  `data/core/venue_aliases.parquet`. **Performers** are only those referenced by an exported event's `pids`.
+- A saved (starred) event that has left the dataset is shown from its saved snapshot; only then does the app build
+  the display strings itself (`app/src/logic/events.ts` `showOfSnapshot`).
+- Replaced on 2026-12-07: `events.json`, `venues.json`, `performers.json`, `search.json`.
 
 ## `tiles/nyc.pmtiles` (vector, MVT, PMTiles v3)
 Zooms 10–15 (overzoom beyond 15), bounds = the five boroughs bbox (-74.27, 40.48, -73.68, 40.93). Layers:

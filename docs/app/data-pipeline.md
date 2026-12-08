@@ -5,7 +5,7 @@ How the web app's data is built. File formats: [data-contract.md](data-contract.
 
 ```
 data/linking/event_points.parquet ─┐
-data/core/performers.parquet ──────┼─ scripts/export_app_data.py ─> app/public/data/app/{events,venues,performers,search}.json   (main)
+data/core/performers.parquet ──────┼─ scripts/export_app_data.py ─> app/public/data/app/app.json   (main; one file, every display string)
 data/core/venue_aliases.parquet ───┘
 
 Geofabrik new-york-latest.osm.pbf ─┐                     ┌─ tiles/nyc.pmtiles
@@ -19,9 +19,9 @@ osmdata water-polygons-split-4326 ─┴─ app-assets workflow ┼─ graph/wal
   refreshes it). Options: `--all` (every event), `--from YYYY-MM-DD`, `--out DIR`. Default: events from the 1st of the
   current month in New York, so `?now=` testing across the month works; the app filters past nights itself.
 - **Tests:** `pytest tests/test_export_app_data.py` (time parsing, calendar day of after-midnight starts, name rule).
-- **December 2026 build:** 1,159 events (1,161 map points − 1 cancelled − 1 postponed; 17 sold out kept) on 148
-  venues, 97 performers with links, 916 event names nulled as "just the performers". Sizes: `events.json` 418 KB,
-  `search.json` 123 KB, `venues.json` 29 KB, `performers.json` 15 KB (GitHub Pages serves JSON gzipped).
+- **December 2026 build (2026-12-07):** one file `app.json` (~0.8 MB) with 1,210 events on 152 venues and 97
+  performers with links. Event name shown for 278 events (the rest only repeat their performers); time listed for
+  1,080 (89%), price for 809 (67%).
 - **Dates and times.** Source `date` is the night of the show (the event pipeline files after-midnight starts under
   the evening before — `musicmap/eventdisplay/linkinfo.py:night_of`), so a start before 06:00 gets `startAt` on the
   next day. No current event starts after midnight; the only 'am' starts are two GatherNYC Sunday-morning concerts at

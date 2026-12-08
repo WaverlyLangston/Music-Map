@@ -3,7 +3,7 @@
  *
  * - Scope: future events only (time.ts `isFuture`: today's events that have not started, after-midnight shows of
  *   tonight, untimed events for their whole listing date, and every later date).
- * - Free text: every term must appear in the event's search text (search.json: venue + event name + performers),
+ * - Free text: every term must appear in the event's search text (app.json show.search: venue + event name + performers),
  *   lower-cased with accents folded on both sides. Terms match anywhere ("bow ball" finds Bowery Ballroom).
  * - Venue / performer filters: folded substring of the venue name (or an alias) / of any performer name.
  * - Date: listing date (= the night) between from (default today) and to, inclusive.
@@ -41,7 +41,7 @@ export function nightClock(hhmm: string): string {
 export interface SearchInput {
   events: AppEvent[];
   venueById: Map<string, Venue>;
-  /** event id -> folded search text (`buildIndex(search.json)`). Events missing from it fall back to their fields. */
+  /** event id -> folded search text (`buildIndex`). Events missing from it fall back to their show.search. */
   index: Map<string, string>;
   text: string;
   filters: SearchFilters;
@@ -49,8 +49,8 @@ export interface SearchInput {
   at: Date;
 }
 
-function textOf(e: AppEvent, venue: Venue | undefined): string {
-  return fold([venue?.name ?? '', e.name ?? '', ...e.performers].join(' '));
+function textOf(e: AppEvent): string {
+  return fold(e.show.search);
 }
 
 export function hasActiveFilters(text: string, f: SearchFilters): boolean {
@@ -87,7 +87,7 @@ export function filterEvents(inp: SearchInput): AppEvent[] {
     if (perfQ && !e.performers.some((p) => fold(p).includes(perfQ))) continue;
     if (want.length) {
       const idx = inp.index.get(e.id);
-      const hay = idx ?? textOf(e, venue);
+      const hay = idx ?? textOf(e);
       if (!want.every((w) => hay.includes(w))) continue;
     }
     out.push(e);
@@ -95,7 +95,7 @@ export function filterEvents(inp: SearchInput): AppEvent[] {
   return out.sort(compareByStart);
 }
 
-/** Pre-fold the search index once (search.json is already normalised, but folding is cheap insurance). */
+/** Pre-fold the search index once (show.search is already normalised, but folding is cheap insurance). */
 export function buildIndex(entries: { id: string; t: string }[]): Map<string, string> {
   return new Map(entries.map((x) => [x.id, fold(x.t)]));
 }

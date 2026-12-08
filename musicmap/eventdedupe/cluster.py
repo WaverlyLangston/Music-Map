@@ -11,12 +11,12 @@ from __future__ import annotations
 
 import hashlib
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import pandas as pd
 
 from .pairs import SELLER_NS
-from .prep import WORK
+from .prep import OUT, WORK
 
 STRENGTH = {"key": 0, "link": 1, "claude": 2, "rule_ws": 2, "rule": 3, "model": 4}
 CANNOT = {"cannot", "sibling", "parent_child", "nonmatch_claude", "unsure_claude"}
@@ -125,6 +125,27 @@ def run():
     rs = recs.sort_values(["fetched_at", "source", "sid"])
     first = rs.groupby("cluster").head(1).set_index("cluster")
     eid = {c: stable_id("e_", row.source, row.sid) for c, row in first.iterrows()}
+    # keep ids across runs (rule ED6): a cluster whose members were already filed under an event id keeps that id
+    # (the one most of its members had), so refetching a source or a new earliest sighting never renames an event
+    reg_p = OUT / "registry.parquet"
+    if reg_p.exists():
+        prev = pd.read_parquet(reg_p, columns=["source", "source_event_id", "event_id"])
+        prev = dict(zip(zip(prev.source, prev.source_event_id.astype(str)), prev.event_id))
+        votes = defaultdict(Counter)
+        for r in recs[["cluster", "source", "sid"]].itertuples(index=False):
+            old_id = prev.get((r.source, str(r.sid)))
+            if old_id:
+                votes[r.cluster][old_id] += 1
+        taken = set()
+        for c in sorted(votes, key=lambda c: -sum(votes[c].values())):
+            for old_id, _ in votes[c].most_common():
+                if old_id not in taken:
+                    eid[c] = old_id
+                    taken.add(old_id)
+                    break
+        clash = {c for c, v in eid.items() if v in taken and c not in votes}
+        for c in clash:   # a new cluster whose own hash equals a kept id (cannot really happen; be safe)
+            eid[c] = stable_id("e_", eid[c], c)
     recs["event_id"] = recs.cluster.map(eid)
     # relations between clusters
     rel = []

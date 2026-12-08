@@ -979,10 +979,22 @@ def _platform_pages(name, rx):
                     ev, perfs, venue = _meta_event(p.body, u)
                 ev["source_event_id"] = u.split("?")[0]
                 ev["ticket_url"], ev["ticket_platform"] = u, name.split("_")[0]
+                ev["title"] = clean_platform_title(ev.get("title"))
                 ctx.add(ev, perfs, venue, source_is_music=False)
             ctx.ckpt.mark(u)
     fn.__name__ = name
     return fn
+
+
+PLATFORM_TITLE_RX = re.compile(r"^\s*(?:tickets?\s+)?for\s+(.+?)\s*\|\s*TicketWeb\b.*$", re.I)
+
+
+def clean_platform_title(t):
+    """'Tickets for Chris Botti | TicketWeb - Blue Note Jazz Club in New York, US' -> 'Chris Botti'."""
+    if not isinstance(t, str):
+        return t
+    m = PLATFORM_TITLE_RX.match(t)
+    return m.group(1).strip() if m else t
 
 
 def _meta_event(html, url):

@@ -1,6 +1,6 @@
 /** Map page data rules (pure): today's shows by venue, card text, venue suggestions for the map search. */
 import type { AppEvent, Venue } from '../data/load';
-import { compareByStart, formatTime, isToday, now } from './time';
+import { compareByStart, isToday, now } from './time';
 import { fold } from './search';
 
 export interface TodayIndex {
@@ -25,17 +25,14 @@ export function todayIndex(events: AppEvent[], venueById: Map<string, Venue>, at
   return { venues, byVenue, count };
 }
 
-/** The card's second line: up to two acts (the event name when no performers are listed). */
+/** The card's acts line, as the export wrote it. */
 export function cardActs(e: AppEvent | undefined): string {
-  if (!e) return '';
-  if (e.performers.length) return e.performers.slice(0, 2).join(', ');
-  return e.name ?? '';
+  return e?.show.card ?? '';
 }
 
-/** '8:00 PM' or 'time not listed'. */
+/** The card's time, as the export wrote it ('8:00 PM' or 'time not listed'). */
 export function cardTime(e: AppEvent | undefined): string {
-  if (!e?.startAt) return 'time not listed';
-  return formatTime(e.startAt.slice(11, 16));
+  return e?.show.cardTime ?? '';
 }
 
 /** Venues whose name or alias matches the typed text: prefix matches first, then word starts, then anywhere. */

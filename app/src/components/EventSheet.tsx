@@ -1,10 +1,9 @@
 /**
  * Event display shared by the map's dot sheet, search and profile.
  *
- * - `EventBlock`: one event as the spec's dot sheet lists it — event name (only when it isn't just the performers),
- *   up to three performers then "+ N more", date and start ("time not listed"), price ("free" / "price not
- *   listed"), sold-out tag, ticket link (else the event page), star, and once starred an "attended?" checkbox that
- *   is enabled from the event's start.
+ * - `EventBlock`: one event as the spec's dot sheet lists it, from the event's `show` strings (made by the export):
+ *   event name line (none when blank), performers line, date and time, price, sold-out tag, link, star, and once
+ *   starred an "attended?" checkbox that is enabled from the event's start.
  * - `EventSheet`: a bottom sheet with one event (venue header) plus "show on map".
  * - `VenueSheet`: the map's dot sheet — venue name, address in small type, then the given events in order.
  */
@@ -13,8 +12,7 @@ import { Sheet } from './Sheet';
 import { Star } from './Star';
 import { saves, toggleStar, markAttended, canSetAttended } from '../state/saves';
 import { requestMapFocus } from '../state/mapFocus';
-import { viewOf, snapshotOf, performersLine, priceText, eventLink, eventTitle, type EventView } from '../logic/events';
-import { formatDate, formatTime, formatStart } from '../logic/time';
+import { viewOf, snapshotOf, type EventView } from '../logic/events';
 import type { AppEvent, Venue } from '../data/load';
 import './event.css';
 
@@ -22,7 +20,7 @@ import './event.css';
 export function SaveControls({ event, compact = false }: { event: EventView; compact?: boolean }) {
   const row = saves.value[event.id];
   const starred = !!row?.starred_at;
-  const label = `${eventTitle(event)} at ${event.venueName}`;
+  const label = event.show.label;
   const started = canSetAttended(event);
   const hintId = `att-hint-${event.id}`;
   return (
@@ -50,33 +48,26 @@ export function SaveControls({ event, compact = false }: { event: EventView; com
 }
 
 export function EventBlock({ event, headingLevel = 3 }: { event: EventView; headingLevel?: 2 | 3 }) {
-  const link = eventLink(event);
+  const sh = event.show;
   const H = (headingLevel === 2 ? 'h2' : 'h3') as 'h3';
-  const perf = performersLine(event.performers);
   return (
-    <article class="event-block" aria-label={eventTitle(event)}>
+    <article class="event-block" aria-label={sh.label}>
       <div class="event-main">
-        {event.name ? (
-          <>
-            <H class="name event-title">{event.name}</H>
-            {perf && <p class="event-perf dim">{perf}</p>}
-          </>
-        ) : (
-          <H class="name event-title">{perf || 'Performers not listed'}</H>
-        )}
-        <p class="event-when">{formatStart(event)}</p>
+        {sh.name && <H class="name event-title">{sh.name}</H>}
+        {sh.performers && <p class="event-perf dim">{sh.performers}</p>}
+        <p class="event-when">{sh.when}</p>
         {event.fromSnapshot ? (
           <p class="faint event-meta">no longer listed</p>
         ) : (
           <p class="event-meta">
-            <span class="dim">{priceText(event.price)}</span>
+            <span class="dim">{sh.price}</span>
             {event.soldOut && <span class="tag sold-out">sold out</span>}
           </p>
         )}
-        {link && (
-          <a class="event-link" href={link.href} target="_blank" rel="noopener noreferrer">
-            {link.label}
-            <span class="sr-only"> for {eventTitle(event)} (opens in a new tab)</span>
+        {sh.link && (
+          <a class="event-link" href={sh.link.href} target="_blank" rel="noopener noreferrer">
+            {sh.link.label}
+            <span class="sr-only"> for {sh.label} (opens in a new tab)</span>
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
               <path d="M4.5 2.5h5v5M9.5 2.5L3 9" stroke-linecap="round" />
             </svg>
@@ -114,7 +105,7 @@ export function EventSheet({ event, canShowOnMap = true, ...s }: SheetCommon & {
       onFullChange={s.onFullChange}
       onClose={s.onClose}
       onScroll={s.onScroll}
-      label={event ? `${eventTitle(event)} at ${event.venueName}` : 'Event'}
+      label={event ? event.show.label : 'Event'}
       header={event && <VenueHeader name={event.venueName} address={event.venueAddress} />}
     >
       {event && (
@@ -166,7 +157,6 @@ export function VenueSheet({ venue, events, children, ...s }: SheetCommon & { ve
 }
 
 /** Date + start in two lines for list rows: ['Sat Dec 12', '8:00 PM' | 'time not listed']. */
-export function whenLines(v: Pick<EventView, 'date' | 'startAt'>): [string, string] {
-  if (!v.startAt) return [formatDate(v.date), 'time not listed'];
-  return [formatDate(v.startAt.slice(0, 10)), formatTime(v.startAt.slice(11, 16))];
+export function whenLines(v: Pick<EventView, 'show'>): [string, string] {
+  return [v.show.day, v.show.time];
 }

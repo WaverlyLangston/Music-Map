@@ -9,4 +9,4 @@ python -m musicmap.linking.outputs   # map points, review list, pair decisions, 
 python -m musicmap.linking.checkmap data/linking/checkmap   # data for the plain check map
 python -m musicmap.core              # data/core/: the high-confidence venues, events, performers, rooms/aliases
 python -m musicmap.sources           # master source list with this run's per-process metrics
-python scripts/export_app_data.py   # app/public/data/app/*.json for the web app (docs/app/data-contract.md)
+python scripts/export_app_data.py   # app/public/data/app/app.json: everything the app shows (docs/app/data-contract.md)

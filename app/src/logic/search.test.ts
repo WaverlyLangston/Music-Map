@@ -3,22 +3,23 @@ import { buildIndex, filterEvents, fold, hasActiveFilters, nightClock, type Sear
 import { nyWallToInstant } from './time';
 import { defaultSession } from '../state/session';
 import type { AppEvent, Venue } from '../data/load';
+import type { EventShow } from '../data/load';
+/** Test show block, built the way scripts/export_app_data.py does for these fields. */
+const show = (startAt: string | null, performers: string[], name: string | null): EventShow => {
+  const t = startAt ? `${Number(startAt.slice(11, 13)) % 12 || 12}:${startAt.slice(14, 16)} ${Number(startAt.slice(11, 13)) < 12 ? 'AM' : 'PM'}` : 'time not listed';
+  return { name, performers: performers.join(', ') || null, card: performers.slice(0, 2).join(', ') || null, cardTime: t, day: '', time: t, when: t, price: 'price not listed', link: null, label: '', search: [name ?? '', ...performers].join(' ') };
+};
 
 const at = (wall: string) => nyWallToInstant(wall.slice(0, 10), wall.slice(11, 16));
 const ev = (id: string, v: string, date: string, startAt: string | null, performers: string[], name: string | null = null): AppEvent => ({
   id,
   v,
-  name,
   performers,
   pids: performers.map(() => null),
   date,
-  start: startAt ? startAt.slice(11) : null,
-  doors: null,
   startAt,
-  price: null,
-  ticket: null,
-  info: null,
   soldOut: false,
+  show: show(startAt, performers, name),
 });
 const venue = (id: string, name: string, aliases: string[] = []): Venue => ({ id, name, address: '', borough: '', lat: 0, lon: 0, website: null, aliases });
 
@@ -33,7 +34,7 @@ const events = [
 ];
 const venueById = new Map(venues.map((v) => [v.id, v]));
 const index = buildIndex(
-  events.map((e) => ({ id: e.id, t: [venueById.get(e.v)!.name, e.name ?? '', ...e.performers].join(' ') })),
+  events.map((e) => ({ id: e.id, t: [venueById.get(e.v)!.name, e.show.search].join(' ') })),
 );
 const base = (p: Partial<SearchInput> = {}): SearchInput => ({
   events,

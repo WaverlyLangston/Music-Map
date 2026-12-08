@@ -68,11 +68,13 @@ for events); the master source list picks them up after the next collection summ
 |---|---|
 | `musicmap/` | Code, one package per stage: venues `collect`, `dedupe`, `display`, `venuefix` · events `events`, `eventdedupe`, `eventdisplay`, `eventscope.py` (music rules M1–M10) · performers `performers`, `performerdisplay` · `linking` · `curated.py`, `core.py`, `sources.py` · shared `fetch.py`, `config.py`, `parsers.py` |
 | `data/` | One folder per stage (same names), plus `curated/` (your input), `core/` (high-confidence output), `sources/`, `design/` (map design data). DuckDB files are rebuilt and gitignored |
-| `docs/` | One folder per pipeline — `venues/`, `events/`, `performers/`, `linking/`, `design/` — each with a README (run order, rules, results), `lessons-learned.md`, `open-decisions.md`, `prompts/` (build prompts, verbatim) and one folder per stage (`1-collect/` … with `playbook.md`, `methods.md`, `audit.md`, `log.md`). `docs/sources.md` is the master source list |
+| `docs/` | `rules.md` (the rules register) · one folder per pipeline — `venues/`, `events/`, `performers/`, `linking/`, `design/` — each with a README (run order, rules, results), `lessons-learned.md`, `open-decisions.md`, `prompts/` (build prompts, verbatim) and one folder per stage (`1-collect/` … with `playbook.md`, `methods.md`, `audit.md`, `log.md`). `docs/sources.md` is the master source list |
 | `.github/workflows/`, `triggers/`, `scripts/` | Fetching jobs (`collect`, `display`, `events`, `eventdisplay`, `performers`, `design`), their trigger lines, and run helpers |
 | `tests/` | Smoke tests for all pipelines |
 
 ## Rules in brief
+Every definition, filter, priority order and threshold, with its id and code location: **[docs/rules.md](docs/rules.md)**.
+
 Free sources only; honest User-Agent; ≥2 s between requests to a host; blocks are logged, never evaded; no
 social-media scraping; facts plus ≤200-character excerpts only; no private individuals' names or contacts. The venue
 stages also obey robots.txt and use no API keys; the event stages record robots.txt and may use free API keys (repo

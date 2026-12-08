@@ -39,7 +39,7 @@ SITE = {
     "omr_shows_api": "Oh My Rockness", "ohmyrockness_shows_api": "Oh My Rockness", "ohmyrockness": "Oh My Rockness",
     "resident_advisor_pages": "Resident Advisor", "resident_advisor": "Resident Advisor", "humanitix_events": "Humanitix",
     "bandsintown_rest": "Bandsintown", "bandsintown_api": "Bandsintown", "eventbrite_api": "Eventbrite",
-    "eventbrite_search": "Eventbrite", "songkick_api": "Songkick", "jambase_api": "JamBase", "ticketweb_venues": "TicketWeb",
+    "eventbrite_search": "Eventbrite", "songkick_api": "Songkick", "jambase_api": "JamBase", "ticketweb_venues": "TicketWeb", "ticketweb_events": "TicketWeb",
     "timeout_venue_pages": "Time Out", "timeout_ny": "Time Out", "timeout": "Time Out", "dice_browse": "Dice",
     "donyc_sitemap": "DoNYC", "partiful_discover": "Partiful", "posh_explore": "Posh", "wbgo_calendar": "WBGO",
     "brooklynvegan_tags": "BrooklynVegan", "bushwickdaily_events": "Bushwick Daily", "seetickets_eventim": "See Tickets",

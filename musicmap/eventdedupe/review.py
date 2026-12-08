@@ -94,6 +94,11 @@ def export(it: int, batch: int = 80):
 
 def labels(it: int | None = None) -> pd.DataFrame:
     fs = sorted(REV.glob("labels_*.csv")) if it is None else [REV / f"labels_{it}.csv"]
+    if any(not (WORK / f"review_sample_{int(fp.stem.split('_')[1])}.parquet").exists() for fp in fs):
+        # the review samples live in the gitignored work folder; a fresh checkout uses the committed copy of every
+        # Claude pair label (observation ids l, r), saved from pair_decisions on 2026-12-07
+        d = pd.read_parquet(REV / "claude_pair_labels.parquet")
+        return d.assign(id=None, stratum=None, decision=None, iteration=0)
     out = []
     for fp in fs:
         d = pd.read_csv(fp, dtype=str, keep_default_na=False)

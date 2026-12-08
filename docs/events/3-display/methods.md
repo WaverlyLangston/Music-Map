@@ -73,10 +73,14 @@ the review samples and judged the audits).
      0.66 name only). Field confidence = the headliner's.
    - **Date**: selling page confirms → 0.995; ≥2 sources agree, none disagree → 0.99; one reliable source → 0.97;
      any disagreement, a dedupe date conflict, or a selling page showing another date → ≤0.5 and `date_unconfirmed`.
-   - **Start / doors / end**: candidates from observations and matched pages; exact 00:00 and Songkick
-     03:30/06:00/09:00/12:00 are date-only; AM/PM twins 12 h apart merge into the evening value (logged in
-     `time_swaps`); the selling page wins; >30 min conflicts lower confidence; doors later than start or more than 4 h
-     before it are treated as placeholders.
+   - **Start** (rules T1–T7, [docs/rules.md](../../rules.md), since 2026-12-07): the ticket seller's time; else a
+     time two or more independent sources give with none contradicting; else a time one source gives with none
+     contradicting. Any disagreement → no time, `time_conflict`, listed in `review/time_price_conflicts.csv`. AM/PM
+     and UTC twins merge first; exact 00:00 and Songkick 03:30/06:00/09:00/12:00 are date-only; a jazz calendar's later
+     sets are not a disagreement and are kept as `times_text`. Columns `start_rule` (seller / agree / single /
+     conflict) and `times_text` in `event_display.parquet`.
+   - **Doors / end**: the selling page wins; >30 min conflicts lower confidence; doors later than start or more than
+     4 h before it are treated as placeholders.
    - **Venue name**: cleaned (city suffixes, legal suffixes, casing), prefix-merged ("Sugar Mouse NYC" ~ "Sugar
      Mouse"), fetched `location.name` added; address-as-name replaced only by another source's name; TBA / secret /
      borough-only "venues" ×0.3. Room is kept apart when a source states it.
@@ -86,9 +90,11 @@ the review samples and judged the audits).
      event 0); generic calendar pages and add-on/merch paths penalised; `offers.url` of matched pages added.
    - **Info link**: alive × same-event × completeness of the page's JSON-LD (start, doors, performers, location, price,
      age, description) × trust (venue's own site 1.0 > seller 0.9 > other 0.85 > aggregator 0.7).
-   - **Price**: per source (min, max, free) from fields and price text ("$15 adv / $20 door" kept); the selling page's
-     offers win for face value; values within $1 agree; RA "0" counts as an uncertain free; Eventbrite API prices
-     may include fees (×0.9). Display "$15", "$15–20", "Free", "Free w/ RSVP".
+   - **Price** (rules P1–P6, since 2026-12-07): price text is turned into numbers at collection
+     (`musicmap/events/price.py`). Same order as start: sellers' prices; else the other sources when they all agree
+     (equal within $1, or a range that includes the other value → the range is shown); "free" shows "Free" (a seller's
+     price beats it); any disagreement → no price, `price_conflict`, on the review list. Column `price_rule`.
+     Display "$15", "$15–20", "$15+", "$15 adv / $20 door", "Free", "Free w/ RSVP".
    - **Age**: source fields, title tags, parsed description age (×0.7), fetched `typicalAgeRange`, and age words on a
      single-event selling page; normalised to all ages / 16+ / 18+ / 21+ / stated variant.
    - **Status**: atypical only, from source status fields, title tags and fetched `eventStatus`/availability;
