@@ -1,0 +1,43 @@
+{
+ "run_id": "48000371726",
+ "venue_id": "v_71616b486c4f",
+ "offline": false,
+ "finished_at": "2026-12-08T06:19:45.813699+00:00",
+ "observations": 34,
+ "in_window": 34,
+ "per_source": [
+  {
+   "adapter": "tw_list",
+   "items": 34,
+   "obs": 34,
+   "in_window": 34,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 0.0,
+  "doors_local": 1.0,
+  "price_min": 1.0,
+  "performers": 0.882,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 1.0
+ },
+ "fingerprint": [
+  "tribe_events",
+  "wordpress",
+  "wp_tw_ticketing"
+ ],
+ "requests": 37,
+ "bytes": 5486948,
+ "seconds": 360.6,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 37
+ },
+ "errors": [],
+ "health_flags": []
+}
