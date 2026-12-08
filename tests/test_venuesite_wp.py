@@ -86,7 +86,7 @@ def test_django_sets_and_lineup():
     assert len(o) == 5
     fd = [x for x in o if x["title"] == "Freddy DeBoe Band"]
     assert [(x["date"], x["start_local"]) for x in fd] == [("2026-12-11", "23:00"), ("2026-12-11", "00:15")]
-    assert fd[0]["ticket_url"].startswith("https://resy.com/") and fd[0]["price_min"] is None
+    assert fd[0]["ticket_url"] is None and "resy.com" in fd[0]["extras"] and fd[0]["price_min"] is None   # v1.1
 
 
 def test_turntable_smoke():

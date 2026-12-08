@@ -188,6 +188,12 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
         m = AGE_RX.search(age_raw or "") or AGE_RX.search(desc or "")
         room = it.get("room")
         vid = (rooms or {}).get(room, venue_id) if room else venue_id
+        # reservation links (Resy, OpenTable, Tock, SevenRooms) are not ticket links: kept in extras (contract v1.1)
+        tk = it.get("ticket_url")
+        if tk and re.search(r"(?:^|\.|//)(?:resy\.com|opentable\.com|exploretock\.com|tock\.com|sevenrooms\.com)",
+                            tk, re.I):
+            it = {**it, "ticket_url": None, "ticket_platform": None,
+                  "extras": {**(it.get("extras") or {}), "reservation_url": tk}}
         key = it.get("source_event_id") or it.get("event_url") or it.get("title")
         oid = _h(vid, it.get("source_url"), key, night, hhmm)
         o = dict(obs_id=oid, run_id=run_id, fetched_at=it.get("fetched_at") or fetched_at, venue_id=vid, room=room,

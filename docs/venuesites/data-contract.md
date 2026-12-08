@@ -54,3 +54,5 @@ robots blocks.
 
 ## Change log
 - v1 (2026-12-07): first version.
+- v1.1 (2026-12-08): reservation links (Resy, OpenTable, Tock, SevenRooms) are never `ticket_url`; kept as
+  `extras.reservation_url`. Sidemen listed as "Name / Instrument" under a leader get role `band` (with `instrument`).
