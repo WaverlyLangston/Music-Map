@@ -38,7 +38,7 @@ for _p in (OBS / "events", OBS / "performers", OBS / "venues", OBS / "image_extr
     _p.mkdir(parents=True, exist_ok=True)
 
 RUN_ID = os.environ.get("COLLECT_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%S")
-SOURCE_TYPES = {"aggregator", "listing", "ticketing", "api", "editorial", "gov"}
+SOURCE_TYPES = {"aggregator", "listing", "ticketing", "api", "editorial", "gov", "venue"}
 
 EVENT_COLS = [
     "event_obs_id", "source", "source_type", "source_event_id", "source_url", "fetch_method", "fetched_at", "run_id",
