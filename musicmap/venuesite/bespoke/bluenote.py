@@ -108,7 +108,7 @@ def lineup(desc_el, night: date, title: str) -> list[dict]:
     rx = re.compile(r"^([A-Za-z][A-Za-z /&.'-]{1,40}):\s*([^():$]+?)\s*(\(([^)]*)\))?$")
     hits = [rx.match(x) for x in lines if x]
     if sum(1 for h in hits if h) < 2:
-        return []
+        return _lineup_name_first(lines, night, title)
     out = []
     for h in hits:
         if not h:
@@ -119,6 +119,43 @@ def lineup(desc_el, night: date, title: str) -> list[dict]:
         lead = bool(re.search(r"leader|\bled by\b", inst, re.I)) or name.lower() == title.lower()
         out.append({"name": name, "role": "headliner" if lead else "band",
                     "instrument": re.sub(r"\s*/\s*bandleader|\s*/\s*leader", "", inst, flags=re.I).strip()})
+    if not any(x["role"] == "headliner" for x in out):
+        out = [{**x, "role": "unknown"} for x in out]
+    return out
+
+
+NAME_FIRST = re.compile(r"^(?P<name>[A-Z][A-Za-z.'’ -]{1,40}?)\s*[–—-]\s*(?P<inst>[A-Za-z][A-Za-z /&,'-]{1,40}?)"
+                        r"(?:\s+(?P<q>\d{1,2}/\d{1,2}(?:\s*(?:&|,|and|[–—-])\s*\d{1,2}/\d{1,2})*))?$")
+
+
+def _in_md_qualifier(q: str, night: date) -> bool:
+    """'12/4 & 12/5', '12/4-12/6' -> does night fall in it (year from the night)."""
+    md = lambda t: date(night.year, int(t.split("/")[0]), int(t.split("/")[1]))
+    for part in re.split(r"\s*(?:&|,|and)\s*", q):
+        ends = re.split(r"\s*[–—-]\s*", part.strip())
+        try:
+            a, b = md(ends[0]), md(ends[-1])
+        except (ValueError, IndexError):
+            return True
+        if a <= night <= b:
+            return True
+    return False
+
+
+def _lineup_name_first(lines: list[str], night: date, title: str) -> list[dict]:
+    """Second form: 'Name – Instrument [12/4 & 12/5]' lines (>= 2 such lines), v2."""
+    hits = [NAME_FIRST.match(x) for x in lines if x]
+    if sum(1 for h in hits if h) < 2:
+        return []
+    out = []
+    for h in hits:
+        if not h:
+            continue
+        if h.group("q") and not _in_md_qualifier(h.group("q"), night):
+            continue
+        name = h.group("name").strip()
+        out.append({"name": name, "role": "headliner" if name.lower() == title.lower() else "band",
+                    "instrument": h.group("inst").strip()})
     if not any(x["role"] == "headliner" for x in out):
         out = [{**x, "role": "unknown"} for x in out]
     return out

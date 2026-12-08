@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 
 
 def lineup(desc_html: str | None) -> list[dict]:
@@ -45,12 +45,36 @@ def day_prices(desc_html: str | None) -> dict[int, tuple[str, list[float]]]:
         return out
     for p in BeautifulSoup(desc_html, "lxml").find_all("p"):
         t = re.sub(r"[\s\xa0]+", " ", p.get_text(" ", strip=True)).strip()
-        m = re.match(r"^((?:\$\s?\d+(?:\.\d\d)?\s*/?\s*)+)\s*[–—-]\s*(.+)$", t)
+        m = re.match(r"^((?:\$\s?\d+(?:\.\d\d)?\s*[/|]?\s*)+)\s*[–—-]\s*(.+)$", t)   # '/' or '|' between tiers
         if not m:
             continue
         amounts = [float(x) for x in re.findall(r"\$\s?(\d+(?:\.\d\d)?)", m.group(1))]
-        for k in re.findall(r"\b(mon|tue|wed|thu|fri|sat|sun)", m.group(2).lower()):
-            out[DAYS[k]] = (t, amounts)
+        days = m.group(2).lower()
+        keys = set()
+        for a, b in re.findall(r"\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s*[–—-]\s*(mon|tue|wed|thu|fri|sat|sun)", days):
+            i, j = DAYS[a], DAYS[b]                       # 'Mon – Wed' is a range
+            keys |= {(i + k) % 7 for k in range(((j - i) % 7) + 1)}
+        keys |= {DAYS[k] for k in re.findall(r"\b(mon|tue|wed|thu|fri|sat|sun)", days)}
+        for k in keys:
+            out[k] = (t, amounts)
+    return out
+
+
+def seating_prices(desc_html: str | None) -> dict[str, tuple[str, float]]:
+    """Per-seating lines ('7:00 p.m. … Ticket (Base) = $350') -> {'19:00': (line, 350.0)} (NYE-style shows)."""
+    from ..extract import times_in
+    out = {}
+    if not desc_html:
+        return out
+    text = BeautifulSoup(desc_html, "lxml").get_text("\n", strip=True)
+    cur = None
+    for ln in text.splitlines():
+        ts = times_in(ln) if re.match(r"^\s*\d{1,2}(?::\d\d)?\s*[ap]\.?\s*m", ln, re.I) else []
+        if ts:
+            cur = ts[0]
+        m = re.search(r"ticket\s*\(base\)\s*=\s*\$\s?(\d+(?:\.\d\d)?)", ln, re.I)
+        if m and cur and cur not in out:
+            out[cur] = (ln.strip()[:120], float(m.group(1)))
     return out
 
 
@@ -71,6 +95,9 @@ def items_from(results: list[dict], base: str, src: str, fetched_at: str | None)
         price_text = dp[0] if dp else None
         if dp:
             ppp = dp[1]
+        sp = seating_prices(show.get("description")).get(hhmm)
+        if sp:                                     # a per-seating base price beats the show-wide range
+            price_text, ppp = sp[0], [sp[1]]
         sold = r.get("sold") or r.get("availability_state") in ("sold_out", "soldout")
         items.append({
             "title": name, "start": r.get("datetime"),

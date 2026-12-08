@@ -8,7 +8,7 @@
   * the ticket block (upcoming sets only): per date `section[data-date]`, per set `.tpnyc-ticket-time-row`
     with tier options "VIP – $60.00 – Sold Out" — prices and sold-out state as shown.
 Tickets are bought on the event page itself (WooCommerce), so ticket_url = the event page. The JSON-LD `performer`
-just repeats the event name, so performers stay empty (no lineup structure on the site).
+just repeats the event name; performers come only from the `.tpnyc-event-musician` block some pages have (v2).
 """
 from __future__ import annotations
 
@@ -93,7 +93,29 @@ def parse_event(html: str) -> dict:
             sold = (bool(opts) and all(re.search(r"sold\s*out", o, re.I) for o in opts)) or (
                 not opts and bool(re.search(r"sold\s*out", rtxt, re.I)))
             rows[(d, hhmm)] = {"prices": prices, "sold_out": sold, "text": "; ".join(opts) or rtxt}
-    return {"ld": dict(ld), "rows": rows, "title": title, "description": desc, "status": status}
+    # musician block (some pages): name, credit (instrument), icon links, in listed order (v2)
+    musicians = []
+    for m in soup.select(".tpnyc-event-musician"):
+        n = _txt(m.select_one(".tpnyc-event-musician__name"))
+        if not n:
+            continue
+        links = {}
+        for a in m.select("a[href]"):
+            h = a["href"]
+            k = next((k for k in ("instagram", "facebook", "spotify", "youtube", "bandcamp", "soundcloud", "tiktok")
+                      if k in h), "website")
+            links.setdefault(k, h)
+        musicians.append({"name": re.sub(r"\s*[–—-]\s*$", "", n), "instrument":
+                          _txt(m.select_one(".tpnyc-event-musician__credit")) or None, "links": links or None})
+    doors = {}
+    for t1, t2 in re.findall(r"doors for (\d{1,2}(?::\d\d)?\s*(?:[ap]m)?) (?:are|is) at (\d{1,2}(?::\d\d)?\s*(?:[ap]m)?)",
+                             soup.get_text(" "), re.I):
+        a, b = times_in(t1 + ("" if re.search("[ap]m", t1, re.I) else "pm")), \
+            times_in(t2 + ("" if re.search("[ap]m", t2, re.I) else "pm"))
+        if a and b:
+            doors[a[0]] = b[0]
+    return {"ld": dict(ld), "rows": rows, "title": title, "description": desc, "status": status,
+            "musicians": musicians, "doors": doors}
 
 
 def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str | None) -> list[dict]:
@@ -115,6 +137,9 @@ def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str
             "currency": "USD" if prices else None, "price_text": (row or {}).get("text") if row and prices else None,
             "status_text": "sold out" if sold else (st if "cancel" in st.lower() or "postpon" in st.lower() else None),
             "description": ev.get("description"), "source_url": src, "fetched_at": fetched_at,
+            "performers": [{**m, "role": "headliner" if m["name"].lower() in c["title"].lower() else "band"}
+                           for m in ev.get("musicians") or []], "billing_rule": False,
+            "doors_text": (ev.get("doors") or {}).get(c["time"]),
             "extras": {"jsonld_prices": sorted(set(ldp))} if ldp else None,
         })
     return items
