@@ -1,0 +1,12 @@
+# Berlin (under 2A, 25 Ave A): TicketWeb WordPress plugin, same as Birdland
+venue_id: v_7e8fd644e2bf
+name: Berlin
+config_version: 1
+status: building
+min_interval: 3
+sources:
+  - adapter: tw_wp
+    tier: 2
+    url_role: venue_calendar
+    calendar_url: https://berlin.nyc/calendar/
+note: berlinundera.com (old domain) returns 403 to Actions; berlin.nyc is the live site.
