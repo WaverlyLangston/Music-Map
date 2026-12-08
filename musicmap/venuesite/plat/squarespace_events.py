@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -84,7 +84,7 @@ def html_lines(el) -> list[str]:
         b.insert_after(NavigableString("\n"))
     out = []
     for ln in el.get_text("").split("\n"):
-        ln = re.sub(r"[ \t ‍​]+", " ", ln).strip()
+        ln = re.sub(r"[ \t\u00a0\u200b\u200c\u200d\u2060\ufeff]+", " ", ln).strip()
         if ln:
             out.append(ln)
     return out
@@ -214,7 +214,8 @@ def _clean_name(n: str) -> str:
 
 def _is_name(n: str) -> bool:
     return bool(n) and len(n) <= 40 and not re.search(r"\d", n) and bool(NAME_RX.match(n)) and \
-        not PLACEHOLDER_RX.match(n) and not INSTR_RX.fullmatch(n)
+        not PLACEHOLDER_RX.match(n) and not INSTR_RX.fullmatch(n) and n[0] not in "“\"'" and \
+        not n.rstrip("”\"'").endswith((".", "!", "?"))
 
 
 def _lineup_entry(part: str):
@@ -243,6 +244,11 @@ def parse_lineup(lines: list[str]) -> list[dict]:
         if re.search(r"\b(sets?|tickets?|info|doors?|cover|donation|minimum|reservations?|\$)\b|https?://", ln, re.I) \
                 and not LINEUP_RX.match(ln):
             header = None
+            continue
+        hm = re.match(r"^([^:]{2,48}):\s*(.*)$", ln)
+        if hm and _is_name(_clean_name(hm.group(1))) and INSTR_RX.search(hm.group(2)) and \
+                not GROUP_HEADER_RX.match(hm.group(1).strip()) and not INSTR_RX.search(hm.group(1)):
+            out.append({"name": _clean_name(hm.group(1)), "instrument": hm.group(2).strip()})   # 'Name: trumpet, synth'
             continue
         hm = re.match(r"^([A-Za-z][A-Za-z /&.]{1,30}):\s*(.*)$", ln)
         if hm:

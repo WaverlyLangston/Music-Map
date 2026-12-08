@@ -76,6 +76,15 @@ def test_barbayeux_title_sets_and_no_cover():
     assert all(x["performers"] is None for x in o)
 
 
+def test_lineup_line_forms():
+    L = S.parse_lineup
+    assert [p["name"] for p in L(["Jordan McLean: trumpet, percussion, synthesisers",
+                                  'Dave "Smoota" Smith: trombone, synthesisers'])] == ["Jordan McLean",
+                                                                                       'Dave "Smoota" Smith']
+    assert [p["name"] for p in L(["Ara Dinkjian ~ Oud", "“Mesmerizing.” - Village Voice"])] == ["Ara Dinkjian"]
+    assert S.html_lines("<p>A B <em>-bass</em>﻿<br>﻿C D <em>-piano</em></p>") == ["A B -bass", "C D -piano"]
+
+
 def test_fivespot_blocks():
     its = fivespot((FX / "fivespot_upcoming.html").read_text(), "https://www.fivespotjazz.com/upcomingshows",
                    "2026-12-07T21:00:00+00:00")
