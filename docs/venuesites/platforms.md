@@ -8,7 +8,8 @@ Fingerprints: `musicmap/venuesite/platforms.py` (`HOST_PLATFORM` for URLs, `HTML
 | schema.org JSON-LD | `"@type":"Event"` in ld+json | `jsonld` (tier 1) | list page(s) + event pages for missing fields | |
 | TicketWeb WordPress plugin | `tw-` classes, `/tm-event/` pages | `tw_wp` (tier 2) | calendar page → nonce → `admin-ajax.php` `get_events_artist_calendar` (window) → each run's `/tm-event/` page once (lists every set: date, time, doors, age, price, buy link) | Birdland |
 | The Events Calendar (WordPress) | `tribe-events`, `/wp-json/tribe/events/v1/` | `tribe` (tier 2) | REST API with start/end dates | |
-| Squarespace events | `eventlist-event`, `static1.squarespace.com` | `squarespace` (tier 2) | collection JSON `?format=json` | |
+| Squarespace events | `eventlist-event`, `summary-item-record-type-event`, `static1.squarespace.com` | `squarespace_events` (tier 2, `plat/`) | collection list HTML (+ summary blocks, + event pages for body/tickets/lineup; JSON-LD dates on old templates). The built-in `squarespace` adapter reads `?format=json`, which Squarespace's default robots.txt disallows — do not use it | Jazz Gallery, Bar LunAtico, Terra Blues, Cellar Dog, Bar Bayeux |
+| Squarespace free-form page | text + button blocks | `bespoke: fivespot` (tier 4) | block order: heading block, lineup, time, then button | Five Spot Jazz |
 | iCal | `BEGIN:VCALENDAR` | `ical` (tier 2) | .ics feed | |
 | Viewcy | iframe viewcyembed.com/<org> or viewcy.com/calendar/o/<org> | `viewcy` (tier 2) | `www.viewcy.com/api/o/<org>/courses` (upcoming, one request); one obs per course event (set) | Barbès, Close Up |
 | VenuePilot widget | `venuepilotSettings` accountIds, vp-widget.umd.js | `venuepilot` (tier 2) | POST `www.venuepilot.co/graphql` paginatedEvents (window dates) | The Bitter End |
