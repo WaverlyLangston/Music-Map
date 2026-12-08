@@ -1,0 +1,12 @@
+# Smoke Jazz Club: tickets.smokejazz.com runs on Turntable Tickets (public performance JSON)
+venue_id: v_92be1e4af299
+name: Smoke
+config_version: 1
+status: building
+min_interval: 3
+sources:
+  - adapter: turntable
+    tier: 2
+    url_role: venue_calendar
+    base: https://tickets.smokejazz.com
+note: smokejazz.com links to tickets.smokejazz.com (Turntable); /api/performance/ with start/end dates gives every set; prices from the description's per-weekday price line, else price_per_person.

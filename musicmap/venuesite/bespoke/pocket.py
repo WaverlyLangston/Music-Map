@@ -1,0 +1,134 @@
+"""The Pocket Jazz Club (thepocketnyc.com) — tier 4 (JSON-LD + ticket block).
+
+`/calendar/` ("Simple Events" plugin) is server-rendered for the current month including past days: per day
+(`.simple-events-calendar-month-mobile-events__mobile-day`, `time[datetime=YYYY-MM-DD]`) one article per set with
+`time[datetime=HH:MM]` and the event-page link. Each event page (once per run) carries
+  * JSON-LD: one Event per set *and ticket tier* (startDate with offset, offers.price); the page does not show
+    these prices once a set is sold out or past, so they go to extras only;
+  * the ticket block (upcoming sets only): per date `section[data-date]`, per set `.tpnyc-ticket-time-row`
+    with tier options "VIP – $60.00 – Sold Out" — prices and sold-out state as shown.
+Tickets are bought on the event page itself (WooCommerce), so ticket_url = the event page. The JSON-LD `performer`
+just repeats the event name, so performers stay empty (no lineup structure on the site).
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from datetime import date
+
+from bs4 import BeautifulSoup
+
+from ..extract import parse_start, times_in
+from ..settings import WINDOW_END, WINDOW_START
+
+URL = "https://thepocketnyc.com/calendar/"
+
+
+def _txt(el) -> str:
+    return re.sub(r"[\s\xa0]+", " ", el.get_text(" ", strip=True)).strip() if el else ""
+
+
+def parse_calendar(html: str) -> list[dict]:
+    soup = BeautifulSoup(html, "lxml")
+    out, seen = [], set()
+    for day in soup.select(".simple-events-calendar-month-mobile-events__mobile-day"):
+        t = day.select_one("time[datetime]")
+        try:
+            d = date.fromisoformat(t["datetime"])
+        except (TypeError, ValueError, KeyError):
+            continue
+        for art in day.select("article.simple-events-calendar-month__calendar-event"):
+            a = art.select_one("a.simple-events-calendar-month__calendar-event-title-link[href]")
+            tm = art.select_one(".simple-events-calendar-month__calendar-event-datetime time")
+            if not a:
+                continue
+            hhmm = tm.get("datetime") if tm is not None and re.fullmatch(r"\d{2}:\d{2}", tm.get("datetime") or "") else None
+            key = (d, hhmm, a["href"].split("?")[0])
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"date": d, "time": hhmm, "time_text": _txt(art.select_one(
+                ".simple-events-calendar-month__calendar-event-datetime")), "title": a.get("title") or _txt(a),
+                "url": a["href"].split("?")[0], "cal_url": a["href"]})
+    return out
+
+
+def parse_event(html: str) -> dict:
+    """-> {"ld": {(date, 'HH:MM'): [prices]}, "rows": {(date, 'HH:MM'): {prices, sold_out, text}}, title, description}"""
+    soup = BeautifulSoup(html, "lxml")
+    ld = defaultdict(list)
+    title, desc, status = None, None, {}
+    for s in soup.select('script[type="application/ld+json"]'):
+        try:
+            j = json.loads(s.string or "")
+        except json.JSONDecodeError:
+            continue
+        for e in (j if isinstance(j, list) else j.get("@graph", [j])):
+            if not isinstance(e, dict) or e.get("@type") not in ("Event", "MusicEvent"):
+                continue
+            d, hhmm = parse_start(e.get("startDate"))
+            if d is None:
+                continue
+            title = title or e.get("name")
+            desc = desc or e.get("description")
+            status[(d, hhmm)] = e.get("eventStatus")
+            o = e.get("offers") or {}
+            for oo in (o if isinstance(o, list) else [o]):
+                try:
+                    ld[(d, hhmm)].append(float(oo.get("price")))
+                except (TypeError, ValueError):
+                    pass
+    rows = {}
+    for sec in soup.select("section.tpnyc-ticket-date-group[data-date]"):
+        try:
+            d = date.fromisoformat(sec["data-date"])
+        except ValueError:
+            continue
+        for row in sec.select(".tpnyc-ticket-time-row"):
+            hhmm = (times_in(row.get("data-time") or _txt(row.select_one(".tpnyc-ticket-time-label"))) or [None])[0]
+            opts = [_txt(o) for o in row.select("option") if o.get("value")]
+            prices = [float(x) for o in opts for x in re.findall(r"\$\s?(\d+(?:\.\d\d)?)", o)]
+            rtxt = _txt(row)
+            sold = (bool(opts) and all(re.search(r"sold\s*out", o, re.I) for o in opts)) or (
+                not opts and bool(re.search(r"sold\s*out", rtxt, re.I)))
+            rows[(d, hhmm)] = {"prices": prices, "sold_out": sold, "text": "; ".join(opts) or rtxt}
+    return {"ld": dict(ld), "rows": rows, "title": title, "description": desc, "status": status}
+
+
+def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str | None) -> list[dict]:
+    items = []
+    for c in cal:
+        ev = pages.get(c["url"]) or {}
+        k = (c["date"], c["time"])
+        row = (ev.get("rows") or {}).get(k)
+        prices = (row or {}).get("prices") or []      # JSON-LD prices are not shown on the page: extras only
+        ldp = (ev.get("ld") or {}).get(k) or []
+        sold = bool(row and row["sold_out"])
+        st = (ev.get("status") or {}).get(k) or ""
+        items.append({
+            "title": c["title"], "date": c["date"].isoformat(),
+            "start": f"{c['date'].isoformat()}T{c['time']}:00" if c["time"] else None, "time_text": c["time_text"],
+            "event_url": c["url"], "ticket_url": c["url"], "ticket_platform": "venue",
+            "source_event_id": f"{c['url'].rstrip('/').rsplit('/', 1)[-1]}#{c['date']}#{c['time'] or ''}",
+            "price_min": min(prices) if prices else None, "price_max": max(prices) if prices else None,
+            "currency": "USD" if prices else None, "price_text": (row or {}).get("text") if row and prices else None,
+            "status_text": "sold out" if sold else (st if "cancel" in st.lower() or "postpon" in st.lower() else None),
+            "description": ev.get("description"), "source_url": src, "fetched_at": fetched_at,
+            "extras": {"jsonld_prices": sorted(set(ldp))} if ldp else None,
+        })
+    return items
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    url = cfg.get("url", URL)
+    p = ctx.get(url)
+    if not p.ok:
+        return []
+    cal = [c for c in parse_calendar(p.body) if WINDOW_START <= c["date"] <= WINDOW_END]
+    pages = {}
+    for u in dict.fromkeys(c["url"] for c in cal):
+        q = ctx.get(u, max_age_h=12)
+        if q.ok:
+            pages[u] = parse_event(q.body)
+    return items_for(cal, pages, p.url, p.fetched_at)

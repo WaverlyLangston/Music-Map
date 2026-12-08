@@ -1,0 +1,13 @@
+# The Django (Roxy Hotel): /events/ list (today -> month end) + event pages for lineups
+venue_id: v_de0cae92a0f8
+name: The Django
+config_version: 1
+status: building
+min_interval: 3
+sources:
+  - adapter: bespoke
+    bespoke: django
+    tier: 4
+    url_role: venue_calendar
+    url: https://www.thedjangonyc.com/events/
+note: one observation per set time; "Closed for a private event" cards skipped; ticket_url = Resy reservation link (no tickets sold); no price on the site; past days of the month are not listed.

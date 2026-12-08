@@ -1,0 +1,122 @@
+"""Jazz at Lincoln Center (jazz.org): Dizzy's Club + main-stage halls — tier 4.
+
+The JSON-LD on /dizzys/ has one Event per *run* (first night only), so it undercounts sets. The calendar page
+`/concerts-events/calendar/` (Sugar Calendar block, server-rendered for the current month) has one cell per
+performance: `data-eventurl` = the TNEW ticketing page of that performance (ticketing.jazz.org/<production>/<perf>),
+`data-calendarsinfo` = calendar name ("Dizzy's" or "Main Stage Performances"; the config's `rooms` maps these to venue
+ids), `<time datetime>` start/end (local, floating) and the title. Past days of the month are not shown.
+Each production's ticketing page (once per production, robots allow it) adds the "PERFORMANCE LINEUP" block
+("Name, instrument" lines) when it has one. Prices are not shown on either page (seat selection only), so price stays
+empty. Crawl-delay 10 s.
+"""
+from __future__ import annotations
+
+import html as H
+import json
+import re
+from datetime import datetime
+
+from bs4 import BeautifulSoup
+
+from ..settings import WINDOW_END, WINDOW_START
+
+URL = "https://jazz.org/concerts-events/calendar/"
+
+
+def _txt(el) -> str:
+    return re.sub(r"[\s\xa0]+", " ", el.get_text(" ", strip=True)).strip() if el else ""
+
+
+def parse_calendar(html: str) -> list[dict]:
+    soup = BeautifulSoup(html, "lxml")
+    out, seen = [], set()
+    for c in soup.select(".sugar-calendar-block__calendar-month .sugar-calendar-block__event-cell[data-eventurl]"):
+        times = [t.get("datetime") for t in c.select(".sugar-calendar-block__event-cell__time time")]
+        if not times or not times[0]:
+            continue
+        try:
+            cals = [x.get("name") for x in json.loads(c.get("data-calendarsinfo") or "{}").get("calendars", [])]
+        except json.JSONDecodeError:
+            cals = []
+        url = c["data-eventurl"]
+        key = (url, times[0])
+        if key in seen:
+            continue
+        seen.add(key)
+        title = _txt(c.select_one(".sugar-calendar-block__event-cell__title")) or H.unescape(c.get("title") or "")
+        m = re.search(r"ticketing\.jazz\.org/(\d+)/(\d+)", url)
+        out.append({"start": times[0], "end": times[1] if len(times) > 1 else None, "title": title,
+                    "ticket_url": url, "room": H.unescape(cals[0]) if cals else None,
+                    "production": m.group(1) if m else url, "perf_id": m.group(2) if m else None,
+                    "time_raw": _txt(c.select_one(".sugar-calendar-block__event-cell__time"))})
+    return out
+
+
+def parse_lineup(html: str) -> tuple[list[dict], str | None, str | None]:
+    """ticketing page -> (performers, title, description text)."""
+    soup = BeautifulSoup(html, "lxml")
+    title = _txt(soup.select_one(".tn-event-detail__title")) or None
+    box = soup.select_one(".tn-event-detail__performance-details-container") or soup
+    desc = _txt(box.select_one(".tn-event-detail__description")) or None
+    h = next((x for x in box.find_all(["h3", "h4", "p", "strong"])
+              if re.fullmatch(r"performance line\s*-?\s*up:?", _txt(x), re.I)), None)
+    perfs = []
+    if h is not None:
+        nxt = h.find_next(["p", "ul"])
+        if nxt is not None:
+            for br in nxt.find_all("br"):
+                br.replace_with("\x00")
+            for li in nxt.find_all("li"):
+                li.append("\x00")
+            for line in nxt.get_text("").split("\x00"):
+                line = re.sub(r"[\s\xa0]+", " ", line).strip(" ,")
+                if not line:
+                    continue
+                name, _, inst = line.rpartition(",")
+                if not name:                      # a bare name
+                    name, inst = line, ""
+                name, inst = name.strip(), inst.strip()
+                if re.fullmatch(r"(jr|sr|ii|iii|iv)\.?", inst, re.I):      # "Name, Jr." with no instrument
+                    name, inst = f"{name}, {inst}", ""
+                if len(name.split()) > 6:
+                    break
+                perfs.append({"name": name, "instrument": inst or None, "role": "unknown"})
+        desc = desc
+    return perfs, title, desc
+
+
+def items_for(cells: list[dict], prods: dict[str, tuple], src: str, fetched_at: str | None) -> list[dict]:
+    items = []
+    for c in cells:
+        perfs, _, desc = prods.get(c["production"], ([], None, None))
+        if perfs and (perfs[0]["name"].split(",")[0].lower() in c["title"].lower()):
+            perfs = [{**p, "role": "headliner" if i == 0 else "band"} for i, p in enumerate(perfs)]
+        items.append({
+            "title": c["title"], "start": c["start"], "end": c["end"], "time_text": c["time_raw"],
+            "event_url": c["ticket_url"], "ticket_url": c["ticket_url"], "ticket_platform": "jalc_tnew",
+            "source_event_id": c["perf_id"] or c["ticket_url"], "performers": perfs, "billing_rule": False,
+            "performers_text": "; ".join(f"{p['name']}, {p['instrument'] or ''}".rstrip(", ") for p in perfs) or None,
+            "description": desc, "room": c["room"], "source_url": src, "fetched_at": fetched_at,
+            "extras": {"production": c["production"]},
+        })
+    return items
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    url = cfg.get("url", URL)
+    p = ctx.get(url)
+    if not p.ok:
+        return []
+    cells = []
+    for c in parse_calendar(p.body):
+        d = datetime.fromisoformat(c["start"]).date()
+        if WINDOW_START <= d <= WINDOW_END:
+            cells.append(c)
+    prods = {}
+    if cfg.get("lineups", True):
+        for c in cells:
+            if c["production"] in prods:
+                continue
+            q = ctx.get(c["ticket_url"], max_age_h=24)
+            prods[c["production"]] = parse_lineup(q.body) if q.ok else ([], None, None)
+    return items_for(cells, prods, p.url, p.fetched_at)

@@ -1,0 +1,14 @@
+# Mercury Lounge (Mercury East Presents site, TicketWeb WP plugin list view); robots Crawl-delay 10
+venue_id: v_71616b486c4f
+name: Mercury Lounge
+config_version: 1
+status: building
+min_interval: 10
+sources:
+  - adapter: tw_list
+    tier: 2
+    url_role: venue_calendar
+    list_url: https://mercuryeastpresents.com/mercurylounge
+    keep_rooms: [Mercury Lounge]
+    max_pages: 4
+note: list view is filtered to Mercury Lounge (the calendar ajax mixes in Bowery Ballroom shows); the one time shown is labelled Doors; event pages add artists, price and age.

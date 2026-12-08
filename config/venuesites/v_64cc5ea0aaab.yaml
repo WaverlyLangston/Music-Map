@@ -1,0 +1,14 @@
+# Blue Note New York: month calendar + one event page per run (theme "event-discovery"; sells via TicketWeb)
+venue_id: v_64cc5ea0aaab
+name: Blue Note
+config_version: 1
+status: building
+min_interval: 3
+sources:
+  - adapter: bespoke
+    bespoke: bluenote
+    tier: 4
+    url_role: venue_calendar
+    base: https://www.bluenotejazz.com/nyc
+    keep_rooms: [Blue Note Jazz Club]
+note: calendar /nyc/shows/?calendar_view&month=M&yr=Y lists every set; event pages add doors + TicketWeb links for upcoming sets. No ticket price on the site ($20 minimum -> extras). Performers only from a lineup block when present.

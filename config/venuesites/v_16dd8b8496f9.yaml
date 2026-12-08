@@ -1,0 +1,13 @@
+# The Pocket Jazz Club: month calendar + event pages (JSON-LD per set, WooCommerce ticket block)
+venue_id: v_16dd8b8496f9
+name: The Pocket Jazz Club
+config_version: 1
+status: building
+min_interval: 3
+sources:
+  - adapter: bespoke
+    bespoke: pocket
+    tier: 4
+    url_role: venue_calendar
+    url: https://thepocketnyc.com/calendar/
+note: prices only where the ticket block shows tiers (upcoming sets); JSON-LD prices go to extras; performers empty (JSON-LD performer repeats the title, no lineup structure).

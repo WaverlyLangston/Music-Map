@@ -1,0 +1,14 @@
+# Jazz at Lincoln Center (jazz.org): one calendar for Dizzy's Club and the main-stage halls; robots Crawl-delay 10
+venue_id: v_f58690b5041b
+name: Jazz at Lincoln Center (+ Dizzy's Club)
+config_version: 1
+status: building
+min_interval: 10
+rooms: {"Dizzy's": v_1998562feca1, "Main Stage Performances": v_f58690b5041b}
+sources:
+  - adapter: bespoke
+    bespoke: jalc
+    tier: 4
+    url_role: venue_calendar
+    url: https://jazz.org/concerts-events/calendar/
+note: calendar cells = performances (current month only, past days hidden); ticketing.jazz.org production pages add lineups. JSON-LD on /dizzys/ is one event per run (undercounts). No prices shown. Dizzy's Club v_1998562feca1 is collected here (room map).

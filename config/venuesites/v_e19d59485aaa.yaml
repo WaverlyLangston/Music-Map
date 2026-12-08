@@ -1,0 +1,13 @@
+# Village Vanguard: front page lists engagements (date ranges + lineups); robots Crawl-delay 3
+venue_id: v_e19d59485aaa
+name: Village Vanguard
+config_version: 1
+status: building
+min_interval: 3
+sources:
+  - adapter: bespoke
+    bespoke: vanguard
+    tier: 4
+    url_role: venue_calendar
+    url: https://villagevanguard.com/
+note: one observation per night of each residency; Monday VJO from the fetch date on; no set times (except stated notes) and no prices on the site (SquadUp sells).
