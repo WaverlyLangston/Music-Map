@@ -6,8 +6,8 @@
 
 Recall/precision are self-estimates with Wilson 95% intervals: recall = captured / visible-on-site for the checked
 dates; precision per field = correct / checked (a field the site doesn't show and we left empty counts as correct).
-Accept when recall >= 0.98, every field >= 0.97, and the two runs are stable (>= 0.98 of future events match with
-identical date/time/title/ticket).
+Accept when recall >= 0.98, every field >= 0.97, and the two runs are stable: >= 0.98 of future slots (venue, room,
+date, start) in both runs, and every field that changed between runs explained by a live edit on the site.
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ from .settings import DATA
 
 ACC_COLS = ["venue_id", "collector", "verdict", "recall", "recall_ci", "recall_n", "precision", "precision_ci",
             "precision_n", "field_detail", "stable", "runs_compared", "checked_on", "checked_by", "notes"]
-KEY = ["date", "start_local", "title", "ticket_url", "venue_id"]
+KEY = ["venue_id", "room", "date", "start_local"]                      # the slot
+FIELDS = ["title", "ticket_url", "price_raw", "performers", "doors_local", "status"]   # compared per slot
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -47,12 +48,21 @@ def stability(cid: str) -> dict:
     a, b = (O[O.run_id == r] for r in order[-2:])
     today = date.today().isoformat()
     a, b = a[a.date >= today], b[b.date >= today]       # past shows drop off between runs; compare what remains
-    ka = set(map(tuple, a[KEY].astype(str).values))
-    kb = set(map(tuple, b[KEY].astype(str).values))
-    both = len(ka & kb)
-    share = both / max(len(ka | kb), 1)
-    return {"runs": order[-2:], "n_a": len(ka), "n_b": len(kb), "same": both, "share": round(share, 4),
-            "stable": share >= 0.98, "only_a": sorted(ka - kb)[:10], "only_b": sorted(kb - ka)[:10]}
+    ia = a.astype({k: str for k in KEY}).drop_duplicates(KEY).set_index(KEY)
+    ib = b.astype({k: str for k in KEY}).drop_duplicates(KEY).set_index(KEY)
+    both = ia.index.intersection(ib.index)
+    share = len(both) / max(len(ia.index.union(ib.index)), 1)
+    # a field that changed between runs on the same slot: either the site edited it (check live) or the parser wobbles
+    changed = {}
+    for f in FIELDS:
+        x, y = ia.loc[both, f].astype(str), ib.loc[both, f].astype(str)
+        d = (x != y)
+        if d.any():
+            changed[f] = {"n": int(d.sum()), "examples": [(str(k), x[k], y[k]) for k in list(d[d].index)[:3]]}
+    return {"runs": order[-2:], "n_a": len(ia), "n_b": len(ib), "same_slots": len(both), "share": round(share, 4),
+            "slots_stable": share >= 0.98, "fields_changed": changed,
+            "only_a": [str(k) for k in ia.index.difference(ib.index)[:10]],
+            "only_b": [str(k) for k in ib.index.difference(ia.index)[:10]]}
 
 
 def sample(cid: str, n: int = 30, seed: int = 7) -> pd.DataFrame:
