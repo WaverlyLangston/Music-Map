@@ -25,7 +25,7 @@ from ..events import ld
 from ..fetch import Fetcher
 from .settings import PRIVATE, WINDOW_END, WINDOW_START
 
-ADAPTER_VERSIONS = {"tw_wp": 1, "jsonld": 1, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
+ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 1, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
 
 
 class Ctx:
@@ -301,6 +301,34 @@ def _tw_sections(html: str, page_url: str, year_hint: int, fetched_at: str | Non
     return out
 
 
+def _tw_popups(J: dict, r) -> list[dict]:
+    from html import unescape
+    soup = BeautifulSoup(J["popupdata"], "lxml")
+    out = []
+    for e in J.get("events", []):
+        dlg = soup.select_one(f"#tw-event-dialog-{e.get('id')}")
+        sk = e.get("sortkey") or ""
+        it = {"title": unescape(e.get("title") or ""), "date": sk[:10] or e.get("start"),
+              "start": sk.replace(" ", "T") if len(sk) >= 16 else None, "doors_text": e.get("doors"),
+              "source_url": r.url, "fetched_at": r.fetched_at, "source_event_id": e.get("id")}
+        if dlg is not None:
+            name = dlg.select_one(".tw-name a[href]")
+            buy = dlg.select_one("a.tw-buy-tix-btn[href]")
+            btxt = buy.get_text(" ", strip=True) if buy else ""
+            it.update({"title": _sel_text(dlg, ".tw-name") or it["title"],
+                       "event_url": name["href"] if name else None,
+                       "performers": [{"name": x.get_text(" ", strip=True)} for x in dlg.select(".tw-attractions span")],
+                       "performers_text": _sel_text(dlg, ".tw-attractions"),
+                       "price_text": (_sel_text(dlg, ".tw-price") or "").strip() or None,
+                       "age_text": _sel_text(dlg, ".tw-age-restriction"),
+                       "room": (_sel_text(dlg, ".tw-venue-name") or "").strip() or None,
+                       "ticket_url": buy["href"] if buy else None, "ticket_platform": "ticketweb" if buy else None,
+                       "status_text": ("sold out" if re.search(r"sold\s*out", btxt, re.I) else
+                                       ("sales ended" if "ended" in btxt.lower() else None))})
+        out.append(it)
+    return out
+
+
 def tw_wp(ctx: Ctx, cfg: dict) -> list[dict]:
     """TicketWeb WordPress plugin ('tw-' classes, /tm-event/ pages): calendar via admin-ajax
     (get_events_artist_calendar, public page nonce), then each run's event page once for every set's price/doors/age/
@@ -316,13 +344,18 @@ def tw_wp(ctx: Ctx, cfg: dict) -> list[dict]:
     if not (nonce and ajax):
         ctx.stats["errors"].append("tw_wp: no nonce/ajax url on calendar page")
         return []
-    r = ctx.post_form(ajax.group(1), {"action": "get_events_artist_calendar", "nonce": nonce.group(1),
+    act = re.search(r"action:\s*'(get_events[a-z_]*)'", p.body)
+    r = ctx.post_form(ajax.group(1), {"action": act.group(1) if act else "get_events_artist_calendar",
+                                      "nonce": nonce.group(1),
                                       "start": WINDOW_START.isoformat(), "end": (WINDOW_END + timedelta(days=1)).isoformat(),
                                       "params": params.group(1) if params else "{}"})
     try:
-        evs = json.loads(r.body).get("events", []) if r.ok else []
+        J = json.loads(r.body) if r.ok else {}
+        evs = J.get("events", [])
     except json.JSONDecodeError:
-        evs = []
+        J, evs = {}, []
+    if J.get("popupdata"):        # 'calendar2' variant: every event's details are in the response's popup dialogs
+        return _tw_popups(J, r)
     wanted = []   # (date, hhmm, title, url)
     for e in evs:
         d = e.get("start", "")[:10]
