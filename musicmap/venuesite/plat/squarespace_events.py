@@ -11,7 +11,7 @@ user agent, so the collection JSON and the calendar-block API are off limits. Wh
 Config (source options):
   list_urls: [collection page urls]          # article.eventlist-event lists (upcoming + past)
   summary_urls: [page urls]                  # pages with event summary blocks (detail pages always fetched)
-  detail: false|true                         # fetch each in-window event page for body/tickets/lineup
+  detail: false|true|missing_lineup          # fetch in-window event pages (all, or only where the list has no lineup)
   sets_from: [title, excerpt, body]          # where "8 & 9:30" / "Sets at 7pm + 9pm" / "TWO SETS: 9PM & 10:15PM"
   lineup_from: [excerpt, body]               # structured lineups only ("Name -instrument", "FEATURING: a, b (Bass)")
   price_from: [excerpt, body]                # first price-like line ($, cover, donation, free)
@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -185,6 +185,8 @@ def find_sets(texts: list[str], need_word: bool) -> tuple[list[str], str | None]
         if not t:
             continue
         if need_word and not re.search(r"\bsets?\b", t, re.I):
+            continue
+        if re.search(r"live\s*stream|stream(?:ing)?\b", t, re.I):     # livestream times are not the room's sets
             continue
         for m in SETS_RX.finditer(t):
             raw = m.group(1)
@@ -459,7 +461,10 @@ def collect(ctx, cfg: dict) -> list[dict]:
     for e in base:
         if e.get("dates") and not _in_window(e["dates"]):
             continue
-        if (cfg.get("detail") or e.get("need_detail")) and e.get("url"):
+        want = cfg.get("detail")
+        if want == "missing_lineup":     # event page only when the list excerpt has no structured lineup
+            want = not parse_lineup(html_lines(e.get("excerpt_html")))
+        if (want or e.get("need_detail")) and e.get("url"):
             q = ctx.get(e["url"], max_age_h=12)
             if q.ok:
                 d = parse_event_page(q.body, q.url)

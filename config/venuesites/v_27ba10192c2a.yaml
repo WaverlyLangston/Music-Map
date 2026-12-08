@@ -1,7 +1,7 @@
 # Terra Blues: Squarespace events collection /events (the list page holds everything)
 venue_id: v_27ba10192c2a
 name: Terra Blues
-config_version: 1
+config_version: 2
 status: built
 min_interval: 2
 sources:
@@ -9,6 +9,7 @@ sources:
     tier: 2
     url_role: venue_calendar
     list_urls: [https://www.terrablues.com/events]
-    lineup_from: [excerpt]
+    detail: missing_lineup
+    lineup_from: [excerpt, body]
     price_from: [excerpt]
 note: "Two shows a night (7 pm acoustic, 10 pm band). Lineup only from the 'FEATURING: a, b (Bass)' line (tba skipped); titles are never split. No price or ticket links on the site. Site end times (11:55 PM) are placeholders (band plays until 2 AM)."

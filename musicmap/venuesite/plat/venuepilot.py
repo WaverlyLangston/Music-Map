@@ -11,10 +11,12 @@ config: account_ids: [..]; display_time: start|door; event_url: 'https://site/#/
 """
 from __future__ import annotations
 
+import re
+
 from ..settings import WINDOW_END, WINDOW_START
 from ._util import post_json
 
-VERSION = 1
+VERSION = 2
 SERVER = "https://www.venuepilot.co/graphql"
 QUERY = """query ($accountIds:[Int!]!,$startDate:String!,$endDate:String,$search:String,$searchScope:String,$limit:Int,$page:Int){
  paginatedEvents(arguments:{accountIds:$accountIds,startDate:$startDate,endDate:$endDate,search:$search,searchScope:$searchScope,limit:$limit,page:$page}){
@@ -27,6 +29,15 @@ LINK_KEYS = ("website", "instagram", "spotify", "bandcamp", "facebook", "youtube
 
 def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | None = None) -> list[dict]:
     out = []
+    from .squarespace_events import _clean_name, _is_name
+    def support_names(txt: str) -> list[str]:
+        """'w/ A, B, and C' (the widget's support line) -> [A, B, C]; all-or-nothing, never from the title (v2)."""
+        m = re.match(r"^\s*(?:w/|w\s|with\s)\s*(.+)$", txt or "", re.I)
+        if not m:
+            return []
+        parts = [_clean_name(x) for x in re.split(r"\s*,\s*(?:and\s+|&\s*)?|\s+&\s+|\s+and\s+", m.group(1))]
+        parts = [x for x in parts if x]
+        return parts if parts and all(_is_name(x) for x in parts) else []
     disp = cfg.get("display_time", "start")
     for e in coll:
         d = e.get("date")
@@ -40,8 +51,10 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
             "time_text": shown or None, "end": None, "source_event_id": e.get("id"),
             "event_url": cfg["event_url"].format(id=e["id"]) if cfg.get("event_url") else None,
             "ticket_url": e.get("ticketsUrl") or None, "ticket_platform": "venuepilot" if e.get("ticketsUrl") else None,
-            "performers": [{"name": a.get("name"), "links": {k: a.get(k) for k in LINK_KEYS if a.get(k)}}
-                           for a in e.get("announceArtists") or [] if a.get("name")],
+            "performers": ([{"name": a.get("name"), "links": {k: a.get(k) for k in LINK_KEYS if a.get(k)}}
+                            for a in e.get("announceArtists") or [] if a.get("name")]
+                           + [{"name": n} for n in support_names(e.get("support"))
+                              if n.lower() not in {(a.get("name") or "").lower() for a in e.get("announceArtists") or []}]),
             "performers_text": (e.get("support") or "").strip() or None,
             "age_text": (f"{age}+" if age else "all ages"),   # the widget prints "All ages" for 0 and for unset
             "status_text": status if status and status.lower() not in ("tickets", "free", "rsvp") else None,
