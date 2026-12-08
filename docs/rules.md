@@ -97,6 +97,15 @@ threshold · **S** display (what is shown and how).
 | F5 | S | Display only confirmed and highly-certain performers: the name as the performer styles it on their own media, exactly one link per site (two different links → blank and flagged), no Instagram or ticketing links for now. | `musicmap/performerdisplay/` | 2026-12-04 |
 | F6 | P | Performer data changes event listings only where the match is certain and the information is better. | linking, export | 2026-12-04 |
 
+## VS — Venue sites ([docs/venuesites/](venuesites/README.md))
+
+| Id | Kind | Rule | Where | Since |
+|---|---|---|---|---|
+| VS0 | F | Only collectors whose config says `status: accepted` (independent check: recall ≥98%, field precision ≥97%, stable across two runs) are emitted to the event pipeline, as source `venue_site` (source type `venue`), latest run only, in-window rows only. Sidemen (`band` role) stay in extras, not acts. | `musicmap/venuesite/emit.py` | 2026-12-08 |
+| VS1 | P | **Start time, step 0:** a venue-site time beats sellers and every other source (curated facts still win). Other times on the same event are noted in the reason ("venue site overrides …"). | `eventdisplay/build.py` `_start_rule()` | 2026-12-08 |
+| VS2 | P | **Price, step 0:** a venue-site price beats sellers and aggregators; a disagreement is flagged, not hidden. Titles, names, performer order and age use trust 3.0 for `venue_site` (above any sum of other sources). | `_price_rule()`, `common.py` `TRUST` | 2026-12-08 |
+| VS3 | P | **Linking:** a venue-site observation carries our venue id as key `vs:<venue_id>`; it counts as a highly certain platform id. Umbrella sites (SmallsLIVE, Birdland) map each room to its venue id or keep the room field. | `linking/prep.py`, `linking/match.py` | 2026-12-08 |
+
 ## L — Linking ([docs/linking/](linking/README.md))
 
 | Id | Kind | Rule | Where | Since |

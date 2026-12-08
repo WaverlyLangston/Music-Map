@@ -27,6 +27,13 @@ TRUST = {**{s: 1.0 for s in SELLERS}, "resident_advisor": 0.95,
          "allevents": 0.5, "amny_events": 0.6, "brooklynpaper_events": 0.6}
 
 
+# Venue sites (musicmap/venuesite, source `venue_site`): the venue's own calendar, collectors accepted against the live
+# site. Rank below Waverly's curated facts and above every other source (rules G2, VS1-VS3). The weight is large so a
+# venue site outweighs any sum of other sources in the support-weighted choices (titles, names, order, age).
+VENUE_SITE = {"venue_site"}
+TRUST["venue_site"] = 3.0
+
+
 def trust(src: str) -> float:
     return TRUST.get(src, 0.5)
 

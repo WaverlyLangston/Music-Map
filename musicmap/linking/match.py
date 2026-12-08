@@ -119,7 +119,7 @@ def load_ledger() -> pd.DataFrame:
 
 def ev_side_key(o) -> str:
     """ledger key: platform venue id if any, else source + normalized name + normalized address."""
-    pid = next((p for p in list(o["pids"] if o["pids"] is not None else []) if p.split(":")[0] in ("donyc", "omr", "ra", "dice", "ebv")), None)
+    pid = next((p for p in list(o["pids"] if o["pids"] is not None else []) if p.split(":")[0] in ("donyc", "omr", "ra", "dice", "ebv", "vs")), None)
     if pid:
         return pid
     return f"{o['source']}|{o['name_base'] or o['name_n']}|{o['addr_key'] or ''}"
@@ -191,7 +191,7 @@ def score_pairs(cands: pd.DataFrame, t) -> pd.DataFrame:
                         sig["location"] = ("addr", o["address_raw"] or ak, ak, o["source"])
             for p in o["pids"] or []:
                 if p in vk.get("pid", {}) and IDS.get(p, ("", ""))[1] != "conflict":
-                    hc = IDS.get(p) == (v, "highly_certain")
+                    hc = IDS.get(p) == (v, "highly_certain") or p.startswith("vs:")
                     if "platform" not in sig or hc:
                         sig["platform"] = ("pid_highly_certain" if hc else "pid", p, p, o["source"])
             if o["site"] and o["site"] in vk.get("site", {}):

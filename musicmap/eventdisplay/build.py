@@ -17,7 +17,7 @@ from musicmap.eventdisplay import fit as FIT
 from musicmap.eventdisplay import linkinfo as LI
 from musicmap.eventdisplay import signals as S
 from musicmap.events import price as PR
-from musicmap.eventdisplay.common import AGGREGATORS, CURATED, OUT, REVIEW, SELLERS, WORK, con, trust
+from musicmap.eventdisplay.common import AGGREGATORS, CURATED, OUT, REVIEW, SELLERS, VENUE_SITE, WORK, con, trust
 from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar)
 
 FIELDS = ["name", "performers", "date", "start", "doors", "end", "venue_name", "room", "ticket_url", "info_url",
@@ -404,7 +404,8 @@ def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str
         c = cands[t]
         c["srcs"].add(r.source)
         c["obs"].append(r.obs_id)
-        c["rel"].append(0.99 if r.source in SELLERS else TIME_REL.get(r.source, 0.9))
+        c["rel"].append(0.999 if r.source in VENUE_SITE else
+                        0.99 if r.source in SELLERS else TIME_REL.get(r.source, 0.9))
     for u, tr, node, verdict, rr in matched:
         if verdict != "same" or not node:
             continue
@@ -487,7 +488,7 @@ def choose_clock(g, matched, col: str, ld_key: str, date: str | None, field: str
 # non-seller sources with no seller time) -> no time shown and the event is flagged for review. Exact clock times are
 # compared (an AM/PM twin 12 h apart is the same time). The later set times a jazz calendar lists for the same act
 # are not a disagreement.
-START_CONF = {"seller": 0.99, "agree": 0.97, "single": 0.95, "conflict": 0.3}
+START_CONF = {"venue_site": 0.995, "seller": 0.99, "agree": 0.97, "single": 0.95, "conflict": 0.3}
 
 
 # a fetched page on a listing site's own domain is that source again, not a second source
@@ -520,10 +521,13 @@ def _set_times(g) -> list[list[str]]:
 
 
 def _start_rule(cands, g, date, swaps):
+    venue = {t: c for t, c in cands.items() if any(r >= 0.999 for r in c["rel"])}
     sellers = {t: c for t, c in cands.items() if any(r >= 0.99 for r in c["rel"])}
     sets = _set_times(g)
     later_sets = {t for st in sets for t in st[1:]}
-    if sellers:
+    if venue:                       # VS1: the venue's own calendar wins (curated facts are applied later, above it)
+        pool, tier = venue, "venue_site"
+    elif sellers:
         pool, tier = sellers, "seller"
     else:
         pool = {t: c for t, c in cands.items() if t not in later_sets} or cands
@@ -531,6 +535,8 @@ def _start_rule(cands, g, date, swaps):
     if len(pool) > 1:
         tier = "conflict"
         best_t, best = max(pool.items(), key=lambda kv: (len(kv[1]["srcs"]), max(kv[1]["rel"])))
+    elif tier == "venue_site":
+        (best_t, best), = pool.items()
     else:
         (best_t, best), = pool.items()
         if tier is None:
@@ -538,6 +544,10 @@ def _start_rule(cands, g, date, swaps):
     conf = START_CONF[tier]
     h = int(best_t[:2])
     reason = f"{tier}: {len(best['srcs'])} source(s)"
+    if tier == "venue_site":
+        others = sorted(t for t in cands if t != best_t)
+        if others:
+            reason += "; venue site overrides " + ",".join(others)
     if tier == "conflict":
         reason += "; times disagree " + ",".join(sorted(pool))
     if tier in ("agree", "single") and 6 <= h <= 10:   # T5: an early-morning time from a listing is usually a placeholder
@@ -734,7 +744,7 @@ def choose_price(g, matched, ticket_host: str | None):
 # the other sources when they all agree; a source saying "free" shows "Free" (a seller's price beats it). Prices agree
 # when equal (within $1) or when one is a range that includes the other (the range is shown). Any disagreement ->
 # no price shown, event flagged for review. Resident Advisor's "0" means "not set" and is ignored.
-PRICE_CONF = {"seller": 0.99, "agree": 0.97, "free": 0.95, "single": 0.9, "conflict": 0.3}
+PRICE_CONF = {"venue_site": 0.995, "seller": 0.99, "agree": 0.97, "free": 0.95, "single": 0.9, "conflict": 0.3}
 
 
 def _merge_prices(cs):
@@ -753,10 +763,16 @@ def _price_rule(cands, ticket_host):
     if not cands:
         return None
     is_seller = (lambda c: c[0] in SELLERS or c[0].startswith("fetch:"))
+    venue = [c for c in cands if c[0] in VENUE_SITE]
     sellers = [c for c in cands if is_seller(c)]
-    others = [c for c in cands if not is_seller(c)]
+    others = [c for c in cands if not is_seller(c) and c[0] not in VENUE_SITE]
     flags = []
-    if sellers:
+    if venue:                       # VS2: the venue's own price wins; a venue range covering itself is shown
+        pool, tier = venue, "venue_site"
+        rng = _merge_prices(pool) or (min(c[1] for c in pool), max(c[2] for c in pool))
+        if any(c not in venue and PR.covers(rng, (c[1], c[2])) is None for c in cands):
+            flags.append("venue site differs from other sources")
+    elif sellers:
         pool, tier = sellers, "seller"
         rng = _merge_prices(pool)
         if rng is None and len(independent_sources({c[0] for c in pool})) == 1:

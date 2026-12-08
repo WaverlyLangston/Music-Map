@@ -159,6 +159,8 @@ def build_events(con) -> tuple[pd.DataFrame, pd.DataFrame]:
             pids.append("ra:" + sid)
         elif r.source in ("eventbrite", "eventbrite_api") and sid:
             pids.append("ebv:" + sid)
+        elif r.source == "venue_site" and sid:          # the venue's own calendar: carries our venue id (VS3)
+            pids.append("vs:" + sid)
         elif r.source in ("brooklynpaper_events", "amny_events") and sid:
             pids.append(f"{r.source}:{sid}")
         ds = dice_slug(r.venue_url_on_source)
@@ -323,6 +325,9 @@ def build_venues(con, recs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     for r in confirmed_relations().itertuples(index=False):
         if not ((own.get(r.name_norm, set()) & elig) - {r.venue_id}):
             add(r.venue_id, "name", r.name_norm, "relation_ledger", None)
+    # venue-site collectors stamp observations with our own venue id: key vs:<venue_id> on every venue (VS3)
+    for vid in V.venue_id:
+        add(vid, "pid", "vs:" + vid, "venue_site", None)
     # event-source venue ids the venue dataset doesn't carry, once highly certain in earlier runs
     ids = load_ids()
     have = {k for _, kind, k, *_ in keys if kind == "pid"}
