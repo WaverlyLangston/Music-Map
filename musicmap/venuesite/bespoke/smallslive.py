@@ -54,6 +54,12 @@ def parse_event(html: str, url: str, fetched_at: str | None = None) -> list[dict
     subtitle = _txt(soup.select_one(".event-subtitle"))
     doors_line = next((_txt(e) for e in soup.select(".current-event.event-title.title2") if "door" in _txt(e).lower()),
                       "")
+    # price: a stated '$' line, or 'no cover / no music charge' for the audience (not '... for musicians')
+    lines = [subtitle, title] + [_txt(e) for e in soup.select(".current-event.event-title.title2")]
+    price_txt = next((x for x in lines if x and "$" in x and "musician" not in x.lower()), None)
+    if price_txt is None and any(re.search(r"\bno (?:cover|music) charge\b", x or "", re.I) and
+                                 "musician" not in (x or "").lower() for x in lines):
+        price_txt = "No cover"
     tickets = []
     for a in soup.select(".ticket-set a[href]"):
         lab = a.get("aria-label") or _txt(a)
@@ -62,7 +68,7 @@ def parse_event(html: str, url: str, fetched_at: str | None = None) -> list[dict
     for a in soup.select(".event-band .artist-link"):
         t = _txt(a)
         name, _, inst = t.partition(" / ")
-        if not name.strip():
+        if not name.strip() or re.fullmatch(r"(?i)\s*(tba|tbd|tbc|special guests?|guests?)\s*", name):
             continue
         role = "headliner" if name.strip().lower() in title.lower() else "band"
         perfs.append({"name": name.strip(), "role": role, "instrument": inst.strip() or None,
@@ -103,7 +109,8 @@ def parse_event(html: str, url: str, fetched_at: str | None = None) -> list[dict
             "source_event_id": f"{eid}" + (f"#set{i + 1}" if len(slots) > 1 else ""),
             "performers": perfs, "billing_rule": False,
             "performers_text": "; ".join(f"{p['name']} / {p.get('instrument') or ''}".rstrip(" /") for p in perfs) or None,
-            "price_text": subtitle if ("$" in subtitle and "musician" not in subtitle.lower()) else None,
+            "price_text": price_txt,
+            "free": True if price_txt == "No cover" else None,
             "status_text": "sold out" if re.search(r"sold\s*out", tk_text, re.I) else None,
             "room": room, "source_url": url, "fetched_at": fetched_at, "date_raw": None,
             "extras": {k: v for k, v in {"subtitle": subtitle or None, "doors_line": doors_line or None,
