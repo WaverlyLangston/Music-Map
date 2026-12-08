@@ -54,6 +54,7 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
         O = latest_run(pd.read_parquet(fn))
         O = O[O.in_window == True]  # noqa: E712
         kept = 0
+        O = O.astype(object).where(O.notna(), None)        # NaN -> None, so no 'nan' strings reach the event tables
         for o in O.itertuples(index=False):
             v = D.loc[o.venue_id] if o.venue_id in D.index else None
             start = f"{o.date}T{o.start_local}:00" if isinstance(o.start_local, str) else None
@@ -62,7 +63,7 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
             ev = {"source_event_id": o.obs_id, "source_url": o.event_url or o.source_url, "fetch_method": f"venue_site:{o.adapter}",
                   "title": o.title, "date": o.date, "start": start,
                   "doors": f"{o.date}T{o.doors_local}:00" if isinstance(o.doors_local, str) else None,
-                  "end": None, "status": o.status_raw or (o.status if o.status != "scheduled" else None),
+                  "end": None, "status": o.status_raw or (o.status if o.status not in (None, "scheduled") else None),
                   "description": o.description_excerpt, "age": o.age_restriction or o.age_raw,
                   "ticket_url": o.ticket_url, "ticket_platform": o.ticket_platform,
                   "price_min": o.price_min, "price_max": o.price_max, "currency": o.currency,
