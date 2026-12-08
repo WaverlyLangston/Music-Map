@@ -1,0 +1,48 @@
+{
+ "run_id": "48006281761",
+ "venue_id": "v_f58690b5041b",
+ "offline": false,
+ "finished_at": "2026-12-08T07:07:01.233188+00:00",
+ "observations": 64,
+ "in_window": 64,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 64,
+   "obs": 64,
+   "in_window": 64,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.594,
+  "performers": 0.75,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventon",
+  "wordpress"
+ ],
+ "requests": 65,
+ "bytes": 7866782,
+ "seconds": 631.8,
+ "cache_hits": 14,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 77,
+  "500": 2
+ },
+ "errors": [
+  "500 https://ticketing.jazz.org/20667/20676",
+  "500 https://ticketing.jazz.org/21986/21988"
+ ],
+ "health_flags": [
+  "http_non200 2"
+ ]
+}
