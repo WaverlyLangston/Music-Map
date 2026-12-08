@@ -67,7 +67,7 @@ def parse_lineup(html: str) -> list[dict]:
             if out:
                 break
             continue
-        m = re.match(r"^(.+?)\s*[-–—]\s+(.+)$", x)
+        m = re.match(r"^(.+?)\s*[-–—]\s+(.+)$", x) or re.match(r"^(.+?)\s+[-–—](?=[A-Za-z])(.+)$", x)
         if not m or len(m.group(1).split()) > 5:
             break
         out.append({"name": m.group(1).strip(), "instrument": m.group(2).strip(), "role": "unknown"})
