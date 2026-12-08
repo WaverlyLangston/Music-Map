@@ -52,3 +52,10 @@ def test_tw_wp_sets():
     assert [p["name"] for p in json.loads(o[0]["performers"])] == ["Emmet Cohen", "Ron Carter"]
     assert o[1]["ticket_url"].startswith("https://www.ticketweb.com/") and o[0]["age_restriction"] == "10+"
     assert o[0]["age_raw"] == "Ages 10+"
+
+
+def test_all_configs_load():
+    import yaml
+    for f in (Path(__file__).parents[1] / "config/venuesites").glob("v_*.yaml"):
+        c = yaml.safe_load(f.read_text())
+        assert c["venue_id"] == f.stem and c.get("sources") is not None or c.get("status") == "failed", f.name
