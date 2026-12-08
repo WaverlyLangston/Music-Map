@@ -80,7 +80,7 @@ def test_django_sets_and_lineup():
     assert [c["title"] for c in cards] == ["The New York Flamenco All-Stars", "Freddy DeBoe Band"]
     assert cards[0]["times"] == ["20:45", "22:15", "23:30"]
     lu = D.parse_lineup((FX / "django_event.html").read_text())
-    assert [(p["name"], p["instrument"]) for p in lu] == [("Brandon Goldberg", "piano"), ("David Wong", "bass"),
+    assert [(p["name"], p["instrument"]) for p in lu] == [("Brandon Goldberg", "piano"), ("David Wong", "Bass"),
                                                           ("Aaron Kimmel", "drums")]
     o = _b(D.items_for(cards, {cards[1]["event_url"]: lu}, "u", None), "v_de0cae92a0f8")
     assert len(o) == 5
@@ -107,7 +107,8 @@ def test_jalc_rooms_and_lineup():
     perfs, title, _ = J.parse_lineup((FX / "jalc_ticketing.html").read_text())
     assert [(p["name"], p["instrument"]) for p in perfs] == [
         ("Ulysses Owens, Jr.", "music director drums"), ("Nathaniel Williford", "trumpet"),
-        ("Michael Dease", "trombone"), ("Jason Hainsworth", "reeds")]
+        ("Michael Dease", "trombone"), ("Jason Hainsworth", "reeds"),
+        ("Ted Nash", "music director, alto saxophone")]
     rooms = {"Dizzy's": "v_1998562feca1", "Main Stage Performances": "v_f58690b5041b"}
     o = _b(J.items_for(cells, {"21922": (perfs, title, None)}, "u", None), "v_f58690b5041b", rooms)
     assert [(x["venue_id"], x["date"], x["start_local"], x["end_local"]) for x in o] == [

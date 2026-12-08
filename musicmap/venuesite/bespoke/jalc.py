@@ -72,12 +72,13 @@ def parse_lineup(html: str) -> tuple[list[dict], str | None, str | None]:
                 line = re.sub(r"[\s\xa0]+", " ", line).strip(" ,")
                 if not line:
                     continue
-                name, _, inst = line.rpartition(",")
-                if not name:                      # a bare name
-                    name, inst = line, ""
-                name, inst = name.strip(), inst.strip()
-                if re.fullmatch(r"(jr|sr|ii|iii|iv)\.?", inst, re.I):      # "Name, Jr." with no instrument
-                    name, inst = f"{name}, {inst}", ""
+                parts = [x.strip() for x in line.split(",")]
+                name, rest = parts[0], parts[1:]
+                if rest and re.fullmatch(r"(jr|sr|ii|iii|iv)\.?", rest[0], re.I):   # "Ulysses Owens, Jr., drums"
+                    name, rest = f"{name}, {rest[0]}", rest[1:]
+                inst = ", ".join(rest)
+                if re.fullmatch(r"(tbd|tba|tbc)\.?", name, re.I):
+                    continue
                 if len(name.split()) > 6:
                     break
                 perfs.append({"name": name, "instrument": inst or None, "role": "unknown"})
