@@ -1,0 +1,12 @@
+# Barbès: Wix site; the EVENTS page embeds a Viewcy iframe (viewcyembed.com/barbes/...) fed by the Viewcy API
+venue_id: v_df6f501425d8
+name: Barbès
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: viewcy
+    tier: 2
+    url_role: venue_calendar
+    org: barbes
+note: Viewcy API (upcoming only, one request). Price only from the description line ("$20 suggested"); ticket prices incl. fees in extras. No lineup field -> performers empty.

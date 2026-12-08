@@ -1,0 +1,71 @@
+"""VenuePilot widget — tier 2 platform adapter.
+
+The venue page carries `window.venuepilotSettings = {general: {accountIds: [..], server: 'https://www.venuepilot.co/'}}`
+and the widget (widget.staging.venuepilot.com/.../vp-widget.umd.js) queries the public GraphQL endpoint
+`<server>graphql` with `paginatedEvents(arguments: {accountIds, startDate, endDate, page})` (100 per page).
+robots.txt of venuepilot.co: two `User-agent: *` groups (`Allow: /` and `Disallow: /`); merged per RFC 9309 the
+allow wins (equal length), which is also how Python's robotparser reads it.
+Shown by the widget: date, time (settings.displayTime: start or door), name, support line, promoter, age, Tickets.
+No price in the widget. Performers only from the structured `announceArtists` list (never from the name).
+config: account_ids: [..]; display_time: start|door; event_url: 'https://site/#/events/{id}' (optional)
+"""
+from __future__ import annotations
+
+from ..settings import WINDOW_END, WINDOW_START
+from ._util import post_json
+
+VERSION = 1
+SERVER = "https://www.venuepilot.co/graphql"
+QUERY = """query ($accountIds:[Int!]!,$startDate:String!,$endDate:String,$search:String,$searchScope:String,$limit:Int,$page:Int){
+ paginatedEvents(arguments:{accountIds:$accountIds,startDate:$startDate,endDate:$endDate,search:$search,searchScope:$searchScope,limit:$limit,page:$page}){
+  collection{ id name date doorTime startTime endTime minimumAge promoter support description status websiteUrl
+   announceArtists{ name website instagram spotify bandcamp facebook youtube }
+   venue{ name } footerContent ticketsUrl }
+  metadata{ currentPage totalPages totalCount } } }"""
+LINK_KEYS = ("website", "instagram", "spotify", "bandcamp", "facebook", "youtube")
+
+
+def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | None = None) -> list[dict]:
+    out = []
+    disp = cfg.get("display_time", "start")
+    for e in coll:
+        d = e.get("date")
+        st, dr = (e.get("startTime") or "")[:5], (e.get("doorTime") or "")[:5]
+        shown = st if disp == "start" else (dr or st)
+        age = e.get("minimumAge")
+        status = e.get("status") or ""
+        out.append({
+            "title": (e.get("name") or "").strip(), "start": f"{d}T{shown}:00" if d and shown else None, "date": d,
+            "doors": f"{d}T{dr}:00" if d and dr and disp == "start" else None,
+            "time_text": shown or None, "end": None, "source_event_id": e.get("id"),
+            "event_url": cfg["event_url"].format(id=e["id"]) if cfg.get("event_url") else None,
+            "ticket_url": e.get("ticketsUrl") or None, "ticket_platform": "venuepilot" if e.get("ticketsUrl") else None,
+            "performers": [{"name": a.get("name"), "links": {k: a.get(k) for k in LINK_KEYS if a.get(k)}}
+                           for a in e.get("announceArtists") or [] if a.get("name")],
+            "performers_text": (e.get("support") or "").strip() or None,
+            "age_text": ("all ages" if age == 0 else f"{age}+" if age else None),
+            "status_text": status if status and status.lower() not in ("tickets", "free", "rsvp") else None,
+            "description": e.get("description"), "room": None,
+            "source_url": source_url, "fetched_at": fetched_at,
+            "extras": {k: v for k, v in {"promoter": e.get("promoter"), "support": e.get("support") or None,
+                                         "end_time": (e.get("endTime") or "")[:5] or None,
+                                         "vp_status": status or None}.items() if v}})
+    return out
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    items, page = [], 1
+    while page <= 20:
+        payload = {"query": QUERY, "variables": {"accountIds": cfg["account_ids"], "startDate": WINDOW_START.isoformat(),
+                                                 "endDate": WINDOW_END.isoformat(), "search": "", "searchScope": "",
+                                                 "page": page}}
+        j, p = post_json(ctx, cfg.get("server", SERVER), payload)
+        pe = ((j or {}).get("data") or {}).get("paginatedEvents")
+        if not pe:
+            ctx.stats["errors"].append(f"venuepilot: no data page {page}: {(p.body or '')[:120]}")
+            break
+        items += items_from(pe.get("collection") or [], cfg, cfg.get("page_url") or p.url, p.fetched_at)
+        if page >= int((pe.get("metadata") or {}).get("totalPages") or 1):
+            break
+        page += 1
+    return items

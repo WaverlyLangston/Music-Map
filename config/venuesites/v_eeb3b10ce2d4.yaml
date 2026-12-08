@@ -1,0 +1,14 @@
+# Zinc Bar: WordPress + The Events Calendar (all-day entries; showtimes and cover in the description head)
+venue_id: v_eeb3b10ce2d4
+name: Zinc Bar
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: bespoke
+    bespoke: zincbar
+    adapter_version: 1
+    tier: 4
+    url_role: venue_calendar
+    base: https://www.zincbar.com
+note: discovery used zincbar.com (robots fetch failed -> blocked); www.zincbar.com robots allows all. One observation per listed showtime.

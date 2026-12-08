@@ -1,0 +1,15 @@
+# The Bitter End: WordPress home page with the VenuePilot widget (account 188, displayTime start)
+venue_id: v_2eb63c71f7e1
+name: The Bitter End
+config_version: 1
+status: building
+min_interval: 10
+sources:
+  - adapter: venuepilot
+    tier: 2
+    url_role: venue_calendar
+    account_ids: [188]
+    display_time: start
+    page_url: https://bitterend.com/
+    event_url: "https://bitterend.com/#/events/{id}"
+note: bitterend.com robots Crawl-delay 10 (only the GraphQL host is fetched). Performers only from announceArtists; the free-text support line is kept in performers_raw. No price in the widget.

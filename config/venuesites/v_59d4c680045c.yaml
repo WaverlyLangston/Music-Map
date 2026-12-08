@@ -1,0 +1,12 @@
+# Close Up: Wix site; /calendar embeds an HtmlComponent iframe -> viewcy.com/calendar/o/closeup (Viewcy API)
+venue_id: v_59d4c680045c
+name: Close Up
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: viewcy
+    tier: 2
+    url_role: venue_calendar
+    org: closeup
+note: The VenuePilot embed (account 2765) belongs to a deleted page and has no events after 2025-06; the live calendar is Viewcy. Sets = separate Viewcy events. No price shown before checkout (API price incl. fees in extras); performers only in titles -> empty.

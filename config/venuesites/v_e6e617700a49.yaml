@@ -1,0 +1,15 @@
+# Cafe Wha?: Wix site; /calendar is an "Events Calendar" (Inffuse) Wix app iframe that needs the visitor's Wix
+# instance token; the site links its Eventbrite organizer page, which lists every show (house-band sets included).
+venue_id: v_e6e617700a49
+name: Cafe Wha?
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: eventbrite_org
+    tier: 2
+    url_role: third_party_listing
+    organizer_id: "35169766023"
+    organizer_url: https://www.eventbrite.com/o/cafe-wha-35169766023
+    venue_match: "wha"
+note: Eventbrite organizer API (linked from cafewha.com). The venue calendar widget itself could not be read (Wix TPA iframe), so coverage vs the venue page is unverified. Price = Eventbrite minimum ("From $X"). No lineup field.
