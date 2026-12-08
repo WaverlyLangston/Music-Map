@@ -2,7 +2,7 @@
 venue_id: v_eeb3b10ce2d4
 name: Zinc Bar
 config_version: 1
-status: building
+status: failed
 min_interval: 2
 sources:
   - adapter: bespoke
@@ -11,4 +11,4 @@ sources:
     tier: 4
     url_role: venue_calendar
     base: https://www.zincbar.com
-note: discovery used zincbar.com (robots fetch failed -> blocked); www.zincbar.com robots allows all. One observation per listed showtime.
+note: "failed: HTTP 403 for our bot from Actions on www.zincbar.com (SiteGround bot protection; run 47959437550) - discovery on zincbar.com also failed. The site itself (tribe REST API, showtimes in description head) works in a browser; parser kept with a fixture test in case access opens up. Earlier: discovery used zincbar.com (robots fetch failed -> blocked); www.zincbar.com robots allows all. One observation per listed showtime."

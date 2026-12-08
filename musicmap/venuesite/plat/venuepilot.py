@@ -43,7 +43,7 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
             "performers": [{"name": a.get("name"), "links": {k: a.get(k) for k in LINK_KEYS if a.get(k)}}
                            for a in e.get("announceArtists") or [] if a.get("name")],
             "performers_text": (e.get("support") or "").strip() or None,
-            "age_text": ("all ages" if age == 0 else f"{age}+" if age else None),
+            "age_text": (f"{age}+" if age else "all ages"),   # the widget prints "All ages" for 0 and for unset
             "status_text": status if status and status.lower() not in ("tickets", "free", "rsvp") else None,
             "description": e.get("description"), "room": None,
             "source_url": source_url, "fetched_at": fetched_at,

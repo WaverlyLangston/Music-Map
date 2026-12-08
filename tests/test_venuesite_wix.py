@@ -35,7 +35,7 @@ def test_venuepilot_bitterend():
     o = _b(items_from(j["data"]["paginatedEvents"]["collection"], cfg, "https://bitterend.com/"), "v_2eb63c71f7e1")
     assert [(x["date"], x["start_local"], x["doors_local"]) for x in o] == [("2026-12-01", "19:30", "18:30"),
                                                                              ("2026-12-08", "19:00", "18:30")]
-    assert o[0]["performers"] is None and o[0]["price_min"] is None and o[0]["age_restriction"] is None
+    assert o[0]["performers"] is None and o[0]["price_min"] is None and o[0]["age_restriction"] == "allages"
     assert o[0]["ticket_url"].startswith("https://tickets.venuepilot.com/e/") and o[0]["event_url"].endswith("/192367")
     p = json.loads(o[1]["performers"])
     assert [x["name"] for x in p] == ["Route One", "Seth David Branitz"]

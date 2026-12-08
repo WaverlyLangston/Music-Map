@@ -10,6 +10,10 @@ Fingerprints: `musicmap/venuesite/platforms.py` (`HOST_PLATFORM` for URLs, `HTML
 | The Events Calendar (WordPress) | `tribe-events`, `/wp-json/tribe/events/v1/` | `tribe` (tier 2) | REST API with start/end dates | |
 | Squarespace events | `eventlist-event`, `static1.squarespace.com` | `squarespace` (tier 2) | collection JSON `?format=json` | |
 | iCal | `BEGIN:VCALENDAR` | `ical` (tier 2) | .ics feed | |
+| Viewcy | iframe viewcyembed.com/<org> or viewcy.com/calendar/o/<org> | `viewcy` (tier 2) | `www.viewcy.com/api/o/<org>/courses` (upcoming, one request); one obs per course event (set) | Barbès, Close Up |
+| VenuePilot widget | `venuepilotSettings` accountIds, vp-widget.umd.js | `venuepilot` (tier 2) | POST `www.venuepilot.co/graphql` paginatedEvents (window dates) | The Bitter End |
+| Eventbrite organizer | eventbrite.com/o/<slug>-<id> | `eventbrite_org` (tier 2) | `/api/organizer-profile/organizers/<id>/events/?page=&pageSize=50` | Cafe Wha? (third-party) |
+| Inffuse Events Calendar (Wix app) | TPA iframe plugin.eventscalendar.co | none | needs Wix instance token; API robots-disallowed | Groove, Cafe Wha?, Sour Mouse (failed) |
 | SmallsLIVE | smallslive.com | `bespoke: smallslive` (tier 4) | events sitemap (newest show date first) + event pages; `/search/` is robots-disallowed | Smalls, Mezzrow, Jazzcultural |
 
 Discovery (2026-12-07, top 40, from Actions): TicketWeb WP plugin on Birdland, Jazzcultural, Mercury Lounge
