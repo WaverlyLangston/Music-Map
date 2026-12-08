@@ -1,0 +1,16 @@
+# The Jazz Gallery (Squarespace events collection /calendar; per-set OvationTix buttons on event pages)
+venue_id: v_f6c17b25d381
+name: The Jazz Gallery
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: squarespace_events
+    tier: 2
+    url_role: venue_calendar
+    list_urls: [https://jazzgallery.org/calendar]
+    detail: true
+    sets_from: [excerpt, body]
+    lineup_from: [excerpt, body]
+    price_from: [excerpt, body]
+note: "robots.txt (Squarespace default) disallows ?format=json/ical and /api/, so the list HTML and event pages are read. Multi-night runs expand to one row per night and set (Sets at 7pm + 9pm); per-set ticket buttons (7pm WED) are matched by time and weekday; livestream and sponsorship links are ignored. No price on the site (OvationTix only)."

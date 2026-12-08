@@ -1,0 +1,13 @@
+# Cellar Dog: /new-music is a JS calendar block (API disallowed); its collection /calendar-link is server-rendered
+venue_id: v_770d41a132fd
+name: Cellar Dog
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: squarespace_events
+    tier: 2
+    url_role: venue_calendar
+    list_urls: [https://www.cellardog.net/calendar-link]
+    price_from: [excerpt]
+note: "List page only (titles, dates, times); event pages carry nothing more. No price, lineup or ticket links on the site. Brazilian Grooves Dec 30 is entered as 7:00 AM on the site and kept as shown."

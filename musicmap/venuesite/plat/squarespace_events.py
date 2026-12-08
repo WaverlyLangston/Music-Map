@@ -1,0 +1,475 @@
+"""Squarespace events (tier 2): server-rendered event lists and event pages, no JSON.
+
+Squarespace's default robots.txt disallows `?format=json`, `?format=ical`, `?view=`, `?month=` and `/api/` for every
+user agent, so the collection JSON and the calendar-block API are off limits. What is allowed and server-rendered:
+  * the events collection page (`article.eventlist-event`: upcoming, then the latest past events): title, link,
+    `time.event-date` (1 or 2 for multi-day), 12-hour start/end times, excerpt or description HTML;
+  * summary blocks on other pages (`.summary-item-record-type-event`): title, link, date — no times (needs detail);
+  * each event page (`.eventitem-meta`, `.eventitem-column-content`): the same times plus the full body (lineup,
+    per-set ticket buttons, price lines).
+
+Config (source options):
+  list_urls: [collection page urls]          # article.eventlist-event lists (upcoming + past)
+  summary_urls: [page urls]                  # pages with event summary blocks (detail pages always fetched)
+  detail: false|true                         # fetch each in-window event page for body/tickets/lineup
+  sets_from: [title, excerpt, body]          # where "8 & 9:30" / "Sets at 7pm + 9pm" / "TWO SETS: 9PM & 10:15PM"
+  lineup_from: [excerpt, body]               # structured lineups only ("Name -instrument", "FEATURING: a, b (Bass)")
+  price_from: [excerpt, body]                # first price-like line ($, cover, donation, free)
+  price_default: "No cover"                  # page-wide price statement, used when an event states none
+  max_pages: 1                               # follow the list's "older" pagination this many extra times
+Items: one per night (multi-day events expand) and per set when the page lists two or more set times.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date, datetime, timedelta
+from urllib.parse import urljoin, urlsplit
+
+from bs4 import BeautifulSoup, NavigableString
+
+from ..extract import times_in
+from ..settings import WINDOW_END, WINDOW_START
+
+VERSION = 1
+
+TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
+                "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
+                "axs.com": "axs", "opendate": "opendate", "showclix": "showclix", "ticketleap": "ticketleap",
+                "universe.com": "universe", "prekindle": "prekindle", "tickettailor": "tickettailor",
+                "humanitix": "humanitix", "simpletix": "simpletix", "brownpapertickets": "brownpapertickets",
+                "venuepilot": "venuepilot", "squadup": "squadup", "freshtix": "freshtix"}
+NOT_TICKET_RX = re.compile(r"livestream|stream|sponsor|donat|gift|member|merch|subscri", re.I)
+INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|sax(?:ophones?)?|saxes|alto|tenor|"
+         r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
+         r"zither|kanun|qanun|uke|ukulele|harp|accordion|tuba|congas?|synths?|electronics|banjo|mandolin|harmonica|"
+         r"compositions?|composer|bandoneon|horn|cornet|steel pan|tabla|sitar|cuatro|tres|timbales|bongos|"
+         r"turntables|reeds|winds|strings|cajon|melodica|euphonium|bassoon|oboe|fiddle|lap steel|pedal steel|gt|"
+         r"flugelhorn|rhodes|wurlitzer|moog|sampler|mc|dj|spoken word|poetry|tap|dance|conductor|director")
+INSTR_RX = re.compile(rf"\b(?:{INSTR})\b", re.I)
+GROUP_HEADER_RX = re.compile(rf"^(?:featuring|feat\.?|with|w/|vocalists?|singers?|composers?|special guests?|"
+                             rf"rhythm section|line-?up|personnel|band|horns|(?:{INSTR})s?)$", re.I)
+PLACEHOLDER_RX = re.compile(r"^(?:tba|tbd|tbc|special guests?|guests?|and friends|friends|more|others)$", re.I)
+NAME_TOKEN = r"[“\"]?[A-ZÀ-ÖØ-Þ][\w'’.\-À-ÿ]*[”\"]?"
+NAME_RX = re.compile(rf"^(?:{NAME_TOKEN}|de|da|del|della|di|van|von|der|la|le|du|dos|das|y|e|bin|ibn|al|el|"
+                     rf"[A-Z]\.)(?:\s+(?:{NAME_TOKEN}|de|da|del|della|di|van|von|der|la|le|du|dos|das|y|bin|al|el|"
+                     rf"[A-Z]\.|Jr\.?|Sr\.?|III|II|IV)){{0,4}}$")
+LINEUP_RX = re.compile(r"^(?P<name>.{2,48}?)\s*(?:\s[~–—-]\s*|[~–—]\s*|-\s+|\s+-(?=[a-z]))(?P<inst>[A-Za-z].{0,60})$")
+PAREN_RX = re.compile(r"^(?P<name>.{2,48}?)\s*\((?P<inst>[^)]{1,40})\)\s*(?:for\s+.+)?$")
+PRICE_LINE_RX = re.compile(r"\$\s?\d|\bno cover\b|\bcover\b|\bsuggested donation\b|\bfree\b|\bno music charge\b|"
+                           r"\bno charge\b|\badmission\b", re.I)
+PRICE_SKIP_RX = re.compile(r"sponsor|member|gift card|posted in|donations?\s*(?:page|link)|merch|parking", re.I)
+WEEKDAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+WD_RX = re.compile(r"\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?", re.I)
+# "8 & 9:30", "7pm + 9pm", "9PM & 10:15PM", "7:30, 9:30" (two or more times joined by &, +, and, ',')
+T = r"\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?"
+SETS_RX = re.compile(rf"(?<![\d:$])({T}(?:\s*(?:&|\+|and|,)\s*{T})+)(?![\d:])", re.I)
+
+
+def _txt(el) -> str:
+    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip() if el else ""
+
+
+def html_lines(el) -> list[str]:
+    """Text of an HTML fragment, one line per <p>/<br>/block (Squarespace rich text)."""
+    if el is None:
+        return []
+    if isinstance(el, str):
+        el = BeautifulSoup(el, "lxml")
+    el = BeautifulSoup(str(el), "lxml")
+    for x in el.select("style, script, noscript"):
+        x.decompose()
+    for br in el.find_all("br"):
+        br.replace_with(NavigableString("\n"))
+    for b in el.find_all(["p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "figcaption"]):
+        b.insert_after(NavigableString("\n"))
+    out = []
+    for ln in el.get_text("").split("\n"):
+        ln = re.sub(r"[ \t ‍​]+", " ", ln).strip()
+        if ln:
+            out.append(ln)
+    return out
+
+
+# ------------------------------------------------------------------ parsing ---------
+def _meta(scope) -> dict:
+    """Dates and 12-hour times from an eventlist/eventitem meta block."""
+    dates = [t.get("datetime") for t in scope.select("time.event-date") if t.get("datetime")]
+    times = []
+    for t in scope.select("time"):
+        cls = " ".join(t.get("class") or [])
+        if ("12hr" in cls or "localized" in cls) and re.search(r"[ap]\.?m", _txt(t), re.I):
+            # older templates put the range in one element: '9:00pm – 11:30pm'
+            times += re.findall(r"\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?", _txt(t), re.I) or [_txt(t)]
+    return {"dates": dates, "times": times}
+
+
+def _ld_event(soup) -> dict | None:
+    import json
+    for s in soup.select('script[type="application/ld+json"]'):
+        try:
+            j = json.loads(s.string or "")
+        except (json.JSONDecodeError, TypeError):
+            continue
+        for n in (j if isinstance(j, list) else [j]):
+            if isinstance(n, dict) and n.get("@type") == "Event" and n.get("startDate"):
+                return n
+    return None
+
+
+def parse_list(html: str, page_url: str) -> list[dict]:
+    """Collection page -> base events (one per article)."""
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for a in soup.select("article.eventlist-event"):
+        link = a.select_one("a.eventlist-title-link[href]") or a.select_one("a[href]")
+        cls = " ".join(a.get("class") or [])
+        m = _meta(a.select_one(".eventlist-meta") or a)
+        ex = a.select_one(".eventlist-excerpt") or a.select_one(".eventlist-description")
+        out.append({"title": _txt(a.select_one(".eventlist-title")), "url": urljoin(page_url, link["href"]) if link else None,
+                    "dates": m["dates"], "times": m["times"], "multiday": "multiday" in cls or len(set(m["dates"])) > 1,
+                    "excerpt_html": str(ex) if ex else "", "past": "eventlist-event--past" in cls,
+                    "categories": [_txt(c) for c in a.select(".eventlist-cats a")] or None,
+                    "status_text": _txt(a.select_one(".eventlist-datetag-status")) or None,
+                    "source_url": page_url})
+    return out
+
+
+def parse_summary(html: str, page_url: str) -> list[dict]:
+    """Summary blocks -> event links with date (deduplicated by url)."""
+    soup = BeautifulSoup(html, "lxml")
+    out, seen = [], set()
+    for s in soup.select(".summary-item-record-type-event"):
+        link = s.select_one("a.summary-title-link[href]") or s.select_one("a[href]")
+        if not link:
+            continue
+        u = urljoin(page_url, link["href"])
+        d = _txt(s.select_one("time.summary-metadata-item--date"))
+        key = (u, d)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"title": _txt(s.select_one(".summary-title")), "url": u, "date_text": d, "source_url": page_url})
+    return out
+
+
+def parse_event_page(html: str, page_url: str) -> dict:
+    soup = BeautifulSoup(html, "lxml")
+    item = soup.select_one("article.eventitem") or soup.select_one(".eventitem") or soup
+    m = _meta(item.select_one(".eventitem-meta") or item)
+    body = item.select_one(".eventitem-column-content")
+    cls = " ".join((item.get("class") or []) if hasattr(item, "get") else [])
+    if not m["dates"]:          # older templates: no datetime attributes; the page's Event JSON-LD has them
+        from ..extract import parse_start
+        ld = _ld_event(soup)
+        if ld:
+            d0, t0 = parse_start(ld.get("startDate"))
+            d1, t1 = parse_start(ld.get("endDate")) if ld.get("endDate") else (None, None)
+            if d0:
+                m["dates"] = [d0.isoformat()] + ([d1.isoformat()] if d1 and d1 != d0 else [])
+                if not m["times"] and t0:
+                    m["times"] = [t0] + ([t1] if t1 else [])
+    return {"title": _txt(item.select_one(".eventitem-title")), "dates": m["dates"], "times": m["times"],
+            "multiday": "multiday" in cls or len(set(m["dates"])) > 1, "body_html": str(body) if body else "",
+            "url": page_url}
+
+
+# ------------------------------------------------------------------ fields ----------
+def _norm_set_text(s: str) -> str:
+    """Bare hours get ':00' so the shared time parser reads them ('8 & 9:30' -> '8:00 & 9:30')."""
+    return re.sub(r"(?<![\d:])(\d{1,2})(?![\d:])(?!\s*[ap]\.?m)", r"\1:00", s, flags=re.I)
+
+
+def find_sets(texts: list[str], need_word: bool) -> tuple[list[str], str | None]:
+    """-> (['20:00', '21:30'], raw) when a text lists two or more set times."""
+    for t in texts:
+        if not t:
+            continue
+        if need_word and not re.search(r"\bsets?\b", t, re.I):
+            continue
+        for m in SETS_RX.finditer(t):
+            raw = m.group(1)
+            # a range like '6-7:30' or '8-11pm' is one slot, not sets
+            end = m.start(1) + len(raw.rstrip())
+            pre, post = t[max(0, m.start() - 1):m.start()], t[end:end + 1]
+            if pre in ("-", "–") or post in ("-", "–"):
+                continue
+            ts = times_in(_norm_set_text(raw))
+            if len(ts) >= 2 and all(int(x[:2]) >= 12 or int(x[:2]) < 4 for x in ts):
+                return ts, raw.strip()
+    return [], None
+
+
+def price_line(lines: list[str]) -> str | None:
+    for ln in lines:
+        if PRICE_LINE_RX.search(ln) and not PRICE_SKIP_RX.search(ln):
+            ln = re.sub(r"\*{2,}", " ", ln).strip(" *")
+            return ln[:160]
+    return None
+
+
+def _clean_name(n: str) -> str:
+    n = re.sub(r"^(?:&|and)\s+", "", n.strip(" ,;&*"), flags=re.I).strip(" ,;&*:")
+    return re.sub(r"\s+", " ", n)
+
+
+def _is_name(n: str) -> bool:
+    return bool(n) and len(n) <= 40 and not re.search(r"\d", n) and bool(NAME_RX.match(n)) and \
+        not PLACEHOLDER_RX.match(n) and not INSTR_RX.fullmatch(n)
+
+
+def _lineup_entry(part: str):
+    part = part.strip(" ,;")
+    m = LINEUP_RX.match(part)
+    if m and INSTR_RX.search(m.group("inst")):
+        n = _clean_name(m.group("name"))
+        return (n, m.group("inst").strip(" ,;")) if _is_name(n) or PLACEHOLDER_RX.match(n) else None
+    m = PAREN_RX.match(part)
+    if m and (INSTR_RX.search(m.group("inst")) or len(m.group("inst")) <= 4):
+        n = _clean_name(m.group("name"))
+        return (n, m.group("inst").strip()) if _is_name(n) or PLACEHOLDER_RX.match(n) else None
+    return None
+
+
+def parse_lineup(lines: list[str]) -> list[dict]:
+    """Structured lineups only: 'Name -instrument' / 'Name ~ Instrument' lines, '(instrument)' entries, group
+    headers ('SAXOPHONE', 'Vocalists:') followed by name-only lines, and 'Header: a, b, c' lists. Placeholders
+    ('special guest', 'tba') are skipped. Returns [] when nothing is structured."""
+    out, header = [], None
+    for ln in lines:
+        ln = ln.strip().strip("*").strip()
+        if not ln or len(ln) > 400:
+            header = None
+            continue
+        if re.search(r"\b(sets?|tickets?|info|doors?|cover|donation|minimum|reservations?|\$)\b|https?://", ln, re.I) \
+                and not LINEUP_RX.match(ln):
+            header = None
+            continue
+        hm = re.match(r"^([A-Za-z][A-Za-z /&.]{1,30}):\s*(.*)$", ln)
+        if hm:
+            head, rest = hm.group(1).strip(), hm.group(2).strip()
+            if GROUP_HEADER_RX.match(head) or INSTR_RX.search(head):
+                header = head
+                if rest:
+                    for part in re.split(r",\s*|\s+&\s+|\s+and\s+", rest):
+                        e = _lineup_entry(part)
+                        if e:
+                            if not PLACEHOLDER_RX.match(e[0]):
+                                out.append({"name": e[0], "instrument": e[1]})
+                            continue
+                        n = _clean_name(part)
+                        if _is_name(n):
+                            out.append({"name": n, "instrument": None if GROUP_HEADER_RX.match(head) and
+                                        not INSTR_RX.search(head) else head})
+                continue
+        # several 'Name -inst' entries on one line, comma separated
+        parts = re.split(rf",\s*(?={NAME_TOKEN}(?:\s+{NAME_TOKEN}){{0,3}}\s*(?:[~–—]|\s-|-\s|\())", ln)
+        ents = [_lineup_entry(p) for p in parts]
+        if ents and all(ents):
+            out += [{"name": n, "instrument": i} for n, i in ents if not PLACEHOLDER_RX.match(n)]
+            continue
+        # header line on its own (SAXOPHONE, RHYTHM SECTION, Vocalists:)
+        if (ln.isupper() and len(ln.split()) <= 3 and not re.search(r"\d", ln)) and \
+                (GROUP_HEADER_RX.match(ln.rstrip(":")) or INSTR_RX.search(ln)):
+            header = ln.rstrip(":").strip()
+            continue
+        n = _clean_name(ln)
+        if header and _is_name(n):
+            out.append({"name": n, "instrument": None if GROUP_HEADER_RX.match(header) and
+                        not INSTR_RX.search(header) else header})
+            continue
+        header = None
+    seen, res = set(), []
+    for p in out:
+        if p["name"].lower() not in seen:
+            seen.add(p["name"].lower())
+            res.append(p)
+    return res
+
+
+def ticket_links(html: str, page_url: str) -> list[tuple[str, str, str]]:
+    """-> [(label, url, platform)] purchase links (not livestream / sponsorship / donation)."""
+    if not html:
+        return []
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    for a in soup.select("a[href]"):
+        u = urljoin(page_url, a["href"])
+        h = urlsplit(u).netloc.lower()
+        plat = next((v for k, v in TICKET_HOSTS.items() if k in h), None)
+        lab = _txt(a)
+        if not plat or NOT_TICKET_RX.search(lab) or re.search(r"/donations?/|giftcard|/store/", u, re.I):
+            continue
+        if u not in [x[1] for x in out]:
+            out.append((lab, u, plat))
+    return out
+
+
+def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: int):
+    if not links:
+        return None, None
+    cands = []
+    for lab, u, plat in links:
+        lt = times_in(_norm_set_text(lab)) if re.search(r"\d", lab) else []
+        wd = WD_RX.search(lab)
+        wdi = WEEKDAYS.get(wd.group(1).lower()[:3]) if wd else None
+        cands.append((lt, wdi, u, plat))
+    exact = [c for c in cands if hhmm in c[0] and (c[1] is None and n_nights == 1 or c[1] == night.weekday())]
+    if exact:
+        return exact[0][2], exact[0][3]
+    timeless = [c for c in cands if not c[0] and c[1] is None]
+    if len(cands) == 1 and timeless:
+        return timeless[0][2], timeless[0][3]
+    if n_slots == 1 and n_nights == 1 and len(cands) == 1:
+        return cands[0][2], cands[0][3]
+    return None, None
+
+
+def _to_time(s: str) -> str | None:
+    t = times_in(s)
+    return t[0] if t else None
+
+
+# ------------------------------------------------------------------ assemble --------
+def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
+    """A base event (list + optional detail) -> raw items, one per night and set."""
+    if not ev.get("dates"):
+        return []
+    d0 = date.fromisoformat(ev["dates"][0][:10])
+    d1 = date.fromisoformat(ev["dates"][-1][:10]) if ev.get("multiday") else d0
+    last_t = _to_time(ev["times"][-1]) if ev.get("times") else None
+    if (d1 - d0).days > 14 or d1 < d0 or ((d1 - d0).days == 1 and last_t and int(last_t[:2]) < 6):
+        d1 = d0          # ends after midnight: one night, not a run
+    nights = [d0 + timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    ex_lines = html_lines(ev.get("excerpt_html"))
+    body_lines = html_lines(ev.get("body_html"))
+    src = {"title": [ev.get("title") or ""], "excerpt": ex_lines, "body": body_lines}
+    sets, sets_raw = [], None
+    for f in cfg.get("sets_from") or []:
+        sets, sets_raw = find_sets(src.get(f, []), need_word=(f != "title"))
+        if sets:
+            break
+    start = _to_time(ev["times"][0]) if ev.get("times") else None
+    end = _to_time(ev["times"][-1]) if len(ev.get("times") or []) > 1 else None
+    perfs = []
+    for f in cfg.get("lineup_from") or []:
+        perfs = parse_lineup(src.get(f, []))
+        if perfs:
+            break
+    title_l = (ev.get("title") or "").lower()
+    for p in perfs:
+        p["role"] = "headliner" if p["name"].lower() in title_l else "band"
+    if perfs and not any(p["role"] == "headliner" for p in perfs):
+        perfs = [{**p, "role": "unknown"} for p in perfs]
+    ptxt = None
+    for f in cfg.get("price_from") or []:
+        ptxt = price_line(src.get(f, []))
+        if ptxt:
+            break
+    ptxt = ptxt or cfg.get("price_default")
+    links = ticket_links(ev.get("body_html") or "", ev.get("url") or "") + \
+        ticket_links(ev.get("excerpt_html") or "", ev.get("url") or "")
+    slots = sets or [start]
+    eid = urlsplit(ev.get("url") or "").path.rstrip("/").rsplit("/", 1)[-1] or None
+    items = []
+    for night in nights:
+        for i, t in enumerate(slots):
+            tk, plat = match_ticket(links, night, t, len(nights), len(slots))
+            cal = (night + timedelta(days=1)) if t and int(t[:2]) < 6 else night
+            single = len(nights) == 1 and len(slots) == 1
+            sfx = (f"@{night.isoformat()}" if len(nights) > 1 else "") + (f"#set{i + 1}" if len(slots) > 1 else "")
+            items.append({
+                "title": ev.get("title"), "date": night.isoformat(),
+                "start": f"{cal.isoformat()}T{t}:00" if t else None,
+                "end": (f"{d1.isoformat()}T{end}:00" if end and single and int(end[:2]) >= 6 else None),
+                "time_text": sets_raw or (" – ".join(ev.get("times") or []) or None),
+                "date_raw": " – ".join(ev.get("dates") or []) or ev.get("date_text"),
+                "event_url": ev.get("url"), "source_event_id": (eid + sfx) if eid else None,
+                "ticket_url": tk, "ticket_platform": plat,
+                "price_text": ptxt, "performers": [dict(p) for p in perfs], "billing_rule": False,
+                "performers_text": "; ".join(f"{p['name']} / {p['instrument']}" if p.get("instrument") else p["name"]
+                                             for p in perfs) or None,
+                "status_text": ev.get("status_text"), "source_url": ev.get("source_url"),
+                "fetched_at": ev.get("fetched_at") or fetched_at,
+                "description": "\n".join(body_lines or ex_lines) or None,
+                "extras": {k: v for k, v in {"categories": ev.get("categories"), "sets": len(slots) if len(slots) > 1
+                                             else None, "set": i + 1 if len(slots) > 1 else None,
+                                             "nights": len(nights) if len(nights) > 1 else None,
+                                             "listed_times": ev.get("times") or None}.items() if v},
+            })
+    return items
+
+
+def _in_window(dates: list[str]) -> bool:
+    if not dates:
+        return True
+    d0 = date.fromisoformat(dates[0][:10])
+    d1 = date.fromisoformat(dates[-1][:10])
+    return d1 >= WINDOW_START - timedelta(days=1) and d0 <= WINDOW_END + timedelta(days=1)
+
+
+def _summary_date(s: str | None) -> date | None:
+    try:
+        return datetime.strptime((s or "").strip(), "%B %d, %Y").date()
+    except ValueError:
+        return None
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    evs = []
+    for url in cfg.get("list_urls") or []:
+        page_url, n = url, 0
+        while page_url and n <= int(cfg.get("max_pages", 0)):
+            p = ctx.get(page_url)
+            if not p.ok:
+                break
+            got = parse_list(p.body, p.url)
+            for g in got:
+                g["fetched_at"] = p.fetched_at
+            evs += got
+            nxt = BeautifulSoup(p.body, "lxml").select_one(".eventlist-pagination a[href*='offset'], "
+                                                           "a.eventlist-pagination-older[href]")
+            page_url = urljoin(p.url, nxt["href"]) if nxt else None
+            n += 1
+            if got and not any(_in_window(g["dates"]) or not g["past"] for g in got):
+                break
+    for url in cfg.get("summary_urls") or []:
+        p = ctx.get(url)
+        if not p.ok:
+            continue
+        for s in parse_summary(p.body, p.url):
+            d = _summary_date(s.get("date_text"))
+            if d and not (WINDOW_START - timedelta(days=1) <= d <= WINDOW_END + timedelta(days=1)):
+                continue
+            evs.append({**s, "dates": [], "times": [], "need_detail": True, "fetched_at": p.fetched_at})
+    # one base event per (url, first date); a list page may repeat items
+    seen, base = set(), []
+    for e in evs:
+        k = (e.get("url"), (e.get("dates") or [e.get("date_text")])[0])
+        if k in seen:
+            continue
+        seen.add(k)
+        base.append(e)
+    items = []
+    for e in base:
+        if e.get("dates") and not _in_window(e["dates"]):
+            continue
+        if (cfg.get("detail") or e.get("need_detail")) and e.get("url"):
+            q = ctx.get(e["url"], max_age_h=12)
+            if q.ok:
+                d = parse_event_page(q.body, q.url)
+                e = {**e, "body_html": d["body_html"], "fetched_at": q.fetched_at,
+                     "title": e.get("title") or d["title"]}
+                if d["dates"]:
+                    e.update(dates=d["dates"], times=d["times"] or e.get("times"),
+                             multiday=d["multiday"] or e.get("multiday"))
+                if e.get("need_detail"):
+                    e["title"] = d["title"] or e.get("title")
+        if not e.get("dates"):
+            sd = _summary_date(e.get("date_text"))
+            if not sd:
+                continue
+            e["dates"] = [sd.isoformat()]
+        if not _in_window(e["dates"]):
+            continue
+        items += expand(e, cfg, e.get("fetched_at"))
+    return items

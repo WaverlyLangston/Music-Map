@@ -1,0 +1,16 @@
+# Bar LunAtico: /calendar is a JS calendar (API disallowed); /music has the event summary blocks (upcoming only)
+venue_id: v_f2e9032588bb
+name: Bar LunAtico
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: squarespace_events
+    tier: 2
+    url_role: venue_calendar
+    summary_urls: [https://www.barlunatico.com/music]
+    detail: true
+    sets_from: [body]
+    lineup_from: [body]
+    price_from: [body]
+note: "Summary blocks list only the next ~15 nights, so past December nights survive only from earlier runs. Event pages (older template) give date/time via Event JSON-LD; TWO SETS 9PM & 10:15PM gives two rows; lineup from 'Name ~ Instrument' lines; price is the suggested-donation line. Event URL paths carry the creation date, not the show date."

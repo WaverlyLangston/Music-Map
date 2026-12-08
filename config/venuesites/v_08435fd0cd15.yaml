@@ -1,0 +1,12 @@
+# Five Spot Jazz: free-form Squarespace page /upcomingshows (text + button blocks, not an events collection)
+venue_id: v_08435fd0cd15
+name: Five Spot Jazz
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: bespoke
+    bespoke: fivespot
+    tier: 4
+    url_role: venue_calendar
+note: "One text block per show (DEC 09 (WED.) [BAND], lineup 'Name - Instrument', 8PM-10PM, Doors Open 5:30PM) followed by a RESV. (Resy reservation, kept in extras, not a ticket), SOLD OUT or ticket button. EVERY MONDAY [JIHEE HEO] expands to the remaining Mondays of the window. Upcoming only; /pastshows is a video archive."

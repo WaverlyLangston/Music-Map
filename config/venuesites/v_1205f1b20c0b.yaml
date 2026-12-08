@@ -1,0 +1,15 @@
+# Bar Bayeux: Squarespace events collection /jazz
+venue_id: v_1205f1b20c0b
+name: Bar Bayeux
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: squarespace_events
+    tier: 2
+    url_role: venue_calendar
+    list_urls: [https://www.barbayeux.com/jazz]
+    sets_from: [title]
+    price_from: [excerpt]
+    price_default: "No cover"
+note: "Set times come from the title (WED 8 & 9:30 = two rows; 8-11pm or 6-7:30 ranges = one row) because the structured times are sometimes wrong (11:00 PM). The page header states 'No cover. No tickets.' for every show (price_default). Performers appear only in titles (X w/ A, B) and are not split out."
