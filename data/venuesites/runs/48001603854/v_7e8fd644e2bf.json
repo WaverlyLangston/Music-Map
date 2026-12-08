@@ -1,0 +1,42 @@
+{
+ "run_id": "48001603854",
+ "venue_id": "v_7e8fd644e2bf",
+ "offline": false,
+ "finished_at": "2026-12-08T06:22:52.437063+00:00",
+ "observations": 20,
+ "in_window": 20,
+ "per_source": [
+  {
+   "adapter": "tw_wp",
+   "items": 20,
+   "obs": 20,
+   "in_window": 20,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 1.0,
+  "price_min": 1.0,
+  "performers": 1.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "wordpress",
+  "wp_tw_ticketing"
+ ],
+ "requests": 2,
+ "bytes": 301656,
+ "seconds": 4.0,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 2
+ },
+ "errors": [],
+ "health_flags": []
+}
