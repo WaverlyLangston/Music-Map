@@ -1,0 +1,41 @@
+{
+ "run_id": "48003076988",
+ "venue_id": "v_e6e617700a49",
+ "offline": false,
+ "finished_at": "2026-12-08T06:34:23.387480+00:00",
+ "observations": 176,
+ "in_window": 42,
+ "per_source": [
+  {
+   "adapter": "eventbrite_org",
+   "items": 176,
+   "obs": 176,
+   "in_window": 42,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 1.0,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget"
+ ],
+ "requests": 31,
+ "bytes": 6222469,
+ "seconds": 65.2,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 31
+ },
+ "errors": [],
+ "health_flags": []
+}
