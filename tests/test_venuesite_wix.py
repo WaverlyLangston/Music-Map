@@ -68,3 +68,15 @@ def test_zincbar_showtimes():
     assert all(x["price_min"] == 35 for x in o) and o[0]["price_door"] == 35
     assert all(x["performers"] is None and x["ticket_url"] is None for x in o)
     assert o[0]["obs_id"] != o[1]["obs_id"]
+
+
+def test_viewcy_inline_lineups():
+    from musicmap.venuesite.plat.viewcy import inline_lineup
+    f = lambda ls: [(x["name"], x["instrument"]) for x in inline_lineup(ls)]
+    assert f(["With Olli Soikkeli - guitar; Eduardo Belo - bass and Brad Brose - guitar."]) == [
+        ("Olli Soikkeli", "guitar"), ("Eduardo Belo", "bass"), ("Brad Brose", "guitar")]
+    assert f(["Aurora Nealand (Misc reeds); Jared Engel (bass), Josh Dunn (guitar),"])[2] == ("Josh Dunn", "guitar")
+    assert f(["Featuring Rodney Chapman / saxophones w/ Logan Clark / bass and Adam Wacks /drums"])[2] == ("Adam Wacks", "drums")
+    assert f(["Nelson Matthew “Mateo” González : barriles", "Juan Gutiérrez : primo"])[0][0] == "Nelson Matthew “Mateo” González"
+    assert f(["The Dirty Desmonds play hot jazz, and Living Language joins."]) == []
+    assert f(["Brooklyn Maqam - Winter Series; The Open Mind - Live"]) == []
