@@ -1,4 +1,4 @@
-# Upcoming events at venues marked closed — venue review (2026-12-07)
+# Upcoming events at venues marked closed — venue review (2026-12-08)
 
 22 confident events match a venue the venue dataset calls closed or possibly closed. They are not on the map. Check each venue; record the outcome in `data/curated/venues.csv` (`set_status`). Events then go through the normal process on the next run.
 
