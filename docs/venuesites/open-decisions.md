@@ -20,3 +20,10 @@
    event pipeline's Eventbrite API also covers. Keep both (the venue-site copy carries the venue id), or drop it if the
    dedupe shows it adds nothing (tracked in `data/venuesites/runs/*` requests/seconds)?
 8. **Vetting sheet labels** — see the Sheet; corrections go to `data/curated/events.csv`.
+
+9. **Acceptance bound** — venues were accepted on point estimates (100% recall and precision on samples of 18–109)
+   with Wilson 95% intervals reported; lower precision bounds are ~0.87–0.90. A strict "lower bound ≥ 97%" needs ~120
+   checked events per venue. Keep the point-estimate rule, or re-check with bigger samples?
+10. **Two conflict groups** (see `integration-report.md`): Smalls jam sessions shown *Free* (subtitle "no cover", no
+   ticket link) where one source says $40; Cafe Wha? New Year's Eve shows the venue's lowest price ($25.95) where
+   sellers show ranges up to $1,116. Confirm, or add a curated row.
