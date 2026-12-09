@@ -26,3 +26,17 @@
 - Builder and checker must be different agents; the checker writes `acceptance.csv` and notes, never code.
 - Usage: each builder/checker agent re-reads the docs and costs ~300–450k tokens; batch by platform, and let the main
   session fix checker findings (cheaper than another builder).
+
+## Re-check rounds — 2026-12-08/09
+- Most second-round failures were one small text pattern each: an Eventbrite charge sentence cut at a JSON quote,
+  "NO COVER CHARGE. ALL MUSICIANS WELCOME" (free for the audience) vs "no cover charge for musicians", a seating time
+  preceded by a label ("NYE 7:00 p.m."), a lineup split across two lines ("Featuring A / sax" then "w/ B / bass …").
+  Test the checker's exact strings in a fixture before rerunning; each re-check costs two Actions runs and an agent.
+- Known gaps left in accepted collectors (do not affect their December sample, fix when touched next):
+  Blue Note `lineup()` reads only the first `<p>` (pages with one line per `<p>` come out empty);
+  The Django NYE 22:00 drops a 7th performer and keeps "(Aladdin, SIX)" in a name; Barbès "Name & Name (inst)," lists
+  (Slavic Soul Party) stay empty; The Bitter End "W/FW/…" support lines stay empty (all-or-nothing rule).
+- JALC Main Stage prices render only in the seat-map JavaScript; Dizzy's prices are server-rendered. Main Stage stays
+  failed until a rendered (Playwright) source is worth its cost.
+- SmallsLIVE recall for Dec 23–31 can't be checked in a browser without the robots-disallowed `/search/` pagination;
+  the collector reaches those dates through the events sitemap.
