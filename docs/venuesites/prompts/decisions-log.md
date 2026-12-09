@@ -28,3 +28,25 @@
 - **Stage 4 plan:** emit accepted venues' observations into `data/events/observations/*/venue_site.parquet`
   (source `venue_site`, sub-source in extras), add `venue_site` to the event display's most-reliable tier (above
   sellers, below curated), venue id as a linking key.
+
+## Update 2026-12-08 (evening)
+- **Acceptance so far** (independent checkers; `data/venuesites/acceptance.csv`): accepted — Birdland, Five Spot,
+  Bar Bayeux, Cellar Dog, Village Vanguard, Mercury Lounge, Berlin, Terra Blues, Jazz Gallery (9). Failed and fixed
+  since, awaiting re-check — SmallsLIVE (Smalls, Mezzrow, Jazzcultural), Barbès, Close Up, Cafe Wha?, The Bitter End,
+  The Django, Blue Note, The Pocket, Jazz at Lincoln Center + Dizzy's Club, Smoke. Failed for good this round —
+  Bar LunAtico (rest of December only via robots-disallowed API), Groove, Sour Mouse, Zinc Bar.
+- **Fix pattern:** the main session fixes what the checker finds (cheaper than another builder agent); a re-check
+  needs two runs made after the fix. Contract v1.1: reservation links (Resy, OpenTable, Tock, SevenRooms) are never
+  ticket links; sidemen get role `band` and stay out of the event pipeline's acts (`extras.band`).
+- **Shared-code fixes worth knowing:** Squarespace `detail: missing_lineup`; livestream times are not sets; Viewcy v3
+  inline lineups; Eventbrite $0 minimum ≠ free (page charge used); VenuePilot "w/" support names; Blue Note
+  "Name – Instrument m/d"; Pocket musician block + doors sentence; JALC per-performance seating price + Sold Out;
+  Smoke "|" tiers, day ranges, per-seating base price; TicketWeb WP plugin `calendar2` popup variant (Berlin).
+- **Stage 4 code is in** (not yet run on the final set): `emit` (accepted collectors only, latest run, in-window);
+  display rules VS1 (start) and VS2 (price) put `venue_site` above sellers, trust 3.0 for titles/names/order;
+  VS3 linking key `vs:<venue_id>` counted as a highly certain platform id; rules register rows VS0–VS3. A dry run
+  with 4 venues: 204 rows → 144 merged into existing events, 57 new.
+- **Vetting sheet:** `python -m musicmap.venuesite.vetting build` → CSV → Claude Sheet (import), label columns ok /
+  wrong_fields / correction; read back with `vetting read`.
+- **Usage:** each builder/checker agent costs ~300–450k tokens; the weekly limit was hit on 12/8. Prefer one checker
+  agent per round, and the main session for fixes and integration.
