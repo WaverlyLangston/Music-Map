@@ -54,5 +54,5 @@
 ## Final state (2026-12-08 evening)
 - 20 venue ids accepted (18 collectors); failed: Bar LunAtico, JALC Main Stage, The Bitter End, Groove, Sour Mouse,
   Zinc Bar. Last fix: SmallsLIVE "No cover" only from the show subtitle on live pages (archived pages drop ticket links).
-- Stage 4 rerun on main `7dd378a` → commit `8736952`: map 1,212 → 1,426 performances, 96 conflicts (start 87-ish,
-  price few), app 1,424 events. Report `docs/venuesites/integration-report.md`; record `claude/venue-site-record.md`.
+- Stage 4 rerun on main `7dd378a` → commit `8736952`: map 1,212 → 1,426 performances, 96 conflicts (start 87,
+  price 9), app 1,424 events. Report `docs/venuesites/integration-report.md`; record `claude/venue-site-record.md`.
