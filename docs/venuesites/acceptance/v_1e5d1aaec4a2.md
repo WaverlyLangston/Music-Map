@@ -1,39 +1,28 @@
-Previous verdicts: 2026-12-08 checker-1 failed all three rooms (no-cover not free; "TBA" kept); 2026-12-09 checker-2: Smalls failed (price 28/30: afternoon jams), Mezzrow accepted, Jazzcultural accepted.
+Previous verdicts: 2026-12-08 checker-1 failed all three rooms (no-cover not free; "TBA" kept); 2026-12-09 checker-2: Smalls failed (price 28/30: afternoon jams), Mezzrow accepted, Jazzcultural accepted; checker-3: Smalls failed (price 27/30: ticketed Fri/Sat 11:55 PM sets stored as free).
 
-# SmallsLIVE collector (v_1e5d1aaec4a2) — Smalls room re-check after fix 0b2f05b, checker-3
+# SmallsLIVE collector (v_1e5d1aaec4a2) — Smalls room re-check, checker-4
 
-Only the Smalls room (v_1e5d1aaec4a2) was judged; Mezzrow (v_d4aa008dacfb) and Jazzcultural (v_6f7aaaaff6e6) stay
-accepted — no Mezzrow/Jazzcultural price changed between 48194122686 and 48200185274. Verdict: **Smalls failed**
-(price 27/30). Config status unchanged.
+Only the Smalls room (v_1e5d1aaec4a2) was judged; Mezzrow (v_d4aa008dacfb) and Jazzcultural (v_6f7aaaaff6e6) were
+already accepted. Verdict: **Smalls accepted** — all three rooms are now accepted, config `status: accepted`.
 
 Nothing under /search/ was fetched: recall used the rendered homepage, field checks used /events/<id>-<slug>/ pages.
 
 ## Stability
-Runs 48198315226 vs 48200185274: 330/330 future slots identical, no field changed. Stable.
+Runs 48203903676 vs 48205716916: 330/330 future slots identical, no field changed. Stable.
 
 ## Recall (homepage "UPCOMING SHOWS", rendered)
-The page renders Dec 8–22 before "Click for more". Smalls slots Dec 9–22 ("A & B" = two slots): 74, same per-day
-counts and titles as the latest run. Captured 74/74.
+Smalls slots shown Dec 8–22 ("A & B" = two slots): 79. The Dec 8 6:00/7:30 PM sets had already started when the run
+fetched (20:44 ET) and are correctly out of window. Remaining 77: captured 77/77, titles identical. Wilson (0.952, 1).
 
-## Field precision (30 random latest-run Smalls rows dated Dec 9+, seed 7; 27 event pages read)
-- date/time 30/30, performers 30/30 ("TBA / Tenor Sax" still dropped for George Burton), ticket 30/30 (each id equals
-  that set's TicketWeb button), name 30/30
-- price **27/30**
+## Field precision (30 random latest-run Smalls rows dated Dec 8+, seed 7; 27 event pages read)
+date/time 30/30, price 30/30, performers 30/30 (names and order), ticket 30/30 (each id equals that set's
+TicketWeb button), name 30/30. Wilson (0.886, 1).
 
-### Fixed
-Afternoon jams "NO COVER CHARGE. ALL MUSICIANS WELCOME TO PLAY." are now "No cover"/free: David Sandman Dec 12 14:00,
-Ryo Sasaki Dec 20 14:00 (all afternoon jams in the run changed). "NO COVER CHARGE FOR MUSICIANS." late jams (Carlos
-Abadie Dec 9/23, Kyle Colina Dec 15/29) correctly stay empty.
+Previously failing rows, now right: Anthony Wonsey Dec 11, Chris Beck Dec 18, Saul Rubin Dec 25 (23:55, ticketed,
+"open jam … following the 12am set … no cover" subtitle) have price empty; the event page shows no price. In the run
+the Dec 12, 19, 26 ticketed 23:55 sets are empty too. Afternoon jam (David Sandman Dec 12) stays "No cover"/free;
+"NO COVER CHARGE FOR MUSICIANS." late jams (Kyle Colina Dec 15/29, Carlos Abadie Dec 9/23, Jason Clotter Dec 8)
+stay empty.
 
-### New defect (regression from the same fix)
-The Friday/Saturday 11:55 PM ticketed sets carry the subtitle "OPEN JAM SESSION FOLLOWING THE 12AM SET. ALL MUSICIANS
-ARE WELCOME TO PLAY. NO COVER CHARGE." and have an "11:55 PM TICKETS" button; the TicketWeb page for Anthony Wonsey
-Dec 11 sells the set at $40 (+$3.70 fees). We now store price_raw "No cover", price 0 (free). Wrong in the sample:
-Anthony Wonsey Dec 11, Chris Beck Dec 18, Saul Rubin Dec 25 (23:55). Same in the run for Dec 12, 19, 26, Jan 1/2
-(Ken Fowser) and past Dec 4/5, Nov 28. Before the fix these were empty (correct, since the event page shows no price).
-Fix: the no-cover there is for the jam *following* the set — ignore "no cover" when the sentence is about a jam
-"following the … set", or when the set has a ticket link.
-
-Not counted: Sunday 23:55 jams without tickets (Andrew Kushnir Dec 13: "NO COVER CHARGE. ALL MUSICIANS WELCOME TO
-PLAY." plus the following-jam line; Jeff McGregor Dec 20: only the following-jam line) are now free too — no ticket
-is sold, so free is defensible, but Jeff McGregor's case rests on the same "following" sentence.
+Not counted: Sunday 23:55 jams without tickets (Andrew Kushnir Dec 13, Jeff McGregor Dec 20, Panas Athanatos Dec 27)
+are free — no ticket sold, defensible. "TBA / Tenor Sax" still dropped for George Burton (correct).
