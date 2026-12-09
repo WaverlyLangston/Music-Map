@@ -35,6 +35,13 @@ event source, +0.25 × music evidence (≤ 8). Gap = weighted share of missing s
 performers 7, ticket 6, name 5, description 4, performer description 3, performer links 2, other 1. Excluded:
 Bethel Woods (not NYC).
 
+## Vetting sheet
+Vetting sheet: https://claude.ai/artifact/3oXQsCC7keKP5nocNPPQYx (10 events per accepted venue: site values, link to
+the source page; label columns `ok` y/n, `wrong_fields` (date, time, price, performers, ticket, name), `correction`).
+Read back: ask Claude to read the Sheet (Claude Docs connector) or download it as CSV, then
+`python -m musicmap.venuesite.vetting read <labels.csv>` (precision per field with Wilson intervals); corrections that
+should win go to `data/curated/events.csv`.
+
 ## Docs
 [playbook.md](playbook.md) (add a venue) · [platforms.md](platforms.md) · [data-contract.md](data-contract.md) ·
 [lessons-learned.md](lessons-learned.md) · [open-decisions.md](open-decisions.md) · [acceptance/](acceptance/) ·
