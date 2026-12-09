@@ -57,9 +57,11 @@ def parse_event(html: str, url: str, fetched_at: str | None = None) -> list[dict
     # price: a stated '$' line, or 'no cover / no music charge' for the audience (not '... for musicians')
     lines = [subtitle, title] + [_txt(e) for e in soup.select(".current-event.event-title.title2")]
     price_txt = next((x for x in lines if x and "$" in x and "musician" not in x.lower()), None)
-    if price_txt is None and any(re.search(r"\bno (?:cover|music) charge\b", x or "", re.I) and
-                                 not re.search(r"\bcharge for musicians\b|\bfor musicians\b", x or "", re.I)
-                                 for x in lines):
+    # 'no cover' only from the show's own subtitle, and only on a live (not archived) page: archived pages drop their
+    # ticket links, so a ticketed set would look free (v3)
+    archived = d < today
+    if price_txt is None and not archived and re.search(r"\bno (?:cover|music) charge\b", subtitle or "", re.I) and \
+            not re.search(r"\bfor musicians\b", subtitle or "", re.I):
         price_txt = "No cover"
     tickets = []
     for a in soup.select(".ticket-set a[href]"):
