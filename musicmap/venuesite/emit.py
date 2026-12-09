@@ -24,11 +24,22 @@ from .settings import CONFIG, DATA, ROOT
 SOURCE = "venue_site"
 
 
+def accepted_venues() -> set[str]:
+    """Venue ids whose latest acceptance row says accepted (a collector may cover rooms that failed)."""
+    fn = DATA / "acceptance.csv"
+    if not fn.exists():
+        return set()
+    A = pd.read_csv(fn, dtype=str)
+    return set(A.venue_id[A.verdict == "accepted"])
+
+
 def accepted_collectors(include_all: bool = False) -> list[str]:
+    ok = accepted_venues()
     out = []
     for f in sorted(CONFIG.glob("v_*.yaml")):
         cfg = yaml.safe_load(f.read_text())
-        if include_all or cfg.get("status") == "accepted":
+        ids = {cfg["venue_id"], *(cfg.get("rooms") or {}).values()}
+        if include_all or cfg.get("status") == "accepted" or ids & ok:
             out.append(cfg["venue_id"])
     return out
 
@@ -53,6 +64,8 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
             continue
         O = latest_run(pd.read_parquet(fn))
         O = O[O.in_window == True]  # noqa: E712
+        if not include_all:
+            O = O[O.venue_id.isin(accepted_venues())]       # VS0: only rooms that passed acceptance
         kept = 0
         O = O.astype(object).where(O.notna(), None)        # NaN -> None, so no 'nan' strings reach the event tables
         for o in O.itertuples(index=False):
