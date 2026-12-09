@@ -110,8 +110,8 @@ def parse_event(html: str, url: str, fetched_at: str | None = None) -> list[dict
             "source_event_id": f"{eid}" + (f"#set{i + 1}" if len(slots) > 1 else ""),
             "performers": perfs, "billing_rule": False,
             "performers_text": "; ".join(f"{p['name']} / {p.get('instrument') or ''}".rstrip(" /") for p in perfs) or None,
-            "price_text": price_txt,
-            "free": True if price_txt == "No cover" else None,
+            "price_text": None if (price_txt == "No cover" and tk) else price_txt,
+            "free": True if (price_txt == "No cover" and not tk) else None,     # a ticketed set is not free
             "status_text": "sold out" if re.search(r"sold\s*out", tk_text, re.I) else None,
             "room": room, "source_url": url, "fetched_at": fetched_at, "date_raw": None,
             "extras": {k: v for k, v in {"subtitle": subtitle or None, "doors_line": doors_line or None,

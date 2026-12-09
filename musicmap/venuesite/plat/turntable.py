@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 3
+VERSION = 4
 
 
 def lineup(desc_html: str | None) -> list[dict]:
@@ -33,6 +33,21 @@ def lineup(desc_html: str | None) -> list[dict]:
             continue
         out.append({"name": m.group(1).strip(), "instrument": m.group(2).strip(), "role": "unknown"})
     return out
+
+
+def _local(v):
+    """Turntable datetimes are UTC ('2027-01-01T00:00:00Z' = 7 pm New York): convert explicitly, so a midnight-UTC
+    start is not mistaken for a date-only value (v4)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        dt = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return parse_start(v)
+    if dt.tzinfo is None:
+        return parse_start(v)
+    dt = dt.astimezone(ZoneInfo("America/New_York"))
+    return dt.date(), dt.strftime("%H:%M")
 
 
 DAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
@@ -83,7 +98,7 @@ def items_from(results: list[dict], base: str, src: str, fetched_at: str | None)
     for r in results:
         show = r.get("show") or {}
         name = show.get("name")
-        d, hhmm = parse_start(r.get("datetime"))
+        d, hhmm = _local(r.get("datetime"))
         if d is None:
             continue
         perfs = lineup(show.get("description"))
@@ -100,7 +115,7 @@ def items_from(results: list[dict], base: str, src: str, fetched_at: str | None)
             price_text, ppp = sp[0], [sp[1]]
         sold = r.get("sold") or r.get("availability_state") in ("sold_out", "soldout")
         items.append({
-            "title": name, "start": r.get("datetime"),
+            "title": name, "start": f"{d.isoformat()}T{hhmm}:00" if hhmm else r.get("datetime"),
             "time_text": r.get("button_text"), "event_url": f"{base}/shows/{r.get('show_id')}/{night.isoformat()}",
             "ticket_url": f"{base}/shows/{r.get('show_id')}/{night.isoformat()}", "ticket_platform": "turntable",
             "source_event_id": r.get("id"), "price_min": min(ppp) if ppp else None,
