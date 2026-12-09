@@ -58,7 +58,8 @@ def parse_event(html: str, url: str, fetched_at: str | None = None) -> list[dict
     lines = [subtitle, title] + [_txt(e) for e in soup.select(".current-event.event-title.title2")]
     price_txt = next((x for x in lines if x and "$" in x and "musician" not in x.lower()), None)
     if price_txt is None and any(re.search(r"\bno (?:cover|music) charge\b", x or "", re.I) and
-                                 "musician" not in (x or "").lower() for x in lines):
+                                 not re.search(r"\bcharge for musicians\b|\bfor musicians\b", x or "", re.I)
+                                 for x in lines):
         price_txt = "No cover"
     tickets = []
     for a in soup.select(".ticket-set a[href]"):

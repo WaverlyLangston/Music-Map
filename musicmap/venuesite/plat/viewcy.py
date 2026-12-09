@@ -47,7 +47,7 @@ def inline_lineup(lines: list[str]) -> list[dict]:
         pieces = [p for p in SPLIT_RX.split(ln or "") if p.strip(" .,;…*")]
         ents = [_entry(p) for p in pieces]
         if len(ents) >= 2 and all(ents):
-            out += ents
+            out += ([e for e in run if e not in out] if len(run) == 1 else []) + ents
             run = []
         elif len(ents) == 1 and ents[0]:
             run.append(ents[0])
@@ -64,7 +64,7 @@ def inline_lineup(lines: list[str]) -> list[dict]:
             res.append({"name": n, "instrument": i})
     return res
 
-VERSION = 3
+VERSION = 4
 API = "https://www.viewcy.com/api/o/{org}/courses"
 PRICE_LINE = re.compile(r"\$\s?\d")
 

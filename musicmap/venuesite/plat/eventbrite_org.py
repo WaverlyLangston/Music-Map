@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = 2
+VERSION = 3
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
 
 
@@ -64,7 +64,7 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
     return out
 
 
-CHARGE_RX = re.compile(r"\$\s?\d+(?:\.\d\d)?\s*(?:music charge|cover(?: charge)?|admission)[^.<\n]{0,40}", re.I)
+CHARGE_RX = re.compile(r"\$\s?\d+(?:\.\d\d)?\s*(?:music charge|cover(?: charge)?|admission)[^.<\n\"\\{}]{0,40}", re.I)
 
 
 def page_charge(html: str) -> str | None:

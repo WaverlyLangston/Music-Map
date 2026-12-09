@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3
 
 
 def lineup(desc_html: str | None) -> list[dict]:
@@ -69,7 +69,7 @@ def seating_prices(desc_html: str | None) -> dict[str, tuple[str, float]]:
     text = BeautifulSoup(desc_html, "lxml").get_text("\n", strip=True)
     cur = None
     for ln in text.splitlines():
-        ts = times_in(ln) if re.match(r"^\s*\d{1,2}(?::\d\d)?\s*[ap]\.?\s*m", ln, re.I) else []
+        ts = times_in(ln) if re.search(r"\d{1,2}(?::\d\d)?\s*[ap]\.\s?m\.?|\d{1,2}:\d\d\s*[ap]m", ln, re.I) else []
         if ts:
             cur = ts[0]
         m = re.search(r"ticket\s*\(base\)\s*=\s*\$\s?(\d+(?:\.\d\d)?)", ln, re.I)
