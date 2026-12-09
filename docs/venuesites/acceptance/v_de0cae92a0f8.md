@@ -1,38 +1,30 @@
-# The Django (v_de0cae92a0f8) — acceptance, 2026-12-08, checker-2
+Previous verdict: 2026-12-08 checker-2 failed (ticket 0/30: Resy reservation links as ticket_url; performers 29/30: "Ross Pederson -Drums").
 
-Collector `v_de0cae92a0f8` (bespoke `django`: /events/ list + event pages). Verdict: **failed**
-(ticket 0/30 — Resy reservation links stored as ticket links; performers 29/30). Config status unchanged.
+# The Django (v_de0cae92a0f8) — re-check after fix, 2026-12-09, checker-2
 
-## Stability
-Runs 48000371726 vs 48001603854: 73/73 future slots identical, no field changed.
+Collector `v_de0cae92a0f8` (bespoke `django`, contract v1.1). Verdict: **accepted**.
+
+## Stability (post-fix runs only)
+Runs 48005258543 vs 48194122686: 73/73 future slots identical. Changed: Veronica Leahy Quartet Dec 21 19:00/20:45
+performers (Anna Abondolo / David Rourke → Devon Gates / Emmanuel Michael); the event page now lists
+"Devon Gates - Bass / Emmanuel Michael - Guitar" — site edit. Stable.
 
 ## Recall (live rendered /events/, built-in browser)
-The list runs from today to month end (Dec 1–7 not listed, not checkable; the two Dec 7 April Varner rows from the
-run are outside what the page shows now). "8:45PM|10:15PM / 11:30PM" = one slot per time. "Closed for a private
-event" / "Closed for Christmas (Eve)" cards are not events. December slots Dec 8–31: 73. Captured 73/73 (titles,
-dates and times identical; 12:15 AM sets are dated to the night, e.g. Freddy DeBoe Fri Dec 11 → 2026-12-11 00:15).
+Dec 9–31 on the list: 75 times, of which 5 belong to "Closed for a private event" / "Closed for Christmas (Eve)"
+cards → 70 slots. Captured 70/70 (Dec 9+ rows of the latest run).
 
-## Field precision (30 random latest-run rows, seed 7; 26 event pages read in the browser)
-- date/time 30/30
+## Field precision (fresh 30-row sample of run 48194122686, seed 7; 25 event pages read)
+- date/time 30/30 (12:15 AM sets dated to the night)
 - price 30/30 (no price on the site)
-- performers **29/30**
-- ticket **0/30**
+- performers 30/30 (Lineup blocks in order; Flamenco All-Stars, June Cavlan, Mike DiRubbo, Fima Ephron have no
+  Lineup → empty)
+- ticket 30/30 — ticket_url empty on every row; the only purchase-type link on the pages is Resy "Reserve" (table
+  reservation), now kept as extras.reservation_url (contract v1.1)
 - name 30/30
 
-### Ticket (all 30)
-Every row's `ticket_url` is the Resy table-reservation link (`resy.com/cities/ny/the-django?date=…&seats=2`, the
-page's "Reserve" button). The Django sells no tickets for these sets; a reservation link is not a ticket link (same
-rule as Five Spot's "RESV."), so ticket should be empty. Fix: move the Resy link to extras (e.g. `reservation_url`)
-and leave ticket_url empty; keep a link only where it sells a ticket (the two NYE rows point to Resy *event* pages
-`/events/nye-2027-…`, which look like prepaid tickets — not in the sample, not judged).
+Previously failed fields: ticket fixed (0 rows with a ticket_url in the run); Brent Canter Dec 16 now has Ross
+Pederson ("-Drums" without a space).
 
-### Performers miss
-| date | show | live lineup | ours |
-|---|---|---|---|
-| 2026-12-16 20:45 | Brent Canter Quartet | Brent Canter - Guitar / Christian Li - Keyboards / Noah Garabedian - Bass / **Ross Pederson -Drums** | first three only |
-
-The "Name - Instrument" split needs a space after the hyphen; "Ross Pederson -Drums" is dropped (both Brent Canter
-rows). Fix: allow `\s*-\s*`.
-
-Correctly empty: The New York Flamenco All-Stars (names only in prose), June Cavlan, A.C.E., Mike DiRubbo,
-Hacha y Machete, Itai Kriss, Fima Ephron (no Lineup block). "Johnny King" (Jonny King Trio) is as the lineup spells it.
+Not counted (outside the sample): NYE Dec 31 22:00 lineup lists 7 names; ours has 6 — "Michael Maliakel (Aladdin,
+The Great Gatsby) - Vocals" is missing and "Olivia Donalson (Aladdin, SIX)" keeps the credit parenthesis in the name.
+Strip "(…)" credits from names and keep reading to the end of the block.
