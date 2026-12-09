@@ -27,12 +27,12 @@ FIELDS = ["date", "time", "price", "performers", "ticket", "name"]
 
 
 def accepted() -> dict[str, str]:
-    """collector id -> name, for collectors with status accepted."""
+    """collector id -> name, for collectors with at least one accepted venue (rooms that failed are skipped)."""
+    from .emit import accepted_collectors
     out = {}
-    for f in sorted(CONFIG.glob("v_*.yaml")):
-        c = yaml.safe_load(f.read_text())
-        if c.get("status") == "accepted":
-            out[c["venue_id"]] = c.get("name")
+    for cid in accepted_collectors():
+        c = yaml.safe_load((CONFIG / f"{cid}.yaml").read_text())
+        out[cid] = c.get("name")
     return out
 
 
@@ -55,7 +55,8 @@ def build(n: int = 10, seed: int = 11) -> pd.DataFrame:
             if ok_venues and vid not in ok_venues:
                 continue
             for r in g.sample(min(n, len(g)), random_state=seed).sort_values(["date", "start_local"]).itertuples():
-                rows.append({"venue": name if g.room.isna().all() else f"{name} — {r.room}", "venue_id": vid,
+                rows.append({"venue": (r.room if (isinstance(r.room, str) and r.room and name and "(" in name)
+                                       else name), "room": r.room or "", "venue_id": vid,
                              "date": r.date, "time": r.start_local or "", "doors": r.doors_local or "",
                              "event_name": r.title or "", "performers": _perf(r.performers),
                              "price": r.price_raw or ("Free" if r.free else ""),
