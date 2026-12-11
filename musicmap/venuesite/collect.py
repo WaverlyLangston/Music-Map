@@ -217,7 +217,9 @@ def run_one(vid: str, offline: bool = False) -> dict:
             # keep a night whose title matches include_title, or whose own site category matches include_category
             def _keep(it):
                 cats = " ; ".join((it.get("extras") or {}).get("categories") or [])
-                return bool((s.get("include_title") and re.search(s["include_title"], it.get("title") or "", re.I))
+                txt = (it.get("title") or "") + (" " + (it.get("description") or "") if s.get("include_in_description")
+                                                 else "")
+                return bool((s.get("include_title") and re.search(s["include_title"], txt, re.I))
                             or (s.get("include_category") and re.search(s["include_category"], cats, re.I)))
             items = [it for it in items if _keep(it)]
         if s.get("exclude_title_all"):

@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 6
+VERSION = 7
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -208,7 +208,7 @@ def price_line(lines: list[str]) -> str | None:
             ln = re.sub(r"\*{2,}", " ", ln).strip(" *")
             if len(ln) > 90:      # v6: a sentence of description -> only the clause that states the price
                 parts = [c for c in re.split(r"(?<=[.!?;])\s+|\s+[-–|/]{1,2}\s+", ln) if PRICE_LINE_RX.search(c)]
-                ln = (parts[0] if parts else ln)[:90].strip()
+                ln = (" / ".join(parts) if parts else ln)[:160].strip()   # v7: every price clause (tiers)
             return ln
     return None
 
@@ -306,7 +306,7 @@ def ticket_links(html: str, page_url: str) -> list[tuple[str, str, str]]:
     out = []
     for a in soup.select("a[href]"):
         u = urljoin(page_url, a["href"])
-        h = urlsplit(u).netloc.lower()
+        h = urlsplit(u).netloc.lower() + urlsplit(u).path.lower()   # v7: keys may carry a path ('partiful.com/e/')
         plat = next((v for k, v in TICKET_HOSTS.items() if k in h), None)
         lab = _txt(a)
         if not plat or NOT_TICKET_RX.search(lab) or re.search(r"/donations?/|giftcard|/store/", u, re.I):
@@ -420,8 +420,8 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         mt = times_in(mm.group(1) or mm.group(2))[:1]
         if mt and mt[0] != start:
             start = mt[0]
-    if doors_t and doors_t == start:
-        doors_t = None
+    if doors_t and start and doors_t >= start:
+        doors_t = None        # doors at or after the listed start: the page contradicts itself; keep its schedule
     slots = sets or [start]
     eid = urlsplit(ev.get("url") or "").path.rstrip("/").rsplit("/", 1)[-1] or None
     items = []
