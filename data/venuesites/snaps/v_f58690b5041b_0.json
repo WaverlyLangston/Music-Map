@@ -1,0 +1,989 @@
+{
+ "url": "https://ticketing.jazz.org/21940/21941",
+ "status": 200,
+ "final_url": "https://ticketing.jazz.org/21940/21941",
+ "robots_disallowed": false,
+ "matches": {
+  "minimum": [
+   {
+    "form[class=tn-ticket-selector id=tn-events-detail-best-available-form]": [
+     "input",
+     "input",
+     "input",
+     {
+      "h2[class=sr-only]": [
+       "'Purchase items'"
+      ]
+     },
+     {
+      "div[class=tn-ticket-selector__controls-container]": [
+       {
+        "div[class=tn-ticket-selector__zone-selector-container]": [
+         {
+          "fieldset[class=tn-ticket-selector__zone-group-selector]": [
+           {
+            "h3[class=tn-ticket-selector__heading-available-zone-groups id=tn-ticket-selector-available-zones-groups-heading-21941]": [
+             "'Available Groups'"
+            ]
+           },
+           {
+            "select[class=form-control tn-zone-group-selector]": [
+             {
+              "option": [
+               "'Select'"
+              ]
+             },
+             {
+              "option": [
+               "'Other - 2 Sections - $30.00 - $60.00'"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fieldset[class=tn-ticket-selector__zone-selector]": [
+           {
+            "h3[class=tn-ticket-selector__heading-available-zones id=tn-ticket-selector-available-zones-heading-21941]": [
+             "'Available Sections'"
+            ]
+           },
+           {
+            "ul[class=tn-zone-selector list-unstyled]": [
+             {
+              "li[class=tn-zone-selector__option radio]": [
+               {
+                "label": [
+                 "input[class=tn-ticket-selector__input-zone]",
+                 "'Table Seating: $30.00 - $60.00'"
+                ]
+               }
+              ]
+             },
+             {
+              "li[class=tn-zone-selector__option radio]": [
+               {
+                "label": [
+                 "input[class=tn-ticket-selector__input-zone]",
+                 "'Bar Seating: $30.00 - $60.00'"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=tn-ticket-selector__pricetype-placeholder id=instructions-choose-zone-group]": [
+         "'Please select a group to display section'"
+        ]
+       },
+       {
+        "div[class=tn-ticket-selector__pricetype-placeholder id=instructions-choose-zone]": [
+         "'Choose an available section to see ticke'"
+        ]
+       },
+       {
+        "fieldset[class=tn-ticket-selector__pricetype-selector]": [
+         {
+          "div[class=tn-ticket-selector__pricetype-container]": [
+           {
+            "h3[class=tn-ticket-selector__pricetype-zone-heading sr-only id=tn-ticket-selector-zone-pricetype-heading-11347]": [
+             "'Quantity for Table Seating'"
+            ]
+           },
+           {
+            "ul[class=list-unstyled tn-ticket-selector__pricetype-list]": [
+             {
+              "li[class=tn-ticket-selector__pricetype-list-item]": [
+               {
+                "div[class=tn-ticket-selector__pricetype]": [
+                 "div[class=tn-ticket-selector__pricetype-label-container]",
+                 "div[class=tn-ticket-selector__pricetype-select-wrapper]"
+                ]
+               }
+              ]
+             },
+             {
+              "li[class=tn-ticket-selector__pricetype-list-item]": [
+               {
+                "div[class=tn-ticket-selector__pricetype]": [
+                 "div[class=tn-ticket-selector__pricetype-label-container]",
+                 "div[class=tn-ticket-selector__pricetype-select-wrapper]"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=tn-ticket-selector__pricetype-container]": [
+           {
+            "h3[class=tn-ticket-selector__pricetype-zone-heading sr-only id=tn-ticket-selector-zone-pricetype-heading-11348]": [
+             "'Quantity for Bar Seating'"
+            ]
+           },
+           {
+            "ul[class=list-unstyled tn-ticket-selector__pricetype-list]": [
+             {
+              "li[class=tn-ticket-selector__pricetype-list-item]": [
+               {
+                "div[class=tn-ticket-selector__pricetype]": [
+                 "div[class=tn-ticket-selector__pricetype-label-container]",
+                 "div[class=tn-ticket-selector__pricetype-select-wrapper]"
+                ]
+               }
+              ]
+             },
+             {
+              "li[class=tn-ticket-selector__pricetype-list-item]": [
+               {
+                "div[class=tn-ticket-selector__pricetype]": [
+                 "div[class=tn-ticket-selector__pricetype-label-container]",
+                 "div[class=tn-ticket-selector__pricetype-select-wrapper]"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=tn-ticket-selector__pricetype-container]": [
+           {
+            "h3[class=tn-ticket-selector__pricetype-zone-heading sr-only id=tn-ticket-selector-zone-pricetype-heading-0]": [
+             "'Quantity'"
+            ]
+           },
+           {
+            "ul[class=list-unstyled tn-ticket-selector__pricetype-list]": [
+             {
+              "li[class=tn-ticket-selector__pricetype-list-item]": [
+               {
+                "div[class=tn-ticket-selector__pricetype]": [
+                 "div[class=tn-ticket-selector__pricetype-label-container]",
+                 "div[class=tn-ticket-selector__pricetype-select-wrapper]"
+                ]
+               }
+              ]
+             },
+             {
+              "li[class=tn-ticket-selector__pricetype-list-item]": [
+               {
+                "div[class=tn-ticket-selector__pricetype]": [
+                 "div[class=tn-ticket-selector__pricetype-label-container]",
+                 "div[class=tn-ticket-selector__pricetype-select-wrapper]"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "fieldset[class=tn-ticket-selector__additional-controls]": [
+       {
+        "h3[class=sr-only]": [
+         "'Additional items'"
+        ]
+       },
+       "input[id=KW_33_FormKey]",
+       {
+        "p": [
+         "'I understand that all sales are final an'",
+         {
+          "strong": [
+           {
+            "u": [
+             "'requires a minimum food and/or beverage '"
+            ]
+           }
+          ]
+         },
+         "', to be billed to me at the end of the p'"
+        ]
+       },
+       {
+        "div[class=form-group has-feedback]": [
+         {
+          "div[class=checkbox]": [
+           {
+            "small[class=tn-required-field pull-right]": [
+             "'Required'"
+            ]
+           },
+           {
+            "label[class=KW_33_Acknowledgement_Of_$25_Minimum_Checkbox-label]": [
+             "input[class=KW_33_Acknowledgement_Of_$25_Minimum_Checkbox id=KW_33_Acknowledgement_Of_$25_Minimum_Checkbox]",
+             "'Please check the box to agree & acknowle'"
+            ]
+           }
+          ]
+         },
+         "div[class=help-block]"
+        ]
+       }
+      ]
+     },
+     {
+      "button[class=btn btn-primary btn-block id=tn-add-to-cart-button]": [
+       "'Purchase'"
+      ]
+     }
+    ]
+   }
+  ],
+  "piano": [
+   {
+    "p": [
+     {
+      "span": [
+       "'Joe McCarthy, music director, drums'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Nick Marchione, trumpet (12/15 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Walsh, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Chudoba, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Jason Prover, trumpet (12/16 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Diego Urcola, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Joe Fiedler, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Yao, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Sam Blakeslee, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'James Borowski, bass trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Dave Pietro, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Andrew Gould, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Steve Kenyon, tenor\u00a0saxophnone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Luis Hernandez, tenor saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Frank Basile, baritone saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Alex Brown, piano'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Boris Kozlov, bass'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Vinny Valentino, guitar'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Victor Rendon, percussion'"
+      ]
+     }
+    ]
+   }
+  ],
+  "bass": [
+   {
+    "p": [
+     {
+      "span": [
+       "'Joe McCarthy, music director, drums'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Nick Marchione, trumpet (12/15 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Walsh, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Chudoba, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Jason Prover, trumpet (12/16 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Diego Urcola, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Joe Fiedler, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Yao, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Sam Blakeslee, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'James Borowski, bass trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Dave Pietro, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Andrew Gould, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Steve Kenyon, tenor\u00a0saxophnone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Luis Hernandez, tenor saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Frank Basile, baritone saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Alex Brown, piano'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Boris Kozlov, bass'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Vinny Valentino, guitar'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Victor Rendon, percussion'"
+      ]
+     }
+    ]
+   },
+   {
+    "p": [
+     {
+      "span": [
+       "'Joe McCarthy, music director, drums'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Nick Marchione, trumpet (12/15 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Walsh, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Chudoba, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Jason Prover, trumpet (12/16 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Diego Urcola, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Joe Fiedler, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Yao, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Sam Blakeslee, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'James Borowski, bass trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Dave Pietro, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Andrew Gould, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Steve Kenyon, tenor\u00a0saxophnone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Luis Hernandez, tenor saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Frank Basile, baritone saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Alex Brown, piano'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Boris Kozlov, bass'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Vinny Valentino, guitar'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Victor Rendon, percussion'"
+      ]
+     }
+    ]
+   }
+  ],
+  "drums": [
+   {
+    "p": [
+     {
+      "span": [
+       "'Joe McCarthy, music director, drums'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Nick Marchione, trumpet (12/15 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Walsh, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Chudoba, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Jason Prover, trumpet (12/16 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Diego Urcola, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Joe Fiedler, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Yao, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Sam Blakeslee, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'James Borowski, bass trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Dave Pietro, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Andrew Gould, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Steve Kenyon, tenor\u00a0saxophnone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Luis Hernandez, tenor saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Frank Basile, baritone saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Alex Brown, piano'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Boris Kozlov, bass'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Vinny Valentino, guitar'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Victor Rendon, percussion'"
+      ]
+     }
+    ]
+   }
+  ],
+  "instagram": [
+   {
+    "div[class=et_pb_module et_pb_code et_pb_code_2_tb_footer socialfooter]": [
+     {
+      "div[class=et_pb_code_inner]": [
+       {
+        "ul[class=social-icons]": [
+         {
+          "li[class=ig]": [
+           {
+            "a[href=https://www.instagram.com/jazzdotorg/]": [
+             "'Instagram'"
+            ]
+           }
+          ]
+         },
+         {
+          "li[class=twitter]": [
+           {
+            "a[href=https://twitter.com/jazzdotorg]": [
+             "'Twitter'"
+            ]
+           }
+          ]
+         },
+         {
+          "li[class=fb]": [
+           {
+            "a[href=https://www.facebook.com/jazzatlincolncenter]": [
+             "'Facebook'"
+            ]
+           }
+          ]
+         },
+         {
+          "li[class=tiktok]": [
+           {
+            "a[href=https://www.tictok.com/jazzdotorg]": [
+             "'TikTok'"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "div[class=et_pb_code_inner]": [
+     {
+      "center": [
+       {
+        "ul[class=social-icons]": [
+         {
+          "li[class=ig]": [
+           {
+            "a[href=https://www.instagram.com/jazzdotorg/]": [
+             "'Instagram'"
+            ]
+           }
+          ]
+         },
+         {
+          "li[class=twitter]": [
+           {
+            "a[href=https://twitter.com/jazzdotorg]": [
+             "'Twitter'"
+            ]
+           }
+          ]
+         },
+         {
+          "li[class=fb]": [
+           {
+            "a[href=https://www.facebook.com/jazzatlincolncenter]": [
+             "'Facebook'"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "spotify": [],
+  "jam": [
+   {
+    "p": [
+     {
+      "span": [
+       "'Joe McCarthy, music director, drums'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Nick Marchione, trumpet (12/15 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Walsh, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Chudoba, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Jason Prover, trumpet (12/16 only)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Diego Urcola, trumpet (12/15 & 12/16)'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Joe Fiedler, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'John Yao, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Sam Blakeslee, trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'James Borowski, bass trombone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Dave Pietro, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Andrew Gould, alto saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Steve Kenyon, tenor\u00a0saxophnone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Luis Hernandez, tenor saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Frank Basile, baritone saxophone'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Alex Brown, piano'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Boris Kozlov, bass'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Vinny Valentino, guitar'",
+       "br"
+      ]
+     },
+     {
+      "span": [
+       "'Victor Rendon, percussion'"
+      ]
+     }
+    ]
+   }
+  ],
+  "release": []
+ },
+ "external_links": [
+  "jazz.org",
+  "jazz.org/account",
+  "jazz.org/calendar",
+  "jazz.org/search",
+  "jazz.org/jazzlive",
+  "jazz.org/concerts-events/calendar/",
+  "jazz.org/concerts-events/26-27-season-concerts/",
+  "jazz.org/unity-jazz-festival-lp/",
+  "jazz.org/dizzys/",
+  "jazz.org/concerts-events/visiting-presenters/",
+  "jazz.org/concerts-events/subscriptions/",
+  "jazz.org/concerts-events/group-sales/",
+  "jazz.org/concerts-events/discount-programs/",
+  "jazz.org/concerts-events/accessibility/",
+  "jazz.org/education/",
+  "jazz.org/education/public-programs/",
+  "jazz.org/education/school-programs/",
+  "jazz.org/education/learning-resources/",
+  "jazz.org/the-orchestra/meet-the-jlco/",
+  "jazz.org/the-orchestra/jlco-on-tour/",
+  "jazzlive.com/browse",
+  "jazz.org/watch-listen-discover/blue-engine-records/",
+  "jazz.org/watch-listen-discover/pre-concert-lectures/",
+  "store.jazz.org/",
+  "jazz.org/watch-listen-discover/alumni/",
+  "jazz.org/watch-listen-discover/program-archive/",
+  "jazz.org/watch-listen-discover/shanghai/",
+  "jazz.org/jazzcall/",
+  "jazz.org/about-us/",
+  "jazz.org/about-us/annual-report-archive",
+  "jazz.org/about-us/mission-values/",
+  "jazz.org/about-us/history/",
+  "jazz.org/about-us/leadership/",
+  "jazz.org/about-us/careers/",
+  "press.jazz.org",
+  "jazz.org/about-us/visit-our-venue/",
+  "jazz.org/about-us/rent-our-venue/",
+  "jazz.org/about-us/contact-us/",
+  "jazz.org/support-us/",
+  "jazz.org/support-us/membership/",
+  "jazz.org/support-us/gala2027/",
+  "jazz.org/support-us/corporate-partnerships/",
+  "jazz.org/support-us/matching-gifts/",
+  "jazz.org/donate",
+  "jazz.org/contact-us",
+  "jazz.org/careers",
+  "www.instagram.com/jazzdotorg/",
+  "twitter.com/jazzdotorg",
+  "www.facebook.com/jazzatlincolncenter",
+  "www.tictok.com/jazzdotorg",
+  "jazz.org/privacy-policy/",
+  "jazz.org/terms-of-service/",
+  "jazz.org/ticketing-policies/"
+ ],
+ "iframes": []
+}
