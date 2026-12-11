@@ -1,4 +1,4 @@
-# Venue sites we can't currently collect (as of 2026-12-11)
+# Venue sites we can't currently collect, and robots.txt-flagged data (as of 2026-12-11)
 
 "Events" is the venue's weighted December event count from the priority ranking (`data/venuesites/priority.csv`).
 Requests come from GitHub Actions runners. We never sign in, solve CAPTCHAs or get around bot walls.
@@ -16,14 +16,17 @@ Requests come from GitHub Actions runners. We never sign in, solve CAPTCHAs or g
 Ticketmaster event pages (Brooklyn Bowl, The Bell House, Mercury Lounge) also refuse Actions (HTTP 0). Those events
 come through the event pipeline's Ticketmaster source instead, once its API key is set up.
 
-## Data reachable only in ways robots.txt disallows (not bot walls)
-These could be collected if we choose to ignore robots.txt; requests would then be flagged `robots_disallowed`.
-| Rank | Venue | What robots.txt blocks | Effect today | Events |
-|---|---|---|---|---|
-| 18 | Bar LunAtico | `/api/` serving the calendar after the first page | recall 49%, not accepted | 31 |
-| 12 | Groove | Wix events API (`/_api/`); pages need a per-visitor token | not collected | 26 |
-| 26 | Sour Mouse | same Wix setup as Groove | not collected | 5 |
-| — | SmallsLIVE | calendar JSON under `/search/` | none: collected via the sitemap instead (slower) | — |
+## Collected although robots.txt disallows it (flag `robots_disallowed`, since 2026-12-10)
+robots.txt is no longer enforced (rule VS5). Each such request is logged and its observations flagged. Counts are
+in-window December observations in the latest runs (`robots_disallowed_obs_in_window` in
+`data/venuesites/runs/<run>/<venue_id>.json`).
+| Venue | What robots.txt disallows | Used for | Flagged events (Dec) |
+|---|---|---|---|
+| Bar LunAtico | Squarespace `/api/open/GetItemsByMonth` (calendar block's month API) | the whole month (recall was 49% without it) | 54 (emitted) |
+| SmallsLIVE (Smalls, Mezzrow, Jazzcultural) | `/search/upcoming-ajax/` calendar JSON | check-only second source (not emitted); agrees with the sitemap walk | 191 (not emitted) |
+| Groove | — (now read from its Eventbrite organizer, not the Wix API) | — | 0 |
+| Sour Mouse | — (Inffuse broker feed; no robots rule hit) | — | 0 |
+Emitted events carrying the flag: **54** (all Bar LunAtico).
 
 ## Other technical limits (not blocks)
 - Jazz at Lincoln Center Main Stage (rank 11): prices only appear on a JavaScript seat map. A headless browser in
