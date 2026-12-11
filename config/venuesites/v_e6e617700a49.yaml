@@ -2,7 +2,7 @@
 # instance token; the site links its Eventbrite organizer page, which lists every show (house-band sets included).
 venue_id: v_e6e617700a49
 name: Cafe Wha?
-config_version: 2
+config_version: 3
 status: accepted
 min_interval: 2
 sources:
@@ -15,3 +15,11 @@ sources:
     exclude_title: "\\bAT GROOVE\\b"
     charge_from_page: true
 note: Eventbrite organizer API (linked from cafewha.com). The venue calendar widget itself could not be read (Wix TPA iframe), so coverage vs the venue page is unverified. Price = Eventbrite minimum ("From $X") when above $0; a $0 minimum is a reservation, so the event page's stated charge ("$15 Music Charge + 2 Item Minimum") is used (v2). No lineup field.
+# contract v1.2 title pattern (exception to 'never split names from titles'; checker-verified): Cafe Wha? titles: the house band sets, 'X Presents: show' (X hosts), 'The Music of Y feat. Act', plain act names with '(feat. Guest)'; tributes and themed shows not split.
+title_performers:
+  sep: '\s*(?:,|&|\band\b)\s*'
+  patterns:
+    - '^(?:(?:post )?new year''?s eve with )?(?P<headliner>the cafe wha\? house band)\b'
+    - '^(?P<host>[^:]+?) presents:'
+    - '^the music of .+? feat\.? (?P<headliner>.+)$'
+    - '^(?!.*\b(?:music of|tribute|unplugged|singing|holiday|show|songs)\b)(?P<headliner>[^:(|]+?)(?:\s*\((?:feat\.?|ft\.?)\s*(?P<support>[^)]+)\))?$'

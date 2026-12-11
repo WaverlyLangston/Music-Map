@@ -8,12 +8,13 @@ config: organizer_id, organizer_url, venue_match (regex on primary_venue.name), 
 title places elsewhere, e.g. "AT GROOVE"), charge_from_page (true: a $0 minimum is a reservation; read the event
 page for the stated charge, e.g. "$15 Music Charge + 2 Item Minimum").
 v2: a $0 minimum never means free by itself; sold out also from event_sales_status.
+v4: with charge_from_page every in-window event page is read for the purchase minimum too.
 """
 from __future__ import annotations
 
 import re
 
-VERSION = 3
+VERSION = 4
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
 
 
@@ -84,12 +85,19 @@ def collect(ctx, cfg: dict) -> list[dict]:
             break
         page += 1
     if cfg.get("charge_from_page"):
+        # v4: every in-window event page is read once (24 h cache): the stated charge when the list has no price,
+        # and the purchase minimum the page states ("Please Note: Two item minimum per attendee")
         from ..adapters import in_window_guess
+        from ..extract import purchase_minimum_of
         for it in items:
-            if it.get("price_text") or not it.get("event_url") or not in_window_guess(it):
+            if not it.get("event_url") or not in_window_guess(it):
                 continue
             q = ctx.get(it["event_url"], max_age_h=24)
-            ch = page_charge(q.body) if q.ok else None
-            if ch:
+            if not q.ok:
+                continue
+            ch = page_charge(q.body)
+            if ch and not it.get("price_text"):
                 it["price_text"] = ch
+            txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", q.body or ""))
+            it["minimum_text"] = purchase_minimum_of(ch, txt)[0]
     return items

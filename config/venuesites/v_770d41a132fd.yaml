@@ -1,7 +1,7 @@
 # Cellar Dog: /new-music is a JS calendar block (API disallowed); its collection /calendar-link is server-rendered
 venue_id: v_770d41a132fd
 name: Cellar Dog
-config_version: 1
+config_version: 2
 status: accepted
 min_interval: 2
 sources:
@@ -11,3 +11,8 @@ sources:
     list_urls: [https://www.cellardog.net/calendar-link]
     price_from: [excerpt]
 note: "List page only (titles, dates, times); event pages carry nothing more. No price, lineup or ticket links on the site. Brazilian Grooves Dec 30 is entered as 7:00 AM on the site and kept as shown."
+# contract v1.2 title pattern (exception to 'never split names from titles'; checker-verified): Cellar Dog titles are the act ('Leader Trio', '... (until 2 am)'); themed nights (Brazilian / Organ Grooves) are not split.
+title_performers:
+  patterns:
+    - '^(?P<headliner>swing collective|cellar dog all-stars)$'
+    - '^(?P<headliner>.+?\b(?:trio|quartet|quintet|sextet|septet|octet|band|duo))(?:\s*\(until[^)]*\))?$'

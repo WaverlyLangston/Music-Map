@@ -1,7 +1,7 @@
 # The Pocket Jazz Club: month calendar + event pages (JSON-LD per set, WooCommerce ticket block)
 venue_id: v_16dd8b8496f9
 name: The Pocket Jazz Club
-config_version: 3
+config_version: 4
 status: accepted
 min_interval: 3
 sources:
@@ -10,4 +10,14 @@ sources:
     tier: 4
     url_role: venue_calendar
     url: https://thepocketnyc.com/calendar/
-note: prices only where the ticket block shows tiers (upcoming sets); JSON-LD prices go to extras; performers empty (JSON-LD performer repeats the title, no lineup structure).
+    # contract v1.2 title pattern (exception to 'never split names from titles'; checker-verified): The Pocket: used only when no lineup name appears in the title: 'Act', 'Act with A and B', 'Act Sings / Plays ...', 'Act Christmas', 'NYE With Act'; holiday shows, parties, brunches and 'Label: show' titles not split.
+    title_performers:
+      sep: '\s*(?:,|\band\b)\s*'
+      patterns:
+        - '^nye with (?P<headliner>.+)$'
+        - '^(?P<headliner>[^:]+?)\s+(?:sings|plays)\b'
+        - '^(?P<headliner>[^:]+?)\s+christmas$'
+        - '^(?!(?:vgm|late night|christmas brunch)\b)(?P<headliner>[^:]+?):\s'
+        - '^(?!.*(?:christmas|holiday|hanuk|party|brunch|tribute|celebration|sessions|presents|:))(?P<headliner>.+?)\s+with\s+(?P<support>.+)$'
+        - '^(?!.*(?:christmas|holiday|hanuk|party|brunch|tribute|celebration|sessions|presents|:|\bwith\b))(?P<headliner>.+)$'
+note: "prices only where the ticket block shows tiers (upcoming sets); JSON-LD prices go to extras; v4 (round 2): lineup from the page's 'Name – instrument' lines (name in the title = headliner, others band), title pattern only when no lineup name is in the title; purchase minimum from the seating text ('two item minimum per person per set')."

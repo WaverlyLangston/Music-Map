@@ -3,7 +3,7 @@
 # Collected from that organizer through the existing eventbrite_org platform module (group A).
 venue_id: v_e4dbe1c630bb
 name: Groove
-config_version: 2
+config_version: 3
 status: built
 min_interval: 2
 sources:
@@ -15,3 +15,12 @@ sources:
     venue_match: "groove"
     charge_from_page: true
 note: "v2 (round 2): the venue calendar widget (Inffuse, embedded on clubgroovenyc.com/music-calendar) reads Eventbrite organizer 37068192633; collected from that organizer's public list. Two sets of one act on a night are two Eventbrite events. The same owner runs Cafe Wha? (organizer 35169766023)."
+# contract v1.2 title pattern (exception to 'never split names from titles'; checker-verified): Groove titles: the act, 'Act w/ | with Guest', 'NYE Party w/ Act', 'Throwback Thursday with Act', 'The Music of X ft Act'; tributes, parties and named nights not split.
+title_performers:
+  sep: '\s*(?:,|\band\b)\s*'
+  patterns:
+    - '^nye party w/ (?P<headliner>.+)$'
+    - '^throwback thursday with (?P<headliner>.+)$'
+    - '^the music of .+? (?:ft\.?|feat\.?) (?P<headliner>.+)$'
+    - '^(?!.*\b(?:nye|tribute|music of|bash|circus|party)\b)(?P<headliner>.+?) (?:w/|with) (?P<support>.+)$'
+    - '^(?!.*\b(?:nye|tribute|music of|bash|circus|party|summer)\b)(?P<headliner>[^|:]+)$'

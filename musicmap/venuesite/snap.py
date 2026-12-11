@@ -2,7 +2,8 @@
 
   snap <name>|<url>|<text regex>[|<text regex>...]
 Writes data/venuesites/snaps/<name>.json: status, robots flag, and for each regex the tag/class skeleton of the
-smallest ancestor (climbing up to 4 levels) around each of the first 3 matching text nodes, plus every external link
+smallest ancestor (climbing up to 4 levels) around each of the first 3 matching text nodes, those
+nodes' own text (<= 200 chars), plus every external link
 (host + path) on the page. Structure only — descriptions and bios stay out of the public repo.
 """
 from __future__ import annotations
@@ -30,10 +31,11 @@ def snap(spec: str) -> dict:
     found = {}
     for rx in rxs:
         r = re.compile(rx, re.I)
-        hits = []
+        hits, texts = [], []
         for s in soup.find_all(string=r):
             if not isinstance(s, NavigableString):
                 continue
+            texts.append(re.sub(r"\s+", " ", str(s)).strip()[:200])   # the matched text node only (short boilerplate)
             el = s.parent
             for _ in range(4):
                 if el.parent is None or len(el.get_text(" ", strip=True)) > 400:
@@ -43,6 +45,7 @@ def snap(spec: str) -> dict:
             if len(hits) >= 3:
                 break
         found[rx] = hits
+        found[rx + " :: text"] = texts
     out["matches"] = found
     host = urlsplit(p.url or url).netloc
     ext = []

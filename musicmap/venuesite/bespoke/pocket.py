@@ -25,6 +25,15 @@ from ..settings import WINDOW_END, WINDOW_START
 URL = "https://thepocketnyc.com/calendar/"
 
 
+INSTR = (r"(?:(?:alto|tenor|baritone|bari|soprano|bass|lead|electric|acoustic|upright|double|steel|lap steel|backing)\s+)?"
+         r"(?:sax(?:ophone)?|piano|keys|keyboards?|organ|bass|drums?|percussion|congas?|bongos|timbales|trumpet|"
+         r"trombone|flute|clarinet|guitar|vocals?|voice|violin|viola|cello|vibes|vibraphone|harp|tuba|"
+         r"flugelhorn|french horn|horn|accordion|harmonica|banjo|mandolin|turntables|dj|electronics|synths?|"
+         r"cuatro|tres|bata|cajon|steelpan|musical director|md|conductor|leader|arranger)")
+LINEUP_RX = re.compile(rf"^(?P<name>[A-Z\u00C0-\u024F][^–—:\-]{{1,60}}?)\s+[–—-]\s+(?P<inst>{INSTR}(?:\s*(?:,|/|&|and)\s*{INSTR})*)\s*$",
+                       re.I)
+
+
 def _txt(el) -> str:
     return re.sub(r"[\s\xa0]+", " ", el.get_text(" ", strip=True)).strip() if el else ""
 
@@ -122,6 +131,19 @@ def parse_event(html: str) -> dict:
         for k in ("bandcamp", "soundcloud"):
             if k in u:
                 embeds.setdefault(k, u)
+    # v4: the lineup most pages give as plain paragraph lines "Name – instrument" in the post content (no musician
+    # block). Only lines whose right side is a short instrument credit count.
+    if not musicians:
+        content = soup.select_one(".wp-block-post-content, .entry-content")
+        for p in (content.select("p") if content else []):
+            for line in re.split(r"\n|<br\s*/?>", p.get_text("\n")):
+                m = LINEUP_RX.match(re.sub(r"[\s\xa0]+", " ", line).strip())
+                if m and m.group("name").lower() not in {x["name"].lower() for x in musicians}:
+                    musicians.append({"name": m.group("name").strip(), "instrument": m.group("inst").strip(),
+                                      "links": None})
+    page_text = re.sub(r"[\s\xa0]+", " ", soup.get_text(" "))
+    from ..extract import purchase_minimum_of
+    minimum = purchase_minimum_of(page_text)[0]
     doors = {}
     for t1, t2 in re.findall(r"doors for (\d{1,2}(?::\d\d)?\s*(?:[ap]m)?) (?:are|is) at (\d{1,2}(?::\d\d)?\s*(?:[ap]m)?)",
                              soup.get_text(" "), re.I):
@@ -130,7 +152,7 @@ def parse_event(html: str) -> dict:
         if a and b:
             doors[a[0]] = b[0]
     return {"ld": dict(ld), "rows": rows, "title": title, "description": desc, "status": status,
-            "musicians": musicians, "doors": doors, "embeds": embeds}
+            "musicians": musicians, "minimum": minimum, "doors": doors, "embeds": embeds}
 
 
 def _with_embeds(perfs: list[dict], embeds: dict) -> list[dict]:
@@ -143,7 +165,20 @@ def _with_embeds(perfs: list[dict], embeds: dict) -> list[dict]:
     return perfs
 
 
-def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str | None) -> list[dict]:
+def _perfs(title: str, musicians: list[dict], spec: dict | None) -> list[dict]:
+    """Lineup names that appear in the title are headliners, the rest band (sidemen). When no lineup name is in the
+    title, the act named by the title (config title_performers, checker-verified) is the headliner (a group)."""
+    from ..extract import title_split
+    out = [{**m, "role": "headliner" if m["name"].lower() in title.lower() else "band",
+            "name_basis": "lineup"} for m in musicians]
+    if not any(p["role"] == "headliner" for p in out):
+        heads = [{**h, "group": True} if musicians else h for h in title_split(title, spec)]
+        out = heads + out
+    return out
+
+
+def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str | None,
+              spec: dict | None = None) -> list[dict]:
     items = []
     for c in cal:
         ev = pages.get(c["url"]) or {}
@@ -162,8 +197,8 @@ def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str
             "currency": "USD" if prices else None, "price_text": (row or {}).get("text") if row and prices else None,
             "status_text": "sold out" if sold else (st if "cancel" in st.lower() or "postpon" in st.lower() else None),
             "description": ev.get("description"), "source_url": src, "fetched_at": fetched_at,
-            "performers": _with_embeds([{**m, "role": "headliner" if m["name"].lower() in c["title"].lower()
-                                         else "band"} for m in ev.get("musicians") or []], ev.get("embeds") or {}),
+            "performers": _with_embeds(_perfs(c["title"], ev.get("musicians") or [], spec), ev.get("embeds") or {}),
+            "minimum_text": ev.get("minimum"),
             "billing_rule": False,
             "doors_text": (ev.get("doors") or {}).get(c["time"]),
             "extras": {k: v for k, v in {"jsonld_prices": sorted(set(ldp)) if ldp else None,
@@ -183,4 +218,4 @@ def collect(ctx, cfg: dict) -> list[dict]:
         q = ctx.get(u, max_age_h=12)
         if q.ok:
             pages[u] = parse_event(q.body)
-    return items_for(cal, pages, p.url, p.fetched_at)
+    return items_for(cal, pages, p.url, p.fetched_at, cfg.get("title_performers"))
