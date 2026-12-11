@@ -178,11 +178,16 @@ def parse_event(html: str, url: str, near: date) -> dict:
                         "ticket_url": a["href"] if a else None,
                         "sold_out": bool(re.search(r"sold\s*out", _txt(li), re.I))}
     desc = soup.select_one(".event-description")
+    # round 2: the act's links block sits outside the description; keep the page minus header / nav / footer
+    # (links on most different shows, the club's own, are dropped by collect.act_links)
+    body = BeautifulSoup(html, "lxml")
+    for el in body.select("header, nav, footer, .site-header, .site-footer, script, style"):
+        el.decompose()
     m = re.search(r"\$\s?\d+\s+minimum(?:\s+per\s+person)?", _txt(desc), re.I)
     a = re.search(r"[^.]*\ball[- ]ages\b[^.]*", _txt(desc), re.I)
     return {"title": title, "prefix": prefix or None, "sets": sets, "minimum": m.group(0) if m else None,
             "age_text": re.sub(r"all-ages", "all ages", a.group(0).strip(), flags=re.I) if a else None,
-            "desc_el": desc, "description": desc.get_text("\n", strip=True) if desc else None}
+            "desc_el": desc, "links_html": str(body.body or body), "description": desc.get_text("\n", strip=True) if desc else None}
 
 
 def items_for(cal: list[dict], pages: dict[str, dict], cal_url: str, fetched: dict[str, str]) -> list[dict]:
@@ -207,7 +212,8 @@ def items_for(cal: list[dict], pages: dict[str, dict], cal_url: str, fetched: di
                 "status_text": "sold out" if s.get("sold_out") else None, "room": c["room"],
                 "age_text": ev.get("age_text"),
                 "description": ev.get("description"), "source_url": cal_url, "fetched_at": fetched.get(cal_url),
-                "html_for_links": str(ev.get("desc_el")) if ev.get("desc_el") is not None else None,
+                "html_for_links": ev.get("links_html") or (str(ev.get("desc_el")) if ev.get("desc_el") is not None
+                                                           else None),
                 "date_raw": c["date"].isoformat(),
                 "extras": {k: v for k, v in {"series": ev.get("prefix"), "minimum": ev.get("minimum"),
                                              "set": i + 1 if len(slots) > 1 else None,
