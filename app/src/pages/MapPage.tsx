@@ -211,7 +211,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     return { ...base, left: SHEET };
   }
 
-  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number } = {}): CompItem {
+  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number; anyTrain?: boolean } = {}): CompItem {
     const events = today.current?.byVenue.get(v.id) ?? [];
     const e = opts.event ?? events[0];
     return {
@@ -224,7 +224,8 @@ export function MapPage({ visible }: { visible: boolean }) {
       walkMin: opts.here ? 0 : r ? r.minutes : opts.estimate ?? null,
       here: opts.here,
       route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs } : null,
-      train: !opts.here && r?.train && r.train.minutes <= r.minutes ? r.train : null,
+      // composition: only when not slower than walking; a tapped venue always shows its transit option
+      train: !opts.here && r?.train && (opts.anyTrain || !r.train.slower) ? r.train : null,
     };
   }
 
@@ -319,7 +320,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     eng.setGlow(session.value.map.mode === 'browse');
     const r = here ? null : await getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
     if (my !== token.current) return;
-    const item = itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 });
+    const item = itemFor(v, r, { here, anyTrain: true, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 });
     if (opts.fit) eng.frame(o, [[v.lon, v.lat]], ins, { animate: true, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]) });
     await eng.setComposition([item]);
   }
@@ -332,7 +333,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       for (let i = 0; i < c.length; i += 4) extra.push(c[i]);
       if (c.length) extra.push(c[c.length - 1]);
     }
-    return { extra, deep: items.filter((i) => i.train && i.train.tube.length > 1).map((i) => i.train!.tube) };
+    return { extra, deep: items.flatMap((i) => (i.train?.legs ?? []).map((l) => l.tube).filter((t) => t.length > 1)) };
   }
 
   function deselect(closeSheet: boolean) {

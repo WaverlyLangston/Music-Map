@@ -21,7 +21,8 @@ export class Router {
     let train: TrainOption | null = null;
     if (req.train !== false && this.subway) {
       train = planTrain(this.subway, req.from, req.to, r.minutes,
-        (o, pts) => routeMany(this.graph, o, pts, { geometry: false, maxMeters: 2500 }).map((x) => x?.meters ?? null));
+        (o, pts) => routeMany(this.graph, o, pts, { geometry: false, maxMeters: 2500 }).map((x) => x?.meters ?? null),
+        { always: true }); // the page decides when a slower trip is shown (train.slower)
     }
     const out: RouteResult = { ...r, train };
     if (req.stubs) out.stubs = crossStubs(this.graph, r.coords);

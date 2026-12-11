@@ -78,12 +78,12 @@ function FilterEditor({ id, f, lists, maxDate }: { id: FilterId; f: SearchFilter
       {id === 'venue' &&
         field(
           'Venue',
-          <input type="text" list="dl-venues" autocomplete="off" value={f.venue} placeholder="any venue" onInput={(e) => setFilters({ venue: (e.currentTarget as HTMLInputElement).value })} />,
+          <input type="text" list="dl-venues" autocomplete="off" value={f.venue} onInput={(e) => setFilters({ venue: (e.currentTarget as HTMLInputElement).value })} />,
         )}
       {id === 'performer' &&
         field(
           'Performer',
-          <input type="text" list="dl-performers" autocomplete="off" value={f.performer} placeholder="any performer" onInput={(e) => setFilters({ performer: (e.currentTarget as HTMLInputElement).value })} />,
+          <input type="text" list="dl-performers" autocomplete="off" value={f.performer} onInput={(e) => setFilters({ performer: (e.currentTarget as HTMLInputElement).value })} />,
         )}
       {id === 'date' && (
         <>
@@ -105,7 +105,7 @@ function FilterEditor({ id, f, lists, maxDate }: { id: FilterId; f: SearchFilter
           done
         </button>
       </div>
-      {id === 'time' && <p class="faint filter-note">Shows without a listed time are left out while a time is set.</p>}
+      {id === 'time' && <p class="faint filter-note">Shows without a listed time are excluded from results when a time filter is set.</p>}
       <datalist id="dl-venues">{id === 'venue' && lists.venues.map((v) => <option key={v} value={v} />)}</datalist>
       <datalist id="dl-performers">{id === 'performer' && lists.performers.map((v) => <option key={v} value={v} />)}</datalist>
     </div>

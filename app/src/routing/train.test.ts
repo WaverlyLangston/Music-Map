@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { haversine, type LonLat } from './graph';
 import { WALK_M_PER_MIN } from './astar';
-import { PER_STOP_MIN, planTrain, type SubwayData, tubeSlice, WAIT_MIN } from './train';
+import { PER_STOP_MIN, planTrain, type SubwayData, TRANSFER_MIN, tubeSlice, WAIT_MIN } from './train';
 
 // A north–south line with a station every ~800 m along lon -73.99 (lat step 0.0072).
 const lat0 = 40.70;
@@ -67,5 +67,35 @@ describe('planTrain', () => {
 
   it('returns null without nearby stations', () => {
     expect(planTrain(data, [-73.8, 40.6], [-73.8, 40.7], 100, walk)).toBeNull();
+  });
+
+  it('with always, returns a slower trip marked slower', () => {
+    const from: LonLat = [-73.991, lat0 + 0.0005];
+    const to: LonLat = [-73.991, lat0 + 0.004];
+    const t = planTrain(data, from, to, walkMin(from, to), walk, { always: true })!;
+    expect(t).not.toBeNull();
+    expect(t.slower).toBe(true);
+    expect(t.legs).toHaveLength(1);
+  });
+
+  it('changes lines at a shared station', () => {
+    // an east–west line crossing the 6 at s_4
+    const ew = Array.from({ length: 6 }, (_, i) => ({
+      id: i === 0 ? 's_4' : `e_${i}`, name: `E${i}`, lat: lat0 + 4 * step, lon: -73.99 + i * 0.0095, lines: ['L'], entrances: [] as LonLat[],
+    }));
+    const eCoords: LonLat[] = ew.map((x) => [x.lon, x.lat]);
+    const d2: SubwayData = {
+      lines: { ...data.lines, L: { colour: '#A7A9AC', muted: '#9C9AA0' } },
+      stations: [...stations, ...ew.slice(1)],
+      routes: [...data.routes, { ref: 'L', stops: ew.map((x) => x.id), coords: eCoords, stopIdx: eCoords.map((_, i) => i) }],
+    };
+    const from: LonLat = [-73.991, lat0 + 0.0005];
+    const to: LonLat = [-73.99 + 5 * 0.0095, lat0 + 4 * step + 0.0004];
+    const t = planTrain(d2, from, to, 999, walk)!;
+    expect(t.legs.map((l) => l.ref)).toEqual(['6', 'L']);
+    expect(t.legs[0].to.id).toBe('s_4');
+    expect(t.legs[1].from.id).toBe('s_4');
+    expect(t.stops).toBe(4 + 5);
+    expect(t.rideMinutes).toBeCloseTo(WAIT_MIN + 9 * PER_STOP_MIN + TRANSFER_MIN, 6);
   });
 });

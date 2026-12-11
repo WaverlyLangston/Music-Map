@@ -43,7 +43,13 @@ When a decision changes, update this file (and the Project doc) before building 
    than 3 events fall inside the cap, widen just enough to include the nearest 3. Never zoom closer than a few blocks.
 4. Draw the full **Dusk composition** for those events, as in `claude/tuned-in-dusk-map-prompt.md`: tilted plane,
    north up, soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
-   with line circles, NYC street signs, and one card per venue (see Map cards below).
+   with line circles, small street labels, and one card per venue (see Map cards below).
+   - **Street labels (2026-12-11, replacing the green NYC street signs):** the main streets of each route are named in
+     small spaced capitals (DM Mono) after a small coral dot, set just beside the street, like a printed setlist.
+     Vertical streets read bottom to top. Two alternatives can be compared with a test-only switch:
+     `?labels=ticket` (an outlined ticket stub on the street) and `?labels=liner` (Instrument Serif italic).
+   - **Tubes:** 12 px across (was 16); drawn above water, parks and the static so each line keeps its colour along
+     its whole length (it used to turn grey under rivers, parks and dense static).
 
 ### Map cards (decided 2026-12-10)
 - **One card per venue per night.** A venue with several shows that night keeps a single card (design: Option A,
@@ -61,7 +67,8 @@ When a decision changes, update this file (and the Project doc) before building 
 ### Moving around
 - When the user pans or zooms, the composition fades: cards, route clearings, signs and tubes hide. The static stays,
   and dots for every venue with events today glow through it.
-- **Tap a dot:** draw that venue's walking route (and the train option where it isn't slower) from the current
+- **Tap a dot:** draw that venue's walking route and **always** a subway option (changing lines when needed, even when
+  it is slower than walking; Waverly, 2026-12-11) from the current
   origin, clear the static along it, show its card, and open the dot sheet. Tapping empty map closes them.
 - **Reset button:** small, lower right above the nav bar. Returns to the first-load view: origin back to the user's
   location (or fallback point), search cleared, full composition redrawn.
@@ -143,13 +150,14 @@ today in start order, each with:
   parks, subway routes with line colours, stations) as one PMTiles file, small enough for GitHub Pages (target ≤50 MB).
 - **Walking routes:** a compact NYC pedestrian graph (trunk roads dropped) built from the same OSM extract; A* in a
   web worker at 80 m/min. Train option per the design doc's rule (walk to station + 3 min wait + 1.8 min per stop +
-  walk out; only where not slower than walking).
+  4 min per change of line, at most two changes + walk out). In the first-load and search compositions it is shown
+  only where not slower than walking; a tapped venue always shows it. The card lists one line bullet per line ridden.
 - The data currently covers December 2026 only. Empty days must look intentional. A test-only URL override
   (`?now=2026-12-12T19:00`) sets "now".
 
 ## Look
 - Dusk palette and type from the design doc: background `#1C1824`, cards `rgba(36,31,46,.92)` with 6 px radius,
-  Instrument Serif names, DM Mono details, Overpass street signs, coral `#F2917E` "you" dot.
+  Instrument Serif names, DM Mono details and street labels, coral `#F2917E` "you" dot.
 - UI chrome (nav bar, search bar, sheets, panels, tables) uses the same dark plum card style. Dark theme only.
 - Gentle fades; respect reduced motion. Tap targets ≥44 px; text contrast WCAG AA.
 

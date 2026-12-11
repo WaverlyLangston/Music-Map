@@ -79,7 +79,19 @@ const FADE_MS = 320;
 let protocolAdded = false;
 
 interface PlacedCard { id: string; el: HTMLElement; dx: number; dy: number; lead: [Pt, Pt]; at: LonLat }
-interface PlacedSign { el: HTMLElement; at: LonLat; along: LonLat; w: number }
+/**
+ * Street label style along the routes (2026-12-11: the green NYC street signs were dropped). Default 'setlist':
+ * small spaced capitals after a coral dot, beside the street, like a printed setlist. Test-only alternatives for comparison:
+ * `?labels=ticket` (a small outlined ticket stub) and `?labels=liner` (Instrument Serif italic, like liner notes).
+ */
+const LABEL_STYLE = (() => {
+  const v = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('labels') : null;
+  return v === 'ticket' || v === 'liner' ? v : 'setlist';
+})();
+
+interface PlacedSign { el: HTMLElement; at: LonLat; along: LonLat; w: number; lift: number }
+/** Text-only labels sit just beside their street (CSS px between the line and the text); the ticket sits on it. */
+const LABEL_LIFT = LABEL_STYLE === 'ticket' ? 0 : 3;
 
 export class MapEngine {
   readonly map: MLMap;
@@ -398,7 +410,7 @@ export class MapEngine {
       type: 'FeatureCollection',
       features: routes.flatMap((i) => (i.route!.stubs ?? []).filter((s) => s.length > 1).map((s) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates: s } }))),
     });
-    this.tubeSpecs = items.filter((i) => i.train && i.train.tube.length > 1).map((i) => ({ ref: i.train!.ref, color: i.train!.muted ?? i.train!.colour ?? '#9F9D9E', coords: i.train!.tube }));
+    this.tubeSpecs = items.flatMap((i) => (i.train?.legs ?? []).filter((l) => l.tube.length > 1).map((l) => ({ ref: l.ref, color: l.muted ?? l.colour ?? '#9F9D9E', coords: l.tube })));
     (this.map.getSource('circles') as GeoJSONSource).setData({ type: 'FeatureCollection', features: [] });
     this.setLayerOpacity(0, 0);
     this.tubes?.fade(0, 0);
@@ -425,7 +437,9 @@ export class MapEngine {
       this.tubesLoading = import('./tubes').then(async (m) => {
         await this.styleReady;
         this.tubes = new m.TubesLayer();
-        this.map.addLayer(this.tubes, 'water');
+        // Above water, parks, streets and the static (so the line colour stays the same all along: under the water
+        // or the denser static it used to turn grey), below the walking routes, stubs and dots.
+        this.map.addLayer(this.tubes, 'stubs');
         this.queueLayout();
       });
     }
@@ -785,7 +799,7 @@ export class MapEngine {
 
   private placeSign(st: Street, signOcc: Occupancy, occ: Occupancy): boolean {
     const el = document.createElement('div');
-    el.className = 'msign';
+    el.className = `msign msign-${LABEL_STYLE}`;
     el.textContent = st.sign!;
     this.overlay.appendChild(el);
     const w = el.offsetWidth, h = el.offsetHeight;
@@ -809,13 +823,15 @@ export class MapEngine {
       const { p, q } = at(f);
       const s = this.project(p);
       const ang = this.screenAngle(p, q);
-      const c = signOcc.costRotRect(s[0], s[1], w + 4, h + 4, ang) + Math.abs(f - 0.5) * 4;
-      if (!best || c < best.c) best = { p, q, ang, c, s };
+      const lift = LABEL_LIFT ? h / 2 + LABEL_LIFT : 0;
+      const c0: Pt = [s[0] + Math.sin(ang) * lift, s[1] - Math.cos(ang) * lift];
+      const c = signOcc.costRotRect(c0[0], c0[1], w + 4, h + 4, ang) + Math.abs(f - 0.5) * 4;
+      if (!best || c < best.c) best = { p, q, ang, c, s: c0 };
     }
     if (!best || best.c >= 40) { el.remove(); return false; }
     signOcc.markRotRect(best.s[0], best.s[1], w + 6, h + 6, best.ang);
     occ.markRotRect(best.s[0], best.s[1], w + 6, h + 6, best.ang, 2);
-    this.signs.push({ el, at: best.p, along: best.q, w });
+    this.signs.push({ el, at: best.p, along: best.q, w, lift: LABEL_LIFT ? h / 2 + LABEL_LIFT : 0 });
     return true;
   }
 
@@ -829,6 +845,8 @@ export class MapEngine {
     let ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
     if (ang > Math.PI / 2) ang -= Math.PI;
     if (ang < -Math.PI / 2) ang += Math.PI;
+    // near-vertical streets read bottom to top, as on printed maps
+    if (ang > Math.PI * 0.42) ang -= Math.PI;
     return ang;
   }
 
@@ -857,12 +875,19 @@ export class MapEngine {
     if (it.train) {
       const t = document.createElement('div');
       t.className = 'mcard-train';
-      const b = document.createElement('span');
-      b.className = 'bullet';
-      b.style.background = it.train.muted ?? it.train.colour ?? '#9F9D9E';
-      if (/^[NQRW]$/.test(it.train.ref)) b.style.color = '#1C1824';
-      b.textContent = it.train.ref === 'SIR' ? 'SIR' : it.train.ref;
-      t.append('or ', b, ` ${Math.max(1, Math.round(it.train.minutes))} min`);
+      t.append('or ');
+      // one bullet per line ridden (a change of line between them)
+      const legs = it.train.legs?.length ? it.train.legs : [it.train];
+      legs.forEach((l, k) => {
+        const b = document.createElement('span');
+        b.className = 'bullet';
+        b.style.background = l.muted ?? l.colour ?? '#9F9D9E';
+        if (/^[NQRW]$/.test(l.ref)) b.style.color = '#1C1824';
+        b.textContent = l.ref;
+        if (k) t.append(' ');
+        t.append(b);
+      });
+      t.append(` ${Math.max(1, Math.round(it.train.minutes))} min`);
       el.appendChild(t);
     }
     return el;
@@ -885,7 +910,7 @@ export class MapEngine {
     for (const s of this.signs) {
       const p = this.project(s.at);
       const ang = this.screenAngle(s.at, s.along);
-      s.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) rotate(${((ang * 180) / Math.PI).toFixed(2)}deg) translate(-50%, -50%)`;
+      s.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) rotate(${((ang * 180) / Math.PI).toFixed(2)}deg) translate(-50%, calc(-50% - ${s.lift.toFixed(1)}px))`;
     }
   }
 
@@ -934,7 +959,7 @@ export class MapEngine {
       layoutSeq: this.layoutSeq,
       camera: this.camera(),
       origin: this.origin ? this.project(this.origin) : null,
-      items: this.items.map((i) => ({ id: i.id, name: i.name, acts: i.acts, time: i.time, walkMin: i.walkMin, here: !!i.here, train: i.train ? { ref: i.train.ref, minutes: i.train.minutes } : null, at: this.project([i.lon, i.lat]) })),
+      items: this.items.map((i) => ({ id: i.id, name: i.name, acts: i.acts, time: i.time, walkMin: i.walkMin, here: !!i.here, train: i.train ? { ref: i.train.ref, refs: (i.train.legs ?? []).map((l) => l.ref), minutes: i.train.minutes } : null, at: this.project([i.lon, i.lat]) })),
       dots: this.todayDots.map((v) => ({ id: v.id, at: this.project([v.lon, v.lat]), r: this.compIds.has(v.id) ? 3.6 : 2.6, comp: this.compIds.has(v.id) }))
         .filter((d) => d.at[0] >= 0 && d.at[1] >= 0 && d.at[0] <= W && d.at[1] <= H),
       routes: this.items.filter((i) => i.route).map((i) => ({ id: i.id, line: pts(i.route!.coords), stubs: (i.route!.stubs ?? []).map(pts) })),

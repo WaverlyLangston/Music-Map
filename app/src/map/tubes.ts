@@ -2,7 +2,7 @@
  * Subway tubes: a three.js custom layer (MapLibre CustomLayerInterface) drawing glossy "Windows Pipes" tubes deep
  * below the street for each train option's stop-to-stop slice, each end curving smoothly up into a vertical shaft
  * of the same diameter (one swept tube, no ball joints). Deeper still: a faint grid floor and a soft glow of the
- * line colour; halfway down: a dark translucent veil so the street reads as the top layer.
+ * line colour.
  *
  * Geometry is built in local metres around the composition centre (x east, y north, z up) and mapped to MapLibre's
  * mercator world with one model matrix, so float precision stays good. Lazy-loaded (three.js is a separate chunk).
@@ -23,7 +23,7 @@ export interface TubeFrame {
   mPerPx: number;
 }
 
-export const TUBE_DIAMETER_PX = 16;
+export const TUBE_DIAMETER_PX = 12;
 export const TUBE_DEPTH_PX = 150;
 
 const tubeVS = `
@@ -96,13 +96,6 @@ varying float vFade;
 void main() {
   float a = 0.22 * vFade * uOpacity;
   gl_FragColor = vec4(uColor * a, a);
-}`;
-
-const veilFS = `
-uniform float uOpacity;
-void main() {
-  float a = 0.42 * uOpacity;
-  gl_FragColor = vec4(vec3(0.098, 0.082, 0.125) * a, a);
 }`;
 
 const premulBlend = {
@@ -287,11 +280,8 @@ export class TubesLayer implements CustomLayerInterface {
     gg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
     const grid = new THREE.LineSegments(gg, this.mat(gridFS, gridVS, { uColor: { value: new THREE.Color('#8C7AA6') }, uRadius: { value: extent } }, { depthWrite: false }));
     grid.renderOrder = 1;
-    // dark veil halfway down
-    const veil = new THREE.Mesh(new THREE.PlaneGeometry(extent * 2.4, extent * 2.4), this.mat(veilFS, ribbonVS, {}, { depthWrite: false, side: THREE.DoubleSide }));
-    veil.position.z = -D * 0.5;
-    veil.renderOrder = 8;
-    this.group.add(grid, veil);
+    // (no dark veil: drawn above the streets and static now, it would dim them, and it greyed the tube unevenly)
+    this.group.add(grid);
     for (const o of this.group.children) o.frustumCulled = false;
     this.map?.triggerRepaint();
   }

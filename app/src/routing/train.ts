@@ -1,10 +1,14 @@
-// The spec's train rule: walk to a station entrance + 3 min wait + 1.8 min per stop + walk out from the exit
-// station; one line, no transfers; offered only when the total is not slower than walking.
+// The spec's train rule: walk to a station entrance + 3 min wait + 1.8 min per stop (+ 4 min per change of line,
+// at most two changes) + walk out from the exit station. In the composition it is offered only when not slower than
+// walking; a tapped venue always gets one (Waverly, 2026-12-11).
 import { haversine, type LonLat } from './graph';
 import { WALK_M_PER_MIN } from './astar';
 
 export const WAIT_MIN = 3;
 export const PER_STOP_MIN = 1.8;
+/** Changing lines inside a station: walk between platforms + wait for the next train. */
+export const TRANSFER_MIN = 4;
+export const MAX_TRANSFERS = 2;
 
 export interface SubwayStation {
   id: string;
@@ -39,8 +43,12 @@ export interface TrainOption {
   rideMinutes: number;
   walkOutMinutes: number;
   minutes: number;
-  /** stop-to-stop slice of the route shape, in travel direction */
+  /** first leg's stop-to-stop slice (legacy; draw `legs`) */
   tube: LonLat[];
+  /** one per line ridden, in order (a change of line at a station between them) */
+  legs: TrainLeg[];
+  /** slower than walking (only returned with `always`) */
+  slower: boolean;
 }
 
 /** Walking metres from `origin` to each point (null when unreachable). */
@@ -51,6 +59,8 @@ export interface TrainOptions {
   radius?: number;
   /** at most this many nearest stations per end (default 8) */
   maxStations?: number;
+  /** return the fastest trip even when it is slower than walking (marked `slower`) */
+  always?: boolean;
 }
 
 function near(stations: SubwayStation[], p: LonLat, radius: number, max: number) {
@@ -88,9 +98,22 @@ export function tubeSlice(r: SubwayRoute, ia: number, ib: number): LonLat[] {
   return a <= b ? s : s.reverse();
 }
 
+export interface TrainLeg {
+  ref: string;
+  colour: string | null;
+  muted: string | null;
+  from: { id: string; name: string };
+  to: { id: string; name: string };
+  stops: number;
+  /** stop-to-stop slice of the route shape, in travel direction */
+  tube: LonLat[];
+}
+
 /**
- * The fastest one-line subway trip from `from` to `to`, or null when there is none or it is slower than
- * `walkMinutes` (the walking time of the same trip).
+ * The fastest subway trip from `from` to `to` with at most MAX_TRANSFERS changes between lines at one station
+ * (a station complex is one station in subway.json), or null when there is none. Timing: walk in + 3 min wait +
+ * 1.8 min per stop + TRANSFER_MIN per change + walk out. By default null when slower than `walkMinutes`;
+ * with `opts.always` the trip is returned anyway, marked `slower`.
  */
 export function planTrain(data: SubwayData, from: LonLat, to: LonLat, walkMinutes: number, walk: WalkMeters,
   opts: TrainOptions = {}): TrainOption | null {
@@ -99,42 +122,113 @@ export function planTrain(data: SubwayData, from: LonLat, to: LonLat, walkMinute
   const A = near(data.stations, from, radius, max);
   const B = near(data.stations, to, radius, max);
   if (!A.length || !B.length) return null;
-  const aIds = new Set(A.map((s) => s.id));
-  const bIds = new Set(B.map((s) => s.id));
-  // only lines serving both ends matter
-  const routes = data.routes.filter((r) => r.stops.some((s) => aIds.has(s)) && r.stops.some((s) => bIds.has(s)));
-  if (!routes.length) return null;
   const inA = access(A, from, walk);
   const outB = access(B, to, walk);
+  if (!inA.size || !outB.size) return null;
   const byId = new Map(data.stations.map((s) => [s.id, s]));
-  let best: TrainOption | null = null;
-  for (const r of routes) {
-    for (let ia = 0; ia < r.stops.length; ia++) {
-      const wa = inA.get(r.stops[ia]);
-      if (!wa) continue;
-      for (let ib = 0; ib < r.stops.length; ib++) {
-        if (ib === ia) continue;
-        const wb = outB.get(r.stops[ib]);
-        if (!wb) continue;
-        const stops = Math.abs(ib - ia);
-        const walkIn = wa.meters / WALK_M_PER_MIN;
-        const walkOut = wb.meters / WALK_M_PER_MIN;
-        const ride = WAIT_MIN + PER_STOP_MIN * stops;
-        const total = walkIn + ride + walkOut;
-        if (!best || total < best.minutes) {
-          const sa = byId.get(r.stops[ia])!, sb = byId.get(r.stops[ib])!;
-          const line = data.lines[r.ref];
-          best = {
-            ref: r.ref, colour: line?.colour ?? null, muted: line?.muted ?? null,
-            from: { id: sa.id, name: sa.name, entrance: wa.entrance },
-            to: { id: sb.id, name: sb.name, entrance: wb.entrance },
-            stops, walkInMinutes: walkIn, rideMinutes: ride, walkOutMinutes: walkOut, minutes: total,
-            tube: tubeSlice(r, ia, ib),
-          };
-        }
+  // routes serving each station (for transfers)
+  const at = new Map<string, [number, number][]>();
+  data.routes.forEach((r, ri) => r.stops.forEach((sid, si) => {
+    const l = at.get(sid);
+    if (l) l.push([ri, si]); else at.set(sid, [[ri, si]]);
+  }));
+
+  // Dijkstra over (route, stop, transfers used). Small graph (a few thousand states).
+  const T = MAX_TRANSFERS + 1;
+  const key = (ri: number, si: number, t: number) => (ri * 4096 + si) * T + t;
+  const dist = new Map<number, number>();
+  const prev = new Map<number, number>(); // state -> previous state (-1: boarded from the street)
+  const heap: [number, number][] = []; // [cost, key]
+  const push = (c: number, k: number, from: number) => {
+    const d = dist.get(k);
+    if (d != null && d <= c) return;
+    dist.set(k, c);
+    prev.set(k, from);
+    heap.push([c, k]);
+    let i = heap.length - 1;
+    while (i > 0) { const pI = (i - 1) >> 1; if (heap[pI][0] <= heap[i][0]) break; [heap[pI], heap[i]] = [heap[i], heap[pI]]; i = pI; }
+  };
+  const pop = (): [number, number] | undefined => {
+    const top = heap[0];
+    const last = heap.pop()!;
+    if (heap.length) {
+      heap[0] = last;
+      let i = 0;
+      for (;;) {
+        const l = 2 * i + 1, r = l + 1;
+        let m = i;
+        if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+        if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+        if (m === i) break;
+        [heap[m], heap[i]] = [heap[i], heap[m]];
+        i = m;
       }
     }
+    return top;
+  };
+  for (const [sid, w] of inA) {
+    for (const [ri, si] of at.get(sid) ?? []) push(w.meters / WALK_M_PER_MIN + WAIT_MIN, key(ri, si, 0), -1);
   }
-  if (!best || best.minutes > walkMinutes) return null;
-  return best;
+  let best: { cost: number; k: number } | null = null;
+  const boarded = new Map<number, number>(); // key -> stop index boarded on this leg (to require >= 1 stop)
+  while (heap.length) {
+    const [c, k] = pop()!;
+    if (c !== dist.get(k)) continue;
+    if (best && c >= best.cost) break;
+    const t = k % T, rs = (k - t) / T, ri = Math.floor(rs / 4096), si = rs % 4096;
+    const r = data.routes[ri];
+    const sid = r.stops[si];
+    const p = prev.get(k)!;
+    const legStart = p === -1 || Math.floor(((p - (p % T)) / T) / 4096) !== ri ? si : boarded.get(p)!;
+    boarded.set(k, legStart);
+    // arrive (only after riding at least one stop on this leg)
+    const out = outB.get(sid);
+    if (out && legStart !== si) {
+      const total = c + out.meters / WALK_M_PER_MIN;
+      if (!best || total < best.cost) best = { cost: total, k };
+    }
+    for (const sj of [si - 1, si + 1]) if (sj >= 0 && sj < r.stops.length) push(c + PER_STOP_MIN, key(ri, sj, t), k);
+    if (t < MAX_TRANSFERS && legStart !== si) {
+      for (const [rj, sk] of at.get(sid) ?? []) if (rj !== ri) push(c + TRANSFER_MIN, key(rj, sk, t + 1), k);
+    }
+  }
+  if (!best) return null;
+
+  // walk back to legs
+  const chain: { ri: number; si: number }[] = [];
+  for (let k = best.k; k !== -1; k = prev.get(k)!) {
+    const t = k % T, rs = (k - t) / T;
+    chain.push({ ri: Math.floor(rs / 4096), si: rs % 4096 });
+  }
+  chain.reverse();
+  const legs: TrainLeg[] = [];
+  let a = 0;
+  for (let i = 1; i <= chain.length; i++) {
+    if (i === chain.length || chain[i].ri !== chain[a].ri) {
+      const r = data.routes[chain[a].ri];
+      const ia = chain[a].si, ib = chain[i - 1].si;
+      if (ia !== ib) {
+        const line = data.lines[r.ref];
+        const sa = byId.get(r.stops[ia])!, sb = byId.get(r.stops[ib])!;
+        legs.push({ ref: r.ref, colour: line?.colour ?? null, muted: line?.muted ?? null, from: { id: sa.id, name: sa.name }, to: { id: sb.id, name: sb.name }, stops: Math.abs(ib - ia), tube: tubeSlice(r, ia, ib) });
+      }
+      a = i;
+    }
+  }
+  if (!legs.length) return null;
+  const first = legs[0], last = legs[legs.length - 1];
+  const wa = inA.get(first.from.id)!, wb = outB.get(last.to.id)!;
+  const walkIn = wa.meters / WALK_M_PER_MIN, walkOut = wb.meters / WALK_M_PER_MIN;
+  const stops = legs.reduce((n, l) => n + l.stops, 0);
+  const ride = WAIT_MIN + PER_STOP_MIN * stops + TRANSFER_MIN * (legs.length - 1);
+  const minutes = walkIn + ride + walkOut;
+  const slower = minutes > walkMinutes;
+  if (slower && !opts.always) return null;
+  return {
+    ref: first.ref, colour: first.colour, muted: first.muted,
+    from: { ...first.from, entrance: wa.entrance },
+    to: { ...last.to, entrance: wb.entrance },
+    stops, walkInMinutes: walkIn, rideMinutes: ride, walkOutMinutes: walkOut, minutes,
+    tube: first.tube, legs, slower,
+  };
 }

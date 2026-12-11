@@ -177,3 +177,17 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   Outlook.com. Times are written in UTC from the New York start; end = start + 2 h; untimed = all-day. The build
   writes one .ics per event (Vite plugin `icsFiles` in `vite.config.ts`). For the native wrap, a calendar plugin
   (EventKit / CalendarContract) would add events without leaving the app.
+- 2026-12-11 — **Waverly's map edits:** (1) Transit always on a tapped venue: `planTrain` now finds trips with up to
+  two changes of line (Dijkstra over route × stop × changes; 4 min per change, inside one station complex — subway.json
+  merges complexes into one station) and, with `always`, returns slower trips marked `slower`; the composition still
+  shows only trips not slower than walking. Check before the change (6 origins × 148 venues): every venue within the
+  30-min cap had a one-line trip, but 30–60 % were hidden as slower; beyond the cap 4–35 venues per origin had no
+  one-line trip. After: every venue reachable on foot gets a trip (about half of the far ones need a change). No buses
+  needed. Exception: St. George Theatre (Staten Island) — the walking network has no ferry, so no route at all.
+  (2) Tubes 12 px (was 16). (3) Tubes drawn above water, parks, streets and the static (inserted before `stubs`, was
+  before `water`): the line colour was being covered by the 82 % water fill, parks and the static, so it turned grey
+  in places; the dark "veil" plane is gone with it. (4) Street labels: setlist style by default (see spec), offset
+  beside the street; `?labels=ticket|liner` alternatives. (5) Search filters: no placeholders in venue/performer;
+  date/time inputs drop the platform look (`appearance: none`), raised plum background, coral focus; time note reads
+  "Shows without a listed time are excluded from results when a time filter is set." (6) e2e pan test starts its drag
+  on empty map (it started on a card and failed before these edits too).

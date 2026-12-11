@@ -29,7 +29,8 @@ test('pan fades the composition; dots glow; reset brings the first-load view bac
   const first = await snapshot(page);
   const v0 = (await view(page))!;
   const box = (await page.locator('#page-map .map-root').boundingBox())!;
-  const cx = box.x + box.width / 2, cy = box.y + box.height * 0.6;
+  // start the drag on empty map (below the composition), not on a card
+  const cx = box.x + box.width / 2, cy = box.y + box.height * 0.82;
   await page.mouse.move(cx, cy);
   await page.mouse.down();
   for (let i = 1; i <= 10; i++) await page.mouse.move(cx + i * 8, cy + i * 6);

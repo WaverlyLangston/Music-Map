@@ -249,9 +249,43 @@ button.menu-item:hover,
   padding: 0 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--bg);
+  /* a step up from the editor card: same plum family, slight contrast */
+  background: var(--card-raised);
+  color: var(--ink);
+  font-family: var(--font-mono);
   font-size: 14px;
   color-scheme: dark;
+  accent-color: var(--coral);
+}
+.filter-field input:focus-visible {
+  border-color: var(--coral);
+  outline: none;
+}
+/* date and time: drop the platform look (iOS draws grey pills with blue text) */
+.filter-field input[type='date'],
+.filter-field input[type='time'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+.filter-field input[type='date']::-webkit-date-and-time-value,
+.filter-field input[type='time']::-webkit-date-and-time-value {
+  text-align: left;
+  color: var(--ink);
+}
+.filter-field input::-webkit-datetime-edit-fields-wrapper {
+  color: var(--ink);
+}
+.filter-field input::-webkit-datetime-edit {
+  flex: 1;
+}
+.filter-field input::-webkit-calendar-picker-indicator {
+  margin-left: auto;
+  opacity: 0.7;
+  cursor: pointer;
 }
 .filter-field input::placeholder {
   color: var(--ink-faint);
