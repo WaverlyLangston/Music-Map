@@ -167,3 +167,13 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   (time + up to two performers), later sets of one act as faint "2nd set" lines, at most three lines then "+ N more
   tonight", walk/train once at the bottom. Not chosen: a paged card with left/right arrows (Option B). Spec "Map
   cards", rule A10, data contract `show.cardLines` (planned). Not built yet.
+- 2026-12-11 — **Waverly's design edits:** search page shows no result count (screen readers still hear it when
+  filtering); the date chip reads "date"; results stay sorted earliest first (they already were). "Tuned In" logo top
+  left of every page (`components/Logo.tsx`; layout B keeps it in the top bar). Bottom-bar emblems grouped in the
+  centre with wider gaps (`column-gap: clamp(56px, 26vw − 30px, 160px)`). **Add to calendar** after starring
+  (`components/AddToCalendar.tsx`, `logic/calendar.ts`): iPhone = the build's static `data/ics/<id>.ics` (served as
+  text/calendar, which Safari opens in the Calendar add sheet; a data: URL for saved shows that left the data); Android
+  = Google Calendar template link (the Calendar app takes it when installed); computer = a choice of Google, .ics,
+  Outlook.com. Times are written in UTC from the New York start; end = start + 2 h; untimed = all-day. The build
+  writes one .ics per event (Vite plugin `icsFiles` in `vite.config.ts`). For the native wrap, a calendar plugin
+  (EventKit / CalendarContract) would add events without leaving the app.

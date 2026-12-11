@@ -1,6 +1,29 @@
 import { defineConfig } from 'vitest/config';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { readFileSync, existsSync } from 'node:fs';
+import type { Plugin } from 'vite';
+import { buildEntry, icsPath, inputFromAppEvent, toICS } from './src/logic/calendar';
+import type { AppFile } from './src/data/load';
+
+/** One .ics per event in app.json (data/ics/<id>.ics) for "Add to calendar" on iPhones (src/logic/calendar.ts). */
+function icsFiles(): Plugin {
+  return {
+    name: 'ics-files',
+    apply: 'build',
+    generateBundle() {
+      const src = new URL('./public/data/app/app.json', import.meta.url);
+      if (!existsSync(src)) return;
+      const f = JSON.parse(readFileSync(src, 'utf8')) as AppFile;
+      const venues = new Map(f.venues.map((v) => [v.id, v]));
+      const stamp = new Date(f.generated_at || Date.now());
+      for (const e of f.events) {
+        const ics = toICS(buildEntry(inputFromAppEvent(e, venues.get(e.v))), e.id, isNaN(+stamp) ? new Date() : stamp);
+        this.emitFile({ type: 'asset', fileName: icsPath(e.id), source: ics });
+      }
+    },
+  };
+}
 
 // BASE_PATH: '/Music-Map/' for GitHub Pages (default), './' for the Capacitor wrap.
 // All runtime URLs are built from import.meta.env.BASE_URL, so the same code serves both.
@@ -10,13 +33,14 @@ export default defineConfig({
   base,
   plugins: [
     preact(),
+    icsFiles(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       includeAssets: ['icons/*.png', 'favicon.svg'],
       manifest: {
-        name: 'Tuned in',
-        short_name: 'Tuned in',
+        name: 'Tuned In',
+        short_name: 'Tuned In',
         description: 'Live music near you in New York City, tonight and this month.',
         lang: 'en-US',
         start_url: '.',

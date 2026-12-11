@@ -29,7 +29,10 @@
 .navbar {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* three tabs grouped in the centre, spread apart (wider gaps on wider screens) */
+  grid-template-columns: repeat(3, 64px);
+  justify-content: center;
+  column-gap: clamp(56px, calc(26vw - 30px), 160px);
   align-items: center;
   height: calc(var(--nav-h) + var(--safe-bottom));
   padding: 0 calc(12px + var(--safe-right)) var(--safe-bottom) calc(12px + var(--safe-left));
@@ -170,4 +173,32 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dim);
+}
+
+/* ---------- logo (top left of every page) ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  color: var(--coral);
+  user-select: none;
+}
+.logo-word {
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.map-logo {
+  position: absolute;
+  z-index: 10;
+  top: calc(var(--safe-top) + 12px);
+  left: calc(16px + var(--safe-left));
+  pointer-events: none;
+  text-shadow: 0 1px 8px rgba(28, 24, 36, 0.9);
+}
+.page-logo {
+  display: flex;
 }

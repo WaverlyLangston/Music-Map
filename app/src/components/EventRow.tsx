@@ -5,6 +5,7 @@
  * The whole row opens the event sheet; the venue name is the row's keyboard-focusable button.
  */
 import { Star } from './Star';
+import { offerCalendar } from './AddToCalendar';
 import { saves, toggleStar } from '../state/saves';
 import { snapshotOf, type EventView } from '../logic/events';
 import { whenLines } from './EventSheet';
@@ -20,7 +21,10 @@ export function EventRow({ event, onOpen }: { event: EventView; onOpen: (id: str
   return (
     <li class="erow" onClick={() => onOpen(event.id)}>
       <div class="erow-star">
-        <Star on={starred} size={18} label={sh.label} onToggle={(on) => toggleStar(event.id, row?.snapshot ?? snapshotOf(event), on)} />
+        <Star on={starred} size={18} label={sh.label} onToggle={(on) => {
+          toggleStar(event.id, row?.snapshot ?? snapshotOf(event), on);
+          if (on) offerCalendar(event);
+        }} />
       </div>
       <div class="c c-venue">
         <button

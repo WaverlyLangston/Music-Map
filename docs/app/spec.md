@@ -1,7 +1,7 @@
-# App UI spec — "Tuned in" (working name)
+# App UI spec — "Tuned In"
 
 Repo copy of the Project doc `claude/app-ui-spec.md` (keep the two in sync). The single source of truth for the web
-build and the app wrap. Map look: Project doc `claude/tuned-in-dusk-map-prompt.md`. Updated 2026-12-10.
+build and the app wrap. Map look: Project doc `claude/tuned-in-dusk-map-prompt.md`. Updated 2026-12-11.
 When a decision changes, update this file (and the Project doc) before building on it.
 
 ## Platform plan
@@ -23,7 +23,11 @@ When a decision changes, update this file (and the Project doc) before building 
 - **Origin:** the point walks are measured from — the user's location, a searched point, or the fallback point.
 
 ## Navigation
-- Bottom bar, three small emblems: **left = profile**, **centre = map (default page)**, **right = search**.
+- Bottom bar, three small emblems: **left = profile**, **centre = map (default page)**, **right = search**. They are
+  grouped in the centre and spread well apart (the gap grows with the screen width).
+- **Logo:** a "Tuned In" wordmark (the coral "you" dot with its ring, then the name in Instrument Serif) at the top
+  left of every page. On the map and search pages the search bar sits below it on phones. Desktop layout B shows it
+  in the top bar instead.
 - Each page keeps its last state for the session (map camera and origin, open sheet, search text, filters, scroll
   position, open subpage). A new session (app closed or browser tab closed) opens every page at its default.
 - Subpages (full history lists, account panels) get browser history entries, so the device back gesture works.
@@ -82,11 +86,20 @@ today in start order, each with:
 - link to buy tickets or to the event page
 - star (save). Once starred, an **"attended?"** checkbox appears beside it; it can be ticked once the event has
   started.
+- **Add to calendar:** turning a star on (anywhere) opens a popup, "Add this show to your calendar?", with **No**
+  (closes) and **Yes**. Not asked when unstarring or for shows already under way. Yes: iPhone/iPad opens the show's
+  .ics in the Calendar "Add Event" sheet; Android opens Google Calendar's prefilled new-event page; computers choose
+  Google Calendar, Apple / Outlook app / other (.ics download) or Outlook.com. Phones then offer the other choices in
+  case nothing opened. The entry: title "<event name> @ <venue>", or "<venue>: <performer, performer, …>" with no
+  event name; start = listed start in New York time, end two hours later (no end time is listed); shows with no time
+  are all-day on their date; location = venue and address; the description repeats event, venue, performers, date,
+  time, price, the ticket or event page link and the venue website.
 
 ## Search page
-- Top: a search bar styled like the map's, then filters: **venue**, **performer**, **date** (default today onward),
+- Top: a search bar styled like the map's, then filters: **venue**, **performer**, **date** (default: from today on; the chip reads "date"),
   **time** (start after / before), and a **Saved** toggle that shows only future starred events.
-- Free text matches venue, performer and event names. Scope: all future events. Sorted by start, soonest first.
+- Free text matches venue, performer and event names. Scope: all future events. Sorted by date and start, earliest first (the default and only order). No
+  result count is shown.
 - **Results, one row per unique event.**
   - Wide screens: star · venue (event name below if any) · performers · date and start time · link · price.
   - Phone: three columns — (1) venue name with event name below if any; (2) performer names; (3) date/time with
@@ -153,7 +166,7 @@ Genre and event type; payments; push notifications; dedicated venue and performe
 attendance detection.
 
 ## Open decisions
-Desktop proportions · account menu contents · app name · how attendance is confirmed beyond self-report.
+Desktop proportions · account menu contents · how attendance is confirmed beyond self-report.
 
 ## Build decisions (2026-12-07, from the data check)
 - Events with no start time (36%) count as today for their whole listing date, sort after timed events and read

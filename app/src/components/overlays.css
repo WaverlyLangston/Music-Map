@@ -88,6 +88,12 @@
 .popup-actions .btn {
   flex: 1 1 auto;
 }
+.popup-actions.stacked {
+  flex-direction: column;
+}
+.popup-actions.stacked .btn {
+  width: 100%;
+}
 
 .star {
   color: var(--ink-dim);

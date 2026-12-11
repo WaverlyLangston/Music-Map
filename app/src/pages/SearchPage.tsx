@@ -10,6 +10,7 @@ import { appData, appDataError, ensureAppData } from '../data/store';
 import { filterEvents, hasActiveFilters, suggestions } from '../logic/search';
 import { viewOf, viewOfSnapshot, type EventView } from '../logic/events';
 import { formatDate, formatTime, isFuture, now, todayDate } from '../logic/time';
+import { Logo } from '../components/Logo';
 import './pages.css';
 
 type FilterId = NonNullable<SearchPageState['openFilter']>;
@@ -41,7 +42,7 @@ function chipLabel(id: FilterId, f: SearchFilters): string {
       if (f.dateFrom && f.dateTo) return f.dateFrom === f.dateTo ? shortDate(f.dateFrom) : `${shortDate(f.dateFrom)} – ${shortDate(f.dateTo)}`;
       if (f.dateFrom) return `from ${shortDate(f.dateFrom)}`;
       if (f.dateTo) return `today – ${shortDate(f.dateTo)}`;
-      return 'today onward';
+      return 'date';
     case 'time':
       if (f.after && f.before) return `${formatTime(f.after)} – ${formatTime(f.before)}`;
       if (f.after) return `after ${formatTime(f.after)}`;
@@ -98,7 +99,7 @@ function FilterEditor({ id, f, lists, maxDate }: { id: FilterId; f: SearchFilter
       )}
       <div class="filter-actions">
         <button class="btn" disabled={!isSet(id, f)} onClick={() => setFilters(CLEAR[id])}>
-          {id === 'date' ? 'today onward' : 'clear'}
+          clear
         </button>
         <button class="btn" onClick={() => updatePage('search', { openFilter: null })}>
           done
@@ -209,6 +210,7 @@ export function SearchPage({ visible }: { visible: boolean }) {
   return (
     <Page id="search" visible={visible} label="Search">
       <div class="search-top">
+        <Logo class="page-logo" />
         <SearchBar
           label="Search venues, performers and events"
           value={s.text}
@@ -241,8 +243,9 @@ export function SearchPage({ visible }: { visible: boolean }) {
       </div>
 
       <div class="results">
-        <p class="results-count faint" role="status" aria-live="polite">
-          {data && results.length ? `${results.length} ${results.length === 1 ? 'show' : 'shows'}${active ? '' : ' from today on'}` : ''}
+        {/* no visible count (design 2026-12-11); screen readers still hear the number of results when filtering */}
+        <p class="sr-only" role="status" aria-live="polite">
+          {data && active && results.length ? `${results.length} ${results.length === 1 ? 'show' : 'shows'}` : ''}
         </p>
         {empty ?? (
           <>

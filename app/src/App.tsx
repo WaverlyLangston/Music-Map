@@ -1,6 +1,7 @@
 import { NavBar } from './components/NavBar';
 import { ToastHost } from './components/Toast';
 import { DidYouGo } from './components/DidYouGo';
+import { AddToCalendar } from './components/AddToCalendar';
 import { MapPage } from './pages/MapPage';
 import { SearchPage } from './pages/SearchPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -25,6 +26,7 @@ export function App() {
       <NavBar page={page} onSelect={goTo} />
       <ToastHost />
       <DidYouGo />
+      <AddToCalendar />
     </div>
   );
 }

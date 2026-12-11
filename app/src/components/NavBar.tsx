@@ -1,4 +1,5 @@
 import type { PageId } from '../state/session';
+import { Logo } from './Logo';
 import './shell.css';
 
 const ITEMS: { id: PageId; label: string; icon: () => preact.JSX.Element }[] = [
@@ -43,7 +44,7 @@ export function NavBar({ page, onSelect }: { page: PageId; onSelect: (p: PageId)
   return (
     <nav class="navbar" aria-label="Main">
       {/* brand: shown only in desktop layout B's top bar */}
-      <span class="nav-brand name" aria-hidden="true">Tuned in</span>
+      <Logo class="nav-brand" />
       {ITEMS.map((it) => (
         <button
           key={it.id}

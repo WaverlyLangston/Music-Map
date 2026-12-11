@@ -7,7 +7,7 @@
  *   b        — map-centred: top bar (brand, map search, tabs), pages and sheets as a stack of right-hand panels
  */
 .nav-label,
-.nav-brand {
+.navbar .nav-brand {
   display: none;
 }
 .map-peek {
@@ -15,9 +15,10 @@
 }
 
 /* ================= provisional ================= */
-[data-layout='desktop'] .navbar {
-  grid-template-columns: repeat(3, 96px);
-  justify-content: center;
+/* the search bar is centred, so the logo fits beside it at the top left */
+[data-layout='desktop'] .map-search-wrap,
+[data-layout='a'] .map-search-wrap {
+  top: calc(var(--safe-top) + 12px);
 }
 [data-layout='desktop'] .sheet {
   left: 16px;
@@ -181,11 +182,13 @@
   border-bottom: 1px solid var(--line);
 }
 [data-layout='b'] .nav-brand {
-  display: block;
+  display: inline-flex;
   justify-self: start;
-  font-size: 26px;
-  line-height: 1;
-  color: var(--ink);
+}
+/* layout B: the logo lives in the top bar only */
+[data-layout='b'] .map-logo,
+[data-layout='b'] .page-logo {
+  display: none;
 }
 [data-layout='b'] .nav-item {
   display: inline-flex;
@@ -293,6 +296,7 @@
 [data-layout='a'] .page-map[hidden] .map-search-wrap,
 [data-layout='a'] .page-map[hidden] .map-reset,
 [data-layout='b'] .page-map[hidden] .map-search-wrap,
-[data-layout='b'] .page-map[hidden] .map-reset {
+[data-layout='b'] .page-map[hidden] .map-reset,
+[data-layout='a'] .page-map[hidden] .map-logo {
   visibility: hidden;
 }

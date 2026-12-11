@@ -24,6 +24,7 @@ import type { MapEngine, CompItem, Insets } from '../map/engine';
 import { autocomplete, lookup, type Place } from '../map/geosearch';
 import { layout, mapAlwaysShown } from '../state/layout';
 import './pages.css';
+import { Logo } from '../components/Logo';
 
 // ---------------------------------------------------------------------------------------------------------------
 // singletons (the map page stays mounted for the whole session)
@@ -456,6 +457,8 @@ export function MapPage({ visible }: { visible: boolean }) {
   return (
     <Page id="map" visible={visible} label="Map" class="map-page">
       <div ref={rootRef} class="map-root" aria-label="Map of tonight's shows" role="region" />
+
+      <Logo class="map-logo" />
 
       <div ref={searchRef} class="map-search-wrap">
         <SearchBar

@@ -20,6 +20,11 @@ async function starFromSearch(page: Page, e: Ev): Promise<void> {
   await expect(star).toBeVisible();
   await star.click();
   await expect(star).toHaveAttribute('aria-pressed', 'true');
+  // starring asks about the calendar; No closes it
+  const cal = page.getByRole('alertdialog', { name: 'Add this show to your calendar?' });
+  await expect(cal).toBeVisible();
+  await cal.getByRole('button', { name: 'No', exact: true }).click();
+  await expect(cal).toBeHidden();
   await input.fill('');
 }
 

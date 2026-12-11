@@ -34,6 +34,14 @@ test('axe: map, dot sheet, search, filters, event sheet, profile, subpage, menu,
   await page.waitForTimeout(500);
   // star one so the attended checkbox shows
   await page.getByRole('dialog', { name: s.items[0].name }).locator('button.star').first().click();
+  const cal = page.getByRole('alertdialog', { name: 'Add this show to your calendar?' });
+  await expect(cal).toBeVisible();
+  await page.waitForTimeout(400);
+  await scan(page, info, 'calendar popup');
+  await cal.getByRole('button', { name: 'Yes', exact: true }).click();
+  await scan(page, info, 'calendar choices');
+  await shot(page, info, 'calendar-choices');
+  await page.getByRole('alertdialog').getByRole('button', { name: /^(Cancel|Done)$/ }).click();
   await scan(page, info, 'map dot sheet');
   await shot(page, info, 'dot-sheet-starred');
   await page.goBack();

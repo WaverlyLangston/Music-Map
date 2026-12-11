@@ -10,7 +10,8 @@
 .map-search-wrap {
   position: absolute;
   z-index: 10;
-  top: calc(var(--safe-top) + 12px);
+  /* below the logo on phones */
+  top: calc(var(--safe-top) + 50px);
   left: 50%;
   transform: translateX(-50%);
   width: min(calc(100% - 32px), 420px);
@@ -59,7 +60,7 @@
   z-index: 10;
   left: 16px;
   right: 16px;
-  top: calc(var(--safe-top) + 70px);
+  top: calc(var(--safe-top) + 108px);
   max-width: 420px;
   margin: 0 auto;
 }
@@ -92,6 +93,9 @@
 .search-top .searchbar {
   max-width: 960px;
   margin: 0 auto;
+}
+.search-top .page-logo {
+  margin: 0 0 8px;
 }
 .filters {
   display: flex;
@@ -145,7 +149,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 8px 4px 16px;
+  padding: 8px 8px 4px 16px;
+}
+.page-logo-row {
+  padding: 12px 16px 0;
 }
 .profile-head h1 {
   margin: 0;

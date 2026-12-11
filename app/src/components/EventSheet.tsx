@@ -10,6 +10,7 @@
 import type { ComponentChildren } from 'preact';
 import { Sheet } from './Sheet';
 import { Star } from './Star';
+import { offerCalendar } from './AddToCalendar';
 import { saves, toggleStar, markAttended, canSetAttended } from '../state/saves';
 import { requestMapFocus } from '../state/mapFocus';
 import { viewOf, snapshotOf, type EventView } from '../logic/events';
@@ -25,7 +26,10 @@ export function SaveControls({ event, compact = false }: { event: EventView; com
   const hintId = `att-hint-${event.id}`;
   return (
     <div class={`save-controls${compact ? ' compact' : ''}`}>
-      <Star on={starred} label={label} onToggle={(on) => toggleStar(event.id, row?.snapshot ?? snapshotOf(event), on)} />
+      <Star on={starred} label={label} onToggle={(on) => {
+          toggleStar(event.id, row?.snapshot ?? snapshotOf(event), on);
+          if (on) offerCalendar(event);
+        }} />
       {(starred || row?.attended != null) && (
         <label class={`attended${started ? '' : ' is-disabled'}`}>
           <input

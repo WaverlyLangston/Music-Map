@@ -14,6 +14,7 @@ import { formatDate, isFuture, now } from '../logic/time';
 import type { PerformersFile } from '../data/load';
 import { AccountPanel } from '../components/AccountPanel';
 import { account } from '../state/account';
+import { Logo } from '../components/Logo';
 import './pages.css';
 
 const PREVIEW = 5;
@@ -166,6 +167,7 @@ export function ProfilePage({ visible }: { visible: boolean }) {
 
   return (
     <Page id="profile" visible={visible} label="Profile">
+      <Logo class="page-logo page-logo-row" />
       <div class="profile-col">
         <header class="profile-head">
           <h1 class="name">Your shows</h1>
