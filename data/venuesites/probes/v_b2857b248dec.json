@@ -1,7 +1,7 @@
 {
  "venue_id": "v_b2857b248dec",
  "venue_name": "Public Records",
- "probed_at": "2026-12-11T06:54:09+00:00",
+ "probed_at": "2026-12-11T06:54:04+00:00",
  "pages": [
   {
    "url": "https://publicrecords.nyc",
@@ -43,7 +43,7 @@
    },
    "text_len": 15529,
    "dec_dates_in_text": 0,
-   "seconds": 0.07,
+   "seconds": 0.3,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -118,7 +118,7 @@
    "final_url": "https://dice.fm/venue/public-records-w2qg",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 441901,
+   "bytes": 441898,
    "blocked": null,
    "title": "Public Records tickets and events - New York, United States of America",
    "jsonld_types": {
@@ -194,7 +194,7 @@
         "phone": null,
         "email": "hello@publicrecords.nyc"
        },
-       "followers_count": 115330,
+       "followers_count": 115252,
        "branch_url": null,
        "slug": "public-records-w2qg",
        "cover_image": {
@@ -203,7 +203,7 @@
        "impression_id": null,
        "following_info": {
         "description": "3rd most followed venue in New York",
-        "followers_count": 115330
+        "followers_count": 115252
        },
        "first_event_image": null,
        "image_gallery": [
@@ -574,7 +574,7 @@
    },
    "text_len": 4713,
    "dec_dates_in_text": 18,
-   "seconds": 0.06,
+   "seconds": 1.71,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -1089,7 +1089,7 @@
    },
    "text_len": 2055,
    "dec_dates_in_text": 2,
-   "seconds": 2.06,
+   "seconds": 2.34,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -1173,9 +1173,9 @@
    "final_url": "https://dice.fm/browse?lng=en-US",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 434679,
+   "bytes": 432086,
    "blocked": null,
-   "title": "Popular Events in Washington D.C. | DICE",
+   "title": "Popular Events in Austin | DICE",
    "jsonld_types": {
     "Organization": 1,
     "WebSite": 2
@@ -1201,16 +1201,16 @@
     "shape": {
      "currency": "USD",
      "city": {
-      "code": "WDC",
-      "id": "5e3c290f136e51081e406ed6",
-      "name": "Washington D.C.",
+      "code": "Austin",
+      "id": "5e3c24db136e51081e406ed3",
+      "name": "Austin",
       "location": {
-       "lat": 38.896782,
-       "lng": -77.03655,
-       "place": "America/New_York"
+       "lat": 30.259658,
+       "lng": -97.741736,
+       "place": "America/Chicago"
       },
       "country_code": "US",
-      "perm_name": "WashingtonDC",
+      "perm_name": "Austin",
       "state_code": null,
       "country_id": "US",
       "country_name": "United States of America",
@@ -1229,28 +1229,28 @@
      "events": [
       30,
       {
-       "id": "6ae8cad48254ef0001b02022",
-       "name": "ZHU PRESENTS BLACKLIZT.DC",
+       "id": "6b0ecc00e79a21000116d9b4",
+       "name": "Party Pupils Presents: Yacht House @ Radio East",
        "status": "on-sale",
        "images": {
-        "square": "https://dice-media.imgix.net/attachments/2026-12-08/011a3597"
+        "square": "https://dice-media.imgix.net/attachments/2026-12-01/d2e530aa"
        },
        "dates": {
-        "timezone": "America/New_York",
-        "announcement_date": "2026-11-03T10:00:00-05:00",
-        "sale_end_date": "2026-12-20T01:00:00-05:00",
-        "sale_start_date": "2026-11-04T10:00:00-05:00",
-        "event_start_date": "2026-12-18T21:00:00-05:00",
-        "event_end_date": "2026-12-20T04:00:00-05:00",
+        "timezone": "America/Chicago",
+        "announcement_date": "2026-12-03T09:00:00-06:00",
+        "sale_end_date": "2027-03-27T19:30:00-05:00",
+        "sale_start_date": "2026-12-03T09:00:00-06:00",
+        "event_start_date": "2027-03-27T15:00:00-05:00",
+        "event_end_date": "2027-03-27T19:30:00-05:00",
         "pre_sale_start_date": null,
-        "is_multi_days_event": true
+        "is_multi_days_event": false
        },
        "venues": [
         1,
         {
-         "id": "16410",
-         "name": "BERHTA",
-         "address": "1237 W Street Northeast, Washington, District of Columbia 20",
+         "id": "20859",
+         "name": "Radio/East",
+         "address": "3504 Montopolis Drive, Austin, Texas 78744, United States",
          "city": {
           "id": "str",
           "name": "str",
@@ -1265,21 +1265,21 @@
        "price": {
         "currency": "USD",
         "amount": null,
-        "amount_from": 4780
+        "amount_from": 4593
        },
-       "impression_id": "ca4abf81443d938c:0",
+       "impression_id": "adbf038efba71dc6:0",
        "reasoning": null,
        "acquisition_type": "purchase",
        "event_tag": null
       }
      ],
      "primaryFilters": [
-      6,
+      3,
       {
        "id": "music:gig",
        "name": "Gigs",
-       "activateLink": "/browse/washingtondc-5e3c290f136e51081e406ed6/music/gig",
-       "clearLink": "/browse/washingtondc-5e3c290f136e51081e406ed6",
+       "activateLink": "/browse/austin-5e3c24db136e51081e406ed3/music/gig",
+       "clearLink": "/browse/austin-5e3c24db136e51081e406ed3",
        "active": false
       }
      ],
@@ -1590,28 +1590,28 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 74,
+    "total": 71,
     "eventish": 30,
     "eventish_sample": [
-     "https://dice.fm/event/6a7b7c7fdd402d0001820a12?lng=en-US",
-     "https://dice.fm/event/6aa20a9c81565300010f382c?lng=en-US",
-     "https://dice.fm/event/6ab2dc54f5fc4b0001177ea1?lng=en-US",
-     "https://dice.fm/event/6ac167892aefc50001640202?lng=en-US",
-     "https://dice.fm/event/6ac500dfc5ff55000132a44e?lng=en-US",
-     "https://dice.fm/event/6ad04b71e12f1c0001232697?lng=en-US",
-     "https://dice.fm/event/6ad6b5226386d30001689c24?lng=en-US",
-     "https://dice.fm/event/6ad909d93691bc0001cbf0ad?lng=en-US",
-     "https://dice.fm/event/6ae2414c1975e100010ec5fb?lng=en-US",
-     "https://dice.fm/event/6ae8cad48254ef0001b02022?lng=en-US",
-     "https://dice.fm/event/6aeb71428dda16000158c066?lng=en-US",
-     "https://dice.fm/event/6aebba2f6e90670001c5a486?lng=en-US"
+     "https://dice.fm/event/6a51b25a83b3e30001649f3f?lng=en-US",
+     "https://dice.fm/event/6aa81b02eae9640001de053d?lng=en-US",
+     "https://dice.fm/event/6aaaef2c8933a7000169c1a1?lng=en-US",
+     "https://dice.fm/event/6acd2884c5cf5e00012373f8?lng=en-US",
+     "https://dice.fm/event/6aed3a937e987b0001dda517?lng=en-US",
+     "https://dice.fm/event/6aee783f80664100010e4271?lng=en-US",
+     "https://dice.fm/event/6af22f894fc51200012794b2?lng=en-US",
+     "https://dice.fm/event/6af2330bb93e4f0001d59236?lng=en-US",
+     "https://dice.fm/event/6af2377c7b906b00014c59f0?lng=en-US",
+     "https://dice.fm/event/6af79d7563a151000100bbc6?lng=en-US",
+     "https://dice.fm/event/6af7c69f5e983f0001ff466a?lng=en-US",
+     "https://dice.fm/event/6afe07e13a8e8c0001f1a0ae?lng=en-US"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 2396,
-   "dec_dates_in_text": 16,
-   "seconds": 1.76,
+   "text_len": 2786,
+   "dec_dates_in_text": 11,
+   "seconds": 2.05,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -1623,26 +1623,59 @@
     "https://dice.fm/about?lng=en-US",
     "https://dice.fm/artists?lng=en-US",
     "https://dice.fm/blog?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/culture/film?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/culture/social?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/culture/talks?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/music/dj?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/music/gig?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/music/party?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=ca",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=de",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=en-US",
-    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=es"
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3/music/dj?lng=en-US",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3/music/gig?lng=en-US",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3/music/party?lng=en-US",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=ca",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=de",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=en-US",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=es",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=fr",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=it",
+    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=pt"
    ],
    "api_hints": [],
    "skeleton": [
+    {
+     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0ecc00e79a21000116d9b4?lng=en-US]": [
+      {
+       "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+        "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+       ]
+      },
+      {
+       "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+        {
+         "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+          "'Party Pupils Presents: Yacht House @ Rad'"
+         ]
+        },
+        {
+         "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+          "'Sat, Mar 27, 2027'"
+         ]
+        },
+        {
+         "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+          "'Radio/East'"
+         ]
+        },
+        {
+         "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+          "'From $45.93'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
     {
      "div[class=styles__Grid-sc-8bbf38d2-0 cgkREY]": [
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ae8cad48254ef0001b02022?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0ecc00e79a21000116d9b4?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -1652,22 +1685,22 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'ZHU PRESENTS BLACKLIZT.DC'"
+              "'Party Pupils Presents: Yacht House @ Rad'"
              ]
             },
             {
              "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Dec 18 - Dec 20'"
+              "'Sat, Mar 27, 2027'"
              ]
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'BERHTA'"
+              "'Radio/East'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'From $47.80'"
+              "'From $45.93'"
              ]
             }
            ]
@@ -1684,7 +1717,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6aa20a9c81565300010f382c?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6aaaef2c8933a7000169c1a1?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -1694,49 +1727,7 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'OMNOM, bradeazy'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Dec 11'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'BERHTA'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$47.80'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ac167892aefc50001640202?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Naughty Snowball 14'"
+              "'Greg99'"
              ]
             },
             {
@@ -1746,12 +1737,12 @@
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'BERHTA'"
+              "'The Baths'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$77.68'"
+              "'From $23.94'"
              ]
             }
            ]
@@ -1768,7 +1759,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0d0a48a5c4db00015084d7?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af2377c7b906b00014c59f0?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -1778,22 +1769,22 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Adobo + 9AM Banger'"
+              "'Free Week 2027 | RSVP & Prize Giveaway'"
              ]
             },
             {
              "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sat, Dec 19'"
+              "'Jan 7 - Jan 9, 2027'"
              ]
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'A.i Warehouse'"
+              "'Red River Cultural District'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$29'"
+              "'From free'"
              ]
             }
            ]
@@ -1810,7 +1801,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af3f0df9b05790001b400b3?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b00be2fbafb90000110be60?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -1820,133 +1811,7 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Tiffany Day'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Mar 12, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'BERHTA'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'From $53.78'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ad909d93691bc0001cbf0ad?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Polo & Pan'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sat, Jan 2, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'BERHTA'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$59.74'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b12e174bc7c930001dd68a8?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'nomi. \u2013 This Wolf May Cry Tour'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Thu, Mar 11, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'DC9'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$25.75'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af38c5ee4926600013ddc64?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Open Gem USA \u2013 9th Anniversary'"
+              "'BARB, Rococo Disco, Sriyam'"
              ]
             },
             {
@@ -1956,12 +1821,12 @@
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'DC9'"
+              "'Hotel Vegas'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$27.81'"
+              "'$16.07'"
              ]
             }
            ]
@@ -1978,7 +1843,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6a7b7c7fdd402d0001820a12?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af7c69f5e983f0001ff466a?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -1988,22 +1853,22 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'DISTANT w/ Heavy//Hitter, Torn Open, Kat'"
+              "'OSEES Night 2'"
              ]
             },
             {
              "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Dec 11'"
+              "'Fri, Oct 15, 2027'"
              ]
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Metro Baltimore'"
+              "'Hotel Vegas'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$30.90'"
+              "'$45.50'"
              ]
             }
            ]
@@ -2020,7 +1885,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b04b5262faee50001fb4d6e?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0e5b5fa50039000109f08b?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -2030,22 +1895,22 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Gotts Street Park Presents: Somewhere He'"
+              "'Madchester New Years Eve at Hotel Vegas'"
              ]
             },
             {
              "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Mon, Apr 12, 2027'"
+              "'Thu, Dec 31, 2026'"
              ]
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Songbyrd'"
+              "'Hotel Vegas'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$32.19'"
+              "'$46.82'"
              ]
             }
            ]
@@ -2062,7 +1927,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0da02b6de5360001dac12e?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b072c666497b500019ddd2e?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -2072,22 +1937,22 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'SEVEN SPIRES + AETHER REALM w/ Lords of '"
+              "'Marsolo'"
              ]
             },
             {
              "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Wed, Apr 28, 2027'"
+              "'Thu, Dec 31, 2026'"
              ]
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Metro Baltimore'"
+              "'The Baths'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$30.90'"
+              "'From $31.50'"
              ]
             }
            ]
@@ -2104,7 +1969,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b17425638a32700011873d4?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b00a22ee94b77000108d9f3?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -2114,22 +1979,22 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Gatta Morta'"
+              "'Jeffrey Lewis & The Voltage'"
              ]
             },
             {
              "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sat, Apr 24, 2027'"
+              "'Fri, Feb 12, 2027'"
              ]
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Songbyrd'"
+              "'Hotel Vegas'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$32.19'"
+              "'$24.08'"
              ]
             }
            ]
@@ -2146,7 +2011,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ae2414c1975e100010ec5fb?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b133c834af55c00010d8367?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -2156,22 +2021,22 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Eyehategod'"
+              "'FORAGER w/ Micah Edwards'"
              ]
             },
             {
              "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sun, Dec 13'"
+              "'Wed, May 5, 2027'"
              ]
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Songbyrd'"
+              "'The 13th Floor'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$38.63'"
+              "'$24.54'"
              ]
             }
            ]
@@ -2188,7 +2053,7 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ac500dfc5ff55000132a44e?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6a51b25a83b3e30001649f3f?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -2198,7 +2063,91 @@
            "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
             {
              "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Star Moles x Sam & Louise Sullivan'"
+              "'Dan and Peggy Reeder live in Austin, Tex'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Tue, Mar 16, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Sagebrush'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$53.51'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b15c157bc7c9300014852b2?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Dustbowl Champion'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Sun, Feb 21, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Hotel Vegas'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$24.08'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0d26ef0260f200013bcb56?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Rool\u00e9h'"
              ]
             },
             {
@@ -2208,12 +2157,12 @@
             },
             {
              "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Songbyrd'"
+              "'The Baths'"
              ]
             },
             {
              "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$27.81'"
+              "'From $23.33'"
              ]
             }
            ]
@@ -2230,7 +2179,91 @@
       {
        "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b1071fee9be3a0001cdb2f6?lng=en-US]": [
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b04751b3568c400016d6d21?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Closed Tear, loverboyrando'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Fri, Feb 26, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Chess Club'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$20.08'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af2330bb93e4f0001d59236?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Merry KISS-MAS'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Sat, Dec 19'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Hotel Vegas'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$16.07'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0df16e48bf30000129b519?lng=en-US]": [
           {
            "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
             "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -2246,44 +2279,11 @@
        ]
       }
      ]
-    },
-    {
-     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6a7b7c7fdd402d0001820a12?lng=en-US]": [
-      {
-       "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-        "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-       ]
-      },
-      {
-       "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-        {
-         "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-          "'DISTANT w/ Heavy//Hitter, Torn Open, Kat'"
-         ]
-        },
-        {
-         "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-          "'Fri, Dec 11'"
-         ]
-        },
-        {
-         "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-          "'Metro Baltimore'"
-         ]
-        },
-        {
-         "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-          "'$30.90'"
-         ]
-        }
-       ]
-      }
-     ]
     }
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 15,
+   "own_dec_events": 11,
    "why": "linked from venue site ('Browse events')"
   },
   {
@@ -2689,7 +2689,7 @@
    },
    "text_len": 4358,
    "dec_dates_in_text": 0,
-   "seconds": 2.01,
+   "seconds": 1.73,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -3058,7 +3058,7 @@
    },
    "text_len": 589,
    "dec_dates_in_text": 0,
-   "seconds": 1.61,
+   "seconds": 1.37,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -3094,7 +3094,7 @@
    "final_url": "https://dice.fm/venue/public-records-w2qg?lng=en-US",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 441916,
+   "bytes": 441915,
    "blocked": null,
    "title": "Public Records tickets and events - New York, United States of America",
    "jsonld_types": {
@@ -3170,7 +3170,7 @@
         "phone": null,
         "email": "hello@publicrecords.nyc"
        },
-       "followers_count": 115330,
+       "followers_count": 115252,
        "branch_url": null,
        "slug": "public-records-w2qg",
        "cover_image": {
@@ -3179,7 +3179,7 @@
        "impression_id": null,
        "following_info": {
         "description": "3rd most followed venue in New York",
-        "followers_count": 115330
+        "followers_count": 115252
        },
        "first_event_image": null,
        "image_gallery": [
@@ -3550,7 +3550,7 @@
    },
    "text_len": 4713,
    "dec_dates_in_text": 18,
-   "seconds": 1.92,
+   "seconds": 1.95,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -3637,4 +3637,5 @@
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 18,
-   "why": "linked f
+   "why": "linked from venue site (dice venue/organizer page)"
+  }

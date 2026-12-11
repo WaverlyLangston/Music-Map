@@ -1,0 +1,127 @@
+{
+ "venue_id": "v_a95651225f88",
+ "venue_name": "Beacon Theatre",
+ "probed_at": "2026-12-11T06:54:04+00:00",
+ "pages": [
+  {
+   "url": "http://go.beacontheatre.com/",
+   "final_url": "http://go.beacontheatre.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 124872,
+   "blocked": null,
+   "title": "Custom BSD Landing Page - Bitly",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "mkt-bitly-media.qrcg.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 79,
+    "eventish": 1,
+    "eventish_sample": [
+     "http://go.beacontheatre.com/pages/es/landing/branded-short-domains-powered-by-bitly/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2196,
+   "dec_dates_in_text": 0,
+   "seconds": 0.55,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.ticketmaster.com/an-evening-of-stand-up-with-new-york-new-york-12-15-2026/event/3B00654AFAA17375",
+   "final_url": "https://www.ticketmaster.com/an-evening-of-stand-up-with-new-york-new-york-12-15-2026/event/3B00654AFAA17375",
+   "status": 403,
+   "content_type": "application/json",
+   "bytes": 20,
+   "blocked": "http_403",
+   "json_shape": {
+    "response": "block"
+   },
+   "seconds": 0.29,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://go.beacontheatre.com/pages/pricing/",
+   "final_url": "http://go.beacontheatre.com/pages/pricing/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 124872,
+   "blocked": null,
+   "title": "Custom BSD Landing Page - Bitly",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "mkt-bitly-media.qrcg.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 79,
+    "eventish": 1,
+    "eventish_sample": [
+     "http://go.beacontheatre.com/pages/es/landing/branded-short-domains-powered-by-bitly/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2196,
+   "dec_dates_in_text": 0,
+   "seconds": 1.55,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Show me my options')"
+  }
+ ],
+ "group": "B",
+ "collector": "ticketmaster",
+ "platforms": [
+  "wordpress",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}

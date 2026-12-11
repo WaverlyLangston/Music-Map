@@ -1,0 +1,2209 @@
+{
+ "venue_id": "v_e59eb315c4be",
+ "venue_name": "Madison Square Garden",
+ "probed_at": "2026-12-11T06:54:04+00:00",
+ "pages": [
+  {
+   "url": "https://www.msg.com/events-tickets/college-basketball-at-madison-square-garden-duke-blue-devils-mens-basketball-texas-tech-red-raiders-mens-basketball-madison-square-garden-december-2026/3B00653996203373",
+   "final_url": "https://www.msg.com/events-tickets/college-basketball-at-madison-square-garden-duke-blue-devils-mens-basketball-texas-tech-red-raiders-mens-basketball-madison-square-garden-december-2026/3B00653996203373",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 168302,
+   "blocked": null,
+   "title": "Duke Blue Devils vs. Texas Tech Red Raiders Men's Basketball | College Sports | Madison Square Garden",
+   "jsonld_types": {
+    "Event": 1,
+    "FAQPage": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Prime College Hoops Showcase: Duke vs. Texas Tech",
+    "description": "Get tickets to see Duke Blue Devils Men's Basketball take on",
+    "image": "https://platform-assets.msg.com/event-engine/261221_MSG_Duke",
+    "startDate": "2026-12-22T00:00:00.000Z",
+    "endDate": "2026-12-22T02:00:00.000Z",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "name": "Madison Square Garden",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "4 Pennsylvania Plaza",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10001",
+      "addressCountry": "US"
+     }
+    },
+    "performer": {
+     "@type": "PerformingGroup",
+     "name": "Prime College Hoops Showcase: Duke vs. Texas Tech"
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Madison Square Garden Sports",
+     "url": "https://www.msg.com"
+    },
+    "offers": {
+     "@type": "Offer",
+     "url": "https://www.ticketmaster.com/prime-college-hoops-showcase-du",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-11-24T17:00:00Z"
+    },
+    "url": "https://www.msg.com/events-tickets/college-basketball-at-mad"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Prime College Hoops Showcase: Duke vs. Texas Tech",
+     "startDate": "2026-12-22T00:00:00.000Z",
+     "doorTime": null,
+     "venue": "Madison Square Garden",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/events-tickets/[slug]/[id]",
+    "pageProps_keys": [
+     "eventData",
+     "meta",
+     "eventStructuredData",
+     "faqStructuredData",
+     "initialState"
+    ],
+    "buildId": "CC4WQYjY5s7cGFyrC1vNp",
+    "eventish_dicts": 7,
+    "shape": {
+     "eventData": {
+      "artists": [
+       3,
+       {
+        "id": "K8vZ917hMzV",
+        "name": "College Basketball at Madison Square Garden"
+       }
+      ],
+      "add_to_calendar": {
+       "url": "https://ics.msg.com/3B00653996203373/college-basketball-at-m",
+       "show_link": true
+      },
+      "sticky_cta_url": "https://www.ticketmaster.com/prime-college-hoops-showcase-du",
+      "enable_sticky_cta": true,
+      "category": [
+       1,
+       {
+        "name": "Sports Events",
+        "value": "sports"
+       }
+      ],
+      "data_fields": [
+       6,
+       {
+        "title": "Event Details",
+        "html_description": "\n\n\n\n\n<!--[if gte mso 9]><xml>\n <o:OfficeDocumentSettings>\n  ",
+        "flex_modules": [
+         1,
+         {
+          "type": "str",
+          "image": "dict",
+          "title": "str",
+          "html_description": "str"
+         }
+        ]
+       }
+      ],
+      "date_time": 1797897600000,
+      "event_id": "3B00653996203373",
+      "events": [
+       1,
+       {
+        "add_to_calendar": {
+         "url": "https://ics.msg.com/3B00653996203373/college-basketball-at-m",
+         "show_link": true
+        },
+        "msg_edp_url": "/events-tickets/college-basketball-at-madison-square-garden-",
+        "date_time": 1797897600000,
+        "event_id": "3B00653996203373",
+        "door_open_time": "18:00:00",
+        "formatted_doors_open_time": "6:00 PM",
+        "formatted_end_date": null,
+        "formatted_start_date": "12/21/2026",
+        "start_time": "19:00:00",
+        "formatted_start_time": "7:00 PM",
+        "is_multi_day_event": false,
+        "name": "Prime College Hoops Showcase: Duke vs. Texas Tech",
+        "on_sale": true,
+        "on_sale_date": {
+         "public": {
+          "startDateTime": "str",
+          "startTBD": "bool",
+          "startTBA": "bool",
+          "endDateTime": "str"
+         },
+         "presales": [
+          2,
+          "dict"
+         ]
+        },
+        "tour_name": "",
+        "special_guest": "",
+        "sales_status": "onsale",
+        "status": "active",
+        "sub_title": "",
+        "ticketmaster_url": "https://www.ticketmaster.com/prime-college-hoops-showcase-du",
+        "ticketmaster_new_url": "https://www.ticketmaster.com/prime-college-hoops-showcase-du",
+        "buy_multi_event_tickets_url": "",
+        "timezone": "America/New_York",
+        "venue_name": "Madison Square Garden"
+       }
+      ],
+      "external_hero_cta": {},
+      "flags": {},
+      "formatted_doors_open_time": "6:00 PM",
+      "formatted_end_date": null,
+      "end_date": null,
+      "formatted_start_date": "12/21/2026",
+      "formatted_start_time": "7:00 PM",
+      "group_tickets": {
+       "should_show_group_tickets_cta": false,
+       "group_tickets_cta_url": ""
+      },
+      "has_available_suites": false,
+      "has_suites_waitlist": true,
+      "hero_image": {
+       "url": "https://platform-assets.msg.com/event-engine/261221_MSG_Duke"
+      },
+      "is_multi_day_event": false,
+      "name": "Prime College Hoops Showcase: Duke vs. Texas Tech",
+      "on_sale": true,
+      "on_sale_date": {
+       "public": {
+        "startDateTime": "2026-11-24T17:00:00Z",
+        "startTBD": false,
+        "startTBA": false,
+        "endDateTime": "2026-12-22T01:00:00Z"
+       },
+       "presales": [
+        2,
+        {
+         "startDateTime": "2026-11-23T17:00:00Z",
+         "endDateTime": "2026-11-24T16:00:00Z",
+         "name": "Presale"
+        }
+       ]
+      },
+      "presale": {}
+     },
+     "meta": {
+      "waiting_list_opt_in": {
+       "header": "Join Suite Waitlist & Learn More",
+       "paragraph_text": "Complete the form below to be added to the waitlist. A repre",
+       "formstack_id": "6130924",
+       "disclaimer": "*By clicking the Submit button, you agree to join the suite ",
+       "success_screen_title": "We\u2019ve Received Your Submission",
+       "success_screen_message": "An MSG Representative will contact you shortly about your in",
+       "success_screen_button_text": "Close",
+       "count_down": {
+        "status": false,
+        "expiration_date_time": null
+       }
+      },
+      "should_show_optin": true
+     },
+     "eventStructuredData": {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "Prime College Hoops Showcase: Duke vs. Texas Tech",
+      "description": "Get tickets to see Duke Blue Devils Men's Basketball take on",
+      "image": "https://platform-assets.msg.com/event-engine/261221_MSG_Duke",
+      "startDate": "2026-12-22T00:00:00.000Z",
+      "endDate": "2026-12-22T02:00:00.000Z",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+       "@type": "Place",
+       "name": "Madison Square Garden",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4 Pennsylvania Plaza",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "postalCode": "10001",
+        "addressCountry": "US"
+       }
+      },
+      "performer": {
+       "@type": "PerformingGroup",
+       "name": "Prime College Hoops Showcase: Duke vs. Texas Tech"
+      },
+      "organizer": {
+       "@type": "Organization",
+       "name": "Madison Square Garden Sports",
+       "url": "https://www.msg.com"
+      },
+      "offers": {
+       "@type": "Offer",
+       "url": "https://www.ticketmaster.com/prime-college-hoops-showcase-du",
+       "priceCurrency": "USD",
+       "availability": "https://schema.org/InStock",
+       "validFrom": "2026-11-24T17:00:00Z"
+      },
+      "url": "https://www.msg.com/events-tickets/college-basketball-at-mad"
+     },
+     "faqStructuredData": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+       7,
+       {
+        "@type": "Question",
+        "name": "Where to Enter",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Please plan to arrive early! Be sure to check your ticket fo"
+        }
+       }
+      ],
+      "url": "https://www.msg.com/events-tickets/college-basketball-at-mad"
+     },
+     "initialState": {
+      "activeCalendarView": {
+       "activeCalendarView": "list"
+      },
+      "countEvents": {
+       "eventCount": 0,
+       "monthEventCount": 0
+      },
+      "globalData": {
+       "data": {
+        "calendar_page_seo": {
+         "metaTitle": "Upcoming Events | New York City Events & Chicago Events",
+         "metaKeywords": "upcoming events, concerts, knicks games, concert tickets, co",
+         "metaDescription": "Find upcoming events, including concerts, Knicks games, come"
+        },
+        "headline": {
+         "headtext": "Upcoming Events",
+         "bodytext": "Plan your next experience. Browse our calendar of upcoming c"
+        },
+        "header": {
+         "links": [
+          3,
+          "dict"
+         ],
+         "calendarHref": "/calendar",
+         "msgHref": "https://www.msg.com/"
+        },
+        "footer": {
+         "links": [
+          4,
+          "dict"
+         ],
+         "bottom_band_items": [
+          3,
+          "dict"
+         ],
+         "copyright_label": "MSG Entertainment Holdings, LLC",
+         "company_information_section": {
+          "eyebrow": "str",
+          "information_text": "str"
+         },
+         "social_header": "Follow The Garden on Social",
+         "social_links": [
+          6,
+          "dict"
+         ]
+        },
+        "email_capture_form": {
+         "description": "Sign up to be the first to know about our upcoming events\u2014wh",
+         "disclaimer": "By clicking the 'sign up' button, you agree that each of MSG",
+         "error_message": "Please enter a valid email address.",
+         "formstack_id": "5058292",
+         "success_message": "Great! You're now on the list and will receive a confirmatio"
+        },
+        "filtermenu": {
+         "headtext": "Filter",
+         "buttontext": "Reset All Filters",
+         "filtertypes": [
+          3,
+          "dict"
+         ],
+         "calendarText": {
+          "rangeText": "dict",
+          "queryText": "str",
+          "resetText": "str"
+         }
+        },
+        "seo_block": {
+         "should_show_seo": false,
+         "heading": "SEO sed do eiusmod tempo sed do eiusmod tempor",
+         "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+        }
+       }
+      },
+      "geolocation": {
+       "location": null,
+       "geoLoading": false,
+       "rerunGeolocation": false,
+       "error": null
+      },
+      "filters": {
+       "filters": [
+        0
+       ],
+       "initDateRange": [
+        0
+       ],
+       "resetClickedCounter": 0,
+       "filtersMetaDatafromEE": {},
+       "metaDataIsFetching": false,
+       "showMonthsPickerClicked": {
+        "clicked": false,
+        "monthYearStr": "Dec 2026"
+       }
+      },
+      "premiumHospitality": {
+       "hospitalityFilters": {},
+       "hospitalityPills": [
+        0
+       ]
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.ticketmaster.com/prime-college-hoops-showcase-duke-v-new-york-new-york-12-21-2026/event/3B00653996203373?camefrom=CFC_MSG"
+    ],
+    "ical": [
+     "https://ics.msg.com/3B00653996203373/college-basketball-at-madison-square-garden-duke-blue-devils-mens-basketball-texas-tech-red-raiders-mens-basketball-madison-square-garden-december-2026.ics"
+    ],
+    "pagination": []
+   },
+   "text_len": 3167,
+   "dec_dates_in_text": 3,
+   "seconds": 0.68,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T3L9334",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.5237212653933!2d-73.9934387!3d40.750504500000005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a21fb011c85%3A0x33df10e49762f8e4!2sMadison%20Square%20Garden!5e0!3m2!1sen!2sus!4v1719951004864!5m2!1sen!2sus"
+   ],
+   "ticket_links": [
+    "https://www.ticketmaster.com/prime-college-hoops-showcase-duke-v-new-york-new-york-12-21-2026/event/3B00653996203373?camefrom=CFC_MSG"
+   ],
+   "api_hints": [
+    "https://ics.msg.com/3B00653996203373/college-basketball-at-madison-square-garden-duke-blue-devils-mens-basketball-texas-tech-red-raiders-mens-basketball-madison-square-garden-december-2026.ics"
+   ],
+   "skeleton": [
+    {
+     "div[class=Hero_hero-content__1H3aJ]": [
+      {
+       "div[class=Hero_hero-copy__1W7CZ]": [
+        {
+         "h1[class=Hero_hero-title__RBc2X]": [
+          "'Prime College Hoops Showcase: Duke vs. T'"
+         ]
+        },
+        {
+         "div[class=Hero_hero-location__c1WCX]": [
+          "div[class=Hero_hero-location-icon__dHm6Y]",
+          {
+           "div": [
+            "'Madison Square Garden, New York, NY'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=Hero_hero-dates__Yyniz]": [
+          "div",
+          {
+           "div[class=Hero_hero-date-time__UaEXX]": [
+            {
+             "div": [
+              "'Mon, Dec 21, 2026'",
+              "'- 7:00 PM ET'"
+             ]
+            }
+           ]
+          },
+          "'|'",
+          {
+           "div": [
+            "'Doors'",
+            "'6:00 PM'",
+            "'ET'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=Hero_hero-external-ctas-container__PdDYz]": [
+          {
+           "div[class=Hero_hero-external-cta__Dk2nU]": [
+            "div[class=Hero_hero-globe-icon__7HHXn]",
+            {
+             "a[href=https://ics.msg.com/3B00653996203373/college-basketball-at-madison-squ]": [
+              "'Add to Calendar'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=Hero_hero-ctas__WCYvK]": [
+        {
+         "a[class=Button_button__Bw_LG Button_theme-primary__ptj9t Button_size-md__Df1U9 href=https://www.ticketmaster.com/prime-college-hoops-showcase-duke-v-new-y]": [
+          {
+           "span": [
+            "'Buy Tickets'"
+           ]
+          }
+         ]
+        },
+        {
+         "button[class=Button_button__Bw_LG Button_theme-tertiary__iE9yS Button_size-md__Df1U]": [
+          {
+           "span": [
+            "'Join Suite Waitlist'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-22T00:00:00.000Z"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://ics.msg.com/3B00653996203373/college-basketball-at-madison-square-garden-duke-blue-devils-mens-basketball-texas-tech-red-raiders-mens-basketball-madison-square-garden-december-2026.ics",
+   "final_url": "https://ics.msg.com/3B00653996203373/college-basketball-at-madison-square-garden-duke-blue-devils-mens-basketball-texas-tech-red-raiders-mens-basketball-madison-square-garden-december-2026.ics",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 1135,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 0.39,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": true,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://msg.com/madison-square-garden",
+   "final_url": "https://msg.com/madison-square-garden",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 118927,
+   "blocked": null,
+   "title": "Madison Square Garden | Official Site | New York City",
+   "jsonld_types": {
+    "Organization": 1,
+    "Place": 1,
+    "EventVenue": 1,
+    "EntertainmentBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/[venue]",
+    "pageProps_keys": [
+     "vlpData",
+     "vlpDataMeta",
+     "venueStructuredData",
+     "canonicalUrl",
+     "initialState"
+    ],
+    "buildId": "CC4WQYjY5s7cGFyrC1vNp",
+    "eventish_dicts": 17,
+    "shape": {
+     "vlpData": {
+      "banner": {
+       "cta_url": "",
+       "images": [
+        0
+       ]
+      },
+      "content_cards": {
+       "header": "",
+       "cards": [
+        3,
+        {
+         "title": "Premium Hospitality",
+         "subtitle": "Madison Square Garden offers multiple high-end, luxurious op",
+         "cta": {
+          "name": "str",
+          "url": "str"
+         },
+         "image": {
+          "url": "str",
+          "alt": "str"
+         }
+        }
+       ]
+      },
+      "data_fields": [
+       2,
+       {
+        "title": "Browse Events by Category",
+        "flex_modules": [
+         1,
+         {
+          "type": "str",
+          "pill_type": "str",
+          "pills": "list"
+         }
+        ]
+       }
+      ],
+      "flockler": {
+       "header": "Follow Us",
+       "embed_url": "https://plugins.flockler.com/embed/18f16ce16e10cf3f2c1f31cf7"
+      },
+      "hero": {
+       "events": [
+        6,
+        {
+         "id": "3B0065321EE4C4C1",
+         "artists": [
+          15,
+          "dict"
+         ],
+         "buy_box_call_to_actions": {
+          "buy_tickets_url": "str",
+          "buy_multi_event_tickets_url": "str",
+          "buy_group_tickets": "dict"
+         },
+         "category": [
+          1,
+          "dict"
+         ],
+         "city": "New York",
+         "date_time": 1797033600000,
+         "door_open_time": "18:00:00",
+         "has_available_suites": false,
+         "has_suites_waitlist": true,
+         "host_url": "https://www.ticketmaster.com/z100s-jingle-ball-presented-by-",
+         "name": "Z100's Jingle Ball",
+         "on_sale": true,
+         "on_sale_date": {
+          "public": "dict",
+          "presales": "list"
+         },
+         "postponed": false,
+         "start_date": "2026-12-11T00:00:00.000Z",
+         "start_time": "19:00:00",
+         "status": "active",
+         "sub_category": [
+          0
+         ],
+         "sub_title": "",
+         "timezone": "America/New_York",
+         "series_id": "CS54T8FZ8SJ3CAAVYZZS",
+         "special_guest": "",
+         "tour_name": "",
+         "end_date": "2026-12-11T00:00:00.000Z",
+         "type": "event"
+        }
+       ],
+       "autoScroll": true
+      },
+      "media_row": [
+       7,
+       {
+        "title": "Email",
+        "url": "https://thegarden.formstack.com/forms/opt_in_form_signup_ny",
+        "icon": {
+         "url": "https://platform-assets.msg.com/event-engine/MSGCom-VLP-Medi",
+         "alt": "Email icon in white on transparent background"
+        }
+       }
+      ],
+      "page_meta": {
+       "title": "Madison Square Garden | Official Site | New York City",
+       "description": "Madison Square Garden is \"The World's Most Famous Arena.\" Ex",
+       "keywords": "Madison Square Garden,MSG,knicks,new york knicks,ny rangers,",
+       "should_show_seo": false,
+       "heading": "",
+       "text": "",
+       "metaRobots": "index, follow"
+      },
+      "show_chatbot": true,
+      "recommended_events": {
+       "events": [
+        3,
+        {
+         "artists": [
+          1,
+          "dict"
+         ],
+         "default_image": {
+          "url": "str",
+          "width": "int",
+          "height": "int"
+         },
+         "id": "3C006457D0682028",
+         "msg_edp_url": "/events-tickets/christmas-spectacular-starring-the-radio-cit",
+         "host_url": "https://www.ticketmaster.com/christmas-spectacular-starring-",
+         "name": "Christmas Spectacular Starring The Radio City Rockettes",
+         "date_time": 1797001200000,
+         "series_dates_text": "Fri, Dec 11, 2026 | 10am",
+         "start_date": "2026-12-11T00:00:00.000Z",
+         "start_time": "10:00:00",
+         "status": "active",
+         "sub_title": "",
+         "timezone": "America/New_York",
+         "venue_id": "KovZpZAE7vdA",
+         "flags": {},
+         "isToday": false,
+         "venue_info": {
+          "name": "str",
+          "id": "str",
+          "logo_url": "str"
+         }
+        }
+       ],
+       "title": "Events at Our Other New York Venues"
+      },
+      "upcoming_events": {
+       "events": [
+        7,
+        {
+         "artists": [
+          15,
+          "dict"
+         ],
+         "category": [
+          1,
+          "dict"
+         ],
+         "default_image": {
+          "url": "str"
+         },
+         "flags": {},
+         "msg_edp_url": "/events-tickets/z100s-jingle-ball-iheartradio-jingle-ball-so",
+         "name": "Z100's Jingle Ball",
+         "on_sale": true,
+         "on_sale_date": {
+          "public": "dict",
+          "presales": "list"
+         },
+         "presale": null,
+         "tour_name": "",
+         "special_guest": "",
+         "sales_status": "onsale",
+         "series_id": "CS54T8FZ8SJ3CAAVYZZS",
+         "show_times": [
+          1,
+          "dict"
+         ],
+         "source": "TICKETMASTER",
+         "start_date": "2026-12-11T00:00:00.000Z",
+         "status": "active",
+         "status_text": "",
+         "sub_category": [
+          0
+         ],
+         "sub_title": "",
+         "timezone": "America/New_York",
+         "venue_info": {}
+        }
+       ],
+       "title": "Upcoming Events at Madison Square Garden"
+      },
+      "popular_searches": [
+       5,
+       {
+        "label": "Entrances",
+        "url": "https://www.msg.com/madison-square-garden/entrances/"
+       }
+      ],
+      "slug": "/madison-square-garden",
+      "chat_pop_up_id": "",
+      "venue_id": "KovZpZA7AAEA"
+     },
+     "vlpDataMeta": {
+      "waiting_list_opt_in": {
+       "header": "Join Suite Waitlist & Learn More",
+       "paragraph_text": "Complete the form below to be added to the waitlist. A repre",
+       "formstack_id": "6130924",
+       "disclaimer": "*By clicking the Submit button, you agree to join the suite ",
+       "success_screen_title": "We\u2019ve Received Your Submission",
+       "success_screen_message": "An MSG Representative will contact you shortly about your in",
+       "success_screen_button_text": "Close",
+       "count_down": {
+        "status": false,
+        "expiration_date_time": null
+       }
+      },
+      "should_show_optin": true
+     },
+     "venueStructuredData": [
+      2,
+      {
+       "@context": "https://schema.org",
+       "@type": "Organization",
+       "name": "Madison Square Garden",
+       "url": "https://www.msg.com/madison-square-garden",
+       "description": "Madison Square Garden is \"The World's Most Famous Arena.\" Ex",
+       "telephone": "+1-212-465-6741",
+       "email": "guestrelations@msg.com",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4 Pennsylvania Plaza",
+        "addressLocality": "New York",
+        "addressRegion": "NY",
+        "postalCode": "10001",
+        "addressCountry": "US"
+       },
+       "logo": "https://assets.msg.com/logos/venue-logo-msg.png",
+       "foundingDate": "1968-02-11",
+       "sameAs": [
+        5,
+        "https://en.wikipedia.org/wiki/Madison_Square_Garden"
+       ]
+      }
+     ],
+     "canonicalUrl": "https://www.msg.com/madison-square-garden",
+     "initialState": {
+      "activeCalendarView": {
+       "activeCalendarView": "list"
+      },
+      "countEvents": {
+       "eventCount": 0,
+       "monthEventCount": 0
+      },
+      "globalData": {
+       "data": {
+        "calendar_page_seo": {
+         "metaTitle": "Upcoming Events | New York City Events & Chicago Events",
+         "metaKeywords": "upcoming events, concerts, knicks games, concert tickets, co",
+         "metaDescription": "Find upcoming events, including concerts, Knicks games, come"
+        },
+        "headline": {
+         "headtext": "Upcoming Events",
+         "bodytext": "Plan your next experience. Browse our calendar of upcoming c"
+        },
+        "header": {
+         "links": [
+          3,
+          "dict"
+         ],
+         "calendarHref": "/calendar",
+         "msgHref": "https://www.msg.com/"
+        },
+        "footer": {
+         "links": [
+          4,
+          "dict"
+         ],
+         "bottom_band_items": [
+          3,
+          "dict"
+         ],
+         "copyright_label": "MSG Entertainment Holdings, LLC",
+         "company_information_section": {
+          "eyebrow": "str",
+          "information_text": "str"
+         },
+         "social_header": "Follow The Garden on Social",
+         "social_links": [
+          6,
+          "dict"
+         ]
+        },
+        "email_capture_form": {
+         "description": "Sign up to be the first to know about our upcoming events\u2014wh",
+         "disclaimer": "By clicking the 'sign up' button, you agree that each of MSG",
+         "error_message": "Please enter a valid email address.",
+         "formstack_id": "5058292",
+         "success_message": "Great! You're now on the list and will receive a confirmatio"
+        },
+        "filtermenu": {
+         "headtext": "Filter",
+         "buttontext": "Reset All Filters",
+         "filtertypes": [
+          3,
+          "dict"
+         ],
+         "calendarText": {
+          "rangeText": "dict",
+          "queryText": "str",
+          "resetText": "str"
+         }
+        },
+        "seo_block": {
+         "should_show_seo": false,
+         "heading": "SEO sed do eiusmod tempo sed do eiusmod tempor",
+         "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+        }
+       }
+      },
+      "geolocation": {
+       "location": null,
+       "geoLoading": false,
+       "rerunGeolocation": false,
+       "error": null
+      },
+      "filters": {
+       "filters": [
+        0
+       ],
+       "initDateRange": [
+        0
+       ],
+       "resetClickedCounter": 0,
+       "filtersMetaDatafromEE": {},
+       "metaDataIsFetching": false,
+       "showMonthsPickerClicked": {
+        "clicked": false,
+        "monthYearStr": "Dec 2026"
+       }
+      },
+      "premiumHospitality": {
+       "hospitalityFilters": {},
+       "hospitalityPills": [
+        0
+       ]
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 68,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://www.ticketmaster.com/andrea-bocelli-romanza-30th-anniversary-world-new-york-new-york-12-16-2026/event/3B00643BDECD9556?camefrom=CFC_MSG",
+     "https://www.ticketmaster.com/andrea-bocelli-romanza-30th-anniversary-world-new-york-new-york-12-17-2026/event/3B00643BDED7955D?camefrom=CFC_MSG",
+     "https://www.ticketmaster.com/cbs-sports-classic-new-york-new-york-12-19-2026/event/3B00643BE4CF9B65?camefrom=CFC_MSG",
+     "https://www.ticketmaster.com/new-york-rangers-vs-columbus-blue-new-york-new-york-12-13-2026/event/3B0064F1B1E0446A?camefrom=CFC_MSG",
+     "https://www.ticketmaster.com/new-york-rangers-vs-nashville-predators-new-york-new-york-12-18-2026/event/3B0064F1B1E1446D?camefrom=CFC_MSG",
+     "https://www.ticketmaster.com/ryan-castro-presents-los-chorros-con-new-york-new-york-12-12-2026/event/3B006536EA426467?camefrom=CFC_MSG",
+     "https://www.ticketmaster.com/z100s-jingle-ball-presented-by-capital-new-york-new-york-12-11-2026/event/3B0065321EE4C4C1?camefrom=CFC_MSG"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2402,
+   "dec_dates_in_text": 11,
+   "seconds": 0.54,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T3L9334"
+   ],
+   "ticket_links": [
+    "https://www.ticketmaster.com/andrea-bocelli-romanza-30th-anniversary-world-new-york-new-york-12-16-2026/event/3B00643BDECD9556?camefrom=CFC_MSG",
+    "https://www.ticketmaster.com/andrea-bocelli-romanza-30th-anniversary-world-new-york-new-york-12-17-2026/event/3B00643BDED7955D?camefrom=CFC_MSG",
+    "https://www.ticketmaster.com/cbs-sports-classic-new-york-new-york-12-19-2026/event/3B00643BE4CF9B65?camefrom=CFC_MSG",
+    "https://www.ticketmaster.com/new-york-rangers-vs-columbus-blue-new-york-new-york-12-13-2026/event/3B0064F1B1E0446A?camefrom=CFC_MSG",
+    "https://www.ticketmaster.com/new-york-rangers-vs-nashville-predators-new-york-new-york-12-18-2026/event/3B0064F1B1E1446D?camefrom=CFC_MSG",
+    "https://www.ticketmaster.com/ryan-castro-presents-los-chorros-con-new-york-new-york-12-12-2026/event/3B006536EA426467?camefrom=CFC_MSG",
+    "https://www.ticketmaster.com/z100s-jingle-ball-presented-by-capital-new-york-new-york-12-11-2026/event/3B0065321EE4C4C1?camefrom=CFC_MSG"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=VlpHero_vlp-hero-content-container__WICrD]": [
+      {
+       "div[class=VlpHero_vlp-hero-flags__QZdrX]": [
+        {
+         "div[class=DayFlag_flag-wrapper__m3Z00]": [
+          {
+           "div[class=DayFlag_today-tonight-flag__CNIRU]": [
+            {
+             "p[class=DayFlag_flag-text__TclqP]": [
+              "'TONIGHT'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=VlpHero_title__UMHIX]": [
+        {
+         "a[href=/events-tickets/z100s-jingle-ball-iheartradio-jingle-ball-sombr-alex-w]": [
+          "'Z100's Jingle Ball'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=VlpHero_hero-dates__XascT]": [
+        {
+         "div[class=VlpHero_hero-date-time__jwq_j]": [
+          {
+           "div": [
+            "'Fri, Dec 11, 2026'",
+            "'-'",
+            "'7:00 PM'",
+            "'ET'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=VlpHero_hero-buttons-container__kIwuV]": [
+        {
+         "a[class=Button_button__Bw_LG Button_theme-primary__ptj9t Button_size-md__Df1U9 href=https://www.ticketmaster.com/z100s-jingle-ball-presented-by-capital-ne]": [
+          {
+           "span": [
+            "'Buy Tickets'"
+           ]
+          }
+         ]
+        },
+        {
+         "button[class=Button_button__Bw_LG Button_theme-secondary__Nc8ID Button_size-md__Df1]": [
+          {
+           "span": [
+            "'Join Suite Waitlist'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=Button_button__Bw_LG Button_theme-tertiary__iE9yS Button_size-md__Df1U href=/events-tickets/z100s-jingle-ball-iheartradio-jingle-ball-sombr-alex-w]": [
+          {
+           "span": [
+            "'View Event Details'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=VlpHero_custom-dots__8Mdqn]": [
+        "span[class=VlpHero_dot-active__b4c0l]",
+        "span[class=VlpHero_dot__UiQXw]",
+        "span[class=VlpHero_dot__UiQXw]",
+        "span[class=VlpHero_dot__UiQXw]",
+        "span[class=VlpHero_dot__UiQXw]",
+        "span[class=VlpHero_dot__UiQXw]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=VenueEventList_venue-event-item__oG_Zg]": [
+      {
+       "a[href=/events-tickets/z100s-jingle-ball-iheartradio-jingle-ball-sombr-alex-w]": [
+        "img"
+       ]
+      },
+      {
+       "div[class=VenueEventList_event-name__Ktwki]": [
+        {
+         "h3": [
+          {
+           "a[class=title-link href=/events-tickets/z100s-jingle-ball-iheartradio-jingle-ball-sombr-alex-w]": [
+            "'Z100's Jingle Ball'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=VenueEventList_event-datetime__4qT2W]": [
+        {
+         "h4": [
+          "'Fri, Dec 11, 2026'",
+          "'- 7:00 PM ET'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=VenueEventList_buttons-container__cRbZI]": [
+        {
+         "a[class=Button_button__Bw_LG Button_theme-tertiary__iE9yS Button_size-md__Df1U href=/events-tickets/z100s-jingle-ball-iheartradio-jingle-ball-sombr-alex-w]": [
+          {
+           "span": [
+            "'View Event Details'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=Button_button__Bw_LG Button_theme-primary__ptj9t Button_size-md__Df1U9 href=https://www.ticketmaster.com/z100s-jingle-ball-presented-by-capital-ne]": [
+          {
+           "span": [
+            "'Buy Tickets'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 7,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.msg.com/calendar?category=sports",
+   "final_url": "https://www.msg.com/calendar?category=sports",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 48681,
+   "blocked": null,
+   "title": "Upcoming Events | New York City Events & Chicago Events",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/calendar",
+    "pageProps_keys": [
+     "data",
+     "optinMeta",
+     "initialState"
+    ],
+    "buildId": "CC4WQYjY5s7cGFyrC1vNp",
+    "eventish_dicts": 0,
+    "shape": {
+     "data": {
+      "calendar_page_seo": {
+       "metaTitle": "Upcoming Events | New York City Events & Chicago Events",
+       "metaKeywords": "upcoming events, concerts, knicks games, concert tickets, co",
+       "metaDescription": "Find upcoming events, including concerts, Knicks games, come"
+      },
+      "headline": {
+       "headtext": "Upcoming Events",
+       "bodytext": "Plan your next experience. Browse our calendar of upcoming c"
+      },
+      "header": {
+       "links": [
+        3,
+        {
+         "title": "Premium Hospitality",
+         "href": "https://www.msg.com/madison-square-garden/luxury-suites"
+        }
+       ],
+       "calendarHref": "/calendar",
+       "msgHref": "https://www.msg.com/"
+      },
+      "footer": {
+       "links": [
+        4,
+        {
+         "headline": "Our Venues",
+         "link_items": [
+          6,
+          "dict"
+         ]
+        }
+       ],
+       "bottom_band_items": [
+        3,
+        {
+         "label": "Privacy Policy",
+         "url": "http://www.msgentertainment.com/privacy",
+         "target": ""
+        }
+       ],
+       "copyright_label": "MSG Entertainment Holdings, LLC",
+       "company_information_section": {
+        "eyebrow": "General Information",
+        "information_text": "212.465.6000"
+       },
+       "social_header": "Follow The Garden on Social",
+       "social_links": [
+        6,
+        {
+         "name": "facebook",
+         "url": "https://www.facebook.com/TheGarden"
+        }
+       ]
+      },
+      "email_capture_form": {
+       "description": "Sign up to be the first to know about our upcoming events\u2014wh",
+       "disclaimer": "By clicking the 'sign up' button, you agree that each of MSG",
+       "error_message": "Please enter a valid email address.",
+       "formstack_id": "5058292",
+       "success_message": "Great! You're now on the list and will receive a confirmatio"
+      },
+      "filtermenu": {
+       "headtext": "Filter",
+       "buttontext": "Reset All Filters",
+       "filtertypes": [
+        3,
+        {
+         "title": "EVENT TYPES",
+         "type": "category",
+         "filters": [
+          8,
+          "dict"
+         ]
+        }
+       ],
+       "calendarText": {
+        "rangeText": {
+         "title": "Date Range",
+         "rangeLabel": {
+          "from": "str",
+          "to": "str"
+         }
+        },
+        "queryText": "Show Events",
+        "resetText": "Reset Dates"
+       }
+      },
+      "seo_block": {
+       "should_show_seo": false,
+       "heading": "SEO sed do eiusmod tempo sed do eiusmod tempor",
+       "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+      }
+     },
+     "optinMeta": {
+      "should_show_optin": true,
+      "page_opt_in": {
+       "header": "Be In The Know",
+       "paragraph_text": "Get alerts for presales, exclusive offers, event updates & m",
+       "formstack_id": "5901020",
+       "disclaimer": "<p><b>SMS SIGN UP:</b> By providing my mobile number and cli",
+       "success_screen_title": "Thanks For Signing Up!",
+       "success_screen_message": "You're now on the list and will receive a confirmation email",
+       "success_screen_button_text": "Submit",
+       "count_down": {
+        "status": false,
+        "expiration_date_time": null
+       }
+      }
+     },
+     "initialState": {
+      "activeCalendarView": {
+       "activeCalendarView": "list"
+      },
+      "countEvents": {
+       "eventCount": 0,
+       "monthEventCount": 0
+      },
+      "globalData": {
+       "data": {
+        "calendar_page_seo": {
+         "metaTitle": "Upcoming Events | New York City Events & Chicago Events",
+         "metaKeywords": "upcoming events, concerts, knicks games, concert tickets, co",
+         "metaDescription": "Find upcoming events, including concerts, Knicks games, come"
+        },
+        "headline": {
+         "headtext": "Upcoming Events",
+         "bodytext": "Plan your next experience. Browse our calendar of upcoming c"
+        },
+        "header": {
+         "links": [
+          3,
+          "dict"
+         ],
+         "calendarHref": "/calendar",
+         "msgHref": "https://www.msg.com/"
+        },
+        "footer": {
+         "links": [
+          4,
+          "dict"
+         ],
+         "bottom_band_items": [
+          3,
+          "dict"
+         ],
+         "copyright_label": "MSG Entertainment Holdings, LLC",
+         "company_information_section": {
+          "eyebrow": "str",
+          "information_text": "str"
+         },
+         "social_header": "Follow The Garden on Social",
+         "social_links": [
+          6,
+          "dict"
+         ]
+        },
+        "email_capture_form": {
+         "description": "Sign up to be the first to know about our upcoming events\u2014wh",
+         "disclaimer": "By clicking the 'sign up' button, you agree that each of MSG",
+         "error_message": "Please enter a valid email address.",
+         "formstack_id": "5058292",
+         "success_message": "Great! You're now on the list and will receive a confirmatio"
+        },
+        "filtermenu": {
+         "headtext": "Filter",
+         "buttontext": "Reset All Filters",
+         "filtertypes": [
+          3,
+          "dict"
+         ],
+         "calendarText": {
+          "rangeText": "dict",
+          "queryText": "str",
+          "resetText": "str"
+         }
+        },
+        "seo_block": {
+         "should_show_seo": false,
+         "heading": "SEO sed do eiusmod tempo sed do eiusmod tempor",
+         "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+        }
+       }
+      },
+      "geolocation": {
+       "location": null,
+       "geoLoading": false,
+       "rerunGeolocation": false,
+       "error": null
+      },
+      "filters": {
+       "filters": [
+        0
+       ],
+       "initDateRange": [
+        0
+       ],
+       "resetClickedCounter": 0,
+       "filtersMetaDatafromEE": {},
+       "metaDataIsFetching": false,
+       "showMonthsPickerClicked": {
+        "clicked": false,
+        "monthYearStr": "Dec 2026"
+       }
+      },
+      "premiumHospitality": {
+       "hospitalityFilters": {},
+       "hospitalityPills": [
+        0
+       ]
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 367,
+   "dec_dates_in_text": 0,
+   "seconds": 0.6,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T3L9334"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Sports Events')"
+  },
+  {
+   "url": "https://www.msg.com/calendar?sub_category=college-sports",
+   "final_url": "https://www.msg.com/calendar?sub_category=college-sports",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 48681,
+   "blocked": null,
+   "title": "Upcoming Events | New York City Events & Chicago Events",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/calendar",
+    "pageProps_keys": [
+     "data",
+     "optinMeta",
+     "initialState"
+    ],
+    "buildId": "CC4WQYjY5s7cGFyrC1vNp",
+    "eventish_dicts": 0,
+    "shape": {
+     "data": {
+      "calendar_page_seo": {
+       "metaTitle": "Upcoming Events | New York City Events & Chicago Events",
+       "metaKeywords": "upcoming events, concerts, knicks games, concert tickets, co",
+       "metaDescription": "Find upcoming events, including concerts, Knicks games, come"
+      },
+      "headline": {
+       "headtext": "Upcoming Events",
+       "bodytext": "Plan your next experience. Browse our calendar of upcoming c"
+      },
+      "header": {
+       "links": [
+        3,
+        {
+         "title": "Premium Hospitality",
+         "href": "https://www.msg.com/madison-square-garden/luxury-suites"
+        }
+       ],
+       "calendarHref": "/calendar",
+       "msgHref": "https://www.msg.com/"
+      },
+      "footer": {
+       "links": [
+        4,
+        {
+         "headline": "Our Venues",
+         "link_items": [
+          6,
+          "dict"
+         ]
+        }
+       ],
+       "bottom_band_items": [
+        3,
+        {
+         "label": "Privacy Policy",
+         "url": "http://www.msgentertainment.com/privacy",
+         "target": ""
+        }
+       ],
+       "copyright_label": "MSG Entertainment Holdings, LLC",
+       "company_information_section": {
+        "eyebrow": "General Information",
+        "information_text": "212.465.6000"
+       },
+       "social_header": "Follow The Garden on Social",
+       "social_links": [
+        6,
+        {
+         "name": "facebook",
+         "url": "https://www.facebook.com/TheGarden"
+        }
+       ]
+      },
+      "email_capture_form": {
+       "description": "Sign up to be the first to know about our upcoming events\u2014wh",
+       "disclaimer": "By clicking the 'sign up' button, you agree that each of MSG",
+       "error_message": "Please enter a valid email address.",
+       "formstack_id": "5058292",
+       "success_message": "Great! You're now on the list and will receive a confirmatio"
+      },
+      "filtermenu": {
+       "headtext": "Filter",
+       "buttontext": "Reset All Filters",
+       "filtertypes": [
+        3,
+        {
+         "title": "EVENT TYPES",
+         "type": "category",
+         "filters": [
+          8,
+          "dict"
+         ]
+        }
+       ],
+       "calendarText": {
+        "rangeText": {
+         "title": "Date Range",
+         "rangeLabel": {
+          "from": "str",
+          "to": "str"
+         }
+        },
+        "queryText": "Show Events",
+        "resetText": "Reset Dates"
+       }
+      },
+      "seo_block": {
+       "should_show_seo": false,
+       "heading": "SEO sed do eiusmod tempo sed do eiusmod tempor",
+       "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+      }
+     },
+     "optinMeta": {
+      "should_show_optin": true,
+      "page_opt_in": {
+       "header": "Be In The Know",
+       "paragraph_text": "Get alerts for presales, exclusive offers, event updates & m",
+       "formstack_id": "5901020",
+       "disclaimer": "<p><b>SMS SIGN UP:</b> By providing my mobile number and cli",
+       "success_screen_title": "Thanks For Signing Up!",
+       "success_screen_message": "You're now on the list and will receive a confirmation email",
+       "success_screen_button_text": "Submit",
+       "count_down": {
+        "status": false,
+        "expiration_date_time": null
+       }
+      }
+     },
+     "initialState": {
+      "activeCalendarView": {
+       "activeCalendarView": "list"
+      },
+      "countEvents": {
+       "eventCount": 0,
+       "monthEventCount": 0
+      },
+      "globalData": {
+       "data": {
+        "calendar_page_seo": {
+         "metaTitle": "Upcoming Events | New York City Events & Chicago Events",
+         "metaKeywords": "upcoming events, concerts, knicks games, concert tickets, co",
+         "metaDescription": "Find upcoming events, including concerts, Knicks games, come"
+        },
+        "headline": {
+         "headtext": "Upcoming Events",
+         "bodytext": "Plan your next experience. Browse our calendar of upcoming c"
+        },
+        "header": {
+         "links": [
+          3,
+          "dict"
+         ],
+         "calendarHref": "/calendar",
+         "msgHref": "https://www.msg.com/"
+        },
+        "footer": {
+         "links": [
+          4,
+          "dict"
+         ],
+         "bottom_band_items": [
+          3,
+          "dict"
+         ],
+         "copyright_label": "MSG Entertainment Holdings, LLC",
+         "company_information_section": {
+          "eyebrow": "str",
+          "information_text": "str"
+         },
+         "social_header": "Follow The Garden on Social",
+         "social_links": [
+          6,
+          "dict"
+         ]
+        },
+        "email_capture_form": {
+         "description": "Sign up to be the first to know about our upcoming events\u2014wh",
+         "disclaimer": "By clicking the 'sign up' button, you agree that each of MSG",
+         "error_message": "Please enter a valid email address.",
+         "formstack_id": "5058292",
+         "success_message": "Great! You're now on the list and will receive a confirmatio"
+        },
+        "filtermenu": {
+         "headtext": "Filter",
+         "buttontext": "Reset All Filters",
+         "filtertypes": [
+          3,
+          "dict"
+         ],
+         "calendarText": {
+          "rangeText": "dict",
+          "queryText": "str",
+          "resetText": "str"
+         }
+        },
+        "seo_block": {
+         "should_show_seo": false,
+         "heading": "SEO sed do eiusmod tempo sed do eiusmod tempor",
+         "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+        }
+       }
+      },
+      "geolocation": {
+       "location": null,
+       "geoLoading": false,
+       "rerunGeolocation": false,
+       "error": null
+      },
+      "filters": {
+       "filters": [
+        0
+       ],
+       "initDateRange": [
+        0
+       ],
+       "resetClickedCounter": 0,
+       "filtersMetaDatafromEE": {},
+       "metaDataIsFetching": false,
+       "showMonthsPickerClicked": {
+        "clicked": false,
+        "monthYearStr": "Dec 2026"
+       }
+      },
+      "premiumHospitality": {
+       "hospitalityFilters": {},
+       "hospitalityPills": [
+        0
+       ]
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 367,
+   "dec_dates_in_text": 0,
+   "seconds": 1.9,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T3L9334"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('College Sports Events')"
+  },
+  {
+   "url": "https://www.msg.com/mobile-tickets",
+   "final_url": "https://www.msg.com/mobile-tickets",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 175551,
+   "blocked": null,
+   "title": "Mobile Tickets | Transfer, Manage, Accept & Access Tickets | MSG",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster"
+   ],
+   "script_hosts": [
+    "cdn.cookielaw.org",
+    "cdn.gbqofs.com",
+    "cdn.jsdelivr.net",
+    "chat.satis.fi",
+    "hammerjs.github.io"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 64,
+   "dec_dates_in_text": 0,
+   "seconds": 2.12,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('here')"
+  },
+  {
+   "url": "https://www.msg.com/madison-square-garden/seating/msg-concerts",
+   "final_url": "https://www.msg.com/madison-square-garden/seating/msg-concerts",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 946863,
+   "blocked": null,
+   "title": "Madison Square Garden Seating Chart - Concerts",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/[venue]/seating/[seatmapType]",
+    "pageProps_keys": [
+     "venueSeatmaps",
+     "seatmapType",
+     "svgContent",
+     "config",
+     "benefits",
+     "pageMeta",
+     "initialState"
+    ],
+    "buildId": "CC4WQYjY5s7cGFyrC1vNp",
+    "eventish_dicts": 0,
+    "shape": {
+     "venueSeatmaps": {
+      "venueId": "KovZpZA7AAEA",
+      "venueName": "Madison Square Garden",
+      "venueSlug": "madison-square-garden",
+      "seatmaps": [
+       9,
+       {
+        "name": "NY Knicks",
+        "type": "msg-knicks",
+        "svgUrl": "https://assets.msg.com/seatmaps_v2/msg/seatmap-msg-knicks.sv",
+        "configUrl": "https://assets.msg.com/seatmaps_v2/msg/msg-knicks.xlsx"
+       }
+      ]
+     },
+     "seatmapType": "msg-concerts",
+     "svgContent": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg version=\"1.1\" id",
+     "config": {
+      "layers": [
+       5,
+       {
+        "id": "layer-1",
+        "name": "Floor, 100s, 200s"
+       }
+      ],
+      "map": {
+       "section-1": {
+        "id": "section-1",
+        "name": 1,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-5"
+       },
+       "section-2": {
+        "id": "section-2",
+        "name": 2,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-11"
+       },
+       "section-3": {
+        "id": "section-3",
+        "name": 3,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-26"
+       },
+       "section-4": {
+        "id": "section-4",
+        "name": 4,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-22"
+       },
+       "section-5": {
+        "id": "section-5",
+        "name": 5,
+        "type": "section",
+        "description": "Madison Square Garden, recognizing the special needs of thou",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-5"
+       },
+       "section-6": {
+        "id": "section-6",
+        "name": 6,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-11"
+       },
+       "section-7": {
+        "id": "section-7",
+        "name": 7,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-12"
+       },
+       "section-8": {
+        "id": "section-8",
+        "name": 8,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-22"
+       },
+       "section-9": {
+        "id": "section-9",
+        "name": 9,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-18"
+       },
+       "section-10": {
+        "id": "section-10",
+        "name": 10,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-22"
+       },
+       "section-11": {
+        "id": "section-11",
+        "name": 11,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-12"
+       },
+       "section-12": {
+        "id": "section-12",
+        "name": 12,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "",
+        "seat_range": "1-11"
+       },
+       "section-101": {
+        "id": "section-101",
+        "name": 101,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "6-19",
+        "seat_range": "1-23"
+       },
+       "section-101WC": {
+        "id": "section-101WC",
+        "name": "101WC",
+        "type": "section",
+        "description": "Madison Square Garden, recognizing the special needs of thou",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "20-20",
+        "seat_range": "1-31"
+       },
+       "section-102": {
+        "id": "section-102",
+        "name": 102,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "6-22",
+        "seat_range": "1-26"
+       },
+       "section-103": {
+        "id": "section-103",
+        "name": 103,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "6-19",
+        "seat_range": "1-23"
+       },
+       "section-103WC": {
+        "id": "section-103WC",
+        "name": "103WC",
+        "type": "section",
+        "description": "Madison Square Garden, recognizing the special needs of thou",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "20-20",
+        "seat_range": "1-25"
+       },
+       "section-104": {
+        "id": "section-104",
+        "name": 104,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "4-22",
+        "seat_range": "1-22"
+       },
+       "section-105": {
+        "id": "section-105",
+        "name": 105,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "4-19",
+        "seat_range": "1-22"
+       },
+       "section-105WC": {
+        "id": "section-105WC",
+        "name": "105WC",
+        "type": "section",
+        "description": "Madison Square Garden, recognizing the special needs of thou",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "20-20",
+        "seat_range": "1-30"
+       },
+       "section-106D": {
+        "id": "section-106D",
+        "name": "106D",
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "1-8",
+        "seat_range": "1-20"
+       },
+       "section-106": {
+        "id": "section-106",
+        "name": 106,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "9-22",
+        "seat_range": "1-22"
+       },
+       "section-107D": {
+        "id": "section-107D",
+        "name": "107D",
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "1-8",
+        "seat_range": "1-20"
+       },
+       "section-107": {
+        "id": "section-107",
+        "name": 107,
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "9-22",
+        "seat_range": "1-26"
+       },
+       "section-108D": {
+        "id": "section-108D",
+        "name": "108D",
+        "type": "section",
+        "description": "",
+        "alert_text": "",
+        "image_small": "https://img.msg.com/seatmap/msg/seatmap-viewfromseat-default",
+        "image_large": "",
+        "image_panorama": "",
+        "row_range": "1-8",
+        "seat_range": "1-20"
+       }
+      },
+      "poi_types": [
+       3,
+       {
+        "id": "food",
+        "name": "Food & Beverage",
+        "icon": "food"
+       }
+      ]
+     },
+     "benefits": {
+      "benefits": [
+       1,
+       {
+        "description": "Please note stage setup and seat configuration varies by eve"
+       }
+      ]
+     },
+     "pageMeta": {
+      "title": "Madison Square Garden Seating Chart | MSG | Official Site",
+      "description": "View the official Madison Square Garden seating chart for al",
+      "keywords": "madison square garden seating chart, msg seat map, knicks se",
+      "should_show_seo": false
+     },
+     "initialState": {
+      "activeCalendarView": {
+       "activeCalendarView": "list"
+      },
+      "countEvents": {
+       "eventCount": 0,
+       "monthEventCount": 0
+      },
+      "globalData": {
+       "data": {
+        "calendar_page_seo": {
+         "metaTitle": "Upcoming Events | New York City Events & Chicago Events",
+         "metaKeywords": "upcoming events, concerts, knicks games, concert tickets, co",
+         "metaDescription": "Find upcoming events, including concerts, Knicks games, come"
+        },
+        "headline": {
+         "headtext": "Upcoming Events",
+         "bodytext": "Plan your next experience. Browse our calendar of upcoming c"
+        },
+        "header": {
+         "links": [
+          3,
+          "dict"
+         ],
+         "calendarHref": "/calendar",
+         "msgHref": "https://www.msg.com/"
+        },
+        "footer": {
+         "links": [
+          4,
+          "dict"
+         ],
+         "bottom_band_items": [
+          3,
+          "dict"
+         ],
+         "copyright_label": "MSG Entertainment Holdings, LLC",
+         "company_information_section": {
+          "eyebrow": "str",
+          "information_text": "str"
+         },
+         "social_header": "Follow The Garden on Social",
+         "social_links": [
+          6,
+          "dict"
+         ]
+        },
+        "email_capture_form": {
+         "description": "Sign up to be the first to know about our upcoming events\u2014wh",
+         "disclaimer": "By clicking the 'sign up' button, you agree that each of MSG",
+         "error_message": "Please enter a valid email address.",
+         "formstack_id": "5058292",
+         "success_message": "Great! You're now on the list and will receive a confirmatio"
+        },
+        "filtermenu": {
+         "headtext": "Filter",
+         "buttontext": "Reset All Filters",
+         "filtertypes": [
+          3,
+          "dict"
+         ],
+         "calendarText": {
+          "rangeText": "dict",
+          "queryText": "str",
+          "resetText": "str"
+         }
+        },
+        "seo_block": {
+         "should_show_seo": false,
+         "heading": "SEO sed do eiusmod tempo sed do eiusmod tempor",
+         "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+        }
+       }
+      },
+      "geolocation": {
+       "location": null,
+       "geoLoading": false,
+       "rerunGeolocation": false,
+       "error": null
+      },
+      "filters": {
+       "filters": [
+        0
+       ],
+       "initDateRange": [
+        0
+       ],
+       "resetClickedCounter": 0,
+       "filtersMetaDatafromEE": {},
+       "metaDataIsFetching": false,
+       "showMonthsPickerClicked": {
+        "clicked": false,
+        "monthYearStr": "Dec 2026"
+       }
+      },
+      "premiumHospitality": {
+       "hospitalityFilters": {},
+       "hospitalityPills": [
+        0
+       ]
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3897,
+   "dec_dates_in_text": 0,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T3L9334"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Learn More')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "nextjs",
+  "jsonld_event",
+  "wordpress",
+  "ticketmaster",
+  "ical"
+ ],
+ "blocked": false,
+ "own_dec_events": 7
+}

@@ -1,0 +1,268 @@
+{
+ "venue_id": "v_eeb144e6f8f1",
+ "venue_name": "Birds",
+ "probed_at": "2026-12-11T06:54:04+00:00",
+ "pages": [
+  {
+   "url": "https://birds-nyc.com/private-events",
+   "final_url": "https://birds-nyc.com/private-events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 57516,
+   "blocked": null,
+   "title": "Private Events \u2014 Birds NYC",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json"
+   ],
+   "script_hosts": [
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 12,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2213,
+   "dec_dates_in_text": 0,
+   "seconds": 0.31,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://birds-nyc.com/",
+   "final_url": "https://birds-nyc.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 73793,
+   "blocked": null,
+   "title": "Birds \u2014 Live Music & Listening Bar in NYC's West Village",
+   "jsonld_types": {
+    "MusicVenue": 1,
+    "BarOrPub": 1,
+    "Event": 13
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Sam Weber Quartet",
+    "description": "Sam Weber is a multi-Grammy nominated bassist, composer, and",
+    "startDate": "2026-12-11T00:00:00.000Z",
+    "endDate": "2026-12-11T03:00:00.000Z",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "image": [
+     1,
+     "https://birds-nyc.com/events/sam-weber-quartet-2026-12-10/og"
+    ],
+    "url": "https://birds-nyc.com/events/sam-weber-quartet-2026-12-10",
+    "location": {
+     "@type": "MusicVenue",
+     "name": "Birds",
+     "url": "https://birds-nyc.com/",
+     "telephone": "+1-347-278-9398",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "64 Downing St",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10014",
+      "addressCountry": "US"
+     }
+    },
+    "performer": {
+     "@type": "PerformingGroup",
+     "name": "Sam Weber Quartet"
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Birds NYC",
+     "url": "https://birds-nyc.com/"
+    },
+    "offers": {
+     "@type": "Offer",
+     "url": "https://birds-nyc.com/events/sam-weber-quartet-2026-12-10",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-12-11T05:52:54.056Z"
+    }
+   },
+   "jsonld_events": 13,
+   "jsonld_sample": [
+    {
+     "name": "Sam Weber Quartet",
+     "startDate": "2026-12-11T00:00:00.000Z",
+     "doorTime": null,
+     "venue": "Birds",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Peter Yarin",
+     "startDate": "2026-12-12T00:00:00.000Z",
+     "doorTime": null,
+     "venue": "Birds",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "DJ Hiroshi",
+     "startDate": "2026-12-12T02:00:00.000Z",
+     "doorTime": null,
+     "venue": "Birds",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "sites.yext.com",
+    "unpkg.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 12,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1307,
+   "dec_dates_in_text": 0,
+   "seconds": 1.87,
+   "robots_blocked": false,
+   "platforms": [
+    "turntable",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-11T00:00:00.000Z",
+    "2026-12-12T00:00:00.000Z",
+    "2026-12-12T02:00:00.000Z"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://birds-nyc.com/listening-room",
+   "final_url": "https://birds-nyc.com/listening-room",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 21065,
+   "blocked": null,
+   "title": "Live Music, Cocktails & Great Food in the West Village | Birds NYC",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2359,
+   "dec_dates_in_text": 0,
+   "seconds": 2.08,
+   "robots_blocked": false,
+   "platforms": [
+    "turntable"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Music & Food')"
+  }
+ ],
+ "group": "A",
+ "collector": "turntable",
+ "platforms": [
+  "turntable",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 3
+}

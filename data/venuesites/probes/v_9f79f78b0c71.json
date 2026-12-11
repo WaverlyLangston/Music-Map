@@ -1,0 +1,2548 @@
+{
+ "venue_id": "v_9f79f78b0c71",
+ "venue_name": "David Geffen Hall",
+ "probed_at": "2026-12-11T06:54:04+00:00",
+ "pages": [
+  {
+   "url": "http://www.newyorkcitytheatre.com/shows",
+   "final_url": "http://www.newyorkcitytheatre.com/shows",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 1701821,
+   "blocked": null,
+   "title": "Shows in New York NY 2026/27: Tickets, Info, Reviews, Videos and more",
+   "jsonld_types": {
+    "WebSite": 1,
+    "CollectionPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "__NUXT__",
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.scarabresearch.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 109,
+    "eventish": 23,
+    "eventish_sample": [
+     "http://www.newyorkcitytheatre.com/shows/broadway-favorite",
+     "http://www.newyorkcitytheatre.com/shows/categories",
+     "http://www.newyorkcitytheatre.com/shows/celeb-on-stage",
+     "http://www.newyorkcitytheatre.com/shows/citifield/foo-fighters",
+     "http://www.newyorkcitytheatre.com/shows/citifield/foo-fighters/tickets/calendar",
+     "http://www.newyorkcitytheatre.com/shows/comedy",
+     "http://www.newyorkcitytheatre.com/shows/dance",
+     "http://www.newyorkcitytheatre.com/shows/davidhkochtheater/nycb-the-nutcracker",
+     "http://www.newyorkcitytheatre.com/shows/davidhkochtheater/nycb-the-nutcracker/tickets/calendar",
+     "http://www.newyorkcitytheatre.com/shows/family",
+     "http://www.newyorkcitytheatre.com/shows/holiday",
+     "http://www.newyorkcitytheatre.com/shows/madisonsquaregarden/ella-langley"
+    ],
+    "ical": [
+     "http://www.newyorkcitytheatre.com/shows/musical"
+    ],
+    "pagination": []
+   },
+   "text_len": 6708,
+   "dec_dates_in_text": 0,
+   "seconds": 0.33,
+   "robots_blocked": false,
+   "platforms": [
+    "eventon",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=flex w-fit title-sans title-sans--base lg:title-sans--lg uppercase tex]": [
+      "'['",
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/holiday-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/holiday]": [
+          "'Holiday & Christmas Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/broadway-favorite-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/broadway-favorite]": [
+          "'Broadway Favorites'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/musical-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/musical]": [
+          "'Musicals'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/play-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/play]": [
+          "'Plays'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/celeb-on-stage-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/celeb-on-stage]": [
+          "'Stars on Stage'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/off-broadway-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/off-broadway]": [
+          "'Off Broadway Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/family-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/family]": [
+          "'Family Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/comedy-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/comedy]": [
+          "'Stand-Up Comedy'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/dance-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/dance]": [
+          "'Dance & Ballet'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/opera-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/opera]": [
+          "'Classical & Opera'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/categories-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/categories]": [
+          "'All categories'"
+         ]
+        }
+       ]
+      },
+      "']'"
+     ]
+    },
+    {
+     "article": [
+      {
+       "a[href=/shows/citifield/foo-fighters]": [
+        {
+         "header[class=relative block bg-black lg:clip-widget bg-cover rounded-b md:rounded-b]": [
+          {
+           "h2[class=title-sans title-sans--lg lg:title-sans--xl text-center md:text-start ]": [
+            "'Foo Fighters'"
+           ]
+          }
+         ]
+        },
+        "span"
+       ]
+      },
+      {
+       "div[class=flex flex-col md:flex-row lg:flex-col md:items-center lg:items-start p]": [
+        "'['",
+        "'['",
+        {
+         "div[class=divide-y divide-dashed empty:hidden w-full id=heroCTAInfoTableContainer]": [
+          {
+           "a[class=flex w-full items-center !text-black nl-xl:!border-t-0 py-2 id=heroCTAInfoTableDate href=/shows/citifield/foo-fighters/tickets/calendar]": [
+            "span[class=lg:hidden xl:block pr-2]",
+            {
+             "p[class=font-body font-bold]": [
+              "'Fri July 16, 2027'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[class=flex items-center py-2 id=heroCTAInfoTableVenue href=/venues/citifield]": [
+            "span[class=lg:hidden xl:block pr-2]",
+            {
+             "p[class=font-body text-black]": [
+              "'Citi Field'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "']'",
+        "']'",
+        {
+         "div[class=mx-auto]": [
+          {
+           "div[class=flex flex-col items-center text-center space-y-1 order-1 lg:order-none id=heroCTARatingQuote]": [
+            {
+             "p[class=nl-lg:hidden font-body font-sans-italic]": [
+              "'The Foo Fighters are back on tour!'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=order-3 lg:order-none flex flex-col whitespace-nowrap md:w-[25%] lg:w- id=heroCTAButtons]": [
+          {
+           "div[class=lg:hidden flex flex-col border-b border-dashed w-full pb-3 mb-4 [&+*]:]": [
+            {
+             "span[class=inline-flex items-center rounded uppercase whitespace-nowrap font-body]": [
+              "'This show is now on sale!'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=flex flex-row flex-wrap gap-3]": [
+            {
+             "a[class=flex-1 justify-center btn-sec btn-sec--sm href=/shows/citifield/foo-fighters]": [
+              "'Read more'"
+             ]
+            },
+            {
+             "a[class=flex-1 btn-pri justify-center href=/shows/citifield/foo-fighters/tickets/calendar]": [
+              {
+               "span[class=ml-auto mr-2]": [
+                "'Book Tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://lincolncenter.org/venue/david-geffen-hall",
+   "final_url": "https://lincolncenter.org/venue/david-geffen-hall",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1061754,
+   "blocked": null,
+   "title": "Lincoln Center",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "addevent.com",
+    "ajax.googleapis.com",
+    "apps.elfsight.com",
+    "cdn.jsdelivr.net",
+    "cdn.userway.org",
+    "cdnjs.cloudflare.com",
+    "connect.facebook.net",
+    "d21elokeqb3yai.cloudfront.net",
+    "kit.fontawesome.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 190,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10732,
+   "dec_dates_in_text": 3,
+   "seconds": 0.32,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P4K8N9Q",
+    "https://maps.google.com/maps?q=David Geffen Hall, 10 Lincoln Center Plaza, New York, NY 10023&t=&z=13&ie=UTF8&output=embed&zoom=center"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.newyorkcitytheatre.com/shows/play",
+   "final_url": "http://www.newyorkcitytheatre.com/shows/play",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 548378,
+   "blocked": null,
+   "title": "Plays in New York NY 2026/27: Tickets, Info, Reviews, Videos and more",
+   "jsonld_types": {
+    "WebSite": 1,
+    "CollectionPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "__NUXT__",
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.scarabresearch.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 115,
+    "eventish": 25,
+    "eventish_sample": [
+     "http://www.newyorkcitytheatre.com/shows/broadhursttheater/the-amish-project",
+     "http://www.newyorkcitytheatre.com/shows/broadhursttheater/the-amish-project/tickets/calendar",
+     "http://www.newyorkcitytheatre.com/shows/broadway-favorite",
+     "http://www.newyorkcitytheatre.com/shows/categories",
+     "http://www.newyorkcitytheatre.com/shows/celeb-on-stage",
+     "http://www.newyorkcitytheatre.com/shows/comedy",
+     "http://www.newyorkcitytheatre.com/shows/dance",
+     "http://www.newyorkcitytheatre.com/shows/family",
+     "http://www.newyorkcitytheatre.com/shows/greenwhich-house-theater/pre-existing-condition",
+     "http://www.newyorkcitytheatre.com/shows/greenwhich-house-theater/pre-existing-condition/tickets/calendar",
+     "http://www.newyorkcitytheatre.com/shows/holiday",
+     "http://www.newyorkcitytheatre.com/shows/linda-gross-theater/old-actress"
+    ],
+    "ical": [
+     "http://www.newyorkcitytheatre.com/shows/musical"
+    ],
+    "pagination": []
+   },
+   "text_len": 7287,
+   "dec_dates_in_text": 2,
+   "seconds": 1.13,
+   "robots_blocked": false,
+   "platforms": [
+    "eventon"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "header[class=contents]": [
+      {
+       "div[class=sticky w-full lg:bg-white top-0 md:relative z-50 id=header]": [
+        {
+         "div[class=flex bg-white justify-between max-w-screen-2xl nl-md:shadow-md relativ]": [
+          {
+           "div[class=flex flex-col justify-center pr-4]": [
+            {
+             "a[class=w-max href=/]": [
+              {
+               "h1[class=flex items-center font-sans-logo text-uppercase text-[1.6rem] md:text-]": [
+                {
+                 "span[class=flex flex-col bg-red-500 h-[1.7rem] md:h-[2.5rem] lg:h-[3rem] rounded ]": [
+                  "span[class=relative top-[0.13rem] md:top-[0.3rem] text-white]"
+                 ]
+                },
+                {
+                 "span[class=flex flex-col justify-center w-1 h-full -translate-x-0.5 md:-translate]": [
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full]",
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full my]",
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full]"
+                 ]
+                },
+                {
+                 "span[class=relative top-[0.09rem] md:top-[0.17rem] lg:top-[0.2rem] text-black pl-]": [
+                  "'Theatre'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "a[class=flex flex-row overflow-hidden md:nl-lg:pr-5 lg:px-5 -mt-4 nl-md:hidden href=/for-you/gift-cards]": [
+            "div[class=flex flex-row nl-md:gap-0.5]",
+            "div[class=flex flex-row nl-md:gap-0.5 md:nl-lg:hidden]"
+           ]
+          },
+          "'teleport start'",
+          {
+           "div[class=flex items-center relative z-50 id=searchAccountWrapper]": [
+            {
+             "div[class=relative flex input-main-search lg:bg-gray-100 rounded-full indent-4 z]": [
+              "span",
+              {
+               "div[class=group max-w-[20em] min-w-0 grow mb-4 data-[disabled]:select-none data-]": [
+                {
+                 "div[class=flex flex-col items-start justify-start mb-1.5 last:mb-0 formkit-wrapp]": [
+                  "div[class=formkit-inner search-box-formkit-inner flex grow w-full items-center r]"
+                 ]
+                }
+               ]
+              },
+              "'['",
+              "button[class=h-fit p-3 pr-5 my-auto nl-lg:hidden nl-lg:hidden]",
+              "']'",
+              {
+               "button[class=bg-gray-300 hover:bg-gray-500 transition-colors duration-300 rounded-f]": [
+                "span[class=icon-search block w-full h-full bg-center]",
+                {
+                 "span[class=sr-only]": [
+                  "'Open search'"
+                 ]
+                }
+               ]
+              },
+              "div[class=hidden opacity-0 -translate-y-6 duration-0 invisible pointer-events-no]"
+             ]
+            },
+            {
+             "div[class=relative hidden md:flex ml-5]": [
+              {
+               "button[class=w-10 lg:w-12 h-10 lg:h-12 flex bg-black hover:bg-gray-700 transition-c]": [
+                {
+                 "span[class=sr-only]": [
+                  "'Open account options'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=w-10 left-2.5 h-10 relative md:hidden]": [
+              {
+               "span[class=sr-only]": [
+                "'Open navigation'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'teleport end'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nl-md:hidden flex flex-row justify-between w-full top-0 bg-white shado id=compressedNav]": [
+        {
+         "nav[class=relative z-20 order-first transition-all duration-500 left-1/2 -transl]": [
+          {
+           "ul[class=flex relative w-fit title-sans title-sans--base lg:title-sans--lg uppe]": [
+            {
+             "li[class=inline-flex pb-1]": [
+              {
+               "a[class=prim-nav-item-icon flex href=/]": [
+                {
+                 "span[class=sr-only]": [
+                  "'Home'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=router-link-active prim-nav-item router-link-active href=/shows]": [
+                "'Shows'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/venues/category/theater-district]": [
+                "'Venues'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/dates]": [
+                "'Dates'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/news]": [
+                "'News'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/reviews]": [
+                "'Reviews'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/for-you]": [
+                "'For you'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "div[class=contents id=compressedNavSearchAccount]"
+       ]
+      },
+      {
+       "div[class=relative flex shrink bg-white min-w-0 overflow-x-hidden [&_nav]:bg-gra]": [
+        "div[class=opacity-0 nav-gradient absolute left-[-1px] pointer-events-none w-18 h]",
+        "div[class=opacity-0 nav-gradient absolute right-[-1px] pointer-events-none w-18 ]",
+        {
+         "nav[class=sec-nav-scrollbar z-20 w-full md:h-14 overflow-x-auto overflow-y-hidde]": [
+          "'['",
+          {
+           "div[class=flex flex-row w-full font-body p-2]": [
+            "'['",
+            {
+             "div[class=flex flex-row [&_#iconArrowRight]:last:hidden id=/shows-nav]": [
+              {
+               "a[class=router-link-active font-body font-normal capitalize mx-3 whitespace-no href=/shows]": [
+                "'shows'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=flex flex-row [&_#iconArrowRight]:last:hidden id=/shows/play-nav]": [
+              {
+               "a[class=router-link-active router-link-exact-active font-body font-normal capi href=/shows/play]": [
+                "'Plays'"
+               ]
+              }
+             ]
+            },
+            "']'"
+           ]
+          },
+          "']'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nl-md:hidden sticky z-30 top-[-1px] [&>div]:min-h-[3.5rem]]": [
+        {
+         "div[class=relative flex shrink bg-white min-w-0 overflow-x-hidden !bg-gray-400 []": [
+          "div[class=opacity-0 nav-gradient absolute left-[-1px] pointer-events-none w-18 h]",
+          "div[class=opacity-0 nav-gradient absolute right-[-1px] pointer-events-none w-18 ]",
+          {
+           "nav[class=sec-nav-scrollbar z-20 w-full md:h-14 overflow-x-auto overflow-y-hidde]": [
+            "'['",
+            {
+             "ul[class=flex w-fit title-sans title-sans--base lg:title-sans--lg uppercase tex]": [
+              "'['",
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/holiday-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/holiday]": [
+                  "'Holiday & Christmas Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/broadway-favorite-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/broadway-favorite]": [
+                  "'Broadway Favorites'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/musical-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/musical]": [
+                  "'Musicals'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/play-nav]": [
+                {
+                 "a[class=router-link-active router-link-exact-active flex items-center gap-1.5  href=/shows/play]": [
+                  "'Plays'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/celeb-on-stage-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/celeb-on-stage]": [
+                  "'Stars on Stage'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/off-broadway-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/off-broadway]": [
+                  "'Off Broadway Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/family-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/family]": [
+                  "'Family Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/comedy-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/comedy]": [
+                  "'Stand-Up Comedy'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/dance-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/dance]": [
+                  "'Dance & Ballet'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/opera-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/opera]": [
+                  "'Classical & Opera'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/categories-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/categories]": [
+                  "'All categories'"
+                 ]
+                }
+               ]
+              },
+              "']'"
+             ]
+            },
+            "']'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "small[class=bg-white md:bg-gray-100]": [
+        {
+         "div[class=max-w-screen-2xl text-center mx-auto px-5 py-4]": [
+          {
+           "div": [
+            {
+             "p[class=font-body text-gray-700 hidden xl:block]": [
+              "'We are an independent show guide, not a '"
+             ]
+            },
+            {
+             "p[class=font-body text-gray-700 hidden md:block xl:hidden]": [
+              "'An independent show guide not a venue or'"
+             ]
+            },
+            {
+             "p[class=font-body text-gray-700 md:hidden]": [
+              "'We are an independent show guide. Resale'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=w-full bg-white md:hidden pb-5]": [
+        {
+         "div[class=flex bg-gray-300 rounded-md mx-5 pb-1.5]": [
+          {
+           "a[class=flex flex-row overflow-hidden md:nl-lg:pr-5 lg:px-5 mx-auto href=/for-you/gift-cards]": [
+            "div[class=flex flex-row nl-md:gap-0.5]",
+            "div[class=flex flex-row nl-md:gap-0.5 md:nl-lg:hidden]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=flex w-fit title-sans title-sans--base lg:title-sans--lg uppercase tex]": [
+      "'['",
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/holiday-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/holiday]": [
+          "'Holiday & Christmas Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/broadway-favorite-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/broadway-favorite]": [
+          "'Broadway Favorites'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/musical-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/musical]": [
+          "'Musicals'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/play-nav]": [
+        {
+         "a[class=router-link-active router-link-exact-active flex items-center gap-1.5  href=/shows/play]": [
+          "'Plays'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/celeb-on-stage-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/celeb-on-stage]": [
+          "'Stars on Stage'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/off-broadway-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/off-broadway]": [
+          "'Off Broadway Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/family-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/family]": [
+          "'Family Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/comedy-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/comedy]": [
+          "'Stand-Up Comedy'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/dance-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/dance]": [
+          "'Dance & Ballet'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/opera-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/opera]": [
+          "'Classical & Opera'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/categories-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/categories]": [
+          "'All categories'"
+         ]
+        }
+       ]
+      },
+      "']'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('Plays')"
+  },
+  {
+   "url": "http://www.newyorkcitytheatre.com/shows/dance",
+   "final_url": "http://www.newyorkcitytheatre.com/shows/dance",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 473044,
+   "blocked": null,
+   "title": "Dance & Ballet in New York NY 2026/27: Tickets, Info, Reviews, Videos and more",
+   "jsonld_types": {
+    "WebSite": 1,
+    "CollectionPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "__NUXT__",
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.scarabresearch.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 115,
+    "eventish": 25,
+    "eventish_sample": [
+     "http://www.newyorkcitytheatre.com/shows/ajkun-ballet-theatre/the-nutcracker-ballet-an-immersive-holiday-experience-in-new-york",
+     "http://www.newyorkcitytheatre.com/shows/broadway-favorite",
+     "http://www.newyorkcitytheatre.com/shows/categories",
+     "http://www.newyorkcitytheatre.com/shows/celeb-on-stage",
+     "http://www.newyorkcitytheatre.com/shows/comedy",
+     "http://www.newyorkcitytheatre.com/shows/dance",
+     "http://www.newyorkcitytheatre.com/shows/davidhkochtheater/nycb-the-nutcracker",
+     "http://www.newyorkcitytheatre.com/shows/davidhkochtheater/nycb-the-nutcracker/tickets/calendar",
+     "http://www.newyorkcitytheatre.com/shows/family",
+     "http://www.newyorkcitytheatre.com/shows/hackensack-meridian-health-theatre/international-ballet-stars-swan-lake",
+     "http://www.newyorkcitytheatre.com/shows/hackensack-meridian-health-theatre/international-ballet-stars-swan-lake/tickets/calendar",
+     "http://www.newyorkcitytheatre.com/shows/holiday"
+    ],
+    "ical": [
+     "http://www.newyorkcitytheatre.com/shows/musical"
+    ],
+    "pagination": []
+   },
+   "text_len": 8209,
+   "dec_dates_in_text": 2,
+   "seconds": 1.68,
+   "robots_blocked": false,
+   "platforms": [
+    "eventon"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "header[class=contents]": [
+      {
+       "div[class=sticky w-full lg:bg-white top-0 md:relative z-50 id=header]": [
+        {
+         "div[class=flex bg-white justify-between max-w-screen-2xl nl-md:shadow-md relativ]": [
+          {
+           "div[class=flex flex-col justify-center pr-4]": [
+            {
+             "a[class=w-max href=/]": [
+              {
+               "h1[class=flex items-center font-sans-logo text-uppercase text-[1.6rem] md:text-]": [
+                {
+                 "span[class=flex flex-col bg-red-500 h-[1.7rem] md:h-[2.5rem] lg:h-[3rem] rounded ]": [
+                  "span[class=relative top-[0.13rem] md:top-[0.3rem] text-white]"
+                 ]
+                },
+                {
+                 "span[class=flex flex-col justify-center w-1 h-full -translate-x-0.5 md:-translate]": [
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full]",
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full my]",
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full]"
+                 ]
+                },
+                {
+                 "span[class=relative top-[0.09rem] md:top-[0.17rem] lg:top-[0.2rem] text-black pl-]": [
+                  "'Theatre'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "a[class=flex flex-row overflow-hidden md:nl-lg:pr-5 lg:px-5 -mt-4 nl-md:hidden href=/for-you/gift-cards]": [
+            "div[class=flex flex-row nl-md:gap-0.5]",
+            "div[class=flex flex-row nl-md:gap-0.5 md:nl-lg:hidden]"
+           ]
+          },
+          "'teleport start'",
+          {
+           "div[class=flex items-center relative z-50 id=searchAccountWrapper]": [
+            {
+             "div[class=relative flex input-main-search lg:bg-gray-100 rounded-full indent-4 z]": [
+              "span",
+              {
+               "div[class=group max-w-[20em] min-w-0 grow mb-4 data-[disabled]:select-none data-]": [
+                {
+                 "div[class=flex flex-col items-start justify-start mb-1.5 last:mb-0 formkit-wrapp]": [
+                  "div[class=formkit-inner search-box-formkit-inner flex grow w-full items-center r]"
+                 ]
+                }
+               ]
+              },
+              "'['",
+              "button[class=h-fit p-3 pr-5 my-auto nl-lg:hidden nl-lg:hidden]",
+              "']'",
+              {
+               "button[class=bg-gray-300 hover:bg-gray-500 transition-colors duration-300 rounded-f]": [
+                "span[class=icon-search block w-full h-full bg-center]",
+                {
+                 "span[class=sr-only]": [
+                  "'Open search'"
+                 ]
+                }
+               ]
+              },
+              "div[class=hidden opacity-0 -translate-y-6 duration-0 invisible pointer-events-no]"
+             ]
+            },
+            {
+             "div[class=relative hidden md:flex ml-5]": [
+              {
+               "button[class=w-10 lg:w-12 h-10 lg:h-12 flex bg-black hover:bg-gray-700 transition-c]": [
+                {
+                 "span[class=sr-only]": [
+                  "'Open account options'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=w-10 left-2.5 h-10 relative md:hidden]": [
+              {
+               "span[class=sr-only]": [
+                "'Open navigation'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'teleport end'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nl-md:hidden flex flex-row justify-between w-full top-0 bg-white shado id=compressedNav]": [
+        {
+         "nav[class=relative z-20 order-first transition-all duration-500 left-1/2 -transl]": [
+          {
+           "ul[class=flex relative w-fit title-sans title-sans--base lg:title-sans--lg uppe]": [
+            {
+             "li[class=inline-flex pb-1]": [
+              {
+               "a[class=prim-nav-item-icon flex href=/]": [
+                {
+                 "span[class=sr-only]": [
+                  "'Home'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=router-link-active prim-nav-item router-link-active href=/shows]": [
+                "'Shows'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/venues/category/theater-district]": [
+                "'Venues'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/dates]": [
+                "'Dates'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/news]": [
+                "'News'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/reviews]": [
+                "'Reviews'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/for-you]": [
+                "'For you'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "div[class=contents id=compressedNavSearchAccount]"
+       ]
+      },
+      {
+       "div[class=relative flex shrink bg-white min-w-0 overflow-x-hidden [&_nav]:bg-gra]": [
+        "div[class=opacity-0 nav-gradient absolute left-[-1px] pointer-events-none w-18 h]",
+        "div[class=opacity-0 nav-gradient absolute right-[-1px] pointer-events-none w-18 ]",
+        {
+         "nav[class=sec-nav-scrollbar z-20 w-full md:h-14 overflow-x-auto overflow-y-hidde]": [
+          "'['",
+          {
+           "div[class=flex flex-row w-full font-body p-2]": [
+            "'['",
+            {
+             "div[class=flex flex-row [&_#iconArrowRight]:last:hidden id=/shows-nav]": [
+              {
+               "a[class=router-link-active font-body font-normal capitalize mx-3 whitespace-no href=/shows]": [
+                "'shows'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=flex flex-row [&_#iconArrowRight]:last:hidden id=/shows/dance-nav]": [
+              {
+               "a[class=router-link-active router-link-exact-active font-body font-normal capi href=/shows/dance]": [
+                "'Dance & Ballet'"
+               ]
+              }
+             ]
+            },
+            "']'"
+           ]
+          },
+          "']'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nl-md:hidden sticky z-30 top-[-1px] [&>div]:min-h-[3.5rem]]": [
+        {
+         "div[class=relative flex shrink bg-white min-w-0 overflow-x-hidden !bg-gray-400 []": [
+          "div[class=opacity-0 nav-gradient absolute left-[-1px] pointer-events-none w-18 h]",
+          "div[class=opacity-0 nav-gradient absolute right-[-1px] pointer-events-none w-18 ]",
+          {
+           "nav[class=sec-nav-scrollbar z-20 w-full md:h-14 overflow-x-auto overflow-y-hidde]": [
+            "'['",
+            {
+             "ul[class=flex w-fit title-sans title-sans--base lg:title-sans--lg uppercase tex]": [
+              "'['",
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/holiday-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/holiday]": [
+                  "'Holiday & Christmas Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/broadway-favorite-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/broadway-favorite]": [
+                  "'Broadway Favorites'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/musical-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/musical]": [
+                  "'Musicals'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/play-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/play]": [
+                  "'Plays'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/celeb-on-stage-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/celeb-on-stage]": [
+                  "'Stars on Stage'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/off-broadway-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/off-broadway]": [
+                  "'Off Broadway Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/family-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/family]": [
+                  "'Family Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/comedy-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/comedy]": [
+                  "'Stand-Up Comedy'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/dance-nav]": [
+                {
+                 "a[class=router-link-active router-link-exact-active flex items-center gap-1.5  href=/shows/dance]": [
+                  "'Dance & Ballet'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/opera-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/opera]": [
+                  "'Classical & Opera'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/categories-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/categories]": [
+                  "'All categories'"
+                 ]
+                }
+               ]
+              },
+              "']'"
+             ]
+            },
+            "']'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "small[class=bg-white md:bg-gray-100]": [
+        {
+         "div[class=max-w-screen-2xl text-center mx-auto px-5 py-4]": [
+          {
+           "div": [
+            {
+             "p[class=font-body text-gray-700 hidden xl:block]": [
+              "'We are an independent show guide, not a '"
+             ]
+            },
+            {
+             "p[class=font-body text-gray-700 hidden md:block xl:hidden]": [
+              "'An independent show guide not a venue or'"
+             ]
+            },
+            {
+             "p[class=font-body text-gray-700 md:hidden]": [
+              "'We are an independent show guide. Resale'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=w-full bg-white md:hidden pb-5]": [
+        {
+         "div[class=flex bg-gray-300 rounded-md mx-5 pb-1.5]": [
+          {
+           "a[class=flex flex-row overflow-hidden md:nl-lg:pr-5 lg:px-5 mx-auto href=/for-you/gift-cards]": [
+            "div[class=flex flex-row nl-md:gap-0.5]",
+            "div[class=flex flex-row nl-md:gap-0.5 md:nl-lg:hidden]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=flex w-fit title-sans title-sans--base lg:title-sans--lg uppercase tex]": [
+      "'['",
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/holiday-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/holiday]": [
+          "'Holiday & Christmas Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/broadway-favorite-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/broadway-favorite]": [
+          "'Broadway Favorites'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/musical-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/musical]": [
+          "'Musicals'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/play-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/play]": [
+          "'Plays'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/celeb-on-stage-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/celeb-on-stage]": [
+          "'Stars on Stage'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/off-broadway-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/off-broadway]": [
+          "'Off Broadway Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/family-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/family]": [
+          "'Family Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/comedy-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/comedy]": [
+          "'Stand-Up Comedy'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/dance-nav]": [
+        {
+         "a[class=router-link-active router-link-exact-active flex items-center gap-1.5  href=/shows/dance]": [
+          "'Dance & Ballet'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/opera-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/opera]": [
+          "'Classical & Opera'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/categories-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/categories]": [
+          "'All categories'"
+         ]
+        }
+       ]
+      },
+      "']'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('Dance & Ballet')"
+  },
+  {
+   "url": "http://www.newyorkcitytheatre.com/shows/opera",
+   "final_url": "http://www.newyorkcitytheatre.com/shows/opera",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 440362,
+   "blocked": null,
+   "title": "Classical & Opera in New York NY 2026/27: Tickets, Info, Reviews, Videos and more",
+   "jsonld_types": {
+    "WebSite": 1,
+    "CollectionPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "__NUXT__",
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.scarabresearch.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 106,
+    "eventish": 25,
+    "eventish_sample": [
+     "http://www.newyorkcitytheatre.com/shows/broadway-favorite",
+     "http://www.newyorkcitytheatre.com/shows/categories",
+     "http://www.newyorkcitytheatre.com/shows/celeb-on-stage",
+     "http://www.newyorkcitytheatre.com/shows/comedy",
+     "http://www.newyorkcitytheatre.com/shows/dance",
+     "http://www.newyorkcitytheatre.com/shows/family",
+     "http://www.newyorkcitytheatre.com/shows/gilman-opera-house/fellow-travelers",
+     "http://www.newyorkcitytheatre.com/shows/holiday",
+     "http://www.newyorkcitytheatre.com/shows/metropolitanoperahouse/metropolitan-opera-aida",
+     "http://www.newyorkcitytheatre.com/shows/metropolitanoperahouse/metropolitan-opera-aida/tickets/calendar",
+     "http://www.newyorkcitytheatre.com/shows/metropolitanoperahouse/metropolitan-opera-der-rosenkavalier",
+     "http://www.newyorkcitytheatre.com/shows/metropolitanoperahouse/metropolitan-opera-der-rosenkavalier/tickets/calendar"
+    ],
+    "ical": [
+     "http://www.newyorkcitytheatre.com/shows/musical"
+    ],
+    "pagination": []
+   },
+   "text_len": 7509,
+   "dec_dates_in_text": 2,
+   "seconds": 1.85,
+   "robots_blocked": false,
+   "platforms": [
+    "eventon"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "header[class=contents]": [
+      {
+       "div[class=sticky w-full lg:bg-white top-0 md:relative z-50 id=header]": [
+        {
+         "div[class=flex bg-white justify-between max-w-screen-2xl nl-md:shadow-md relativ]": [
+          {
+           "div[class=flex flex-col justify-center pr-4]": [
+            {
+             "a[class=w-max href=/]": [
+              {
+               "h1[class=flex items-center font-sans-logo text-uppercase text-[1.6rem] md:text-]": [
+                {
+                 "span[class=flex flex-col bg-red-500 h-[1.7rem] md:h-[2.5rem] lg:h-[3rem] rounded ]": [
+                  "span[class=relative top-[0.13rem] md:top-[0.3rem] text-white]"
+                 ]
+                },
+                {
+                 "span[class=flex flex-col justify-center w-1 h-full -translate-x-0.5 md:-translate]": [
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full]",
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full my]",
+                  "span[class=w-1 md:w-1.5 h-1 md:h-1.5 lg:w-2 lg:h-2 block bg-white rounded-full]"
+                 ]
+                },
+                {
+                 "span[class=relative top-[0.09rem] md:top-[0.17rem] lg:top-[0.2rem] text-black pl-]": [
+                  "'Theatre'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "a[class=flex flex-row overflow-hidden md:nl-lg:pr-5 lg:px-5 -mt-4 nl-md:hidden href=/for-you/gift-cards]": [
+            "div[class=flex flex-row nl-md:gap-0.5]",
+            "div[class=flex flex-row nl-md:gap-0.5 md:nl-lg:hidden]"
+           ]
+          },
+          "'teleport start'",
+          {
+           "div[class=flex items-center relative z-50 id=searchAccountWrapper]": [
+            {
+             "div[class=relative flex input-main-search lg:bg-gray-100 rounded-full indent-4 z]": [
+              "span",
+              {
+               "div[class=group max-w-[20em] min-w-0 grow mb-4 data-[disabled]:select-none data-]": [
+                {
+                 "div[class=flex flex-col items-start justify-start mb-1.5 last:mb-0 formkit-wrapp]": [
+                  "div[class=formkit-inner search-box-formkit-inner flex grow w-full items-center r]"
+                 ]
+                }
+               ]
+              },
+              "'['",
+              "button[class=h-fit p-3 pr-5 my-auto nl-lg:hidden nl-lg:hidden]",
+              "']'",
+              {
+               "button[class=bg-gray-300 hover:bg-gray-500 transition-colors duration-300 rounded-f]": [
+                "span[class=icon-search block w-full h-full bg-center]",
+                {
+                 "span[class=sr-only]": [
+                  "'Open search'"
+                 ]
+                }
+               ]
+              },
+              "div[class=hidden opacity-0 -translate-y-6 duration-0 invisible pointer-events-no]"
+             ]
+            },
+            {
+             "div[class=relative hidden md:flex ml-5]": [
+              {
+               "button[class=w-10 lg:w-12 h-10 lg:h-12 flex bg-black hover:bg-gray-700 transition-c]": [
+                {
+                 "span[class=sr-only]": [
+                  "'Open account options'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=w-10 left-2.5 h-10 relative md:hidden]": [
+              {
+               "span[class=sr-only]": [
+                "'Open navigation'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'teleport end'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nl-md:hidden flex flex-row justify-between w-full top-0 bg-white shado id=compressedNav]": [
+        {
+         "nav[class=relative z-20 order-first transition-all duration-500 left-1/2 -transl]": [
+          {
+           "ul[class=flex relative w-fit title-sans title-sans--base lg:title-sans--lg uppe]": [
+            {
+             "li[class=inline-flex pb-1]": [
+              {
+               "a[class=prim-nav-item-icon flex href=/]": [
+                {
+                 "span[class=sr-only]": [
+                  "'Home'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=router-link-active prim-nav-item router-link-active href=/shows]": [
+                "'Shows'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/venues/category/theater-district]": [
+                "'Venues'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/dates]": [
+                "'Dates'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/news]": [
+                "'News'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/reviews]": [
+                "'Reviews'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=inline-flex]": [
+              {
+               "a[class=prim-nav-item href=/for-you]": [
+                "'For you'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "div[class=contents id=compressedNavSearchAccount]"
+       ]
+      },
+      {
+       "div[class=relative flex shrink bg-white min-w-0 overflow-x-hidden [&_nav]:bg-gra]": [
+        "div[class=opacity-0 nav-gradient absolute left-[-1px] pointer-events-none w-18 h]",
+        "div[class=opacity-0 nav-gradient absolute right-[-1px] pointer-events-none w-18 ]",
+        {
+         "nav[class=sec-nav-scrollbar z-20 w-full md:h-14 overflow-x-auto overflow-y-hidde]": [
+          "'['",
+          {
+           "div[class=flex flex-row w-full font-body p-2]": [
+            "'['",
+            {
+             "div[class=flex flex-row [&_#iconArrowRight]:last:hidden id=/shows-nav]": [
+              {
+               "a[class=router-link-active font-body font-normal capitalize mx-3 whitespace-no href=/shows]": [
+                "'shows'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=flex flex-row [&_#iconArrowRight]:last:hidden id=/shows/opera-nav]": [
+              {
+               "a[class=router-link-active router-link-exact-active font-body font-normal capi href=/shows/opera]": [
+                "'Classical & Opera'"
+               ]
+              }
+             ]
+            },
+            "']'"
+           ]
+          },
+          "']'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nl-md:hidden sticky z-30 top-[-1px] [&>div]:min-h-[3.5rem]]": [
+        {
+         "div[class=relative flex shrink bg-white min-w-0 overflow-x-hidden !bg-gray-400 []": [
+          "div[class=opacity-0 nav-gradient absolute left-[-1px] pointer-events-none w-18 h]",
+          "div[class=opacity-0 nav-gradient absolute right-[-1px] pointer-events-none w-18 ]",
+          {
+           "nav[class=sec-nav-scrollbar z-20 w-full md:h-14 overflow-x-auto overflow-y-hidde]": [
+            "'['",
+            {
+             "ul[class=flex w-fit title-sans title-sans--base lg:title-sans--lg uppercase tex]": [
+              "'['",
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/holiday-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/holiday]": [
+                  "'Holiday & Christmas Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/broadway-favorite-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/broadway-favorite]": [
+                  "'Broadway Favorites'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/musical-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/musical]": [
+                  "'Musicals'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/play-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/play]": [
+                  "'Plays'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/celeb-on-stage-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/celeb-on-stage]": [
+                  "'Stars on Stage'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/off-broadway-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/off-broadway]": [
+                  "'Off Broadway Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/family-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/family]": [
+                  "'Family Shows'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/comedy-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/comedy]": [
+                  "'Stand-Up Comedy'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/dance-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/dance]": [
+                  "'Dance & Ballet'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/opera-nav]": [
+                {
+                 "a[class=router-link-active router-link-exact-active flex items-center gap-1.5  href=/shows/opera]": [
+                  "'Classical & Opera'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=inline-flex cursor-pointer py-2 id=/shows/categories-nav]": [
+                {
+                 "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/categories]": [
+                  "'All categories'"
+                 ]
+                }
+               ]
+              },
+              "']'"
+             ]
+            },
+            "']'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "small[class=bg-white md:bg-gray-100]": [
+        {
+         "div[class=max-w-screen-2xl text-center mx-auto px-5 py-4]": [
+          {
+           "div": [
+            {
+             "p[class=font-body text-gray-700 hidden xl:block]": [
+              "'We are an independent show guide, not a '"
+             ]
+            },
+            {
+             "p[class=font-body text-gray-700 hidden md:block xl:hidden]": [
+              "'An independent show guide not a venue or'"
+             ]
+            },
+            {
+             "p[class=font-body text-gray-700 md:hidden]": [
+              "'We are an independent show guide. Resale'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=w-full bg-white md:hidden pb-5]": [
+        {
+         "div[class=flex bg-gray-300 rounded-md mx-5 pb-1.5]": [
+          {
+           "a[class=flex flex-row overflow-hidden md:nl-lg:pr-5 lg:px-5 mx-auto href=/for-you/gift-cards]": [
+            "div[class=flex flex-row nl-md:gap-0.5]",
+            "div[class=flex flex-row nl-md:gap-0.5 md:nl-lg:hidden]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=flex w-fit title-sans title-sans--base lg:title-sans--lg uppercase tex]": [
+      "'['",
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/holiday-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/holiday]": [
+          "'Holiday & Christmas Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/broadway-favorite-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/broadway-favorite]": [
+          "'Broadway Favorites'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/musical-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/musical]": [
+          "'Musicals'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/play-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/play]": [
+          "'Plays'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/celeb-on-stage-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/celeb-on-stage]": [
+          "'Stars on Stage'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/off-broadway-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/off-broadway]": [
+          "'Off Broadway Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/family-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/family]": [
+          "'Family Shows'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/comedy-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/comedy]": [
+          "'Stand-Up Comedy'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/dance-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/dance]": [
+          "'Dance & Ballet'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/opera-nav]": [
+        {
+         "a[class=router-link-active router-link-exact-active flex items-center gap-1.5  href=/shows/opera]": [
+          "'Classical & Opera'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=inline-flex cursor-pointer py-2 id=/shows/categories-nav]": [
+        {
+         "a[class=flex items-center gap-1.5 sec-nav-item my-auto whitespace-nowrap py-2  href=/shows/categories]": [
+          "'All categories'"
+         ]
+        }
+       ]
+      },
+      "']'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('Classical & Opera')"
+  },
+  {
+   "url": "https://lincolncenter.org/lincoln-center-at-home/calendar",
+   "final_url": "https://lincolncenter.org/lincoln-center-at-home/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1410509,
+   "blocked": null,
+   "title": "Calendar \u00b7 Lincoln Center",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "apps.elfsight.com",
+    "cdn.jsdelivr.net",
+    "cdn.userway.org",
+    "cdnjs.cloudflare.com",
+    "connect.facebook.net",
+    "d21elokeqb3yai.cloudfront.net",
+    "kit.fontawesome.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 1051,
+    "eventish": 82,
+    "eventish_sample": [
+     "https://jazz.org/concert/big-band-holidays-the-jazz-at-lincoln-center-orchestra-with-vocalists-catherine-russell-and-georgia-heers/",
+     "https://lct.org/shows/a-few-good-men/",
+     "https://lct.org/shows/seven-guitars/",
+     "https://lincolncenter.org/support/show/lincoln-center-2026-family-benefit-708",
+     "https://www.chambermusicsociety.org/our-concerts/at-lincoln-center/events/26-27/bach-and-sons-passing-the-torch",
+     "https://www.chambermusicsociety.org/our-concerts/at-lincoln-center/events/26-27/baroque-wind-concertos/",
+     "https://www.chambermusicsociety.org/our-concerts/at-lincoln-center/events/26-27/beethoven-piano-sonatas-iii",
+     "https://www.chambermusicsociety.org/our-concerts/at-lincoln-center/events/26-27/the-brandenburg-concertos",
+     "https://www.juilliard.edu/event/185396/new-dances-edition-2026",
+     "https://www.juilliard.edu/event/185401/new-dances-edition-2026",
+     "https://www.juilliard.edu/event/185406/new-dances-edition-2026",
+     "https://www.juilliard.edu/event/185411/new-dances-edition-2026"
+    ],
+    "ical": [
+     "https://www.nypl.org/events/programs/2026/12/05/martha-graham-mother-psychological-dance-gallery-tour",
+     "https://www.juilliard.edu/event/190636/historical-performance-chamber-music-saint-thomas-church",
+     "https://www.nypl.org/events/programs/2026/12/09/martha-graham-mother-psychological-dance-gallery-tour",
+     "https://www.nypl.org/events/programs/2026/12/14/beethoven-200-eternal-journey-ii-new-york-classical-players-concert",
+     "https://www.juilliard.edu/event/191016/historical-performance-chamber-music-frick-collection"
+    ],
+    "pagination": []
+   },
+   "text_len": 34236,
+   "dec_dates_in_text": 5,
+   "seconds": 0.86,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P4K8N9Q"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=calendar-day-body calendar-day-body-past]": [
+      {
+       "h1[class=calendar-day-date]": [
+        "'29'"
+       ]
+      },
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other film film-at-lincoln-center filter-border-in-person]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://www.filmlinc.org/films/all-of-a-sudden]": [
+              {
+               "h2[class=show-name]": [
+                "'All of a Sudden'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://www.filmlinc.org/]": [
+                "'Film at Lincoln Center'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'Multiple Times'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other film film-at-lincoln-center filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other dance family new-york-city-ballet filter-border-in-]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://www.nycballet.com/season-and-tickets/george-balanchines-the-nu]": [
+              {
+               "h2[class=show-name]": [
+                "'George Balanchine's The Nutcracker\u00ae'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://www.nycballet.com/]": [
+                "'New York City Ballet'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'1:00 pm'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other dance family new-york-city-ballet filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other film film-at-lincoln-center filter-border-in-person]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://www.filmlinc.org/films/bitter-christmas]": [
+              {
+               "h2[class=show-name]": [
+                "'Bitter Christmas'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://www.filmlinc.org/]": [
+                "'Film at Lincoln Center'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'Multiple Times'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other film film-at-lincoln-center filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other film film-at-lincoln-center filter-border-in-person]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://www.filmlinc.org/films/fatherland]": [
+              {
+               "h2[class=show-name]": [
+                "'Fatherland'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://www.filmlinc.org/]": [
+                "'Film at Lincoln Center'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'1:05 pm'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other film film-at-lincoln-center filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other theater lincoln-center-theater filter-border-in-per]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://lct.org/shows/a-few-good-men/]": [
+              {
+               "h2[class=show-name]": [
+                "'A FEW GOOD MEN'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=http://www.lct.org/]": [
+                "'Lincoln Center Theater'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'3:00 pm'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other theater lincoln-center-theater filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other theater lincoln-center-theater filter-border-in-per]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://lct.org/shows/seven-guitars/]": [
+              {
+               "h2[class=show-name]": [
+                "'August Wilson's Seven Guitars'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=http://www.lct.org/]": [
+                "'Lincoln Center Theater'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'3:00 pm'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other theater lincoln-center-theater filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other film film-at-lincoln-center filter-border-in-person]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://www.filmlinc.org/films/minotaur]": [
+              {
+               "h2[class=show-name]": [
+                "'Minotaur'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://www.filmlinc.org/]": [
+                "'Film at Lincoln Center'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'Multiple Times'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other film film-at-lincoln-center filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other jazz jazz-at-lincoln-center filter-border-in-person]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://ticketing.jazz.org/21746/21751]": [
+              {
+               "h2[class=show-name]": [
+                "'Herlin Riley and Friends'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://jazz.org/]": [
+                "'Jazz at Lincoln Center'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'5:00 pm'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other jazz jazz-at-lincoln-center filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other dance family new-york-city-ballet filter-border-in-]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://www.nycballet.com/season-and-tickets/george-balanchines-the-nu]": [
+              {
+               "h2[class=show-name]": [
+                "'George Balanchine's The Nutcracker\u00ae'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://www.nycballet.com/]": [
+                "'New York City Ballet'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'5:00 pm'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other dance family new-york-city-ballet filter-border-in-person]",
+      {
+       "div[class=cal-day-show-cont]": [
+        {
+         "div[class=cal-day-show other jazz jazz-at-lincoln-center filter-border-in-person]": [
+          {
+           "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+            "'<div class=\"show-hover\">'",
+            {
+             "a[href=https://ticketing.jazz.org/21746/21752]": [
+              {
+               "h2[class=show-name]": [
+                "'Herlin Riley and Friends'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=show-org]": [
+              {
+               "a[class=link-pink href=https://jazz.org/]": [
+                "'Jazz at Lincoln Center'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=show-time-price]": [
+              {
+               "span[class=show-time]": [
+                "'7:30 pm'"
+               ]
+              },
+              "span[class=show-price]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr[class=other jazz jazz-at-lincoln-center filter-border-in-person]"
+     ]
+    },
+    {
+     "div[class=cal-day-show-border-cont filter-border filter-border-in-person]": [
+      "'<div class=\"show-hover\">'",
+      {
+       "a[href=https://www.nypl.org/events/programs/2026/11/30/floor-ceiling-dance-an]": [
+        {
+         "h2[class=show-name]": [
+          "'Floor to Ceiling Dance and Learn: Graham'"
+         ]
+        }
+       ]
+      },
+      {
+       "h2[class=show-org]": [
+        {
+         "a[class=link-pink href=https://www.nypl.org/locations/lpa]": [
+          "'The New York Public Library for the Perf'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=show-time-price]": [
+        {
+         "span[class=show-time]": [
+          "'11:00 am'"
+         ]
+        },
+        "span[class=show-price]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('All Upcoming Events')"
+  },
+  {
+   "url": "https://lincolncenter.org/venue/david-geffen-hall/v/calendar",
+   "final_url": "https://lincolncenter.org/venue/david-geffen-hall/v/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1061754,
+   "blocked": null,
+   "title": "Lincoln Center",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "addevent.com",
+    "ajax.googleapis.com",
+    "apps.elfsight.com",
+    "cdn.jsdelivr.net",
+    "cdn.userway.org",
+    "cdnjs.cloudflare.com",
+    "connect.facebook.net",
+    "d21elokeqb3yai.cloudfront.net",
+    "kit.fontawesome.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 190,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10732,
+   "dec_dates_in_text": 3,
+   "seconds": 0.7,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P4K8N9Q",
+    "https://maps.google.com/maps?q=David Geffen Hall, 10 Lincoln Center Plaza, New York, NY 10023&t=&z=13&ie=UTF8&output=embed&zoom=center"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "eventon",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 2
+}

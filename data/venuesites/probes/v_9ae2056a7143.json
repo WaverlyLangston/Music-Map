@@ -1,15 +1,15 @@
 {
  "venue_id": "v_9ae2056a7143",
  "venue_name": "Littlefield",
- "probed_at": "2026-12-11T06:54:09+00:00",
+ "probed_at": "2026-12-11T06:54:04+00:00",
  "pages": [
   {
    "url": "https://littlefieldnyc.com/",
    "final_url": "https://littlefieldnyc.com/",
-   "status": 202,
+   "status": 403,
    "content_type": "text/html",
-   "bytes": 167,
-   "blocked": "captcha",
+   "bytes": 52,
+   "blocked": "http_403",
    "title": null,
    "jsonld_types": {},
    "jsonld_events": 0,
@@ -24,18 +24,10 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 0,
+   "text_len": 51,
    "dec_dates_in_text": 0,
-   "seconds": 0.16,
+   "seconds": 0.26,
    "robots_blocked": false,
-   "platforms": [],
-   "iframes": [],
-   "ticket_links": [],
-   "api_hints": [],
-   "skeleton": [],
-   "jsonld_dates": [],
-   "robots_disallowed": false,
-   "own_dec_events": 0,
    "why": "registry/hint"
   }
  ],

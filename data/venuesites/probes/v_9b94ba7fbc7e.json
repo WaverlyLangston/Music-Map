@@ -1,0 +1,1730 @@
+{
+ "venue_id": "v_9b94ba7fbc7e",
+ "venue_name": "Music Hall of Williamsburg",
+ "probed_at": "2026-12-11T06:54:04+00:00",
+ "pages": [
+  {
+   "url": "https://www.songkick.com/venues/16246-music-hall-of-williamsburg/calendar",
+   "final_url": "https://www.songkick.com/venues/16246-music-hall-of-williamsburg/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 46392,
+   "blocked": null,
+   "title": "Music Hall of Williamsburg Brooklyn Calendar, Concerts 2026, Music Events \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "cleopatrick @ Music Hall of Williamsburg",
+    "url": "https://www.songkick.com/concerts/43492531-cleopatrick-at-mu",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brooklyn",
+      "addressCountry": "US",
+      "addressRegion": "NY",
+      "streetAddress": "66 North 6th Street",
+      "postalCode": "11211"
+     },
+     "name": "Music Hall of Williamsburg",
+     "sameAs": "http://www.musichallofwilliamsburg.com/",
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.71915,
+      "longitude": -73.96175
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2031-10-30T03:30:00",
+    "endDate": "2031-10-30",
+    "performer": [
+     1,
+     {
+      "@type": "MusicGroup",
+      "name": "cleopatrick",
+      "genre": [
+       1,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/8723059-cleopatrick?utm_med"
+     }
+    ],
+    "description": "cleopatrick at Music Hall of Williamsburg at 2031-10-30T03:3",
+    "organizer": {
+     "@type": "Organization",
+     "name": "cleopatrick",
+     "url": "https://www.songkick.com/concerts/43492531-cleopatrick-at-mu"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "http://www.songkick.com/concerts/43492531-cleopatrick-at-mus"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "cleopatrick @ Music Hall of Williamsburg",
+     "startDate": "2031-10-30T03:30:00",
+     "doorTime": null,
+     "venue": "Music Hall of Williamsburg",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 80,
+    "eventish": 11,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/43492531-cleopatrick-at-music-hall-of-williamsburg",
+     "https://www.songkick.com/concerts/43514848-phoebe-bridgers-at-frost-bank-center",
+     "https://www.songkick.com/concerts/43519828-parker-mccollum-at-san-antonio-stock-show-and-rodeo",
+     "https://www.songkick.com/concerts/43533947-temptations-at-heb-performance-hall-tobin-center",
+     "https://www.songkick.com/concerts/43534010-pink-martini-at-heb-performance-hall-tobin-center",
+     "https://www.songkick.com/concerts/43543069-sara-evans-at-san-antonio-stock-show-and-rodeo",
+     "https://www.songkick.com/concerts/43546222-project-pat-at-randys-ballroom",
+     "https://www.songkick.com/concerts/43547350-boa-at-paper-tiger",
+     "https://www.songkick.com/concerts/43549605-cavetown-at-aztec-theatre",
+     "https://www.songkick.com/concerts/43551850-mason-jennings-at-stable-hall",
+     "https://www.songkick.com/concerts/43558215-reverend-horton-heat-at-stable-hall"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1870,
+   "dec_dates_in_text": 0,
+   "seconds": 0.79,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/59892-jamiroquai]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Jamiroquai'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/226109-manu-chao]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Manu Chao'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10255189-last-dinner-party]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'The Last Dinner Party'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/500455-scissor-sisters]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Scissor Sisters'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/324967-placebo]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Placebo'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2031-10-30T03:30:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://axs.com/events/1700579/julien-baker-tickets",
+   "final_url": "https://axs.com/events/1700579/julien-baker-tickets",
+   "status": 403,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 152455,
+   "blocked": "http_403",
+   "title": "AXS Access Info",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 1,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://axs.com/events/1700579/julien-baker-tickets"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 105,
+   "dec_dates_in_text": 0,
+   "seconds": 0.3,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.songkick.com/live-stream-concerts",
+   "final_url": "https://www.songkick.com/live-stream-concerts",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 79389,
+   "blocked": null,
+   "title": "Live Stream Concerts - All Upcoming Virtual Concerts | Songkick",
+   "jsonld_types": {
+    "MusicEvent": 19
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Craig Cardiff",
+    "url": "https://www.songkick.com/live-stream-concerts/43558591-craig",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "location": {
+     "@type": "VirtualLocation",
+     "url": "https://www.songkick.com/live-stream-concerts/43558591-craig"
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-12T00:00:00",
+    "endDate": "2026-12-12",
+    "performer": [
+     1,
+     {
+      "@type": "MusicGroup",
+      "name": "Craig Cardiff",
+      "genre": [
+       1,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/500822-craig-cardiff?utm_me"
+     }
+    ],
+    "description": "Craig Cardiff at  at 2026-12-12T00:00:00+0000",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Craig Cardiff",
+     "url": "https://www.songkick.com/live-stream-concerts/43558591-craig"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "http://www.songkick.com/live-stream-concerts/43558591-craig-"
+     }
+    ]
+   },
+   "jsonld_events": 19,
+   "jsonld_sample": [
+    {
+     "name": "Craig Cardiff",
+     "startDate": "2026-12-12T00:00:00",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Ariana Grande",
+     "startDate": "2026-12-14T05:00:00",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Dorian Wallace",
+     "startDate": "2026-12-15T01:00:00",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 78,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2387,
+   "dec_dates_in_text": 0,
+   "seconds": 1.16,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/140046-belle-and-sebastian]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Belle and Sebastian'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8981304-sebastian-yatra]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sebastian Yatra'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/537844-robyn]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Robyn'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/1212276-ben-howard]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Ben Howard'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/550013-pet-shop-boys]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Pet Shop Boys'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-12T00:00:00",
+    "2026-12-14T05:00:00",
+    "2026-12-15T01:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Live streams')"
+  },
+  {
+   "url": "https://www.songkick.com/metro-areas/7554-us-san-antonio",
+   "final_url": "https://www.songkick.com/metro-areas/7554-us-san-antonio",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 270152,
+   "blocked": null,
+   "title": "San Antonio Concerts, Festivals, Tickets & Tour Dates 2026 & 2027 \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 50,
+    "City": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Fenix TX @ Sam's Burger Joint",
+    "url": "https://www.songkick.com/concerts/43439250-fenix-tx-at-sams-",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Antonio",
+      "addressCountry": "US",
+      "addressRegion": "TX",
+      "streetAddress": "330 East Grayson Street",
+      "postalCode": "78215"
+     },
+     "name": "Sam's Burger Joint",
+     "sameAs": "http://samsburgerjoint.com/",
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 29.44354,
+      "longitude": -98.47741
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-10T20:00:00",
+    "endDate": "2026-12-10",
+    "performer": [
+     1,
+     {
+      "@type": "MusicGroup",
+      "name": "Fenix TX",
+      "genre": [
+       1,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/10055-fenix-tx?utm_medium=o"
+     }
+    ],
+    "description": "Fenix TX at Sam's Burger Joint at 2026-12-10T20:00:00-0600",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Fenix TX",
+     "url": "https://www.songkick.com/concerts/43439250-fenix-tx-at-sams-"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "http://www.songkick.com/concerts/43439250-fenix-tx-at-sams-b"
+     }
+    ]
+   },
+   "jsonld_events": 50,
+   "jsonld_sample": [
+    {
+     "name": "Fenix TX @ Sam's Burger Joint",
+     "startDate": "2026-12-10T20:00:00",
+     "doorTime": null,
+     "venue": "Sam's Burger Joint",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Teenage Bottlerocket @ Sam's Burger Joint",
+     "startDate": "2026-12-10T20:00:00",
+     "doorTime": null,
+     "venue": "Sam's Burger Joint",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Dusty @ Paper Tiger",
+     "startDate": "2026-12-10T20:00:00",
+     "doorTime": null,
+     "venue": "Paper Tiger",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 438,
+    "eventish": 86,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/42961716-noah-peterson-at-albis-vite-italian-kitchen",
+     "https://www.songkick.com/concerts/43125128-blue-october-at-boeing-center-at-tech-port",
+     "https://www.songkick.com/concerts/43270210-whitechapel-at-aztec-theatre",
+     "https://www.songkick.com/concerts/43280159-michael-blackson-at-laugh-out-loud-comedy-club",
+     "https://www.songkick.com/concerts/43280896-michael-blackson-at-laugh-out-loud-comedy-club",
+     "https://www.songkick.com/concerts/43322541-rocky-at-majestic-theatre",
+     "https://www.songkick.com/concerts/43323147-minds-eye-at-paper-tiger",
+     "https://www.songkick.com/concerts/43329798-found-at-studio-210-nightclub-and-bar",
+     "https://www.songkick.com/concerts/43342500-shaun-cassidy-at-carlos-alvarez-studio-theater-tobin-center",
+     "https://www.songkick.com/concerts/43353734-kingdom-of-giants-at-vibes-event-center",
+     "https://www.songkick.com/concerts/43353815-swingles-at-stable-hall",
+     "https://www.songkick.com/concerts/43367561-caroline-hale-at-sams-burger-joint"
+    ],
+    "ical": [
+     "https://www.songkick.com/metro-areas/7554-us-san-antonio/genre/classical"
+    ],
+    "pagination": [
+     "https://www.songkick.com/en/metro-areas/7554-us-san-antonio?page=2#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/7554-us-san-antonio?page=3#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/7554-us-san-antonio?page=4#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/7554-us-san-antonio?page=5#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/7554-us-san-antonio?page=6#metro-area-calendar"
+    ]
+   },
+   "text_len": 8334,
+   "dec_dates_in_text": 0,
+   "seconds": 1.99,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/59892-jamiroquai]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Jamiroquai'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/226109-manu-chao]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Manu Chao'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10255189-last-dinner-party]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'The Last Dinner Party'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/500455-scissor-sisters]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Scissor Sisters'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/324967-placebo]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Placebo'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-10T20:00:00",
+    "2026-12-10T20:00:00",
+    "2026-12-10T20:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('San Antonio concerts')"
+  },
+  {
+   "url": "https://www.songkick.com/concerts/43547350-boa-at-paper-tiger",
+   "final_url": "https://www.songkick.com/concerts/43547350-boa-at-paper-tiger",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 76235,
+   "blocked": null,
+   "title": "Boa San Antonio Tickets, Paper Tiger, 17 Apr 2027 \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Boa @ Paper Tiger",
+    "url": "https://www.songkick.com/concerts/43547350-boa-at-paper-tige",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Antonio",
+      "addressCountry": "US",
+      "addressRegion": "TX",
+      "streetAddress": "2410 North St. Mary's Street",
+      "postalCode": "78212"
+     },
+     "name": "Paper Tiger",
+     "sameAs": "https://www.papertigersatx.com/",
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 29.44852,
+      "longitude": -98.48749
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2027-04-17T20:00:00",
+    "endDate": "2027-04-17",
+    "performer": [
+     1,
+     {
+      "@type": "MusicGroup",
+      "name": "Boa",
+      "genre": [
+       1,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/305215-boa?utm_medium=organ"
+     }
+    ],
+    "description": "Boa at Paper Tiger at 2027-04-17T20:00:00-0500",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Boa",
+     "url": "https://www.songkick.com/concerts/43547350-boa-at-paper-tige"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "https://www.songkick.com/concerts/43547350-boa-at-paper-tige",
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2027-04-17"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Boa @ Paper Tiger",
+     "startDate": "2027-04-17T20:00:00",
+     "doorTime": null,
+     "venue": "Paper Tiger",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 106,
+    "eventish": 22,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/43065551-psychedelic-furs-at-aztec-theater",
+     "https://www.songkick.com/concerts/43294643-sabino-at-paper-tiger",
+     "https://www.songkick.com/concerts/43480723-interpol-at-espee",
+     "https://www.songkick.com/concerts/43514848-phoebe-bridgers-at-frost-bank-center",
+     "https://www.songkick.com/concerts/43514851-deftones-at-frost-bank-center",
+     "https://www.songkick.com/concerts/43519828-parker-mccollum-at-san-antonio-stock-show-and-rodeo",
+     "https://www.songkick.com/concerts/43533947-temptations-at-heb-performance-hall-tobin-center",
+     "https://www.songkick.com/concerts/43534010-pink-martini-at-heb-performance-hall-tobin-center",
+     "https://www.songkick.com/concerts/43543069-sara-evans-at-san-antonio-stock-show-and-rodeo",
+     "https://www.songkick.com/concerts/43546222-project-pat-at-randys-ballroom",
+     "https://www.songkick.com/concerts/43547349-boa-at-moonline",
+     "https://www.songkick.com/concerts/43547350-boa-at-paper-tiger"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2748,
+   "dec_dates_in_text": 0,
+   "seconds": 2.29,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.youtube-nocookie.com/embed/PQjovLrnvVo"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/59892-jamiroquai]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Jamiroquai'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/226109-manu-chao]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Manu Chao'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10255189-last-dinner-party]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'The Last Dinner Party'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/500455-scissor-sisters]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Scissor Sisters'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/324967-placebo]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Placebo'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-04-17T20:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Boa Paper Tiger')"
+  },
+  {
+   "url": "https://www.songkick.com/venues/16246-music-hall-of-williamsburg",
+   "final_url": "https://www.songkick.com/venues/16246-music-hall-of-williamsburg",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 74529,
+   "blocked": null,
+   "title": "Music Hall of Williamsburg Brooklyn, Tickets for Concerts & Music Events 2026 \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 4,
+    "MusicVenue": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "cleopatrick @ Music Hall of Williamsburg",
+    "url": "https://www.songkick.com/concerts/43492531-cleopatrick-at-mu",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brooklyn",
+      "addressCountry": "US",
+      "addressRegion": "NY",
+      "streetAddress": "66 North 6th Street",
+      "postalCode": "11211"
+     },
+     "name": "Music Hall of Williamsburg",
+     "sameAs": "http://www.musichallofwilliamsburg.com/",
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.71915,
+      "longitude": -73.96175
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2031-10-30T03:30:00",
+    "endDate": "2031-10-30",
+    "performer": [
+     1,
+     {
+      "@type": "MusicGroup",
+      "name": "cleopatrick",
+      "genre": [
+       1,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/8723059-cleopatrick?utm_med"
+     }
+    ],
+    "description": "cleopatrick at Music Hall of Williamsburg at 2031-10-30T03:3",
+    "organizer": {
+     "@type": "Organization",
+     "name": "cleopatrick",
+     "url": "https://www.songkick.com/concerts/43492531-cleopatrick-at-mu"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "http://www.songkick.com/concerts/43492531-cleopatrick-at-mus"
+     }
+    ]
+   },
+   "jsonld_events": 4,
+   "jsonld_sample": [
+    {
+     "name": "cleopatrick @ Music Hall of Williamsburg",
+     "startDate": "2031-10-30T03:30:00",
+     "doorTime": null,
+     "venue": "Music Hall of Williamsburg",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "TV On The Radio @ Music Hall of Williamsburg",
+     "startDate": "2026-12-06T19:00:00",
+     "doorTime": null,
+     "venue": "Music Hall of Williamsburg",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "TV On The Radio @ Music Hall of Williamsburg",
+     "startDate": "2026-12-05T20:00:00",
+     "doorTime": null,
+     "venue": "Music Hall of Williamsburg",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 111,
+    "eventish": 15,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/43492531-cleopatrick-at-music-hall-of-williamsburg",
+     "https://www.songkick.com/concerts/43519277-tv-on-the-radio-at-music-hall-of-williamsburg",
+     "https://www.songkick.com/concerts/43519279-tv-on-the-radio-at-music-hall-of-williamsburg",
+     "https://www.songkick.com/concerts/43523221-asiris-at-mercury-lounge",
+     "https://www.songkick.com/concerts/43526310-julien-baker-at-music-hall-of-williamsburg",
+     "https://www.songkick.com/concerts/43529470-deeper-purpose-at-silo",
+     "https://www.songkick.com/concerts/43529534-rinzen-at-silo",
+     "https://www.songkick.com/concerts/43533259-roomful-of-blues-at-iridium-jazz-club",
+     "https://www.songkick.com/concerts/43542379-hunter-flynn-at-skinny-dennis-brooklyn",
+     "https://www.songkick.com/concerts/43542638-cory-henry-and-the-funk-apostles-at-blue-note-jazz-club",
+     "https://www.songkick.com/concerts/43545698-moon-sand-land-at-alphaville",
+     "https://www.songkick.com/concerts/43553451-surprise-headliner-at-tv-eye"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3277,
+   "dec_dates_in_text": 0,
+   "seconds": 1.53,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyA-hvDhiwIOi2YTthXCMv-pUJ5RFMrEn6A&q=40.71915%2C-73.96175&zoom=15"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=listing]": [
+      {
+       "ul[class=col popular-artists]": [
+        {
+         "li": [
+          {
+           "a[href=/artists/2838086-olly-murs]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Olly Murs'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/402912-boney-m]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Boney M'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/10043499-lauren-spencersmith]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Lauren Spencer-Smith'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/277064-skillet]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Skillet'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/3027296-alex-warren]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Alex Warren'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=col popular-artists]": [
+        {
+         "li": [
+          {
+           "a[href=/artists/10370270-sienna-spiro]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Sienna Spiro'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/10390468-madra-salach]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Madra Salach'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/10355080-westside-cowboy]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Westside Cowboy'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/10151004-tara-clerkin-trio]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'Tara Clerkin Trio'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[href=/artists/8857044-this-is-lorelei]": [
+            "img[class=artist-profile-image artist]",
+            {
+             "span[class=name]": [
+              "'This is Lorelei'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2031-10-30T03:30:00",
+    "2026-12-06T19:00:00",
+    "2026-12-05T20:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('Music Hall of Williamsburg')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event",
+  "songkick",
+  "axs"
+ ],
+ "blocked": false,
+ "own_dec_events": 3
+}
