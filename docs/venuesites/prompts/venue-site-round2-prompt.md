@@ -241,3 +241,11 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   Open with Waverly: how checker fetches get approved (prompts from background agents may not reach her). Open fixes:
   The Broadway (separate "8PM" line, '&' co-headliners), Bowery Palace (page lineups), Hart Bar ' X ' bills,
   St. Mazie "Miss Maybell" pattern gap.
+- **2026-12-11 ~18:00 ET (session 2) — batch 2.** With Waverly approving prompts live: IBeam, Bowery Ballroom, One
+  Flight Up accepted (One Flight Up's Resy links are reservations: empty ticket_url is correct by rule). Fixed and
+  re-checking: St. Mazie ("$35 pp minimum order"), Stone Circle (iCal UTC times → local, so 7 pm shows keep their
+  start; site event pages from ticket slugs). Open: An Beal Bocht (Square ticket link on one page not reached), Hart
+  Bar (Google Calendar embed is robots-disallowed for the checker → unverifiable), pinkFROG deferred (venue page lists
+  shows not on Eventbrite), Union Hall deferred (comedy-heavy; needs description filter), The Broadway / Bowery Palace
+  open defects, Market Hotel / Trans-Pecos unverifiable (JS widgets). Map 1,692 performances, app 1,690 events.
+  Next: batch 3 from `phase2_groups.csv`; then the Dice collector (group B, 36 venues).

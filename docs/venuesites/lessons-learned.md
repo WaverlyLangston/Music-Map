@@ -67,3 +67,13 @@
   permission prompt blocks the rest of that site. Some venue checks (SmallsLIVE event pages, TicketWeb) stayed
   unverifiable in round 2.
 - **"CLOSED FOR THE HOLIDAY"** rows are non-events (dropped in `extract.build`).
+- **Single-source dates were hidden** (round 2): an event only the venue site lists had date confidence 0.8, below
+  the display bar, so venue-only shows never reached the map until rule VS7. Its fix surfaced stale aggregator
+  listings on the same slots (rule VS8).
+- **Checker access:** background checker agents can only fetch after the person approves each domain's prompt; a
+  prompt that times out makes the tool refuse all later prompts for that agent. Ping Waverly at the start of every
+  check, have the agent fetch immediately, and re-run a check rather than wait.
+- **iCal times in UTC** (`…T000000Z`) are 7 pm in New York; read as a "date-only midnight in disguise" they lost the
+  start. iCal times are converted to local before extraction.
+- **Mixed-programming venues** (bars, cafes, churches) need a venue-specific music filter (`include_title`,
+  `include_category`, `include_in_description`, `exclude_title_all`); the checker confirms no music night is lost.
