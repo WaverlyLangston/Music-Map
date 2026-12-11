@@ -222,3 +222,9 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   Broadway, Market Hotel, Trans-Pecos, Bowery Palace — configs with music filters and title patterns, stable over two
   runs (48848203738/48848593571; Bowery 48849114172/48849397745). Judson, Purgatory deferred. Checker running →
   scratchpad `checker_p2b1.md`. Next: fixes, set accepted, emit → rebuild, batch report + vetting rows, Check-in B.
+- **2026-12-11 ~14:30 ET (session 2).** Batch 1 checks 1–2 (`checker_p2b1.md`, `checker_p2b1b.md`): only Wonderville
+  and The Broadway reachable; both failed on fixable defects, fixed (runs 48855588113/48856212075, stable; accepted
+  venues unchanged). Check-in B sent. Waverly: ping her at the start of each check (decisions log). Check 3 running →
+  `checker_p2b1c.md`. Next: accept what passes, emit → rebuild, batch report + vetting rows; batch 2 = next group-A
+  venues in `phase2_groups.csv` (Wood Shop/Sugar Mouse need Inffuse ids; Hart Bar iCal; Union Hall, Elsewhere,
+  St. Mazie, Anyone Comics Eventbrite; People's Forum tribe).

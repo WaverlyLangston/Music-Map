@@ -86,3 +86,7 @@
 - Where SmallsLIVE is confirmed as officially affiliated with a room and consistently matches it, SmallsLIVE counts as
   the third price/event source for that room: the venue's own website, then its ticket page, then SmallsLIVE.
   Pending: SmallsLIVE is already the collector for Smalls, Mezzrow and Jazzcultural (VS4); see open decision 11.
+
+## Checker fetch access (Waverly, 2026-12-11 14:18 ET)
+- Claude pings Waverly at the start of each independent check; she approves the checker's fetch prompts for the venue
+  domains as they appear. Venues whose pages still can't be reached stay unaccepted.
