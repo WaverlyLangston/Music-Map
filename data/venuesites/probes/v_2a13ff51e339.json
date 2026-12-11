@@ -1,0 +1,453 @@
+{
+ "venue_id": "v_2a13ff51e339",
+ "venue_name": "Cherry Lane Theatre",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "http://www.cherrylanetheatre.com/shows",
+   "final_url": "http://www.cherrylanetheatre.com/shows",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 136995,
+   "blocked": null,
+   "title": "Cherry Lane Theatre",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 19,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 582,
+   "dec_dates_in_text": 0,
+   "seconds": 1.3,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.cherrylanetheatre.org/",
+   "final_url": "https://www.cherrylanetheatre.org/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 246242,
+   "blocked": null,
+   "title": "Cherry Lane Theatre",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 32,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.cherrylanetheatre.org/shows/book-talk-michael-lena",
+     "https://www.cherrylanetheatre.org/shows/die-hard",
+     "https://www.cherrylanetheatre.org/shows/sotc"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2610,
+   "dec_dates_in_text": 2,
+   "seconds": 0.35,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=col-start-1 col-span-full sm:col-span-8 md:col-span-9]": [
+      {
+       "h2[class=title-lg mb-1 sm:mb-2 lg:title-xl text-heritage-red-full]": [
+        {
+         "span": [
+          {
+           "a[class=undefined href=/shows/sotc]": [
+            "'Holiday Jazz Residency:  SOTC'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=body-md text-[0.75rem] sm:text-[1rem] mb-2 sm:mb-6]": [
+        {
+         "span": [
+          "'December 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=block sm:hidden rounded-sm overflow-hidden mb-4 aspect-[3/2]]": [
+        {
+         "picture": [
+          "img[class=object-cover w-full h-full]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=heading-sm mb-6 sm:min-h-[10rem] lg:max-w-[78%]]": [
+        {
+         "div[class=freetext-richtext leading-[1.4] sm:leading-[1.5] line-clamp-3 sm:line-]": [
+          {
+           "p": [
+            "'Cherry Lane Theatre invites you to'",
+            {
+             "strong": [
+              "'THE WINTER SURE SHOT,'"
+             ]
+            },
+            "'featuring five nights with elusive Brook'",
+            {
+             "strong": [
+              "'Standing On The Corner (SOTC).'"
+             ]
+            },
+            "'The shows will run from December 17th th'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=grid grid-cols-12 gap-x-6 items-start auto-rows-[auto_1fr] h-[100%] w-]": [
+      {
+       "div[class=col-start-1 col-span-full sm:col-span-8 md:col-span-9]": [
+        {
+         "h2[class=title-lg mb-1 sm:mb-2 lg:title-xl text-heritage-red-full]": [
+          {
+           "span": [
+            {
+             "a[class=undefined href=/shows/sotc]": [
+              "'Holiday Jazz Residency:  SOTC'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=body-md text-[0.75rem] sm:text-[1rem] mb-2 sm:mb-6]": [
+          {
+           "span": [
+            "'December 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=block sm:hidden rounded-sm overflow-hidden mb-4 aspect-[3/2]]": [
+          {
+           "picture": [
+            "img[class=object-cover w-full h-full]"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=heading-sm mb-6 sm:min-h-[10rem] lg:max-w-[78%]]": [
+          {
+           "div[class=freetext-richtext leading-[1.4] sm:leading-[1.5] line-clamp-3 sm:line-]": [
+            {
+             "p": [
+              "'Cherry Lane Theatre invites you to'",
+              {
+               "strong": [
+                "'THE WINTER SURE SHOT,'"
+               ]
+              },
+              "'featuring five nights with elusive Brook'",
+              {
+               "strong": [
+                "'Standing On The Corner (SOTC).'"
+               ]
+              },
+              "'The shows will run from December 17th th'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=relative hidden sm:block [@media(max-height:600px)_and_(min-aspect-rat]": [
+        {
+         "div": [
+          {
+           "picture": [
+            "img[class=object-cover max-h-[464px] w-full max-w-[309px]]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-start-1 col-span-full md:col-span-9 sm:col-span-8 flex flex-row ga]": [
+        {
+         "a[class=button-primary button-large font-medium flex-1 sm:flex-none sm:w-fit href=/shows?show=sotc]": [
+          "'Get Tickets'"
+         ]
+        },
+        {
+         "a[class=button-secondary button-large flex-1 sm:flex-none sm:w-fit href=/shows/sotc]": [
+          "'Learn More'",
+          "span[class=ml-2 h-[0.75em]]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.cherrylanetheatre.org/shows",
+   "final_url": "https://www.cherrylanetheatre.org/shows",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 136995,
+   "blocked": null,
+   "title": "Cherry Lane Theatre",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 19,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 582,
+   "dec_dates_in_text": 0,
+   "seconds": 2.05,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Shows')"
+  },
+  {
+   "url": "https://www.cherrylanetheatre.org/shows?show=sotc",
+   "final_url": "https://www.cherrylanetheatre.org/shows?show=sotc",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 137033,
+   "blocked": null,
+   "title": "Cherry Lane Theatre",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 19,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 582,
+   "dec_dates_in_text": 0,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.cherrylanetheatre.org/shows?show=die-hard",
+   "final_url": "https://www.cherrylanetheatre.org/shows?show=die-hard",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 137041,
+   "blocked": null,
+   "title": "Cherry Lane Theatre",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 19,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 582,
+   "dec_dates_in_text": 0,
+   "seconds": 1.87,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.cherrylanetheatre.org/shows/sotc",
+   "final_url": "https://www.cherrylanetheatre.org/shows/sotc",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 155407,
+   "blocked": null,
+   "title": "Cherry Lane Theatre",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Standing On The Corner",
+    "description": null,
+    "startDate": "2026-12-17T15:15:00.000Z",
+    "endDate": "2026-12-21T15:15:00.000Z",
+    "image": "https://cdn.sanity.io/images/sovogxyh/production/876ee6aca63",
+    "performer": [
+     0
+    ],
+    "creator": [
+     0
+    ],
+    "location": {
+     "@type": "Place",
+     "name": "Cherry Lane Theatre",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "38 Commerce St",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10014",
+      "addressCountry": "US"
+     }
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Standing On The Corner",
+     "startDate": "2026-12-17T15:15:00.000Z",
+     "doorTime": null,
+     "venue": "Cherry Lane Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "creator",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "performer",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 20,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1053,
+   "dec_dates_in_text": 5,
+   "seconds": 2.14,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-17T15:15:00.000Z"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('Holiday Jazz Residency:  SOTC')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 1
+}

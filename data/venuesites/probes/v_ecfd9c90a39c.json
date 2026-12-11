@@ -1,0 +1,68 @@
+{
+ "venue_id": "v_ecfd9c90a39c",
+ "venue_name": "All Saints Episcopal Church",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://allsaintsnyc.org",
+   "final_url": "https://allsaintsnyc.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 569296,
+   "blocked": null,
+   "title": "All Saints Church NYC, Episcopal",
+   "jsonld_types": {
+    "LocalBusiness": 1,
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 29,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2132,
+   "dec_dates_in_text": 0,
+   "seconds": 0.44,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [
+    "https://static.parastorage.com/services/santa/1.13152.0/node_modules/@wix/santa-galleries/target/StripSlideshow/StripSlideshow.html?compId=comp-ikdc51ia&deviceType=desktop&locale=en&viewMode=site"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ],
+ "group": "B",
+ "collector": "wix_events",
+ "platforms": [
+  "wix_events",
+  "wix"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}

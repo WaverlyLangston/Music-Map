@@ -1,0 +1,684 @@
+{
+ "venue_id": "v_82e9104064fd",
+ "venue_name": "Broadway Comedy Club",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://www.broadwaycomedyclub.com/specialty/family-shows/",
+   "final_url": "https://www.broadwaycomedyclub.com/specialty/family-shows/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 137723,
+   "blocked": null,
+   "title": "Family Shows - Broadway Comedy Club",
+   "jsonld_types": {
+    "WebSite": 1,
+    "WebPage": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "tickets.broadwaycomedyclub.com",
+    "unpkg.com",
+    "www.broadwaycomedyclub.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 138,
+    "eventish": 36,
+    "eventish_sample": [
+     "https://www.broadwaycomedyclub.com/shows/2026-12-12-the-broadway-magic-hour-with-jim-vines-carl-mercurio-200-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-13-the-broadway-magic-hour-with-jim-vines-carl-mercurio-200-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-19-improv-comedy-eight-is-never-enough-300-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-19-the-broadway-magic-hour-with-jim-vines-carl-mercurio-1100-am/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-19-the-broadway-magic-hour-with-jim-vines-carl-mercurio-200-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-20-the-broadway-magic-hour-with-jim-vines-carl-mercurio-1100-am/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-20-the-broadway-magic-hour-with-jim-vines-carl-mercurio-130-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-21-the-broadway-magic-hour-with-jim-vines-carl-mercurio-200-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-22-the-broadway-magic-hour-with-jim-vines-carl-mercurio-200-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-26-improv-comedy-eight-is-never-enough-300-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-27-improv-comedy-eight-is-never-enough-300-pm/",
+     "https://www.broadwaycomedyclub.com/shows/2026-12-27-the-broadway-magic-hour-with-jim-vines-carl-mercurio-1100-am/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 7171,
+   "dec_dates_in_text": 19,
+   "seconds": 1.33,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://tickets.broadwaycomedyclub.com/api/v1",
+    "https://www.broadwaycomedyclub.com/feed/",
+    "https://www.broadwaycomedyclub.com/wp-json/",
+    "https://www.broadwaycomedyclub.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.broadwaycomedyclub.com%2Fspecialty%2Ffamily-shows%2F",
+    "https://www.broadwaycomedyclub.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.broadwaycomedyclub.com%2Fspecialty%2Ffamily-shows%2F&#038;format=xml",
+    "https://www.broadwaycomedyclub.com/wp-json/wp/v2/specialty/16159"
+   ],
+   "skeleton": [
+    {
+     "div[class=card mb-3 h-100 w-100 tessera-show-card id=21057]": [
+      {
+       "h3[class=card-header-readable]": [
+        "'The Broadway Magic Hour With Jim Vines &'"
+       ]
+      },
+      "'Card Header'",
+      {
+       "div[class=card-header]": [
+        {
+         "div[class=tessera-has-inventory]": [
+          "'<i class=\"bi bi-star-fill featured-show\"'",
+          {
+           "a[href=https://www.broadwaycomedyclub.com/shows/2026-12-12-the-broadway-magic]": [
+            "img[class=card-img-top]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Card Body'",
+      {
+       "div[class=card-body d-flex flex-column]": [
+        {
+         "div[class=tessera-date]": [
+          {
+           "span[class=date]": [
+            "'Dec 12'"
+           ]
+          }
+         ]
+        },
+        "div[class=tessera-primaryBandAppend mt-3]",
+        {
+         "a[href=https://www.broadwaycomedyclub.com/shows/2026-12-12-the-broadway-magic]": [
+          {
+           "h3[class=card-title my-1]": [
+            "'The Broadway Magic Hour With Jim Vines &'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=row mt-auto align-items-center tessera-buttons-container]": [
+          {
+           "div[class=col-10]": [
+            {
+             "div[class=buy-now]": [
+              {
+               "a[class=btn btn-primary href=https://www.broadwaycomedyclub.com/shows/2026-12-12-the-broadway-magic]": [
+                "'Tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Card Footer'",
+      {
+       "div[class=card-footer text-start]": [
+        {
+         "div[class=tessera-venue fw-bold]": [
+          "i[class=bi bi-geo-alt-fill mr-1]",
+          "'Main Room'"
+         ]
+        },
+        {
+         "div[class=tessera-showTimes]": [
+          "i[class=bi bi-clock]",
+          "'Show 2PM'"
+         ]
+        }
+       ]
+      },
+      "'End Show Card'"
+     ]
+    },
+    {
+     "div[class=card-body d-flex flex-column]": [
+      {
+       "div[class=tessera-date]": [
+        {
+         "span[class=date]": [
+          "'Dec 12'"
+         ]
+        }
+       ]
+      },
+      "div[class=tessera-primaryBandAppend mt-3]",
+      {
+       "a[href=https://www.broadwaycomedyclub.com/shows/2026-12-12-the-broadway-magic]": [
+        {
+         "h3[class=card-title my-1]": [
+          "'The Broadway Magic Hour With Jim Vines &'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row mt-auto align-items-center tessera-buttons-container]": [
+        {
+         "div[class=col-10]": [
+          {
+           "div[class=buy-now]": [
+            {
+             "a[class=btn btn-primary href=https://www.broadwaycomedyclub.com/shows/2026-12-12-the-broadway-magic]": [
+              "'Tickets'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 19,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://broadwaycomedyclub.com",
+   "final_url": "https://broadwaycomedyclub.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1022936,
+   "blocked": null,
+   "title": "New York Comedy Club near Times Square.",
+   "jsonld_types": {
+    "WebSite": 1,
+    "WebPage": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "api/v1",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "broadwaycomedyclub.com",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "tickets.broadwaycomedyclub.com",
+    "unpkg.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 1119,
+    "eventish": 363,
+    "eventish_sample": [
+     "https://broadwaycomedyclub.com/shows/%e3%83%a6%e3%83%aa%e3%82%a8%e3%82%b3%e3%83%aa%e3%83%b3%e3%82%ba-%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%82%b9%e3%82%bf%e3%83%b3%e3%83%80%e3%83%83%e3%83%97%e3%82%b3%e3%83%a1%e3%83%87%e3%82%a3%e3%83%a9%e3%82%a4/",
+     "https://broadwaycomedyclub.com/shows/10-anos-sin-reirme-mario-vi-nyc/",
+     "https://broadwaycomedyclub.com/shows/2026-12-11-a-asian-stand-up-comedy-show-at-broadway-club-700-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-11-stand-up-comedy-in-the-heart-of-nyc-1100-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-11-stand-up-comedy-in-the-heart-of-nyc-1155-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-11-stand-up-comedy-in-the-heart-of-nyc-700-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-11-stand-up-comedy-in-the-heart-of-nyc-900-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-12-stand-up-comedy-in-the-heart-of-nyc-1000-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-12-stand-up-comedy-in-the-heart-of-nyc-1100-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-12-stand-up-comedy-in-the-heart-of-nyc-1155-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-12-stand-up-comedy-in-the-heart-of-nyc-500-pm/",
+     "https://broadwaycomedyclub.com/shows/2026-12-12-stand-up-comedy-in-the-heart-of-nyc-700-pm/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 47382,
+   "dec_dates_in_text": 116,
+   "seconds": 2.28,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://broadwaycomedyclub.com/feed/",
+    "https://broadwaycomedyclub.com/wp-json/",
+    "https://broadwaycomedyclub.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbroadwaycomedyclub.com%2F",
+    "https://broadwaycomedyclub.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbroadwaycomedyclub.com%2F&#038;format=xml",
+    "https://broadwaycomedyclub.com/wp-json/wp/v2/pages/39",
+    "https://tickets.broadwaycomedyclub.com/api/v1"
+   ],
+   "skeleton": [
+    {
+     "div[class=swiper-container home-swiper-content]": [
+      "'Additional required wrapper'",
+      {
+       "div[class=swiper-wrapper]": [
+        "'Slides'",
+        "'the loop'",
+        {
+         "div[class=swiper-slide]": [
+          {
+           "div[class=show-information]": [
+            {
+             "div[class=date]": [
+              "'Dec 11'"
+             ]
+            },
+            {
+             "h2": [
+              "'Stand Up Comedy In The Heart Of NYC'"
+             ]
+            },
+            {
+             "div[class=date]": [
+              "'7PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=swiper-slide]": [
+          {
+           "div[class=show-information]": [
+            {
+             "div[class=date]": [
+              "'Dec 11'"
+             ]
+            },
+            {
+             "h2": [
+              "'A+ Asian Stand Up Comedy Show At Broadwa'"
+             ]
+            },
+            {
+             "div[class=date]": [
+              "'7PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=swiper-slide]": [
+          {
+           "div[class=show-information]": [
+            {
+             "div[class=date]": [
+              "'Dec 11'"
+             ]
+            },
+            {
+             "h2": [
+              "'Troy Bond & Friends Live In New York Cit'"
+             ]
+            },
+            {
+             "div[class=date]": [
+              "'9PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=swiper-slide]": [
+          {
+           "div[class=show-information]": [
+            {
+             "div[class=date]": [
+              "'Dec 11'"
+             ]
+            },
+            {
+             "h2": [
+              "'Stand Up Comedy In The Heart Of NYC'"
+             ]
+            },
+            {
+             "div[class=date]": [
+              "'9PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=swiper-slide]": [
+          {
+           "div[class=show-information]": [
+            {
+             "div[class=date]": [
+              "'Dec 11'"
+             ]
+            },
+            {
+             "h2": [
+              "'Troy Bond & Friends Live In New York Cit'"
+             ]
+            },
+            {
+             "div[class=date]": [
+              "'9PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'end of the loop'"
+       ]
+      },
+      {
+       "div[class=buttons-container]": [
+        {
+         "a[class=btn btn-outline-primary btn-round id=slider-more-info href=https://broadwaycomedyclub.com/shows/troy-bond-friends-live-in-new-yor]": [
+          "'MORE INFO'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=pagination-container]": [
+        "div[class=swiper-pagination]",
+        "div[class=swiper-button-prev]",
+        "div[class=swiper-button-next]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=card mb-3 h-100 w-100 tessera-show-card id=21650]": [
+      {
+       "h3[class=card-header-readable]": [
+        "'A+ Asian Stand Up Comedy Show At Broadwa'"
+       ]
+      },
+      "'Card Header'",
+      {
+       "div[class=card-header]": [
+        {
+         "div[class=tessera-has-inventory]": [
+          "'<i class=\"bi bi-star-fill featured-show\"'",
+          {
+           "a[href=https://broadwaycomedyclub.com/shows/2026-12-11-a-asian-stand-up-comed]": [
+            "img[class=card-img-top]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Card Body'",
+      {
+       "div[class=card-body d-flex flex-column]": [
+        {
+         "div[class=tessera-date]": [
+          {
+           "span[class=date]": [
+            "'Dec 11'"
+           ]
+          }
+         ]
+        },
+        "div[class=tessera-primaryBandAppend mt-3]",
+        {
+         "a[href=https://broadwaycomedyclub.com/shows/2026-12-11-a-asian-stand-up-comed]": [
+          {
+           "h3[class=card-title my-1]": [
+            "'A+ Asian Stand Up Comedy Show At Broadwa'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=row mt-auto align-items-center tessera-buttons-container]": [
+          {
+           "div[class=col-10]": [
+            {
+             "div[class=buy-now]": [
+              {
+               "a[class=btn btn-primary href=https://broadwaycomedyclub.com/shows/2026-12-11-a-asian-stand-up-comed]": [
+                "'Tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Card Footer'",
+      {
+       "div[class=card-footer text-start]": [
+        {
+         "div[class=tessera-venue fw-bold]": [
+          "i[class=bi bi-geo-alt-fill mr-1]",
+          "'Red Room'"
+         ]
+        },
+        {
+         "div[class=tessera-showTimes]": [
+          "i[class=bi bi-clock]",
+          "'Show 7PM'"
+         ]
+        }
+       ]
+      },
+      "'End Show Card'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 112,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.broadwaycomedyclub.com/prom-shows/",
+   "final_url": "https://www.broadwaycomedyclub.com/prom-shows/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 34559,
+   "blocked": null,
+   "title": "Prom shows - Broadway Comedy Club",
+   "jsonld_types": {
+    "WebSite": 1,
+    "WebPage": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "tickets.broadwaycomedyclub.com",
+    "unpkg.com",
+    "www.broadwaycomedyclub.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1166,
+   "dec_dates_in_text": 0,
+   "seconds": 0.56,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.broadwaycomedyclub.com/feed/",
+    "https://www.broadwaycomedyclub.com/wp-json/",
+    "https://www.broadwaycomedyclub.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.broadwaycomedyclub.com%2Fprom-shows%2F",
+    "https://www.broadwaycomedyclub.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.broadwaycomedyclub.com%2Fprom-shows%2F&#038;format=xml",
+    "https://www.broadwaycomedyclub.com/wp-json/wp/v2/pages/10121"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Prom shows')"
+  },
+  {
+   "url": "https://www.broadwaycomedyclub.com/group-events/",
+   "final_url": "https://www.broadwaycomedyclub.com/group-events/",
+   "status": 429,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 53,
+   "blocked": "http_429",
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 44,
+   "dec_dates_in_text": 0,
+   "seconds": 1.45,
+   "robots_blocked": false,
+   "why": "linked from venue site ('Group events')"
+  },
+  {
+   "url": "https://www.broadwaycomedyclub.com/shows/2026-12-19-improv-comedy-eight-is-never-enough-300-pm/",
+   "final_url": "https://www.broadwaycomedyclub.com/shows/2026-12-19-improv-comedy-eight-is-never-enough-300-pm/",
+   "status": 429,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 53,
+   "blocked": "http_429",
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 44,
+   "dec_dates_in_text": 0,
+   "seconds": 2.0,
+   "robots_blocked": false,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://broadwaycomedyclub.com/prom-shows/",
+   "final_url": "https://broadwaycomedyclub.com/prom-shows/",
+   "status": 429,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 53,
+   "blocked": "http_429",
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 44,
+   "dec_dates_in_text": 0,
+   "seconds": 0.21,
+   "robots_blocked": false,
+   "why": "linked from venue site ('Prom shows')"
+  },
+  {
+   "url": "https://broadwaycomedyclub.com/group-events/",
+   "final_url": "https://broadwaycomedyclub.com/group-events/",
+   "status": 429,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 53,
+   "blocked": "http_429",
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 44,
+   "dec_dates_in_text": 0,
+   "seconds": 1.82,
+   "robots_blocked": false,
+   "why": "linked from venue site ('Group events')"
+  }
+ ],
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "wordpress",
+  "eventbrite_widget"
+ ],
+ "blocked": false,
+ "own_dec_events": 112
+}
