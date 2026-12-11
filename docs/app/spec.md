@@ -1,7 +1,7 @@
 # App UI spec — "Tuned in" (working name)
 
 Repo copy of the Project doc `claude/app-ui-spec.md` (keep the two in sync). The single source of truth for the web
-build and the app wrap. Map look: Project doc `claude/tuned-in-dusk-map-prompt.md`. Updated 2026-12-06.
+build and the app wrap. Map look: Project doc `claude/tuned-in-dusk-map-prompt.md`. Updated 2026-12-10.
 When a decision changes, update this file (and the Project doc) before building on it.
 
 ## Platform plan
@@ -39,7 +39,20 @@ When a decision changes, update this file (and the Project doc) before building 
    than 3 events fall inside the cap, widen just enough to include the nearest 3. Never zoom closer than a few blocks.
 4. Draw the full **Dusk composition** for those events, as in `claude/tuned-in-dusk-map-prompt.md`: tilted plane,
    north up, soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
-   with line circles, NYC street signs, cards (venue, up to two acts, `8:00 PM | 4 min walk`, `or (6) 9 min`).
+   with line circles, NYC street signs, and one card per venue (see Map cards below).
+
+### Map cards (decided 2026-12-10)
+- **One card per venue per night.** A venue with several shows that night keeps a single card (design: Option A,
+  https://claude.ai/artifact/RwdtTYre5fpQgh9PyN7JEB). Line 1: venue name. Then **one line per show still to start**,
+  in start order: start time, then up to two performers (cut short with "…"). The walk line
+  (`4 min walk`, or `here`) and the train line (`or (6) 9 min`) appear **once**, at the bottom, for the venue.
+- A later set of the same act (one event with several set times) gets its own fainter line: the set's time and
+  "2nd set" / "3rd set", no names repeated.
+- Shows that have started drop off the card, as they drop off the map. At most three show lines; more than three →
+  the first three, then "+ N more tonight". A show with no time reads "time not listed" and sorts after timed shows.
+- A venue with one show has one show line (same content as before: venue, acts, time, walk, train).
+- The card's text comes from the app data file (each event's `show` block: card time and acts per set); the app only
+  drops started shows and counts what is left.
 
 ### Moving around
 - When the user pans or zooms, the composition fades: cards, route clearings, signs and tubes hide. The static stays,

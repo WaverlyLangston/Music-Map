@@ -6,7 +6,8 @@ visualization stage that reads the linking stage's final dataset (`data/linking/
 
 - **Direction so far:** the "Tuned In" concept refined into the calmer **Dusk** variant — tilted view, walking routes on
   real streets to the nearest shows, glossy subway tubes in muted line colours, soft TV-static over everything else;
-  north up; labels with venue, up to two musicians, time, and walk minutes and/or train line.
+  north up; one label per venue per night: venue, then a line per show still to start (time + up to two musicians),
+  then walk minutes and/or train line once (decided 2026-12-10; see docs/app/spec.md "Map cards").
 - **Brief:** the Project doc `claude/tuned-in-dusk-map-prompt.md` (the only copy; start a design chat from it).
 - **Test data:** `data/design/astor_*.json` — OpenStreetMap streets, subway routes, stations and entrances around
   Astor Place, fetched by the `design` workflow (first line of `triggers/design.txt` = `<name> <south>,<west>,<north>,<east>`).

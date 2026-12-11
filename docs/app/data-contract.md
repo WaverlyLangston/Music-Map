@@ -44,6 +44,11 @@ All JSON is compact (no whitespace), UTF-8, no NaN.
     }
   } ] }
 ```
+- **Planned (decided 2026-12-10, not built):** the map card becomes one card per venue per night (rule A10). Each
+  event's `show` gains `cardLines`: `[{ "at": "2026-12-12T21:00", "time": "9:00 PM", "acts": "JD Walter, Jim Ridl" },
+  { "at": "2026-12-12T22:30", "time": "10:30 PM", "acts": "2nd set", "later": true }]` — one entry per set, ready to
+  show. The app groups a venue's events for the night, drops entries whose `at` has passed, shows the first three
+  and "+ N more tonight". `card` / `cardTime` stay until the app has switched.
 - **Which events.** By default every event from the **1st of the current month** (America/New_York) on, so `?now=`
   testing across the month works; `--from YYYY-MM-DD` sets another start, `--all` exports everything. The app filters
   to "tonight/upcoming" itself. Cancelled and postponed events are dropped; sold-out ones are kept (A8).

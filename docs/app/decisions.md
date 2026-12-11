@@ -162,3 +162,8 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   a new *firm* tier (cost 10/cell), leaders may reach 240 px (was 150) — hard overlaps on the test nights fell from 5/15
   to ≤ 1/15 compositions. Closing a dot sheet reframes to the composition (cards of off-screen venues piled up at the
   screen edge before). Map cards drop their `aria-label` (axe label-content-name-mismatch).
+- 2026-12-10 — **Map card, several shows at one venue (Waverly's choice, Option A of the card drafts,
+  https://claude.ai/artifact/RwdtTYre5fpQgh9PyN7JEB):** one card per venue per night listing each show still to start
+  (time + up to two performers), later sets of one act as faint "2nd set" lines, at most three lines then "+ N more
+  tonight", walk/train once at the bottom. Not chosen: a paged card with left/right arrows (Option B). Spec "Map
+  cards", rule A10, data contract `show.cardLines` (planned). Not built yet.
