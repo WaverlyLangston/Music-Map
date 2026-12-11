@@ -1,7 +1,7 @@
 # Wonderville: round 2 phase 2 batch 1 (group A)
 venue_id: v_f4c45726e245
 name: Wonderville
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -10,5 +10,8 @@ sources:
   url_role: venue_calendar
   list_urls:
   - https://www.wonderville.nyc/events?category=Live+Music
+  price_from:
+  - excerpt
+  - body
 note: 'Arcade bar; the events collection mixes karaoke, movie nights and games: the
   venue''s own ''Live Music'' category is read. (round 2 phase 2 batch 1)'

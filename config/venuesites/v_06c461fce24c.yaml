@@ -1,7 +1,7 @@
 # Market Hotel: round 2 phase 2 batch 1 (group A)
 venue_id: v_06c461fce24c
 name: Market Hotel
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -9,5 +9,7 @@ sources:
   tier: 2
   url_role: venue_calendar
   page_url: https://www.markethotel.org/calendar
-note: VenuePilot widget on the venue calendar page; account id read from the page.
-  (round 2 phase 2 batch 1)
+  exclude_title_all: \bscreening\b
+note: 'VenuePilot widget on the venue calendar page; account id read from the page.
+  (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude
+  title filter, venue-specific).'
