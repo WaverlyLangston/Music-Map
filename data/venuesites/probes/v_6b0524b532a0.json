@@ -1,0 +1,2599 @@
+{
+ "venue_id": "v_6b0524b532a0",
+ "venue_name": "Starr Bar",
+ "probed_at": "2026-12-11T06:54:08+00:00",
+ "pages": [
+  {
+   "url": "https://www.starrbar.com/events",
+   "final_url": "https://www.starrbar.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 511806,
+   "blocked": null,
+   "title": "Starr Bar Events \u2014 Starr Bar",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 253,
+    "eventish": 82,
+    "eventish_sample": [
+     "https://app.cindee.io/company/birthdaycat/event/conversations-with-filmmakers",
+     "https://posh.vip/e/ankhara-session-005-starr-bar",
+     "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator",
+     "https://www.starrbar.com/events/agent-dmz-on-the-decks",
+     "https://www.starrbar.com/events/agent-dmz-on-the-decks?format=ical",
+     "https://www.starrbar.com/events/all-starrs-movie-night",
+     "https://www.starrbar.com/events/all-starrs-movie-night?format=ical",
+     "https://www.starrbar.com/events/allstarrs",
+     "https://www.starrbar.com/events/allstarrs?format=ical",
+     "https://www.starrbar.com/events/ankhara",
+     "https://www.starrbar.com/events/ankhara?format=ical",
+     "https://www.starrbar.com/events/artvslife"
+    ],
+    "ical": [
+     "https://www.starrbar.com/events/spreadlove?format=ical",
+     "https://www.starrbar.com/events/celebrating-aries?format=ical",
+     "https://www.starrbar.com/events/house?format=ical",
+     "https://www.starrbar.com/events/hahaha?format=ical",
+     "https://www.starrbar.com/events/fmtt4o19nd8mdkk69sey7wzcjcafsh?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 18735,
+   "dec_dates_in_text": 48,
+   "seconds": 0.36,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace",
+    "viewcy_widget"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://posh.vip/e/ankhara-session-005-starr-bar",
+    "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/events/spreadlove]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'10'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-enddate]": [
+              "'to Dec 11'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/events/spreadlove]": [
+            "'\u2764\ufe0f\ud83c\uddf5\ud83c\uddf8SPREAD LOVE FOR PALESTINE\ud83c\uddf5\ud83c\uddf8\u2764\ufe0f'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-10]": [
+              "'Thu, Dec 10, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2026-12-10]": [
+                "'6:00\u202fPM'"
+               ]
+              }
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-date datetime=2026-12-11]": [
+              "'Fri, Dec 11, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2026-12-11]": [
+                "'1:00\u202fAM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=%E2%9D%A4%EF]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/events/spreadlove?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-description]": [
+          {
+           "div[class=sqs-layout sqs-grid-12 columns-12 id=item-68094466b45e610f2f72bc89]": [
+            {
+             "div[class=row sqs-row]": [
+              {
+               "div[class=col sqs-col-12 span-12]": [
+                {
+                 "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-bc31461fccd8b6d37bd1]": [
+                  "div[class=sqs-block-content]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/spreadlove]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/events/spreadlove]": [
+          "'\u2764\ufe0f\ud83c\uddf5\ud83c\uddf8SPREAD LOVE FOR PALESTINE\ud83c\uddf5\ud83c\uddf8\u2764\ufe0f'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-10]": [
+            "'Thu, Dec 10, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-10]": [
+              "'6:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-date datetime=2026-12-11]": [
+            "'Fri, Dec 11, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-11]": [
+              "'1:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=%E2%9D%A4%EF]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/events/spreadlove?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-description]": [
+        {
+         "div[class=sqs-layout sqs-grid-12 columns-12 id=item-68094466b45e610f2f72bc89]": [
+          {
+           "div[class=row sqs-row]": [
+            {
+             "div[class=col sqs-col-12 span-12]": [
+              {
+               "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-bc31461fccd8b6d37bd1]": [
+                {
+                 "div[class=sqs-block-content]": [
+                  "div[class=sqs-text-block-container]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/spreadlove]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 32,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://starrbar.com",
+   "final_url": "https://starrbar.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 183245,
+   "blocked": null,
+   "title": "Starr Bar",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 26,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 849,
+   "dec_dates_in_text": 0,
+   "seconds": 0.18,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator",
+   "final_url": "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 231007,
+   "blocked": null,
+   "title": "Lt Love's Boot Camp for Lonely People like You Tickets, Thursday, December 17 \u00a0\u2022\u00a0 7 PM - 9 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Event": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Lt Love's Boot Camp for Lonely People like You",
+    "description": "A 4-star comedy show and post-show mixer designed to save hu",
+    "url": "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-p",
+    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "Starr Bar",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brooklyn",
+      "addressRegion": "NY",
+      "addressCountry": "US",
+      "streetAddress": "214 Starr Street, Brooklyn, NY 11237"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Chloe Matonis",
+     "url": "https://www.eventbrite.com/o/chloe-matonis-53789941203"
+    },
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "en-US",
+    "startDate": "2026-12-17T19:00:00-05:00",
+    "endDate": "2026-12-17T21:00:00-05:00",
+    "offers": [
+     1,
+     {
+      "@type": "AggregateOffer",
+      "lowPrice": "17.85",
+      "highPrice": "17.85",
+      "url": "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-p",
+      "availability": "InStock",
+      "availabilityStarts": "2026-11-07T05:00:00Z",
+      "availabilityEnds": "2026-12-18T00:00:00Z",
+      "validFrom": "2026-11-07T05:00:00Z",
+      "priceCurrency": "USD"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Lt Love's Boot Camp for Lonely People like You",
+     "startDate": "2026-12-17T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Starr Bar",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2004525296121",
+       "name": "Lt Love's Boot Camp for Lonely People like You",
+       "summary": "A 4-star comedy show and post-show mixer designed to save hu",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-17T19:00:00",
+        "utc": "2026-12-18T00:00:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-17T21:00:00",
+        "utc": "2026-12-18T02:00:00Z"
+       },
+       "organizationId": "1155731784293",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-p",
+       "status": "live",
+       "organizer": {
+        "id": "53789941203",
+        "image": null,
+        "name": "Chloe Matonis",
+        "description": null,
+        "url": "https://www.eventbrite.com/o/chloe-matonis-53789941203",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": false,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 19,
+        "hostingSince": 4,
+        "totalAttendees": 311
+       },
+       "hideStartDate": false,
+       "hideEndDate": false,
+       "formatId": "6",
+       "created": "2026-11-07T17:33:29Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        6,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": null
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        0
+       ],
+       "supporters": [
+        0
+       ]
+      },
+      "taxonomies": {
+       "category": "Arts",
+       "subcategory": "Comedy",
+       "format": "Performance"
+      },
+      "artistInfo": null,
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        6,
+        {
+         "type": "text",
+         "text": "<p>Lt. Love\u2019s Boot Camp (for Lonely People like You) is a co",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": null,
+        "parking": null,
+        "agenda": null,
+        "lineup": null
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "on_sale",
+       "startSalesDate": {
+        "timezone": "America/New_York",
+        "local": "2026-11-07T00:00:00",
+        "utc": "2026-11-07T05:00:00Z"
+       },
+       "messageCode": null,
+       "messageType": null,
+       "message": null
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": "21+",
+        "parking": null,
+        "doorTime": "2026-12-17T18:30:00-05",
+        "locationType": "in_person",
+        "durationInMinutes": 120,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "custom",
+        "isRefundAllowed": true,
+        "validDays": 7,
+        "refundRequestOrganizer": true
+       }
+      },
+      "seo": {
+       "isIndexable": true,
+       "offersSchema": [
+        1,
+        {
+         "schemaType": "AggregateOffer",
+         "priceCurrency": "USD",
+         "lowPrice": "17.85",
+         "highPrice": "17.85",
+         "url": "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-p",
+         "availability": "InStock",
+         "availabilityStarts": "2026-11-07T05:00:00Z",
+         "availabilityEnds": "2026-12-18T00:00:00Z",
+         "validFrom": "2026-11-07T05:00:00Z"
+        }
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-p",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "lt-loves-boot-camp-for-lonely-people-like-you-tickets-200452"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-200"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 106,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator",
+     "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator#location",
+     "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4014,
+   "dec_dates_in_text": 2,
+   "seconds": 0.06,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/ny--new-york/arts--performance",
+    "https://www.eventbrite.com/d/ny--new-york/performance",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/d/united-states--new-york/events",
+    "https://www.eventbrite.com/d/united-states/events",
+    "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator#location"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-17T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.starrbar.com/events/dj",
+   "final_url": "https://www.starrbar.com/events/dj",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 104440,
+   "blocked": null,
+   "title": "Music Video DJ Night \u2014 Starr Bar",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Music Video DJ Night \u2014 Starr Bar ",
+    "startDate": "2026-09-27T21:00:00-0400",
+    "endDate": "2026-09-28T01:00:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/62671664c8a31c211e051c"
+    ],
+    "location": {
+     "name": "",
+     "address": "",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Music Video DJ Night \u2014 Starr Bar ",
+     "startDate": "2026-09-27T21:00:00-0400",
+     "doorTime": null,
+     "venue": "",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 27,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.starrbar.com/events/gaycheer",
+     "https://www.starrbar.com/events/juneteenth"
+    ],
+    "ical": [
+     "https://www.starrbar.com/events/dj?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 565,
+   "dec_dates_in_text": 0,
+   "seconds": 1.09,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Music Video DJ Night'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-09-27]": [
+            "'Sunday, September 27, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-09-27]": [
+              "'9:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          "br",
+          {
+           "time[class=event-date datetime=2026-09-28]": [
+            "'Monday, September 28, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-09-28]": [
+              "'1:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Music%20Vide]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/events/dj?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "section[class=item-pagination item-pagination--prev-next id=itemPagination]": [
+      {
+       "a[class=item-pagination-link item-pagination-link--prev href=/events/juneteenth]": [
+        "div[class=item-pagination-icon icon icon--stroke]",
+        {
+         "span[class=pagination-title-wrapper]": [
+          {
+           "div[class=visually-hidden]": [
+            "'Previous'"
+           ]
+          },
+          {
+           "div[class=item-pagination-prev-next]": [
+            "'Previous'"
+           ]
+          },
+          {
+           "div[class=events-item-pagination-date]": [
+            "'September 26'"
+           ]
+          },
+          {
+           "h2[class=item-pagination-title]": [
+            "'DJ O-Papi: Afrobeats Night'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=item-pagination-link item-pagination-link--next href=/events/gaycheer]": [
+        {
+         "div[class=pagination-title-wrapper]": [
+          {
+           "div[class=visually-hidden]": [
+            "'Next'"
+           ]
+          },
+          {
+           "div[class=item-pagination-prev-next]": [
+            "'Next'"
+           ]
+          },
+          {
+           "div[class=events-item-pagination-date]": [
+            "'October 8'"
+           ]
+          },
+          {
+           "h2[class=item-pagination-title]": [
+            "'Gays Get Political Comedy Show'"
+           ]
+          }
+         ]
+        },
+        "div[class=item-pagination-icon icon icon--stroke]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-09-27T21:00:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.starrbar.com/events/dj?format=ical",
+   "final_url": "https://www.starrbar.com/events/dj?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 272,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.87,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  },
+  {
+   "url": "https://www.starrbar.com/events/bae",
+   "final_url": "https://www.starrbar.com/events/bae",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 91823,
+   "blocked": null,
+   "title": "Brooklyn Against Empire: Film and Fundraiser \u2014 Starr Bar",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Brooklyn Against Empire: Film and Fundraiser \u2014 Starr Bar ",
+    "startDate": "2026-12-15T17:00:00-0500",
+    "endDate": "2026-12-15T20:00:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/62671664c8a31c211e051c"
+    ],
+    "location": {
+     "name": "",
+     "address": "",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Brooklyn Against Empire: Film and Fundraiser \u2014 Starr Bar ",
+     "startDate": "2026-12-15T17:00:00-0500",
+     "doorTime": null,
+     "venue": "",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 27,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://www.starrbar.com/events/all-starrs-movie-night",
+     "https://www.starrbar.com/events/bae#page",
+     "https://www.starrbar.com/events/bae?format=ical",
+     "https://www.starrbar.com/events/fmtt4o19nd8mdkk69sey7wzcjcafsh"
+    ],
+    "ical": [
+     "https://www.starrbar.com/events/bae?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1324,
+   "dec_dates_in_text": 3,
+   "seconds": 2.0,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Brooklyn Against Empire: Film and Fundra'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-15]": [
+            "'Tuesday, December 15, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-15]": [
+              "'5:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-15]": [
+              "'8:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Brooklyn%20A]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/events/bae?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "section[class=item-pagination item-pagination--prev-next id=itemPagination]": [
+      {
+       "a[class=item-pagination-link item-pagination-link--prev href=/events/fmtt4o19nd8mdkk69sey7wzcjcafsh]": [
+        "div[class=item-pagination-icon icon icon--stroke]",
+        {
+         "span[class=pagination-title-wrapper]": [
+          {
+           "div[class=visually-hidden]": [
+            "'Previous'"
+           ]
+          },
+          {
+           "div[class=item-pagination-prev-next]": [
+            "'Previous'"
+           ]
+          },
+          {
+           "div[class=events-item-pagination-date]": [
+            "'December 13'"
+           ]
+          },
+          {
+           "h2[class=item-pagination-title]": [
+            "'Art Rock with Dr. Dan'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=item-pagination-link item-pagination-link--next href=/events/all-starrs-movie-night]": [
+        {
+         "div[class=pagination-title-wrapper]": [
+          {
+           "div[class=visually-hidden]": [
+            "'Next'"
+           ]
+          },
+          {
+           "div[class=item-pagination-prev-next]": [
+            "'Next'"
+           ]
+          },
+          {
+           "div[class=events-item-pagination-date]": [
+            "'December 15'"
+           ]
+          },
+          {
+           "h2[class=item-pagination-title]": [
+            "'All Starrs Movie Night'"
+           ]
+          }
+         ]
+        },
+        "div[class=item-pagination-icon icon icon--stroke]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-15T17:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://starrbar.com/events",
+   "final_url": "https://starrbar.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 511806,
+   "blocked": null,
+   "title": "Starr Bar Events \u2014 Starr Bar",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 253,
+    "eventish": 82,
+    "eventish_sample": [
+     "https://app.cindee.io/company/birthdaycat/event/conversations-with-filmmakers",
+     "https://posh.vip/e/ankhara-session-005-starr-bar",
+     "https://starrbar.com/events/agent-dmz-on-the-decks",
+     "https://starrbar.com/events/agent-dmz-on-the-decks?format=ical",
+     "https://starrbar.com/events/all-starrs-movie-night",
+     "https://starrbar.com/events/all-starrs-movie-night?format=ical",
+     "https://starrbar.com/events/allstarrs",
+     "https://starrbar.com/events/allstarrs?format=ical",
+     "https://starrbar.com/events/ankhara",
+     "https://starrbar.com/events/ankhara?format=ical",
+     "https://starrbar.com/events/artvslife",
+     "https://starrbar.com/events/artvslife?format=ical"
+    ],
+    "ical": [
+     "https://starrbar.com/events/spreadlove?format=ical",
+     "https://starrbar.com/events/celebrating-aries?format=ical",
+     "https://starrbar.com/events/house?format=ical",
+     "https://starrbar.com/events/hahaha?format=ical",
+     "https://starrbar.com/events/fmtt4o19nd8mdkk69sey7wzcjcafsh?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 18735,
+   "dec_dates_in_text": 48,
+   "seconds": 0.12,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace",
+    "viewcy_widget"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://posh.vip/e/ankhara-session-005-starr-bar",
+    "https://www.eventbrite.com/e/lt-loves-boot-camp-for-lonely-people-like-you-tickets-2004525296121?aff=oddtdtcreator"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/events/spreadlove]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'10'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-enddate]": [
+              "'to Dec 11'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/events/spreadlove]": [
+            "'\u2764\ufe0f\ud83c\uddf5\ud83c\uddf8SPREAD LOVE FOR PALESTINE\ud83c\uddf5\ud83c\uddf8\u2764\ufe0f'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-10]": [
+              "'Thu, Dec 10, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2026-12-10]": [
+                "'6:00\u202fPM'"
+               ]
+              }
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-date datetime=2026-12-11]": [
+              "'Fri, Dec 11, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2026-12-11]": [
+                "'1:00\u202fAM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=%E2%9D%A4%EF]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/events/spreadlove?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-description]": [
+          {
+           "div[class=sqs-layout sqs-grid-12 columns-12 id=item-68094466b45e610f2f72bc89]": [
+            {
+             "div[class=row sqs-row]": [
+              {
+               "div[class=col sqs-col-12 span-12]": [
+                {
+                 "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-bc31461fccd8b6d37bd1]": [
+                  "div[class=sqs-block-content]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/spreadlove]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/events/spreadlove]": [
+          "'\u2764\ufe0f\ud83c\uddf5\ud83c\uddf8SPREAD LOVE FOR PALESTINE\ud83c\uddf5\ud83c\uddf8\u2764\ufe0f'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-10]": [
+            "'Thu, Dec 10, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-10]": [
+              "'6:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-date datetime=2026-12-11]": [
+            "'Fri, Dec 11, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-11]": [
+              "'1:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=%E2%9D%A4%EF]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/events/spreadlove?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-description]": [
+        {
+         "div[class=sqs-layout sqs-grid-12 columns-12 id=item-68094466b45e610f2f72bc89]": [
+          {
+           "div[class=row sqs-row]": [
+            {
+             "div[class=col sqs-col-12 span-12]": [
+              {
+               "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-bc31461fccd8b6d37bd1]": [
+                {
+                 "div[class=sqs-block-content]": [
+                  "div[class=sqs-text-block-container]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/spreadlove]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 32,
+   "why": "linked from venue site ('STAGE ROOM EVENTS')"
+  }
+ ],
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "squarespace_events",
+  "squarespace",
+  "viewcy_widget",
+  "nextjs",
+  "jsonld_event",
+  "posh",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 32
+}

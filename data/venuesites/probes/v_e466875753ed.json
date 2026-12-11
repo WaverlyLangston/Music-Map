@@ -1,0 +1,2188 @@
+{
+ "venue_id": "v_e466875753ed",
+ "venue_name": "Club Cumming",
+ "probed_at": "2026-12-11T06:54:08+00:00",
+ "pages": [
+  {
+   "url": "https://clubcummingnyc.com/schedule/2026/12/2/loose-lips-comedy-show",
+   "final_url": "https://clubcummingnyc.com/schedule/2026/12/2/loose-lips-comedy-show",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 100144,
+   "blocked": null,
+   "title": "Loose Lips Comedy Show \u2014 Club Cumming",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Loose Lips Comedy Show \u2014 Club Cumming",
+    "startDate": "2026-12-02T19:00:00-0500",
+    "endDate": "2026-12-02T20:30:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/5af376305ffd208dbca98c"
+    ],
+    "location": {
+     "name": "Club Cumming",
+     "address": "505 East 6th Street\nNew York, NY, 10009\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Loose Lips Comedy Show \u2014 Club Cumming",
+     "startDate": "2026-12-02T19:00:00-0500",
+     "doorTime": null,
+     "venue": "Club Cumming",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.userway.org",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 37,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/loose-lips-comedy-show-tickets-2004913271566?aff=oddtdtcreator"
+    ],
+    "ical": [
+     "https://clubcummingnyc.com/schedule/2026/12/2/loose-lips-comedy-show?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1247,
+   "dec_dates_in_text": 3,
+   "seconds": 0.28,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://looselips.eventbrite.com",
+    "https://www.eventbrite.com/e/loose-lips-comedy-show-tickets-2004913271566?aff=oddtdtcreator"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Loose Lips Comedy Show'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-02]": [
+            "'Wednesday, December 2, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-12hr]": [
+            {
+             "time[class=event-time-12hr-start datetime=2026-12-02]": [
+              "'7:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-12-02]": [
+              "'8:30\u202fPM'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=event-time-24hr]": [
+            {
+             "time[class=event-time-24hr-start datetime=2026-12-02]": [
+              "'19:00'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-12-02]": [
+              "'20:30'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'Club Cumming'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'505 East 6th Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'New York, NY, 10009'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=505 East 6th Street New York, NY, 10009 Unite]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Loose%20Lips]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/schedule/2026/12/2/loose-lips-comedy-show?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=sqs-html-content]": [
+      {
+       "p": [
+        {
+         "strong": [
+          "'Loose Lips Comedy Show'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'Loose Lips is the comedy show where over'"
+       ]
+      },
+      {
+       "p": [
+        "'Hosted by Fallon Boles & Vass Kazee.'"
+       ]
+      },
+      {
+       "p": [
+        "'Featuring New York\u2019s most charismatic st'"
+       ]
+      },
+      {
+       "p": [
+        "'This month's lineup:'",
+        "br",
+        "'Marito Lopez'",
+        "br",
+        "'MC Nanda'",
+        "br",
+        "'Sean Patton'",
+        "br",
+        "'Abe Shapiro'",
+        "br",
+        "'Jamie Linn Watson'",
+        "br",
+        "'Sureni Weerasekera'"
+       ]
+      },
+      {
+       "p": [
+        "'Follow us on Instagram'",
+        {
+         "a[href=https://www.eventbrite.com/e/loose-lips-comedy-show-tickets-2004913271]": [
+          {
+           "span": [
+            "'@looselipscomedy <3'",
+            "br",
+            "br"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'6:30pm Doors / 7:00pm Show'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'$15 GA'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Ages 21+'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-02T19:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://clubcummingnyc.com",
+   "final_url": "https://clubcummingnyc.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 234544,
+   "blocked": null,
+   "title": "Club Cumming",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.userway.org",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 131,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4318,
+   "dec_dates_in_text": 145,
+   "seconds": 1.85,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-benefit-show-tickets-2004735763635",
+   "final_url": "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-benefit-show-tickets-2004735763635",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 212265,
+   "blocked": null,
+   "title": "The Revue  (An All Femme Variety Benefit Show) Tickets, Thursday, December 10 \u00a0\u2022\u00a0 7:30 PM - 9 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Event": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "The Revue  (An All Femme Variety Benefit Show)",
+    "description": "The Revue  (An All Femme Variety Benefit Show) / Thursday, D",
+    "url": "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-",
+    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "Club Cumming",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "addressCountry": "US",
+      "streetAddress": "505 East 6th Street, New York, NY 10009"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Club Cumming",
+     "url": "https://www.eventbrite.com/o/club-cumming-33126418015"
+    },
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "en-US",
+    "startDate": "2026-12-10T19:30:00-05:00",
+    "endDate": "2026-12-10T21:00:00-05:00",
+    "offers": [
+     1,
+     {
+      "@type": "AggregateOffer",
+      "lowPrice": "23.18",
+      "highPrice": "28.52",
+      "url": "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-",
+      "availability": "InStock",
+      "availabilityStarts": "2026-12-10T05:00:00Z",
+      "availabilityEnds": "2026-12-11T01:30:00Z",
+      "validFrom": "2026-12-10T05:00:00Z",
+      "priceCurrency": "USD"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "The Revue  (An All Femme Variety Benefit Show)",
+     "startDate": "2026-12-10T19:30:00-05:00",
+     "doorTime": null,
+     "venue": "Club Cumming",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2004735763635",
+       "name": "The Revue  (An All Femme Variety Benefit Show)",
+       "summary": "The Revue  (An All Femme Variety Benefit Show) / Thursday, D",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-10T19:30:00",
+        "utc": "2026-12-11T00:30:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-10T21:00:00",
+        "utc": "2026-12-11T02:00:00Z"
+       },
+       "organizationId": "533246936085",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-",
+       "status": "live",
+       "organizer": {
+        "id": "33126418015",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+        "name": "Club Cumming",
+        "description": null,
+        "url": "https://www.eventbrite.com/o/club-cumming-33126418015",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": true,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 675,
+        "hostingSince": 5,
+        "totalAttendees": 29501
+       },
+       "hideStartDate": false,
+       "hideEndDate": false,
+       "formatId": "6",
+       "created": "2026-11-11T21:29:11Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        1,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": null
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        0
+       ],
+       "supporters": [
+        0
+       ]
+      },
+      "taxonomies": {
+       "category": "Music",
+       "subcategory": "Alternative",
+       "format": "Performance"
+      },
+      "artistInfo": null,
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        2,
+        {
+         "type": "text",
+         "text": "<p><strong>The Revue </strong><strong>(An All Femme Variety ",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": null,
+        "parking": null,
+        "agenda": null,
+        "lineup": null
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "on_sale",
+       "startSalesDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-10T00:00:00",
+        "utc": "2026-12-10T05:00:00Z"
+       },
+       "messageCode": null,
+       "messageType": null,
+       "message": null
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": null,
+        "parking": null,
+        "doorTime": null,
+        "locationType": "in_person",
+        "durationInMinutes": 90,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "custom",
+        "isRefundAllowed": false,
+        "validDays": 7,
+        "refundRequestOrganizer": false
+       }
+      },
+      "seo": {
+       "isIndexable": true,
+       "offersSchema": [
+        1,
+        {
+         "schemaType": "AggregateOffer",
+         "priceCurrency": "USD",
+         "lowPrice": "23.18",
+         "highPrice": "28.52",
+         "url": "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-",
+         "availability": "InStock",
+         "availabilityStarts": "2026-12-10T05:00:00Z",
+         "availabilityEnds": "2026-12-11T01:30:00Z",
+         "validFrom": "2026-12-10T05:00:00Z"
+        }
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "the-revue-an-all-femme-variety-benefit-show-tickets-20047357"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/the-revue-an-all-femme-variety-benefit-show-tickets-20047"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 116,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-benefit-show-tickets-2004735763635",
+     "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-benefit-show-tickets-2004735763635#location",
+     "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-benefit-show-tickets-2004735763635#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3841,
+   "dec_dates_in_text": 2,
+   "seconds": 0.04,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/ny--new-york/music--performance",
+    "https://www.eventbrite.com/d/ny--new-york/performance",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/d/united-states--new-york/events",
+    "https://www.eventbrite.com/d/united-states/events",
+    "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-benefit-show-tickets-2004735763635",
+    "https://www.eventbrite.com/e/the-revue-an-all-femme-variety-benefit-show-tickets-2004735763635#location"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-10T19:30:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://clubcummingnyc.com/",
+   "final_url": "https://clubcummingnyc.com/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 234544,
+   "blocked": null,
+   "title": "Club Cumming",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.userway.org",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 131,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4318,
+   "dec_dates_in_text": 145,
+   "seconds": 1.56,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Calendar')"
+  },
+  {
+   "url": "https://clubcummingnyc.com/schedule",
+   "final_url": "https://clubcummingnyc.com/schedule",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 744463,
+   "blocked": null,
+   "title": "Schedule \u2014 Club Cumming",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.userway.org",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 524,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/loose-lips-comedy-show-tickets-2004913271566?aff=oddtdtcreator",
+     "https://www.eventbrite.com/e/the-hanukkah-spectacular-tickets-2004551772312",
+     "https://www.eventbrite.com/e/the-naughty-list-a-sapphic-holiday-burlesque-spectacular-tickets-2006365707842?aff=oddtdtcreator"
+    ],
+    "ical": [
+     "https://clubcummingnyc.com/schedule/2026/10/29/on-we-a-90s-optimism-halloween-party-sjl2f?format=ical",
+     "https://clubcummingnyc.com/schedule/weryweimar26?format=ical",
+     "https://clubcummingnyc.com/schedule/xmasspectacular26?format=ical",
+     "https://clubcummingnyc.com/schedule/lbzygmenenm5ztj-f7wsn?format=ical",
+     "https://clubcummingnyc.com/schedule/2026/12/12/throne-with-cunning-stunt?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 38555,
+   "dec_dates_in_text": 112,
+   "seconds": 2.02,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://addcabaret1214.eventbrite.com",
+    "https://addcabaret128.eventbrite.com",
+    "https://braidedstandup.eventbrite.com",
+    "https://canadathanks.eventbrite.com",
+    "https://ccxmas.eventbrite.com",
+    "https://gorgenight.eventbrite.com",
+    "https://isthisgay.eventbrite.com",
+    "https://looselips.eventbrite.com",
+    "https://lovesexmagic.eventbrite.com",
+    "https://queerlesque.eventbrite.com",
+    "https://reviewmode.eventbrite.com",
+    "https://slayyyter.eventbrite.com",
+    "https://theannualgala.eventbrite.com",
+    "https://therevue.eventbrite.com",
+    "https://tomhearn.eventbrite.com"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-10]": [
+          "'Thu, Dec 10, 2026'"
+         ]
+        },
+        {
+         "span[class=eventlist-meta-time]": [
+          {
+           "time[class=event-time-12hr datetime=2026-12-10]": [
+            "'10:00\u202fPM'"
+           ]
+          },
+          {
+           "time[class=event-time-24hr datetime=2026-12-10]": [
+            "'22:00'"
+           ]
+          }
+         ]
+        },
+        "span[class=event-datetime-divider]",
+        {
+         "time[class=event-date datetime=2026-12-11]": [
+          "'Fri, Dec 11, 2026'"
+         ]
+        },
+        {
+         "span[class=eventlist-meta-time]": [
+          {
+           "time[class=event-time-12hr datetime=2026-12-11]": [
+            "'2:00\u202fAM'"
+           ]
+          },
+          {
+           "time[class=event-time-24hr datetime=2026-12-11]": [
+            "'02:00'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Club Cumming'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=505 East 6th Street New York, NY, 10009 Unite]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=ON-WE%3A%20A]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/schedule/2026/10/29/on-we-a-90s-optimism-halloween-party-sjl2f?format]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-11]": [
+          "'Friday, December 11, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-12hr]": [
+          {
+           "time[class=event-time-12hr-start datetime=2026-12-11]": [
+            "'8:00\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-11]": [
+            "'9:30\u202fPM'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=event-time-24hr]": [
+          {
+           "time[class=event-time-24hr-start datetime=2026-12-11]": [
+            "'20:00'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-11]": [
+            "'21:30'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Club Cumming'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=505 East 6th Street New York, NY, 10009 Unite]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Kim%20David%]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/schedule/weryweimar26?format=ical]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 28,
+   "why": "linked from venue site ('Back to All Events')"
+  },
+  {
+   "url": "https://clubcummingnyc.com/private-hire",
+   "final_url": "https://clubcummingnyc.com/private-hire",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 119518,
+   "blocked": null,
+   "title": "Private Events \u2014 Club Cumming",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.userway.org",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 691,
+   "dec_dates_in_text": 0,
+   "seconds": 1.2,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Private Events')"
+  },
+  {
+   "url": "https://clubcummingnyc.com/schedule/2026/12/2/loose-lips-comedy-show?format=ical",
+   "final_url": "https://clubcummingnyc.com/schedule/2026/12/2/loose-lips-comedy-show?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 387,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 2.01,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  }
+ ],
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "squarespace_events",
+  "squarespace",
+  "jsonld_event",
+  "nextjs",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 28
+}
