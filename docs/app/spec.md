@@ -122,9 +122,10 @@ today in start order, each with:
 - Payments / subscription: out of scope; leave a placeholder in the account menu.
 
 ## Data
-- **Export:** a script turns the core datasets into static files for the app (`events`, `venues`, `performers`,
-  search index), future events only, public fields only (nothing from `Music-Map-private`). It runs at the end of
-  every linking run. Performer order = headliner first where the source gives it, otherwise listing order.
+- **Export:** a script turns the core datasets into **one file**, `app.json` (venues, performers, events), public
+  fields only (nothing from `Music-Map-private`). It runs at the end of every linking run. Each event carries the
+  exact text the app shows (name, performers, card lines, time, price, link); the app does no choosing (rules A1–A10,
+  repo `docs/rules.md`). Performer order = headliner first where the source gives it, otherwise listing order.
 - **Basemap:** lean NYC vector tiles built from OpenStreetMap in GitHub Actions (streets with names and class, water,
   parks, subway routes with line colours, stations) as one PMTiles file, small enough for GitHub Pages (target ≤50 MB).
 - **Walking routes:** a compact NYC pedestrian graph (trunk roads dropped) built from the same OSM extract; A* in a
