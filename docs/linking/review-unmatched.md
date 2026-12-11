@@ -186,10 +186,10 @@
 | 2026-12-02 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2026-12-02 | Beethoven Piano Sonatas III | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2026-12-03 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
+| 2026-12-04 | Jazz Flute Fest | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-04 | Jonathan Moritz High Standard Trio with Shayna Dulberger, Ch | InterContinental New York Barclay’s Club | venue_ineligible | venue_ineligible: name_not_shown | InterContinental New York Barclay’s Club |
 | 2026-12-04 | Samantha Kochis Trio | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-04 | David Chesky Trio | Good Shepard Church | venue_ineligible | venue_ineligible: name_not_shown | Good Shepard Church |
-| 2026-12-04 | Alex Hamburger Trio | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-05 | TBA (🌀 notaflof) | 360 Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-06 | Devin Gray | Big Bar | venue_ineligible | venue_ineligible: not_music_candidate | BIG BAR |
 | 2026-12-10 | Thursday Night Jazz Presents: Tyreek McDole | Jamaica Center for Arts and Learning | venue_ineligible | venue_ineligible: closed | Jamaica Center for Arts and Learning |
