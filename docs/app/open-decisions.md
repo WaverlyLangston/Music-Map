@@ -9,7 +9,7 @@
   the `pages` workflow. Optional later: own SMTP (Supabase's built-in sender is rate-limited to a few emails an hour).
 - **Desktop proportions** — choose between the provisional layout and the two alternatives (screenshots in the
   Project record `claude/app-build-record.md`).
-- ~~App name~~ — "Tuned In" (logo added 2026-12-11). **Account menu contents**, **attendance beyond self-report**.
+- **App name** ("Tuned In" is the working name, used in the logo), **account menu contents**, **attendance beyond self-report**.
 - **Apple / Google developer accounts** before store builds (the native wrap).
 
 ## Data issues seen from the app

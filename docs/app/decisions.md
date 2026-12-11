@@ -168,7 +168,7 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   tonight", walk/train once at the bottom. Not chosen: a paged card with left/right arrows (Option B). Spec "Map
   cards", rule A10, data contract `show.cardLines` (planned). Not built yet.
 - 2026-12-11 — **Waverly's design edits:** search page shows no result count (screen readers still hear it when
-  filtering); the date chip reads "date"; results stay sorted earliest first (they already were). "Tuned In" logo top
+  filtering); the date chip reads "date"; results stay sorted earliest first (they already were). "Tuned In" (working name) logo top
   left of every page (`components/Logo.tsx`; layout B keeps it in the top bar). Bottom-bar emblems grouped in the
   centre with wider gaps (`column-gap: clamp(56px, 26vw − 30px, 160px)`). **Add to calendar** after starring
   (`components/AddToCalendar.tsx`, `logic/calendar.ts`): iPhone = the build's static `data/ics/<id>.ics` (served as

@@ -1,4 +1,4 @@
-# App UI spec — "Tuned In"
+# App UI spec — "Tuned In" (working name)
 
 Repo copy of the Project doc `claude/app-ui-spec.md` (keep the two in sync). The single source of truth for the web
 build and the app wrap. Map look: Project doc `claude/tuned-in-dusk-map-prompt.md`. Updated 2026-12-11.
@@ -25,7 +25,7 @@ When a decision changes, update this file (and the Project doc) before building 
 ## Navigation
 - Bottom bar, three small emblems: **left = profile**, **centre = map (default page)**, **right = search**. They are
   grouped in the centre and spread well apart (the gap grows with the screen width).
-- **Logo:** a "Tuned In" wordmark (the coral "you" dot with its ring, then the name in Instrument Serif) at the top
+- **Logo:** a "Tuned In" wordmark (working name) (the coral "you" dot with its ring, then the name in Instrument Serif) at the top
   left of every page. On the map and search pages the search bar sits below it on phones. Desktop layout B shows it
   in the top bar instead.
 - Each page keeps its last state for the session (map camera and origin, open sheet, search text, filters, scroll
@@ -166,7 +166,7 @@ Genre and event type; payments; push notifications; dedicated venue and performe
 attendance detection.
 
 ## Open decisions
-Desktop proportions · account menu contents · how attendance is confirmed beyond self-report.
+Desktop proportions · account menu contents · app name · how attendance is confirmed beyond self-report.
 
 ## Build decisions (2026-12-07, from the data check)
 - Events with no start time (36%) count as today for their whole listing date, sort after timed events and read
