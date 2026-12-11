@@ -1,0 +1,14 @@
+# Hart Bar: round 2 phase 2 batch 2 (group A)
+venue_id: v_351185187144
+name: Hart Bar
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: ical
+  tier: 2
+  url_role: venue_calendar
+  price_from_description: true
+  urls:
+  - https://calendar.google.com/calendar/ical/qhsrkjv5s7mb4vidjem575jvt4%40group.calendar.google.com/public/basic.ics
+note: Squarespace site whose /shows page embeds a public Google Calendar; read from that calendar's public iCal feed. (round 2 phase 2 batch 2)

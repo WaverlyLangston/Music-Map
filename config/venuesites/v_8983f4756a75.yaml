@@ -1,0 +1,14 @@
+# Stone Circle Theatre: round 2 phase 2 batch 2 (group A)
+venue_id: v_8983f4756a75
+name: Stone Circle Theatre
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: ical
+  tier: 2
+  url_role: venue_calendar
+  price_from_description: true
+  urls:
+  - https://stonecircletheatre.org/events.ics
+note: The venue's own events.ics feed. (round 2 phase 2 batch 2)

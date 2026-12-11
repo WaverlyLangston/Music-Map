@@ -1,0 +1,15 @@
+# Bowery Ballroom: round 2 phase 2 batch 2 (group A)
+venue_id: v_ad64c161fb14
+name: Bowery Ballroom
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: tw_list
+  tier: 2
+  url_role: venue_calendar
+  list_url: https://mercuryeastpresents.com/boweryballroom
+  keep_rooms:
+  - Bowery Ballroom
+  max_pages: 4
+note: Mercury East Presents list view filtered to Bowery Ballroom (same platform as Mercury Lounge). (round 2 phase 2 batch 2)

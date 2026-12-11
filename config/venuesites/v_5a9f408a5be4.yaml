@@ -1,0 +1,17 @@
+# An Beal Bocht Cafe: round 2 phase 2 batch 2 (group A)
+venue_id: v_5a9f408a5be4
+name: An Beal Bocht Cafe
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.anbealbochtcafe.com/events-programs
+  price_from:
+  - excerpt
+  - body
+  times_from_text: true
+note: Squarespace events collection (music plus readings and talks). (round 2 phase 2 batch 2)

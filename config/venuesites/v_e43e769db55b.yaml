@@ -1,0 +1,17 @@
+# One Flight Up: round 2 phase 2 batch 2 (group A)
+venue_id: v_e43e769db55b
+name: One Flight Up
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://oneflightupjazz.com/live-music-calendar
+  price_from:
+  - excerpt
+  - body
+  times_from_text: true
+note: Squarespace live-music calendar. (round 2 phase 2 batch 2)
