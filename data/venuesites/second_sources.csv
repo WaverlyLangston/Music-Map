@@ -1,0 +1,11 @@
+venue_id,venue_name,url,url_role,platform,format,collector_status,note
+v_64cc5ea0aaab,Blue Note,https://www.bluenotejazz.com/nyc/,venue_calendar,tw_wp,TicketWeb WordPress plugin calendar (/nyc/tm-event/ pages),collector exists (tw_wp); config not built,every set's price/doors/buy link; same TicketWeb event ids as the bespoke collector's ticket links
+v_64cc5ea0aaab,Blue Note,https://www.ticketweb.com/,third_party_listing,ticketweb,TicketWeb event pages,event pipeline TicketWeb source covers it,ticket links on 64/80 observations
+v_e19d59485aaa,Village Vanguard,https://vv.squadup.com/,third_party_listing,squadup,SquadUp ticket pages,not built,ticket links on 25/25 observations; per-set seating and price
+v_de0cae92a0f8,The Django,https://www.thedjangonyc.com/events/,venue_calendar,,second format not found yet,not found yet,no ticket links in observations; check the events page for a booking widget feed
+v_08435fd0cd15,Five Spot Jazz,https://www.fivespotjazz.com/upcomingshows,venue_calendar,image,weekly schedule image on the same page,OCR planned (tesseract in Actions),cover price pattern $20 Tue-Thu / $30 Fri-Sun / Monday jam free (Waverly)
+v_08435fd0cd15,Five Spot Jazz,https://resy.com/cities/new-york-ny/venues/five-spot-jazz,third_party_listing,resy,Resy reservation listings,not a ticket source; dates only,reservation link on every show
+v_16dd8b8496f9,The Pocket Jazz Club,https://thepocketnyc.com/calendar/,venue_calendar,own,per-event pages with own checkout,second format not found yet,ticket links point to the venue's own pages
+v_1e5d1aaec4a2,SmallsLIVE (Smalls / Mezzrow / Jazzcultural),https://www.smallslive.com/search/,venue_calendar,smallslive_json,calendar JSON under /search/ (robots-disallowed; collected with robots_disallowed flag),to build in round 2,must agree with the sitemap walk
+v_1e5d1aaec4a2,SmallsLIVE (Smalls / Mezzrow / Jazzcultural),https://www.ticketweb.com/,third_party_listing,ticketweb,TicketWeb event pages linked per show,event pipeline TicketWeb source covers it,price source allowed by VS4
+v_f58690b5041b,Jazz at Lincoln Center (Dizzy's Club),https://ticketing.jazz.org/,third_party_listing,tessitura,Tessitura TNEW performance pages,not built,ticket links on 62/62 observations

@@ -123,27 +123,43 @@ def clean_event_name(title: str | None) -> str | None:
     m = DAY_PREFIX.match(t)
     if m and re.search(r"\d", m.group(0)) and len(t) > m.end() + 1:
         t = t[m.end():].strip()
+    return t.rstrip(" :;,") or t
+
+
+def clean_name_with(title: str | None, spec: dict | None) -> str | None:
+    """Generic prefix cleaning, then the venue's own `prefix` regex (config `title_performers.prefix`)."""
+    t = clean_event_name(title)
+    if t and spec and spec.get("prefix"):
+        t2 = re.sub(spec["prefix"], "", t, count=1, flags=re.I).strip()
+        t = t2 or t
+    if t and spec and spec.get("strip"):
+        t = re.sub(spec["strip"], "", t, flags=re.I).strip()
     return t
 
 
 def title_split(title: str | None, spec: dict | None) -> list[dict]:
-    """Per-venue, checker-verified pattern that lists performers inside a title (the only exception to 'never split
-    names from titles alone'). spec: {pattern: regex with named groups headliner / support / host, sep: regex}."""
+    """Per-venue, checker-verified patterns that list performers inside a title (the only exception to 'never split
+    names from titles alone'). spec: {patterns: [regex with named groups host / headliner / support], sep: regex,
+    drop: regex removed from each name}. First matching pattern wins; none -> no performers."""
     if not title or not spec:
         return []
-    m = re.search(spec["pattern"], title, re.I)
+    pats = spec.get("patterns") or ([spec["pattern"]] if spec.get("pattern") else [])
+    m = next((m for m in (re.search(p, title, re.I) for p in pats) if m), None)
     if not m:
         return []
     sep = spec.get("sep", r"\s*(?:,|&|\band\b|\+)\s*")
     out = []
     for role in ("host", "headliner", "support"):
         g = m.groupdict().get(role)
-        if g:
-            for n in re.split(sep, g):
-                n = n.strip(" -–—:;,.\"'")
-                if n:
-                    out.append({"name": n, "role": "headliner" if role == "host" else role,
-                                **({"host": True} if role == "host" else {}), "name_basis": "title_pattern"})
+        if not g:
+            continue
+        if spec.get("drop"):
+            g = re.sub(spec["drop"], " ", g, flags=re.I)
+        for n in re.split(sep, g):
+            n = re.sub(r"\s+", " ", n).strip(" -–—:;,.\"'*")
+            if n and not re.fullmatch(r"(?:tba|tbd|special guests?|guests?|more)", n, re.I):
+                out.append({"name": n, "role": "headliner" if role == "host" else role,
+                            **({"host": True} if role == "host" else {}), "name_basis": "title_pattern"})
     return out
 
 
@@ -294,6 +310,8 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
         if it.get("end"):
             _, end = parse_start(it["end"])
         desc = clean_text(it.get("description"))
+        if title_performers and not it.get("event_name"):
+            it = {**it, "event_name": clean_name_with(it.get("title"), title_performers)}
         if not it.get("performers") and title_performers:
             tp = title_split(it.get("event_name") or it.get("title"), title_performers)
             if tp:

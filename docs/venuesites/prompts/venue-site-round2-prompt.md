@@ -180,4 +180,13 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   - what waits on Waverly.
 
 ## Progress
-(none yet)
+- **2026-12-11 00:45 (session 1):** vetting sheet read back: the `ok` / `wrong_fields` / `correction` columns are
+  all empty, so Waverly's notes are the ones written into this prompt (Five Spot, Pocket, Bar Bayeux).
+  Done: robots.txt now read but not enforced in venue-site fetches (`musicmap/fetch.py` `Page.robots_disallowed`,
+  `Ctx.disallowed`, run json `robots_disallowed_*`, `runs/<run>/<id>.requests.jsonl`; observations get
+  `extras.robots_disallowed`); crawl-delay still honoured. Contract v1.2 in `extract.build` (`title_raw`,
+  `event_name`, `event_type` + `event_type_raw`, `purchase_minimum` + `_parsed`, per-venue `title_performers`
+  pattern, performer `host` / `group` / `name_basis`); emit passes them in extras and uses `event_name` as title.
+  Commit `dbf3790`; collect run of all 18 collectors + LunAtico triggered (`d5ec5fb`).
+  Next: download the run's private artifacts (raw pages) to inspect Five Spot / Pocket / Bayeux HTML, fix collectors,
+  then the 20-venue sweep, LunAtico / Smalls JSON / Wix.

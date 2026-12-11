@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import math
 import re
 from collections import Counter, defaultdict
@@ -705,7 +706,61 @@ def fmt_money(x: float) -> str:
     return f"${x:.0f}" if abs(x - round(x)) < 0.005 else f"${x:.2f}"
 
 
+def _site_price_authoritative() -> set[str]:
+    """Collectors whose config sets `site_price_authoritative: true` (rule VS4)."""
+    import yaml
+    out = set()
+    for f in sorted((Path(__file__).resolve().parents[2] / "config/venuesites").glob("v_*.yaml")):
+        c = yaml.safe_load(f.read_text()) or {}
+        if c.get("site_price_authoritative"):
+            out.add(c["venue_id"])
+    return out
+
+
+SITE_PRICE_AUTH = None
+
+
 def choose_price(g, matched, ticket_host: str | None):
+    global SITE_PRICE_AUTH
+    if SITE_PRICE_AUTH is None:
+        SITE_PRICE_AUTH = _site_price_authoritative()
+    # VS4: for a venue whose site is authoritative on price (SmallsLIVE rooms), the venue page's silence means no
+    # price. The one exception is the price on the page the venue links to for buying that event's tickets.
+    auth_links = set()
+    for r in g.itertuples():
+        if r.source in VENUE_SITE and isinstance(r.extras, str):
+            try:
+                x = json.loads(r.extras)
+            except ValueError:
+                continue
+            if str(x.get("sub_source", "")).split(":", 1)[-1] in SITE_PRICE_AUTH:
+                if isinstance(r.ticket_url, str) and r.ticket_url:
+                    auth_links.add(canon_url(r.ticket_url))
+                else:
+                    auth_links.add("")
+    if auth_links:
+        site = [r for r in g.itertuples() if r.source in VENUE_SITE]
+        if not any(pd.notna(r.price_min) or pd.notna(r.price_max) or (pd.notna(r.free) and bool(r.free))
+                   or (isinstance(r.price_text, str) and r.price_text.strip()) for r in site):
+            keep = [m for m in matched if canon_url(m[0]) in auth_links and m[1] == "seller" and m[3] == "same"]
+            cands = []
+            for r in g.itertuples():     # a seller observation of that very ticket page (e.g. the TicketWeb source)
+                if r.source in SELLERS and auth_links & {canon_url(u) for u in (r.source_url, r.ticket_url)
+                                                          if isinstance(u, str) and u}:
+                    if pd.notna(r.price_min) or pd.notna(r.price_max):
+                        mn = r.price_min if pd.notna(r.price_min) else r.price_max
+                        mx = r.price_max if pd.notna(r.price_max) else mn
+                        cands.append((r.source, float(mn), float(mx), mx == 0, trust(r.source), r.obs_id, None, None))
+            for u, tr, node, verdict, rr in keep:
+                if node and node.get("price_min") is not None:
+                    mn, mx = float(node["price_min"]), float(node.get("price_max") or node["price_min"])
+                    cands.append(("fetch:" + LI.host_of(u), mn, mx, mx == 0, 1.2, "fetch:" + u[:120], None, None))
+            if not cands:
+                return None
+            out = _price_rule(cands, ticket_host)
+            if out:
+                out["reason"] = ("VS4: venue site shows no price; price from its ticket link. " + out["reason"])[:200]
+            return out
     cands = []   # (source, min, max, free, weight, obs, adv, door)
     for r in g.itertuples():
         pt = parse_price_text(r.price_text)

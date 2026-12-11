@@ -201,6 +201,28 @@ def merge_discovery(R: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([keep, D[[c for c in COLS if c in D.columns]]], ignore_index=True)
 
 
+def merge_second_sources(R: pd.DataFrame) -> pd.DataFrame:
+    """Second sources of custom-collected (tier 4) venues: the same events in another format or on another site.
+    Agreement between the two collectors is their ongoing accuracy check (round 2 decision, 2026-12-10)."""
+    fn = DATA / "second_sources.csv"
+    if not fn.exists():
+        return R
+    S = pd.read_csv(fn, dtype=str).fillna("")
+    if "second_source" not in R.columns:
+        R["second_source"] = None
+    for s in S.itertuples(index=False):
+        m = (R.venue_id == s.venue_id) & (R.url == s.url)
+        ev = f"second source ({s.format}); {s.collector_status}; {s.note}"
+        if m.any():
+            R.loc[m, "second_source"] = s.collector_status
+            R.loc[m, "evidence"] = R.loc[m, "evidence"].fillna("") + "; " + ev
+        else:
+            R = pd.concat([R, pd.DataFrame([{**_row(s.venue_id, s.venue_name, "shown", s.url, s.url_role, 0.9, ev,
+                                                    "second_source", platform=s.platform or None, status="unchecked"),
+                                             "second_source": s.collector_status}])], ignore_index=True)
+    return R
+
+
 def build() -> pd.DataFrame:
     M = venue_names()
     R = pd.DataFrame(seed_rows(M), columns=COLS)
@@ -214,6 +236,7 @@ def build() -> pd.DataFrame:
     names = dict(zip(M.venue_id, zip(M.venue_name, M.name_flag)))
     R["venue_name"] = [names.get(v, (n, f))[0] for v, n, f in zip(R.venue_id, R.venue_name, R.name_flag)]
     R["name_flag"] = [names.get(v, (n, f))[1] for v, n, f in zip(R.venue_id, R.venue_name, R.name_flag)]
+    R = merge_second_sources(R)
     R = apply_curated(R)
     R = R.sort_values(["venue_id", "url_role", "confidence"], ascending=[True, True, False]).reset_index(drop=True)
     R.to_parquet(DATA / "registry.parquet", index=False)
