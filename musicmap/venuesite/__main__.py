@@ -24,6 +24,13 @@ def _ids(args: list[str]) -> list[str]:
             P = pd.read_parquet(DATA / "priority.parquet")
             P = P[P.venue_key.str.startswith("v_") & (P.priority > 0)]
             out += P.venue_key.head(int(a[4:])).tolist()
+        elif a.startswith("ranks:"):            # ranks:41-400 (by priority order) for discovery beyond the top
+            lo, hi = (int(x) for x in a[6:].split("-"))
+            P = pd.read_parquet(DATA / "priority.parquet")
+            P = P[P.venue_key.str.startswith("v_") & (P.priority > 0)]
+            out += P.venue_key.iloc[lo - 1:hi].tolist()
+        elif a.startswith("keys:"):              # keys:v_a,v_b (explicit list inside one job)
+            out += [k for k in a[5:].split(";") if k]
         elif a == "all":
             out += sorted(p.stem for p in CONFIG.glob("v_*.yaml"))
         else:

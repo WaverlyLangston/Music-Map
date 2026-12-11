@@ -45,6 +45,9 @@ HTML_FP = [
     ("google_calendar", r"calendar\.google\.com/calendar/(?:embed|ical)"),
     ("squarespace_events", r"eventlist-event|sqs-block-calendar|eventitem-title"),
     ("squarespace", r"static1\.squarespace\.com|Squarespace"),
+    ("inffuse_calendar", r"plugin\.eventscalendar\.co|inffuse"),
+    ("viewcy_widget", r"viewcy(?:embed)?\.com"),
+    ("turntable", r"turntabletickets\.com|turntable"),
     ("wix_events", r"wix-events|events-widget|wixstatic.*events"),
     ("wix", r"static\.wixstatic\.com|wix\.com"),
     ("wordpress", r"wp-content|wp-json"),
@@ -79,3 +82,29 @@ def platform_of_url(url: str | None) -> str | None:
 
 def platforms_in_html(html: str) -> list[str]:
     return [p for p, rx in HTML_FP if re.search(rx, html or "", re.I)]
+
+
+# Group A = a collector exists (adapters.py built-ins or plat/<name>.py). Platform names here are the URL platforms
+# and HTML fingerprints above. Group B = known platform without a collector. Group C = custom site (no platform).
+GROUP_A = {"tribe_events": "tribe", "wp_tw_ticketing": "tw_wp", "ticketweb_widget": "tw_list", "ticketweb": "tw_list",
+           "squarespace_events": "squarespace_events", "viewcy_widget": "viewcy", "viewcy": "viewcy",
+           "venuepilot_widget": "venuepilot", "venuepilot": "venuepilot", "eventbrite_widget": "eventbrite_org",
+           "eventbrite": "eventbrite_org", "turntable": "turntable", "google_calendar": "ical", "ical": "ical",
+           "inffuse_calendar": "inffuse", "jsonld_event": "jsonld"}
+GROUP_B = {"dice_widget", "dice", "seetickets_widget", "seetickets", "etix_widget", "etix", "prekindle_widget",
+           "prekindle", "tixr_widget", "tixr", "opendate_widget", "opendate", "wp_rockhouse", "eventon", "wix_events",
+           "showclix", "ticketleap", "humanitix", "posh", "partiful", "shotgun", "squadup", "ovationtix", "universe",
+           "axs", "ticketmaster", "livenation", "holdmyticket", "simpletix", "withfriends", "fever", "tix",
+           "brownpapertickets", "ticketspice", "freshtix", "stubwire", "yapsody", "showpass", "mixily", "audienceview",
+           "eventim"}
+
+
+def group_of(platforms: list[str]) -> tuple[str, str | None]:
+    """-> ('A', collector) / ('B', platform) / ('C', None). A wins when any listed platform has a collector."""
+    for p in platforms:
+        if p in GROUP_A:
+            return "A", GROUP_A[p]
+    for p in platforms:
+        if p in GROUP_B:
+            return "B", p
+    return "C", None

@@ -67,7 +67,43 @@ def page_digest(f: Fetcher, url: str) -> tuple[dict, str]:
     s["skeleton"] = skeleton(body, EVENT_HREF, n=2)
     dates = [x.get("startDate") for x in s.get("jsonld_sample") or []]
     s["jsonld_dates"] = dates
+    s["robots_disallowed"] = bool(p.robots_disallowed)
+    s["own_dec_events"] = own_window_events(body, p.url, s.get("jsonld_sample") or [])
     return s, body
+
+
+MONTHS_RX = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|" \
+            r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+
+
+def own_window_events(body: str, page_url: str, jsonld: list[dict]) -> int:
+    """How many window (December) events this page of the venue's own site shows: JSON-LD events dated in the window,
+    or event links whose card text carries a window date (distinct link × date). A floor, not a census: calendars
+    that load by script show none here."""
+    from .settings import WINDOW_END, WINDOW_START
+    mon = WINDOW_START.strftime("%b").lower()
+    n_ld = sum(1 for x in jsonld if str(x.get("startDate") or "")[:7] == WINDOW_START.strftime("%Y-%m"))
+    soup = BeautifulSoup(body, "lxml")
+    date_rx = re.compile(rf"\b{mon}[a-z]*\.?\s+(\d{{1,2}})\b|\b{WINDOW_START.month}/(\d{{1,2}})\b|"
+                         rf"{WINDOW_START.strftime('%Y-%m')}-(\d\d)", re.I)
+    seen = set()
+    for a in soup.find_all("a", href=True):
+        if not re.search(EVENT_HREF, a["href"]):
+            continue
+        box, txt = a, ""
+        for _ in range(4):
+            box = box.parent or box
+            txt = box.get_text(" ", strip=True)
+            if len(txt) > 30:
+                break
+        if len(txt) > 600:
+            txt = a.get_text(" ", strip=True)
+        m = date_rx.search(txt)
+        if m:
+            d = int(next(g for g in m.groups() if g))
+            if WINDOW_START.day <= d <= WINDOW_END.day:
+                seen.add((urljoin(page_url, a["href"]).split("?")[0], d))
+    return max(n_ld, len(seen))
 
 
 def calendar_candidates(home_url: str, body: str) -> list[tuple[str, str]]:
@@ -99,8 +135,9 @@ def discover(venue_ids: list[str], names: dict[str, str]) -> pd.DataFrame:
     hp = CONFIG / "hints.yaml"
     if hp.exists():
         hints = yaml.safe_load(hp.read_text()) or {}
-    f = Fetcher("venuesite_discover", persist=False, obey_robots=True)
-    rows, now = [], datetime.now(timezone.utc).isoformat(timespec="seconds")
+    # robots.txt read but not enforced (rule VS5): pages it disallows are fetched and flagged in the digest
+    f = Fetcher("venuesite_discover", persist=False, obey_robots=False)
+    rows, summary, now = [], [], datetime.now(timezone.utc).isoformat(timespec="seconds")
     (DATA / "probes").mkdir(parents=True, exist_ok=True)
     for vid in venue_ids:
         urls = list(dict.fromkeys(list(hints.get(vid, []) or []) + _registry_urls(vid, R)))
@@ -124,23 +161,47 @@ def discover(venue_ids: list[str], names: dict[str, str]) -> pd.DataFrame:
                     "venue_calendar" if (s.get("jsonld_events") or 0) > 0 or CAL_RX.search(urlsplit(u).path)
                     else "venue_website")
             plats = s.get("platforms") or []
+            if s.get("ticket_links"):
+                plats = plats + sorted({PF.platform_of_url(t) for t in s["ticket_links"]} - {None})
+            if PF.platform_of_url(s.get("final_url") or u):
+                plats = [PF.platform_of_url(s.get("final_url") or u)] + plats
             rows.append(dict(venue_id=vid, venue_name=names.get(vid), name_flag="shown", url=s.get("final_url") or u,
                              url_role=role, platform=(PF.platform_of_url(u) or (plats[0] if plats else None)),
                              confidence=0.9 if why.startswith("linked") else 0.7,
                              evidence=f"{why}; HTTP {s.get('status')}; jsonld events {s.get('jsonld_events')}; "
                                       f"platforms {','.join(plats[:4]) or '-'}",
-                             first_seen=now[:10], last_checked=now[:10], status=st))
+                             first_seen=now[:10], last_checked=now[:10], status=st,
+                             own_dec_events=s.get("own_dec_events"), robots_disallowed=s.get("robots_disallowed"),
+                             page_platforms=",".join(dict.fromkeys(plats))))
             if body and why == "registry/hint":
                 for cu, cwhy in calendar_candidates(s.get("final_url") or u, body):
                     queue.append((cu, cwhy))
                 for fr in s.get("iframes") or []:
                     if PF.platform_of_url(fr) or "calendar.google" in fr:
                         queue.append((fr, "embedded on venue site (iframe)"))
+        allp = [p for pg in dig["pages"] for p in (pg.get("platforms") or [])] + \
+            [PF.platform_of_url(t) for pg in dig["pages"] for t in (pg.get("ticket_links") or [])] + \
+            [PF.platform_of_url(pg.get("final_url") or pg.get("url")) for pg in dig["pages"]]
+        allp = [p for p in dict.fromkeys(allp) if p]
+        grp, coll = PF.group_of(allp)
+        blocked = all((pg.get("status") or 0) in (0, 403, 429, -1) or pg.get("blocked") for pg in dig["pages"]) \
+            if dig["pages"] else True
+        dig.update(group=grp, collector=coll, platforms=allp, blocked=blocked,
+                   own_dec_events=max([pg.get("own_dec_events") or 0 for pg in dig["pages"]] or [0]))
         (DATA / "probes" / f"{vid}.json").write_text(json.dumps(dig, indent=1, default=str)[:120000])
+        summary.append({"venue_id": vid, "venue_name": names.get(vid), "group": grp, "collector": coll,
+                        "platforms": ",".join(allp[:8]), "blocked": blocked, "own_dec_events": dig["own_dec_events"],
+                        "probed_at": now})
         print(vid, names.get(vid), [(p.get("url"), p.get("status"), p.get("jsonld_events"), p.get("platforms"))
                                     for p in dig["pages"]], flush=True)
     D = pd.DataFrame(rows)
     (DATA / "discovery").mkdir(parents=True, exist_ok=True)
     D.to_parquet(DATA / "discovery" / f"{now[:19].replace(':', '')}.parquet", index=False)
+    S = pd.DataFrame(summary)
+    fn = DATA / "discovery_summary.csv"
+    if fn.exists():
+        old = pd.read_csv(fn, dtype=str)
+        S = pd.concat([old[~old.venue_id.isin(S.venue_id)], S.astype(str)], ignore_index=True)
+    S.to_csv(fn, index=False)
     print("fetch stats", f.stats)
     return D
