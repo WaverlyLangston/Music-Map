@@ -194,3 +194,8 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
     of act links / flyer images per venue (`link_census` in run json).
   - Run 1 after fixes triggered (`723d6bb`). Next: run 2, stability, one checker agent for the changed collectors,
     then integrate (emit → dedupe → display → linking → performers), Check-in A.
+- **2026-12-11 ~06:00 ET (session 2).** Found: after run 1 (48726835219) the fixes `c544aaf` (act links from
+  event bodies) and `dbca1ca` (SmallsLIVE JSON night rule, Five Spot footer OCR); runs 2–3 (48728476035,
+  48730074635) after them; discovery v2 (`71c1360`) run over the 13 calibration venues + ranks 41–400
+  (48731848696). Now: stability on runs 2–3, one checker agent for the changed collectors, integrate, Check-in A;
+  then Phase 2 scoring from the discovery output.

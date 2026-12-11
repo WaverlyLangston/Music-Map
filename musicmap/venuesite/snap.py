@@ -1,0 +1,59 @@
+"""Page-structure snapshots for writing or fixing a parser, fetched in Actions (no page text kept beyond 40-char samples).
+
+  snap <name>|<url>|<text regex>[|<text regex>...]
+Writes data/venuesites/snaps/<name>.json: status, robots flag, and for each regex the tag/class skeleton of the
+smallest ancestor (climbing up to 4 levels) around each of the first 3 matching text nodes, plus every external link
+(host + path) on the page. Structure only — descriptions and bios stay out of the public repo.
+"""
+from __future__ import annotations
+
+import json
+import re
+from urllib.parse import urljoin, urlsplit
+
+from bs4 import BeautifulSoup, NavigableString
+
+from ..events.probe import _skel
+from ..fetch import Fetcher
+from .settings import DATA
+
+
+def snap(spec: str) -> dict:
+    name, url, *rxs = spec.split("|")
+    f = Fetcher("venuesite_snap", persist=False, obey_robots=False)
+    p = f.get(url)
+    out = {"url": url, "status": p.status, "final_url": p.url, "robots_disallowed": bool(getattr(p, "robots_disallowed", False))}
+    body = p.body or ""
+    soup = BeautifulSoup(body, "lxml")
+    for t in soup(["script", "style", "noscript"]):
+        t.decompose()
+    found = {}
+    for rx in rxs:
+        r = re.compile(rx, re.I)
+        hits = []
+        for s in soup.find_all(string=r):
+            if not isinstance(s, NavigableString):
+                continue
+            el = s.parent
+            for _ in range(4):
+                if el.parent is None or len(el.get_text(" ", strip=True)) > 400:
+                    break
+                el = el.parent
+            hits.append(_skel(el, budget=[0]))
+            if len(hits) >= 3:
+                break
+        found[rx] = hits
+    out["matches"] = found
+    host = urlsplit(p.url or url).netloc
+    ext = []
+    for a in soup.find_all("a", href=True):
+        h = urljoin(p.url or url, a["href"])
+        u = urlsplit(h)
+        if u.scheme.startswith("http") and u.netloc and u.netloc != host:
+            ext.append(u.netloc + u.path[:80])
+    out["external_links"] = list(dict.fromkeys(ext))[:80]
+    out["iframes"] = [i.get("src") or i.get("data-src") for i in soup.find_all("iframe")][:15]
+    d = DATA / "snaps"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{name}.json").write_text(json.dumps(out, indent=1, default=str))
+    return out

@@ -6,6 +6,7 @@
   collect <ids|top:n|all>       run the collectors in config/venuesites/<venue_id>.yaml (Actions)
   reparse <ids|all>             rerun parsers on cached raw pages (no fetching)
   emit                          write accepted venues' observations as event observations (source venue_site)
+  snap name|url|rx|rx           page-structure snapshot to data/venuesites/snaps/ (Actions)
   status                        rebuild data/venuesites/venue_status.parquet
 """
 from __future__ import annotations
@@ -66,6 +67,10 @@ def main(argv: list[str]) -> None:
         elif cmd == "emit":
             from .emit import emit
             emit()
+        elif cmd == "snap":                     # snap name|url|regex|regex  (no spaces inside a spec)
+            from .snap import snap
+            for a in args:
+                snap(a)
         elif cmd == "status":
             from .collect import status_table
             status_table()
