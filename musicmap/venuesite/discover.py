@@ -188,7 +188,14 @@ def discover(venue_ids: list[str], names: dict[str, str]) -> pd.DataFrame:
             if dig["pages"] else True
         dig.update(group=grp, collector=coll, platforms=allp, blocked=blocked,
                    own_dec_events=max([pg.get("own_dec_events") or 0 for pg in dig["pages"]] or [0]))
-        (DATA / "probes" / f"{vid}.json").write_text(json.dumps(dig, indent=1, default=str)[:120000])
+        head = {k: dig[k] for k in ("venue_id", "venue_name", "probed_at", "group", "collector", "platforms", "blocked",
+                                    "own_dec_events") if k in dig}
+        dig = {**head, **{k: v for k, v in dig.items() if k not in head}}   # summary first: survives truncation
+        txt = json.dumps(dig, indent=1, default=str)
+        if len(txt) > 120000:                 # drop page skeletons before truncating
+            dig["pages"] = [{k: v for k, v in pg.items() if k != "skeleton"} for pg in dig["pages"]]
+            txt = json.dumps(dig, indent=1, default=str)
+        (DATA / "probes" / f"{vid}.json").write_text(txt[:120000])
         summary.append({"venue_id": vid, "venue_name": names.get(vid), "group": grp, "collector": coll,
                         "platforms": ",".join(allp[:8]), "blocked": blocked, "own_dec_events": dig["own_dec_events"],
                         "probed_at": now})
@@ -196,8 +203,10 @@ def discover(venue_ids: list[str], names: dict[str, str]) -> pd.DataFrame:
                                     for p in dig["pages"]], flush=True)
     D = pd.DataFrame(rows)
     (DATA / "discovery").mkdir(parents=True, exist_ok=True)
-    D.to_parquet(DATA / "discovery" / f"{now[:19].replace(':', '')}.parquet", index=False)
+    tag = f"{now[:19].replace(':', '')}_{venue_ids[0] if venue_ids else 'none'}"   # parallel jobs: one file each
+    D.to_parquet(DATA / "discovery" / f"{tag}.parquet", index=False)
     S = pd.DataFrame(summary)
+    S.to_csv(DATA / "discovery" / f"summary_{tag}.csv", index=False)
     fn = DATA / "discovery_summary.csv"
     if fn.exists():
         old = pd.read_csv(fn, dtype=str)
