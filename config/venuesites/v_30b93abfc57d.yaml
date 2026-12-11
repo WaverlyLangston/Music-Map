@@ -3,16 +3,20 @@
 # Eventbrite organizer (31282224397, empty in December). Read from the Google Calendar's public iCal feed.
 venue_id: v_30b93abfc57d
 name: Sour Mouse
-config_version: 2
+config_version: 3
 status: built
 min_interval: 2
 sources:
-  - adapter: ical
+  - adapter: inffuse
     tier: 2
     url_role: venue_calendar
-    urls: ["https://calendar.google.com/calendar/ical/4f9ai9hf6b57datt4i9hma5e3s%40group.calendar.google.com/public/basic.ics"]
+    user: user_cSQw40zkNOHY8FsjTOyaR
+    project: proj_M9awxUFY6uvHHJg5dRFaP
+    feeds:
+      - {type: google, calendar: "4f9ai9hf6b57datt4i9hma5e3s@group.calendar.google.com"}
+      - {type: eventbrite, calendar: "31282224397"}
+    price_from_description: true
     # the calendar also lists speed dating, foosball, comedy, meetups: keep the music nights only (the venue's own
     # labels 'LIVE MUSIC:' / 'Live:' and jazz / jam / band words)
-    price_from_description: true
     include_title: '\b(?:live(?:\s+music)?\s*:|live music|jazz|jam|band|blues|concert|open mic|dj)\b'
-note: "v2 (round 2): Google Calendar iCal (recurring nights expanded from RRULE). Titles carry the lineup ('LIVE MUSIC: A, B, C'); performers not split (no checker-verified pattern yet). Price is in the description ('$10 advance; $15 day of show', 'No Cover')."
+note: "v3 (round 2): the Inffuse widget's own feeds via its broker (the Google Calendar's public iCal returns 404). Recurring nights come expanded. Titles carry the lineup ('LIVE MUSIC: A, B, C'); performers not split (no checker-verified pattern yet). Price from the title / description ('$10 advance; $15 day of show', 'No Cover')."

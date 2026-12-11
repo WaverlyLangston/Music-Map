@@ -25,6 +25,9 @@ HEAD_RX = re.compile(r"^\s*(?:(?P<mon>JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NO
                      r"EVERY\s+(?P<every>MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)S?\b)", re.I)
 
 
+SPECIAL_RX = re.compile(r"^\s*(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)S?\s+SPECIAL\b", re.I)
+
+
 def _year_for(mo: int, d: int, today: date) -> date:
     cands = [date(y, mo, d) for y in (today.year - 1, today.year, today.year + 1)]
     return min(cands, key=lambda c: abs((c - today).days))
@@ -79,7 +82,7 @@ def _block_lines(b) -> list[str]:
 def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[dict]:
     soup = BeautifulSoup(html, "lxml")
     today = datetime.fromisoformat(fetched_at).astimezone(NY).date() if fetched_at else date.today()
-    shows, cur = [], None
+    shows, cur, pending = [], None, {}
     for b in (soup.select_one("main") or soup).select(".sqs-block-html, .sqs-block-button"):
         if "sqs-block-button" in (b.get("class") or []):
             if cur is None:
@@ -96,8 +99,21 @@ def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[
             continue
         head = " ".join(lines[:2])
         m = HEAD_RX.match(head)
+        sp = SPECIAL_RX.match(" ".join(lines))
+        if not m and sp:     # 'Monday Special: No Music Charge!' just above or below the Monday show: belongs to it
+            wd = sp.group(1).lower()[:3]
+            if cur is not None and cur.get("wd") == wd:
+                cur["lines"] += lines
+            else:
+                pending[wd] = " ".join(lines)
+            continue
         if m:
             cur = {"head": head, "m": m, "lines": lines, "buttons": [], "line_links": ll}
+            wd = (m.group("every") or "").lower()[:3] or (re.search(r"\((MON|TUE|WED|THU|FRI|SAT|SUN)", head, re.I)
+                                                          or [None, ""])[1].lower()
+            cur["wd"] = wd
+            if wd and wd in pending:
+                cur["lines"] = [cur["lines"][0], pending.pop(wd)] + cur["lines"][1:]
             shows.append(cur)
         elif cur is not None:
             cur["lines"] += lines
@@ -251,8 +267,15 @@ def ocr(img: bytes) -> str | None:
     import subprocess
     if not img or not shutil.which("tesseract"):
         return None
-    r = subprocess.run(["tesseract", "stdin", "stdout", "--psm", "11"], input=img, capture_output=True, timeout=120)
-    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+    out = []
+    for psm in ("6", "4", "11"):      # block, column and sparse layouts; the cover footer reads best as a block
+        r = subprocess.run(["tesseract", "stdin", "stdout", "--psm", psm], input=img, capture_output=True, timeout=120)
+        if r.returncode == 0:
+            t = r.stdout.decode("utf-8", "replace")
+            out.append(t)
+            if cover_from_text(t)["by_day"]:
+                break
+    return "\n".join(out) or None
 
 
 def apply_posters(items: list[dict], cover: list[dict], expected: dict | None) -> list[dict]:
@@ -292,10 +315,11 @@ def collect(ctx, cfg: dict) -> list[dict]:
             if ps["last"] < WINDOW_START or ps["first"] > WINDOW_END:
                 continue
             txt = ocr(ctx.get_bytes(ps["url"] + "?format=1500w"))
-            if txt:
-                c = cover_from_text(txt)
-                if c["by_day"]:
-                    cover.append({**ps, **c})
+            c = cover_from_text(txt) if txt else {"by_day": {}, "raw": []}
+            ctx.stats.setdefault("notes", []).append(
+                f"poster {ps['first']}..{ps['last']}: ocr={'none' if txt is None else len(txt)} cover={c['raw']}")
+            if c["by_day"]:
+                cover.append({**ps, **c})
         ctx.stats.setdefault("notes", []).append(f"posters read by OCR: {len(cover)}")
         items = apply_posters(items, cover, cfg.get("expected_cover"))
     return items

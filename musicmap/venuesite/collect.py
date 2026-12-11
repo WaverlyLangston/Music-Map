@@ -177,6 +177,7 @@ def run_one(vid: str, offline: bool = False) -> dict:
     n_dis = sum(1 for o in all_obs if o["in_window"] and o.get("extras") and '"robots_disallowed": true' in o["extras"])
     rec = {"run_id": RUN_ID, "venue_id": vid, "offline": offline, "finished_at": datetime.now(timezone.utc).isoformat(),
            "robots_disallowed_requests": ctx.stats.get("robots_disallowed", 0), "link_census": census,
+           "notes": ctx.stats.get("notes"),
            "robots_disallowed_obs_in_window": n_dis, "robots_disallowed_urls": ctx.disallowed[:50],
            "observations": len(df), "in_window": int(len(inw)), "per_source": per_source, "fill": fill,
            "fingerprint": fp, **{k: st[k] for k in ("requests", "bytes", "seconds", "cache_hits", "robots_blocked",

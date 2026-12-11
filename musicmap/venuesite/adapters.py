@@ -45,6 +45,9 @@ class Ctx:
     def get(self, url: str, params: dict | None = None, max_age_h: float | None = 6, headers: dict | None = None):
         t0 = time.time()
         p = self.f.get(url, params=params, max_age_h=max_age_h, headers=headers)
+        if p.status == -1 and not self.f.offline:      # one retry after a network error (timeouts, resets)
+            time.sleep(5)
+            p = self.f.get(url, params=params, max_age_h=max_age_h, headers=headers)
         self.stats["seconds"] += time.time() - t0
         if p.from_cache:
             self.stats["cache_hits"] += 1
