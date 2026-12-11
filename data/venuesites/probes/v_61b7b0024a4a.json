@@ -1,7 +1,17 @@
 {
  "venue_id": "v_61b7b0024a4a",
  "venue_name": "Alphaville",
- "probed_at": "2026-12-11T06:54:04+00:00",
+ "probed_at": "2026-12-11T11:00:04+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "dice_widget",
+  "nextjs",
+  "jsonld_event",
+  "dice"
+ ],
+ "blocked": false,
+ "own_dec_events": 30,
  "pages": [
   {
    "url": "https://www.alphavillebk.com/",
@@ -30,7 +40,7 @@
    },
    "text_len": 136,
    "dec_dates_in_text": 0,
-   "seconds": 0.29,
+   "seconds": 0.15,
    "robots_blocked": false,
    "platforms": [
     "dice_widget"
@@ -49,7 +59,7 @@
    "final_url": "https://dice.fm/venue/alphaville-a6kq",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 434248,
+   "bytes": 434250,
    "blocked": null,
    "title": "ALPHAVILLE tickets and events - New York, United States of America",
    "jsonld_types": {
@@ -125,7 +135,7 @@
         "phone": null,
         "email": "INFO@ALPHAVILLEBK.COM"
        },
-       "followers_count": 9268,
+       "followers_count": 9293,
        "branch_url": null,
        "slug": "alphaville-a6kq",
        "cover_image": {
@@ -134,7 +144,7 @@
        "impression_id": null,
        "following_info": {
         "description": null,
-        "followers_count": 9268
+        "followers_count": 9293
        },
        "first_event_image": null,
        "image_gallery": [
@@ -505,7 +515,7 @@
    },
    "text_len": 3028,
    "dec_dates_in_text": 30,
-   "seconds": 1.65,
+   "seconds": 0.94,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -573,7 +583,7 @@
           },
           {
            "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
-            "'$18.56'"
+            "'$24.05'"
            ]
           }
          ]
@@ -613,7 +623,7 @@
         },
         {
          "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
-          "'$18.56'"
+          "'$24.05'"
          ]
         }
        ]
@@ -1058,7 +1068,7 @@
    },
    "text_len": 1674,
    "dec_dates_in_text": 2,
-   "seconds": 2.18,
+   "seconds": 1.22,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -1590,9 +1600,9 @@
    "final_url": "https://dice.fm/browse?lng=en-US",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 432086,
+   "bytes": 434544,
    "blocked": null,
-   "title": "Popular Events in Austin | DICE",
+   "title": "Popular Events in Auburn | DICE",
    "jsonld_types": {
     "Organization": 1,
     "WebSite": 2
@@ -1618,16 +1628,16 @@
     "shape": {
      "currency": "USD",
      "city": {
-      "code": "Austin",
-      "id": "5e3c24db136e51081e406ed3",
-      "name": "Austin",
+      "code": "auburn",
+      "id": "6b19b4b3f6bfbb000100b301",
+      "name": "Auburn",
       "location": {
-       "lat": 30.259658,
-       "lng": -97.741736,
-       "place": "America/Chicago"
+       "lat": 47.3075369,
+       "lng": -122.2301808,
+       "place": "America/New_York"
       },
       "country_code": "US",
-      "perm_name": "Austin",
+      "perm_name": "auburn",
       "state_code": null,
       "country_id": "US",
       "country_name": "United States of America",
@@ -1646,28 +1656,28 @@
      "events": [
       30,
       {
-       "id": "6b0ecc00e79a21000116d9b4",
-       "name": "Party Pupils Presents: Yacht House @ Radio East",
+       "id": "6b122746d47b990001e9e096",
+       "name": "OF THE TREES at Exit 206",
        "status": "on-sale",
        "images": {
-        "square": "https://dice-media.imgix.net/attachments/2026-12-01/d2e530aa"
+        "square": "https://dice-media.imgix.net/attachments/2026-12-04/9067f7a4"
        },
        "dates": {
-        "timezone": "America/Chicago",
-        "announcement_date": "2026-12-03T09:00:00-06:00",
-        "sale_end_date": "2027-03-27T19:30:00-05:00",
-        "sale_start_date": "2026-12-03T09:00:00-06:00",
-        "event_start_date": "2027-03-27T15:00:00-05:00",
-        "event_end_date": "2027-03-27T19:30:00-05:00",
+        "timezone": "America/Los_Angeles",
+        "announcement_date": "2026-12-04T12:00:00-08:00",
+        "sale_end_date": "2027-01-03T01:00:00-08:00",
+        "sale_start_date": "2026-12-04T12:00:00-08:00",
+        "event_start_date": "2027-01-02T21:00:00-08:00",
+        "event_end_date": "2027-01-03T02:00:00-08:00",
         "pre_sale_start_date": null,
         "is_multi_days_event": false
        },
        "venues": [
         1,
         {
-         "id": "20859",
-         "name": "Radio/East",
-         "address": "3504 Montopolis Drive, Austin, Texas 78744, United States",
+         "id": "19093",
+         "name": "The Shop",
+         "address": "2233 6th Avenue South, Seattle, Washington 98134, United Sta",
          "city": {
           "id": "str",
           "name": "str",
@@ -1682,21 +1692,21 @@
        "price": {
         "currency": "USD",
         "amount": null,
-        "amount_from": 4593
+        "amount_from": 7666
        },
-       "impression_id": "adbf038efba71dc6:0",
+       "impression_id": "642a00b34f76850c:0",
        "reasoning": null,
        "acquisition_type": "purchase",
        "event_tag": null
       }
      ],
      "primaryFilters": [
-      3,
+      4,
       {
        "id": "music:gig",
        "name": "Gigs",
-       "activateLink": "/browse/austin-5e3c24db136e51081e406ed3/music/gig",
-       "clearLink": "/browse/austin-5e3c24db136e51081e406ed3",
+       "activateLink": "/browse/auburn-6b19b4b3f6bfbb000100b301/music/gig",
+       "clearLink": "/browse/auburn-6b19b4b3f6bfbb000100b301",
        "active": false
       }
      ],
@@ -2007,28 +2017,28 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 71,
+    "total": 72,
     "eventish": 30,
     "eventish_sample": [
-     "https://dice.fm/event/6a51b25a83b3e30001649f3f?lng=en-US",
-     "https://dice.fm/event/6aa81b02eae9640001de053d?lng=en-US",
-     "https://dice.fm/event/6aaaef2c8933a7000169c1a1?lng=en-US",
-     "https://dice.fm/event/6acd2884c5cf5e00012373f8?lng=en-US",
-     "https://dice.fm/event/6aed3a937e987b0001dda517?lng=en-US",
-     "https://dice.fm/event/6aee783f80664100010e4271?lng=en-US",
-     "https://dice.fm/event/6af22f894fc51200012794b2?lng=en-US",
-     "https://dice.fm/event/6af2330bb93e4f0001d59236?lng=en-US",
-     "https://dice.fm/event/6af2377c7b906b00014c59f0?lng=en-US",
-     "https://dice.fm/event/6af79d7563a151000100bbc6?lng=en-US",
-     "https://dice.fm/event/6af7c69f5e983f0001ff466a?lng=en-US",
-     "https://dice.fm/event/6afe07e13a8e8c0001f1a0ae?lng=en-US"
+     "https://dice.fm/event/6a57da973d4f6700018f0017?lng=en-US",
+     "https://dice.fm/event/6a737da22ae0be0001887499?lng=en-US",
+     "https://dice.fm/event/6ab6f1b48235fd0001e8d000?lng=en-US",
+     "https://dice.fm/event/6ac4468f7577c30001484ba9?lng=en-US",
+     "https://dice.fm/event/6ac6f39bb6d02f00017d0913?lng=en-US",
+     "https://dice.fm/event/6acea2c9cb03a70001137c0a?lng=en-US",
+     "https://dice.fm/event/6acfd544e5ae0c00017b1a39?lng=en-US",
+     "https://dice.fm/event/6ad2809a849ebe00015684a1?lng=en-US",
+     "https://dice.fm/event/6ad6d7fcceb44f0001cb3465?lng=en-US",
+     "https://dice.fm/event/6ae53bba4c622000014edd3f?lng=en-US",
+     "https://dice.fm/event/6ae8336d1f1de20001da4464?lng=en-US",
+     "https://dice.fm/event/6ae97bce8184de0001e69994?lng=en-US"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 2786,
-   "dec_dates_in_text": 11,
-   "seconds": 1.71,
+   "text_len": 3033,
+   "dec_dates_in_text": 13,
+   "seconds": 1.97,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -2040,22 +2050,22 @@
     "https://dice.fm/about?lng=en-US",
     "https://dice.fm/artists?lng=en-US",
     "https://dice.fm/blog?lng=en-US",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3/music/dj?lng=en-US",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3/music/gig?lng=en-US",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3/music/party?lng=en-US",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=ca",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=de",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=en-US",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=es",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=fr",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=it",
-    "https://dice.fm/browse/austin-5e3c24db136e51081e406ed3?lng=pt"
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/culture/workshop?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/dj?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/gig?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/party?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=ca",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=de",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=es",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=fr",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=it"
    ],
    "api_hints": [],
    "skeleton": [
     {
-     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0ecc00e79a21000116d9b4?lng=en-US]": [
+     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b122746d47b990001e9e096?lng=en-US]": [
       {
        "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
         "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
@@ -2065,22 +2075,22 @@
        "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
         {
          "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-          "'Party Pupils Presents: Yacht House @ Rad'"
+          "'OF THE TREES at Exit 206'"
          ]
         },
         {
          "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-          "'Sat, Mar 27, 2027'"
+          "'Sat, Jan 2, 2027'"
          ]
         },
         {
          "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-          "'Radio/East'"
+          "'The Shop'"
          ]
         },
         {
          "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-          "'From $45.93'"
+          "'From $76.66'"
          ]
         }
        ]
@@ -2088,609 +2098,32 @@
      ]
     },
     {
-     "div[class=styles__Grid-sc-8bbf38d2-0 cgkREY]": [
+     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6afbcd341d61400001f1fadb?lng=en-US]": [
       {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0ecc00e79a21000116d9b4?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Party Pupils Presents: Yacht House @ Rad'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sat, Mar 27, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Radio/East'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'From $45.93'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
+       "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+        "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
        ]
       },
       {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+       "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
         {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6aaaef2c8933a7000169c1a1?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Greg99'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sat, Dec 12'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'The Baths'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'From $23.94'"
-             ]
-            }
-           ]
-          }
+         "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+          "'PISS'"
          ]
         },
         {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af2377c7b906b00014c59f0?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Free Week 2027 | RSVP & Prize Giveaway'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Jan 7 - Jan 9, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Red River Cultural District'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'From free'"
-             ]
-            }
-           ]
-          }
+         "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+          "'Wed, Apr 7, 2027'"
          ]
         },
         {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b00be2fbafb90000110be60?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'BARB, Rococo Disco, Sriyam'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Dec 11'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Hotel Vegas'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$16.07'"
-             ]
-            }
-           ]
-          }
+         "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+          "'206 Zulu Ballroom at Washington Hall'"
          ]
         },
         {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af7c69f5e983f0001ff466a?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'OSEES Night 2'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Oct 15, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Hotel Vegas'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$45.50'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0e5b5fa50039000109f08b?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Madchester New Years Eve at Hotel Vegas'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Thu, Dec 31, 2026'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Hotel Vegas'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$46.82'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b072c666497b500019ddd2e?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Marsolo'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Thu, Dec 31, 2026'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'The Baths'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'From $31.50'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b00a22ee94b77000108d9f3?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Jeffrey Lewis & The Voltage'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Feb 12, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Hotel Vegas'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$24.08'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b133c834af55c00010d8367?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'FORAGER w/ Micah Edwards'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Wed, May 5, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'The 13th Floor'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$24.54'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6a51b25a83b3e30001649f3f?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Dan and Peggy Reeder live in Austin, Tex'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Tue, Mar 16, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Sagebrush'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$53.51'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b15c157bc7c9300014852b2?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Dustbowl Champion'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sun, Feb 21, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Hotel Vegas'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$24.08'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0d26ef0260f200013bcb56?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Rool\u00e9h'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Jan 29, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'The Baths'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'From $23.33'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b04751b3568c400016d6d21?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Closed Tear, loverboyrando'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Fri, Feb 26, 2027'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Chess Club'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$20.08'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af2330bb93e4f0001d59236?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            {
-             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-              "'Merry KISS-MAS'"
-             ]
-            },
-            {
-             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-              "'Sat, Dec 19'"
-             ]
-            },
-            {
-             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-              "'Hotel Vegas'"
-             ]
-            },
-            {
-             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-              "'$16.07'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
-          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
-        {
-         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0df16e48bf30000129b519?lng=en-US]": [
-          {
-           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-           ]
-          },
-          {
-           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-            "div[class=styles__Title-sc-3896cb2-6 Ebrko]"
-           ]
-          }
+         "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+          "'$27.04'"
          ]
         }
        ]
@@ -2700,7 +2133,7 @@
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 11,
+   "own_dec_events": 13,
    "why": "linked from venue site ('Browse events')"
   },
   {
@@ -3106,7 +2539,7 @@
    },
    "text_len": 4358,
    "dec_dates_in_text": 0,
-   "seconds": 2.17,
+   "seconds": 2.61,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -3144,7 +2577,7 @@
    "final_url": "https://dice.fm/help/event_refund?lng=en-US",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 278435,
+   "bytes": 278434,
    "blocked": null,
    "title": "DICE | Tickets for your kind of shows",
    "jsonld_types": {
@@ -3475,7 +2908,7 @@
    },
    "text_len": 589,
    "dec_dates_in_text": 0,
-   "seconds": 1.47,
+   "seconds": 0.53,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -3737,4 +3170,356 @@
           "culture_sport": "str",
           "culture_talks": "str",
           "culture_theatre": "str",
-          "culture_wel
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 133,
+    "eventish": 30,
+    "eventish_sample": [
+     "https://dice.fm/event/6ac513510c2462000116faaf?lng=en-US",
+     "https://dice.fm/event/6adfcbdb3e362400012957f6?lng=en-US",
+     "https://dice.fm/event/6af62512153c1d0001be4d4b?lng=en-US",
+     "https://dice.fm/event/6af637bb153c1d000168c398?lng=en-US",
+     "https://dice.fm/event/6afc8723754b0b0001193323?lng=en-US",
+     "https://dice.fm/event/6afe2efc35d49e0001ad1c27?lng=en-US",
+     "https://dice.fm/event/6afe37542d01250001715374?lng=en-US",
+     "https://dice.fm/event/6b04942f3d41270001d696d8?lng=en-US",
+     "https://dice.fm/event/6b04eaf32faee50001ef3d28?lng=en-US",
+     "https://dice.fm/event/6b05d2a1f119570001b5461f?lng=en-US",
+     "https://dice.fm/event/6b05d52671f0700001f81a14?lng=en-US",
+     "https://dice.fm/event/6b073a6914cafa0001b6c9ff?lng=en-US"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3028,
+   "dec_dates_in_text": 30,
+   "seconds": 2.26,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/download_the_app?lng=en-US",
+    "https://dice.fm/event/6ac513510c2462000116faaf?lng=en-US",
+    "https://dice.fm/event/6adfcbdb3e362400012957f6?lng=en-US",
+    "https://dice.fm/event/6af62512153c1d0001be4d4b?lng=en-US",
+    "https://dice.fm/event/6af637bb153c1d000168c398?lng=en-US",
+    "https://dice.fm/event/6afc8723754b0b0001193323?lng=en-US",
+    "https://dice.fm/event/6afe2efc35d49e0001ad1c27?lng=en-US",
+    "https://dice.fm/event/6afe37542d01250001715374?lng=en-US",
+    "https://dice.fm/event/6b04942f3d41270001d696d8?lng=en-US"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div": [
+      {
+       "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+        {
+         "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6af637bb153c1d000168c398?lng=en-US]": [
+          "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+        {
+         "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6af637bb153c1d000168c398?lng=en-US]": [
+          "'Colebrooke, KORTEX , The Scrabs'"
+         ]
+        },
+        {
+         "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+          "'Fri, Dec 11'"
+         ]
+        },
+        {
+         "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+          {
+           "div": [
+            {
+             "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+              "'ALPHAVILLE'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+              "'New York'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+            "'$24.05'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6af637bb153c1d000168c398?lng=en-US]"
+     ]
+    },
+    {
+     "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+      {
+       "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6af637bb153c1d000168c398?lng=en-US]": [
+        "'Colebrooke, KORTEX , The Scrabs'"
+       ]
+      },
+      {
+       "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+        "'Fri, Dec 11'"
+       ]
+      },
+      {
+       "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+        {
+         "div": [
+          {
+           "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+            "'ALPHAVILLE'"
+           ]
+          },
+          {
+           "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+            "'New York'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+          "'$24.05'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 30,
+   "why": "linked from venue site (dice venue/organizer page)"
+  }
+ ]
+}

@@ -1,14 +1,25 @@
 {
  "venue_id": "v_5b220cc8140e",
  "venue_name": "St. Mazie",
- "probed_at": "2026-12-11T06:54:02+00:00",
+ "probed_at": "2026-12-11T11:00:04+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "wordpress",
+  "nextjs",
+  "jsonld_event",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 39,
  "pages": [
   {
    "url": "https://www.stmazie.com/live-music/",
    "final_url": "https://www.stmazie.com/live-music/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 76481,
+   "bytes": 76483,
    "blocked": null,
    "title": "Live Jazz in Williamsburg, Brooklyn \u2013 St. Mazie",
    "jsonld_types": {},
@@ -45,7 +56,7 @@
    },
    "text_len": 8444,
    "dec_dates_in_text": 39,
-   "seconds": 0.57,
+   "seconds": 0.89,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -190,7 +201,7 @@
    },
    "text_len": 1028,
    "dec_dates_in_text": 0,
-   "seconds": 0.43,
+   "seconds": 0.7,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -315,7 +326,7 @@
      "stage",
      "serverUrl"
     ],
-    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "buildId": "126b723ba5c860b4c649640104fe606ae74ff803",
     "eventish_dicts": 1,
     "shape": {
      "context": {
@@ -354,9 +365,9 @@
         "superOrganizer": true,
         "premiumOrganizer": false,
         "ultimateOrganizer": false,
-        "numEvents": 4742,
+        "numEvents": 4744,
         "hostingSince": 13,
-        "totalAttendees": 40360
+        "totalAttendees": 40372
        },
        "hideStartDate": false,
        "hideEndDate": false,
@@ -607,7 +618,7 @@
    },
    "text_len": 3126,
    "dec_dates_in_text": 2,
-   "seconds": 0.73,
+   "seconds": 0.58,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -1803,7 +1814,7 @@
    },
    "text_len": 587,
    "dec_dates_in_text": 2,
-   "seconds": 0.44,
+   "seconds": 0.28,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -1984,7 +1995,7 @@
    },
    "text_len": 586,
    "dec_dates_in_text": 2,
-   "seconds": 1.99,
+   "seconds": 1.94,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -2165,7 +2176,7 @@
    },
    "text_len": 590,
    "dec_dates_in_text": 2,
-   "seconds": 1.97,
+   "seconds": 1.98,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -2246,7 +2257,7 @@
    "final_url": "https://www.eventbrite.com/",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 239021,
+   "bytes": 168471,
    "blocked": null,
    "title": "Eventbrite - Discover the Best Local Events & Things to Do",
    "jsonld_types": {},
@@ -2269,7 +2280,7 @@
      "homepageIsLoggedIn",
      "location"
     ],
-    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "buildId": "62147bc44893fc5b22b87ebb26b337cd2d802ba8",
     "eventish_dicts": 0,
     "shape": {
      "stage": "Prod",
@@ -2452,7 +2463,7 @@
       "showZendeskMenu": false,
       "littleVeniceSpotlightEnabled": false,
       "geoSeoLinksEnabled": true,
-      "homepageCreatorExperimentEnabled": false
+      "homepageCreatorExperimentEnabled": true
      },
      "initialState": {
       "app": {
@@ -2516,9 +2527,9 @@
        "isOnline": null
       }
      },
-     "homepageArm": "control",
-     "homepageArmSource": "disabled",
-     "homepageLoggedInVariant": false,
+     "homepageArm": "creator_saas",
+     "homepageArmSource": "edge",
+     "homepageLoggedInVariant": true,
      "homepageIsLoggedIn": false,
      "location": {
       "slug": null,
@@ -2542,15 +2553,15 @@
    ],
    "feeds": [],
    "links": {
-    "total": 226,
+    "total": 94,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 3775,
+   "text_len": 5420,
    "dec_dates_in_text": 0,
-   "seconds": 0.09,
+   "seconds": 0.12,
    "robots_blocked": false,
    "platforms": [
     "nextjs"
@@ -2564,144 +2575,68 @@
     "https://www.eventbrite.com/b/co--denver/hobbies/",
     "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
     "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
-    "https://www.eventbrite.com/b/local/arts",
-    "https://www.eventbrite.com/b/local/business",
-    "https://www.eventbrite.com/b/local/food-and-drink",
-    "https://www.eventbrite.com/b/local/hobbies",
-    "https://www.eventbrite.com/b/local/holiday",
-    "https://www.eventbrite.com/b/local/home-and-lifestyle/dating",
-    "https://www.eventbrite.com/b/local/music",
-    "https://www.eventbrite.com/b/local/nightlife"
+    "https://www.eventbrite.com/b/mexico--tulum/music/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/press/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/corporate/legal/legalterms/",
+    "https://www.eventbrite.com/d/ca--los-angeles/events/",
+    "https://www.eventbrite.com/d/dc--washington/events/",
+    "https://www.eventbrite.com/d/il--chicago/events/"
    ],
    "api_hints": [],
    "skeleton": [
     {
-     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+     "div[class=SaasHomepage-module-scss-module__epn3xW__heroCopy]": [
       {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+       "h1[class=SaasHomepage-module-scss-module__epn3xW__heroTitle]": [
         {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+         "span[class=SaasHomepage-module-scss-module__epn3xW__heroLockupWide]": [
           {
-           "span": [
+           "span[class=SaasHomepage-module-scss-module__epn3xW__heroLine]": [
             {
-             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             "span[class=SaasHomepage-module-scss-module__epn3xW__heroLineText]": [
+              {
+               "span[class=SaasHomepage-module-scss-module__epn3xW__heroHighlight]": [
+                "span[class=SaasHomepage-module-scss-module__epn3xW__heroHighlightInk]",
+                "'Sell tickets'"
+               ]
+              },
+              "'Where'"
              ]
             }
            ]
           },
           {
-           "span": [
-            "'Find Events'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
-        {
-         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+           "span[class=SaasHomepage-module-scss-module__epn3xW__heroLineEnd]": [
             {
-             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             "span[class=SaasHomepage-module-scss-module__epn3xW__heroLineText]": [
+              "'Millions already'"
              ]
             }
            ]
           },
           {
-           "span": [
-            "'Create Events'"
-           ]
-          },
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           "span[class=SaasHomepage-module-scss-module__epn3xW__heroLine]": [
+            {
+             "span[class=SaasHomepage-module-scss-module__epn3xW__heroLineText]": [
+              "'Buy them'"
+             ]
+            }
            ]
           }
          ]
         },
         {
-         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+         "span[class=SaasHomepage-module-scss-module__epn3xW__heroLockupPhone]": [
           {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+           "span[class=SaasHomepage-module-scss-module__epn3xW__heroPhoneLine]": [
             {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+             "span[class=SaasHomepage-module-scss-module__epn3xW__heroPhoneLineText]": [
               {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Solutions'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
-                  "span"
-                 ]
-                }
+               "span[class=SaasHomepage-module-scss-module__epn3xW__heroHighlight]": [
+                "span[class=SaasHomepage-module-scss-module__epn3xW__heroHighlightInk]",
+                "'Sell tickets'"
                ]
               }
              ]
@@ -2709,271 +2644,19 @@
            ]
           },
           {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+           "span[class=SaasHomepage-module-scss-module__epn3xW__heroPhoneLine]": [
             {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Industry'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
+             "span[class=SaasHomepage-module-scss-module__epn3xW__heroPhoneLineText]": [
+              "'Where millions'"
              ]
             }
            ]
           },
           {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+           "span[class=SaasHomepage-module-scss-module__epn3xW__heroPhoneLine]": [
             {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Event Types'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Blog'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
+             "span[class=SaasHomepage-module-scss-module__epn3xW__heroPhoneLineText]": [
+              "'Already buy them'"
              ]
             }
            ]
@@ -2983,120 +2666,15 @@
        ]
       },
       {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+       "div[class=SaasHomepage-module-scss-module__epn3xW__heroActions]": [
         {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
-          {
-           "span": [
-            "'Organizer Resource Hub'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
-          {
-           "span": [
-            "'Create Events'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
-          {
-           "span": [
-            "'Contact Sales'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
-          {
-           "span": [
-            "'Get Started'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
-        {
-         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
-            {
-             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
-             ]
-            }
-           ]
-          },
-          {
-           "span": [
-            "'Help Center'"
-           ]
-          },
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-           ]
-          }
+         "a[class=SaasHomepage-module-scss-module__epn3xW__buttonBrand href=/signin/signup/?referrer=/manage/events/create/]": [
+          "'Create events'"
          ]
         },
         {
-         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
-              {
-               "span": [
-                "'Help Center'"
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
-              {
-               "span": [
-                "'Find your tickets'"
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
-              "span"
-             ]
-            }
-           ]
-          }
+         "a[class=SaasHomepage-module-scss-module__epn3xW__buttonInverse href=/organizer/contact-sales]": [
+          "'Contact sales'"
          ]
         }
        ]
@@ -3104,402 +2682,67 @@
      ]
     },
     {
-     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+     "div[class=SaasHomepage-module-scss-module__epn3xW__featureColumn]": [
       {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+       "ul[class=SaasHomepage-module-scss-module__epn3xW__featureList]": [
         {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+         "li[class=SaasHomepage-module-scss-module__epn3xW__feature SaasHomepage-module-s]": [
           {
-           "span": [
+           "button[class=SaasHomepage-module-scss-module__epn3xW__featureButton]": [
             {
-             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             "span[class=SaasHomepage-module-scss-module__epn3xW__featureText]": [
+              {
+               "span[class=SaasHomepage-module-scss-module__epn3xW__featureTitle]": [
+                "'Build a branded event page in minutes'"
+               ]
+              },
+              {
+               "span[class=SaasHomepage-module-scss-module__epn3xW__featureBody]": [
+                "'Sell more tickets with customizable even'"
+               ]
+              }
              ]
             }
-           ]
-          },
-          {
-           "span": [
-            "'Find Events'"
            ]
           }
          ]
-        }
-       ]
-      },
-      {
-       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        },
         {
-         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+         "li[class=SaasHomepage-module-scss-module__epn3xW__feature]": [
           {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+           "button[class=SaasHomepage-module-scss-module__epn3xW__featureButton]": [
             {
-             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             "span[class=SaasHomepage-module-scss-module__epn3xW__featureText]": [
+              {
+               "span[class=SaasHomepage-module-scss-module__epn3xW__featureTitle]": [
+                "'Fast-track ticket sales'"
+               ]
+              },
+              {
+               "span[class=SaasHomepage-module-scss-module__epn3xW__featureBody]": [
+                "'Reach millions of people already looking'"
+               ]
+              }
              ]
             }
-           ]
-          },
-          {
-           "span": [
-            "'Create Events'"
-           ]
-          },
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
            ]
           }
          ]
         },
         {
-         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+         "li[class=SaasHomepage-module-scss-module__epn3xW__feature]": [
           {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+           "button[class=SaasHomepage-module-scss-module__epn3xW__featureButton]": [
             {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+             "span[class=SaasHomepage-module-scss-module__epn3xW__featureText]": [
               {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
+               "span[class=SaasHomepage-module-scss-module__epn3xW__featureTitle]": [
+                "'Engage attendees & learn from every even'"
                ]
               },
               {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Solutions'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Industry'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Event Types'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Blog'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
-                  "span"
-                 ]
-                }
+               "span[class=SaasHomepage-module-scss-module__epn3xW__featureBody]": [
+                "'Get reporting on sales and audience and '"
                ]
               }
              ]
@@ -3511,20 +2754,17 @@
        ]
       },
       {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
-          {
-           "span": [
-            "'Organizer Resource Hub'"
-           ]
-          }
-         ]
-        }
+       "a[class=SaasHomepage-module-scss-module__epn3xW__buttonDark href=/signin/signup/?referrer=/manage/events/create/]": [
+        "'Create events'"
        ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
-      
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Eventbrite')"
+  }
+ ]
+}
