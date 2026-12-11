@@ -13,8 +13,8 @@ disagreement), not an independent check.
 | allevents | 265 | 100% | 0 |  |  |  |  |  |
 | ohmyrockness | 198 | 100% | 198 | 93% | +0 | 2% | 6% |  |
 | nycnoise | 52 | 100% | 52 | 96% | +0 | 2% | 2% |  |
-| venue_site | 49 | 100% | 49 | 98% | +0 | 0% | 2% |  |
-| nycjazzrecord | 35 | 100% | 35 | 97% | +0 | 0% | 3% |  |
+| venue_site | 50 | 100% | 50 | 96% | +0 | 0% | 4% |  |
+| nycjazzrecord | 36 | 100% | 35 | 97% | +0 | 0% | 3% |  |
 | jambase | 8 | 100% | 8 | 100% | +0 | 0% | 0% |  |
 | salsavida | 2 | 100% | 2 | 100% | +0 | 0% | 0% |  |
 | clubfreetime | 1 | 100% | 1 | 100% | +0 | 0% | 0% | 0% |
@@ -27,4 +27,5 @@ disagreement), not an independent check.
 | date | other_date | 2 | donyc 2, ticketweb_events 1, venue_site 1 |
 | date | unmerged_candidate | 14 | dice 8, donyc 7, nycjazzrecord 4, venue_site 3 |
 | start | am_pm_swap | 5 | donyc 4, nycjazzrecord 2, dice 1, eventbrite_api 1 |
-| start | other | 12 | songkick 10, donyc 4, eventbrite 3, ohmyrockness 3 |
+| start | other | 13 | songkick 10, donyc 4, eventbrite 3, resident_advisor 3 |
+| start | utc_offset | 2 | resident_advisor 3, eventbrite_api 1 |

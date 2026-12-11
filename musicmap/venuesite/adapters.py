@@ -352,6 +352,10 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
         if not p.ok or "BEGIN:VCALENDAR" not in (p.body or "")[:500]:
             continue
         got = ical_items(p.body, p.url, p.fetched_at)
+        if cfg.get("url_is_ticket"):      # the feed's URL field is the ticket page, not the event page
+            for it in got:
+                if it.get("event_url"):
+                    it["ticket_url"], it["event_url"] = it["event_url"], None
         if cfg.get("price_from_description"):
             from .plat.squarespace_events import html_lines, price_line
             for it in got:

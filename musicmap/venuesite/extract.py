@@ -51,11 +51,13 @@ EVENT_TYPES = [
     ("residency", re.compile(r"\bresidency\b|\bin\s+residence\b|\bevery\s+(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\b|"
                              r"\bweekly\b", re.I)),
 ]
-MIN_RX = re.compile(r"(?:(?:\$\s?\d+(?:\.\d\d)?|one|two|three|1|2|3)\s*(?:-|\s)?\s*(?:drink|item|beverage|food(?:\s*(?:/|&|and|or)"
+MIN_RX = re.compile(r"(?:\$\s?\d+(?:\.\d\d)?\s+(?:drink(?:\s*(?:and|&|or|/)\s*)+food|food(?:\s*(?:and|&|or|/)\s*)+drink)\s+minimum|(?:\$\s?\d+(?:\.\d\d)?|one|two|three|1|2|3)\s*(?:-|\s)?\s*(?:drink|item|beverage|food(?:\s*(?:/|&|and|or)"
                     r"\s*drink)?|food\s*or\s*beverage)s?\s*(?:/\s*\w+\s*)?minimum(?:\s+per\s+(?:person|set|guest))?|"
                     r"(?:drink|food|food\s*(?:/|&|and|or)\s*(?:drink|beverage)|bar|table)\s*minimum\s*(?:of\s*)?"
                     r"(?:\$\s?\d+(?:\.\d\d)?|one|two|1|2)?(?:\s*(?:drinks?|items?))?(?:\s+per\s+(?:person|set|guest))?|"
-                    r"(?<![\w$])(?:\$\s?\d+(?:\.\d\d)?)\s*minimum(?:\s+per\s+(?:person|set|guest))?)", re.I)
+                    r"(?<![\w$])(?:\$\s?\d+(?:\.\d\d)?)\s*minimum(?:\s+per\s+(?:person|set|guest))?|"
+                    r"minimum\s+(?:order|spend|purchase)\s+of\s+\$\s?\d+(?:\.\d\d)?(?:\s+spend)?(?:\s+per\s+(?:person|guest))?|"
+                    r"\$\s?\d+(?:\.\d\d)?\s+(?:drink(?:\s*(?:and|&|or|/)\s*)+food|food(?:\s*(?:and|&|or|/)\s*)+drink)\s+minimum)", re.I)
 WORDNUM = {"one": 1, "two": 2, "three": 3, "1": 1, "2": 2, "3": 3}
 
 

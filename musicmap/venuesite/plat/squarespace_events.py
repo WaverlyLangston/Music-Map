@@ -38,7 +38,7 @@ TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm
                 "universe.com": "universe", "prekindle": "prekindle", "tickettailor": "tickettailor",
                 "humanitix": "humanitix", "simpletix": "simpletix", "brownpapertickets": "brownpapertickets",
                 "venuepilot": "venuepilot", "squadup": "squadup", "freshtix": "freshtix",
-                "partiful.com/e/": "partiful", "pools.events/event/": "pools", "posh.vip/e/": "posh"}
+                "partiful.com/e/": "partiful", "checkout.square.site": "square", "pools.events/event/": "pools", "posh.vip/e/": "posh"}
 NOT_TICKET_RX = re.compile(r"livestream|stream|sponsor|donat|gift|member|merch|subscri", re.I)
 INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|sax(?:ophones?)?|saxes|alto|tenor|"
          r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
