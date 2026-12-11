@@ -1,5 +1,5 @@
 {
- "total_points": 1692,
+ "total_points": 1694,
  "total_point_venues": 155,
  "venues": {
   "v_06c461fce24c": {
@@ -75,7 +75,7 @@
    "date/time": 0.993,
    "price": 0.076,
    "performers": 1.0,
-   "ticket link": 0.538,
+   "ticket link": 0.545,
    "event name": 1.0,
    "event description": 0.655
   },
@@ -203,7 +203,7 @@
   "v_5b220cc8140e": {
    "name": "St. Mazie",
    "points": 8,
-   "with_venue_site": 0,
+   "with_venue_site": 4,
    "date/time": 1.0,
    "price": 1.0,
    "performers": 1.0,
@@ -224,14 +224,14 @@
   },
   "v_6ce4f88a0047": {
    "name": "Birdland (Jazz Club + Theater)",
-   "points": 99,
-   "with_venue_site": 81,
-   "date/time": 0.97,
-   "price": 0.97,
+   "points": 98,
+   "with_venue_site": 80,
+   "date/time": 0.969,
+   "price": 0.98,
    "performers": 1.0,
    "ticket link": 0.051,
    "event name": 1.0,
-   "event description": 0.646
+   "event description": 0.653
   },
   "v_71616b486c4f": {
    "name": "Mercury Lounge",
@@ -279,8 +279,8 @@
   },
   "v_8983f4756a75": {
    "name": "Stone Circle Theatre",
-   "points": 2,
-   "with_venue_site": 0,
+   "points": 3,
+   "with_venue_site": 1,
    "date/time": 1.0,
    "price": 1.0,
    "performers": 1.0,
@@ -290,14 +290,14 @@
   },
   "v_92be1e4af299": {
    "name": "Smoke",
-   "points": 29,
-   "with_venue_site": 24,
+   "points": 30,
+   "with_venue_site": 25,
    "date/time": 1.0,
    "price": 1.0,
    "performers": 1.0,
    "ticket link": 0.0,
    "event name": 1.0,
-   "event description": 0.448
+   "event description": 0.5
   },
   "v_a1179def54d7": {
    "name": "Purgatory",
@@ -499,25 +499,30 @@
   },
   "v_f6c17b25d381": {
    "name": "The Jazz Gallery",
-   "points": 20,
-   "with_venue_site": 20,
+   "points": 21,
+   "with_venue_site": 21,
    "date/time": 1.0,
-   "price": 0.6,
+   "price": 0.619,
    "performers": 1.0,
-   "ticket link": 0.05,
+   "ticket link": 0.048,
    "event name": 1.0,
-   "event description": 0.3
+   "event description": 0.333
   }
  },
  "conflicts": {
-  "n": 98,
+  "n": 99,
   "by_field": {
-   "start": 84,
+   "start": 85,
    "price": 14
   },
   "examples": [
    {
-    "event_id": "e_0cd8d3d453954566",
+    "event_id": "e_029c4814063eb9ee",
+    "field": "start",
+    "reason": "venue_site: 2 source(s); venue site overrides 19:00"
+   },
+   {
+    "event_id": "e_046f7ef235a6c7d2",
     "field": "start",
     "reason": "venue_site: 2 source(s); venue site overrides 20:00"
    },
@@ -570,11 +575,6 @@
     "event_id": "e_27183dc66e16f9ad",
     "field": "start",
     "reason": "venue_site: 3 source(s); venue site overrides 19:00"
-   },
-   {
-    "event_id": "e_2972bf0f0fca278f",
-    "field": "start",
-    "reason": "venue_site: 2 source(s); venue site overrides 19:30"
    }
   ]
  }

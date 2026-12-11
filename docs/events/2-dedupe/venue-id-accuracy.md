@@ -10,19 +10,19 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 | donyc | 78 | 665 | 664 | 0 | 1 | 45 | 1 |
 | ebv | 39 | 40 | 0 | 40 | 0 | 0 | 0 |
 | omr | 56 | 317 | 317 | 0 | 0 | 31 | 0 |
-| ra | 4 | 6 | 1 | 5 | 0 | 0 | 0 |
-| vs | 26 | 1018 | 1018 | 0 | 0 | 23 | 0 |
+| ra | 5 | 7 | 1 | 6 | 0 | 0 | 0 |
+| vs | 28 | 1024 | 1024 | 0 | 0 | 24 | 0 |
 
-## Which signals carried this run's 1692 high-confidence matches
+## Which signals carried this run's 1694 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
 | platform | 83.5% |
-| website | 63.4% |
+| website | 63.6% |
 | phone | 40.4% |
-| ledger | 76.8% |
+| ledger | 76.7% |
 
 ## Conflict ids (never used as a signal)
 
