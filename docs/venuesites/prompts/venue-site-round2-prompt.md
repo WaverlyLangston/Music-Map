@@ -180,13 +180,17 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   - what waits on Waverly.
 
 ## Progress
-- **2026-12-11 00:45 (session 1):** vetting sheet read back: the `ok` / `wrong_fields` / `correction` columns are
-  all empty, so Waverly's notes are the ones written into this prompt (Five Spot, Pocket, Bar Bayeux).
-  Done: robots.txt now read but not enforced in venue-site fetches (`musicmap/fetch.py` `Page.robots_disallowed`,
-  `Ctx.disallowed`, run json `robots_disallowed_*`, `runs/<run>/<id>.requests.jsonl`; observations get
-  `extras.robots_disallowed`); crawl-delay still honoured. Contract v1.2 in `extract.build` (`title_raw`,
-  `event_name`, `event_type` + `event_type_raw`, `purchase_minimum` + `_parsed`, per-venue `title_performers`
-  pattern, performer `host` / `group` / `name_basis`); emit passes them in extras and uses `event_name` as title.
-  Commit `dbf3790`; collect run of all 18 collectors + LunAtico triggered (`d5ec5fb`).
-  Next: download the run's private artifacts (raw pages) to inspect Five Spot / Pocket / Bayeux HTML, fix collectors,
-  then the 20-venue sweep, LunAtico / Smalls JSON / Wix.
+- **2026-12-11 ~02:00 ET (session 1).** Vetting sheet labels are empty; Waverly's notes are the ones in this prompt.
+  - Done (commits `dbf3790` … `723d6bb`): robots.txt read but not enforced (`Page.robots_disallowed`,
+    `Ctx.disallowed`, run json `robots_disallowed_*`, `runs/<run>/<id>.requests.jsonl`, `extras.robots_disallowed`),
+    crawl-delay kept. Contract v1.2 in `extract.build` (`title_raw`, `event_name`, `event_type(_raw)`,
+    `purchase_minimum(_parsed)`, per-venue `title_performers` patterns, performer `host`/`group`/`name_basis`); emit
+    passes them on. VS4 `site_price_authoritative` (SmallsLIVE config; `eventdisplay/build.py choose_price`).
+    Second sources: `data/venuesites/second_sources.csv` merged into the registry; SmallsLIVE calendar JSON collected
+    as a check-only source (`bespoke/smallslive_json.py`, `accept agree`). Five Spot v2 (per-performer links, group
+    act, full names, Monday host, poster OCR cover via tesseract in Actions). Pocket v3 (Spotify/YouTube embeds to the
+    headliner). Bar Bayeux title pattern. LunAtico month API. Groove = Eventbrite organizer 37068192633 behind its Wix
+    calendar (eventbrite_org). Sour Mouse = public Google Calendar iCal (RRULE expansion added to `ical`). Run census
+    of act links / flyer images per venue (`link_census` in run json).
+  - Run 1 after fixes triggered (`723d6bb`). Next: run 2, stability, one checker agent for the changed collectors,
+    then integrate (emit → dedupe → display → linking → performers), Check-in A.

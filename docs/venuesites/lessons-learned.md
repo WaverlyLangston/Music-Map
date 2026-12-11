@@ -40,3 +40,17 @@
   failed until a rendered (Playwright) source is worth its cost.
 - SmallsLIVE recall for Dec 23–31 can't be checked in a browser without the robots-disallowed `/search/` pagination;
   the collector reaches those dates through the events sitemap.
+
+## Round 2 — 2026-12-11
+- **Wix "Events Calendar" (Inffuse) widgets are mirrors.** Open the widget URL in a browser tab and list its data
+  calls: each names the feed it reads (an Eventbrite organizer id, a public Google Calendar id). Collect the feed; no
+  Wix token needed. Groove and Sour Mouse moved from "failed" to group A this way.
+- **The workspace cannot download Actions artifacts** (blob host not on the proxy allowlist) and has no access to
+  Music-Map-private: inspect page structure in the built-in browser with a short DOM script (block → text + hrefs),
+  not screenshots.
+- **Links printed beside lineups** (Five Spot '🔗Web 🔗IG', split across two `<a>` with one href) are attached to the
+  line they follow; a link labelled '<Act> WEBSITE' is the group's.
+- **Prices only in images** (Five Spot weekly poster footer): OCR in Actions (tesseract), applied by weekday within the
+  poster's date range (from its file name); the page's own words win; Waverly's pattern is a cross-check only.
+- **Event types** are easy to over-match: 'Pearl Jam' is not a jam session and a description's 'holiday' is not a
+  holiday show; types come from titles / series labels, and only jam sessions and releases from descriptions.

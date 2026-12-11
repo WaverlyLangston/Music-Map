@@ -14,7 +14,9 @@ Fingerprints: `musicmap/venuesite/platforms.py` (`HOST_PLATFORM` for URLs, `HTML
 | Viewcy | iframe viewcyembed.com/<org> or viewcy.com/calendar/o/<org> | `viewcy` (tier 2) | `www.viewcy.com/api/o/<org>/courses` (upcoming, one request); one obs per course event (set) | Barbès, Close Up |
 | VenuePilot widget | `venuepilotSettings` accountIds, vp-widget.umd.js | `venuepilot` (tier 2) | POST `www.venuepilot.co/graphql` paginatedEvents (window dates) | The Bitter End |
 | Eventbrite organizer | eventbrite.com/o/<slug>-<id> | `eventbrite_org` (tier 2) | `/api/organizer-profile/organizers/<id>/events/?page=&pageSize=50` | Cafe Wha? (third-party) |
-| Inffuse Events Calendar (Wix app) | TPA iframe plugin.eventscalendar.co | none | needs Wix instance token; API robots-disallowed | Groove, Cafe Wha?, Sour Mouse (failed) |
+| Inffuse Events Calendar (Wix app) | TPA iframe plugin.eventscalendar.co | read its *feeds* instead | the widget only mirrors other calendars: its data calls (`broker.eventscalendar.co/api/eventbrite/...&calendar=<Eventbrite organizer id>`, `/api/google/...&calendar=<Google calendar id>`) name the feed; collect that feed with `eventbrite_org` or `ical` (Google public iCal) | Groove (Eventbrite organizer 37068192633), Sour Mouse (Google Calendar), Cafe Wha? (Eventbrite organizer) |
+| Google Calendar (public) | calendar id in an embed or widget call | `ical` (tier 2) | `https://calendar.google.com/calendar/ical/<id>/public/basic.ics`; RRULE / EXDATE / RECURRENCE-ID expanded over the window | Sour Mouse |
+| Squarespace calendar block month API | `/api/open/GetItemsByMonth?month=MM-YYYY&collectionId=<id>` | `squarespace_events` option `month_api_collection` | robots-disallowed by Squarespace default → flagged `robots_disallowed`; one request per month, then event pages | Bar LunAtico |
 | SmallsLIVE | smallslive.com | `bespoke: smallslive` (tier 4) | events sitemap (newest show date first) + event pages; `/search/` is robots-disallowed | Smalls, Mezzrow, Jazzcultural |
 
 Discovery (2026-12-07, top 40, from Actions): TicketWeb WP plugin on Birdland, Jazzcultural, Mercury Lounge

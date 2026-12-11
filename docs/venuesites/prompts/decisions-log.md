@@ -56,3 +56,21 @@
   Zinc Bar. Last fix: SmallsLIVE "No cover" only from the show subtitle on live pages (archived pages drop ticket links).
 - Stage 4 rerun on main `7dd378a` → commit `8736952`: map 1,212 → 1,426 performances, 96 conflicts (start 87,
   price 9), app 1,424 events. Report `docs/venuesites/integration-report.md`; record `claude/venue-site-record.md`.
+
+## Round 2 decisions (Waverly, 2026-12-10/11)
+- Window: December 2026 only. Acceptance unchanged (recall ≥98%, every checked field correct on the sampled events,
+  stable across two runs, checked by an agent that did not build the collector); no pooling across venues; no Wilson
+  intervals in reports — counts checked out of the total plus which page formats / variants the sample covered.
+- Accuracy first: tune each collector to its own site; harvest every event, venue and performer field the site shows.
+- robots.txt may be ignored; every disallowed request flagged `robots_disallowed` (rule VS5); crawl-delay honoured;
+  403/429, sign-ins, CAPTCHAs, bot walls stay blocked.
+- SmallsLIVE price (Smalls, Mezzrow, Jazzcultural): no price on the venue page = no price, except the price on the
+  venue's own ticket link page (TicketWeb) — config `site_price_authoritative`, rule VS4.
+- Second sources for tier-4 venues: record each in the registry now (`data/venuesites/second_sources.csv`), build as
+  capacity allows; agreement between the two is the ongoing accuracy check.
+- **Expansion order:** (1) improve the 20 accepted venues (Phase 1); (2) venues on platforms we already collect
+  (group A, Phase 2); (3) later rounds alternate group B (known platform without a collector — build one when ≥2
+  venues share it) and group C (custom sites), most important venues and events first.
+- Phase 2 targets small, hip, DIY venues (calibration list in the round 2 prompt); discovery counts each venue's own
+  December events and scoring uses that count where it beats aggregator volume.
+- `PRIVATE_DATA_TOKEN` is set and working (it was wrongly listed as missing).
