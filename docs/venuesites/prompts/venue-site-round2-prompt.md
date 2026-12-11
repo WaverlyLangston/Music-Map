@@ -199,3 +199,13 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   48730074635) after them; discovery v2 (`71c1360`) run over the 13 calibration venues + ranks 41–400
   (48731848696). Now: stability on runs 2–3, one checker agent for the changed collectors, integrate, Check-in A;
   then Phase 2 scoring from the discovery output.
+- **2026-12-11 ~11:00 ET (session 2, cont.).** Runs 2–3 stable for all 21 collectors (100% same slots, no field
+  changes). Sweep fixes (`d4c9240`): Pocket v4 (page lineup lines → headliner/band, purchase minimum from seating
+  text, title pattern fallback), eventbrite_org v4 (purchase minimum from event pages: Groove, Cafe Wha?),
+  checker-verifiable `title_performers` patterns for Cellar Dog, Terra Blues, Groove, Cafe Wha?, Sour Mouse.
+  Performer share now: Pocket 9→86%, Cellar Dog 0→92%, Terra Blues 23→100%, Groove 0→84%, Cafe Wha? 0→87%,
+  Sour Mouse 0→73%. Run 48807374284 = first run after; second run triggered (`f025896`). One checker agent running
+  (report → scratchpad `checker_round2.md`). `snap` step added (structure-only page snapshots) but its Actions
+  trigger was refused by the session's permission check; not needed further. Discovery: 19 probes had been cut at
+  120k before their summary keys (fixed, re-run); phase-2 ordering `musicmap/venuesite/diy.py` → `phase2_rank.csv`
+  (README section). Next: checker results → fixes → integrate → Check-in A; then Phase 2 top 20.
