@@ -107,8 +107,12 @@ def run_one(vid: str, offline: bool = False) -> dict:
         except Exception as e:  # noqa: BLE001
             items, err = [], f"{type(e).__name__}: {e}"
             traceback.print_exc()
+        dis = set(ctx.disallowed)
         for it in items:
             it.setdefault("url_role", s.get("url_role", "venue_calendar"))
+            # provenance: an observation fed by a robots-disallowed request is flagged (adapters may set it directly)
+            if it.get("robots_disallowed") or (dis and ({it.get("source_url"), it.get("event_url")} & dis)):
+                it["extras"] = {**(it.get("extras") or {}), "robots_disallowed": True}
         if name == "bespoke":
             ver = s.get("adapter_version", 1)
         obs, priv = build(items, venue_id=vid, run_id=RUN_ID, fetched_at=now, tier=int(s.get("tier", 1)),
@@ -116,7 +120,8 @@ def run_one(vid: str, offline: bool = False) -> dict:
                           adapter_version=ver,
                           config_version=int(cfg.get("config_version", 1)),
                           url_role=s.get("url_role", "venue_calendar"), rooms=cfg.get("rooms"),
-                          time_rule=s.get("time_rule", "first"))
+                          time_rule=s.get("time_rule", "first"),
+                          title_performers=s.get("title_performers") or cfg.get("title_performers"))
         all_obs += obs
         all_priv += priv
         per_source.append({"adapter": name, "items": len(items), "obs": len(obs),
@@ -134,13 +139,18 @@ def run_one(vid: str, offline: bool = False) -> dict:
     fill = {c: round(float(inw[c].notna().mean()), 3) for c in
             ("start_local", "doors_local", "price_min", "performers", "ticket_url", "event_url", "title",
              "description_len", "age_restriction")} if len(inw) else {}
+    n_dis = sum(1 for o in all_obs if o["in_window"] and o.get("extras") and '"robots_disallowed": true' in o["extras"])
     rec = {"run_id": RUN_ID, "venue_id": vid, "offline": offline, "finished_at": datetime.now(timezone.utc).isoformat(),
+           "robots_disallowed_requests": ctx.stats.get("robots_disallowed", 0),
+           "robots_disallowed_obs_in_window": n_dis, "robots_disallowed_urls": ctx.disallowed[:50],
            "observations": len(df), "in_window": int(len(inw)), "per_source": per_source, "fill": fill,
            "fingerprint": fp, **{k: st[k] for k in ("requests", "bytes", "seconds", "cache_hits", "robots_blocked",
                                                    "statuses", "errors")}}
     rec["health_flags"] = health(vid, all_obs, st, fp)
     (RUNS / RUN_ID).mkdir(parents=True, exist_ok=True)
     (RUNS / RUN_ID / f"{vid}.json").write_text(json.dumps(rec, indent=1, default=str))
+    if not offline and ctx.log:     # requests log (public: urls and statuses only)
+        (RUNS / RUN_ID / f"{vid}.requests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in ctx.log))
     print(vid, cfg.get("name"), {k: rec[k] for k in ("observations", "in_window", "requests", "bytes", "seconds",
                                                       "health_flags")}, flush=True)
     return rec

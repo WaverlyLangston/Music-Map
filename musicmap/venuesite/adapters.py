@@ -32,9 +32,14 @@ class Ctx:
     def __init__(self, venue_id: str, offline: bool = False, min_interval: float = 2.0):
         self.venue_id = venue_id
         self.f = Fetcher(f"{venue_id}", min_interval=min_interval, raw_dir=PRIVATE / "raw",
-                         offline=offline, persist=True, obey_robots=True)
+                         offline=offline, persist=True, obey_robots=False)
+        # robots.txt is read but not enforced (decision 2026-12-10); every disallowed request is logged here and
+        # flagged on the observations it fed (`extras.robots_disallowed`). Crawl-delay is still honoured; 403/429
+        # stay blocked (never retried around).
         self.stats = {"requests": 0, "bytes": 0, "seconds": 0.0, "cache_hits": 0, "errors": [], "robots_blocked": 0,
-                      "statuses": {}}
+                      "robots_disallowed": 0, "statuses": {}}
+        self.disallowed: list[str] = []      # urls fetched although robots.txt disallows them (requests log)
+        self.log: list[dict] = []            # requests log: url, status, from_cache, robots_disallowed
         self.pages: dict[str, str] = {}      # url -> fetched_at (for provenance)
 
     def get(self, url: str, params: dict | None = None, max_age_h: float | None = 6, headers: dict | None = None):
@@ -48,6 +53,7 @@ class Ctx:
             self.stats["bytes"] += len(p.body or "")
         if p.blocked_by_robots:
             self.stats["robots_blocked"] += 1
+        self._note(p)
         self.stats["statuses"][str(p.status)] = self.stats["statuses"].get(str(p.status), 0) + 1
         if not p.ok and len(self.stats["errors"]) < 10:
             self.stats["errors"].append(f"{p.status} {p.url[:120]}")
@@ -66,7 +72,17 @@ class Ctx:
         self.stats["statuses"][str(p.status)] = self.stats["statuses"].get(str(p.status), 0) + 1
         if not p.ok and len(self.stats["errors"]) < 10:
             self.stats["errors"].append(f"{p.status} POST {url[:100]}")
+        self._note(p, url)
         return p
+
+    def _note(self, p, url: str | None = None):
+        u = url or p.url
+        if p.robots_disallowed:
+            self.stats["robots_disallowed"] += 1
+            if u not in self.disallowed:
+                self.disallowed.append(u)
+        self.log.append({"url": u[:300], "status": p.status, "from_cache": p.from_cache,
+                         "robots_disallowed": bool(p.robots_disallowed)})
 
     def get_json(self, url: str, params: dict | None = None, **kw):
         p = self.get(url, params=params, **kw)

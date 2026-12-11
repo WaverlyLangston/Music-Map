@@ -21,13 +21,14 @@ from ..events import price as PR
 from ..events.schema import excerpt, text_hash, clean_text
 from .settings import NIGHT_CUTOFF_HOUR, TZ, WINDOW_END, WINDOW_START
 
-CONTRACT_VERSION = 1
+CONTRACT_VERSION = 1.2
 NY = ZoneInfo(TZ)
 OBS_COLS = ["obs_id", "run_id", "fetched_at", "venue_id", "room", "source_url", "url_role", "tier", "adapter",
             "adapter_version", "config_version", "source_event_id", "event_url", "ticket_url", "ticket_platform",
             "date", "start_local", "doors_local", "end_local", "date_raw", "time_raw",
             "price_min", "price_max", "price_advance", "price_door", "free", "currency", "price_raw",
-            "performers", "performers_raw", "title", "description_len", "description_hash", "description_excerpt",
+            "performers", "performers_raw", "title", "title_raw", "event_name", "event_type", "event_type_raw",
+            "purchase_minimum", "purchase_minimum_parsed", "description_len", "description_hash", "description_excerpt",
             "performer_text_n", "age_restriction", "age_raw", "status", "status_raw", "in_window", "extras",
             "contract_version"]
 
@@ -35,6 +36,115 @@ TIME_RX = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b|\b(\d{1,2}):(
 STATUS_MAP = [("cancel", "cancelled"), ("postpon", "postponed"), ("sold out", "sold_out"), ("soldout", "sold_out"),
               ("rescheduled", "postponed"), ("moved", "moved"), ("eventscheduled", "scheduled")]
 AGE_RX = re.compile(r"(?<![$\d.])\b(all ages|\d{1,2}\s?\+|(?:16|18|21) (?:and|&) (?:over|up))", re.I)
+
+
+# --- contract v1.2: event type, purchase minimum, clean event name ----------------------------------------------
+# event_type evidence comes only from the site's own words (title, series label, description), first match wins.
+EVENT_TYPES = [
+    ("jam_session", re.compile(r"\bjam\s*sessions?\b|\bopen\s+jams?\b|\bjam\s+night\b|\bjams?\s+(?:hosted|led)\b|"
+                               r"\bw/\s*jam\b|^\s*jam\b", re.I)),
+    ("album_release", re.compile(r"\b(?:album|record|ep|lp|cd|single|vinyl)\s+release\b|\brelease\s+(?:show|party|"
+                                 r"concert|celebration)\b", re.I)),
+    ("happy_hour", re.compile(r"\bhappy\s*hour\b", re.I)),
+    ("holiday_show", re.compile(r"\b(?:christmas|xmas|hanukk?ah|chanukah|kwanzaa|holiday|new\s+year'?s(?:\s+eve)?|nye|"
+                                r"solstice|festivus|yule(?:tide)?)\b", re.I)),
+    ("residency", re.compile(r"\bresidency\b|\bin\s+residence\b|\bevery\s+(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\b|"
+                             r"\bweekly\b", re.I)),
+]
+MIN_RX = re.compile(r"(?:(?:\$\s?\d+(?:\.\d\d)?|one|two|three|1|2|3)\s*(?:-|\s)?\s*(?:drink|item|beverage|food(?:\s*(?:/|&|and|or)"
+                    r"\s*drink)?|food\s*or\s*beverage)s?\s*(?:/\s*\w+\s*)?minimum(?:\s+per\s+(?:person|set|guest))?|"
+                    r"(?:drink|food|food\s*(?:/|&|and|or)\s*(?:drink|beverage)|bar|table)\s*minimum\s*(?:of\s*)?"
+                    r"(?:\$\s?\d+(?:\.\d\d)?|one|two|1|2)?(?:\s*(?:drinks?|items?))?(?:\s+per\s+(?:person|set|guest))?|"
+                    r"\b(?:\$\s?\d+(?:\.\d\d)?)\s*minimum(?:\s+per\s+(?:person|set|guest))?)", re.I)
+WORDNUM = {"one": 1, "two": 2, "three": 3, "1": 1, "2": 2, "3": 3}
+
+
+DESC_TYPES = ("jam_session", "album_release")     # the only types read from a description (titles carry the rest)
+
+
+def event_type_of(*texts, explicit: str | None = None, description: str | None = None) -> tuple[str | None, str | None]:
+    """-> (event_type, the site's words that show it). Only the site's own text counts; no guessing from names.
+    Titles / series labels are read for every type; a description only for jam sessions and releases."""
+    if explicit:
+        return explicit, None
+    for t, kinds in [*((t, None) for t in texts), (description, DESC_TYPES)]:
+        if not isinstance(t, str) or not t:
+            continue
+        for k, rx in EVENT_TYPES:
+            if kinds and k not in kinds:
+                continue
+            m = rx.search(t)
+            if m:
+                return k, m.group(0)
+    return None, None
+
+
+def purchase_minimum_of(*texts) -> tuple[str | None, dict | None]:
+    """'one drink minimum, tips encouraged' -> ('one drink minimum', {'kind': 'drink', 'count': 1})."""
+    for t in texts:
+        if not isinstance(t, str) or not t:
+            continue
+        m = MIN_RX.search(t)
+        if not m:
+            continue
+        raw = re.sub(r"\s+", " ", m.group(0)).strip()
+        low = raw.lower()
+        kind = ("food_drink" if re.search(r"food|item", low) and re.search(r"drink|beverage", low) else
+                "food" if "food" in low else "drink" if re.search(r"drink|beverage|bar", low) else
+                "table" if "table" in low else "purchase")
+        parsed = {"kind": kind}
+        a = re.search(r"\$\s?(\d+(?:\.\d\d)?)", low)
+        if a:
+            parsed["amount"] = float(a.group(1))
+        else:
+            n = re.search(r"\b(one|two|three|1|2|3)\b", low)
+            if n:
+                parsed["count"] = WORDNUM[n.group(1)]
+        per = re.search(r"per\s+(person|set|guest)", low)
+        if per:
+            parsed["per"] = per.group(1)
+        return raw, parsed if len(parsed) > 1 or kind != "purchase" else None
+    return None, None
+
+
+DAY_PREFIX = re.compile(
+    r"^\s*(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s*)?(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+    r"\.?\s*\d{1,2}(?:st|nd|rd|th)?,?\s*)?(?:\d{1,2}/\d{1,2}(?:/\d{2,4})?\s*)?"
+    r"(?:(?:@|at)\s*)?(?:\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?\s*(?:&|and|\+|,|/|-)\s*)*\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?\s*"
+    r"(?:sets?\s*)?[-–—:|]\s+", re.I)
+
+
+def clean_event_name(title: str | None) -> str | None:
+    """Strip a leading day/date/set-time prefix ('SAT 8 & 9:30 - Name' -> 'Name'); the published title stays in
+    title_raw. Only strips when a separator follows the times, so names that start with a number are kept."""
+    if not title:
+        return title
+    t = clean_text(title)
+    m = DAY_PREFIX.match(t)
+    if m and re.search(r"\d", m.group(0)) and len(t) > m.end() + 1:
+        t = t[m.end():].strip()
+    return t
+
+
+def title_split(title: str | None, spec: dict | None) -> list[dict]:
+    """Per-venue, checker-verified pattern that lists performers inside a title (the only exception to 'never split
+    names from titles alone'). spec: {pattern: regex with named groups headliner / support / host, sep: regex}."""
+    if not title or not spec:
+        return []
+    m = re.search(spec["pattern"], title, re.I)
+    if not m:
+        return []
+    sep = spec.get("sep", r"\s*(?:,|&|\band\b|\+)\s*")
+    out = []
+    for role in ("host", "headliner", "support"):
+        g = m.groupdict().get(role)
+        if g:
+            for n in re.split(sep, g):
+                n = n.strip(" -–—:;,.\"'")
+                if n:
+                    out.append({"name": n, "role": "headliner" if role == "host" else role,
+                                **({"host": True} if role == "host" else {}), "name_basis": "title_pattern"})
+    return out
 
 
 def _h(*p) -> str:
@@ -145,6 +255,9 @@ def norm_performers(item: dict) -> list[dict]:
             continue
         ps.append({"name": n, "role": p.get("role") or "unknown", "order": i,
                    **({"instrument": p["instrument"]} if p.get("instrument") else {}),
+                 **({"host": True} if p.get("host") else {}),
+                 **({"group": True} if p.get("group") else {}),
+                 **({"name_basis": p["name_basis"]} if p.get("name_basis") else {}),
                    "links": {k: v for k, v in (p.get("links") or {}).items() if v} or None})
     # stated roles win; otherwise first = headliner, rest support, last of >=3 opener (event pipeline billing rule)
     if ps and all(p["role"] == "unknown" for p in ps) and item.get("billing_rule", True):
@@ -158,7 +271,7 @@ def norm_performers(item: dict) -> list[dict]:
 
 def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tier: int, adapter: str,
           adapter_version: int, config_version: int, url_role: str, rooms: dict | None = None,
-          time_rule: str = "first") -> tuple[list[dict], list[dict]]:
+          time_rule: str = "first", title_performers: dict | None = None) -> tuple[list[dict], list[dict]]:
     """-> (public observations, private text rows). `rooms`: room name -> venue_id for umbrella sites."""
     obs, priv = [], []
     for it in items:
@@ -181,7 +294,20 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
         if it.get("end"):
             _, end = parse_start(it["end"])
         desc = clean_text(it.get("description"))
+        if not it.get("performers") and title_performers:
+            tp = title_split(it.get("event_name") or it.get("title"), title_performers)
+            if tp:
+                it = {**it, "performers": tp, "billing_rule": False}
         perfs = norm_performers(it)
+        title_raw = clean_text(it.get("title_raw") or it.get("title"))
+        ev_name = clean_text(it.get("event_name")) or clean_event_name(title_raw)
+        etype, etype_raw = event_type_of(ev_name, (it.get("extras") or {}).get("series"), it.get("type_text"),
+                                         explicit=it.get("event_type"), description=desc)
+        pmin, pmin_p = (it.get("purchase_minimum"), it.get("purchase_minimum_parsed"))
+        if not pmin:
+            pmin, pmin_p = purchase_minimum_of(it.get("minimum_text"), it.get("price_text"), desc)
+        elif pmin_p is None:
+            pmin_p = purchase_minimum_of(pmin)[1]
         status, status_raw = norm_status(it.get("status_text"), it.get("title") if re.search(
             r"\b(cancel+ed|postponed|sold out)\b", it.get("title") or "", re.I) else None)
         age_raw = it.get("age_text")
@@ -204,7 +330,9 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
                  ticket_platform=it.get("ticket_platform"), date=night.isoformat(), start_local=hhmm,
                  doors_local=doors, end_local=end, date_raw=date_raw, time_raw=tt,
                  **norm_price(it), performers=json.dumps(perfs, ensure_ascii=False) if perfs else None,
-                 performers_raw=it.get("performers_text"), title=clean_text(it.get("title")),
+                 performers_raw=it.get("performers_text"), title=ev_name, title_raw=title_raw, event_name=ev_name,
+                 event_type=etype, event_type_raw=etype_raw, purchase_minimum=pmin,
+                 purchase_minimum_parsed=json.dumps(pmin_p) if pmin_p else None,
                  description_len=len(desc) if desc else None, description_hash=text_hash(desc),
                  description_excerpt=excerpt(desc), performer_text_n=sum(1 for p in it.get("performers") or []
                                                                            if isinstance(p, dict) and p.get("bio")),

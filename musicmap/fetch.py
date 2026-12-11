@@ -1,7 +1,8 @@
 """Polite, cached HTTP fetcher.
 
 * identifies itself with a clear User-Agent
-* checks robots.txt per host (and refuses disallowed URLs)
+* checks robots.txt per host (refuses disallowed URLs unless obey_robots=False, which records them as
+  `robots_disallowed`); crawl-delay is honoured either way
 * rate-limits per host (min interval, honours Crawl-delay if larger)
 * caches every raw response gzipped with its fetch timestamp, so parsers can be
   re-run without refetching (cache lives on the `raw-cache` branch in Actions)
@@ -33,6 +34,7 @@ class Page:
     from_cache: bool
     content_type: str = ""
     blocked_by_robots: bool = False
+    robots_disallowed: bool = False   # fetched although robots.txt disallows it (obey_robots=False callers only)
 
     @property
     def ok(self) -> bool:
@@ -72,7 +74,7 @@ class Fetcher:
                                "Accept-Language": "en-US,en;q=0.8"})
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
         self._last: dict[str, float] = {}
-        self.stats = {"fetched": 0, "cache_hits": 0, "robots_blocked": 0, "errors": 0}
+        self.stats = {"fetched": 0, "cache_hits": 0, "robots_blocked": 0, "robots_disallowed": 0, "errors": 0}
 
     # ---------- cache ----------
     def _path(self, url: str) -> Path:
@@ -84,7 +86,8 @@ class Fetcher:
         if not p.exists():
             return None
         d = json.loads(gzip.decompress(p.read_bytes()))
-        return Page(d["url"], d["status"], fix_mojibake(d["body"]), d["fetched_at"], True, d.get("content_type", ""))
+        return Page(d["url"], d["status"], fix_mojibake(d["body"]), d["fetched_at"], True, d.get("content_type", ""),
+                    robots_disallowed=bool(d.get("robots_disallowed")))
 
     def _store(self, page: Page) -> None:
         if not self.persist:
@@ -92,6 +95,7 @@ class Fetcher:
         p = self._path(page.url)
         p.parent.mkdir(parents=True, exist_ok=True)
         rec = {"url": page.url, "status": page.status, "fetched_at": page.fetched_at,
+               "robots_disallowed": page.robots_disallowed,
                "content_type": page.content_type, "source": self.source, "body": page.body}
         p.write_bytes(gzip.compress(json.dumps(rec).encode(), 6))
         with open(self.raw_dir / "index.jsonl", "a") as f:
@@ -145,7 +149,8 @@ class Fetcher:
                 return c
         if self.offline:
             return Page(key_url, 0, "", "", False)
-        if self.obey_robots and not self.allowed(url):
+        disallowed = not self.allowed(url)          # always read robots.txt (crawl-delay is honoured either way)
+        if self.obey_robots and disallowed:
             self.stats["robots_blocked"] += 1
             return Page(key_url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
         self._throttle(url)
@@ -155,8 +160,10 @@ class Fetcher:
         except requests.RequestException as e:
             self.stats["errors"] += 1
             return Page(key_url, -1, str(e), now, False)
-        page = Page(key_url, r.status_code, r.text, now, False, r.headers.get("content-type", ""))
+        page = Page(key_url, r.status_code, r.text, now, False, r.headers.get("content-type", ""),
+                    robots_disallowed=disallowed)
         self.stats["fetched"] += 1
+        self.stats["robots_disallowed"] += int(disallowed)
         if r.status_code < 500 and self.persist:
             self._store(page)
         return page
@@ -172,7 +179,8 @@ class Fetcher:
                 return c
         if self.offline:
             return Page(key_url, 0, "", "", False)
-        if self.obey_robots and not self.allowed(url):
+        disallowed = not self.allowed(url)          # always read robots.txt (crawl-delay is honoured either way)
+        if self.obey_robots and disallowed:
             self.stats["robots_blocked"] += 1
             return Page(key_url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
         self._throttle(url)
@@ -182,8 +190,10 @@ class Fetcher:
         except requests.RequestException as e:
             self.stats["errors"] += 1
             return Page(key_url, -1, str(e), now, False)
-        page = Page(key_url, r.status_code, r.text, now, False, r.headers.get("content-type", ""))
+        page = Page(key_url, r.status_code, r.text, now, False, r.headers.get("content-type", ""),
+                    robots_disallowed=disallowed)
         self.stats["fetched"] += 1
+        self.stats["robots_disallowed"] += int(disallowed)
         if r.status_code < 500 and self.persist:
             self._store(page)
         return page
@@ -201,7 +211,8 @@ class Fetcher:
                 return c
         if self.offline:
             return Page(url, 0, "", "", False)
-        if check_robots and self.obey_robots and not self.allowed(url):
+        disallowed = check_robots and not self.allowed(url)   # always read robots.txt (crawl-delay honoured)
+        if disallowed and self.obey_robots:
             self.stats["robots_blocked"] += 1
             return Page(url, 0, "", datetime.now(timezone.utc).isoformat(), False, blocked_by_robots=True)
         self._throttle(url)
@@ -210,11 +221,13 @@ class Fetcher:
             r = self.s.get(url, timeout=timeout, headers=headers or {})
             if "charset" not in r.headers.get("content-type", "").lower():
                 r.encoding = "utf-8"
-            page = Page(url, r.status_code, fix_mojibake(r.text), now, False, r.headers.get("content-type", ""))
+            page = Page(url, r.status_code, fix_mojibake(r.text), now, False, r.headers.get("content-type", ""),
+                        robots_disallowed=disallowed)
         except requests.RequestException as e:
             self.stats["errors"] += 1
             return Page(url, -1, str(e), now, False)
         self.stats["fetched"] += 1
+        self.stats["robots_disallowed"] += int(disallowed)
         if r.status_code < 500 and self.persist:
             self._store(page)
         return page

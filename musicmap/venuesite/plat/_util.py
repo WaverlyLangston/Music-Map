@@ -22,6 +22,8 @@ def post_json(ctx, url: str, payload: dict, max_age_h: float | None = 6, headers
     ctx.stats["statuses"][str(p.status)] = ctx.stats["statuses"].get(str(p.status), 0) + 1
     if not p.ok and len(ctx.stats["errors"]) < 10:
         ctx.stats["errors"].append(f"{p.status} POST {url[:100]}")
+    if hasattr(ctx, "_note"):
+        ctx._note(p, url)
     ctx.pages[url] = p.fetched_at
     try:
         return (json.loads(p.body) if p.ok else None), p

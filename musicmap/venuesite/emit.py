@@ -74,7 +74,7 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
             if start and int(o.start_local[:2]) < 6:      # after-midnight set: the calendar day is the next one
                 start = (pd.Timestamp(o.date) + pd.Timedelta(days=1)).strftime("%Y-%m-%d") + f"T{o.start_local}:00"
             ev = {"source_event_id": o.obs_id, "source_url": o.event_url or o.source_url, "fetch_method": f"venue_site:{o.adapter}",
-                  "title": o.title, "date": o.date, "start": start,
+                  "title": (getattr(o, "event_name", None) or o.title), "date": o.date, "start": start,
                   "doors": f"{o.date}T{o.doors_local}:00" if isinstance(o.doors_local, str) else None,
                   "end": None, "status": o.status_raw or (o.status if o.status not in (None, "scheduled") else None),
                   "description": o.description_excerpt, "age": o.age_restriction or o.age_raw,
@@ -85,7 +85,13 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
                              "adapter": o.adapter, "adapter_version": int(o.adapter_version),
                              "config_version": int(o.config_version), "url_role": o.url_role,
                              "end_local": o.end_local, "price_advance": o.price_advance, "price_door": o.price_door,
-                             "page_url": o.source_url}}
+                             "page_url": o.source_url,
+                             **{k: getattr(o, k, None) for k in ("title_raw", "event_type", "purchase_minimum")
+                                if getattr(o, k, None)},
+                             **({"purchase_minimum_parsed": json.loads(o.purchase_minimum_parsed)}
+                                if getattr(o, "purchase_minimum_parsed", None) else {}),
+                             **({"robots_disallowed": True} if isinstance(o.extras, str)
+                                and '"robots_disallowed": true' in o.extras else {})}}
             plist, band = [], []
             for p in json.loads(o.performers) if isinstance(o.performers, str) else []:
                 if p.get("role") == "band":       # sidemen of the leader's group: kept as line-up, not as acts
