@@ -74,3 +74,10 @@
 - Phase 2 targets small, hip, DIY venues (calibration list in the round 2 prompt); discovery counts each venue's own
   December events and scoring uses that count where it beats aggregator volume.
 - `PRIVATE_DATA_TOKEN` is set and working (it was wrongly listed as missing).
+
+## Round 2 Phase 1 result (2026-12-11, session 2)
+- Two independent checker agents (initial + re-check). All 20 accepted venue ids stay accepted: the fields checked in
+  round 1 still pass, and every defect found in the new v1.2 fields was fixed and re-checked, except Five Spot NYE roles
+  and Terra Blues "Doc / Bryan Band" co-leader roles (open, minor). Bar LunAtico, Groove and Sour Mouse not accepted
+  (reasons in `acceptance.csv`).
+- New-field vetting rows (4 per accepted venue, 68) are the "Round 2 changes" tab of the vetting sheet.

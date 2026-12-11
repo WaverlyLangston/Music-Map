@@ -31,3 +31,7 @@ Emitted events carrying the flag: **54** (all Bar LunAtico).
 ## Other technical limits (not blocks)
 - Jazz at Lincoln Center Main Stage (rank 11): prices only appear on a JavaScript seat map. A headless browser in
   Actions could render it; not tried yet.
+
+- **TicketWeb event pages** (2026-12-11): the event pipeline's `ticketweb_events` collector got HTTP 403 after ~30 of
+  699 pages from Actions and stopped. Left blocked (no retries around it). Affects the VS4 price exception for
+  SmallsLIVE rooms.

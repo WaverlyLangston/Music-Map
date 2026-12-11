@@ -1,6 +1,6 @@
 # Venue sites — open decisions (for Waverly)
 
-1. **`PRIVATE_DATA_TOKEN`** — the workflow pushes raw pages, descriptions and bios to `Music-Map-private/venuesites/`
+1. **`PRIVATE_DATA_TOKEN`** — set and working (round 2; it was wrongly listed as missing). The workflow pushes raw pages, descriptions and bios to `Music-Map-private/venuesites/`
    only if this repo secret exists (a fine-grained token with write access to Music-Map-private). Without it they go
    to a 90-day Actions artifact, and reparsing from cache needs a refetch.
 2. **Venues that can't be collected within the rules** — Groove and Sour Mouse (Wix "Events Calendar" app needs a
@@ -27,3 +27,17 @@
 10. **Two conflict groups** (see `integration-report.md`): Smalls jam sessions shown *Free* (subtitle "no cover", no
    ticket link) where one source says $40; Cafe Wha? New Year's Eve shows the venue's lowest price ($25.95) where
    sellers show ranges up to $1,116. Confirm, or add a curated row.
+
+## Round 2 (2026-12-11)
+11. **SmallsLIVE prices under VS4** — with the venue page authoritative, SmallsLIVE price coverage on the map fell
+    from ~85% to ~4% (Mezzrow 79% → 11%, Jazzcultural 45% → 9%): the old prices came from aggregators, and the
+    exception (the event's own TicketWeb page) needs those pages fetched. The event pipeline's TicketWeb collector
+    got a 403 from TicketWeb after ~30 of 699 pages and stopped (bot block; left blocked). Options: keep VS4 as is
+    (no price shown), fetch TicketWeb pages slowly over several runs (checkpointed; may keep hitting 403), or allow
+    aggregator prices for these rooms when they agree with each other.
+12. **Berlin "Album Listening Party"** — count it as `album_release`, or keep the type empty (only "release" words
+    count now)?
+13. **Five Spot NYE** — dropped from the venue page in the latest runs (the site removed it on Dec 11, by the run
+    notes); the checker's Dec 10 copy still had it. Re-check on the next run.
+14. **Group A pool and calibration** — see the Phase 2 list in the round 2 report: Basement and Rubulad rank low
+    because no signal sees their December volume (Dice widget / no calendar page).
