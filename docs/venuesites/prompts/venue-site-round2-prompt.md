@@ -209,3 +209,10 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   trigger was refused by the session's permission check; not needed further. Discovery: 19 probes had been cut at
   120k before their summary keys (fixed, re-run); phase-2 ordering `musicmap/venuesite/diy.py` → `phase2_rank.csv`
   (README section). Next: checker results → fixes → integrate → Check-in A; then Phase 2 top 20.
+- **2026-12-11 ~12:15 ET (session 2) — Phase 1 done, Check-in A sent.** Two independent checkers
+  (`checker_round2*.md` in the session scratchpad; summaries in the decisions log and `acceptance.csv`). All 20 stay
+  accepted; LunAtico, Groove, Sour Mouse failed (reasons in `acceptance.csv`). Integrated (map 1,420, app 1,418;
+  `integration-report.md`); vetting tab "Round 2 changes" (68 rows); performer fetch triggered (`c122507`), local
+  review pending. Open decisions 11–14. **Next: Phase 2 batch 1** = top 10 group-A unblocked venues of
+  `data/venuesites/phase2_rank.csv` (verify each venue's own calendar first; group-A tags from discovery are hints),
+  configs on existing collectors, two runs, one checker; then emit → rebuild → short report + vetting rows.
