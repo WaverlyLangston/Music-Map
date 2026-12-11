@@ -1,0 +1,427 @@
+{
+ "venue_id": "v_0edbe38d2cea",
+ "venue_name": "Hotel Chantelle",
+ "probed_at": "2026-12-11T06:54:12+00:00",
+ "pages": [
+  {
+   "url": "https://www.hotelchantellenyc.com/private-events",
+   "final_url": "https://www.hotelchantellenyc.com/private-events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 11685,
+   "blocked": null,
+   "title": "Private Events & Buyouts | Hotel Chantelle, Lower East Side NYC",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "api.tripleseat.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 56,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-chantelle",
+     "https://posh.vip/e/new-years-eve-at-hotel-chantelle-1"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2605,
+   "dec_dates_in_text": 2,
+   "seconds": 0.46,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-chantelle",
+    "https://posh.vip/e/new-years-eve-at-hotel-chantelle-1"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "a[class=promo-item promo-barfest href=https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-ch]": [
+      {
+       "span[class=promo-when]": [
+        "'Sat, Dec 12'"
+       ]
+      },
+      {
+       "span[class=promo-what]": [
+        {
+         "span[class=promo-opt]": [
+          "'Lower East Side'"
+         ]
+        },
+        {
+         "em": [
+          "'Winter Bar Fest'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=promo-sub]": [
+        "'Check in at Chantelle 12\u20133 PM'"
+       ]
+      },
+      {
+       "span[class=promo-cta]": [
+        "'Get your wristband \u2192'"
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=promo-item promo-nye href=https://posh.vip/e/new-years-eve-at-hotel-chantelle-1]": [
+      {
+       "span[class=promo-when]": [
+        "'Thu, Dec 31'"
+       ]
+      },
+      {
+       "span[class=promo-what]": [
+        "'New Year\u2019s Eve'",
+        {
+         "em[class=promo-opt]": [
+          "'at Chantelle'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=promo-sub]": [
+        "'4-hour open bar, 9 PM \u2013 1 AM'"
+       ]
+      },
+      {
+       "span[class=promo-cta]": [
+        "'Get tickets \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.hotelchantelle.com/",
+   "final_url": "http://www.hotelchantelle.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 193041,
+   "blocked": null,
+   "title": "Home - Hotel Chantelle",
+   "jsonld_types": {
+    "Person": 2,
+    "Organization": 1,
+    "WebSite": 1,
+    "ImageObject": 1,
+    "WebPage": 1,
+    "Article": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "hotelchantelle.com",
+    "scripts.mediavine.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 60,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6512,
+   "dec_dates_in_text": 10,
+   "seconds": 0.81,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://hotelchantelle.com/comments/feed/",
+    "https://hotelchantelle.com/feed/",
+    "https://hotelchantelle.com/wp-json/",
+    "https://hotelchantelle.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhotelchantelle.com%2F",
+    "https://hotelchantelle.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhotelchantelle.com%2F&#038;format=xml",
+    "https://hotelchantelle.com/wp-json/sstats/v1/click",
+    "https://hotelchantelle.com/wp-json/sstats/v1/track",
+    "https://hotelchantelle.com/wp-json/wp/v2/pages/956"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-chantelle",
+   "final_url": "https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-chantelle",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 90204,
+   "blocked": null,
+   "title": "Lower East Side Winter Bar Fest \u2014 Check-In at Hotel Chantelle | Hotel Chantelle NYC | Sat, Dec 12, 2026 | Hotel Chantelle",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 121,
+   "dec_dates_in_text": 1,
+   "seconds": 0.56,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.hotelchantellenyc.com/",
+   "final_url": "https://www.hotelchantellenyc.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 19408,
+   "blocked": null,
+   "title": "Hotel Chantelle | Rooftop Bar & Nightclub, 92 Ludlow St, Lower East Side NYC",
+   "jsonld_types": {
+    "NightClub": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 61,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-chantelle",
+     "https://posh.vip/e/new-years-eve-at-hotel-chantelle-1"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3137,
+   "dec_dates_in_text": 4,
+   "seconds": 0.39,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-chantelle",
+    "https://posh.vip/e/new-years-eve-at-hotel-chantelle-1",
+    "https://posh.vip/g/hotelchantellenyc"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "a[class=promo-item promo-barfest href=https://posh.vip/e/lower-east-side-winter-bar-fest-checkin-at-hotel-ch]": [
+      {
+       "span[class=promo-when]": [
+        "'Sat, Dec 12'"
+       ]
+      },
+      {
+       "span[class=promo-what]": [
+        {
+         "span[class=promo-opt]": [
+          "'Lower East Side'"
+         ]
+        },
+        {
+         "em": [
+          "'Winter Bar Fest'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=promo-sub]": [
+        "'Check in at Chantelle 12\u20133 PM'"
+       ]
+      },
+      {
+       "span[class=promo-cta]": [
+        "'Get your wristband \u2192'"
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=promo-item promo-nye href=https://posh.vip/e/new-years-eve-at-hotel-chantelle-1]": [
+      {
+       "span[class=promo-when]": [
+        "'Thu, Dec 31'"
+       ]
+      },
+      {
+       "span[class=promo-what]": [
+        "'New Year\u2019s Eve'",
+        {
+         "em[class=promo-opt]": [
+          "'at Chantelle'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=promo-sub]": [
+        "'4-hour open bar, 9 PM \u2013 1 AM'"
+       ]
+      },
+      {
+       "span[class=promo-cta]": [
+        "'Get tickets \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "https://www.hotelchantellenyc.com/hotel-chantelle-event-deck.pdf",
+   "final_url": "https://www.hotelchantellenyc.com/hotel-chantelle-event-deck.pdf",
+   "status": 200,
+   "content_type": "application/pdf",
+   "bytes": 6046607,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4852316,
+   "dec_dates_in_text": 0,
+   "seconds": 2.82,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Event deck')"
+  },
+  {
+   "url": "https://hotelchantelle.com/best-shower-heads-for-handicapped/",
+   "final_url": "https://hotelchantelle.com/best-shower-heads-for-handicapped/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 207124,
+   "blocked": null,
+   "title": "Best Shower Heads For Handicapped - 2026 Reviews - Hotel Chantelle",
+   "jsonld_types": {
+    "Person": 2,
+    "Organization": 1,
+    "WebSite": 1,
+    "ImageObject": 1,
+    "WebPage": 1,
+    "BlogPosting": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "hotelchantelle.com",
+    "scripts.mediavine.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 87,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 23639,
+   "dec_dates_in_text": 7,
+   "seconds": 0.18,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://hotelchantelle.com/comments/feed/",
+    "https://hotelchantelle.com/feed/",
+    "https://hotelchantelle.com/wp-json/",
+    "https://hotelchantelle.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhotelchantelle.com%2Fbest-shower-heads-for-handicapped%2F",
+    "https://hotelchantelle.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhotelchantelle.com%2Fbest-shower-heads-for-handicapped%2F&#038;format=xml",
+    "https://hotelchantelle.com/wp-json/sstats/v1/click",
+    "https://hotelchantelle.com/wp-json/sstats/v1/track",
+    "https://hotelchantelle.com/wp-json/wp/v2/posts/17768"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Best Shower Heads For Handicapped \u2013 2026')"
+  }
+ ],
+ "group": "B",
+ "collector": "posh",
+ "platforms": [
+  "wordpress",
+  "posh"
+ ],
+ "blocked": false,
+ "own_dec_events": 3
+}

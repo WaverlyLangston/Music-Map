@@ -1,0 +1,599 @@
+{
+ "venue_id": "v_8983f4756a75",
+ "venue_name": "Stone Circle Theatre",
+ "probed_at": "2026-12-11T06:54:12+00:00",
+ "pages": [
+  {
+   "url": "https://stonecircletheatre.org/events.ics",
+   "final_url": "https://stonecircletheatre.org/events.ics",
+   "status": 200,
+   "content_type": "text/calendar; charset=utf-8",
+   "bytes": 5091,
+   "blocked": null,
+   "ical_events": 12,
+   "seconds": 0.74,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://stonecircletheatre.org/events",
+   "final_url": "https://stonecircletheatre.org/events",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 65404,
+   "blocked": null,
+   "title": "Events | Stone Circle Theatre",
+   "jsonld_types": {
+    "Event": 12
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Angel's Frequency: an indie winter's eve",
+    "startDate": "2026-12-11T19:00:00-05:00",
+    "endDate": "2026-12-11T22:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "description": "+ . Welcome to Angel's Frequency . +\na small indie music fes",
+    "location": {
+     "@type": "Place",
+     "name": "Stone Circle Theatre",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "59-14 70th Avenue",
+      "addressLocality": "Ridgewood",
+      "addressRegion": "NY",
+      "postalCode": "11385",
+      "addressCountry": "US"
+     }
+    },
+    "image": [
+     1,
+     "https://theticketingco.imgix.net/events/14371/banner-vq9qddb"
+    ],
+    "url": "https://stonecircletheatre.org/events/angels-frequency-indie",
+    "offers": {
+     "@type": "Offer",
+     "url": "https://theticketing.co/e/angels-frequency-indie-winters-eve",
+     "availability": "https://schema.org/InStock"
+    },
+    "performer": [
+     6,
+     {
+      "@type": "PerformingGroup",
+      "name": "Alicia Mihalko"
+     }
+    ],
+    "organizer": {
+     "@type": "Organization",
+     "name": "Stone Circle Theatre",
+     "url": "https://stonecircletheatre.org"
+    }
+   },
+   "jsonld_events": 12,
+   "jsonld_sample": [
+    {
+     "name": "Angel's Frequency: an indie winter's eve",
+     "startDate": "2026-12-11T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Stone Circle Theatre",
+     "has_address": true,
+     "performers": 6,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Continuousness 2026",
+     "startDate": "2026-12-12T12:00:00-05:00",
+     "doorTime": null,
+     "venue": "Stone Circle Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "startDate",
+      "typicalAgeRange",
+      "url"
+     ]
+    },
+    {
+     "name": "Continuousness 2026",
+     "startDate": "2026-12-19T12:00:00-05:00",
+     "doorTime": null,
+     "venue": "Stone Circle Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "startDate",
+      "typicalAgeRange",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 73,
+    "eventish": 22,
+    "eventish_sample": [
+     "https://stonecircletheatre.org/events/angels-frequency-indie-winters-eve",
+     "https://stonecircletheatre.org/events/aster-drew-felix-ambach-release-show",
+     "https://stonecircletheatre.org/events/continousness-2026",
+     "https://stonecircletheatre.org/events/fsanvlk",
+     "https://stonecircletheatre.org/events/harajuku-market-nyc-nyfw",
+     "https://stonecircletheatre.org/events/hypercygnet",
+     "https://stonecircletheatre.org/events/marlow-sings-scott-walker-a-scott-walker-tribute",
+     "https://stonecircletheatre.org/events/nett-darsie-release-show",
+     "https://stonecircletheatre.org/events/outersonics-12-17-26",
+     "https://stonecircletheatre.org/events/sdafgag",
+     "https://stonecircletheatre.org/events/the-true-meaning-of-christmas",
+     "https://theticketing.co/e/angels-frequency-indie-winters-eve"
+    ],
+    "ical": [
+     "webcal://stonecircletheatre.org/events.ics",
+     "https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fstonecircletheatre.org%2Fevents.ics"
+    ],
+    "pagination": []
+   },
+   "text_len": 2668,
+   "dec_dates_in_text": 6,
+   "seconds": 1.47,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://theticketing.co/widgets/o/stonecircletheatrenyc?version=beta&theme=dark&text-color=white&remove-header=true"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fstonecircletheatre.org%2Fevents.ics",
+    "https://stonecircletheatre.org/events.ics"
+   ],
+   "skeleton": [
+    {
+     "article[class=ev]": [
+      {
+       "a[class=ev-thumb href=/events/angels-frequency-indie-winters-eve]": [
+        "img"
+       ]
+      },
+      {
+       "div[class=ev-date]": [
+        {
+         "span": [
+          "'Fri'"
+         ]
+        },
+        {
+         "strong": [
+          "'11'"
+         ]
+        },
+        {
+         "span": [
+          "'Dec'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=ev-body]": [
+        {
+         "h4[class=ev-title]": [
+          {
+           "a[href=/events/angels-frequency-indie-winters-eve]": [
+            "'Angel's Frequency: an indie winter's eve'"
+           ]
+          }
+         ]
+        },
+        {
+         "p[class=ev-meta]": [
+          "'Fri, Dec 11, 7\u201310 PM \u00b7 Stone Circle Sanc'"
+         ]
+        },
+        {
+         "div[class=ev-actions]": [
+          {
+           "a[class=btn btn--small href=https://theticketing.co/e/angels-frequency-indie-winters-eve]": [
+            "'Tickets'"
+           ]
+          },
+          {
+           "a[class=ev-more href=/events/angels-frequency-indie-winters-eve]": [
+            "'Details'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=ev-body]": [
+      {
+       "h4[class=ev-title]": [
+        {
+         "a[href=/events/angels-frequency-indie-winters-eve]": [
+          "'Angel's Frequency: an indie winter's eve'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=ev-meta]": [
+        "'Fri, Dec 11, 7\u201310 PM \u00b7 Stone Circle Sanc'"
+       ]
+      },
+      {
+       "div[class=ev-actions]": [
+        {
+         "a[class=btn btn--small href=https://theticketing.co/e/angels-frequency-indie-winters-eve]": [
+          "'Tickets'"
+         ]
+        },
+        {
+         "a[class=ev-more href=/events/angels-frequency-indie-winters-eve]": [
+          "'Details'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T19:00:00-05:00",
+    "2026-12-12T12:00:00-05:00",
+    "2026-12-19T12:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 10,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://stonecircletheatre.org",
+   "final_url": "https://stonecircletheatre.org",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 23719,
+   "blocked": null,
+   "title": "Stone Circle Theatre | Ridgewood Community Theatre",
+   "jsonld_types": {
+    "PerformingArtsTheater": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 25,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4237,
+   "dec_dates_in_text": 0,
+   "seconds": 1.87,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "webcal://stonecircletheatre.org/events.ics",
+   "final_url": "webcal://stonecircletheatre.org/events.ics",
+   "status": -1,
+   "content_type": "",
+   "bytes": 82,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 82,
+   "dec_dates_in_text": 0,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Apple / Outlook')"
+  },
+  {
+   "url": "https://stonecircletheatre.org/events.rss",
+   "final_url": "https://stonecircletheatre.org/events.rss",
+   "status": 200,
+   "content_type": "application/rss+xml; charset=utf-8",
+   "bytes": 4718,
+   "blocked": null,
+   "xml": {
+    "locs": 0,
+    "sample": [],
+    "items": 11,
+    "vevents": 0
+   },
+   "seconds": 2.06,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('RSS')"
+  },
+  {
+   "url": "https://stonecircletheatre.org/events/sdafgag",
+   "final_url": "https://stonecircletheatre.org/events/sdafgag",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 9959,
+   "blocked": null,
+   "title": "CHERM, BROWSING, PAT FAKING, CLUB AQUA @ STONE CIRCLE THEATRE | Stone Circle Theatre",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "CHERM, BROWSING, PAT FAKING, CLUB AQUA @ STONE CIRCLE THEATR",
+    "startDate": "2026-12-18T18:00:00-05:00",
+    "endDate": "2026-12-18T22:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "description": "Cherm is an alternative music project based in Brooklyn, NY.",
+    "location": {
+     "@type": "Place",
+     "name": "Stone Circle Theatre",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "59-14 70th Avenue",
+      "addressLocality": "Ridgewood",
+      "addressRegion": "NY",
+      "postalCode": "11385",
+      "addressCountry": "US"
+     }
+    },
+    "image": [
+     1,
+     "https://theticketingco.imgix.net/events/14414/banner-q6x14ui"
+    ],
+    "url": "https://stonecircletheatre.org/events/sdafgag",
+    "offers": {
+     "@type": "Offer",
+     "url": "https://theticketing.co/e/sdafgag",
+     "availability": "https://schema.org/InStock",
+     "price": "17.32",
+     "priceCurrency": "USD"
+    },
+    "performer": [
+     4,
+     {
+      "@type": "PerformingGroup",
+      "name": "CHERM"
+     }
+    ],
+    "organizer": {
+     "@type": "Organization",
+     "name": "Stone Circle Theatre",
+     "url": "https://stonecircletheatre.org"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "CHERM, BROWSING, PAT FAKING, CLUB AQUA @ STONE CIRCLE THEATRE",
+     "startDate": "2026-12-18T18:00:00-05:00",
+     "doorTime": null,
+     "venue": "Stone Circle Theatre",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 17,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://stonecircletheatre.org/events/sdafgag#main",
+     "https://stonecircletheatre.org/events/sdafgag.ics",
+     "https://theticketing.co/e/sdafgag"
+    ],
+    "ical": [
+     "https://stonecircletheatre.org/events/sdafgag.ics"
+    ],
+    "pagination": []
+   },
+   "text_len": 499,
+   "dec_dates_in_text": 1,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=evp-body]": [
+      {
+       "p[class=evp-back]": [
+        {
+         "a[href=/events]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=evp-title]": [
+        "'CHERM, BROWSING, PAT FAKING, CLUB AQUA @'"
+       ]
+      },
+      {
+       "p[class=evp-when]": [
+        "'Friday, December 18, 2026, 6\u201310 PM'"
+       ]
+      },
+      {
+       "p[class=evp-place]": [
+        "'Stone Circle Sanctuary, 59-14 70th Avenu'"
+       ]
+      },
+      {
+       "div[class=evp-actions]": [
+        {
+         "a[class=btn href=https://theticketing.co/e/sdafgag]": [
+          "'Tickets'"
+         ]
+        },
+        {
+         "button[class=btn btn--small btn--ghost share-btn]": [
+          {
+           "span": [
+            "'Share'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=evp-cal]": [
+        {
+         "a[href=https://calendar.google.com/calendar/render?action=TEMPLATE&text=CHERM]": [
+          "'Google Calendar'"
+         ]
+        },
+        {
+         "a[href=/events/sdafgag.ics]": [
+          "'Apple / Outlook (.ics)'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-18T18:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event",
+  "ical"
+ ],
+ "blocked": false,
+ "own_dec_events": 10
+}

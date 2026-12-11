@@ -1,0 +1,1126 @@
+{
+ "venue_id": "v_4af7d270042e",
+ "venue_name": "Loove Labs Annex",
+ "probed_at": "2026-12-11T06:54:12+00:00",
+ "pages": [
+  {
+   "url": "https://www.theloove.com/pages/events",
+   "final_url": "https://www.theloove.com/pages/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 400232,
+   "blocked": null,
+   "title": "events\n \u2013 loove labs",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.shopify.com",
+    "shop.app",
+    "theloove.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 117,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 15539,
+   "dec_dates_in_text": 5,
+   "seconds": 1.12,
+   "robots_blocked": false,
+   "platforms": [
+    "shopify"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://theloove.com/api/collect"
+   ],
+   "skeleton": [
+    {
+     "article[class=event-row]": [
+      "'Top Row: Schedule + Event Card + Descrip'",
+      {
+       "div[class=event-row__top]": [
+        "'Schedule Block - Uses configurable color'",
+        {
+         "div[class=event-schedule-container]": [
+          {
+           "div[class=event-schedule color-scheme-2]": [
+            {
+             "span[class=event-schedule__month]": [
+              "'Nov'"
+             ]
+            },
+            {
+             "span[class=event-schedule__day]": [
+              "'28'"
+             ]
+            },
+            {
+             "span[class=event-schedule__time]": [
+              "'8:00 PM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'Event Card (Image)'",
+        {
+         "div[class=event-card]": [
+          {
+           "div[class=event-card__date-overlay]": [
+            {
+             "span[class=event-card__date-overlay__month]": [
+              "'Nov'"
+             ]
+            },
+            {
+             "span[class=event-card__date-overlay__day]": [
+              "'28'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[class=event-card__link href=/products/brandon-ross-immortal-abandon-solo-guitar-1]": [
+            "img[class=event-card__image]"
+           ]
+          }
+         ]
+        },
+        "'Description'",
+        {
+         "div[class=event-description]": [
+          {
+           "h3[class=event-description__title]": [
+            {
+             "a[href=/products/brandon-ross-immortal-abandon-solo-guitar-1]": [
+              "'Brandon Ross: Immortal Abandon (Solo Gui'"
+             ]
+            }
+           ]
+          },
+          {
+           "p[class=event-description__text]": [
+            "'Brandon Ross played Immortal Abandon at '"
+           ]
+          },
+          {
+           "div[class=event-description__cta]": [
+            {
+             "a[class=event-description__button href=/products/brandon-ross-immortal-abandon-solo-guitar-1]": [
+              "'Get Tickets'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Bottom Row: Artists'",
+      {
+       "div[class=event-row__bottom]": [
+        "'Empty space to align with schedule colum'",
+        "div",
+        "'Artists Grid'",
+        {
+         "div[class=event-artists]": [
+          {
+           "p[class=event-artists__label]": [
+            "'Featured Artists'"
+           ]
+          },
+          {
+           "div[class=event-artists__grid]": [
+            {
+             "a[class=artist-card artist-card--leader href=/pages/artist/brandon-ross]": [
+              "img[class=artist-card__image]",
+              {
+               "span[class=artist-card__name]": [
+                "'Brandon Ross'"
+               ]
+              },
+              {
+               "span[class=artist-card__instrument]": [
+                "'Guitar'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-artists__grid]": [
+      {
+       "a[class=artist-card artist-card--leader href=/pages/artist/tc-the-3rd]": [
+        "img[class=artist-card__image]",
+        {
+         "span[class=artist-card__name]": [
+          "'TC The 3rd'"
+         ]
+        },
+        {
+         "span[class=artist-card__instrument]": [
+          "'Voice, Poetry'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=artist-card artist-card--leader href=/pages/artist/brad-walrond]": [
+        "img[class=artist-card__image]",
+        {
+         "span[class=artist-card__name]": [
+          "'Brad Walrond'"
+         ]
+        },
+        {
+         "span[class=artist-card__instrument]": [
+          "'Poetry'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=artist-card artist-card--leader href=/pages/artist/marcus-persiani]": [
+        "img[class=artist-card__image]",
+        {
+         "span[class=artist-card__name]": [
+          "'Marcus Persiani'"
+         ]
+        },
+        {
+         "span[class=artist-card__instrument]": [
+          "'Piano'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=artist-card artist-card--leader href=/pages/artist/lonnie-plaxico]": [
+        "img[class=artist-card__image]",
+        {
+         "span[class=artist-card__name]": [
+          "'Lonnie Plaxico'"
+         ]
+        },
+        {
+         "span[class=artist-card__instrument]": [
+          "'Bass, Double Bass'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=artist-card artist-card--leader href=/pages/artist/taru-alexander]": [
+        "img[class=artist-card__image]",
+        {
+         "span[class=artist-card__name]": [
+          "'Taru Alexander'"
+         ]
+        },
+        {
+         "span[class=artist-card__instrument]": [
+          "'Percussion, Drums'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.theloove.com/",
+   "final_url": "https://www.theloove.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 648889,
+   "blocked": null,
+   "title": "LOOVE lit and LPs\n \u2013 loove labs",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.shopify.com",
+    "shop.app",
+    "theloove.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 139,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://www.theloove.com/collections/4-books-political"
+    ],
+    "pagination": []
+   },
+   "text_len": 11208,
+   "dec_dates_in_text": 2,
+   "seconds": 1.45,
+   "robots_blocked": false,
+   "platforms": [
+    "shopify"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://theloove.com/api/collect"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.theloove.com/products/jazz-and-poetry-of-the-spirit-2",
+   "final_url": "https://www.theloove.com/products/jazz-and-poetry-of-the-spirit-2",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 293088,
+   "blocked": null,
+   "title": "One Breath Rising: Jazz & Poetry of the Spirit\n \u2013 loove labs",
+   "jsonld_types": {
+    "Organization": 1,
+    "Product": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.shopify.com",
+    "shop.app",
+    "theloove.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 45,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4505,
+   "dec_dates_in_text": 1,
+   "seconds": 1.29,
+   "robots_blocked": false,
+   "platforms": [
+    "shopify"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://theloove.com/api/collect"
+   ],
+   "skeleton": [
+    {
+     "span[class=product-artist-display__list]": [
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/tc-the-3rd]": [
+        "'TC The 3rd'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/brad-walrond]": [
+        "'Brad Walrond'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/marcus-persiani]": [
+        "'Marcus Persiani'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/lonnie-plaxico]": [
+        "'Lonnie Plaxico'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/taru-alexander]": [
+        "'Taru Alexander'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-artists-block__grid]": [
+      {
+       "a[class=event-artists-block__card event-artists-block__card--leader href=/pages/artist/tc-the-3rd]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'TC The 3rd'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Voice, Poetry'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card event-artists-block__card--leader href=/pages/artist/brad-walrond]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Brad Walrond'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Poetry'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card event-artists-block__card--leader href=/pages/artist/marcus-persiani]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Marcus Persiani'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Piano'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card event-artists-block__card--leader href=/pages/artist/lonnie-plaxico]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Lonnie Plaxico'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Bass, Double Bass'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card event-artists-block__card--leader href=/pages/artist/taru-alexander]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Taru Alexander'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Percussion, Drums'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.theloove.com/products/chris-morrisseys-sans-vox-quintet",
+   "final_url": "https://www.theloove.com/products/chris-morrisseys-sans-vox-quintet",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 300115,
+   "blocked": null,
+   "title": "Chris Morrissey's Sans Vox Quintet\n \u2013 loove labs",
+   "jsonld_types": {
+    "Organization": 1,
+    "Product": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.shopify.com",
+    "shop.app",
+    "theloove.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 43,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4524,
+   "dec_dates_in_text": 2,
+   "seconds": 1.7,
+   "robots_blocked": false,
+   "platforms": [
+    "shopify"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://theloove.com/api/collect"
+   ],
+   "skeleton": [
+    {
+     "span[class=product-artist-display__list]": [
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/chris-morrissey]": [
+        "'Chris Morrissey'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/marvin-sewell]": [
+        "'Marvin Sewell'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/sam-newsome]": [
+        "'Sam Newsome'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/steven-bernstein]": [
+        "'Steven Bernstein'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/dan-weiss]": [
+        "'Dan Weiss'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-artists-block__grid]": [
+      {
+       "a[class=event-artists-block__card event-artists-block__card--leader href=/pages/artist/chris-morrissey]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Chris Morrissey'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Bass, Double Bass'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card href=/pages/artist/marvin-sewell]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Marvin Sewell'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Guitar'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card href=/pages/artist/sam-newsome]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Sam Newsome'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Saxophone'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card href=/pages/artist/steven-bernstein]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Steven Bernstein'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Trumpet'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=event-artists-block__card href=/pages/artist/dan-weiss]": [
+        "img[class=event-artists-block__image]",
+        {
+         "span[class=event-artists-block__name]": [
+          "'Dan Weiss'"
+         ]
+        },
+        {
+         "span[class=event-artists-block__instrument]": [
+          "'Drums'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.theloove.com/products/winter-jazzfest-brooklyn-marathon-2027",
+   "final_url": "https://www.theloove.com/products/winter-jazzfest-brooklyn-marathon-2027",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 296519,
+   "blocked": null,
+   "title": "Winter Jazzfest Brooklyn Marathon 2027: Fully Altered Stage\n \u2013 loove labs",
+   "jsonld_types": {
+    "Organization": 1,
+    "Product": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.shopify.com",
+    "shop.app",
+    "theloove.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 50,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://tickets.venuepilot.com/e/marathon-winter-jazzfest-2027-2027-01-12-winter-jazzfest-new-york-28f7cf"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4461,
+   "dec_dates_in_text": 0,
+   "seconds": 1.65,
+   "robots_blocked": false,
+   "platforms": [
+    "venuepilot_widget",
+    "shopify"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://tickets.venuepilot.com/e/marathon-winter-jazzfest-2027-2027-01-12-winter-jazzfest-new-york-28f7cf"
+   ],
+   "api_hints": [
+    "https://theloove.com/api/collect"
+   ],
+   "skeleton": [
+    {
+     "span[class=product-artist-display__list]": [
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/virginia-macdonald]": [
+        "'Virginia MacDonald'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/lux-quartet]": [
+        "'Lux Quartet'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/simon-moullier]": [
+        "'Simon Moullier'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/nasheet-waits]": [
+        "'Nasheet Waits'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/eric-revis]": [
+        "'Eric Revis'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/david-virelles]": [
+        "'David Virelles'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/pan-amsterdam]": [
+        "'Pan Amsterdam'"
+       ]
+      }
+     ]
+    },
+    {
+     "p": [
+      "'Brooklyn Marathon passes ($95 incl. fees'",
+      {
+       "a[href=https://tickets.venuepilot.com/e/marathon-winter-jazzfest-2027-2027-01]": [
+        "'Winter Jazzfest'"
+       ]
+      },
+      "'.'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.theloove.com/collections/4-books-music",
+   "final_url": "https://www.theloove.com/collections/4-books-music",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 445001,
+   "blocked": null,
+   "title": "4-books-music\n \u2013 loove labs",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.shopify.com",
+    "shop.app",
+    "theloove.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 79,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://www.theloove.com/products/music-theory-for-practical-people?variant=47272129954099",
+     "https://www.theloove.com/products/music-theory-for-practical-people?variant=47272129954099",
+     "https://www.theloove.com/products/music-theory-for-practical-people?variant=47272129954099"
+    ],
+    "pagination": []
+   },
+   "text_len": 6198,
+   "dec_dates_in_text": 0,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [
+    "shopify"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://theloove.com/api/collect"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('4-books-music')"
+  },
+  {
+   "url": "https://www.theloove.com/products/afa-interspace-william-parker-residency-apr-8",
+   "final_url": "https://www.theloove.com/products/afa-interspace-william-parker-residency-apr-8",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 292698,
+   "blocked": null,
+   "title": "AFA inter(space) William Parker Residency Apr 8\n \u2013 loove labs",
+   "jsonld_types": {
+    "Organization": 1,
+    "Product": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.shopify.com",
+    "shop.app",
+    "theloove.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 42,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.artsforart.org/event/interspace-apr-8/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4403,
+   "dec_dates_in_text": 0,
+   "seconds": 1.61,
+   "robots_blocked": false,
+   "platforms": [
+    "shopify"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://theloove.com/api/collect"
+   ],
+   "skeleton": [
+    {
+     "span[class=product-artist-display__list]": [
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/william-parker]": [
+        "'William Parker'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/artist-gabby-fluke-mogul]": [
+        "'Fluke-Mogul'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/artist-melissa-almaguer]": [
+        "'Melissa Almaguer'"
+       ]
+      },
+      {
+       "span[class=product-artist-display__sep]": [
+        "'\u00b7'"
+       ]
+      },
+      {
+       "a[class=product-artist-display__name product-artist-display__link href=/pages/artist/artist-tcheser-holmes]": [
+        "'Tcheser Holmes'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=spacing-style text-block text-block--AUyt5SW9ZQVB6ZUZlT__text_RxgdQL c]": [
+      {
+       "p": [
+        {
+         "strong": [
+          "'Inter(space) Residency Series'"
+         ]
+        },
+        "'at'",
+        {
+         "strong": [
+          "'LOOVE Annex'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'Wednesday, April 8, 2026, 7:00-10:00 PM'"
+       ]
+      },
+      {
+       "p": [
+        "'Presented by'",
+        {
+         "strong": [
+          "'Arts for Art'"
+         ]
+        }
+       ]
+      },
+      "hr",
+      {
+       "p": [
+        {
+         "strong": [
+          "'7:00 PM'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'G'",
+        {
+         "span": [
+          "'abby Fluke-Mogul - violin'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "span": [
+          "'Melissa Almaguer - percussion & movement'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'8:00 PM'"
+         ]
+        },
+        "meta"
+       ]
+      },
+      {
+       "p": [
+        "'Gabby Fluke-Mogul \u2013 violin'"
+       ]
+      },
+      {
+       "p": [
+        "'William Parker \u2013 bass'"
+       ]
+      },
+      {
+       "p": [
+        "'Tcheser Holmes \u2013 drum'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'9:00 PM'"
+         ]
+        },
+        "'\u2014 William Parker's Pocketwatch'"
+       ]
+      },
+      {
+       "p": [
+        "'William Parker \u2013 composition, conducting'"
+       ]
+      },
+      {
+       "p": [
+        "'Rob Brown, Aakash Mitta, Devin Waldman \u2013'"
+       ]
+      },
+      {
+       "p": [
+        "'Alfredo Colon, Isaiah Barr \u2013 tenor'"
+       ]
+      },
+      {
+       "p": [
+        "'Dave Sewelson \u2013 baritone'"
+       ]
+      },
+      {
+       "p": [
+        "'Diego Hedez \u2013 trumpet'"
+       ]
+      },
+      {
+       "p": [
+        "'Colin Babcock, Masahiko Kono \u2013 trombone '"
+       ]
+      },
+      {
+       "p": [
+        "'Juan Pablo Carletti \u2013 drums'"
+       ]
+      },
+      {
+       "p": [
+        "'Hans Young Binter \u2013 piano'"
+       ]
+      },
+      {
+       "p": [
+        "'Ellen Christi, Kyoko Kitamura \u2013 voice'"
+       ]
+      },
+      {
+       "p": [
+        "'Patricia Nicholson \u2013 voice, spoken word'"
+       ]
+      },
+      "hr",
+      {
+       "p": [
+        "'Tickets $3\u201325 (suggested $25 / pay what '"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'\ud83c\udf9f Tickets available through Arts for Art'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://www.artsforart.org/event/interspace-apr-8/]": [
+          "'https://www.artsforart.org/event/intersp'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "br"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('earlier! AFA inter(space) William Parker')"
+  }
+ ],
+ "group": "A",
+ "collector": "venuepilot",
+ "platforms": [
+  "shopify",
+  "venuepilot_widget",
+  "venuepilot"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}

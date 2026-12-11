@@ -1,0 +1,605 @@
+{
+ "venue_id": "v_8cf3fb24ed14",
+ "venue_name": "The Ear Inn",
+ "probed_at": "2026-12-11T06:54:12+00:00",
+ "pages": [
+  {
+   "url": "http://www.theearinn.com/music-schedule",
+   "final_url": "http://www.theearinn.com/music-schedule",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 252462,
+   "blocked": null,
+   "title": "The Ear Inn \u2014 Music Schedule",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 269,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "http://www.theearinn.com/music-schedule/2021/6/13/jon-erik-kellso-and-the-earregulars-return-on-sundays-in-june-1-330pm-weather-permitting-outdoor-show-psjj5?format=ical",
+     "http://www.theearinn.com/music-schedule/2026/8/19/back-alley-dolls-1?format=ical",
+     "http://www.theearinn.com/music-schedule/2018/12/16/christmas-party-with-mule-bone?format=ical",
+     "http://www.theearinn.com/music-schedule/2021/5/17/dirty-water-dogs?format=ical",
+     "http://www.theearinn.com/music-schedule/2021/6/13/jon-erik-kellso-and-the-earregulars-return-on-sundays-in-june-1-330pm-weather-permitting-outdoor-show?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 22182,
+   "dec_dates_in_text": 28,
+   "seconds": 0.5,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-13]": [
+          "'Sunday, December 13, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-12hr]": [
+          {
+           "time[class=event-time-12hr-start datetime=2026-12-13]": [
+            "'8:00\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-13]": [
+            "'11:00\u202fPM'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=event-time-24hr]": [
+          {
+           "time[class=event-time-24hr-start datetime=2026-12-13]": [
+            "'20:00'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-13]": [
+            "'23:00'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'The Ear Inn'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=326 Spring Street Lower Manhattan, NY, 10013 ]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=The%20EarReg]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/music-schedule/2021/6/13/jon-erik-kellso-and-the-earregulars-return-o]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-16]": [
+          "'Wed, Dec 16, 2026'"
+         ]
+        },
+        {
+         "span[class=eventlist-meta-time]": [
+          {
+           "time[class=event-time-12hr datetime=2026-12-16]": [
+            "'11:00\u202fPM'"
+           ]
+          },
+          {
+           "time[class=event-time-24hr datetime=2026-12-16]": [
+            "'23:00'"
+           ]
+          }
+         ]
+        },
+        "span[class=event-datetime-divider]",
+        {
+         "time[class=event-date datetime=2026-12-17]": [
+          "'Thu, Dec 17, 2026'"
+         ]
+        },
+        {
+         "span[class=eventlist-meta-time]": [
+          {
+           "time[class=event-time-12hr datetime=2026-12-17]": [
+            "'2:00\u202fAM'"
+           ]
+          },
+          {
+           "time[class=event-time-24hr datetime=2026-12-17]": [
+            "'02:00'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'The Ear Inn'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=326 Spring Street Lower Manhattan, NY, 10013 ]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Back%20Alley]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/music-schedule/2026/8/19/back-alley-dolls-1?format=ical]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 8,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://earinn.com/",
+   "final_url": "https://earinn.com/",
+   "status": -1,
+   "content_type": "",
+   "bytes": 243,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 243,
+   "dec_dates_in_text": 0,
+   "seconds": 0.12,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.theearinn.com/music-schedule/2019/10/30/mulebone",
+   "final_url": "http://www.theearinn.com/music-schedule/2019/10/30/mulebone",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 79424,
+   "blocked": null,
+   "title": "Mulebone \u2014 The Ear Inn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Mulebone \u2014 The Ear Inn",
+    "startDate": "2026-11-25T23:00:00-0500",
+    "endDate": "2026-11-26T02:00:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/56b9615fb6aa60109e0601"
+    ],
+    "location": {
+     "name": "",
+     "address": "",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Mulebone \u2014 The Ear Inn",
+     "startDate": "2026-11-25T23:00:00-0500",
+     "doorTime": null,
+     "venue": "",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "http://www.theearinn.com/music-schedule/2019/10/30/mulebone?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1465,
+   "dec_dates_in_text": 0,
+   "seconds": 1.54,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Mulebone'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-11-25]": [
+            "'Wednesday, November 25, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-11-25]": [
+              "'11:00\u202fPM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-11-25]": [
+              "'23:00'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          "br",
+          {
+           "time[class=event-date datetime=2026-11-26]": [
+            "'Thursday, November 26, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-11-26]": [
+              "'2:00\u202fAM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-11-26]": [
+              "'02:00'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Mulebone&dat]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/music-schedule/2019/10/30/mulebone?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-25T23:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "http://www.theearinn.com/music-schedule/2019/10/30/mulebone?format=ical",
+   "final_url": "http://www.theearinn.com/music-schedule/2019/10/30/mulebone?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 260,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.88,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  },
+  {
+   "url": "http://www.theearinn.com/music-schedule/2019/11/27/mulebone",
+   "final_url": "http://www.theearinn.com/music-schedule/2019/11/27/mulebone",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 79404,
+   "blocked": null,
+   "title": "Mulebone \u2014 The Ear Inn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Mulebone \u2014 The Ear Inn",
+    "startDate": "2026-10-28T23:00:00-0400",
+    "endDate": "2026-10-29T02:00:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/56b9615fb6aa60109e0601"
+    ],
+    "location": {
+     "name": "",
+     "address": "",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Mulebone \u2014 The Ear Inn",
+     "startDate": "2026-10-28T23:00:00-0400",
+     "doorTime": null,
+     "venue": "",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "http://www.theearinn.com/music-schedule/2019/11/27/mulebone?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1472,
+   "dec_dates_in_text": 0,
+   "seconds": 2.1,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Mulebone'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-10-28]": [
+            "'Wednesday, October 28, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-10-28]": [
+              "'11:00\u202fPM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-10-28]": [
+              "'23:00'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          "br",
+          {
+           "time[class=event-date datetime=2026-10-29]": [
+            "'Thursday, October 29, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-12hr datetime=2026-10-29]": [
+              "'2:00\u202fAM'"
+             ]
+            },
+            {
+             "time[class=event-time-24hr datetime=2026-10-29]": [
+              "'02:00'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Mulebone&dat]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/music-schedule/2019/11/27/mulebone?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-10-28T23:00:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ],
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 8
+}
