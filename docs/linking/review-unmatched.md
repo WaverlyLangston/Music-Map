@@ -1,12 +1,12 @@
-# Unmatched displayable performances — review list (2026-12-08)
+# Unmatched displayable performances — review list (2026-12-11)
 
-127 of 1553 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+129 of 1549 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| one_signal_only | 56 |
+| one_signal_only | 58 |
 | venue_ineligible | 22 |
 | ambiguous | 18 |
 | no_candidate | 16 |
@@ -16,32 +16,33 @@
 
 | event-side venue | events | reason(s) | top candidate | eligible | candidate signals |
 |---|---|---|---|---|---|
-| Dizzy's Club | 14 | ambiguous | Dizzy's Club | True | name,location,platform |
+| Dizzy's Club | 12 | ambiguous | Dizzy's Club | True | name,location,platform |
 | The Roxy Lounge at Roxy Hotel | 12 | constraint_conflict | The Django | True | name,directory |
 | The Club Room | 11 | one_signal_only | The Club Room | False | directory |
 | the laundromat | 8 | one_signal_only | The Laundromat | False | name |
 | Jazz at Lincoln Center | 6 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
+| Dizzy’s Club | 5 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
 | scholes st. studio | 4 | one_signal_only | Scholes Street Studio | True | name |
+| p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
 | Chamber Music Society of Lincoln Center | 3 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
-| Dizzy’s Club | 3 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
 | Seeds | 3 | venue_ineligible | Seeds | False | name,location |
 | The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,directory |
-| p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
 | lowlands | 3 | one_signal_only | Lowlands Bar | True | name |
+| fringe records | 2 | one_signal_only | Fringe Records | True | name |
 | big bar | 2 | one_signal_only | BIG BAR | False | name |
 | light & sound design | 2 | one_signal_only | Light & Sound Design | False | name |
-| fringe records | 2 | one_signal_only | Fringe Records | True | name |
+| Birdland | 2 | one_signal_only | Birdland | False | name |
 | st. michael's church | 2 | one_signal_only | Saint Michael's Russian Catholic Church | False | name |
 | the old american can factory | 2 | one_signal_only | The Old American Can Factory | True | name |
 | roulette | 2 | one_signal_only | Roulette | False | name |
-| Birdland | 2 | one_signal_only | Birdland | False | name |
+| Cafe Wha? | 2 | one_signal_only | Cafe Wha? | True | name |
 | JazzCultural | 2 | constraint_conflict | JazzCultural | True | name,location,platform,website |
 | Casa Clara | 1 | no_candidate | — | None | nan |
 | Big Bar | 1 | venue_ineligible | BIG BAR | False | name,location |
 | Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
 | Brooklyn Paramount | 1 | constraint_conflict | Irving Plaza | True | name,location,platform,website,phone |
 | Bethel Woods | 1 | venue_ineligible | Bethel Woods | False | name,platform |
-| 360 Record Shop | 1 | venue_ineligible | The Record Shop | False | name,location |
+| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
 | Tarrytown Music Hall | 1 | one_signal_only | Tarrytown Music Hall | False | name |
 | New York Public Library for the Performing Arts -Bruno Walter Auditorium | 1 | one_signal_only | CENTRAL PARK WEST between WEST 65 STREET and WEST 64 STREET | False | location |
 | Jamaica Center for Arts and Learning | 1 | venue_ineligible | Jamaica Center for Arts and Learning | False | name,directory |
@@ -51,8 +52,8 @@
 | Greenwich House Music School | 1 | one_signal_only | Greenwich House Music School | True | name |
 | InterContinental New York Barclay’s Club | 1 | venue_ineligible | InterContinental New York Barclay’s Club | False | name,directory |
 | Dizzys Club Coca-Cola | 1 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
+| 360 Record Shop | 1 | venue_ineligible | The Record Shop | False | name,location |
 | 304 bond | 1 | no_candidate | — | None | nan |
-| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
 | empire stage | 1 | one_signal_only | Empire Stage | True | name |
 | blank forms on lafayette | 1 | no_candidate | — | None | nan |
 | church of st. mary the virgin | 1 | one_signal_only | The Church of Saint Mary the Virgin | True | name |
@@ -83,8 +84,8 @@
 | 2026-12-04 | Mimi Fox Organ Trio | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-05 | Mimi Fox Organ Trio | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-07 | Ted Nash Big Band | Dizzys Club Coca-Cola | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
-| 2026-12-09 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
-| 2026-12-10 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
+| 2026-12-09 | Ulysses Owens, Jr. Big Band | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
+| 2026-12-10 | Ulysses Owens, Jr. Big Band | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-11 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-12 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-13 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
@@ -147,10 +148,12 @@
 | 2026-12-06 | Fricker, Botrytis, Catcher, Munt Cascade | fringe records | one_signal_only | best has name only | Fringe Records |
 | 2026-12-08 | Quentin Tolimieri, Katie Porter / Eli Wallace / James Ilgenf | scholes st. studio | one_signal_only | best has name only | Scholes Street Studio |
 | 2026-12-08 | Sam Weinberg / Kevin Sun / Henry Fraser / Jason Nazary | lowlands | one_signal_only | best has name only | Lowlands Bar |
+| 2026-12-09 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-10 | Bahar Badiei & Niloufar Shiri | zürcher gallery | one_signal_only | best has name only | Zürcher Gallery |
 | 2026-12-10 | Your Arms Too Short to Box With God 50th Anniversary Concert | New York Public Library for the Performing Arts -Bruno Walter Auditorium | one_signal_only | best has location only | CENTRAL PARK WEST between WEST 65 STREET and WEST 64 STREET |
 | 2026-12-10 | Dolly Lowe | The Club Room | one_signal_only | best has directory only | The Club Room |
 | 2026-12-10 | Alex Koi & Kirin McElwain, Gabriel Zucker | empire stage | one_signal_only | best has name only | Empire Stage |
+| 2026-12-10 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-11 | Kirin McElwain / Aimée Niemann | shapeshifter lab | one_signal_only | best has name only | ShapeShifter Lab |
 | 2026-12-11 | Tommy Martinez x Jazmin Jazzy Romero | the old american can factory | one_signal_only | best has name only | The Old American Can Factory |
 | 2026-12-11 | Filament, Anthony Coleman / Manin / Jayaram / Crane, Steven  | st. michael's church | one_signal_only | best has name only | Saint Michael's Russian Catholic Church |
