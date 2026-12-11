@@ -26,4 +26,14 @@
 - **Dense clusters (medium):** leaders up to 240 px and occasional card overlaps at 390 px (West Village, late New Year's Eve).
 - **Browse mode (low):** route dots keep their rings after the fade.
 - **Data (low):** a comedy show (Jerry Seinfeld) passes the music filter.
-- **Load (medium):** first map paint 2.9–3.5 s on throttled 4G (target 3 s); routes need the ~6 MB walk graph, so the full composition takes ~11 s on 4G. Option: split the walk graph into tiles by area.
+- **Walking-route network: data and speed (medium–high; Waverly, 2026-12-11).** Routes, walk times and the train
+  option need the NYC walking network (`data/graph/walk.bin`, ~6 MB). It downloads whole on the first map view and is
+  then kept on the device for a week, so a first visit costs ~6 MB on top of the map tiles, and the full composition
+  (routes, cards) takes ~11 s on throttled 4G (first map paint 2.9–3.5 s against a 3 s target). That is heavy for
+  users on limited data plans or slow connections. Options:
+  - split the network into area tiles (e.g. ~1–2 km squares) and fetch only those around the origin and its venues
+    (likely well under 1 MB per visit; more requests, a build change and a worker change);
+  - precompute walk times from a grid of points to venues, and fetch route lines only for what is shown;
+  - show straight-line distances and cards first, then draw routes once the network arrives;
+  - a "data saver" setting that skips routes on cellular.
+  Decide the target (first-visit download and time to full map) before choosing.
