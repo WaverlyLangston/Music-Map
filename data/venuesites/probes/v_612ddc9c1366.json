@@ -1,0 +1,1872 @@
+{
+ "venue_id": "v_612ddc9c1366",
+ "venue_name": "The Kosciuszko Foundation",
+ "probed_at": "2026-12-11T06:54:06+00:00",
+ "pages": [
+  {
+   "url": "https://www.songkick.com/venues/128600-kosciuszko-foundation/calendar",
+   "final_url": "https://www.songkick.com/venues/128600-kosciuszko-foundation/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 54653,
+   "blocked": null,
+   "title": "The Kosciuszko Foundation New York (NYC) Calendar, Concerts 2026, Music Events \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 2
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Israeli Chamber Project @ The Kosciuszko Foundation",
+    "url": "https://www.songkick.com/concerts/43401376-israeli-chamber-p",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York (NYC)",
+      "addressCountry": "US",
+      "addressRegion": "NY",
+      "streetAddress": "15 East 65th Street",
+      "postalCode": "10065"
+     },
+     "name": "The Kosciuszko Foundation",
+     "sameAs": null,
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.76757,
+      "longitude": -73.96921
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2027-03-03T19:00:00",
+    "endDate": "2027-03-03",
+    "performer": [
+     3,
+     {
+      "@type": "MusicGroup",
+      "name": "Israeli Chamber Project",
+      "genre": [
+       0
+      ],
+      "sameAs": "https://www.songkick.com/artists/3488046-israeli-chamber-pro"
+     }
+    ],
+    "description": "Israeli Chamber Project at The Kosciuszko Foundation at 2027",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Israeli Chamber Project",
+     "url": "https://www.songkick.com/concerts/43401376-israeli-chamber-p"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "http://www.songkick.com/concerts/43401376-israeli-chamber-pr"
+     }
+    ]
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "Israeli Chamber Project @ The Kosciuszko Foundation",
+     "startDate": "2027-03-03T19:00:00",
+     "doorTime": null,
+     "venue": "The Kosciuszko Foundation",
+     "has_address": true,
+     "performers": 3,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Israeli Chamber Project @ The Kosciuszko Foundation",
+     "startDate": "2027-05-13T19:00:00",
+     "doorTime": null,
+     "venue": "The Kosciuszko Foundation",
+     "has_address": true,
+     "performers": 2,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 89,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/43401376-israeli-chamber-project-at-kosciuszko-foundation",
+     "https://www.songkick.com/concerts/43516412-alex-warren-at-caseys-center",
+     "https://www.songkick.com/concerts/43518695-israeli-chamber-project-at-kosciuszko-foundation",
+     "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys",
+     "https://www.songkick.com/concerts/43526373-sevendust-at-val-air-ballroom",
+     "https://www.songkick.com/concerts/43531178-trace-adkins-at-cedar-crossing-casino-and-entertainment-center",
+     "https://www.songkick.com/concerts/43533157-band-perry-at-pzazz-convention-and-event-center",
+     "https://www.songkick.com/concerts/43548457-escape-the-fate-at-woolys",
+     "https://www.songkick.com/concerts/43550017-cowboy-junkies-at-hoyt-sherman-place",
+     "https://www.songkick.com/concerts/43553395-shayfer-james-at-xbk-live",
+     "https://www.songkick.com/concerts/43553398-chris-knight-at-xbk-live",
+     "https://www.songkick.com/concerts/43559872-creed-at-iowa-state-fair-grandstand"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2060,
+   "dec_dates_in_text": 0,
+   "seconds": 0.37,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/197928-coldplay]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Coldplay'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/139648-rihanna]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Rihanna'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/4363463-weeknd]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'The Weeknd'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/182968-eminem]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Eminem'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/556955-drake]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Drake'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/217815-taylor-swift]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Taylor Swift'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/941964-bruno-mars]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Bruno Mars'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/552177-kanye-west]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Kanye West'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/181875-maroon-5]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Maroon 5'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/974908-lady-gaga]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Lady Gaga'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-03-03T19:00:00",
+    "2027-05-13T19:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.songkick.com/live-stream-concerts",
+   "final_url": "https://www.songkick.com/live-stream-concerts",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 79389,
+   "blocked": null,
+   "title": "Live Stream Concerts - All Upcoming Virtual Concerts | Songkick",
+   "jsonld_types": {
+    "MusicEvent": 19
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Craig Cardiff",
+    "url": "https://www.songkick.com/live-stream-concerts/43558591-craig",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "location": {
+     "@type": "VirtualLocation",
+     "url": "https://www.songkick.com/live-stream-concerts/43558591-craig"
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-12T00:00:00",
+    "endDate": "2026-12-12",
+    "performer": [
+     1,
+     {
+      "@type": "MusicGroup",
+      "name": "Craig Cardiff",
+      "genre": [
+       1,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/500822-craig-cardiff?utm_me"
+     }
+    ],
+    "description": "Craig Cardiff at  at 2026-12-12T00:00:00+0000",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Craig Cardiff",
+     "url": "https://www.songkick.com/live-stream-concerts/43558591-craig"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "http://www.songkick.com/live-stream-concerts/43558591-craig-"
+     }
+    ]
+   },
+   "jsonld_events": 19,
+   "jsonld_sample": [
+    {
+     "name": "Craig Cardiff",
+     "startDate": "2026-12-12T00:00:00",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Ariana Grande",
+     "startDate": "2026-12-14T05:00:00",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Dorian Wallace",
+     "startDate": "2026-12-15T01:00:00",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 78,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2387,
+   "dec_dates_in_text": 0,
+   "seconds": 1.61,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/140046-belle-and-sebastian]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Belle and Sebastian'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8981304-sebastian-yatra]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sebastian Yatra'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/537844-robyn]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Robyn'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/1212276-ben-howard]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Ben Howard'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/550013-pet-shop-boys]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Pet Shop Boys'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-12T00:00:00",
+    "2026-12-14T05:00:00",
+    "2026-12-15T01:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Live streams')"
+  },
+  {
+   "url": "https://www.songkick.com/metro-areas/12444-us-des-moines",
+   "final_url": "https://www.songkick.com/metro-areas/12444-us-des-moines",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 243588,
+   "blocked": null,
+   "title": "Des Moines Concerts, Festivals, Tickets & Tour Dates 2026 & 2027 \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 50,
+    "City": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "John Krantz @ Court Ave Brewing Co",
+    "url": "https://www.songkick.com/concerts/43470234-john-krantz-at-co",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Des Moines",
+      "addressCountry": "US",
+      "addressRegion": "IA",
+      "streetAddress": null,
+      "postalCode": null
+     },
+     "name": "Court Ave Brewing Co",
+     "sameAs": null
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-10T19:00:00",
+    "endDate": "2026-12-10",
+    "performer": [
+     2,
+     {
+      "@type": "MusicGroup",
+      "name": "John Krantz",
+      "genre": [
+       0
+      ],
+      "sameAs": "https://www.songkick.com/artists/9481674-john-krantz?utm_med"
+     }
+    ],
+    "description": "John Krantz at Court Ave Brewing Co at 2026-12-10T19:00:00-0",
+    "organizer": {
+     "@type": "Organization",
+     "name": "John Krantz",
+     "url": "https://www.songkick.com/concerts/43470234-john-krantz-at-co"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "http://www.songkick.com/concerts/43470234-john-krantz-at-cou"
+     }
+    ]
+   },
+   "jsonld_events": 50,
+   "jsonld_sample": [
+    {
+     "name": "John Krantz @ Court Ave Brewing Co",
+     "startDate": "2026-12-10T19:00:00",
+     "doorTime": null,
+     "venue": "Court Ave Brewing Co",
+     "has_address": true,
+     "performers": 2,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Holy Vestige @ xBk live",
+     "startDate": "2026-12-10",
+     "doorTime": null,
+     "venue": "xBk live",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Hanson @ Riverside Casino & Golf Resort",
+     "startDate": "2026-12-11T20:00:00",
+     "doorTime": null,
+     "venue": "Riverside Casino & Golf Resort",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 362,
+    "eventish": 65,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/43233194-hanson-at-riverside-casino-and-golf-resort",
+     "https://www.songkick.com/concerts/43320620-blue-violin-at-bridge-view-center",
+     "https://www.songkick.com/concerts/43326470-blue-violin-at-oster-regent-theatre",
+     "https://www.songkick.com/concerts/43335028-mannheim-steamroller-at-gallagher-bluedorn-performing-arts-center-university-of-northern-iowa",
+     "https://www.songkick.com/concerts/43335029-mannheim-steamroller-at-gallagher-bluedorn-performing-arts-center-university-of-northern-iowa",
+     "https://www.songkick.com/concerts/43335044-mannheim-steamroller-at-des-moines-civic-center",
+     "https://www.songkick.com/concerts/43355594-moonshine-bandits-at-wildwood-smokehouse-and-saloon",
+     "https://www.songkick.com/concerts/43383138-sara-evans-at-hoyt-sherman-place",
+     "https://www.songkick.com/concerts/43389427-rocking-dead-at-xbk-live",
+     "https://www.songkick.com/concerts/43417709-display-case-at-xbk-live",
+     "https://www.songkick.com/concerts/43423717-voodoo-glow-skulls-at-xbk-live",
+     "https://www.songkick.com/concerts/43438604-susan-werner-at-csps-hall"
+    ],
+    "ical": [
+     "https://www.songkick.com/metro-areas/12444-us-des-moines/genre/classical"
+    ],
+    "pagination": [
+     "https://www.songkick.com/en/metro-areas/12444-us-des-moines?page=2#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/12444-us-des-moines?page=3#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/12444-us-des-moines?page=4#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/12444-us-des-moines?page=5#metro-area-calendar",
+     "https://www.songkick.com/en/metro-areas/12444-us-des-moines?page=2#metro-area-calendar"
+    ]
+   },
+   "text_len": 6716,
+   "dec_dates_in_text": 0,
+   "seconds": 1.98,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/197928-coldplay]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Coldplay'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/139648-rihanna]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Rihanna'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/4363463-weeknd]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'The Weeknd'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/182968-eminem]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Eminem'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/556955-drake]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Drake'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/217815-taylor-swift]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Taylor Swift'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/941964-bruno-mars]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Bruno Mars'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/552177-kanye-west]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Kanye West'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/181875-maroon-5]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Maroon 5'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/974908-lady-gaga]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Lady Gaga'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-10T19:00:00",
+    "2026-12-10",
+    "2026-12-11T20:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Des Moines concerts')"
+  },
+  {
+   "url": "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys",
+   "final_url": "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 82517,
+   "blocked": null,
+   "title": "MOD SUN Des Moines Tickets, Wooly's, 07 Mar 2027 \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "MOD SUN @ Wooly's",
+    "url": "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Des Moines",
+      "addressCountry": "US",
+      "addressRegion": "IA",
+      "streetAddress": "504 East Locust Street",
+      "postalCode": "50309"
+     },
+     "name": "Wooly's",
+     "sameAs": "http://www.woolysdm.com/",
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 41.59005,
+      "longitude": -93.6109
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2027-03-07T18:00:00",
+    "endDate": "2027-03-07",
+    "performer": [
+     1,
+     {
+      "@type": "MusicGroup",
+      "name": "MOD SUN",
+      "genre": [
+       2,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/2924541-mod-sun?utm_medium="
+     }
+    ],
+    "description": "MOD SUN at Wooly's at 2027-03-07T18:00:00-0600",
+    "organizer": {
+     "@type": "Organization",
+     "name": "MOD SUN",
+     "url": "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys",
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2027-03-07"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "MOD SUN @ Wooly's",
+     "startDate": "2027-03-07T18:00:00",
+     "doorTime": null,
+     "venue": "Wooly's",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 115,
+    "eventish": 21,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/43414273-kenny-chesney-at-jack-trice-stadium",
+     "https://www.songkick.com/concerts/43425883-atmosphere-at-val-air-ballroom",
+     "https://www.songkick.com/concerts/43486657-greensky-bluegrass-at-val-air-ballroom",
+     "https://www.songkick.com/concerts/43500250-breaking-benjamin-at-alliant-energy-powerhouse",
+     "https://www.songkick.com/concerts/43516412-alex-warren-at-caseys-center",
+     "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys",
+     "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys#home",
+     "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys#images",
+     "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys#videos",
+     "https://www.songkick.com/concerts/43526373-sevendust-at-val-air-ballroom",
+     "https://www.songkick.com/concerts/43531178-trace-adkins-at-cedar-crossing-casino-and-entertainment-center",
+     "https://www.songkick.com/concerts/43533157-band-perry-at-pzazz-convention-and-event-center"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4540,
+   "dec_dates_in_text": 0,
+   "seconds": 1.87,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.youtube-nocookie.com/embed/TZvvmkk9L3M"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/197928-coldplay]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Coldplay'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/139648-rihanna]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Rihanna'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/4363463-weeknd]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'The Weeknd'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/182968-eminem]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Eminem'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/556955-drake]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Drake'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/217815-taylor-swift]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Taylor Swift'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/941964-bruno-mars]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Bruno Mars'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/552177-kanye-west]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Kanye West'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/181875-maroon-5]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Maroon 5'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/974908-lady-gaga]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Lady Gaga'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-03-07T18:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('MOD SUN Wooly's')"
+  },
+  {
+   "url": "https://www.songkick.com/concerts/43553398-chris-knight-at-xbk-live",
+   "final_url": "https://www.songkick.com/concerts/43553398-chris-knight-at-xbk-live",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 83695,
+   "blocked": null,
+   "title": "Chris Knight Des Moines Tickets, xBk live, 07 Mar 2027 \u2013 Songkick",
+   "jsonld_types": {
+    "MusicEvent": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Chris Knight @ xBk live",
+    "url": "https://www.songkick.com/concerts/43553398-chris-knight-at-x",
+    "image": "https://images.sk-static.com/images/media/profile_images/art",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Des Moines",
+      "addressCountry": "US",
+      "addressRegion": "IA",
+      "streetAddress": "1159 24th St",
+      "postalCode": "50311"
+     },
+     "name": "xBk live",
+     "sameAs": "https://www.xbklive.com",
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 41.5998,
+      "longitude": -93.64931
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2027-03-07T19:00:00",
+    "endDate": "2027-03-07",
+    "performer": [
+     2,
+     {
+      "@type": "MusicGroup",
+      "name": "Chris Knight",
+      "genre": [
+       2,
+       "str"
+      ],
+      "sameAs": "https://www.songkick.com/artists/204894-chris-knight?utm_med"
+     }
+    ],
+    "description": "Chris Knight at xBk live at 2027-03-07T19:00:00-0600",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Chris Knight",
+     "url": "https://www.songkick.com/concerts/43553398-chris-knight-at-x"
+    },
+    "offers": [
+     1,
+     {
+      "@type": "AggregateOffer",
+      "url": "https://www.songkick.com/concerts/43553398-chris-knight-at-x",
+      "availability": "LimitedAvailability",
+      "validFrom": "2026-12-04",
+      "highPrice": 50.0,
+      "lowPrice": 28.04,
+      "priceCurrency": "USD",
+      "offerCount": 2
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Chris Knight @ xBk live",
+     "startDate": "2027-03-07T19:00:00",
+     "doorTime": null,
+     "venue": "xBk live",
+     "has_address": true,
+     "performers": 2,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "analytics.ahrefs.com",
+    "cdn.cookielaw.org",
+    "live.primis.tech",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 117,
+    "eventish": 20,
+    "eventish_sample": [
+     "https://www.songkick.com/concerts/43383138-sara-evans-at-hoyt-sherman-place",
+     "https://www.songkick.com/concerts/43414273-kenny-chesney-at-jack-trice-stadium",
+     "https://www.songkick.com/concerts/43486657-greensky-bluegrass-at-val-air-ballroom",
+     "https://www.songkick.com/concerts/43516412-alex-warren-at-caseys-center",
+     "https://www.songkick.com/concerts/43524225-mod-sun-at-woolys",
+     "https://www.songkick.com/concerts/43526373-sevendust-at-val-air-ballroom",
+     "https://www.songkick.com/concerts/43531178-trace-adkins-at-cedar-crossing-casino-and-entertainment-center",
+     "https://www.songkick.com/concerts/43533157-band-perry-at-pzazz-convention-and-event-center",
+     "https://www.songkick.com/concerts/43548457-escape-the-fate-at-woolys",
+     "https://www.songkick.com/concerts/43550017-cowboy-junkies-at-hoyt-sherman-place",
+     "https://www.songkick.com/concerts/43553395-shayfer-james-at-xbk-live",
+     "https://www.songkick.com/concerts/43553398-chris-knight-at-xbk-live"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3478,
+   "dec_dates_in_text": 2,
+   "seconds": 2.11,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.youtube-nocookie.com/embed/0t24TXeFXuU"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/197928-coldplay]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Coldplay'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/139648-rihanna]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Rihanna'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/4363463-weeknd]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'The Weeknd'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/182968-eminem]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Eminem'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/556955-drake]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Drake'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/217815-taylor-swift]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Taylor Swift'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/941964-bruno-mars]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Bruno Mars'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/552177-kanye-west]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Kanye West'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/181875-maroon-5]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Maroon 5'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/974908-lady-gaga]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Lady Gaga'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=col popular-artists]": [
+      {
+       "li": [
+        {
+         "a[href=/artists/10370270-sienna-spiro]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Sienna Spiro'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10390468-madra-salach]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Madra Salach'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10355080-westside-cowboy]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Westside Cowboy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/10151004-tara-clerkin-trio]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'Tara Clerkin Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/artists/8857044-this-is-lorelei]": [
+          "img[class=artist-profile-image artist]",
+          {
+           "span[class=name]": [
+            "'This is Lorelei'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-03-07T19:00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Chris Knight xBk live')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event",
+  "songkick"
+ ],
+ "blocked": false,
+ "own_dec_events": 3
+}

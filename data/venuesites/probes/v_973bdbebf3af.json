@@ -1,0 +1,1141 @@
+{
+ "venue_id": "v_973bdbebf3af",
+ "venue_name": "Solas",
+ "probed_at": "2026-12-11T06:54:06+00:00",
+ "pages": [
+  {
+   "url": "https://www.solasbar.com/events/",
+   "final_url": "https://www.solasbar.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 33165,
+   "blocked": null,
+   "title": "Events | Solas Bar in New York, NY",
+   "jsonld_types": {
+    "None": 2,
+    "Event": 5
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.solasbar.com/event/sunday/#event",
+    "url": "https://www.solasbar.com/event/sunday/"
+   },
+   "jsonld_events": 5,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://www.solasbar.com/event/friday-and-saturday/",
+     "https://www.solasbar.com/event/sunday/",
+     "https://www.solasbar.com/event/thursday/",
+     "https://www.solasbar.com/event/tuesday/",
+     "https://www.solasbar.com/event/wednesday/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1020,
+   "dec_dates_in_text": 0,
+   "seconds": 0.3,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/sunday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Sunday - Tango'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/tuesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Tuesday - Zouk'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/wednesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Wednesday - Salsa'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/thursday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Thursday - Bachata'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/friday-and-saturday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Friday and Saturday - DJ & Dancing'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://solasbar.com",
+   "final_url": "https://solasbar.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 31658,
+   "blocked": null,
+   "title": "Solas Bar in New York, NY",
+   "jsonld_types": {
+    "None": 1,
+    "WebSite": 1,
+    "WebPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 34,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1248,
+   "dec_dates_in_text": 0,
+   "seconds": 0.45,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.solasbar.com/events",
+   "final_url": "https://www.solasbar.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 33165,
+   "blocked": null,
+   "title": "Events | Solas Bar in New York, NY",
+   "jsonld_types": {
+    "None": 2,
+    "Event": 5
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.solasbar.com/event/sunday/#event",
+    "url": "https://www.solasbar.com/event/sunday/"
+   },
+   "jsonld_events": 5,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://www.solasbar.com/event/friday-and-saturday/",
+     "https://www.solasbar.com/event/sunday/",
+     "https://www.solasbar.com/event/thursday/",
+     "https://www.solasbar.com/event/tuesday/",
+     "https://www.solasbar.com/event/wednesday/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1020,
+   "dec_dates_in_text": 0,
+   "seconds": 1.64,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/sunday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Sunday - Tango'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/tuesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Tuesday - Zouk'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/wednesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Wednesday - Salsa'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/thursday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Thursday - Bachata'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/friday-and-saturday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Friday and Saturday - DJ & Dancing'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Daily Events')"
+  },
+  {
+   "url": "https://www.solasbar.com/event/sunday/",
+   "final_url": "https://www.solasbar.com/event/sunday/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 28562,
+   "blocked": null,
+   "title": "Sunday - Tango | Solas Bar in New York, NY",
+   "jsonld_types": {
+    "None": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.solasbar.com/event/sunday//#event",
+    "url": "https://www.solasbar.com/event/sunday/",
+    "name": "Sunday - Tango",
+    "description": "",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.solasbar.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/bc9b03de4c61803bd52a49d",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.solasbar.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Sunday - Tango",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 31,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.solasbar.com/event/sunday/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 917,
+   "dec_dates_in_text": 0,
+   "seconds": 2.05,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Sunday - Tango')"
+  },
+  {
+   "url": "https://www.solasbar.com/event/tuesday/",
+   "final_url": "https://www.solasbar.com/event/tuesday/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 28566,
+   "blocked": null,
+   "title": "Tuesday - Zouk | Solas Bar in New York, NY",
+   "jsonld_types": {
+    "None": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.solasbar.com/event/tuesday//#event",
+    "url": "https://www.solasbar.com/event/tuesday/",
+    "name": "Tuesday - Zouk",
+    "description": "",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.solasbar.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/bc9b03de4c61803bd52a49d",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.solasbar.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Tuesday - Zouk",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 31,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.solasbar.com/event/tuesday/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 917,
+   "dec_dates_in_text": 0,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Tuesday - Zouk')"
+  },
+  {
+   "url": "https://solasbar.com/events",
+   "final_url": "https://solasbar.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 33165,
+   "blocked": null,
+   "title": "Events | Solas Bar in New York, NY",
+   "jsonld_types": {
+    "None": 2,
+    "Event": 5
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.solasbar.com/event/sunday/#event",
+    "url": "https://www.solasbar.com/event/sunday/"
+   },
+   "jsonld_events": 5,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://solasbar.com/event/friday-and-saturday/",
+     "https://solasbar.com/event/sunday/",
+     "https://solasbar.com/event/thursday/",
+     "https://solasbar.com/event/tuesday/",
+     "https://solasbar.com/event/wednesday/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1020,
+   "dec_dates_in_text": 0,
+   "seconds": 0.33,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/sunday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Sunday - Tango'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/tuesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Tuesday - Zouk'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/wednesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Wednesday - Salsa'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/thursday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Thursday - Bachata'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/friday-and-saturday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Friday and Saturday - DJ & Dancing'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Daily Events')"
+  },
+  {
+   "url": "https://solasbar.com/events/",
+   "final_url": "https://solasbar.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 33165,
+   "blocked": null,
+   "title": "Events | Solas Bar in New York, NY",
+   "jsonld_types": {
+    "None": 2,
+    "Event": 5
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.solasbar.com/event/sunday/#event",
+    "url": "https://www.solasbar.com/event/sunday/"
+   },
+   "jsonld_events": 5,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://solasbar.com/event/friday-and-saturday/",
+     "https://solasbar.com/event/sunday/",
+     "https://solasbar.com/event/thursday/",
+     "https://solasbar.com/event/tuesday/",
+     "https://solasbar.com/event/wednesday/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1020,
+   "dec_dates_in_text": 0,
+   "seconds": 1.8,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/sunday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Sunday - Tango'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/tuesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Tuesday - Zouk'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/wednesday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Wednesday - Salsa'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/thursday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Thursday - Bachata'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/friday-and-saturday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Friday and Saturday - DJ & Dancing'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Events')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}

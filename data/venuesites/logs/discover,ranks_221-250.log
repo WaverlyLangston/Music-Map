@@ -1,0 +1,80 @@
+== venuesite discover ranks:221-250
+v_e6f3cbc01c66 Otto's Shrunken Head [('https://www.ottosshrunkenhead.com/', -1, 0, [])]
+v_3d0bca5ab67c Black Spectrum Theater Co. [('http://www.blackspectrum.net/concertseries', 200, 0, ['squarespace']), ('https://blackspectrum.com/', 200, 0, ['squarespace']), ('http://www.blackspectrum.net/past-events', 200, 0, ['squarespace']), ('http://www.blackspectrum.net/theatreproductions-1', 200, 0, ['squarespace']), ('http://www.blackspectrum.net/services-store-sAFbN', 404, 0, None), ('https://blackspectrum.com/past-events', 200, 0, ['squarespace']), ('https://blackspectrum.com/concertseries', 200, 0, ['squarespace'])]
+v_13af8df80b00 Ritmos 60 [('http://www.ritmo.it/', 200, 0, ['wordpress'])]
+v_d061b5b57cb4 Elsie Rooftop [('https://elsierooftop.com/private-events/', 404, 0, None), ('https://elsierooftop.com', 200, 0, ['eventbrite_widget']), ('https://dice.fm/venue/elsie-penthouse-av2rq', 200, 0, ['dice_widget', 'nextjs']), ('https://elsierooftop.com/whats-on/', 404, 0, None), ('https://elsierooftop.com/penthouse/events/', 404, 0, None), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs'])]
+v_7967a5712f45 The Museum of Modern Art [('https://www.baccarathotels.com/experiences/events', 200, 0, []), ('https://www.baccarathotels.com/', 200, 0, []), ('https://www.sevenrooms.com/experiences/baccarathotelgrandsalon/christmas-eve-dining-in-the-grand-salon-5336592985473024', 200, 0, []), ('https://www.baccarathotels.com/meetings-events', 200, 0, []), ('https://www.baccarathotels.com/hotels-residences', 200, 0, []), ('https://www.baccarathotels.com/new-york/events/christmas-eve-dining', 200, 1, ['jsonld_event'])]
+v_0764cfd26235 Refuge [('https://www.songkick.com/venues/4663498-refuge/calendar', 200, 3, ['jsonld_event']), ('https://www.songkick.com/live-stream-concerts', 200, 19, ['jsonld_event']), ('https://www.songkick.com/metro-areas/12444-us-des-moines', 200, 50, ['jsonld_event']), ('https://www.songkick.com/concerts/43524225-mod-sun-at-woolys', 200, 1, ['jsonld_event'])]
+/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/discover.py:61: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(body, "lxml")
+/home/runner/work/Music-Map/Music-Map/musicmap/events/probe.py:130: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(html, "lxml")
+/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/discover.py:86: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(body, "lxml")
+/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/discover.py:110: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(body, "lxml")
+v_804670ccd513 Eris [('https://www.erisevolution.com/events/', 200, None, []), ('https://erisevolution.com', 200, 0, []), ('https://www.erisevolution.com/events/?music', 200, None, []), ('https://www.erisevolution.com/events/?comedy', 200, None, []), ('https://www.erisevolution.com/events/?past', 200, None, []), ('https://www.erisevolution.com/tickets/?event=2026-12-11-sara-hennesseys-stand-up-level-1-class-show-wednesday-section', 200, None, ['eventbrite_widget']), ('https://erisevolution.com/events/', 200, None, [])]
+v_d7f15642ff89 Old Stone House of Brooklyn [('http://www.theoldstonehouse.org/', 403, 0, None)]
+v_9f99943f2e5a Fordham University [('https://www.fordham.edu/resources/academic-calendars/', 200, 0, []), ('https://www.fordham.edu/', 200, 0, []), ('https://www.fordham.edu/lccalendar', 200, 0, []), ('https://www.fordham.edu/rhcalendar', 200, 0, []), ('https://www.fordham.edu/gsscalendar', 200, 0, []), ('https://www.fordham.edu/lawcalendar', 200, 0, []), ('https://www.fordham.edu/student-life/events-and-activities/', 200, 0, [])]
+v_f4f7e49f9b90 Empire Stage [('https://bsky.app/profile/donyc.bsky.social', 200, 0, []), ('https://dice.fm/venue/empire-stage-xerbk', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/help/event_refund?lng=en-US', 200, 0, ['dice_widget', 'nextjs'])]
+v_0a43f02d9c61 Future Space [('https://futurespace.nyc', -1, 0, [])]
+v_d89f94c700be Dorot [('https://www.dorotusa.org/volunteer/winter-package-delivery/', 200, 0, []), ('https://dorotusa.org', 200, 0, []), ('https://www.eventbrite.com/e/fire-safety-at-home-what-you-need-to-know-in-person-at-dorot-tickets-2001900570496?aff=oddtdtcreator', 200, 0, ['eventbrite_widget', 'nextjs']), ('https://www.dorotusa.org/calendar/', 200, 0, []), ('https://dorotusa.org/calendar/', 200, 0, []), ('https://www.dorotusa.org/event/beethoven-birthday-bash-hybrid-format-20261217/', 200, 0, ['eventbrite_widget']), ('https://www.dorotusa.org/event/bookmarks-an-afternoon-with-dan-victor-20261215/', 200, 0, [])]
+v_6b9222332dac Paragon [('https://paragonbroadway.com', 200, 0, ['squarespace']), ('https://dice.fm/venue/paragon-n958', 200, 0, ['dice_widget', 'nextjs', 'jsonld_event']), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/help/event_refund?lng=en-US', 200, 0, ['dice_widget', 'nextjs'])]
+v_ee4d79189f88 Urban Stages [('http://www.urbanstages.org/outreach-calendar', 200, 0, ['google_calendar', 'squarespace']), ('http://www.urbanstages.org/', 200, 0, ['squarespace']), ('https://events.ticketleap.com/tickets/urban-stages/circus-in-the-city', 200, 1, ['jsonld_event']), ('http://www.urbanstages.org/shows-productions-1', 200, 0, ['squarespace']), ('https://calendar.google.com/calendar/embed?src=a9lon05u75k66ktu7ijmt8ahno%40group.calendar.google.com&ctz=America%2FNew_York', 200, 0, ['google_calendar'])]
+v_d6dbfbf4dbf7 The Sheen Center for Thought & Culture [('https://www.sheencenter.org/events', 200, 0, ['webflow']), ('https://sheencenter.org', 200, 0, ['webflow']), ('https://dice.fm/venue/the-sheen-center-for-thought--culture-q2gra', 200, 0, ['dice_widget', 'nextjs']), ('https://www.sheencenter.org/events/gnoss', 200, 0, ['webflow']), ('https://www.sheencenter.org/detail_events', 404, 0, None), ('https://www.sheencenter.org/events/lunasa', 200, 0, ['webflow']), ('https://sheencenter.org/events', 200, 0, ['webflow'])]
+v_04af15624cf5 Cassette [('https://sundownbar.com/calendar', 200, 0, ['squarespace']), ('https://sundownbar.com/', 200, 0, ['squarespace']), ('https://dice.fm/venue/cassette-922xo', 200, 0, ['dice_widget', 'nextjs', 'jsonld_event']), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/help/event_refund?lng=en-US', 200, 0, ['dice_widget', 'nextjs'])]
+v_527868e19f14 B Scene [('https://www.bscenenyc.com/events', 200, 0, ['eventbrite_widget', 'squarespace_events', 'squarespace']), ('https://bscenenyc.com', 200, 0, ['squarespace']), ('https://dice.fm/event/3kqoe8-light-it-up-with-loveydove-azalia-snail-dan-west-moss-cathedral-and-special-guest-john-shall-19th-nov-b-scene-new-york-city-tickets', 200, 1, ['dice_widget', 'nextjs', 'jsonld_event']), ('https://www.bscenenyc.com/events/jksb', 200, 1, ['eventbrite_widget', 'squarespace_events', 'squarespace', 'jsonld_event']), ('https://www.bscenenyc.com/events/jksb?format=ical', 200, None, ['squarespace']), ('https://www.bscenenyc.com/events/holiday-market', 200, 1, ['squarespace_events', 'squarespace', 'jsonld_event']), ('https://bscenenyc.com/events', 200, 0, ['eventbrite_widget', 'squarespace_events', 'squarespace'])]
+v_973bdbebf3af Solas [('https://www.solasbar.com/events/', 200, 5, ['jsonld_event']), ('https://solasbar.com', 200, 0, []), ('https://www.solasbar.com/events', 200, 5, ['jsonld_event']), ('https://www.solasbar.com/event/sunday/', 200, 1, ['jsonld_event']), ('https://www.solasbar.com/event/tuesday/', 200, 1, ['jsonld_event']), ('https://solasbar.com/events', 200, 5, ['jsonld_event']), ('https://solasbar.com/events/', 200, 5, ['jsonld_event'])]
+v_c777b8979444 The Billie Holiday Theatre [('https://thebillieholidaytheatre.org/events/?ical=1', 200, None, ['wordpress']), ('https://thebillieholidaytheatre.org/events/', 200, 4, ['tribe_events', 'eventon', 'eventbrite_widget', 'wordpress', 'jsonld_event']), ('http://thebillieholidaytheatre.org/', 200, 0, ['tribe_events', 'eventon', 'eventbrite_widget', 'wordpress']), ('webcal://thebillieholidaytheatre.org/?post_type=tribe_events&ical=1&eventDisplay=list', -1, 0, []), ('https://thebillieholidaytheatre.org/events/list/', 200, 4, ['tribe_events', 'eventon', 'eventbrite_widget', 'wordpress', 'jsonld_event']), ('https://thebillieholidaytheatre.org/events/list/?eventDisplay=past', 200, 10, ['tribe_events', 'eventon', 'eventbrite_widget', 'wordpress', 'jsonld_event']), ('https://www.eventbrite.com/o/the-billie-holiday-theatre-13546564786', 200, 0, ['eventbrite_widget', 'nextjs'])]
+v_1d27b2a93d4e Saint Ignatius of Antioch Episcopal Church [('https://www.saintignatiusnyc.org/Pages/Liturgy&Music/Liturgy.html', 200, 0, []), ('https://saintignatiusnyc.org', 200, 0, []), ('https://www.saintignatiusnyc.org/Pages/Liturgy&Music/Lit-FAQ.html', 200, 0, []), ('https://www.saintignatiusnyc.org/Pages/Announcements/Calendar.html', 200, 0, []), ('https://www.saintignatiusnyc.org/Pages/Liturgy&Music/Music/Music.html', 200, 0, []), ('https://saintignatiusnyc.org/Pages/Liturgy&Music/Liturgy.html', 200, 0, []), ('https://saintignatiusnyc.org/Pages/Announcements/Calendar.html', 200, 0, [])]
+v_8e6dbc18302b Campos Plaza Community Center [('https://www.universitysettlement.org/programs/mental-health-wellness/prevention-program/', 200, 0, ['wordpress']), ('https://www.universitysettlement.org/', 200, 0, ['wordpress']), ('https://www.universitysettlement.org/events/', 200, 0, ['wordpress']), ('https://www.universitysettlement.org/programs/arts/performance-project/', 200, 0, ['wordpress'])]
+v_f720f3353516 Nowadays [('https://nowadays.nyc/private-events/', 200, 0, ['wordpress']), ('https://nowadays.nyc', 200, 0, ['wordpress'])]
+v_fb1fe71d8058 The Gin Mill [('https://theginmillnyc.com', 200, 0, []), ('https://dice.fm/venue/the-gin-mill-speakeasy-l8exr', 200, 0, ['dice_widget', 'nextjs', 'jsonld_event']), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/help/event_refund?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/ticket_purchase_terms.html', 403, 0, None)]
+v_fc23987f838e The Chocolate Factory [('https://www.chocolatefactoryvibes.com/', 200, 0, ['squarespace']), ('https://dice.fm/venue/the-chocolate-factory-23vo', 200, 0, ['dice_widget', 'nextjs', 'jsonld_event']), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/help/event_refund?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/ticket_purchase_terms.html', 403, 0, None)]
+v_164b03eb6189 Basement NY [('https://basementny.net', 200, 0, []), ('https://dice.fm/venue/basement-wlvn', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/help/event_refund?lng=en-US', 200, 0, ['dice_widget', 'nextjs'])]
+v_6eebcb38da75 Jupiter Disco [('https://www.jupiterdisco.com/events', 200, 0, ['nextjs']), ('https://jupiterdisco.com', 200, 0, ['nextjs']), ('https://ra.co/promoters/141664/widget/events?theme=dark', 200, 0, ['eventon', 'nextjs']), ('https://jupiterdisco.com/events', 200, 0, ['nextjs'])]
+v_612ddc9c1366 The Kosciuszko Foundation [('https://www.songkick.com/venues/128600-kosciuszko-foundation/calendar', 200, 2, ['jsonld_event']), ('https://www.songkick.com/live-stream-concerts', 200, 19, ['jsonld_event']), ('https://www.songkick.com/metro-areas/12444-us-des-moines', 200, 50, ['jsonld_event']), ('https://www.songkick.com/concerts/43524225-mod-sun-at-woolys', 200, 1, ['jsonld_event']), ('https://www.songkick.com/concerts/43553398-chris-knight-at-xbk-live', 200, 1, ['jsonld_event'])]
+v_6f57f17c5723 Bar Bedford [('https://www.barbedford.com/private-events', 200, 0, []), ('https://www.barbedford.com/', 200, 0, [])]
+v_9df225e3bf19 Nexo [('http://nexonewyork.com/', 200, 0, []), ('https://dice.fm/venue/nexo-yo3xv', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/browse?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/partners?lng=en-US', 200, 0, ['dice_widget', 'nextjs']), ('https://dice.fm/venue/nexo-yo3xv?lng=en-US', 200, 0, ['dice_widget', 'nextjs'])]
+v_f5238798bc2f Zürcher Gallery [('http://www.galeriezurcher.com/concerts-1', 200, 0, ['squarespace']), ('http://www.galeriezurcher.com/', 200, 0, ['squarespace']), ('http://www.galeriezurcher.com/upcoming-exhibitions', 200, 0, ['squarespace']), ('http://www.galeriezurcher.com/oct-28-2016-marshall-allen-in-performance-conversation', 200, 0, ['squarespace']), ('http://www.galeriezurcher.com/oct-9-2015-michael-bisio-accortet-nyc-cd-release-event', 200, 0, ['squarespace'])]
+fetch stats {'fetched': 146, 'cache_hits': 0, 'robots_blocked': 0, 'robots_disallowed': 2, 'errors': 3}
