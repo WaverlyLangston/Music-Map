@@ -234,3 +234,10 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   (JS widget). Found and fixed: single-source venue-site events had been hidden (date confidence 0.8) → rule VS7; the
   stale aggregator duplicates that surfaced → rule VS8. App 1,418 → 1,666 events. Vetting tab "Phase 2 batch 1" (27
   rows). Next: batch 2.
+- **2026-12-11 ~17:00 ET (session 2).** Freddy's Bar and Wonderville accepted (accepted so far in Phase 2: Lowlands,
+  Kato Sake Works, Peck Slip Social, Freddy's, Wonderville). Batch 2 (Hart Bar, IBeam, One Flight Up, An Beal Bocht,
+  Bowery Ballroom, Stone Circle, St. Mazie, pinkFROG) built and stable, but two checks (`checker_p2b2*.md`) could not
+  reach the sites: the first fetch prompt timed out, after which the tool refuses further prompts for that agent.
+  Open with Waverly: how checker fetches get approved (prompts from background agents may not reach her). Open fixes:
+  The Broadway (separate "8PM" line, '&' co-headliners), Bowery Palace (page lineups), Hart Bar ' X ' bills,
+  St. Mazie "Miss Maybell" pattern gap.
