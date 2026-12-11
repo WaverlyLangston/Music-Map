@@ -1,0 +1,1855 @@
+{
+ "venue_id": "v_604ad8229362",
+ "venue_name": "Gramercy Theatre",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "http://venue.thegramercytheatre.com/events/upcoming",
+   "final_url": "http://venue.thegramercytheatre.com/events/upcoming",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1016228,
+   "blocked": null,
+   "title": "Gramercy Theatre - Upcoming Concerts, 2026 show schedule & venue information - Live Nation",
+   "jsonld_types": {
+    "MusicEvent": 48
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "description": "Skilla Baby: The Price of Fame Tour (18+) Friday, December 1",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": "https://s1.ticketm.net/dam/a/32f/48c3c51a-f814-4c89-a788-69f",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      },
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10010",
+      "streetAddress": "127 East 23rd Street"
+     },
+     "name": "Gramercy Theatre",
+     "sameAs": "https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theat"
+    },
+    "name": "Skilla Baby: The Price of Fame Tour (18+)",
+    "performers": [
+     3,
+     {
+      "@type": "MusicGroup",
+      "name": "Skilla Baby",
+      "sameAs": "https://www.livenation.com/artist/K8vZ917QgL0/skilla-baby-ev"
+     }
+    ],
+    "startDate": "2026-12-11T19:00:00-05:00",
+    "url": "https://www.livenation.com/event/k7vGF_49OPHiK/skilla-baby-t"
+   },
+   "jsonld_events": 48,
+   "jsonld_sample": [
+    {
+     "name": "Skilla Baby: The Price of Fame Tour (18+)",
+     "startDate": "2026-12-11T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Michael Smoak - The Purpose Progression: Understanding Your \"Why\"",
+     "startDate": "2026-12-12T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Russell Howard",
+     "startDate": "2026-12-14T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "eventbrite",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "assets.livenationcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 161,
+    "eventish": 51,
+    "eventish_sample": [
+     "http://venue.thegramercytheatre.com/en-ca/events/upcoming",
+     "http://venue.thegramercytheatre.com/events/upcoming#shows",
+     "http://venue.thegramercytheatre.com/events/upcoming#venue-info",
+     "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/babytron-the-iv-tour-new-york-new-york-02-23-2027/event/00006572CCBD86B2?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brass-against-with-special-guest-morgan-new-york-new-york-02-06-2027/event/00006548EE44EBD8?preferredOfferProvider=LN"
+    ],
+    "ical": [
+     "https://www.ticketmaster.com/off-book-the-improvised-musical-new-york-new-york-02-19-2027/event/00006581B963A237?preferredOfferProvider=LN"
+    ],
+    "pagination": []
+   },
+   "text_len": 9376,
+   "dec_dates_in_text": 16,
+   "seconds": 2.96,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://my.livenation.com/settings?lang=en-us",
+    "https://privacy.livenation.com/en/cookie-policy",
+    "https://privacy.livenation.com/en/privacy-policy",
+    "https://www.livenation.com/adchoices",
+    "https://www.livenation.com/contact",
+    "https://www.livenation.com/michael-rapino",
+    "https://www.livenation.com/ticketmaster",
+    "https://www.ticketmaster.com",
+    "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T19:00:00-05:00",
+    "2026-12-12T19:00:00-05:00",
+    "2026-12-14T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 9,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://venue.thegramercytheatre.com",
+   "final_url": "https://venue.thegramercytheatre.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1016228,
+   "blocked": null,
+   "title": "Gramercy Theatre - Upcoming Concerts, 2026 show schedule & venue information - Live Nation",
+   "jsonld_types": {
+    "MusicEvent": 48
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "description": "Skilla Baby: The Price of Fame Tour (18+) Friday, December 1",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": "https://s1.ticketm.net/dam/a/32f/48c3c51a-f814-4c89-a788-69f",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      },
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10010",
+      "streetAddress": "127 East 23rd Street"
+     },
+     "name": "Gramercy Theatre",
+     "sameAs": "https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theat"
+    },
+    "name": "Skilla Baby: The Price of Fame Tour (18+)",
+    "performers": [
+     3,
+     {
+      "@type": "MusicGroup",
+      "name": "Skilla Baby",
+      "sameAs": "https://www.livenation.com/artist/K8vZ917QgL0/skilla-baby-ev"
+     }
+    ],
+    "startDate": "2026-12-11T19:00:00-05:00",
+    "url": "https://www.livenation.com/event/k7vGF_49OPHiK/skilla-baby-t"
+   },
+   "jsonld_events": 48,
+   "jsonld_sample": [
+    {
+     "name": "Skilla Baby: The Price of Fame Tour (18+)",
+     "startDate": "2026-12-11T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Michael Smoak - The Purpose Progression: Understanding Your \"Why\"",
+     "startDate": "2026-12-12T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Russell Howard",
+     "startDate": "2026-12-14T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "eventbrite",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "assets.livenationcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 161,
+    "eventish": 49,
+    "eventish_sample": [
+     "https://venue.thegramercytheatre.com/en-ca/events/upcoming",
+     "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/babytron-the-iv-tour-new-york-new-york-02-23-2027/event/00006572CCBD86B2?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brass-against-with-special-guest-morgan-new-york-new-york-02-06-2027/event/00006548EE44EBD8?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brice-wen-present-season-51-finale-new-york-new-york-12-16-2026/event/0000652BCF5FD7CB?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/caskets-new-york-new-york-02-13-2027/event/00006562D4B4BF6E?preferredOfferProvider=LN"
+    ],
+    "ical": [
+     "https://www.ticketmaster.com/off-book-the-improvised-musical-new-york-new-york-02-19-2027/event/00006581B963A237?preferredOfferProvider=LN"
+    ],
+    "pagination": []
+   },
+   "text_len": 9376,
+   "dec_dates_in_text": 16,
+   "seconds": 1.51,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://my.livenation.com/settings?lang=en-us",
+    "https://privacy.livenation.com/en/cookie-policy",
+    "https://privacy.livenation.com/en/privacy-policy",
+    "https://www.livenation.com/adchoices",
+    "https://www.livenation.com/contact",
+    "https://www.livenation.com/michael-rapino",
+    "https://www.livenation.com/ticketmaster",
+    "https://www.ticketmaster.com",
+    "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T19:00:00-05:00",
+    "2026-12-12T19:00:00-05:00",
+    "2026-12-14T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 9,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://ticketmaster.com/laya-new-york-new-york-12-07-2026/event/00006563A51B73D0",
+   "final_url": "https://ticketmaster.com/laya-new-york-new-york-12-07-2026/event/00006563A51B73D0",
+   "status": 403,
+   "content_type": "application/json",
+   "bytes": 20,
+   "blocked": "http_403",
+   "json_shape": {
+    "response": "block"
+   },
+   "seconds": 0.13,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://venue.thegramercytheatre.com/en-ca/events/upcoming",
+   "final_url": "http://venue.thegramercytheatre.com/en-ca/events/upcoming",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1016228,
+   "blocked": null,
+   "title": "Gramercy Theatre - Upcoming Concerts, 2026 show schedule & venue information - Live Nation",
+   "jsonld_types": {
+    "MusicEvent": 48
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "description": "Skilla Baby: The Price of Fame Tour (18+) Friday, December 1",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": "https://s1.ticketm.net/dam/a/32f/48c3c51a-f814-4c89-a788-69f",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      },
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10010",
+      "streetAddress": "127 East 23rd Street"
+     },
+     "name": "Gramercy Theatre",
+     "sameAs": "https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theat"
+    },
+    "name": "Skilla Baby: The Price of Fame Tour (18+)",
+    "performers": [
+     3,
+     {
+      "@type": "MusicGroup",
+      "name": "Skilla Baby",
+      "sameAs": "https://www.livenation.com/artist/K8vZ917QgL0/skilla-baby-ev"
+     }
+    ],
+    "startDate": "2026-12-11T19:00:00-05:00",
+    "url": "https://www.livenation.com/event/k7vGF_49OPHiK/skilla-baby-t"
+   },
+   "jsonld_events": 48,
+   "jsonld_sample": [
+    {
+     "name": "Skilla Baby: The Price of Fame Tour (18+)",
+     "startDate": "2026-12-11T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Michael Smoak - The Purpose Progression: Understanding Your \"Why\"",
+     "startDate": "2026-12-12T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Russell Howard",
+     "startDate": "2026-12-14T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "eventbrite",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "assets.livenationcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 161,
+    "eventish": 51,
+    "eventish_sample": [
+     "http://venue.thegramercytheatre.com/en-ca/events/upcoming",
+     "http://venue.thegramercytheatre.com/en-ca/events/upcoming#shows",
+     "http://venue.thegramercytheatre.com/en-ca/events/upcoming#venue-info",
+     "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/babytron-the-iv-tour-new-york-new-york-02-23-2027/event/00006572CCBD86B2?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brass-against-with-special-guest-morgan-new-york-new-york-02-06-2027/event/00006548EE44EBD8?preferredOfferProvider=LN"
+    ],
+    "ical": [
+     "https://www.ticketmaster.com/off-book-the-improvised-musical-new-york-new-york-02-19-2027/event/00006581B963A237?preferredOfferProvider=LN"
+    ],
+    "pagination": []
+   },
+   "text_len": 9376,
+   "dec_dates_in_text": 16,
+   "seconds": 1.43,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://my.livenation.com/settings?lang=en-us",
+    "https://privacy.livenation.com/en/cookie-policy",
+    "https://privacy.livenation.com/en/privacy-policy",
+    "https://www.livenation.com/adchoices",
+    "https://www.livenation.com/contact",
+    "https://www.livenation.com/michael-rapino",
+    "https://www.livenation.com/ticketmaster",
+    "https://www.ticketmaster.com",
+    "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T19:00:00-05:00",
+    "2026-12-12T19:00:00-05:00",
+    "2026-12-14T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 9,
+   "why": "linked from venue site ('Shows Near You')"
+  },
+  {
+   "url": "http://venue.thegramercytheatre.com/en-ca/venue/KovZpZAEAElA/xfinity-center-events",
+   "final_url": "http://venue.thegramercytheatre.com/en-ca/venue/KovZpZAEAElA/xfinity-center-events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1016228,
+   "blocked": null,
+   "title": "Gramercy Theatre - Upcoming Concerts, 2026 show schedule & venue information - Live Nation",
+   "jsonld_types": {
+    "MusicEvent": 48
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "description": "Skilla Baby: The Price of Fame Tour (18+) Friday, December 1",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": "https://s1.ticketm.net/dam/a/32f/48c3c51a-f814-4c89-a788-69f",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      },
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10010",
+      "streetAddress": "127 East 23rd Street"
+     },
+     "name": "Gramercy Theatre",
+     "sameAs": "https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theat"
+    },
+    "name": "Skilla Baby: The Price of Fame Tour (18+)",
+    "performers": [
+     3,
+     {
+      "@type": "MusicGroup",
+      "name": "Skilla Baby",
+      "sameAs": "https://www.livenation.com/artist/K8vZ917QgL0/skilla-baby-ev"
+     }
+    ],
+    "startDate": "2026-12-11T19:00:00-05:00",
+    "url": "https://www.livenation.com/event/k7vGF_49OPHiK/skilla-baby-t"
+   },
+   "jsonld_events": 48,
+   "jsonld_sample": [
+    {
+     "name": "Skilla Baby: The Price of Fame Tour (18+)",
+     "startDate": "2026-12-11T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Michael Smoak - The Purpose Progression: Understanding Your \"Why\"",
+     "startDate": "2026-12-12T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Russell Howard",
+     "startDate": "2026-12-14T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "eventbrite",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "assets.livenationcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 161,
+    "eventish": 49,
+    "eventish_sample": [
+     "http://venue.thegramercytheatre.com/en-ca/events/upcoming",
+     "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/babytron-the-iv-tour-new-york-new-york-02-23-2027/event/00006572CCBD86B2?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brass-against-with-special-guest-morgan-new-york-new-york-02-06-2027/event/00006548EE44EBD8?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brice-wen-present-season-51-finale-new-york-new-york-12-16-2026/event/0000652BCF5FD7CB?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/caskets-new-york-new-york-02-13-2027/event/00006562D4B4BF6E?preferredOfferProvider=LN"
+    ],
+    "ical": [
+     "https://www.ticketmaster.com/off-book-the-improvised-musical-new-york-new-york-02-19-2027/event/00006581B963A237?preferredOfferProvider=LN"
+    ],
+    "pagination": []
+   },
+   "text_len": 9376,
+   "dec_dates_in_text": 16,
+   "seconds": 1.52,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://my.livenation.com/settings?lang=en-us",
+    "https://privacy.livenation.com/en/cookie-policy",
+    "https://privacy.livenation.com/en/privacy-policy",
+    "https://www.livenation.com/adchoices",
+    "https://www.livenation.com/contact",
+    "https://www.livenation.com/michael-rapino",
+    "https://www.livenation.com/ticketmaster",
+    "https://www.ticketmaster.com",
+    "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T19:00:00-05:00",
+    "2026-12-12T19:00:00-05:00",
+    "2026-12-14T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 9,
+   "why": "linked from venue site ('Xfinity Center')"
+  },
+  {
+   "url": "http://venue.thegramercytheatre.com/en-ca/venue/KovZpZAEAdaA/gramercy-theatre-events",
+   "final_url": "http://venue.thegramercytheatre.com/en-ca/venue/KovZpZAEAdaA/gramercy-theatre-events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1016228,
+   "blocked": null,
+   "title": "Gramercy Theatre - Upcoming Concerts, 2026 show schedule & venue information - Live Nation",
+   "jsonld_types": {
+    "MusicEvent": 48
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "description": "Skilla Baby: The Price of Fame Tour (18+) Friday, December 1",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": "https://s1.ticketm.net/dam/a/32f/48c3c51a-f814-4c89-a788-69f",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      },
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10010",
+      "streetAddress": "127 East 23rd Street"
+     },
+     "name": "Gramercy Theatre",
+     "sameAs": "https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theat"
+    },
+    "name": "Skilla Baby: The Price of Fame Tour (18+)",
+    "performers": [
+     3,
+     {
+      "@type": "MusicGroup",
+      "name": "Skilla Baby",
+      "sameAs": "https://www.livenation.com/artist/K8vZ917QgL0/skilla-baby-ev"
+     }
+    ],
+    "startDate": "2026-12-11T19:00:00-05:00",
+    "url": "https://www.livenation.com/event/k7vGF_49OPHiK/skilla-baby-t"
+   },
+   "jsonld_events": 48,
+   "jsonld_sample": [
+    {
+     "name": "Skilla Baby: The Price of Fame Tour (18+)",
+     "startDate": "2026-12-11T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Michael Smoak - The Purpose Progression: Understanding Your \"Why\"",
+     "startDate": "2026-12-12T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Russell Howard",
+     "startDate": "2026-12-14T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "eventbrite",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "assets.livenationcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 161,
+    "eventish": 49,
+    "eventish_sample": [
+     "http://venue.thegramercytheatre.com/en-ca/events/upcoming",
+     "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/babytron-the-iv-tour-new-york-new-york-02-23-2027/event/00006572CCBD86B2?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brass-against-with-special-guest-morgan-new-york-new-york-02-06-2027/event/00006548EE44EBD8?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brice-wen-present-season-51-finale-new-york-new-york-12-16-2026/event/0000652BCF5FD7CB?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/caskets-new-york-new-york-02-13-2027/event/00006562D4B4BF6E?preferredOfferProvider=LN"
+    ],
+    "ical": [
+     "https://www.ticketmaster.com/off-book-the-improvised-musical-new-york-new-york-02-19-2027/event/00006581B963A237?preferredOfferProvider=LN"
+    ],
+    "pagination": []
+   },
+   "text_len": 9376,
+   "dec_dates_in_text": 16,
+   "seconds": 1.58,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://my.livenation.com/settings?lang=en-us",
+    "https://privacy.livenation.com/en/cookie-policy",
+    "https://privacy.livenation.com/en/privacy-policy",
+    "https://www.livenation.com/adchoices",
+    "https://www.livenation.com/contact",
+    "https://www.livenation.com/michael-rapino",
+    "https://www.livenation.com/ticketmaster",
+    "https://www.ticketmaster.com",
+    "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T19:00:00-05:00",
+    "2026-12-12T19:00:00-05:00",
+    "2026-12-14T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 9,
+   "why": "linked from venue site ('1')"
+  },
+  {
+   "url": "https://venue.thegramercytheatre.com/en-ca/events/upcoming",
+   "final_url": "https://venue.thegramercytheatre.com/en-ca/events/upcoming",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1016228,
+   "blocked": null,
+   "title": "Gramercy Theatre - Upcoming Concerts, 2026 show schedule & venue information - Live Nation",
+   "jsonld_types": {
+    "MusicEvent": 48
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "MusicEvent",
+    "description": "Skilla Baby: The Price of Fame Tour (18+) Friday, December 1",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": "https://s1.ticketm.net/dam/a/32f/48c3c51a-f814-4c89-a788-69f",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      },
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10010",
+      "streetAddress": "127 East 23rd Street"
+     },
+     "name": "Gramercy Theatre",
+     "sameAs": "https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theat"
+    },
+    "name": "Skilla Baby: The Price of Fame Tour (18+)",
+    "performers": [
+     3,
+     {
+      "@type": "MusicGroup",
+      "name": "Skilla Baby",
+      "sameAs": "https://www.livenation.com/artist/K8vZ917QgL0/skilla-baby-ev"
+     }
+    ],
+    "startDate": "2026-12-11T19:00:00-05:00",
+    "url": "https://www.livenation.com/event/k7vGF_49OPHiK/skilla-baby-t"
+   },
+   "jsonld_events": 48,
+   "jsonld_sample": [
+    {
+     "name": "Skilla Baby: The Price of Fame Tour (18+)",
+     "startDate": "2026-12-11T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Michael Smoak - The Purpose Progression: Understanding Your \"Why\"",
+     "startDate": "2026-12-12T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Russell Howard",
+     "startDate": "2026-12-14T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Gramercy Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "eventbrite",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "assets.livenationcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 161,
+    "eventish": 51,
+    "eventish_sample": [
+     "https://venue.thegramercytheatre.com/en-ca/events/upcoming",
+     "https://venue.thegramercytheatre.com/en-ca/events/upcoming#shows",
+     "https://venue.thegramercytheatre.com/en-ca/events/upcoming#venue-info",
+     "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/babytron-the-iv-tour-new-york-new-york-02-23-2027/event/00006572CCBD86B2?preferredOfferProvider=LN",
+     "https://www.ticketmaster.com/brass-against-with-special-guest-morgan-new-york-new-york-02-06-2027/event/00006548EE44EBD8?preferredOfferProvider=LN"
+    ],
+    "ical": [
+     "https://www.ticketmaster.com/off-book-the-improvised-musical-new-york-new-york-02-19-2027/event/00006581B963A237?preferredOfferProvider=LN"
+    ],
+    "pagination": []
+   },
+   "text_len": 9376,
+   "dec_dates_in_text": 16,
+   "seconds": 1.51,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://my.livenation.com/settings?lang=en-us",
+    "https://privacy.livenation.com/en/cookie-policy",
+    "https://privacy.livenation.com/en/privacy-policy",
+    "https://www.livenation.com/adchoices",
+    "https://www.livenation.com/contact",
+    "https://www.livenation.com/michael-rapino",
+    "https://www.livenation.com/ticketmaster",
+    "https://www.ticketmaster.com",
+    "https://www.ticketmaster.com/alaska-thunderfck-the-revolution-tour-new-york-new-york-03-11-2027/event/0000652A9843B03D?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/almost-queen-a-tribute-to-queen-new-york-new-york-01-15-2027/event/00006532F0F3A24C?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/alyssa-edwards-a-very-alyssa-christmas-new-york-new-york-12-19-2026/event/00006542CA13578F?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/amira-elfeky-it-was-only-a-new-york-new-york-03-17-2027/event/0000656CF107A1E1?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-27-2027/event/00006557DBAD0FB3?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/an-evening-with-john-kiriakou-new-york-new-york-01-28-2027/event/00006550EA393F7E?preferredOfferProvider=LN",
+    "https://www.ticketmaster.com/arnez-j-18-new-york-new-york-02-12-2027/event/0000653DC647E48B?preferredOfferProvider=LN"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=lnd-list__root css-1cw5ocg]": [
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/allaccess?ac_link=footer]": [
+          "'All Access'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/exclusives]": [
+          "'Exclusives'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/artist-sitemap]": [
+          "'Browse Artists'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/search]": [
+          "'Browse By Genre'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/events/upcoming]": [
+          "'Shows Near You'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=lnd-list__item css-8tiwxq]": [
+        {
+         "a[class=lnd-link css-1efajoc href=/en-ca/feature/gifts]": [
+          "'Gifts'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T19:00:00-05:00",
+    "2026-12-12T19:00:00-05:00",
+    "2026-12-14T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 9,
+   "why": "linked from venue site ('Shows Near You')"
+  }
+ ],
+ "group": "A",
+ "collector": "tw_list",
+ "platforms": [
+  "ticketweb_widget",
+  "jsonld_event",
+  "livenation",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 9
+}

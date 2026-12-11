@@ -1,0 +1,739 @@
+{
+ "venue_id": "v_f0f0bb97feed",
+ "venue_name": "Night Club 101",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://www.nightclub101.com/privateevents",
+   "final_url": "https://www.nightclub101.com/privateevents",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 176443,
+   "blocked": null,
+   "title": "Private Events \u2014 NIGHT CLUB \"101\"",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 14,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1306,
+   "dec_dates_in_text": 0,
+   "seconds": 0.24,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://nightclub101.com",
+   "final_url": "https://nightclub101.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 138927,
+   "blocked": null,
+   "title": "NIGHT CLUB \"101\"",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 263,
+   "dec_dates_in_text": 0,
+   "seconds": 0.39,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://ticketweb.com/event/la-scurit-yuvees-night-club-101-tickets/14877633",
+   "final_url": "https://ticketweb.com/event/la-scurit-yuvees-night-club-101-tickets/14877633",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 114646,
+   "blocked": null,
+   "title": "Tickets for La S\u00e9curit\u00e9, CDSM, Balaclava | TicketWeb - Night Club 101 in New York, US",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "url": "https://www.ticketweb.com/event/la-scurit-cdsm-balaclava-nig",
+    "name": "Tickets for La S\u00e9curit\u00e9, CDSM, Balaclava | TicketWeb - Night",
+    "description": null,
+    "image": "https://i.ticketweb.com/i/00/13/47/52/83_Edp.jpg?v=11",
+    "eventStatus": "EventScheduled",
+    "startDate": "2026-12-04T22:00",
+    "endDate": null,
+    "location": {
+     "type": "Place",
+     "name": "Night Club 101",
+     "sameAs": "https://nightclub101.com",
+     "address": {
+      "streetAddress": "101 Avenue A",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10009",
+      "addressCountry": "US"
+     }
+    },
+    "offers": {
+     "type": "Offer",
+     "availability": "http://schema.org/InStock",
+     "category": "primary",
+     "validFrom": "2026-04-24T10:00",
+     "availabilityStarts": "2026-04-24T10:00",
+     "price": "",
+     "priceCurrency": "USD",
+     "url": "https://www.ticketweb.com/event/la-scurit-cdsm-balaclava-nig"
+    },
+    "performers": [
+     3,
+     {
+      "name": "La S\u00e9curit\u00e9"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Tickets for La S\u00e9curit\u00e9, CDSM, Balaclava | TicketWeb - Night Club 101 in New Yor",
+     "startDate": "2026-12-04T22:00",
+     "doorTime": null,
+     "venue": "Night Club 101",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "i.ticketweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2264,
+   "dec_dates_in_text": 0,
+   "seconds": 0.84,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://admin.ticketweb.com/web-client/login.tw",
+    "https://info.ticketweb.com/",
+    "https://info.ticketweb.com/contact-form/",
+    "https://info.ticketweb.com/contact/",
+    "https://info.ticketweb.com/privacy-policy/",
+    "https://info.ticketweb.com/privacy-policy/#choice",
+    "https://info.ticketweb.com/purchase-policy/",
+    "https://info.ticketweb.com/terms-of-use/",
+    "https://ticketweb.com/",
+    "https://ticketweb.com/myaccount",
+    "https://ticketweb.com/venue/night-club-101-new-york-ny/686683",
+    "https://www.ticketmaster.com/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col gap-4]": [
+      {
+       "div[class=h-[75px] lg:h-[175px] flex-col justify-start items-start gap-1 lg:gap-]": [
+        {
+         "div[class=lg:hidden]": [
+          {
+           "div[class=text-text-body text-xs font-normal leading-[18px]]": [
+            "'Punk'"
+           ]
+          },
+          {
+           "div[class=text-text-heading-primary text-base font-medium]": [
+            "'La S\u00e9curit\u00e9'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=hidden lg:block]": [
+          {
+           "div[class=text-text-heading-primary text-base font-medium]": [
+            "'La S\u00e9curit\u00e9'"
+           ]
+          },
+          {
+           "div[class=text-text-body text-xs font-normal leading-[18px]]": [
+            "'Punk'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=hidden lg:block self-stretch h-[97px] text-text-body text-base font-no]": [
+          {
+           "div[class=w-full [&_img]:!w-full [&_img]:!h-auto [&_a]:underline]": [
+            "'La S\u00e9curit\u00e9 (Montr\u00e9al/Tiohti\u00e0:ke) is a c'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-wrap gap-2 items-center]": [
+        {
+         "a[href=https://open.spotify.com/artist/5ijO3JnnKpoAOTU4QaDgdW?si=y_kDCoI7TE2_]": [
+          {
+           "div[class=p-2 bg-bg-tertiary rounded-[100px] justify-start items-center gap-2.5 ]": [
+            "div[class=w-4 h-4 relative]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-04T22:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://nightclub101.com/privateevents",
+   "final_url": "https://nightclub101.com/privateevents",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 176443,
+   "blocked": null,
+   "title": "Private Events \u2014 NIGHT CLUB \"101\"",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 14,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1306,
+   "dec_dates_in_text": 0,
+   "seconds": 1.11,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683",
+   "final_url": "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683",
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 194858,
+   "blocked": null,
+   "title": "Night Club 101 New York, NY  Tickets | Night Club 101 Event Schedule at TicketWeb 11",
+   "jsonld_types": {
+    "MusicEvent": 13,
+    "Event": 4,
+    "TheaterEvent": 3,
+    "EventVenue": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Chase Elodia, Anjoli Simone, Elora",
+    "image": "https://www.ticketweb.com//i/00/13/06/71/74_Listings.jpg?v=4",
+    "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
+    "startDate": "2026-12-10T19:00",
+    "eventStatus": "",
+    "location": {
+     "@type": "Place",
+     "name": "Night Club 101",
+     "sameAs": "https://www.ticketweb.com/venue/Night Club 101/686683",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "101 Avenue A",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10009",
+      "addressCountry": "US"
+     }
+    },
+    "performer": [
+     3,
+     {
+      "name": "Chase Elodia"
+     }
+    ],
+    "offers": {
+     "@type": "Offer",
+     "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
+     "availability": ""
+    }
+   },
+   "jsonld_events": 20,
+   "jsonld_sample": [
+    {
+     "name": "Chase Elodia, Anjoli Simone, Elora",
+     "startDate": "2026-12-10T19:00",
+     "doorTime": null,
+     "venue": "Night Club 101",
+     "has_address": true,
+     "performers": 3,
+     "has_offers": true,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Ethics Magazine",
+     "startDate": "2026-12-10T19:00",
+     "doorTime": null,
+     "venue": "Night Club 101",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "$quib, .cutspace, June &amp; Her Band",
+     "startDate": "2026-12-10T22:00",
+     "doorTime": null,
+     "venue": "Night Club 101",
+     "has_address": true,
+     "performers": 3,
+     "has_offers": true,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "i.ticketweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 62,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5377,
+   "dec_dates_in_text": 40,
+   "seconds": 0.41,
+   "robots_blocked": false,
+   "platforms": [
+    "wp_tw_ticketing",
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "about:blank",
+    "https://www.googletagmanager.com/ns.html?id=GTM-K4QMLG"
+   ],
+   "ticket_links": [
+    "http://www.ticketmaster.com",
+    "https://admin.ticketweb.com/web-client/login.tw",
+    "https://info.ticketweb.com/",
+    "https://info.ticketweb.com/contact",
+    "https://info.ticketweb.com/contact-form/",
+    "https://info.ticketweb.com/cookie-policy/",
+    "https://info.ticketweb.com/privacy-policy/#choice",
+    "https://info.ticketweb.com/purchase-policy/",
+    "https://info.ticketweb.com/terms-of-use/",
+    "https://www.ticketweb.com",
+    "https://www.ticketweb.com/myaccount",
+    "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683",
+    "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683#1",
+    "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683#2",
+    "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683#3"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-10T19:00",
+    "2026-12-10T19:00",
+    "2026-12-10T22:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site (ticketweb venue/organizer page)"
+  },
+  {
+   "url": "https://ticketweb.com/myaccount",
+   "final_url": "https://ticketweb.com/myaccount",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 63569,
+   "blocked": null,
+   "title": "Ticketweb - Login/Create Account",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "ticketmaster"
+   ],
+   "script_hosts": [
+    "i.ticketweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 16,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 522,
+   "dec_dates_in_text": 0,
+   "seconds": 0.37,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://admin.ticketweb.com/web-client/login.tw",
+    "https://info.ticketweb.com/",
+    "https://info.ticketweb.com/contact-form/",
+    "https://info.ticketweb.com/contact/",
+    "https://info.ticketweb.com/privacy-policy/",
+    "https://info.ticketweb.com/privacy-policy/#choice",
+    "https://info.ticketweb.com/purchase-policy/",
+    "https://info.ticketweb.com/terms-of-use/",
+    "https://ticketweb.com/",
+    "https://ticketweb.com/myaccount",
+    "https://www.ticketmaster.com/"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": true,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Find my Tickets')"
+  },
+  {
+   "url": "https://ticketweb.com/venue/night-club-101-new-york-ny/686683",
+   "final_url": "https://ticketweb.com/venue/night-club-101-new-york-ny/686683",
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 194858,
+   "blocked": null,
+   "title": "Night Club 101 New York, NY  Tickets | Night Club 101 Event Schedule at TicketWeb 11",
+   "jsonld_types": {
+    "MusicEvent": 13,
+    "Event": 4,
+    "TheaterEvent": 3,
+    "EventVenue": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "MusicEvent",
+    "name": "Chase Elodia, Anjoli Simone, Elora",
+    "image": "https://www.ticketweb.com//i/00/13/06/71/74_Listings.jpg?v=4",
+    "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
+    "startDate": "2026-12-10T19:00",
+    "eventStatus": "",
+    "location": {
+     "@type": "Place",
+     "name": "Night Club 101",
+     "sameAs": "https://www.ticketweb.com/venue/Night Club 101/686683",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "101 Avenue A",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10009",
+      "addressCountry": "US"
+     }
+    },
+    "performer": [
+     3,
+     {
+      "name": "Chase Elodia"
+     }
+    ],
+    "offers": {
+     "@type": "Offer",
+     "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
+     "availability": ""
+    }
+   },
+   "jsonld_events": 20,
+   "jsonld_sample": [
+    {
+     "name": "Chase Elodia, Anjoli Simone, Elora",
+     "startDate": "2026-12-10T19:00",
+     "doorTime": null,
+     "venue": "Night Club 101",
+     "has_address": true,
+     "performers": 3,
+     "has_offers": true,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Ethics Magazine",
+     "startDate": "2026-12-10T19:00",
+     "doorTime": null,
+     "venue": "Night Club 101",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "$quib, .cutspace, June &amp; Her Band",
+     "startDate": "2026-12-10T22:00",
+     "doorTime": null,
+     "venue": "Night Club 101",
+     "has_address": true,
+     "performers": 3,
+     "has_offers": true,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "i.ticketweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 62,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5377,
+   "dec_dates_in_text": 40,
+   "seconds": 1.89,
+   "robots_blocked": false,
+   "platforms": [
+    "wp_tw_ticketing",
+    "ticketweb_widget",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "about:blank",
+    "https://www.googletagmanager.com/ns.html?id=GTM-K4QMLG"
+   ],
+   "ticket_links": [
+    "http://www.ticketmaster.com",
+    "https://admin.ticketweb.com/web-client/login.tw",
+    "https://info.ticketweb.com/",
+    "https://info.ticketweb.com/contact",
+    "https://info.ticketweb.com/contact-form/",
+    "https://info.ticketweb.com/cookie-policy/",
+    "https://info.ticketweb.com/privacy-policy/#choice",
+    "https://info.ticketweb.com/purchase-policy/",
+    "https://info.ticketweb.com/terms-of-use/",
+    "https://ticketweb.com/myaccount",
+    "https://ticketweb.com/venue/night-club-101-new-york-ny/686683",
+    "https://ticketweb.com/venue/night-club-101-new-york-ny/686683#1",
+    "https://ticketweb.com/venue/night-club-101-new-york-ny/686683#2",
+    "https://ticketweb.com/venue/night-club-101-new-york-ny/686683#3",
+    "https://ticketweb.com/venue/night-club-101-new-york-ny/686683#collapse_ham_partner"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-10T19:00",
+    "2026-12-10T19:00",
+    "2026-12-10T22:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site (ticketweb venue/organizer page)"
+  }
+ ],
+ "group": "A",
+ "collector": "tw_list",
+ "platforms": [
+  "squarespace",
+  "ticketweb_widget",
+  "jsonld_event",
+  "wp_tw_ticketing",
+  "ticketweb",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 3
+}

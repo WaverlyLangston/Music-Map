@@ -1,0 +1,2567 @@
+{
+ "venue_id": "v_22d2d4e092b0",
+ "venue_name": "The Town Hall",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://www.thetownhall.org/events/calendar",
+   "final_url": "https://www.thetownhall.org/events/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 197933,
+   "blocked": null,
+   "title": "The Town Hall",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "wp-json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.thetownhall.org/events/calendar"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 596,
+   "dec_dates_in_text": 0,
+   "seconds": 0.64,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://cms.thetownhall.org/wp-json/wp/v2/categories?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/media/571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/media?parent=147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/media\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages/147/revisions/148\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages/147/revisions\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages/147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/types/attachment\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/types/page\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/users/1\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/users\\"
+   ],
+   "skeleton": [
+    {
+     "header[class=MuiBox-root mui-1gohc0j]": [
+      "div[class=MuiBox-root mui-7iwj14]",
+      {
+       "div[class=MuiBox-root mui-od6fm4]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+            {
+             "div[class=MuiBox-root mui-0]": [
+              {
+               "div[class=MuiBox-root mui-3o6ndz]": [
+                "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiBox-root mui-1lkht0k]": [
+              "div[class=MuiBox-root mui-1nkbh70]",
+              "div[class=MuiBox-root mui-1570kbw]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "body": [
+      {
+       "div": [
+        "'$'",
+        "'/$'"
+       ]
+      },
+      "link[href=https://cloud.typography.com/6870894/7761832/css/fonts.css]",
+      {
+       "header[class=MuiBox-root mui-1gohc0j]": [
+        "div[class=MuiBox-root mui-7iwj14]",
+        {
+         "div[class=MuiBox-root mui-od6fm4]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "div[class=MuiBox-root mui-0]": [
+                {
+                 "div[class=MuiBox-root mui-3o6ndz]": [
+                  "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                  "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiBox-root mui-1lkht0k]": [
+                "div[class=MuiBox-root mui-1nkbh70]",
+                "div[class=MuiBox-root mui-1570kbw]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=scrollbackHeader MuiBox-root mui-1e6nw7w]": [
+        {
+         "div[class=MuiBox-root mui-34j3r2]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-14c5nz6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              "img[class=MuiBox-root mui-1o7y7kp]"
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-16y5]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=BucketImage MuiBox-root mui-18115qj]": [
+        {
+         "div[class=background-image-holder MuiBox-root mui-1wgih3a]": [
+          "div[class=background-image MuiBox-root mui-1ta5kzt]"
+         ]
+        },
+        {
+         "div[class=background-image-overlay MuiBox-root mui-1ysj86y]": [
+          {
+           "div[class=MuiBox-root mui-b662uj]": [
+            "div[class=mobile-buffer MuiBox-root mui-9gvrr6]",
+            {
+             "div[class=MuiStack-root mui-19t1ea7]": [
+              {
+               "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-4gw5yl]": [
+                {
+                 "span[class=MuiTypography-root MuiTypography-poster mui-1nxxca6]": [
+                  "'Events'",
+                  "br",
+                  "'Calendar'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "div[class=MuiBox-root mui-10tdo47]"
+         ]
+        }
+       ]
+      },
+      "div[class=MuiBox-root mui-k9tqse]",
+      {
+       "div[class=calendar MuiBox-root mui-1vxrpjr]": [
+        {
+         "div[class=MuiBox-root mui-1xk08vk]": [
+          {
+           "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-4gw5yl]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-lnu0v]": [
+              "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-4 mui-8gzzl7]",
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-md-4 mui-8sph]": [
+                "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-1 mui-4gmi]",
+                {
+                 "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-10 mui-1dy]": [
+                  "div"
+                 ]
+                },
+                "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-1 mui-1edm]"
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-md-4 mui-tzxr]": [
+                {
+                 "a[class=MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outline href=/events]": [
+                  "'List view'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'$'",
+      "'/$'",
+      {
+       "div[class=Footer MuiBox-root mui-1cs44bu]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-13cd2qb]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-6 mui-uce]": [
+            {
+             "div[class=HomeHistory MuiBox-root mui-henzvn]": [
+              {
+               "div[class=MuiBox-root mui-109o2qd]": [
+                "div[class=row-0 MuiBox-root mui-1nt58bs]",
+                "div[class=row-1 MuiBox-root mui-1nt58bs]",
+                "div[class=row-2 MuiBox-root mui-1nt58bs]",
+                "div[class=row-3 MuiBox-root mui-1nt58bs]",
+                "div[class=row-4 MuiBox-root mui-1nt58bs]",
+                "div[class=row-5 MuiBox-root mui-1nt58bs]",
+                "div[class=row-6 MuiBox-root mui-1nt58bs]",
+                "div[class=row-7 MuiBox-root mui-1nt58bs]"
+               ]
+              },
+              {
+               "div[class=MuiStack-root mui-xaywro]": [
+                {
+                 "div[class=MuiContainer-root MuiContainer-maxWidthSm text-overlay mui-1d9bygu]": [
+                  "p[class=MuiTypography-root MuiTypography-body2 mui-1xjg3o9]",
+                  "span[class=MuiTypography-root MuiTypography-poster mui-zkntsb]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-12 MuiGrid]": [
+            {
+             "button[class=MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-contai]": [
+              "'Join our mailing list!'"
+             ]
+            },
+            "div[class=MuiBox-root mui-cp7mu9]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "footer[class=MuiBox-root mui-e3e8oo]": [
+        "img",
+        "div[class=MuiBox-root mui-nmzujw]",
+        {
+         "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-1ruvq0d]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-zbjqif]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]": [
+              {
+               "ul[class=MuiList-root MuiList-padding mui-1kb2xha]": [
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/venue-rentals]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/contact-us]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=https://linkedin.com]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'Box office information'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'Open Monday through Saturday'",
+                "br",
+                "'12:00 PM \u2013 6:00 PM'",
+                "br",
+                "'Closed Sundays, except performance days.'",
+                "br",
+                {
+                 "a[href=tel:2129976661]": [
+                  "'(212) 997-6661'"
+                 ]
+                },
+                "br",
+                {
+                 "a[href=/cdn-cgi/l/email-protection#4e2c2136212828272d2b0e3a262b3a213920262f22]": [
+                  "span[class=__cf_email__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'The town hall'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'123 West 43rd Street'",
+                "br",
+                "'(Between 6th Ave and Broadway)'",
+                "br",
+                "'New York, NY 10036'"
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1l5ao9e]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://instagram.com/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://open.spotify.com/user/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.youtube.com/user/TownHallNYC]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.pinterest.com/townhallnyc/]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://www.facebook.com/townhallnyc]"
+                 ]
+                }
+               ]
+              },
+              "img"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-direction-xs-[object Object] mu]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1v8yq28]": [
+              {
+               "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                "'\u00a9 The Town Hall'",
+                "'2026'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+              {
+               "a[href=/terms-and-conditions]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                  "'Terms & Conditions'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+              {
+               "a[href=/privacy-policy]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                  "'Privacy Policy'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://thetownhall.org",
+   "final_url": "https://thetownhall.org",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 677163,
+   "blocked": null,
+   "title": "Events \u2022 The Town Hall",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "wp-json",
+    "ticketmaster"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://thetownhall.org/events/calendar"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 613,
+   "dec_dates_in_text": 0,
+   "seconds": 0.62,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://cms.thetownhall.org/wp-json/wp/v2/categories?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/100\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/104\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/105\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/106\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/107\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/108\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/109\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/117\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/118\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/119\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/events?event_filter=100\\"
+   ],
+   "skeleton": [
+    {
+     "header[class=MuiBox-root mui-1gohc0j]": [
+      "div[class=MuiBox-root mui-7iwj14]",
+      {
+       "div[class=MuiBox-root mui-od6fm4]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+            {
+             "div[class=MuiBox-root mui-0]": [
+              {
+               "div[class=MuiBox-root mui-3o6ndz]": [
+                "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiBox-root mui-1lkht0k]": [
+              "div[class=MuiBox-root mui-1nkbh70]",
+              "div[class=MuiBox-root mui-1570kbw]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "body": [
+      {
+       "div": [
+        "'$'",
+        "'/$'"
+       ]
+      },
+      "link[href=https://cloud.typography.com/6870894/7761832/css/fonts.css]",
+      {
+       "header[class=MuiBox-root mui-1gohc0j]": [
+        "div[class=MuiBox-root mui-7iwj14]",
+        {
+         "div[class=MuiBox-root mui-od6fm4]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "div[class=MuiBox-root mui-0]": [
+                {
+                 "div[class=MuiBox-root mui-3o6ndz]": [
+                  "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                  "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiBox-root mui-1lkht0k]": [
+                "div[class=MuiBox-root mui-1nkbh70]",
+                "div[class=MuiBox-root mui-1570kbw]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=scrollbackHeader MuiBox-root mui-1e6nw7w]": [
+        {
+         "div[class=MuiBox-root mui-34j3r2]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-14c5nz6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              "img[class=MuiBox-root mui-1o7y7kp]"
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-16y5]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=BucketImage MuiBox-root mui-18115qj]": [
+        {
+         "div[class=background-image-holder MuiBox-root mui-1wgih3a]": [
+          "div[class=background-image MuiBox-root mui-1ta5kzt]",
+          {
+           "div[class=MuiBox-root mui-6pui29]": [
+            "video"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=background-image-overlay MuiBox-root mui-1ysj86y]": [
+          {
+           "div[class=MuiBox-root mui-b662uj]": [
+            "div[class=mobile-buffer MuiBox-root mui-9gvrr6]",
+            {
+             "div[class=MuiStack-root mui-19t1ea7]": [
+              {
+               "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-4gw5yl]": [
+                "span[class=MuiTypography-root MuiTypography-poster mui-1nxxca6]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "div[class=MuiBox-root mui-10tdo47]"
+         ]
+        }
+       ]
+      },
+      "div[class=MuiBox-root mui-k9tqse]",
+      {
+       "div[class=MuiBox-root mui-0]": [
+        {
+         "div[class=EventsFilters MuiBox-root mui-15xseft]": [
+          {
+           "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-iuozj4]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1d3bbye]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-md-6 mui-fak0]": [
+                {
+                 "h1[class=MuiTypography-root MuiTypography-h1 mui-3sf9ze]": [
+                  "'Upcoming'",
+                  "br",
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-13u4]": [
+                  "div[class=MuiGrid-root MuiGrid-item mui-noypv6]",
+                  "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-10 mui-q44tii]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-13u4]": [
+                  "div[class=MuiTypography-root MuiTypography-small mui-1t4fl4u]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-md-1 mui-ahy4]": [
+                "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-3 mui-2wdxjy]",
+                {
+                 "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]": [
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge mui-1hqt href=/events/calendar]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1d3bbye]": [
+              "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]",
+              {
+               "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-6 mui-a45]": [
+                {
+                 "div[class=MuiCollapse-root MuiCollapse-vertical MuiCollapse-hidden mui-1bqqd5b]": [
+                  "div[class=MuiCollapse-wrapper MuiCollapse-vertical mui-hboir5]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "div[class=MuiBox-root mui-11ec18z]"
+         ]
+        },
+        {
+         "div[class=EventsList MuiBox-root mui-1u4yztd]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-1p3hx41]": [
+            "span[class=MuiCircularProgress-root MuiCircularProgress-indeterminate MuiCircular]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'$'",
+      "'/$'",
+      {
+       "div[class=Footer MuiBox-root mui-1cs44bu]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-13cd2qb]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-6 mui-uce]": [
+            {
+             "div[class=HomeHistory MuiBox-root mui-henzvn]": [
+              {
+               "div[class=MuiBox-root mui-109o2qd]": [
+                "div[class=row-0 MuiBox-root mui-1nt58bs]",
+                "div[class=row-1 MuiBox-root mui-1nt58bs]",
+                "div[class=row-2 MuiBox-root mui-1nt58bs]",
+                "div[class=row-3 MuiBox-root mui-1nt58bs]",
+                "div[class=row-4 MuiBox-root mui-1nt58bs]",
+                "div[class=row-5 MuiBox-root mui-1nt58bs]",
+                "div[class=row-6 MuiBox-root mui-1nt58bs]",
+                "div[class=row-7 MuiBox-root mui-1nt58bs]"
+               ]
+              },
+              {
+               "div[class=MuiStack-root mui-xaywro]": [
+                {
+                 "div[class=MuiContainer-root MuiContainer-maxWidthSm text-overlay mui-1d9bygu]": [
+                  "p[class=MuiTypography-root MuiTypography-body2 mui-1xjg3o9]",
+                  "span[class=MuiTypography-root MuiTypography-poster mui-zkntsb]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-12 MuiGrid]": [
+            {
+             "button[class=MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-contai]": [
+              "'Join our mailing list!'"
+             ]
+            },
+            "div[class=MuiBox-root mui-cp7mu9]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "footer[class=MuiBox-root mui-e3e8oo]": [
+        "img",
+        "div[class=MuiBox-root mui-nmzujw]",
+        {
+         "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-1ruvq0d]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-zbjqif]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]": [
+              {
+               "ul[class=MuiList-root MuiList-padding mui-1kb2xha]": [
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/venue-rentals]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/contact-us]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=https://linkedin.com]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'Box office information'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'Open Monday through Saturday'",
+                "br",
+                "'12:00 PM \u2013 6:00 PM'",
+                "br",
+                "'Closed Sundays, except performance days.'",
+                "br",
+                {
+                 "a[href=tel:2129976661]": [
+                  "'(212) 997-6661'"
+                 ]
+                },
+                "br",
+                {
+                 "a[href=/cdn-cgi/l/email-protection#5d3f3225323b3b343e381d29353829322a33353c31]": [
+                  "span[class=__cf_email__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'The town hall'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'123 West 43rd Street'",
+                "br",
+                "'(Between 6th Ave and Broadway)'",
+                "br",
+                "'New York, NY 10036'"
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1l5ao9e]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://instagram.com/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://open.spotify.com/user/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.youtube.com/user/TownHallNYC]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.pinterest.com/townhallnyc/]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://www.facebook.com/townhallnyc]"
+                 ]
+                }
+               ]
+              },
+              "img"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-direction-xs-[object Object] mu]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1v8yq28]": [
+              {
+               "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                "'\u00a9 The Town Hall'",
+                "'2026'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+              "a[href=/terms-and-conditions]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://ticketmaster.com/lpr-presents-ana-gasteyer-sugar-booze-new-york-new-york-12-04-2026/event/030064F7A1201EF6",
+   "final_url": "https://ticketmaster.com/lpr-presents-ana-gasteyer-sugar-booze-new-york-new-york-12-04-2026/event/030064F7A1201EF6",
+   "status": 403,
+   "content_type": "application/json",
+   "bytes": 20,
+   "blocked": "http_403",
+   "json_shape": {
+    "response": "block"
+   },
+   "seconds": 0.2,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.thetownhall.org/events",
+   "final_url": "https://www.thetownhall.org/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 677163,
+   "blocked": null,
+   "title": "Events \u2022 The Town Hall",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "wp-json",
+    "ticketmaster"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.thetownhall.org/events/calendar"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 613,
+   "dec_dates_in_text": 0,
+   "seconds": 1.01,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://cms.thetownhall.org/wp-json/wp/v2/categories?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/100\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/104\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/105\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/106\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/107\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/108\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/109\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/117\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/118\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter/119\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/event_filter\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/events?event_filter=100\\"
+   ],
+   "skeleton": [
+    {
+     "header[class=MuiBox-root mui-1gohc0j]": [
+      "div[class=MuiBox-root mui-7iwj14]",
+      {
+       "div[class=MuiBox-root mui-od6fm4]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+            {
+             "div[class=MuiBox-root mui-0]": [
+              {
+               "div[class=MuiBox-root mui-3o6ndz]": [
+                "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiBox-root mui-1lkht0k]": [
+              "div[class=MuiBox-root mui-1nkbh70]",
+              "div[class=MuiBox-root mui-1570kbw]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "body": [
+      {
+       "div": [
+        "'$'",
+        "'/$'"
+       ]
+      },
+      "link[href=https://cloud.typography.com/6870894/7761832/css/fonts.css]",
+      {
+       "header[class=MuiBox-root mui-1gohc0j]": [
+        "div[class=MuiBox-root mui-7iwj14]",
+        {
+         "div[class=MuiBox-root mui-od6fm4]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "div[class=MuiBox-root mui-0]": [
+                {
+                 "div[class=MuiBox-root mui-3o6ndz]": [
+                  "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                  "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiBox-root mui-1lkht0k]": [
+                "div[class=MuiBox-root mui-1nkbh70]",
+                "div[class=MuiBox-root mui-1570kbw]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=scrollbackHeader MuiBox-root mui-1e6nw7w]": [
+        {
+         "div[class=MuiBox-root mui-34j3r2]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-14c5nz6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              "img[class=MuiBox-root mui-1o7y7kp]"
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-16y5]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=BucketImage MuiBox-root mui-18115qj]": [
+        {
+         "div[class=background-image-holder MuiBox-root mui-1wgih3a]": [
+          "div[class=background-image MuiBox-root mui-1ta5kzt]",
+          {
+           "div[class=MuiBox-root mui-6pui29]": [
+            "video"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=background-image-overlay MuiBox-root mui-1ysj86y]": [
+          {
+           "div[class=MuiBox-root mui-b662uj]": [
+            "div[class=mobile-buffer MuiBox-root mui-9gvrr6]",
+            {
+             "div[class=MuiStack-root mui-19t1ea7]": [
+              {
+               "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-4gw5yl]": [
+                "span[class=MuiTypography-root MuiTypography-poster mui-1nxxca6]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "div[class=MuiBox-root mui-10tdo47]"
+         ]
+        }
+       ]
+      },
+      "div[class=MuiBox-root mui-k9tqse]",
+      {
+       "div[class=MuiBox-root mui-0]": [
+        {
+         "div[class=EventsFilters MuiBox-root mui-15xseft]": [
+          {
+           "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-iuozj4]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1d3bbye]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-grid-md-6 mui-fak0]": [
+                {
+                 "h1[class=MuiTypography-root MuiTypography-h1 mui-3sf9ze]": [
+                  "'Upcoming'",
+                  "br",
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-13u4]": [
+                  "div[class=MuiGrid-root MuiGrid-item mui-noypv6]",
+                  "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-10 mui-q44tii]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-13u4]": [
+                  "div[class=MuiTypography-root MuiTypography-small mui-1t4fl4u]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-md-1 mui-ahy4]": [
+                "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-3 mui-2wdxjy]",
+                {
+                 "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]": [
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeLarge mui-1hqt href=/events/calendar]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1d3bbye]": [
+              "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]",
+              {
+               "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-6 mui-a45]": [
+                {
+                 "div[class=MuiCollapse-root MuiCollapse-vertical MuiCollapse-hidden mui-1bqqd5b]": [
+                  "div[class=MuiCollapse-wrapper MuiCollapse-vertical mui-hboir5]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "div[class=MuiBox-root mui-11ec18z]"
+         ]
+        },
+        {
+         "div[class=EventsList MuiBox-root mui-1u4yztd]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-1p3hx41]": [
+            "span[class=MuiCircularProgress-root MuiCircularProgress-indeterminate MuiCircular]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'$'",
+      "'/$'",
+      {
+       "div[class=Footer MuiBox-root mui-1cs44bu]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-13cd2qb]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-6 mui-uce]": [
+            {
+             "div[class=HomeHistory MuiBox-root mui-henzvn]": [
+              {
+               "div[class=MuiBox-root mui-109o2qd]": [
+                "div[class=row-0 MuiBox-root mui-1nt58bs]",
+                "div[class=row-1 MuiBox-root mui-1nt58bs]",
+                "div[class=row-2 MuiBox-root mui-1nt58bs]",
+                "div[class=row-3 MuiBox-root mui-1nt58bs]",
+                "div[class=row-4 MuiBox-root mui-1nt58bs]",
+                "div[class=row-5 MuiBox-root mui-1nt58bs]",
+                "div[class=row-6 MuiBox-root mui-1nt58bs]",
+                "div[class=row-7 MuiBox-root mui-1nt58bs]"
+               ]
+              },
+              {
+               "div[class=MuiStack-root mui-xaywro]": [
+                {
+                 "div[class=MuiContainer-root MuiContainer-maxWidthSm text-overlay mui-1d9bygu]": [
+                  "p[class=MuiTypography-root MuiTypography-body2 mui-1xjg3o9]",
+                  "span[class=MuiTypography-root MuiTypography-poster mui-zkntsb]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-12 MuiGrid]": [
+            {
+             "button[class=MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-contai]": [
+              "'Join our mailing list!'"
+             ]
+            },
+            "div[class=MuiBox-root mui-cp7mu9]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "footer[class=MuiBox-root mui-e3e8oo]": [
+        "img",
+        "div[class=MuiBox-root mui-nmzujw]",
+        {
+         "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-1ruvq0d]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-zbjqif]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]": [
+              {
+               "ul[class=MuiList-root MuiList-padding mui-1kb2xha]": [
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/venue-rentals]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/contact-us]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=https://linkedin.com]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'Box office information'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'Open Monday through Saturday'",
+                "br",
+                "'12:00 PM \u2013 6:00 PM'",
+                "br",
+                "'Closed Sundays, except performance days.'",
+                "br",
+                {
+                 "a[href=tel:2129976661]": [
+                  "'(212) 997-6661'"
+                 ]
+                },
+                "br",
+                {
+                 "a[href=/cdn-cgi/l/email-protection#fa989582959c9c93999fba8e929f8e958d94929b96]": [
+                  "span[class=__cf_email__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'The town hall'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'123 West 43rd Street'",
+                "br",
+                "'(Between 6th Ave and Broadway)'",
+                "br",
+                "'New York, NY 10036'"
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1l5ao9e]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://instagram.com/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://open.spotify.com/user/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.youtube.com/user/TownHallNYC]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.pinterest.com/townhallnyc/]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://www.facebook.com/townhallnyc]"
+                 ]
+                }
+               ]
+              },
+              "img"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-direction-xs-[object Object] mu]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1v8yq28]": [
+              {
+               "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                "'\u00a9 The Town Hall'",
+                "'2026'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+              "a[href=/terms-and-conditions]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('List view')"
+  },
+  {
+   "url": "https://thetownhall.org/events/calendar",
+   "final_url": "https://thetownhall.org/events/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 197933,
+   "blocked": null,
+   "title": "The Town Hall",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "wp-json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://thetownhall.org/events/calendar"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 596,
+   "dec_dates_in_text": 0,
+   "seconds": 0.51,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://cms.thetownhall.org/wp-json/wp/v2/categories?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/comments?post=571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/media/571\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/media?parent=147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/media\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages/147/revisions/148\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages/147/revisions\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages/147\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/pages\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/types/attachment\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/types/page\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/users/1\\",
+    "https://cms.thetownhall.org/wp-json/wp/v2/users\\"
+   ],
+   "skeleton": [
+    {
+     "header[class=MuiBox-root mui-1gohc0j]": [
+      "div[class=MuiBox-root mui-7iwj14]",
+      {
+       "div[class=MuiBox-root mui-od6fm4]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+            {
+             "div[class=MuiBox-root mui-0]": [
+              {
+               "div[class=MuiBox-root mui-3o6ndz]": [
+                "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiBox-root mui-1lkht0k]": [
+              "div[class=MuiBox-root mui-1nkbh70]",
+              "div[class=MuiBox-root mui-1570kbw]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "body": [
+      {
+       "div": [
+        "'$'",
+        "'/$'"
+       ]
+      },
+      "link[href=https://cloud.typography.com/6870894/7761832/css/fonts.css]",
+      {
+       "header[class=MuiBox-root mui-1gohc0j]": [
+        "div[class=MuiBox-root mui-7iwj14]",
+        {
+         "div[class=MuiBox-root mui-od6fm4]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-1ucwns6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "div[class=MuiBox-root mui-0]": [
+                {
+                 "div[class=MuiBox-root mui-3o6ndz]": [
+                  "div[class=TownhallLogo MuiBox-root mui-1xfi18l]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 MuiGrid-]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1fpwbro]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                  "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                  "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                  "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiBox-root mui-1lkht0k]": [
+                "div[class=MuiBox-root mui-1nkbh70]",
+                "div[class=MuiBox-root mui-1570kbw]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=scrollbackHeader MuiBox-root mui-1e6nw7w]": [
+        {
+         "div[class=MuiBox-root mui-34j3r2]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-14c5nz6]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              "img[class=MuiBox-root mui-1o7y7kp]"
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-6 mui-16y5]": [
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-13q52yl]": [
+                  "'Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Education'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Civics'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-a40vw6]": [
+                  "'/'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'About'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Visit'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-16jmnpn]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-q4fvec]": [
+                  "'Support'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=/events/calendar]",
+                "button[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-tpuq]",
+                "a[class=MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall mui-1e6n href=https://thetownhall.my.salesforce-sites.com/ticket/#/?promptForLogin]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=BucketImage MuiBox-root mui-18115qj]": [
+        {
+         "div[class=background-image-holder MuiBox-root mui-1wgih3a]": [
+          "div[class=background-image MuiBox-root mui-1ta5kzt]"
+         ]
+        },
+        {
+         "div[class=background-image-overlay MuiBox-root mui-1ysj86y]": [
+          {
+           "div[class=MuiBox-root mui-b662uj]": [
+            "div[class=mobile-buffer MuiBox-root mui-9gvrr6]",
+            {
+             "div[class=MuiStack-root mui-19t1ea7]": [
+              {
+               "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-4gw5yl]": [
+                {
+                 "span[class=MuiTypography-root MuiTypography-poster mui-1nxxca6]": [
+                  "'Events'",
+                  "br",
+                  "'Calendar'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "div[class=MuiBox-root mui-10tdo47]"
+         ]
+        }
+       ]
+      },
+      "div[class=MuiBox-root mui-k9tqse]",
+      {
+       "div[class=calendar MuiBox-root mui-1vxrpjr]": [
+        {
+         "div[class=MuiBox-root mui-1xk08vk]": [
+          {
+           "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-4gw5yl]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-container mui-lnu0v]": [
+              "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-4 mui-8gzzl7]",
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-md-4 mui-8sph]": [
+                "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-1 mui-4gmi]",
+                {
+                 "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-10 mui-1dy]": [
+                  "div"
+                 ]
+                },
+                "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-1 mui-1edm]"
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-md-4 mui-tzxr]": [
+                {
+                 "a[class=MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outline href=/events]": [
+                  "'List view'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'$'",
+      "'/$'",
+      {
+       "div[class=Footer MuiBox-root mui-1cs44bu]": [
+        {
+         "div[class=MuiGrid-root MuiGrid-container mui-13cd2qb]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12 MuiGrid-grid-md-6 mui-uce]": [
+            {
+             "div[class=HomeHistory MuiBox-root mui-henzvn]": [
+              {
+               "div[class=MuiBox-root mui-109o2qd]": [
+                "div[class=row-0 MuiBox-root mui-1nt58bs]",
+                "div[class=row-1 MuiBox-root mui-1nt58bs]",
+                "div[class=row-2 MuiBox-root mui-1nt58bs]",
+                "div[class=row-3 MuiBox-root mui-1nt58bs]",
+                "div[class=row-4 MuiBox-root mui-1nt58bs]",
+                "div[class=row-5 MuiBox-root mui-1nt58bs]",
+                "div[class=row-6 MuiBox-root mui-1nt58bs]",
+                "div[class=row-7 MuiBox-root mui-1nt58bs]"
+               ]
+              },
+              {
+               "div[class=MuiStack-root mui-xaywro]": [
+                {
+                 "div[class=MuiContainer-root MuiContainer-maxWidthSm text-overlay mui-1d9bygu]": [
+                  "p[class=MuiTypography-root MuiTypography-body2 mui-1xjg3o9]",
+                  "span[class=MuiTypography-root MuiTypography-poster mui-zkntsb]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-grid-xs-12 MuiGrid]": [
+            {
+             "button[class=MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-contai]": [
+              "'Join our mailing list!'"
+             ]
+            },
+            "div[class=MuiBox-root mui-cp7mu9]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "footer[class=MuiBox-root mui-e3e8oo]": [
+        "img",
+        "div[class=MuiBox-root mui-nmzujw]",
+        {
+         "div[class=MuiContainer-root MuiContainer-maxWidthXl mui-1ruvq0d]": [
+          {
+           "div[class=MuiGrid-root MuiGrid-container mui-zbjqif]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item MuiGrid-grid-md-6 mui-1mjtux8]": [
+              {
+               "ul[class=MuiList-root MuiList-padding mui-1kb2xha]": [
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/venue-rentals]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=/about/contact-us]"
+                 ]
+                },
+                {
+                 "li[class=MuiListItem-root MuiListItem-gutters MuiListItem-padding mui-1ib465n]": [
+                  "a[href=https://linkedin.com]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'Box office information'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'Open Monday through Saturday'",
+                "br",
+                "'12:00 PM \u2013 6:00 PM'",
+                "br",
+                "'Closed Sundays, except performance days.'",
+                "br",
+                {
+                 "a[href=tel:2129976661]": [
+                  "'(212) 997-6661'"
+                 ]
+                },
+                "br",
+                {
+                 "a[href=/cdn-cgi/l/email-protection#3654594e5950505f555376425e53425941585e575a]": [
+                  "span[class=__cf_email__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-colum]": [
+              {
+               "span[class=MuiTypography-root MuiTypography-poster mui-1ntio0h]": [
+                "'The town hall'"
+               ]
+              },
+              {
+               "p[class=MuiTypography-root MuiTypography-body2 mui-1nencm5]": [
+                "'123 West 43rd Street'",
+                "br",
+                "'(Between 6th Ave and Broadway)'",
+                "br",
+                "'New York, NY 10036'"
+               ]
+              },
+              {
+               "div[class=MuiGrid-root MuiGrid-container mui-1l5ao9e]": [
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://instagram.com/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://open.spotify.com/user/townhallnyc]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.youtube.com/user/TownHallNYC]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=https://www.pinterest.com/townhallnyc/]"
+                 ]
+                },
+                {
+                 "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+                  "a[class=MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab href=http://www.facebook.com/townhallnyc]"
+                 ]
+                }
+               ]
+              },
+              "img"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=MuiGrid-root MuiGrid-container MuiGrid-direction-xs-[object Object] mu]": [
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1v8yq28]": [
+              {
+               "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                "'\u00a9 The Town Hall'",
+                "'2026'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+              {
+               "a[href=/terms-and-conditions]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                  "'Terms & Conditions'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=MuiGrid-root MuiGrid-item mui-1wxaqej]": [
+              {
+               "a[href=/privacy-policy]": [
+                {
+                 "p[class=MuiTypography-root MuiTypography-body1 mui-1fclv6z]": [
+                  "'Privacy Policy'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ],
+ "group": "B",
+ "collector": "ticketmaster",
+ "platforms": [
+  "wordpress",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}

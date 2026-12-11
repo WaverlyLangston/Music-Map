@@ -1,0 +1,3806 @@
+{
+ "venue_id": "v_eb0c184e86fe",
+ "venue_name": "Elsewhere",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://www.elsewhere.club/events",
+   "final_url": "https://www.elsewhere.club/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 216140,
+   "blocked": null,
+   "title": "Calendar | Elsewhere",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events",
+    "pageProps_keys": [
+     "programme",
+     "highlightEvents",
+     "initialViewState",
+     "initialFilterState",
+     "initialEventData",
+     "initialSearchParamsString",
+     "site",
+     "navigation",
+     "footer",
+     "isDraftMode",
+     "_sentryTraceData",
+     "_sentryBaggage"
+    ],
+    "buildId": "idwFotW-w4zE1fCWfMGRY",
+    "eventish_dicts": 36,
+    "shape": {
+     "programme": {
+      "__typename": "ProgrammeRecord",
+      "title": "Calendar",
+      "seoMetaTags": [
+       17,
+       {
+        "__typename": "Tag",
+        "tag": "title",
+        "attributes": null,
+        "content": "Calendar | Elsewhere"
+       }
+      ],
+      "highlightSection": {
+       "__typename": "ProgrammeHighlightSectionRecord",
+       "id": "122377963",
+       "title": "Highlights"
+      },
+      "venueFilterOptions": [
+       4,
+       {
+        "__typename": "SpaceRecord",
+        "id": "74194383",
+        "title": "The Hall",
+        "filterValue": "The Hall"
+       }
+      ],
+      "genreFilterOptions": [
+       9,
+       {
+        "__typename": "GenreRecord",
+        "id": "XTlLupSJSnyzDlgM7HL63w",
+        "title": "Rock",
+        "filterValue": "Rock"
+       }
+      ],
+      "labelTicket": "Buy tickets",
+      "labelTicketSoldOut": "Sold out",
+      "labelTicketOffSale": "Off sale",
+      "labelTicketWaitlist": "Join the waitlist",
+      "labelTicketFeeDisclaimer": "Exclusive of service fees"
+     },
+     "highlightEvents": [
+      0
+     ],
+     "initialViewState": "list",
+     "initialFilterState": [
+      0
+     ],
+     "initialEventData": {
+      "events": [
+       36,
+       {
+        "id": 2003988300954,
+        "data": null,
+        "status": "visible",
+        "slug": "2003988300954",
+        "provider": "eventbrite",
+        "start_date": "2026-12-12T00:00:00+00:00",
+        "end_date": "2026-12-12T03:30:00+00:00",
+        "announcement_date": "2026-10-28T14:00:21+00:00",
+        "sale_start_date": "2026-08-16T14:00:00+00:00",
+        "name": "Scenic Route Presents: Mark William Lewis, Slauson Malone 1,",
+        "description": "Scenic Route Presents: Mark William Lewis and more in The Ha",
+        "presented_by": null,
+        "age_restriction": "16+",
+        "address": "599 Johnson Avenue, Brooklyn, NY 11237",
+        "ticket_url": "https://www.eventbrite.com/e/scenic-route-presents-mark-will",
+        "sold_out": false,
+        "representative_ticket_price": 3359,
+        "track_url": null,
+        "track_preview_url": null,
+        "type": "live",
+        "elsewhere_presents": false,
+        "highlight": false,
+        "artists": [
+         7,
+         "mark william lewis"
+        ],
+        "venues": [
+         1,
+         "The Hall"
+        ],
+        "tickets": [
+         0
+        ]
+       }
+      ],
+      "pageNumber": 1,
+      "hasNextPage": true
+     },
+     "initialSearchParamsString": "",
+     "site": {
+      "__typename": "Site",
+      "faviconMetaTags": [
+       13,
+       {
+        "__typename": "Tag",
+        "tag": "link",
+        "attributes": {
+         "sizes": "16x16",
+         "type": "image/png",
+         "rel": "icon",
+         "href": "https://www.datocms-assets.com/46309/1618496759-favicon.png?"
+        },
+        "content": null
+       }
+      ],
+      "globalSeo": {
+       "__typename": "GlobalSeoField",
+       "titleSuffix": " | Elsewhere"
+      }
+     },
+     "navigation": {
+      "__typename": "NavigationRecord",
+      "primary": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194296",
+       "title": "Primary navigation",
+       "links": [
+        3,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194294",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": {
+          "hex": "str",
+          "red": "int",
+          "green": "int",
+          "blue": "int"
+         }
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "eventLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "IQLGFVAMRL2a84TgeL89zw",
+       "title": "Events",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "HE1-9DKnRqycCu3bVtZCUA",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "mapDrawing": {
+       "__typename": "MapDrawingSectionRecord",
+       "highlightColor": {
+        "hex": "#FF6454",
+        "red": 255,
+        "green": 100,
+        "blue": 84
+       }
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ]
+     },
+     "footer": {
+      "__typename": "FooterRecord",
+      "id": "74194264",
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ],
+      "latestLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252914",
+       "title": "Latest",
+       "links": [
+        2,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252923",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "communityLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252973",
+       "title": "Community",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252970",
+         "title": "Membership",
+         "url": "https://web.elsewhere.club/pages/memberships",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      }
+     },
+     "isDraftMode": false,
+     "_sentryTraceData": "7f039d11424e43dfbb4db88f7c34b6b4-966db15043fac714-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 105,
+    "eventish": 69,
+    "eventish_sample": [
+     "https://www.elsewhere.club/events/1996809683516",
+     "https://www.elsewhere.club/events/2000289873859",
+     "https://www.elsewhere.club/events/2002092482510",
+     "https://www.elsewhere.club/events/2002591068795",
+     "https://www.elsewhere.club/events/2002958858865",
+     "https://www.elsewhere.club/events/2003006283714",
+     "https://www.elsewhere.club/events/2003012533407",
+     "https://www.elsewhere.club/events/2003460691861",
+     "https://www.elsewhere.club/events/2003461149229",
+     "https://www.elsewhere.club/events/2003466515279",
+     "https://www.elsewhere.club/events/2003473419931",
+     "https://www.elsewhere.club/events/2003976487620"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://www.elsewhere.club/events?page=2#filter"
+    ]
+   },
+   "text_len": 4073,
+   "dec_dates_in_text": 18,
+   "seconds": 1.06,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-NM8DS9VL"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/4-year-anniversary-bias-cam-girl-ka-wai-nari-oomfcon-tickets-2004599791940",
+    "https://www.eventbrite.com/e/60-juno-stare-away-tickets-2004448712056",
+    "https://www.eventbrite.com/e/armana-khan-friends-tickets-2003466515279",
+    "https://www.eventbrite.com/e/bad-habit-by-harder-tickets-2004136287586",
+    "https://www.eventbrite.com/e/boolymon-perubaby-tickets-2005704335660",
+    "https://www.eventbrite.com/e/club-paraiso-rave-del-mundo-tickets-2005050995502",
+    "https://www.eventbrite.com/e/combo-chimbita-10-year-anniversary-w-yasser-tejeda-discolocas-tickets-2004442030070",
+    "https://www.eventbrite.com/e/descendants-tickets-2004662919757",
+    "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620",
+    "https://www.eventbrite.com/e/dylan-brady-nick-leon-tickets-2004655022135",
+    "https://www.eventbrite.com/e/elsewhere-new-years-eve-san-pacho-ben-miller-marta-soraya-more-tickets-2002092482510",
+    "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-1712180019529",
+    "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-2003515702399",
+    "https://www.eventbrite.com/e/elsewhere-presents-new-years-eve-at-99-scott-tinzo-jojo-dj-minx-tickets-2003616626265",
+    "https://www.eventbrite.com/e/flurry-small-pond-boris-the-mess-tickets-2004976836691"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "a[class=listing-compact_listing-compact__anchor__EmuZ_ breakout href=/events/2003988300954 itemprop=url]": [
+      {
+       "span[itemprop=name]": [
+        "'Scenic Route Presents: Mark William Lewi'"
+       ]
+      }
+     ]
+    },
+    {
+     "article[class=listing-compact_listing-compact__i4Wzd listing-compact_listing-compact]": [
+      {
+       "div[itemprop=location]": [
+        "meta[itemprop=name]",
+        "meta[itemprop=address]"
+       ]
+      },
+      {
+       "div[itemprop=organizer]": [
+        "meta[itemprop=name]",
+        "meta[itemprop=url]"
+       ]
+      },
+      "meta[itemprop=endDate]",
+      "meta[itemprop=eventStatus]",
+      "meta[itemprop=eventAttendanceMode]",
+      "meta[itemprop=description]",
+      {
+       "div[itemprop=performer]": [
+        "meta[itemprop=name]"
+       ]
+      },
+      {
+       "div[itemprop=performer]": [
+        "meta[itemprop=name]"
+       ]
+      },
+      {
+       "div[itemprop=performer]": [
+        "meta[itemprop=name]"
+       ]
+      },
+      {
+       "div[itemprop=performer]": [
+        "meta[itemprop=name]"
+       ]
+      },
+      {
+       "div[itemprop=performer]": [
+        "meta[itemprop=name]"
+       ]
+      },
+      {
+       "div[itemprop=performer]": [
+        "meta[itemprop=name]"
+       ]
+      },
+      {
+       "div[itemprop=performer]": [
+        "meta[itemprop=name]"
+       ]
+      },
+      "meta[itemprop=image]",
+      {
+       "time[class=listing-compact_listing-compact__date__XDK6C font-t4 datetime=2026-12-12T00:00:00+00:00 itemprop=startDate]": [
+        "'Fri, Dec 11'"
+       ]
+      },
+      {
+       "h2[class=font-t3-title listing-compact_listing-compact__body__SJYjS]": [
+        {
+         "a[class=listing-compact_listing-compact__anchor__EmuZ_ breakout href=/events/2003988300954 itemprop=url]": [
+          {
+           "span[itemprop=name]": [
+            "'Scenic Route Presents: Mark William Lewi'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=listing-compact_listing-compact__badge-list__Lhe2z listing-badge-list_]": [
+          {
+           "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+            "'live'"
+           ]
+          },
+          {
+           "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+            "'The Hall'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "time[class=listing-compact_listing-compact__time__S3QmN]": [
+        "'7:00 PM'"
+       ]
+      },
+      {
+       "div[class=listing-compact_listing-compact__anchors__ackNH]": [
+        {
+         "div[itemprop=offers]": [
+          {
+           "div[class=stack-sm]": [
+            {
+             "a[class=listing-anchors_button__ticket--is-transparent__hd1R0 button href=https://www.eventbrite.com/e/scenic-route-presents-mark-william-lewis- itemprop=url]": [
+              "'Buy Tickets'"
+             ]
+            }
+           ]
+          },
+          "link[href=https://schema.org/InStock itemprop=availability]",
+          "meta[itemprop=price]",
+          "meta[itemprop=priceCurrency]",
+          "meta[itemprop=validFrom]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 19,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://elsewhere.club",
+   "final_url": "https://elsewhere.club",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 140262,
+   "blocked": null,
+   "title": "Live Music Concert Venue in Brooklyn, NYC | Elsewhere",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/",
+    "pageProps_keys": [
+     "page",
+     "programme",
+     "justAnnouncedEvents",
+     "site",
+     "navigation",
+     "footer",
+     "isDraftMode",
+     "_sentryTraceData",
+     "_sentryBaggage"
+    ],
+    "buildId": "idwFotW-w4zE1fCWfMGRY",
+    "eventish_dicts": 18,
+    "shape": {
+     "page": {
+      "__typename": "HomePageRecord",
+      "id": "74194263",
+      "title": "Home page",
+      "backgroundColor": {
+       "hex": "#40D174",
+       "red": 64,
+       "green": 209,
+       "blue": 116
+      },
+      "seoMetaTags": [
+       17,
+       {
+        "__typename": "Tag",
+        "tag": "title",
+        "attributes": null,
+        "content": "Live Music Concert Venue in Brooklyn, NYC | Elsewhere"
+       }
+      ],
+      "newsletterPopUp": {
+       "__typename": "NewsletterPopUpRecord",
+       "id": "Q3El3E30S_at6PkVSN0B3A",
+       "title": "want to be an elsewhere member? ",
+       "text": "sign up for updates",
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "WqEmn9FOTRWMIlwChCqimQ",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "signup",
+        "mailchimpTags": "!!membershipinterest2025",
+        "previouslyUnsubscribedMessage": "please try a different email address",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "memberdrop12323",
+         "title": "Thank you!",
+         "text": "Keep an eye out for membership drop details in your inbox!"
+        }
+       },
+       "delay": 5
+      },
+      "videoBanner": {
+       "__typename": "VideoBannerRecord",
+       "id": "74194499",
+       "title": "Radical nights\nfor better days ahead",
+       "media": {
+        "__typename": "FileField",
+        "id": "31110933",
+        "title": null,
+        "alt": null,
+        "height": 960,
+        "width": 540,
+        "url": "https://www.datocms-assets.com/46309/1632152649-video-banner",
+        "responsiveImage": null,
+        "video": {
+         "mp4Url": "https://stream.mux.com/tyNbIWNKPwZvDmiWmMncp9xBnL01hYQoT/med",
+         "thumbnailUrl": "https://image.mux.com/tyNbIWNKPwZvDmiWmMncp9xBnL01hYQoT/thum"
+        }
+       },
+       "captions": null
+      },
+      "modules": [
+       4,
+       {
+        "__typename": "HomePageTeaserSectionRecord",
+        "id": "74194490",
+        "isAlternate": true,
+        "title": "Join the list",
+        "hash": "join-the-list",
+        "backgroundColor": {
+         "hex": "#E2BFE3",
+         "red": 226,
+         "green": 191,
+         "blue": 227
+        },
+        "text": "Keep up with what's new at Elsewhere. Our newsletter subscri",
+        "clippedImage": {
+         "__typename": "ClippedImageRecord",
+         "image": {
+          "__typename": "str",
+          "id": "str",
+          "title": "NoneType",
+          "alt": "str",
+          "height": "int",
+          "width": "int",
+          "url": "str",
+          "responsiveImage": "dict",
+          "video": "NoneType"
+         },
+         "clipPath": "polygon(0 0, 100% 0, 100% 100%, 34% 100%, 34% 78%, 0 78%)"
+        },
+        "newsletterForm": {
+         "__typename": "NewsletterFormRecord",
+         "id": "74194486",
+         "klaviyoFormId": "VmxAKU",
+         "emailInputLabel": "Enter your email",
+         "mailchimpListId": "9a98280aa4",
+         "mailchimpFormLocationFieldTag": "MMERGE13",
+         "mailchimpTags": "",
+         "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+         "thankYouMessage": {
+          "__typename": "str",
+          "identifier": "str",
+          "title": "str",
+          "text": "str"
+         }
+        }
+       }
+      ]
+     },
+     "programme": {
+      "__typename": "ProgrammeRecord",
+      "labelTicket": "Buy tickets",
+      "labelTicketSoldOut": "Sold out",
+      "labelTicketOffSale": "Off sale",
+      "labelTicketWaitlist": "Join the waitlist",
+      "labelTicketFeeDisclaimer": "Exclusive of service fees"
+     },
+     "justAnnouncedEvents": [
+      18,
+      {
+       "id": 2006341990904,
+       "data": null,
+       "status": "visible",
+       "slug": "2006341990904",
+       "provider": "eventbrite",
+       "start_date": "2027-03-14T03:30:00+00:00",
+       "end_date": "2027-03-14T08:00:00+00:00",
+       "announcement_date": "2026-12-10T17:00:26+00:00",
+       "sale_start_date": "2026-12-11T17:00:00+00:00",
+       "name": "Eli & Fur (Live Hybrid)",
+       "description": "Club night w/ Eli & Fur @ Elsewhere in Brooklyn on 3.13! Tic",
+       "presented_by": null,
+       "age_restriction": "21+",
+       "address": "599 Johnson Avenue ##1, Brooklyn, NY 11237",
+       "ticket_url": "https://www.eventbrite.com/e/eli-fur-live-hybrid-tickets-200",
+       "sold_out": false,
+       "representative_ticket_price": 3359,
+       "track_url": null,
+       "track_preview_url": null,
+       "type": "club",
+       "elsewhere_presents": false,
+       "highlight": false,
+       "artists": [
+        1,
+        "Eli & Fur"
+       ],
+       "venues": [
+        1,
+        "Full Venue"
+       ],
+       "tickets": [
+        0
+       ]
+      }
+     ],
+     "site": {
+      "__typename": "Site",
+      "faviconMetaTags": [
+       13,
+       {
+        "__typename": "Tag",
+        "tag": "link",
+        "attributes": {
+         "sizes": "16x16",
+         "type": "image/png",
+         "rel": "icon",
+         "href": "https://www.datocms-assets.com/46309/1618496759-favicon.png?"
+        },
+        "content": null
+       }
+      ],
+      "globalSeo": {
+       "__typename": "GlobalSeoField",
+       "titleSuffix": " | Elsewhere"
+      }
+     },
+     "navigation": {
+      "__typename": "NavigationRecord",
+      "primary": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194296",
+       "title": "Primary navigation",
+       "links": [
+        3,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194294",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": {
+          "hex": "str",
+          "red": "int",
+          "green": "int",
+          "blue": "int"
+         }
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "eventLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "IQLGFVAMRL2a84TgeL89zw",
+       "title": "Events",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "HE1-9DKnRqycCu3bVtZCUA",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "mapDrawing": {
+       "__typename": "MapDrawingSectionRecord",
+       "highlightColor": {
+        "hex": "#FF6454",
+        "red": 255,
+        "green": 100,
+        "blue": 84
+       }
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ]
+     },
+     "footer": {
+      "__typename": "FooterRecord",
+      "id": "74194264",
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ],
+      "latestLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252914",
+       "title": "Latest",
+       "links": [
+        2,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252923",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "communityLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252973",
+       "title": "Community",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252970",
+         "title": "Membership",
+         "url": "https://web.elsewhere.club/pages/memberships",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      }
+     },
+     "isDraftMode": false,
+     "_sentryTraceData": "025c6190a5fe4c42baadca00e780075a-a1f043cc0eb2a4e5-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 55,
+    "eventish": 18,
+    "eventish_sample": [
+     "https://elsewhere.club/events/2005309472614",
+     "https://elsewhere.club/events/2005420390372",
+     "https://elsewhere.club/events/2005421849737",
+     "https://elsewhere.club/events/2005653070324",
+     "https://elsewhere.club/events/2005653752364",
+     "https://elsewhere.club/events/2005704335660",
+     "https://elsewhere.club/events/2005720911238",
+     "https://elsewhere.club/events/2005721555164",
+     "https://elsewhere.club/events/2005818327613",
+     "https://elsewhere.club/events/2005910834303",
+     "https://elsewhere.club/events/2005987416362",
+     "https://elsewhere.club/events/2005991117432"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2294,
+   "dec_dates_in_text": 1,
+   "seconds": 0.6,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [
+    "https://open.spotify.com/embed/playlist/0U8gULj4xXXjZVlaDMZ1FC?theme=0",
+    "https://www.googletagmanager.com/ns.html?id=GTM-NM8DS9VL"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=just-announced-event-section_just-announced-event-section__events__Enq]": [
+      {
+       "li[class=switcher_item__SoW1u]": [
+        {
+         "article[class=listing-thumbnail_listing-thumbnail___hJpK]": [
+          {
+           "div[itemprop=location]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=address]"
+           ]
+          },
+          {
+           "div[itemprop=organizer]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=url]"
+           ]
+          },
+          "meta[itemprop=endDate]",
+          "meta[itemprop=eventStatus]",
+          "meta[itemprop=eventAttendanceMode]",
+          "meta[itemprop=description]",
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=offers]": [
+            "link[href=https://www.eventbrite.com/e/petit-biscuit-dj-set-tickets-200634478526 itemprop=url]",
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+           ]
+          },
+          {
+           "figure[class=listing-thumbnail_listing-thumbnail__figure__N5P9u]": [
+            "img[itemprop=image]"
+           ]
+          },
+          {
+           "header[class=listing-thumbnail_listing-thumbnail__header__41iPB]": [
+            {
+             "time[class=font-t4 datetime=2027-03-07T03:30:00+00:00 itemprop=startDate]": [
+              "'Sat, Mar 6'"
+             ]
+            },
+            {
+             "h3[class=font-t3-title]": [
+              {
+               "a[class=listing-thumbnail_listing-thumbnail__anchor__OcsgQ breakout href=/events/2006344785262 itemprop=url]": [
+                {
+                 "span[itemprop=name]": [
+                  "'Petit Biscuit (DJ Set)'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=listing-thumbnail_listing-thumbnail__badge-list__jrKEX listing-badge-l]": [
+              {
+               "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+                "'club'"
+               ]
+              },
+              {
+               "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+                "'Full Venue'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=switcher_item__SoW1u]": [
+        {
+         "article[class=listing-thumbnail_listing-thumbnail___hJpK]": [
+          {
+           "div[itemprop=location]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=address]"
+           ]
+          },
+          {
+           "div[itemprop=organizer]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=url]"
+           ]
+          },
+          "meta[itemprop=endDate]",
+          "meta[itemprop=eventStatus]",
+          "meta[itemprop=eventAttendanceMode]",
+          "meta[itemprop=description]",
+          {
+           "div[itemprop=offers]": [
+            "link[href=https://www.eventbrite.com/e/laylit-tickets-2006307796628 itemprop=url]",
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+           ]
+          },
+          {
+           "figure[class=listing-thumbnail_listing-thumbnail__figure__N5P9u]": [
+            "img[itemprop=image]"
+           ]
+          },
+          {
+           "header[class=listing-thumbnail_listing-thumbnail__header__41iPB]": [
+            {
+             "time[class=font-t4 datetime=2027-01-23T02:00:00+00:00 itemprop=startDate]": [
+              "'Fri, Jan 22'"
+             ]
+            },
+            {
+             "h3[class=font-t3-title]": [
+              {
+               "a[class=listing-thumbnail_listing-thumbnail__anchor__OcsgQ breakout href=/events/2006307796628 itemprop=url]": [
+                {
+                 "span[itemprop=name]": [
+                  "'Laylit'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=listing-thumbnail_listing-thumbnail__badge-list__jrKEX listing-badge-l]": [
+              {
+               "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+                "'club'"
+               ]
+              },
+              {
+               "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+                "'Full Venue'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=switcher_item__SoW1u]": [
+        {
+         "article[class=listing-thumbnail_listing-thumbnail___hJpK]": [
+          {
+           "div[itemprop=location]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=address]"
+           ]
+          },
+          {
+           "div[itemprop=organizer]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=url]"
+           ]
+          },
+          "meta[itemprop=endDate]",
+          "meta[itemprop=eventStatus]",
+          "meta[itemprop=eventAttendanceMode]",
+          "meta[itemprop=description]",
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=offers]": [
+            "link[href=https://www.eventbrite.com/e/tdj-cult-member-more-tickets-200591083430 itemprop=url]",
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+           ]
+          },
+          {
+           "figure[class=listing-thumbnail_listing-thumbnail__figure__N5P9u]": [
+            "img[itemprop=image]"
+           ]
+          },
+          {
+           "header[class=listing-thumbnail_listing-thumbnail__header__41iPB]": [
+            {
+             "time[class=font-t4 datetime=2027-02-21T03:30:00+00:00 itemprop=startDate]": [
+              "'Sat, Feb 20'"
+             ]
+            },
+            {
+             "h3[class=font-t3-title]": [
+              {
+               "a[class=listing-thumbnail_listing-thumbnail__anchor__OcsgQ breakout href=/events/2005910834303 itemprop=url]": [
+                {
+                 "span[itemprop=name]": [
+                  "'TDJ, Cult Member + More'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=listing-thumbnail_listing-thumbnail__badge-list__jrKEX listing-badge-l]": [
+              {
+               "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+                "'club'"
+               ]
+              },
+              {
+               "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+                "'Full Venue'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=switcher_item__SoW1u]": [
+        {
+         "article[class=listing-thumbnail_listing-thumbnail___hJpK]": [
+          {
+           "div[itemprop=location]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=address]"
+           ]
+          },
+          {
+           "div[itemprop=organizer]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=url]"
+           ]
+          },
+          "meta[itemprop=endDate]",
+          "meta[itemprop=eventStatus]",
+          "meta[itemprop=eventAttendanceMode]",
+          "meta[itemprop=description]",
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=offers]": [
+            "link[href=https://www.eventbrite.com/e/ruze-tickets-2005987416362 itemprop=url]",
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+           ]
+          },
+          {
+           "figure[class=listing-thumbnail_listing-thumbnail__figure__N5P9u]": [
+            "img[itemprop=image]"
+           ]
+          },
+          {
+           "header[class=listing-thumbnail_listing-thumbnail__header__41iPB]": [
+            {
+             "time[class=font-t4 datetime=2027-03-21T02:30:00+00:00 itemprop=startDate]": [
+              "'Sat, Mar 20'"
+             ]
+            },
+            {
+             "h3[class=font-t3-title]": [
+              {
+               "a[class=listing-thumbnail_listing-thumbnail__anchor__OcsgQ breakout href=/events/2005987416362 itemprop=url]": [
+                {
+                 "span[itemprop=name]": [
+                  "'RUZE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=listing-thumbnail_listing-thumbnail__badge-list__jrKEX listing-badge-l]": [
+              {
+               "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+                "'club'"
+               ]
+              },
+              {
+               "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+                "'Full Venue'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=switcher_item__SoW1u]": [
+        {
+         "article[class=listing-thumbnail_listing-thumbnail___hJpK]": [
+          {
+           "div[itemprop=location]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=address]"
+           ]
+          },
+          {
+           "div[itemprop=organizer]": [
+            "meta[itemprop=name]",
+            "meta[itemprop=url]"
+           ]
+          },
+          "meta[itemprop=endDate]",
+          "meta[itemprop=eventStatus]",
+          "meta[itemprop=eventAttendanceMode]",
+          "meta[itemprop=description]",
+          {
+           "div[itemprop=performer]": [
+            "meta[itemprop=name]"
+           ]
+          },
+          {
+           "div[itemprop=offers]": [
+            "link[href=https://www.eventbrite.com/e/tara-clerkin-trio-tickets-2006077959178 itemprop=url]",
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+           ]
+          },
+          {
+           "figure[class=listing-thumbnail_listing-thumbnail__figure__N5P9u]": [
+            "img[itemprop=image]"
+           ]
+          },
+          {
+           "header[class=listing-thumbnail_listing-thumbnail__header__41iPB]": [
+            {
+             "time[class=font-t4 datetime=2027-02-07T00:00:00+00:00 itemprop=startDate]": [
+              "'Sat, Feb 6'"
+             ]
+            },
+            {
+             "h3[class=font-t3-title]": [
+              {
+               "a[class=listing-thumbnail_listing-thumbnail__anchor__OcsgQ breakout href=/events/2006077959178 itemprop=url]": [
+                {
+                 "span[itemprop=name]": [
+                  "'Tara Clerkin Trio'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            "ul[class=listing-thumbnail_listing-thumbnail__badge-list__jrKEX listing-badge-l]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=listing-thumbnail_listing-thumbnail__header__41iPB]": [
+      {
+       "time[class=font-t4 datetime=2027-01-24T00:00:00+00:00 itemprop=startDate]": [
+        "'Sat, Jan 23'"
+       ]
+      },
+      {
+       "h3[class=font-t3-title]": [
+        {
+         "a[class=listing-thumbnail_listing-thumbnail__anchor__OcsgQ breakout href=/events/2005818327613 itemprop=url]": [
+          {
+           "span[itemprop=name]": [
+            "'Who's Dancing? X&ND, The Ruckus, My Mom '"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=listing-thumbnail_listing-thumbnail__badge-list__jrKEX listing-badge-l]": [
+        {
+         "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+          "'live'"
+         ]
+        },
+        {
+         "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+          "'The Hall'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc",
+   "final_url": "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 225041,
+   "blocked": null,
+   "title": "SosMula - TILL THE LAST STAR DIES TOUR 2026 w/ Ricky Hil Tickets, Friday, December 18 \u00a0\u2022\u00a0 7 PM - 10 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Event": 1,
+    "FAQPage": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "SosMula - TILL THE LAST STAR DIES TOUR 2026 w/ Ricky Hil",
+    "description": "A concert w/ SosMula in Zone One @ Elsewhere in Bushwick on ",
+    "url": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
+    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "Elsewhere - Zone One",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brooklyn",
+      "addressRegion": "NY",
+      "addressCountry": "US",
+      "streetAddress": "599 Johnson Avenue, Brooklyn, NY 11237"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Elsewhere",
+     "url": "https://www.eventbrite.com/o/elsewhere-105655500371",
+     "description": "Elsewhere is a multi-room music venue, nightclub, and arts s"
+    },
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "en-US",
+    "startDate": "2026-12-18T19:00:00-05:00",
+    "endDate": "2026-12-18T22:00:00-05:00",
+    "performer": [
+     2,
+     {
+      "@type": "Person",
+      "name": "SosMula",
+      "url": "https://open.spotify.com/artist/7fFfPSHnrplQpezV79CFYc"
+     }
+    ],
+    "offers": [
+     1,
+     {
+      "@type": "AggregateOffer",
+      "lowPrice": "33.59",
+      "highPrice": "40.2",
+      "url": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
+      "availability": "InStock",
+      "availabilityStarts": "2026-10-02T14:00:00Z",
+      "availabilityEnds": "2026-12-19T02:30:00Z",
+      "validFrom": "2026-10-02T14:00:00Z",
+      "priceCurrency": "USD"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "SosMula - TILL THE LAST STAR DIES TOUR 2026 w/ Ricky Hil",
+     "startDate": "2026-12-18T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Elsewhere - Zone One",
+     "has_address": true,
+     "performers": 2,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2002591068795",
+       "name": "SosMula - TILL THE LAST STAR DIES TOUR 2026 w/ Ricky Hil",
+       "summary": "A concert w/ SosMula in Zone One @ Elsewhere in Bushwick on ",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-18T19:00:00",
+        "utc": "2026-12-19T00:00:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-18T22:00:00",
+        "utc": "2026-12-19T03:00:00Z"
+       },
+       "organizationId": "2569518481181",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
+       "status": "live",
+       "organizer": {
+        "id": "105655500371",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+        "name": "Elsewhere",
+        "description": "Elsewhere is a multi-room music venue, nightclub, and arts s",
+        "url": "https://www.eventbrite.com/o/elsewhere-105655500371",
+        "verified": true,
+        "verifiedBadgeType": "sales",
+        "superOrganizer": true,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 1076,
+        "hostingSince": 1,
+        "totalAttendees": 481890
+       },
+       "hideStartDate": false,
+       "hideEndDate": false,
+       "formatId": "6",
+       "created": "2026-09-29T21:39:23Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        1,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": null
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        1,
+        {
+         "name": "SosMula"
+        }
+       ],
+       "supporters": [
+        1,
+        {
+         "name": "Ricky Hil"
+        }
+       ]
+      },
+      "taxonomies": {
+       "category": "Music",
+       "subcategory": "Hip Hop / Rap",
+       "format": "Performance"
+      },
+      "artistInfo": {
+       "artistType": "lineup",
+       "artists": [
+        2,
+        {
+         "id": "11162229",
+         "name": "SosMula",
+         "tagline": "",
+         "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "fullSizeImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "role": "headliner",
+         "socialMedia": [
+          1,
+          "dict"
+         ],
+         "bio": ""
+        }
+       ]
+      },
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        1,
+        {
+         "type": "text",
+         "text": "<p><strong>In order for you to join us, we require a physica",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         4,
+         {
+          "question": "str",
+          "answer": "str"
+         }
+        ],
+        "nativeVideo": null,
+        "parking": null,
+        "agenda": null,
+        "lineup": {
+         "type": "LINEUP",
+         "artists": [
+          2,
+          "dict"
+         ]
+        }
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "on_sale",
+       "startSalesDate": {
+        "timezone": "America/New_York",
+        "local": "2026-10-02T10:00:00",
+        "utc": "2026-10-02T14:00:00Z"
+       },
+       "messageCode": null,
+       "messageType": null,
+       "message": null
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": "16+",
+        "parking": null,
+        "doorTime": null,
+        "locationType": "in_person",
+        "durationInMinutes": 180,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "no_refunds",
+        "isRefundAllowed": false,
+        "validDays": 0,
+        "refundRequestOrganizer": false
+       }
+      },
+      "seo": {
+       "isIndexable": true,
+       "offersSchema": [
+        1,
+        {
+         "schemaType": "AggregateOffer",
+         "priceCurrency": "USD",
+         "lowPrice": "33.59",
+         "highPrice": "40.2",
+         "url": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
+         "availability": "InStock",
+         "availabilityStarts": "2026-10-02T14:00:00Z",
+         "availabilityEnds": "2026-12-19T02:30:00Z",
+         "validFrom": "2026-10-02T14:00:00Z"
+        }
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "sosmula-till-the-last-star-dies-tour-2026-w-ricky-hil-ticket"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/sosmula-till-the-last-star-dies-tour-2026-w-ricky-hil-tic"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 109,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc",
+     "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc#location",
+     "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4714,
+   "dec_dates_in_text": 2,
+   "seconds": 0.4,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://eventbrite.com/d/ny--new-york/music--performance",
+    "https://eventbrite.com/d/ny--new-york/performance",
+    "https://eventbrite.com/d/united-states--new-york/events",
+    "https://eventbrite.com/d/united-states/events",
+    "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc",
+    "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc#location",
+    "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc#organizer-card",
+    "https://eventbrite.com/signin/",
+    "https://eventbrite.com/signin/signup?referrer=%2Fmytickets",
+    "https://eventbrite.com/ttd/ny--new-york",
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-18T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.elsewhere.club/events?page=2",
+   "final_url": "https://www.elsewhere.club/events?page=2",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 210235,
+   "blocked": null,
+   "title": "Calendar | Elsewhere",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events",
+    "pageProps_keys": [
+     "programme",
+     "highlightEvents",
+     "initialViewState",
+     "initialFilterState",
+     "initialEventData",
+     "initialSearchParamsString",
+     "site",
+     "navigation",
+     "footer",
+     "isDraftMode",
+     "_sentryTraceData",
+     "_sentryBaggage"
+    ],
+    "buildId": "idwFotW-w4zE1fCWfMGRY",
+    "eventish_dicts": 36,
+    "shape": {
+     "programme": {
+      "__typename": "ProgrammeRecord",
+      "title": "Calendar",
+      "seoMetaTags": [
+       17,
+       {
+        "__typename": "Tag",
+        "tag": "title",
+        "attributes": null,
+        "content": "Calendar | Elsewhere"
+       }
+      ],
+      "highlightSection": {
+       "__typename": "ProgrammeHighlightSectionRecord",
+       "id": "122377963",
+       "title": "Highlights"
+      },
+      "venueFilterOptions": [
+       4,
+       {
+        "__typename": "SpaceRecord",
+        "id": "74194383",
+        "title": "The Hall",
+        "filterValue": "The Hall"
+       }
+      ],
+      "genreFilterOptions": [
+       9,
+       {
+        "__typename": "GenreRecord",
+        "id": "XTlLupSJSnyzDlgM7HL63w",
+        "title": "Rock",
+        "filterValue": "Rock"
+       }
+      ],
+      "labelTicket": "Buy tickets",
+      "labelTicketSoldOut": "Sold out",
+      "labelTicketOffSale": "Off sale",
+      "labelTicketWaitlist": "Join the waitlist",
+      "labelTicketFeeDisclaimer": "Exclusive of service fees"
+     },
+     "highlightEvents": [
+      0
+     ],
+     "initialViewState": "list",
+     "initialFilterState": [
+      0
+     ],
+     "initialEventData": {
+      "events": [
+       36,
+       {
+        "id": 2006307796628,
+        "data": null,
+        "status": "visible",
+        "slug": "2006307796628",
+        "provider": "eventbrite",
+        "start_date": "2027-01-23T02:00:00+00:00",
+        "end_date": "2027-01-23T09:00:00+00:00",
+        "announcement_date": "2026-12-09T18:42:11+00:00",
+        "sale_start_date": "2026-11-09T18:30:00+00:00",
+        "name": "Laylit",
+        "description": "Club night w/ Laylit @ Elsewhere in Bushwick on 1.22! Ticket",
+        "presented_by": null,
+        "age_restriction": "21+",
+        "address": "599 Johnson Avenue, Brooklyn, NY 11237",
+        "ticket_url": "https://www.eventbrite.com/e/laylit-tickets-2006307796628",
+        "sold_out": false,
+        "representative_ticket_price": 2784,
+        "track_url": null,
+        "track_preview_url": null,
+        "type": "club",
+        "elsewhere_presents": false,
+        "highlight": false,
+        "artists": [
+         0
+        ],
+        "venues": [
+         1,
+         "Full Venue"
+        ],
+        "tickets": [
+         0
+        ]
+       }
+      ],
+      "pageNumber": 2,
+      "hasNextPage": true
+     },
+     "initialSearchParamsString": "page=2",
+     "site": {
+      "__typename": "Site",
+      "faviconMetaTags": [
+       13,
+       {
+        "__typename": "Tag",
+        "tag": "link",
+        "attributes": {
+         "sizes": "16x16",
+         "type": "image/png",
+         "rel": "icon",
+         "href": "https://www.datocms-assets.com/46309/1618496759-favicon.png?"
+        },
+        "content": null
+       }
+      ],
+      "globalSeo": {
+       "__typename": "GlobalSeoField",
+       "titleSuffix": " | Elsewhere"
+      }
+     },
+     "navigation": {
+      "__typename": "NavigationRecord",
+      "primary": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194296",
+       "title": "Primary navigation",
+       "links": [
+        3,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194294",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": {
+          "hex": "str",
+          "red": "int",
+          "green": "int",
+          "blue": "int"
+         }
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "eventLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "IQLGFVAMRL2a84TgeL89zw",
+       "title": "Events",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "HE1-9DKnRqycCu3bVtZCUA",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "mapDrawing": {
+       "__typename": "MapDrawingSectionRecord",
+       "highlightColor": {
+        "hex": "#FF6454",
+        "red": 255,
+        "green": 100,
+        "blue": 84
+       }
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ]
+     },
+     "footer": {
+      "__typename": "FooterRecord",
+      "id": "74194264",
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ],
+      "latestLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252914",
+       "title": "Latest",
+       "links": [
+        2,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252923",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "communityLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252973",
+       "title": "Community",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252970",
+         "title": "Membership",
+         "url": "https://web.elsewhere.club/pages/memberships",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      }
+     },
+     "isDraftMode": false,
+     "_sentryTraceData": "6c276378b13d4661ac9469db618de939-b76ea63ecfab8caf-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 106,
+    "eventish": 69,
+    "eventish_sample": [
+     "https://www.elsewhere.club/events/1993710318231",
+     "https://www.elsewhere.club/events/1994883101056",
+     "https://www.elsewhere.club/events/1998990194483",
+     "https://www.elsewhere.club/events/2000481742744",
+     "https://www.elsewhere.club/events/2001022137078",
+     "https://www.elsewhere.club/events/2002081708284",
+     "https://www.elsewhere.club/events/2002089160574",
+     "https://www.elsewhere.club/events/2002174570036",
+     "https://www.elsewhere.club/events/2002812534204",
+     "https://www.elsewhere.club/events/2003072668272",
+     "https://www.elsewhere.club/events/2003462722936",
+     "https://www.elsewhere.club/events/2003618250122"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://www.elsewhere.club/events?page=1#filter",
+     "https://www.elsewhere.club/events?page=3#filter"
+    ]
+   },
+   "text_len": 3586,
+   "dec_dates_in_text": 0,
+   "seconds": 0.52,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-NM8DS9VL"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/aname-tickets-2004130252535",
+    "https://www.eventbrite.com/e/armlock-tickets-2004456923617",
+    "https://www.eventbrite.com/e/baugruppe90-faster-horses-tickets-2005653070324",
+    "https://www.eventbrite.com/e/beach-vacation-makeout-city-dead-love-triangle-tickets-2002081708284",
+    "https://www.eventbrite.com/e/bess-atwell-tickets-2003072668272",
+    "https://www.eventbrite.com/e/bree-runway-in-the-round-tickets-2002174570036",
+    "https://www.eventbrite.com/e/conrad-taylor-flash-gea-bkg-sangarang-diantoro-jaxx-b2b-miles-grey-tickets-2005039334624",
+    "https://www.eventbrite.com/e/eli-escobar-open-to-close-tickets-2002812534204",
+    "https://www.eventbrite.com/e/elsewhere-presents-camoufly-99-scott-tickets-2004446146382",
+    "https://www.eventbrite.com/e/elsewhere-presents-camoufly-99-scott-tickets-2005927489118",
+    "https://www.eventbrite.com/e/elsewhere-presents-girl-ultra-el-tour-de-rrromeo-good-room-tickets-2002815006599",
+    "https://www.eventbrite.com/e/elsewhere-x-h0l0-jacques-greene-h0l0-tickets-2004252800078",
+    "https://www.eventbrite.com/e/fake-names-95-bulls-tickets-1998990194483",
+    "https://www.eventbrite.com/e/good-boy-daisy-lake-drive-tickets-2003618653328",
+    "https://www.eventbrite.com/e/horse-vision-tickets-2004897553553"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=list-unstyled programme_programme__list--show-ticket-anchors__uSjXI]": [
+      {
+       "article[class=listing-compact_listing-compact__i4Wzd listing-compact_listing-compact]": [
+        {
+         "div[itemprop=location]": [
+          "meta[itemprop=name]",
+          "meta[itemprop=address]"
+         ]
+        },
+        {
+         "div[itemprop=organizer]": [
+          "meta[itemprop=name]",
+          "meta[itemprop=url]"
+         ]
+        },
+        "meta[itemprop=endDate]",
+        "meta[itemprop=eventStatus]",
+        "meta[itemprop=eventAttendanceMode]",
+        "meta[itemprop=description]",
+        "meta[itemprop=image]",
+        {
+         "time[class=listing-compact_listing-compact__date__XDK6C font-t4 datetime=2027-01-23T02:00:00+00:00 itemprop=startDate]": [
+          "'Fri, Jan 22'"
+         ]
+        },
+        {
+         "h2[class=font-t3-title listing-compact_listing-compact__body__SJYjS]": [
+          {
+           "a[class=listing-compact_listing-compact__anchor__EmuZ_ breakout href=/events/2006307796628 itemprop=url]": [
+            {
+             "span[itemprop=name]": [
+              "'Laylit'"
+             ]
+            }
+           ]
+          },
+          {
+           "ul[class=listing-compact_listing-compact__badge-list__Lhe2z listing-badge-list_]": [
+            {
+             "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+              "'club'"
+             ]
+            },
+            {
+             "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+              "'Full Venue'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "time[class=listing-compact_listing-compact__time__S3QmN]": [
+          "'9:00 PM'"
+         ]
+        },
+        {
+         "div[class=listing-compact_listing-compact__anchors__ackNH]": [
+          {
+           "div[itemprop=offers]": [
+            {
+             "div[class=stack-sm]": [
+              {
+               "a[class=listing-anchors_button__ticket--is-transparent__hd1R0 button href=https://www.eventbrite.com/e/laylit-tickets-2006307796628 itemprop=url]": [
+                "'Buy Tickets'"
+               ]
+              }
+             ]
+            },
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "article[class=listing-compact_listing-compact__i4Wzd listing-compact_listing-compact]": [
+        {
+         "div[itemprop=location]": [
+          "meta[itemprop=name]",
+          "meta[itemprop=address]"
+         ]
+        },
+        {
+         "div[itemprop=organizer]": [
+          "meta[itemprop=name]",
+          "meta[itemprop=url]"
+         ]
+        },
+        "meta[itemprop=endDate]",
+        "meta[itemprop=eventStatus]",
+        "meta[itemprop=eventAttendanceMode]",
+        "meta[itemprop=description]",
+        {
+         "div[itemprop=performer]": [
+          "meta[itemprop=name]"
+         ]
+        },
+        {
+         "div[itemprop=performer]": [
+          "meta[itemprop=name]"
+         ]
+        },
+        {
+         "div[itemprop=performer]": [
+          "meta[itemprop=name]"
+         ]
+        },
+        "meta[itemprop=image]",
+        {
+         "time[class=listing-compact_listing-compact__date__XDK6C font-t4 datetime=2027-01-24T00:00:00+00:00 itemprop=startDate]": [
+          "'Sat, Jan 23'"
+         ]
+        },
+        {
+         "h2[class=font-t3-title listing-compact_listing-compact__body__SJYjS]": [
+          {
+           "a[class=listing-compact_listing-compact__anchor__EmuZ_ breakout href=/events/2005818327613 itemprop=url]": [
+            {
+             "span[itemprop=name]": [
+              "'Who's Dancing? X&ND, The Ruckus, My Mom '"
+             ]
+            }
+           ]
+          },
+          {
+           "ul[class=listing-compact_listing-compact__badge-list__Lhe2z listing-badge-list_]": [
+            {
+             "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+              "'live'"
+             ]
+            },
+            {
+             "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+              "'The Hall'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "time[class=listing-compact_listing-compact__time__S3QmN]": [
+          "'7:00 PM'"
+         ]
+        },
+        {
+         "div[class=listing-compact_listing-compact__anchors__ackNH]": [
+          {
+           "div[itemprop=offers]": [
+            {
+             "div[class=stack-sm]": [
+              {
+               "a[class=listing-anchors_button__ticket--is-transparent__hd1R0 button href=https://www.eventbrite.com/e/whos-dancing-xnd-the-ruckus-my-mom-is-her itemprop=url]": [
+                "'Buy Tickets'"
+               ]
+              }
+             ]
+            },
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "article[class=listing-compact_listing-compact__i4Wzd listing-compact_listing-compact]": [
+        {
+         "div[itemprop=location]": [
+          "meta[itemprop=name]",
+          "meta[itemprop=address]"
+         ]
+        },
+        {
+         "div[itemprop=organizer]": [
+          "meta[itemprop=name]",
+          "meta[itemprop=url]"
+         ]
+        },
+        "meta[itemprop=endDate]",
+        "meta[itemprop=eventStatus]",
+        "meta[itemprop=eventAttendanceMode]",
+        "meta[itemprop=description]",
+        {
+         "div[itemprop=performer]": [
+          "meta[itemprop=name]"
+         ]
+        },
+        "meta[itemprop=image]",
+        {
+         "time[class=listing-compact_listing-compact__date__XDK6C font-t4 datetime=2027-01-24T03:30:00+00:00 itemprop=startDate]": [
+          "'Sat, Jan 23'"
+         ]
+        },
+        {
+         "h2[class=font-t3-title listing-compact_listing-compact__body__SJYjS]": [
+          {
+           "a[class=listing-compact_listing-compact__anchor__EmuZ_ breakout href=/events/2002812534204 itemprop=url]": [
+            {
+             "span[itemprop=name]": [
+              "'Eli Escobar (Open to Close)'"
+             ]
+            }
+           ]
+          },
+          {
+           "ul[class=listing-compact_listing-compact__badge-list__Lhe2z listing-badge-list_]": [
+            {
+             "li[class=listing-badge-list_listing-badge-list__type__XwWrz badge badge--rounde]": [
+              "'club'"
+             ]
+            },
+            {
+             "li[class=listing-badge-list_listing-badge-list__space__UXf6b badge]": [
+              "'Full Venue'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "time[class=listing-compact_listing-compact__time__S3QmN]": [
+          "'10:30 PM'"
+         ]
+        },
+        {
+         "div[class=listing-compact_listing-compact__anchors__ackNH]": [
+          {
+           "div[itemprop=offers]": [
+            {
+             "div[class=stack-sm]": [
+              {
+               "a[class=listing-anchors_button__ticket--is-transparent__hd1R0 button href=https://www.eventbrite.com/e/eli-escobar-open-to-close-tickets-2002812 itemprop=url]": [
+                "'Buy Tickets'"
+               ]
+              }
+             ]
+            },
+            "link[href=https://schema.org/InStock itemprop=availability]",
+            "meta[itemprop=price]",
+            "meta[itemprop=priceCurrency]",
+            "meta[itemprop=validFrom]"
+    

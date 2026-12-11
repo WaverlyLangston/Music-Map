@@ -1,0 +1,744 @@
+{
+ "venue_id": "v_7e0fa4eada51",
+ "venue_name": "Roulette",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "http://roulette.org/",
+   "final_url": "http://roulette.org/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 65349,
+   "blocked": null,
+   "title": "Home - Roulette",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "js.adsrvr.org",
+    "roulette.org",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 87,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://roulette.org/event/a-concert-to-benefit-roulette-bill-frisell/",
+     "https://roulette.org/event/aacm-celebrating-61-years-of-creative-music-2/",
+     "https://roulette.org/event/collective-radiance-damon-locks-black-monument-ensemble-jimetta-rose-presents-mettasun-victor-campell-aja-monet/",
+     "https://roulette.org/event/darmstadt-at-80-international-contemporary-ensemble-x-tri-centric-anthony-braxtons-thunder-music/",
+     "https://roulette.org/event/ka-baird-chris-ryan-williams-leila-bordreuil-luke-stewart/",
+     "https://roulette.org/event/mary-prescott-ancestral-table/",
+     "https://roulette.org/event/phill-niblock-winter-solstice-2026/",
+     "https://roulette.org/event/william-parkers-75th-birthday-celebration/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2281,
+   "dec_dates_in_text": 7,
+   "seconds": 2.24,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PDSBPQ79",
+    "https://www.youtube.com/embed/uQ_aRypYdVI?feature=oembed"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://roulette.org/comments/feed/",
+    "https://roulette.org/feed/",
+    "https://roulette.org/wp-json/",
+    "https://roulette.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Froulette.org%2F",
+    "https://roulette.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Froulette.org%2F&#038;format=xml",
+    "https://roulette.org/wp-json/wp/v2/pages/33662"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+      {
+       "h3[class=home-slide-date]": [
+        "'TODAY'"
+       ]
+      },
+      {
+       "div[class=home-slide-title]": [
+        "'Darmstadt at 80 Festival: International '"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=home-slider]": [
+      {
+       "div[class=home-slide]": [
+        {
+         "div[class=home-slide-image]": [
+          "img[class=attachment-slide size-slide wp-post-image]"
+         ]
+        },
+        {
+         "div[class=home-slide-content]": [
+          {
+           "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+            {
+             "h3[class=home-slide-date]": [
+              "'TODAY'"
+             ]
+            },
+            {
+             "div[class=home-slide-title]": [
+              "'Darmstadt at 80 Festival: International '"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'.home-slide-content'"
+       ]
+      },
+      "'.home-slide'",
+      {
+       "div[class=home-slide]": [
+        {
+         "div[class=home-slide-image]": [
+          "img[class=attachment-slide size-slide wp-post-image]"
+         ]
+        },
+        {
+         "div[class=home-slide-content]": [
+          {
+           "a[href=https://roulette.org/event/a-concert-to-benefit-roulette-bill-frisell/]": [
+            {
+             "h3[class=home-slide-date]": [
+              "'December 12'"
+             ]
+            },
+            {
+             "div[class=home-slide-title]": [
+              "'Bill Frisell Solo: A Concert to Benefit '"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'.home-slide-content'"
+       ]
+      },
+      "'.home-slide'",
+      {
+       "div[class=home-slide]": [
+        {
+         "div[class=home-slide-image]": [
+          "img[class=attachment-slide size-slide wp-post-image]"
+         ]
+        },
+        {
+         "div[class=home-slide-content]": [
+          {
+           "a[href=https://roulette.org/event/ka-baird-chris-ryan-williams-leila-bordreui]": [
+            {
+             "h3[class=home-slide-date]": [
+              "'December 17'"
+             ]
+            },
+            {
+             "div[class=home-slide-title]": [
+              "'Ka Baird & Chris Ryan Williams \u201cEnthalpy'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'.home-slide-content'"
+       ]
+      },
+      "'.home-slide'",
+      {
+       "div[class=home-slide]": [
+        {
+         "div[class=home-slide-image]": [
+          "img[class=attachment-slide size-slide wp-post-image]"
+         ]
+        },
+        {
+         "div[class=home-slide-content]": [
+          {
+           "a[href=https://roulette.org/event/aacm-celebrating-61-years-of-creative-music]": [
+            {
+             "h3[class=home-slide-date]": [
+              "'December 18'"
+             ]
+            },
+            {
+             "div[class=home-slide-title]": [
+              "'AACM NYC: Celebrating 61 Years of Creati'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'.home-slide-content'"
+       ]
+      },
+      "'.home-slide'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://roulette.org/calendar/",
+   "final_url": "https://roulette.org/calendar/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 63084,
+   "blocked": null,
+   "title": "Events Archive - Roulette",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "js.adsrvr.org",
+    "roulette.org",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 99,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://roulette.org/event/a-concert-to-benefit-roulette-bill-frisell/",
+     "https://roulette.org/event/aacm-celebrating-61-years-of-creative-music-2/",
+     "https://roulette.org/event/collective-radiance-damon-locks-black-monument-ensemble-jimetta-rose-presents-mettasun-victor-campell-aja-monet/",
+     "https://roulette.org/event/darmstadt-at-80-international-contemporary-ensemble-x-tri-centric-anthony-braxtons-thunder-music/",
+     "https://roulette.org/event/ka-baird-chris-ryan-williams-leila-bordreuil-luke-stewart/",
+     "https://roulette.org/event/mary-prescott-ancestral-table-2/",
+     "https://roulette.org/event/mary-prescott-ancestral-table/",
+     "https://roulette.org/event/phill-niblock-winter-solstice-2026/",
+     "https://roulette.org/event/spirits-of-coltrane-ravi-coltrane-miguel-atwood-ferguson/",
+     "https://roulette.org/event/william-parkers-75th-birthday-celebration/",
+     "https://tickets.venuepilot.com/e/collective-radiance-damon-locks-black-monument-ensemble-jimetta-rose-presents-mettasun-victor-campbel-8b26d7",
+     "https://tickets.venuepilot.com/e/spirit-of-coltrane-featuring-miguel-atwood-ferguson-ravi-coltrane-gary-bartz-aja-monet-morgan-guerin--0b5046"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://roulette.org/calendar/page/2/",
+     "https://roulette.org/calendar/page/6/",
+     "https://roulette.org/calendar/page/2/"
+    ]
+   },
+   "text_len": 3772,
+   "dec_dates_in_text": 4,
+   "seconds": 1.84,
+   "robots_blocked": false,
+   "platforms": [
+    "venuepilot_widget",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PDSBPQ79",
+    "https://www.youtube.com/embed/uQ_aRypYdVI?feature=oembed"
+   ],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36368/performance/11888832?performanceId=11888832",
+    "https://ci.ovationtix.com/36368/performance/11888835?performanceId=11888835",
+    "https://ci.ovationtix.com/36368/production/1282026?performanceId=11836632",
+    "https://ci.ovationtix.com/36368/production/1282046?performanceId=11836679",
+    "https://ci.ovationtix.com/36368/production/1283890",
+    "https://ci.ovationtix.com/36368/production/1291312",
+    "https://ci.ovationtix.com/36368/production/1292948",
+    "https://tickets.venuepilot.com/e/collective-radiance-damon-locks-black-monument-ensemble-jimetta-rose-presents-mettasun-victor-campbel-8b26d7",
+    "https://tickets.venuepilot.com/e/spirit-of-coltrane-featuring-miguel-atwood-ferguson-ravi-coltrane-gary-bartz-aja-monet-morgan-guerin--0b5046"
+   ],
+   "api_hints": [
+    "https://roulette.org/calendar/feed/",
+    "https://roulette.org/comments/feed/",
+    "https://roulette.org/feed/",
+    "https://roulette.org/wp-json/"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+      "'Darmstadt at 80 Festival: International '"
+     ]
+    },
+    {
+     "div[class=event]": [
+      {
+       "h2[class=event-title]": [
+        {
+         "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+          "'Darmstadt at 80 Festival: International '"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-img]": [
+        {
+         "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+          "img[class=attachment-list size-list wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-time]": [
+        "'TODAY 8:00 pm'"
+       ]
+      },
+      {
+       "div[class=event-price]": [
+        "'Tickets $25'"
+       ]
+      },
+      {
+       "a[class=event-purchase href=https://ci.ovationtix.com/36368/production/1283890]": [
+        "'Purchase Tickets'"
+       ]
+      },
+      {
+       "div[class=event-desc]": [
+        "'Two evenings bring together artists repr'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "http://roulette.org/calendar/",
+   "final_url": "http://roulette.org/calendar/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 63084,
+   "blocked": null,
+   "title": "Events Archive - Roulette",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "js.adsrvr.org",
+    "roulette.org",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 99,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://roulette.org/event/a-concert-to-benefit-roulette-bill-frisell/",
+     "https://roulette.org/event/aacm-celebrating-61-years-of-creative-music-2/",
+     "https://roulette.org/event/collective-radiance-damon-locks-black-monument-ensemble-jimetta-rose-presents-mettasun-victor-campell-aja-monet/",
+     "https://roulette.org/event/darmstadt-at-80-international-contemporary-ensemble-x-tri-centric-anthony-braxtons-thunder-music/",
+     "https://roulette.org/event/ka-baird-chris-ryan-williams-leila-bordreuil-luke-stewart/",
+     "https://roulette.org/event/mary-prescott-ancestral-table-2/",
+     "https://roulette.org/event/mary-prescott-ancestral-table/",
+     "https://roulette.org/event/phill-niblock-winter-solstice-2026/",
+     "https://roulette.org/event/spirits-of-coltrane-ravi-coltrane-miguel-atwood-ferguson/",
+     "https://roulette.org/event/william-parkers-75th-birthday-celebration/",
+     "https://tickets.venuepilot.com/e/collective-radiance-damon-locks-black-monument-ensemble-jimetta-rose-presents-mettasun-victor-campbel-8b26d7",
+     "https://tickets.venuepilot.com/e/spirit-of-coltrane-featuring-miguel-atwood-ferguson-ravi-coltrane-gary-bartz-aja-monet-morgan-guerin--0b5046"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://roulette.org/calendar/page/2/",
+     "https://roulette.org/calendar/page/6/",
+     "https://roulette.org/calendar/page/2/"
+    ]
+   },
+   "text_len": 3772,
+   "dec_dates_in_text": 4,
+   "seconds": 2.04,
+   "robots_blocked": false,
+   "platforms": [
+    "venuepilot_widget",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PDSBPQ79",
+    "https://www.youtube.com/embed/uQ_aRypYdVI?feature=oembed"
+   ],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36368/performance/11888832?performanceId=11888832",
+    "https://ci.ovationtix.com/36368/performance/11888835?performanceId=11888835",
+    "https://ci.ovationtix.com/36368/production/1282026?performanceId=11836632",
+    "https://ci.ovationtix.com/36368/production/1282046?performanceId=11836679",
+    "https://ci.ovationtix.com/36368/production/1283890",
+    "https://ci.ovationtix.com/36368/production/1291312",
+    "https://ci.ovationtix.com/36368/production/1292948",
+    "https://tickets.venuepilot.com/e/collective-radiance-damon-locks-black-monument-ensemble-jimetta-rose-presents-mettasun-victor-campbel-8b26d7",
+    "https://tickets.venuepilot.com/e/spirit-of-coltrane-featuring-miguel-atwood-ferguson-ravi-coltrane-gary-bartz-aja-monet-morgan-guerin--0b5046"
+   ],
+   "api_hints": [
+    "https://roulette.org/calendar/feed/",
+    "https://roulette.org/comments/feed/",
+    "https://roulette.org/feed/",
+    "https://roulette.org/wp-json/"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+      "'Darmstadt at 80 Festival: International '"
+     ]
+    },
+    {
+     "div[class=event]": [
+      {
+       "h2[class=event-title]": [
+        {
+         "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+          "'Darmstadt at 80 Festival: International '"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-img]": [
+        {
+         "a[href=https://roulette.org/event/darmstadt-at-80-international-contemporary-]": [
+          "img[class=attachment-list size-list wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-time]": [
+        "'TODAY 8:00 pm'"
+       ]
+      },
+      {
+       "div[class=event-price]": [
+        "'Tickets $25'"
+       ]
+      },
+      {
+       "a[class=event-purchase href=https://ci.ovationtix.com/36368/production/1283890]": [
+        "'Purchase Tickets'"
+       ]
+      },
+      {
+       "div[class=event-desc]": [
+        "'Two evenings bring together artists repr'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "http://roulette.org/calendar/?time=past",
+   "final_url": "http://roulette.org/calendar/?time=past",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 59618,
+   "blocked": null,
+   "title": "Events Archive - Roulette",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "js.adsrvr.org",
+    "roulette.org",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 89,
+    "eventish": 10,
+    "eventish_sample": [
+     "https://roulette.org/event/amelia-heintzelman-how-dogs-play-2/",
+     "https://roulette.org/event/amelia-heintzelman-how-dogs-play/",
+     "https://roulette.org/event/darmstadt-at-80-festival-mivos-quartet-rebecca-saunders-herbert-brun-yaron-deutsch-gbsr-duo/",
+     "https://roulette.org/event/hemingway-andonovska-howard-motl-wallace-neuburg/",
+     "https://roulette.org/event/henry-threadgill-zooid-cut-you-where-you-was/",
+     "https://roulette.org/event/jessica-cook-night-1/",
+     "https://roulette.org/event/jessica-cook-night-2/",
+     "https://roulette.org/event/kit-fitzgerald/",
+     "https://roulette.org/event/matthew-shipp-william-parker-duo-a-whole-system-of/",
+     "https://roulette.org/event/talujon-brian-chase-john-hollenbeck/"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://roulette.org/calendar/page/2/?time=past",
+     "https://roulette.org/calendar/page/446/?time=past",
+     "https://roulette.org/calendar/page/2/?time=past"
+    ]
+   },
+   "text_len": 2982,
+   "dec_dates_in_text": 6,
+   "seconds": 1.94,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PDSBPQ79",
+    "https://www.youtube.com/embed/uQ_aRypYdVI?feature=oembed"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://roulette.org/calendar/feed/",
+    "https://roulette.org/comments/feed/",
+    "https://roulette.org/feed/",
+    "https://roulette.org/wp-json/"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://roulette.org/event/darmstadt-at-80-festival-mivos-quartet-rebe]": [
+      "'Darmstadt at 80 Festival: Mivos Quartet '"
+     ]
+    },
+    {
+     "div[class=event]": [
+      {
+       "h2[class=event-title]": [
+        {
+         "a[href=https://roulette.org/event/darmstadt-at-80-festival-mivos-quartet-rebe]": [
+          "'Darmstadt at 80 Festival: Mivos Quartet '"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-img]": [
+        {
+         "a[href=https://roulette.org/event/darmstadt-at-80-festival-mivos-quartet-rebe]": [
+          "img[class=attachment-list size-list wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-time]": [
+        "'Thursday, December 10, 2026. 8:00 pm'"
+       ]
+      },
+      {
+       "div[class=event-desc]": [
+        "'Two evenings bring together artists repr'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 6,
+   "why": "linked from venue site ('Past')"
+  },
+  {
+   "url": "https://roulette.org/event/mary-prescott-ancestral-table/",
+   "final_url": "https://roulette.org/event/mary-prescott-ancestral-table/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 72851,
+   "blocked": null,
+   "title": "Mary Prescott: Ancestral Table (Night 1)",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "js.adsrvr.org",
+    "roulette.org",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 97,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://roulette.org/event/mary-prescott-ancestral-table-2/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10467,
+   "dec_dates_in_text": 0,
+   "seconds": 1.95,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PDSBPQ79",
+    "https://www.youtube.com/embed/OfWJV4AeM2c?feature=oembed",
+    "https://www.youtube.com/embed/OfWJV4AeM2c?feature=oembed"
+   ],
+   "ticket_links": [
+    "https://ci.ovationtix.com/36368/performance/11888832?performanceId=11888832"
+   ],
+   "api_hints": [
+    "https://roulette.org/comments/feed/",
+    "https://roulette.org/feed/",
+    "https://roulette.org/wp-json/",
+    "https://roulette.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Froulette.org%2Fevent%2Fmary-prescott-ancestral-table%2F",
+    "https://roulette.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Froulette.org%2Fevent%2Fmary-prescott-ancestral-table%2F&#038;format=xml"
+   ],
+   "skeleton": [
+    {
+     "div[class=single-event-date-tickets]": [
+      {
+       "div[class=single-event-date]": [
+        {
+         "span": [
+          "'Friday, January 15, 2027'"
+         ]
+        },
+        {
+         "span": [
+          "'8:00 pm'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=single-event-tickets]": [
+        {
+         "span": [
+          "'$85 advance'"
+         ]
+        },
+        {
+         "span": [
+          "'$85 doors'"
+         ]
+        },
+        {
+         "span": [
+          "'doors 7pm'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=single-event-buy]": [
+        {
+         "a[class=single-purchase href=https://ci.ovationtix.com/36368/performance/11888832?performanceId=118]": [
+          "'Buy Tickets'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=related-events]": [
+      {
+       "div[class=related-event-title]": [
+        "'Upcoming'"
+       ]
+      },
+      {
+       "div[class=related-event]": [
+        {
+         "a[href=https://roulette.org/event/mary-prescott-ancestral-table-2/]": [
+          "'Mary Prescott: Ancestral Table (Night 2)'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ],
+ "group": "A",
+ "collector": "venuepilot",
+ "platforms": [
+  "wordpress",
+  "venuepilot_widget",
+  "ovationtix",
+  "venuepilot"
+ ],
+ "blocked": false,
+ "own_dec_events": 6
+}

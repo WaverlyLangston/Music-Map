@@ -1,0 +1,348 @@
+{
+ "venue_id": "v_cab2b1ef19c6",
+ "venue_name": "Kato Sake Works",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://katosakeworks.com",
+   "final_url": "https://katosakeworks.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 361101,
+   "blocked": null,
+   "title": "KATO SAKE WORKS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1255,
+   "dec_dates_in_text": 0,
+   "seconds": 0.45,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://katosakeworks.com/events",
+   "final_url": "https://katosakeworks.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 548811,
+   "blocked": null,
+   "title": "Events \u2014 KATO SAKE WORKS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 306,
+    "eventish": 105,
+    "eventish_sample": [
+     "https://katosakeworks.com/events/basik-jam-dec",
+     "https://katosakeworks.com/events/basik-jam-dec-8grte",
+     "https://katosakeworks.com/events/basik-jam-dec-8grte-cz99z",
+     "https://katosakeworks.com/events/basik-jam-dec-8grte-cz99z-zwrzx",
+     "https://katosakeworks.com/events/basik-jam-dec-8grte-cz99z-zwrzx?format=ical",
+     "https://katosakeworks.com/events/basik-jam-dec-8grte-cz99z?format=ical",
+     "https://katosakeworks.com/events/basik-jam-dec-8grte?format=ical",
+     "https://katosakeworks.com/events/basik-jam-dec?format=ical",
+     "https://katosakeworks.com/events/basik-jam-nov26-l9xnh",
+     "https://katosakeworks.com/events/basik-jam-nov26-l9xnh-cjpcs",
+     "https://katosakeworks.com/events/basik-jam-nov26-l9xnh-cjpcs-2tx74",
+     "https://katosakeworks.com/events/basik-jam-nov26-l9xnh-cjpcs-2tx74-wyn6n"
+    ],
+    "ical": [
+     "https://katosakeworks.com/events/cocktail-lab-dec26?format=ical",
+     "https://katosakeworks.com/events/dec26jazz?format=ical",
+     "https://katosakeworks.com/events/dec26jazz-5b4gr?format=ical",
+     "https://katosakeworks.com/events/basik-jam-dec-8grte?format=ical",
+     "https://katosakeworks.com/events/book-club-dec26-c85ff?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 23700,
+   "dec_dates_in_text": 56,
+   "seconds": 1.86,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/lets-talk-about-sake-tickets-2003933101852",
+    "https://www.eventbrite.com/e/lets-talk-about-sake-tickets-2003933567244",
+    "https://www.eventbrite.com/e/lets-talk-about-sake-tickets-2003933749790",
+    "https://www.eventbrite.com/e/lets-talk-about-sake-tickets-2004031678698",
+    "https://www.eventbrite.com/e/new-year-wreath-shimekazari-workshop-tickets-2004780345982?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/o/taisan-tanaka-111099130901"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming]": [
+      "a[class=eventlist-column-thumbnail content-fill href=/events/cocktail-lab-dec26]",
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'10'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/events/cocktail-lab-dec26]": [
+            "'KSW Cocktail Lab'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-10]": [
+              "'Thursday, December 10, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-10]": [
+                "'6:00\u202fPM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-10]": [
+                "'9:00\u202fPM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=KSW%20Cockta]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/events/cocktail-lab-dec26?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-description]": [
+          {
+           "div[class=sqs-layout sqs-grid-12 columns-12 id=item-6b1086433a70f03a96ef12c5]": [
+            {
+             "div[class=row sqs-row]": [
+              {
+               "div[class=col sqs-col-12 span-12]": [
+                {
+                 "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-d3be1c7192f224b4e876]": [
+                  "div[class=sqs-block-content]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/cocktail-lab-dec26]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/events/cocktail-lab-dec26]": [
+          "'KSW Cocktail Lab'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-10]": [
+            "'Thursday, December 10, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-10]": [
+              "'6:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-10]": [
+              "'9:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=KSW%20Cockta]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/events/cocktail-lab-dec26?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-description]": [
+        {
+         "div[class=sqs-layout sqs-grid-12 columns-12 id=item-6b1086433a70f03a96ef12c5]": [
+          {
+           "div[class=row sqs-row]": [
+            {
+             "div[class=col sqs-col-12 span-12]": [
+              {
+               "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-d3be1c7192f224b4e876]": [
+                {
+                 "div[class=sqs-block-content]": [
+                  "figure[class=sqs-block-image-figure image-block-outer-wrapper image-block-v2 design]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/cocktail-lab-dec26]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 49,
+   "why": "linked from venue site ('Events')"
+  }
+ ],
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "eventbrite_widget",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 49
+}

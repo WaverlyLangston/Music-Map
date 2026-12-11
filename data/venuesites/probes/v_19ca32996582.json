@@ -1,0 +1,1542 @@
+{
+ "venue_id": "v_19ca32996582",
+ "venue_name": "Symphony Space",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://www.symphonyspace.org/events",
+   "final_url": "https://www.symphonyspace.org/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 61908,
+   "blocked": null,
+   "title": "Shows & Events | Theater, Film, Dance | Symphony Space",
+   "jsonld_types": {
+    "TheaterEvent": 1,
+    "PerformingArtsTheater": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Shows & Events | Theater, Film, Dance",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "inLanguage",
+      "mainEntityOfPage",
+      "name",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "basket.symphonyspace.org",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "web-player.art19.com",
+    "webcomponents.spektrix.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 14,
+    "eventish_sample": [
+     "https://www.symphonyspace.org/events/a-new-york-state-of-mind-a-gala-celebration-of-the-music-of-billy-joel",
+     "https://www.symphonyspace.org/events/calendar",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-dartmouth-college-in-hanover-nh-2",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-gardiner-theater-trinity-pawling-school-pawling-ny",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-sat-jan-23-garner-performing-arts-center-garner-nc",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-the-performing-arts-center-at-purchase-college-purchase-ny",
+     "https://www.symphonyspace.org/events/selected-shorts-pop-up-irish-arts-center",
+     "https://www.symphonyspace.org/events/selected-shorts-pop-up-merkin-anton-chekhov",
+     "https://www.symphonyspace.org/events/selected-shorts-pop-up-merkin-min-jin-lee-colm-t\u00f3ib\u00edn",
+     "https://www.symphonyspace.org/events/selected-shorts-pop-up-the-o-henry-prize-with-tommy-orange",
+     "https://www.symphonyspace.org/events/the-columbia-university-orchestra",
+     "https://www.symphonyspace.org/events/the-hot-sardines-holiday-stomp"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2476,
+   "dec_dates_in_text": 3,
+   "seconds": 1.0,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P8LNB7L"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=today-tab bgcolor-white]": [
+      {
+       "label[class=toggle-today-tab font-brandon text-uppercase text-align-center]": [
+        "'Today'"
+       ]
+      },
+      {
+       "label[class=close-today-tab close]": [
+        {
+         "span[class=sr-only]": [
+          "'Close Tab'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=today-tab-events of-hidden clearfix]": [
+        {
+         "li[class=of-hidden]": [
+          {
+           "div[class=event-card event-card-today]": [
+            {
+             "a[class=link-clean href=https://www.symphonyspace.org/events/the-columbia-university-orchestra]": [
+              {
+               "div[class=event-card-image has-genre-label]": [
+                "img[class=img-responsive]"
+               ]
+              },
+              {
+               "div[class=event-card-info]": [
+                "div[class=event-card-presenter font-gotham-bold text-uppercase color-music-prima]",
+                {
+                 "div[class=event-card-title]": [
+                  "'The Columbia University Orchestra'"
+                 ]
+                },
+                {
+                 "div[class=event-card-date color-black font-gotham-medium mr-1]": [
+                  "'Dec 11, 2026 | 7:30pm'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=container-fluid max-width-1440px relative text-align-right text-align-]": [
+      {
+       "div[class=events-toggle-view]": [
+        {
+         "span[class=btn btn-white]": [
+          "span[class=icon visible-xs visible-sm visible-md]",
+          {
+           "span[class=hidden-xs hidden-sm hidden-md]": [
+            "'Grid'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=btn btn-black btn-white-border href=https://www.symphonyspace.org/events/calendar]": [
+          "span[class=icon visible-xs visible-sm visible-md]",
+          {
+           "span[class=hidden-xs hidden-sm hidden-md]": [
+            "'Calendar'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-search-events]": [
+        {
+         "div[class=event-search text-align-center]": [
+          {
+           "div[class=event-search-close visible-xs]": [
+            "span[class=close close-white filter-events]"
+           ]
+          },
+          {
+           "div[class=event-search-container]": [
+            {
+             "form[id=form-event-search]": [
+              {
+               "div[class=event-search-genre event-search-has-dropdown]": [
+                {
+                 "div[class=event-search-dropdown-button color-white]": [
+                  "'Show me'",
+                  "br[class=visible-xs]",
+                  "span[class=event-search-genre-selected has-arrow ml-md-1]"
+                 ]
+                },
+                {
+                 "div[class=event-search-dropdown text-align-left color-black shadow-2]": [
+                  "div[class=event-search-dropdown-title font-gotham-medium]",
+                  "div[class=event-search-dropdown-scroll]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event-search-date event-search-has-dropdown]": [
+                {
+                 "div[class=event-search-dropdown-button font-gotham-bold color-white]": [
+                  "'happening'",
+                  "br[class=visible-xs]",
+                  "span[id=custom-date-container]"
+                 ]
+                },
+                {
+                 "div[class=event-search-dropdown text-align-left color-black shadow-2]": [
+                  "div[class=event-search-dropdown-title font-gotham-medium]",
+                  "div[class=event-search-dropdown-scroll]"
+                 ]
+                }
+               ]
+              },
+              "input[id=start-date]",
+              "input[id=end-date]",
+              {
+               "button[class=btn btn-white ml-0 ml-xs-2]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=visible-xs text-align-xs-right]": [
+        {
+         "span[class=btn btn-white filter-events]": [
+          "'Filter Events'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://symphonyspace.org/selected-shorts",
+   "final_url": "https://symphonyspace.org/selected-shorts",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 51054,
+   "blocked": null,
+   "title": "Selected Shorts | Episodes, Schedule, Tour | Symphony Space",
+   "jsonld_types": {
+    "WebPage": 1,
+    "PerformingArtsTheater": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "basket.symphonyspace.org",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "web-player.art19.com",
+    "webcomponents.spektrix.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 58,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://open.spotify.com/show/0MpTf4zZ0snFPFHpEpqH5r?=selectedshorts-website",
+     "https://www.stitcher.com/show/selected-shorts?=selectedshorts-website"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1537,
+   "dec_dates_in_text": 0,
+   "seconds": 0.87,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P8LNB7L",
+    "https://player.simplecast.com/fe841ab9-5d06-45e6-927e-0fbb61fed1c9?dark=true"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://podcasts.google.com/feed/aHR0cHM6Ly93d3cub21ueWNvbnRlbnQuY29tL2QvcGxheWxpc3QvYWFlYTRlNjktYWY1MS00OTVlLWFmYzktYTk3NjAxNDY5MjJiLzUzNmFhMGEyLWY5MmYtNGYzNi1hNzYzLWFhYzYwMTgyMjY3OC9kY2E3YjJlZi02YmI3LTQxYTEtOWM2Yi1hYWM2MDE4MjI2ODIvcG9kY2FzdC5yc3M?=selectedshorts-website"
+   ],
+   "skeleton": [
+    {
+     "ul[class=list-unstyled]": [
+      {
+       "li": [
+        {
+         "a[href=https://podcasts.apple.com/us/podcast/selected-shorts/id253191824?=sel]": [
+          {
+           "span[class=logo]": [
+            "i[class=icon sprite-podcast-itunes]"
+           ]
+          },
+          "'Apple Podcasts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://podcasts.google.com/feed/aHR0cHM6Ly93d3cub21ueWNvbnRlbnQuY29tL]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Google'",
+          {
+           "span[class=visible-lg-inline]": [
+            "'Podcasts'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://www.stitcher.com/show/selected-shorts?=selectedshorts-website]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Stitcher'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://open.spotify.com/show/0MpTf4zZ0snFPFHpEpqH5r?=selectedshorts-w]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Spotify'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://music.amazon.com/podcasts/c1e67352-10f2-4aeb-b299-685586c05509]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Amazon Music'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'YouTube'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://www.omnycontent.com/d/playlist/aaea4e69-af51-495e-afc9-a976014]": [
+          {
+           "span[class=logo]": [
+            "i[class=icon sprite-podcast-rss]"
+           ]
+          },
+          "'RSS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.etix.com/ticket/p/56355371/selected-shorts-garner-garner-performing-arts-center",
+   "final_url": "https://www.etix.com/ticket/p/56355371/selected-shorts-garner-garner-performing-arts-center",
+   "status": 202,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 0,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 0,
+   "dec_dates_in_text": 0,
+   "seconds": 0.48,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.symphonyspace.org/events?resetGenre=1&eventDate=Any+Time&am",
+   "final_url": "https://www.symphonyspace.org/events?resetGenre=1&eventDate=Any+Time&am",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 71831,
+   "blocked": null,
+   "title": "Shows & Events | Theater, Film, Dance | Symphony Space",
+   "jsonld_types": {
+    "TheaterEvent": 1,
+    "PerformingArtsTheater": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Shows & Events | Theater, Film, Dance",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "inLanguage",
+      "mainEntityOfPage",
+      "name",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "basket.symphonyspace.org",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "web-player.art19.com",
+    "webcomponents.spektrix.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 50,
+    "eventish": 24,
+    "eventish_sample": [
+     "https://www.symphonyspace.org/events/a-new-york-state-of-mind-a-gala-celebration-of-the-music-of-billy-joel",
+     "https://www.symphonyspace.org/events/calendar?resetGenre=1&eventDate=Any+Time&am",
+     "https://www.symphonyspace.org/events/pop-upstephane-wrembels-django-a-ogo",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-dartmouth-college-in-hanover-nh-2",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-gardiner-theater-trinity-pawling-school-pawling-ny",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-lewis-family-playhouse-in-rancho-cucamonga-ca",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-sat-jan-23-garner-performing-arts-center-garner-nc",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-thalian-hall-wilmington-nc",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-the-new-york-state-writers-institute-at-the-university-at-albany-new-york-3",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-the-performing-arts-center-at-purchase-college-purchase-ny",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-university-of-wisconsin-madison-wi",
+     "https://www.symphonyspace.org/events/selected-shorts-pop-up-irish-arts-center"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3545,
+   "dec_dates_in_text": 8,
+   "seconds": 1.05,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P8LNB7L"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=today-tab bgcolor-white]": [
+      {
+       "label[class=toggle-today-tab font-brandon text-uppercase text-align-center]": [
+        "'Today'"
+       ]
+      },
+      {
+       "label[class=close-today-tab close]": [
+        {
+         "span[class=sr-only]": [
+          "'Close Tab'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=today-tab-events of-hidden clearfix]": [
+        {
+         "li[class=of-hidden]": [
+          {
+           "div[class=event-card event-card-today]": [
+            {
+             "a[class=link-clean href=https://www.symphonyspace.org/events/the-columbia-university-orchestra]": [
+              {
+               "div[class=event-card-image has-genre-label]": [
+                "img[class=img-responsive]"
+               ]
+              },
+              {
+               "div[class=event-card-info]": [
+                "div[class=event-card-presenter font-gotham-bold text-uppercase color-music-prima]",
+                {
+                 "div[class=event-card-title]": [
+                  "'The Columbia University Orchestra'"
+                 ]
+                },
+                {
+                 "div[class=event-card-date color-black font-gotham-medium mr-1]": [
+                  "'Dec 11, 2026 | 7:30pm'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=container-fluid max-width-1440px relative text-align-right text-align-]": [
+      {
+       "div[class=events-toggle-view]": [
+        {
+         "span[class=btn btn-white]": [
+          "span[class=icon visible-xs visible-sm visible-md]",
+          {
+           "span[class=hidden-xs hidden-sm hidden-md]": [
+            "'Grid'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=btn btn-black btn-white-border href=https://www.symphonyspace.org/events/calendar?resetGenre=1&eventDate=A]": [
+          "span[class=icon visible-xs visible-sm visible-md]",
+          {
+           "span[class=hidden-xs hidden-sm hidden-md]": [
+            "'Calendar'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-search-events]": [
+        {
+         "div[class=event-search text-align-center]": [
+          {
+           "div[class=event-search-close visible-xs]": [
+            "span[class=close close-white filter-events]"
+           ]
+          },
+          {
+           "div[class=event-search-container]": [
+            {
+             "form[id=form-event-search]": [
+              {
+               "div[class=event-search-genre event-search-has-dropdown]": [
+                {
+                 "div[class=event-search-dropdown-button color-white]": [
+                  "'Show me'",
+                  "br[class=visible-xs]",
+                  "span[class=event-search-genre-selected has-arrow ml-md-1]"
+                 ]
+                },
+                {
+                 "div[class=event-search-dropdown text-align-left color-black shadow-2]": [
+                  "div[class=event-search-dropdown-title font-gotham-medium]",
+                  "div[class=event-search-dropdown-scroll]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event-search-date event-search-has-dropdown]": [
+                {
+                 "div[class=event-search-dropdown-button font-gotham-bold color-white]": [
+                  "'happening'",
+                  "br[class=visible-xs]",
+                  "span[id=custom-date-container]"
+                 ]
+                },
+                {
+                 "div[class=event-search-dropdown text-align-left color-black shadow-2]": [
+                  "div[class=event-search-dropdown-title font-gotham-medium]",
+                  "div[class=event-search-dropdown-scroll]"
+                 ]
+                }
+               ]
+              },
+              "input[id=start-date]",
+              "input[id=end-date]",
+              {
+               "button[class=btn btn-white ml-0 ml-xs-2]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=visible-xs text-align-xs-right]": [
+        {
+         "span[class=btn btn-white filter-events]": [
+          "'Filter Events'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 6,
+   "why": "linked from venue site ('See All Upcoming Shows')"
+  },
+  {
+   "url": "https://www.symphonyspace.org/events/calendar",
+   "final_url": "https://www.symphonyspace.org/events/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 89926,
+   "blocked": null,
+   "title": "Event Calendar | Shows & Events | Symphony Space",
+   "jsonld_types": {
+    "TheaterEvent": 1,
+    "PerformingArtsTheater": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Event Calendar | Shows & Events",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "inLanguage",
+      "mainEntityOfPage",
+      "name",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "basket.symphonyspace.org",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "web-player.art19.com",
+    "webcomponents.spektrix.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 51,
+    "eventish": 19,
+    "eventish_sample": [
+     "https://www.symphonyspace.org/events/at-play-his-girl-friday",
+     "https://www.symphonyspace.org/events/calendar",
+     "https://www.symphonyspace.org/events/calendar?year=2026&month=11",
+     "https://www.symphonyspace.org/events/calendar?year=2027&month=01",
+     "https://www.symphonyspace.org/events/casey-mcquiston-red-white-royal-blue-the-private-correspondence",
+     "https://www.symphonyspace.org/events/gary-gulmans-all-i-want-for-hanukkah-is-christmas",
+     "https://www.symphonyspace.org/events/londons-west-end-giant-the-play",
+     "https://www.symphonyspace.org/events/nt-live-golden-boy",
+     "https://www.symphonyspace.org/events/selected-shorts-objects-with-roz-chast",
+     "https://www.symphonyspace.org/events/selected-shorts-on-tour-gardiner-theater-trinity-pawling-school-pawling-ny",
+     "https://www.symphonyspace.org/events/the-columbia-university-orchestra",
+     "https://www.symphonyspace.org/events/the-hot-sardines-holiday-stomp"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4572,
+   "dec_dates_in_text": 22,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P8LNB7L"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=today-tab bgcolor-white]": [
+      {
+       "label[class=toggle-today-tab font-brandon text-uppercase text-align-center]": [
+        "'Today'"
+       ]
+      },
+      {
+       "label[class=close-today-tab close]": [
+        {
+         "span[class=sr-only]": [
+          "'Close Tab'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=today-tab-events of-hidden clearfix]": [
+        {
+         "li[class=of-hidden]": [
+          {
+           "div[class=event-card event-card-today]": [
+            {
+             "a[class=link-clean href=https://www.symphonyspace.org/events/the-columbia-university-orchestra]": [
+              {
+               "div[class=event-card-image has-genre-label]": [
+                "img[class=img-responsive]"
+               ]
+              },
+              {
+               "div[class=event-card-info]": [
+                "div[class=event-card-presenter font-gotham-bold text-uppercase color-music-prima]",
+                {
+                 "div[class=event-card-title]": [
+                  "'The Columbia University Orchestra'"
+                 ]
+                },
+                {
+                 "div[class=event-card-date color-black font-gotham-medium mr-1]": [
+                  "'Dec 11, 2026 | 7:30pm'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-search-events]": [
+      {
+       "div[class=event-browse]": [
+        {
+         "ul[class=mb-0]": [
+          {
+           "li[class=mr-2 clearfix]": [
+            {
+             "a[class=float-left href=https://www.symphonyspace.org/events/calendar?year=2026&month=11]": [
+              "i[class=icon sprite-arrow-circle-prev]"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=ml-1 mr-1 clearfix]": [
+            {
+             "div[class=event-browse-current font-brandon text-uppercase color-white mb-0 floa]": [
+              "'December 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=ml-2 clearfix]": [
+            {
+             "a[href=https://www.symphonyspace.org/events/calendar?year=2027&month=01]": [
+              "i[class=icon sprite-arrow-circle-next float-left]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-search text-align-center]": [
+        {
+         "div[class=event-search-close visible-xs]": [
+          "span[class=close close-white filter-events]"
+         ]
+        },
+        {
+         "div[class=event-search-container]": [
+          {
+           "form[id=form-event-search]": [
+            {
+             "div[class=event-search-genre event-search-has-dropdown]": [
+              {
+               "div[class=event-search-dropdown-button color-white]": [
+                "'Show me'",
+                "br[class=visible-xs]",
+                {
+                 "span[class=event-search-genre-selected has-arrow ml-md-1]": [
+                  "'All Events'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event-search-dropdown text-align-left color-black shadow-2]": [
+                {
+                 "div[class=event-search-dropdown-title font-gotham-medium]": [
+                  "'Show me\u2026'"
+                 ]
+                },
+                {
+                 "div[class=event-search-dropdown-scroll]": [
+                  "ul"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=event-search-date event-search-has-dropdown]": [
+              {
+               "div[class=event-search-dropdown-button font-gotham-bold color-white]": [
+                "'happening'",
+                "br[class=visible-xs]",
+                {
+                 "span[id=custom-date-container]": [
+                  "span[class=event-search-date-selected has-arrow ml-md-1]",
+                  "i[id=custom-date]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event-search-dropdown text-align-left color-black shadow-2]": [
+                {
+                 "div[class=event-search-dropdown-title font-gotham-medium]": [
+                  "'happening\u2026'"
+                 ]
+                },
+                {
+                 "div[class=event-search-dropdown-scroll]": [
+                  "ul[class=font-gotham-medium]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            "input[id=start-date]",
+            "input[id=end-date]",
+            {
+             "button[class=btn btn-white ml-0 ml-xs-2]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 20,
+   "why": "linked from venue site ('Calendar')"
+  },
+  {
+   "url": "https://www.symphonyspace.org/events/the-hot-sardines-holiday-stomp",
+   "final_url": "https://www.symphonyspace.org/events/the-hot-sardines-holiday-stomp",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 54228,
+   "blocked": null,
+   "title": "The Hot Sardines Holiday Stomp | Symphony Space",
+   "jsonld_types": {
+    "WebPage": 1,
+    "PerformingArtsTheater": 2,
+    "BreadcrumbList": 1,
+    "TheaterEvent": 1,
+    "None": 1
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "The Hot Sardines Holiday Stomp",
+     "startDate": "2026-12-10T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Symphony Space",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "basket.symphonyspace.org",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "web-player.art19.com",
+    "webcomponents.spektrix.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 34,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://www.symphonyspace.org/events/genre/music",
+     "https://www.symphonyspace.org/events/pop-upstephane-wrembels-django-a-ogo",
+     "https://www.symphonyspace.org/events/the-columbia-university-orchestra",
+     "https://www.symphonyspace.org/events/the-hot-sardines-holiday-stomp"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2410,
+   "dec_dates_in_text": 2,
+   "seconds": 1.81,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P8LNB7L",
+    "https://www.youtube.com/embed/Q4-XIKt-ADs?si=kOUDL_O2hsuRl1qw"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=today-tab bgcolor-white]": [
+      {
+       "label[class=toggle-today-tab font-brandon text-uppercase text-align-center]": [
+        "'Today'"
+       ]
+      },
+      {
+       "label[class=close-today-tab close]": [
+        {
+         "span[class=sr-only]": [
+          "'Close Tab'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=today-tab-events of-hidden clearfix]": [
+        {
+         "li[class=of-hidden]": [
+          {
+           "div[class=event-card event-card-today]": [
+            {
+             "a[class=link-clean href=https://www.symphonyspace.org/events/the-columbia-university-orchestra]": [
+              {
+               "div[class=event-card-image has-genre-label]": [
+                "img[class=img-responsive]"
+               ]
+              },
+              {
+               "div[class=event-card-info]": [
+                "div[class=event-card-presenter font-gotham-bold text-uppercase color-music-prima]",
+                {
+                 "div[class=event-card-title]": [
+                  "'The Columbia University Orchestra'"
+                 ]
+                },
+                {
+                 "div[class=event-card-date color-black font-gotham-medium mr-1]": [
+                  "'Dec 11, 2026 | 7:30pm'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=entry-container entry-container-event clearfix]": [
+      {
+       "div[class=entry-container-title center-block text-align-center pl-2 pr-2 mb-2 mb]": [
+        {
+         "p[class=font-gotham-bold text-uppercase color-white mb-1 mb-sm-2]": [
+          {
+           "a[class=color-white href=https://www.symphonyspace.org/]": [
+            "'Symphony Space'"
+           ]
+          },
+          "'/'",
+          {
+           "a[class=color-white href=https://www.symphonyspace.org/events/genre/music]": [
+            "'Music'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=font-brandon text-uppercase color-white]": [
+          "'The Hot Sardines Holiday Stomp'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=two-col media-header center-block max-width-1440px clearfix]": [
+        {
+         "div[class=two-col-left]": [
+          "div[class=two-col-left-fill bgcolor-music-primary]",
+          {
+           "div[class=event-entry-media]": [
+            {
+             "div[class=media-swiper min-width-1440px of-hidden]": [
+              {
+               "div[class=media-swiper-slide pointer itemprop=associatedMedia]": [
+                {
+                 "a[class=media-swiper-gallery media-swiper-gallery-partial href=https://www.symphonyspace.org/embed-iframe?i=PGlmcmFtZSB3aWR0aD0iNTYwI itemprop=contentUrl]": [
+                  "div[class=media-swiper-play]",
+                  "div[class=hidden]",
+                  "div[class=image-wrapper]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=media-swiper-slide pointer itemprop=associatedMedia]": [
+                {
+                 "a[class=media-swiper-gallery media-swiper-gallery-partial href=https://assets.symphonyspace.org/images/hot_sardines_main_2627.png itemprop=contentUrl]": [
+                  "div[class=image-wrapper]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=event-info]": [
+          {
+           "div[class=event-info-right two-col-right]": [
+            {
+             "div[class=bgcolor-iron]": [
+              {
+               "div[class=event-entry-info color-black clearfix]": [
+                {
+                 "ul[class=list-unstyled]": [
+                  "li",
+                  "li",
+                  "li",
+                  "li[class=event-space]"
+                 ]
+                },
+                {
+                 "p[class=small mb-1]": [
+                  "'Expected Run Time is 90 minutes'"
+                 ]
+                },
+                {
+                 "div[class=mb-1]": [
+                  "span[class=btn btn-block btn-music-disabled btn-lg]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event-entry-offer clearfix max-width-2000px d--none d_md--block]": [
+                {
+                 "div[class=event-entry-offer-table display-table]": [
+                  "div[class=event-entry-offer-image display-table-cell]",
+                  "div[class=display-table-cell valign-middle]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=two-col event-entry-content bgcolor-white]": [
+        {
+         "div[class=container-fluid max-width-1440px pt-2 pt-sm-6]": [
+          {
+           "div[class=two-col-left event-entry-left mb-3 mb-sm-4 mb-lg-0]": [
+            {
+             "div[class=event-entry-description]": [
+              {
+               "h4[class=font-brandon color-black text-uppercase]": [
+                "'Description'"
+               ]
+              },
+              {
+               "div[class=entry-full-description wysiwyg]": [
+                {
+                 "p": [
+                  "strong"
+                 ]
+                },
+                {
+                 "p": [
+                  "'Celebrate the season with The Hot Sardin'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=two-col-right event-entry-right]": [
+            "div[class=event-entry-credits]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=donate-button mb-1 d_md--none]": [
+        {
+         "a[class=btn btn-block btn-gala-tickets btn-lg href=https://www.symphonyspace.org/join-give/donate]": [
+          "'Make A Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-entry-offer clearfix max-width-2000px d_md--none]": [
+        {
+         "div[class=event-entry-offer-table display-table]": [
+          {
+           "div[class=event-entry-offer-image display-table-cell]": [
+            "img[class=offer-badge img-responsive]"
+           ]
+          },
+          {
+           "div[class=display-table-cell valign-middle]": [
+            {
+             "div[class=event-entry-offer-text smaller ml-2 mb-0]": [
+              {
+               "p": [
+                "'Symphony Space is a non-profit performin'",
+                {
+                 "strong": [
+                  "'ticket sales cover less than 25% of our '"
+                 ]
+                },
+                "'. We rely on donations from friends like'",
+                {
+                 "strong": [
+                  "'Thank you!'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=bgcolor-white]": [
+        {
+         "div[class=container-fluid max-width-1440px clearfix]": [
+          {
+           "div[class=event-entry-footer]": [
+            "hr[class=mb-3 mb-sm-6]",
+            {
+             "div[class=mb-sm-3 clearfix]": [
+              {
+               "div[class=event-entry-share float-sm-left mb-3 mr-sm-6]": [
+                {
+                 "p[class=font-gotham-bold small mb-1]": [
+                  "'Share This Event:'"
+                 ]
+                },
+                {
+                 "ul[class=event-share list-inline]": [
+                  "li",
+                  "li"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event-sponsor float-sm-left mb-3]": [
+                {
+                 "p[class=font-gotham-bold small mb-1]": [
+                  "'Media Sponsor'"
+                 ]
+                },
+                {
+                 "span[class=ib mr-2 mb-0]": [
+                  "a[href=https://wfuv.org/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=bgcolor-gray-lightest pt-2 pb-2 pt-sm-6 pb-sm-1]": [
+        {
+         "div[class=container-fluid max-width-1440px]": [
+          {
+           "div[class=mb-3 mb-sm-7]": [
+            {
+             "h4[class=font-brandon color-black text-uppercase text-align-center mb-2 mb-sm-4]": [
+              "'You May Also Like'"
+             ]
+            },
+            {
+             "div[class=related-events text-align-center]": [
+              {
+               "div[class=related-events-item]": [
+                {
+                 "div[class=event-card event-card-related]": [
+                  "a[class=link-clean href=https://www.symphonyspace.org/events/pop-upstephane-wrembels-django-a-]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=cta-button-right bgcolor-special-events-primary clearfix]": [
+        {
+         "div[class=container-fluid max-width-1440px]": [
+          {
+           "div[class=display-table max-width-1440px]": [
+            {
+             "div[class=cta-button-right-text]": [
+              {
+               "p[class=font-gotham-medium color-white mb-2 mb-xs-0 mr-xs-3]": [
+                "'Your generosity makes possible a vibrant'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=cta-button-right-button]": [
+              {
+               "a[class=btn btn-special-events-primary btn-block href=https://www.symphonyspace.org/join-give]": [
+                "'Join & Give'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-10T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('Symphony Space The Hot Sardines Holiday ')"
+  },
+  {
+   "url": "https://www.symphonyspace.org/selected-shorts/broadcast-schedule",
+   "final_url": "https://www.symphonyspace.org/selected-shorts/broadcast-schedule",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 93778,
+   "blocked": null,
+   "title": "Broadcast Schedule | Selected Shorts | Symphony Space",
+   "jsonld_types": {
+    "WebPage": 1,
+    "PerformingArtsTheater": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "basket.symphonyspace.org",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "web-player.art19.com",
+    "webcomponents.spektrix.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 87,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://open.spotify.com/show/0MpTf4zZ0snFPFHpEpqH5r?=selectedshorts-website",
+     "https://www.stitcher.com/show/selected-shorts?=selectedshorts-website"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 13986,
+   "dec_dates_in_text": 5,
+   "seconds": 3.31,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-P8LNB7L"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://podcasts.google.com/feed/aHR0cHM6Ly93d3cub21ueWNvbnRlbnQuY29tL2QvcGxheWxpc3QvYWFlYTRlNjktYWY1MS00OTVlLWFmYzktYTk3NjAxNDY5MjJiLzUzNmFhMGEyLWY5MmYtNGYzNi1hNzYzLWFhYzYwMTgyMjY3OC9kY2E3YjJlZi02YmI3LTQxYTEtOWM2Yi1hYWM2MDE4MjI2ODIvcG9kY2FzdC5yc3M?=selectedshorts-website"
+   ],
+   "skeleton": [
+    {
+     "ul[class=list-unstyled]": [
+      {
+       "li": [
+        {
+         "a[href=https://podcasts.apple.com/us/podcast/selected-shorts/id253191824?=sel]": [
+          {
+           "span[class=logo]": [
+            "i[class=icon sprite-podcast-itunes]"
+           ]
+          },
+          "'Apple Podcasts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://podcasts.google.com/feed/aHR0cHM6Ly93d3cub21ueWNvbnRlbnQuY29tL]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Google'",
+          {
+           "span[class=visible-lg-inline]": [
+            "'Podcasts'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://www.stitcher.com/show/selected-shorts?=selectedshorts-website]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Stitcher'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://open.spotify.com/show/0MpTf4zZ0snFPFHpEpqH5r?=selectedshorts-w]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Spotify'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://music.amazon.com/podcasts/c1e67352-10f2-4aeb-b299-685586c05509]": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'Amazon Music'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a": [
+          {
+           "span[class=logo]": [
+            "img"
+           ]
+          },
+          "'YouTube'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=https://www.omnycontent.com/d/playlist/aaea4e69-af51-495e-afc9-a976014]": [
+          {
+           "span[class=logo]": [
+            "i[class=icon sprite-podcast-rss]"
+           ]
+          },
+          "'RSS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Broadcast Schedule')"
+  }
+ ],
+ "group": "B",
+ "collector": "etix",
+ "platforms": [
+  "etix"
+ ],
+ "blocked": false,
+ "own_dec_events": 20
+}

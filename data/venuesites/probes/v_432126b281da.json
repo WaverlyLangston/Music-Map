@@ -1,0 +1,1260 @@
+{
+ "venue_id": "v_432126b281da",
+ "venue_name": "(Le) Poisson Rouge",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://lpr.com/rentals-private-events/",
+   "final_url": "https://lpr.com/rentals-private-events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 51068,
+   "blocked": null,
+   "title": "Rentals - LPR",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "lpr.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 19,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1939,
+   "dec_dates_in_text": 0,
+   "seconds": 0.36,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://lpr.com/comments/feed/",
+    "https://lpr.com/feed/",
+    "https://lpr.com/wp-json/",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Frentals-private-events%2F",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Frentals-private-events%2F&#038;format=xml",
+    "https://lpr.com/wp-json/pys-facebook/v1/event",
+    "https://lpr.com/wp-json/pys/v1/events",
+    "https://lpr.com/wp-json/wp/v2/pages/45172"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://lpr.com/",
+   "final_url": "https://lpr.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 76537,
+   "blocked": null,
+   "title": "LPR - Eclectic and Independent Since 2008",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "lpr.com",
+    "www.eventbrite.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 46,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://wl.eventim.us/event/labiahead/705232?afflky=pappyandharriets",
+     "https://www.ticketmaster.com/event/09006528F419E915?brand=teragram&came_from=CFC_Teragram_web",
+     "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14320784?pl=independentsf",
+     "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf",
+     "https://www.tixr.com/groups/venturamusichall/events/labiahead-210267"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1836,
+   "dec_dates_in_text": 14,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "prekindle_widget",
+    "tixr_widget",
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
+   ],
+   "ticket_links": [
+    "https://wl.eventim.us/event/labiahead/705232?afflky=pappyandharriets",
+    "https://www.prekindle.com/promo/id/-2852527949014155370",
+    "https://www.ticketmaster.com/event/09006528F419E915?brand=teragram&came_from=CFC_Teragram_web",
+    "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14320784?pl=independentsf",
+    "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf",
+    "https://www.tixr.com/groups/venturamusichall/events/labiahead-210267"
+   ],
+   "api_hints": [
+    "https://lpr.com/comments/feed/",
+    "https://lpr.com/feed/",
+    "https://lpr.com/wp-json/",
+    "https://lpr.com/wp-json/pys-facebook/v1/event",
+    "https://lpr.com/wp-json/pys/v1/events"
+   ],
+   "skeleton": [
+    {
+     "div[class=event event_off event_page_1 event_72096 event_small]": [
+      {
+       "div[class=event_image_holder skewed_image]": [
+        "div[class=adjustable event_image unskew bg_centered]",
+        "'<div class=\"event_image unskew bg_center'",
+        "a[class=eventSingleLink href=https://lpr.com/lpr_events/labiahead26la/]"
+       ]
+      },
+      {
+       "div[class=buy_now_link]": [
+        "a[href=https://www.ticketmaster.com/event/09006528F419E915?brand=teragram&cam]",
+        "'<a href=\"https://www.ticketmaster.com/ev'"
+       ]
+      },
+      {
+       "div[class=event_content]": [
+        {
+         "h4[class=presenters openers]": [
+          "'LPR Presents'"
+         ]
+        },
+        {
+         "div[class=entry-title]": [
+          {
+           "span[class=black_hidden]": [
+            "'Labiahead (all women Radiohead)'"
+           ]
+          },
+          {
+           "span[class=black_visible]": [
+            "'Labiahead (all women Radiohead)'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=date-time lpr_table]": [
+          "div[class=lpr_cell cell_align_middle time_icon clock_icon]",
+          {
+           "div[class=lpr_cell cell_align_middle time_info]": [
+            {
+             "p": [
+              {
+               "span[class=date]": [
+                "'Thu December 10th, 2026'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "span[class=time]": [
+                "'7:00PM'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=event_space lpr_table]": [
+          "div[class=lpr_cell cell_align_middle placeIcon id=teragram-ballroom]",
+          {
+           "div[class=lpr_cell cell_align_middle spaceTitle]": [
+            {
+             "p": [
+              "'Teragram Ballroom'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=date_block]": [
+        {
+         "h5": [
+          "'Dec'"
+         ]
+        },
+        {
+         "h4": [
+          "'10'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event event_off event_page_1 event_72238 event_small]": [
+      {
+       "div[class=event_image_holder skewed_image]": [
+        "div[class=adjustable event_image unskew bg_centered]",
+        "'<div class=\"event_image unskew bg_center'",
+        "a[class=eventSingleLink href=https://lpr.com/lpr_events/ventura26/]"
+       ]
+      },
+      {
+       "div[class=buy_now_link]": [
+        "a[href=https://www.tixr.com/groups/venturamusichall/events/labiahead-210267]",
+        "'<a href=\"https://www.tixr.com/groups/ven'"
+       ]
+      },
+      {
+       "div[class=event_content]": [
+        {
+         "h4[class=presenters openers]": [
+          "'LPR Presents'"
+         ]
+        },
+        {
+         "div[class=entry-title]": [
+          {
+           "span[class=black_hidden]": [
+            "'Labiahead (all women Radiohead)'"
+           ]
+          },
+          {
+           "span[class=black_visible]": [
+            "'Labiahead (all women Radiohead)'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=date-time lpr_table]": [
+          "div[class=lpr_cell cell_align_middle time_icon clock_icon]",
+          {
+           "div[class=lpr_cell cell_align_middle time_info]": [
+            {
+             "p": [
+              {
+               "span[class=date]": [
+                "'Fri December 11th, 2026'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "span[class=time]": [
+                "'8:00PM'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=event_space lpr_table]": [
+          "div[class=lpr_cell cell_align_middle placeIcon id=ventura-music-hall]",
+          {
+           "div[class=lpr_cell cell_align_middle spaceTitle]": [
+            {
+             "p": [
+              "'Ventura Music Hall'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=date_block]": [
+        {
+         "h5": [
+          "'Dec'"
+         ]
+        },
+        {
+         "h4": [
+          "'11'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://lpr.com/lpr_events/sf2602/",
+   "final_url": "https://lpr.com/lpr_events/sf2602/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 67532,
+   "blocked": null,
+   "title": "Labiahead (all women Radiohead) - LPR",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "lpr.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 26,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1711,
+   "dec_dates_in_text": 4,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "ticketweb_widget",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
+   ],
+   "ticket_links": [
+    "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf"
+   ],
+   "api_hints": [
+    "https://lpr.com/comments/feed/",
+    "https://lpr.com/feed/",
+    "https://lpr.com/wp-json/",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fsf2602%2F",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fsf2602%2F&#038;format=xml",
+    "https://lpr.com/wp-json/pys-facebook/v1/event",
+    "https://lpr.com/wp-json/pys/v1/events",
+    "https://lpr.com/wp-json/wp/v2/lpr_events/72236"
+   ],
+   "skeleton": [
+    {
+     "div[class=single_event id=single_event_72236]": [
+      {
+       "div[class=gallery inpage g_72236]": [
+        {
+         "div": [
+          {
+           "div[class=skewed_image_events]": [
+            {
+             "div[class=unskew_events]": [
+              {
+               "div[class=galleryHolder]": [
+                "div[class=galleryImage]",
+                "'?>'",
+                "div[class=galleryImage]",
+                "'?>'",
+                "div[class=galleryImage]",
+                "'?>'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=galNavigation]": [
+          "div[class=galleryNavImage bg_centered active s_0]",
+          "div[class=galleryNavImage bg_centered s_1]",
+          "div[class=galleryNavImage bg_centered s_2]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=buy_now_link]": [
+        {
+         "div[class=buy_now_link_hover]": [
+          "a[href=https://www.ticketweb.com/event/labiahead-california-tour-the-independ]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event_content]": [
+        {
+         "h4[class=presenters openers]": [
+          "'LPR Presents'"
+         ]
+        },
+        {
+         "div[class=date_block]": [
+          {
+           "h5": [
+            "'Dec'"
+           ]
+          },
+          {
+           "h4": [
+            "'16'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=entry-title]": [
+          {
+           "span[class=black_hidden]": [
+            "'Labiahead (all women Radiohead)'"
+           ]
+          },
+          {
+           "span[class=black_visible]": [
+            "'Labiahead (all women Radiohead)'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=openers]": [
+          {
+           "h4": [
+            "'w/ Opening Sets from Lena Hall, Meg Tooh'"
+           ]
+          }
+         ]
+        },
+        "'<script type=\"text/javascript\">(function'",
+        "'3. Place event data'",
+        "'<span class=\"addtocalendar atc-style-blu'",
+        {
+         "div[class=date-time lpr_table]": [
+          {
+           "div[class=lpr_cell cell_align_middle time_icon]": [
+            "img[class=clock_icon]"
+           ]
+          },
+          {
+           "div[class=lpr_cell cell_align_middle date_time_info]": [
+            {
+             "p": [
+              {
+               "span": [
+                "'Wed December 16th, 2026'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "span": [
+                "'8:00PM'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=event_space lpr_table]": [
+          "div[class=lpr_cell cell_align_middle placeIcon id=the-independent]",
+          {
+           "div[class=lpr_cell cell_align_middle]": [
+            {
+             "p": [
+              "'The Independent'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=event_extra_info]": [
+          {
+           "p": [
+            "'Minimum Age: 21+'"
+           ]
+          },
+          {
+           "p": [
+            "'Doors Open: 7:30PM'"
+           ]
+          },
+          {
+           "p": [
+            "'Show Time: 8:00PM'"
+           ]
+          },
+          {
+           "p": [
+            "'Event Ticket: $25'"
+           ]
+          },
+          {
+           "p": [
+            "'Day of Show: $30'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=featuredCats]": [
+          "div[class=catsTriangle]",
+          {
+           "div[class=featuredCatsTitle]": [
+            "'See More'"
+           ]
+          },
+          {
+           "a[href=/?genres=alt-rock]": [
+            {
+             "h5[class=catTitle]": [
+              "'alt-rock'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[href=/?genres=rock]": [
+            {
+             "h5[class=catTitle]": [
+              "'rock'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'- CLOSING DIV OF .event_content'"
+     ]
+    },
+    {
+     "div[id=container]": [
+      {
+       "section[id=content]": [
+        {
+         "div[class=inner_content_single content_header]": [
+          "'LIVE LINK GOES HERE'",
+          {
+           "div[class=single_event id=single_event_72236]": [
+            {
+             "div[class=gallery inpage g_72236]": [
+              {
+               "div": [
+                {
+                 "div[class=skewed_image_events]": [
+                  "div[class=unskew_events]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=galNavigation]": [
+                "div[class=galleryNavImage bg_centered active s_0]",
+                "div[class=galleryNavImage bg_centered s_1]",
+                "div[class=galleryNavImage bg_centered s_2]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=buy_now_link]": [
+              {
+               "div[class=buy_now_link_hover]": [
+                "a[href=https://www.ticketweb.com/event/labiahead-california-tour-the-independ]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=event_content]": [
+              {
+               "h4[class=presenters openers]": [
+                "'LPR Presents'"
+               ]
+              },
+              {
+               "div[class=date_block]": [
+                {
+                 "h5": [
+                  "'Dec'"
+                 ]
+                },
+                {
+                 "h4": [
+                  "'16'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=entry-title]": [
+                {
+                 "span[class=black_hidden]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                },
+                {
+                 "span[class=black_visible]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=openers]": [
+                {
+                 "h4": [
+                  "'w/ Opening Sets from Lena Hall, Meg Tooh'"
+                 ]
+                }
+               ]
+              },
+              "'<script type=\"text/javascript\">(function'",
+              "'3. Place event data'",
+              "'<span class=\"addtocalendar atc-style-blu'",
+              {
+               "div[class=date-time lpr_table]": [
+                {
+                 "div[class=lpr_cell cell_align_middle time_icon]": [
+                  "img[class=clock_icon]"
+                 ]
+                },
+                {
+                 "div[class=lpr_cell cell_align_middle date_time_info]": [
+                  "p",
+                  "p"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event_space lpr_table]": [
+                "div[class=lpr_cell cell_align_middle placeIcon id=the-independent]",
+                {
+                 "div[class=lpr_cell cell_align_middle]": [
+                  "p"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event_extra_info]": [
+                {
+                 "p": [
+                  "'Minimum Age: 21+'"
+                 ]
+                },
+                {
+                 "p": [
+                  "'Doors Open: 7:30PM'"
+                 ]
+                },
+                {
+                 "p": [
+                  "'Show Time: 8:00PM'"
+                 ]
+                },
+                {
+                 "p": [
+                  "'Event Ticket: $25'"
+                 ]
+                },
+                {
+                 "p": [
+                  "'Day of Show: $30'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=featuredCats]": [
+                "div[class=catsTriangle]",
+                {
+                 "div[class=featuredCatsTitle]": [
+                  "'See More'"
+                 ]
+                },
+                {
+                 "a[href=/?genres=alt-rock]": [
+                  "h5[class=catTitle]"
+                 ]
+                },
+                {
+                 "a[href=/?genres=rock]": [
+                  "h5[class=catTitle]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            "'- CLOSING DIV OF .event_content'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=inner_content_single inner_content_darkblue]": [
+          {
+           "div[class=ticketing_policy]": [
+            {
+             "div[class=lpr_table]": [
+              {
+               "div[class=lpr_cell cell_align_middle ticketInfoBox]": [
+                {
+                 "div[class=ticketImageBox]": [
+                  "div[class=ticketing_logo]",
+                  "h2"
+                 ]
+                },
+                {
+                 "div[class=ticketPolicyHolder]": [
+                  "p",
+                  "p"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=sectionHeader]": [
+          {
+           "div[class=entry-title]": [
+            {
+             "span[class=black_hidden]": [
+              "'the artists'"
+             ]
+            },
+            {
+             "span[class=black_visible]": [
+              "'the artists'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=wave_line]": [
+          {
+           "div[class=artistBoxes]": [
+            "div[class=artistBox bg_centered activeArtist a_0]"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=inner_content_single event_artists]": [
+          {
+           "div[class=artist_info artist_info_70215]": [
+            {
+             "div[class=lpr_table]": [
+              {
+               "div[class=lpr_cell]": [
+                {
+                 "h1": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                },
+                "img"
+               ]
+              },
+              {
+               "div[class=lpr_cell]": [
+                {
+                 "div[class=artist_info_content]": [
+                  "div[class=artist_info_inner]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=wave_line bigWave]": [
+          {
+           "h3": [
+            "'similar artists'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=inner_content_single related_content]": [
+          {
+           "div[class=event event_small event_72238 related_content_box]": [
+            {
+             "div[class=event_image_holder skewed_image]": [
+              "div[class=event_image unskew bg_centered]"
+             ]
+            },
+            {
+             "div[class=event_content]": [
+              {
+               "div[class=entry-title]": [
+                {
+                 "span[class=black_hidden]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                },
+                {
+                 "span[class=black_visible]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=date-time lpr_table]": [
+                {
+                 "div[class=lpr_cell cell_align_middle time_info]": [
+                  "p",
+                  "p"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event_space lpr_table]": [
+                "div[class=lpr_cell cell_align_middle placeIcon id=ventura-music-hall]",
+                {
+                 "div[class=lpr_cell cell_align_middle spaceTitle]": [
+                  "p"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=date_block]": [
+              {
+               "h5": [
+                "'Dec'"
+               ]
+              },
+              {
+               "h4": [
+                "'11'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=event event_small event_72098 related_content_box]": [
+            {
+             "div[class=event_image_holder skewed_image]": [
+              "div[class=event_image unskew bg_centered]"
+             ]
+            },
+            {
+             "div[class=event_content]": [
+              {
+               "div[class=entry-title]": [
+                {
+                 "span[class=black_hidden]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                },
+                {
+                 "span[class=black_visible]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=date-time lpr_table]": [
+                {
+                 "div[class=lpr_cell cell_align_middle time_info]": [
+                  "p",
+                  "p"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event_space lpr_table]": [
+                "div[class=lpr_cell cell_align_middle placeIcon id=pappy-harriets]",
+                {
+                 "div[class=lpr_cell cell_align_middle spaceTitle]": [
+                  "p"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=date_block]": [
+              {
+               "h5": [
+                "'Dec'"
+               ]
+              },
+              {
+               "h4": [
+                "'12'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=event event_small event_72102 related_content_box]": [
+            {
+             "div[class=event_image_holder skewed_image]": [
+              "div[class=event_image unskew bg_centered]"
+             ]
+            },
+            {
+             "div[class=event_content]": [
+              {
+               "div[class=entry-title]": [
+                {
+                 "span[class=black_hidden]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                },
+                {
+                 "span[class=black_visible]": [
+                  "'Labiahead (all women Radiohead)'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=date-time lpr_table]": [
+                {
+                 "div[class=lpr_cell cell_align_middle time_info]": [
+                  "p",
+                  "p"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=event_space lpr_table]": [
+                "div[class=lpr_cell cell_align_middle placeIcon id=felton-music-hall]",
+                {
+                 "div[class=lpr_cell cell_align_middle spaceTitle]": [
+                  "p"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=date_block]": [
+              {
+               "h5": [
+                "'Dec'"
+               ]
+              },
+              {
+               "h4": [
+                "'13'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "div[class=clear]"
+         ]
+        },
+        {
+         "div[class=socialShareBox]": [
+          {
+           "div[class=shareThis]": [
+            {
+             "div[class=shareThisLabel]": [
+              "'SHARE THIS'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=socialShareBoxInner]": [
+            {
+             "div[class=socialShare socialShareFacebook]": [
+              {
+               "div[class=socialShareIcon]": [
+                "a[href=javascript:window.open('https://www.facebook.com/sharer/sharer.php?u=h]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=socialShare socialShareTwitter]": [
+              {
+               "div[class=socialShareIcon]": [
+                "a[href=javascript:window.open('https://twitter.com/home?status=https://lpr.co]"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=socialShare socialShareMail]": [
+              {
+               "div[class=socialShareIcon]": [
+                "a[href=mailto:?to=%20&&subject=%20Check%20out%20this%20show%20at%20LPR!&body=]"
+               ]
+              }
+             ]
+            },
+            "'<div class=\"socialShare socialShareGoogl'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=footer_buy_link]": [
+        {
+         "a[href=https://www.ticketweb.com/event/labiahead-california-tour-the-independ]": [
+          "'purchase tickets'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://lpr.com/lpr_events/kb26nyc/",
+   "final_url": "https://lpr.com/lpr_events/kb26nyc/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 74229,
+   "blocked": null,
+   "title": "King Buffalo - LPR",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "lpr.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 29,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3368,
+   "dec_dates_in_text": 1,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://lpr.com/comments/feed/",
+    "https://lpr.com/feed/",
+    "https://lpr.com/wp-json/",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fkb26nyc%2F",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fkb26nyc%2F&#038;format=xml",
+    "https://lpr.com/wp-json/pys-facebook/v1/event",
+    "https://lpr.com/wp-json/pys/v1/events",
+    "https://lpr.com/wp-json/wp/v2/lpr_events/71409"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://lpr.com/lpr_events/bl26nyc/",
+   "final_url": "https://lpr.com/lpr_events/bl26nyc/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 77365,
+   "blocked": null,
+   "title": "Bettye LaVette - LPR",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "lpr.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 31,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4000,
+   "dec_dates_in_text": 3,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://lpr.com/comments/feed/",
+    "https://lpr.com/feed/",
+    "https://lpr.com/wp-json/",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fbl26nyc%2F",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fbl26nyc%2F&#038;format=xml",
+    "https://lpr.com/wp-json/pys-facebook/v1/event",
+    "https://lpr.com/wp-json/pys/v1/events",
+    "https://lpr.com/wp-json/wp/v2/lpr_events/72006"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ],
+ "group": "A",
+ "collector": "tw_list",
+ "platforms": [
+  "wordpress",
+  "ticketweb_widget",
+  "prekindle_widget",
+  "tixr_widget",
+  "eventbrite_widget",
+  "eventim",
+  "prekindle",
+  "ticketmaster",
+  "ticketweb",
+  "tixr"
+ ],
+ "blocked": false,
+ "own_dec_events": 5
+}
