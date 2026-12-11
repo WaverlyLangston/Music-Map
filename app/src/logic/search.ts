@@ -99,17 +99,3 @@ export function filterEvents(inp: SearchInput): AppEvent[] {
 export function buildIndex(entries: { id: string; t: string }[]): Map<string, string> {
   return new Map(entries.map((x) => [x.id, fold(x.t)]));
 }
-
-/** Distinct venue names / performer names among future events, for the filter suggestions. */
-export function suggestions(events: AppEvent[], venueById: Map<string, Venue>, at: Date): { venues: string[]; performers: string[] } {
-  const v = new Set<string>();
-  const p = new Set<string>();
-  for (const e of events) {
-    if (!isFuture(e, at)) continue;
-    const name = venueById.get(e.v)?.name;
-    if (name) v.add(name);
-    for (const x of e.performers) p.add(x);
-  }
-  const sort = (s: Set<string>) => [...s].sort((a, b) => a.localeCompare(b));
-  return { venues: sort(v), performers: sort(p) };
-}

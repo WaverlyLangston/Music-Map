@@ -40,6 +40,5 @@
 - **Staten Island (low):** St. George Theatre gets no walking route or transit option from the other boroughs: the
   walking network has no ferry link. Option: add the Staten Island Ferry (Whitehall ↔ St. George) as a link in the
   walking network and as a "line" in the transit data. Buses are not needed elsewhere (2026-12-11 check).
-- **Street label style (Waverly):** setlist (default) vs `?labels=ticket` vs `?labels=liner`.
-- **Composition transit:** the first-load view still shows a subway option only where it is not slower than walking
-  (tapped venues always show one). Show it for every composition venue too?
+- **Street label style (Waverly):** keeping the setlist style (default) for now; `?labels=ticket` is the best current
+  alternative (`?labels=liner` also available). Decide before launch.

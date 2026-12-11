@@ -191,3 +191,8 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   date/time inputs drop the platform look (`appearance: none`), raised plum background, coral focus; time note reads
   "Shows without a listed time are excluded from results when a time filter is set." (6) e2e pan test starts its drag
   on empty map (it started on a card and failed before these edits too).
+- 2026-12-11 (later) — **Waverly:** the subway is shown only when it is not slower than walking, for tapped venues too
+  (reverses "always"; changes of line stay, so far venues still get a trip). Search: venue and performer filters have
+  no suggestion list (datalists removed, `suggestions()` dropped). The time-filter note moved out of the editor to a
+  line under the filters, shown while a time is set, so the time editor is the same size as the date editor
+  (142 px at 390 px wide). Street labels: setlist stays the default; `?labels=ticket` noted as the best alternative.

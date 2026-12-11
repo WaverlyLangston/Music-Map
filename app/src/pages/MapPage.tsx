@@ -211,7 +211,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     return { ...base, left: SHEET };
   }
 
-  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number; anyTrain?: boolean } = {}): CompItem {
+  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number } = {}): CompItem {
     const events = today.current?.byVenue.get(v.id) ?? [];
     const e = opts.event ?? events[0];
     return {
@@ -224,8 +224,8 @@ export function MapPage({ visible }: { visible: boolean }) {
       walkMin: opts.here ? 0 : r ? r.minutes : opts.estimate ?? null,
       here: opts.here,
       route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs } : null,
-      // composition: only when not slower than walking; a tapped venue always shows its transit option
-      train: !opts.here && r?.train && (opts.anyTrain || !r.train.slower) ? r.train : null,
+      // the subway only when it is not slower than walking (Waverly, 2026-12-11; changes of line allowed)
+      train: !opts.here && r?.train && !r.train.slower ? r.train : null,
     };
   }
 
@@ -320,7 +320,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     eng.setGlow(session.value.map.mode === 'browse');
     const r = here ? null : await getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
     if (my !== token.current) return;
-    const item = itemFor(v, r, { here, anyTrain: true, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 });
+    const item = itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 });
     if (opts.fit) eng.frame(o, [[v.lon, v.lat]], ins, { animate: true, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]) });
     await eng.setComposition([item]);
   }

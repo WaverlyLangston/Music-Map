@@ -121,7 +121,7 @@ Read by `app/src/routing/graph.ts`; routing in a web worker (`app/src/routing/wo
 Train rule (`app/src/routing/train.ts`): walk to station (best entrance, else the station point) + 3 min wait +
 1.8 min per stop + 4 min per change of line (at most two changes, inside one station complex) + walk out; stations
 within 1.5 km (8 nearest) of each end are considered. The worker always returns the fastest trip (`always`), marked
-`slower` when it is slower than the walk; the composition shows it only when not slower, a tapped venue always.
+`slower` when it is slower than the walk; the page shows it only when not slower (composition and tapped venues).
 `TrainOption = { ref, colour, muted, from: {id, name, entrance}, to: {id, name, entrance}, stops, walkInMinutes,
 rideMinutes, walkOutMinutes, minutes, tube, legs: [{ ref, colour, muted, from, to, stops, tube }…], slower }` where
 each leg's `tube` is its stop-to-stop slice of the route shape in travel direction (top-level `ref`/`tube` = first

@@ -7,7 +7,7 @@ import { session, updatePage, updateSearchFilters, setScroll, SEARCH_PAGE_SIZE, 
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
 import { saves, isStarred } from '../state/saves';
 import { appData, appDataError, ensureAppData } from '../data/store';
-import { filterEvents, hasActiveFilters, suggestions } from '../logic/search';
+import { filterEvents, hasActiveFilters } from '../logic/search';
 import { viewOf, viewOfSnapshot, type EventView } from '../logic/events';
 import { formatDate, formatTime, isFuture, now, todayDate } from '../logic/time';
 import { Logo } from '../components/Logo';
@@ -65,7 +65,7 @@ const CLEAR: Record<FilterId, Partial<SearchFilters>> = {
   time: { after: null, before: null },
 };
 
-function FilterEditor({ id, f, lists, maxDate }: { id: FilterId; f: SearchFilters; lists: { venues: string[]; performers: string[] }; maxDate: string | undefined }) {
+function FilterEditor({ id, f, maxDate }: { id: FilterId; f: SearchFilters; maxDate: string | undefined }) {
   const today = todayDate();
   const field = (label: string, input: preact.JSX.Element) => (
     <label class="filter-field">
@@ -78,12 +78,12 @@ function FilterEditor({ id, f, lists, maxDate }: { id: FilterId; f: SearchFilter
       {id === 'venue' &&
         field(
           'Venue',
-          <input type="text" list="dl-venues" autocomplete="off" value={f.venue} onInput={(e) => setFilters({ venue: (e.currentTarget as HTMLInputElement).value })} />,
+          <input type="text" autocomplete="off" value={f.venue} onInput={(e) => setFilters({ venue: (e.currentTarget as HTMLInputElement).value })} />,
         )}
       {id === 'performer' &&
         field(
           'Performer',
-          <input type="text" list="dl-performers" autocomplete="off" value={f.performer} onInput={(e) => setFilters({ performer: (e.currentTarget as HTMLInputElement).value })} />,
+          <input type="text" autocomplete="off" value={f.performer} onInput={(e) => setFilters({ performer: (e.currentTarget as HTMLInputElement).value })} />,
         )}
       {id === 'date' && (
         <>
@@ -105,9 +105,6 @@ function FilterEditor({ id, f, lists, maxDate }: { id: FilterId; f: SearchFilter
           done
         </button>
       </div>
-      {id === 'time' && <p class="faint filter-note">Shows without a listed time are excluded from results when a time filter is set.</p>}
-      <datalist id="dl-venues">{id === 'venue' && lists.venues.map((v) => <option key={v} value={v} />)}</datalist>
-      <datalist id="dl-performers">{id === 'performer' && lists.performers.map((v) => <option key={v} value={v} />)}</datalist>
     </div>
   );
 }
@@ -126,7 +123,6 @@ export function SearchPage({ visible }: { visible: boolean }) {
   const at = now();
   const minute = at.toISOString().slice(0, 16);
   const futureCount = useMemo(() => (data ? data.events.events.filter((e) => isFuture(e, at)).length : 0), [data, minute]);
-  const lists = useMemo(() => (data ? suggestions(data.events.events, data.venueById, at) : { venues: [], performers: [] }), [data, minute]);
   const results = useMemo(
     () =>
       data
@@ -239,7 +235,9 @@ export function SearchPage({ visible }: { visible: boolean }) {
             Saved
           </button>
         </div>
-        {s.openFilter && <FilterEditor id={s.openFilter} f={f} lists={lists} maxDate={data?.events.range.to} />}
+        {s.openFilter && <FilterEditor id={s.openFilter} f={f} maxDate={data?.events.range.to} />}
+        {/* outside the editor, so the time editor is the same size as the date editor */}
+        {isSet('time', f) && <p class="faint filter-note">Shows without a listed time are excluded from results when a time filter is set.</p>}
       </div>
 
       <div class="results">

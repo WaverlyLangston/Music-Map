@@ -67,8 +67,8 @@ When a decision changes, update this file (and the Project doc) before building 
 ### Moving around
 - When the user pans or zooms, the composition fades: cards, route clearings, signs and tubes hide. The static stays,
   and dots for every venue with events today glow through it.
-- **Tap a dot:** draw that venue's walking route and **always** a subway option (changing lines when needed, even when
-  it is slower than walking; Waverly, 2026-12-11) from the current
+- **Tap a dot:** draw that venue's walking route and the subway option (changing lines when needed) when it is not
+  slower than walking (Waverly, 2026-12-11) from the current
   origin, clear the static along it, show its card, and open the dot sheet. Tapping empty map closes them.
 - **Reset button:** small, lower right above the nav bar. Returns to the first-load view: origin back to the user's
   location (or fallback point), search cleared, full composition redrawn.
@@ -104,7 +104,9 @@ today in start order, each with:
 
 ## Search page
 - Top: a search bar styled like the map's, then filters: **venue**, **performer**, **date** (default: from today on; the chip reads "date"),
-  **time** (start after / before), and a **Saved** toggle that shows only future starred events.
+  **time** (start after / before; a note under the filters, shown while a time is set, says untimed shows are
+  excluded), and a **Saved** toggle that shows only future starred events.
+- The venue and performer filters are plain text boxes (no placeholder, no suggestion list).
 - Free text matches venue, performer and event names. Scope: all future events. Sorted by date and start, earliest first (the default and only order). No
   result count is shown.
 - **Results, one row per unique event.**
@@ -150,8 +152,8 @@ today in start order, each with:
   parks, subway routes with line colours, stations) as one PMTiles file, small enough for GitHub Pages (target ≤50 MB).
 - **Walking routes:** a compact NYC pedestrian graph (trunk roads dropped) built from the same OSM extract; A* in a
   web worker at 80 m/min. Train option per the design doc's rule (walk to station + 3 min wait + 1.8 min per stop +
-  4 min per change of line, at most two changes + walk out). In the first-load and search compositions it is shown
-  only where not slower than walking; a tapped venue always shows it. The card lists one line bullet per line ridden.
+  4 min per change of line, at most two changes + walk out). Shown only where it is not slower than walking (first
+  load, search and tapped venues alike). The card lists one line bullet per line ridden.
 - The data currently covers December 2026 only. Empty days must look intentional. A test-only URL override
   (`?now=2026-12-12T19:00`) sets "now".
 

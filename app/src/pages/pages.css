@@ -301,8 +301,8 @@ button.menu-item:hover,
   cursor: default;
 }
 .filter-note {
-  flex: 1 1 100%;
-  margin: 0;
+  max-width: 960px;
+  margin: 8px auto 0;
   font-size: 11px;
 }
 .results {
