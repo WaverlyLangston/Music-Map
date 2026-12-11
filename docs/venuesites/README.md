@@ -52,7 +52,10 @@ collector config). phase2 = 2^(DIY points / 2) × volume2 × √gap.
   Nublu Classic 58, Basement 126, Rubulad 141 of 713. The last two have tiny aggregator counts and no own-site count
   (Dice widget / no calendar page), which no signal can recover. Nublu 151 has no venue id yet (`n:nublu151`).
 - Group (A collector exists / B known platform without one / C custom) comes from discovery (`probes/<id>.json`);
-  a group-A tag is a hint that the build step confirms.
+  a group-A tag is a hint that the build step confirms. Correction (2026-12-11): discovery tagged Dice-widget venues
+  as group A (`jsonld`) because dice.fm event pages carry JSON-LD; only the venue's own pages count, so 36 of them
+  are group B (`dice`; no collector yet; ≥2 venues share it, so it is the first group-B collector to build).
+  Corrected groups: `data/venuesites/phase2_groups.csv`.
 
 ## Vetting sheet
 Vetting sheet: https://claude.ai/artifact/3oXQsCC7keKP5nocNPPQYx (10 events per accepted venue: site values, link to

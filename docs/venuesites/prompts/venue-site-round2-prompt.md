@@ -216,3 +216,9 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   review pending. Open decisions 11–14. **Next: Phase 2 batch 1** = top 10 group-A unblocked venues of
   `data/venuesites/phase2_rank.csv` (verify each venue's own calendar first; group-A tags from discovery are hints),
   configs on existing collectors, two runs, one checker; then emit → rebuild → short report + vetting rows.
+- **2026-12-11 ~15:00 ET (session 2) — Phase 2 batch 1 built.** Waverly: SmallsLIVE may be the third source after a
+  room's own site and ticket page where it's officially affiliated (decisions log). Dice-widget venues re-tagged group
+  B (`phase2_groups.csv`). Batch 1 (9): Wonderville, Freddy's, Lowlands, Kato Sake Works, Peck Slip Social, The
+  Broadway, Market Hotel, Trans-Pecos, Bowery Palace — configs with music filters and title patterns, stable over two
+  runs (48848203738/48848593571; Bowery 48849114172/48849397745). Judson, Purgatory deferred. Checker running →
+  scratchpad `checker_p2b1.md`. Next: fixes, set accepted, emit → rebuild, batch report + vetting rows, Check-in B.
