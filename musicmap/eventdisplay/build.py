@@ -376,7 +376,8 @@ def choose_date(ev_row, g, matched, dconf_ids):
         conf, why, meth = 0.995, "selling page confirms", "fetch_confirmed"
     elif len(srcs) >= 2:
         conf, why, meth = 0.99, f"{len(srcs)} sources agree, none disagree", "rule"
-    elif srcs and (srcs[0] in SELLERS or srcs[0] in CURATED or srcs[0] in AGGREGATORS):
+    elif srcs and (srcs[0] in SELLERS or srcs[0] in CURATED or srcs[0] in AGGREGATORS or srcs[0] in VENUE_SITE):
+        # VS7: an accepted venue site's own date counts as one reliable source (it ranks below curated facts only)
         conf, why, meth = 0.97, f"one reliable source ({srcs[0]}), no conflict", "rule"
     else:
         conf, why, meth = 0.8, "one source", "rule"

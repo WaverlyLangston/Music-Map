@@ -1,12 +1,12 @@
 # Unmatched displayable performances — review list (2026-12-11)
 
-129 of 1549 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+126 of 1794 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| one_signal_only | 58 |
+| one_signal_only | 55 |
 | venue_ineligible | 22 |
 | ambiguous | 18 |
 | no_candidate | 16 |
@@ -23,18 +23,17 @@
 | Jazz at Lincoln Center | 6 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | Dizzy’s Club | 5 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
 | scholes st. studio | 4 | one_signal_only | Scholes Street Studio | True | name |
-| p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
-| Chamber Music Society of Lincoln Center | 3 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
-| Seeds | 3 | venue_ineligible | Seeds | False | name,location |
 | The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,directory |
-| lowlands | 3 | one_signal_only | Lowlands Bar | True | name |
+| Seeds | 3 | venue_ineligible | Seeds | False | name,location |
+| Chamber Music Society of Lincoln Center | 3 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
+| p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
 | fringe records | 2 | one_signal_only | Fringe Records | True | name |
+| roulette | 2 | one_signal_only | Roulette | False | name |
 | big bar | 2 | one_signal_only | BIG BAR | False | name |
-| light & sound design | 2 | one_signal_only | Light & Sound Design | False | name |
 | Birdland | 2 | one_signal_only | Birdland | False | name |
 | st. michael's church | 2 | one_signal_only | Saint Michael's Russian Catholic Church | False | name |
 | the old american can factory | 2 | one_signal_only | The Old American Can Factory | True | name |
-| roulette | 2 | one_signal_only | Roulette | False | name |
+| light & sound design | 2 | one_signal_only | Light & Sound Design | False | name |
 | Cafe Wha? | 2 | one_signal_only | Cafe Wha? | True | name |
 | JazzCultural | 2 | constraint_conflict | JazzCultural | True | name,location,platform,website |
 | Casa Clara | 1 | no_candidate | — | None | nan |
@@ -42,30 +41,30 @@
 | Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
 | Brooklyn Paramount | 1 | constraint_conflict | Irving Plaza | True | name,location,platform,website,phone |
 | Bethel Woods | 1 | venue_ineligible | Bethel Woods | False | name,platform |
-| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
+| 360 Record Shop | 1 | venue_ineligible | The Record Shop | False | name,location |
 | Tarrytown Music Hall | 1 | one_signal_only | Tarrytown Music Hall | False | name |
 | New York Public Library for the Performing Arts -Bruno Walter Auditorium | 1 | one_signal_only | CENTRAL PARK WEST between WEST 65 STREET and WEST 64 STREET | False | location |
 | Jamaica Center for Arts and Learning | 1 | venue_ineligible | Jamaica Center for Arts and Learning | False | name,directory |
+| InterContinental New York Barclay’s Club | 1 | venue_ineligible | InterContinental New York Barclay’s Club | False | name,directory |
 | Ernest Records | 1 | venue_ineligible | Ernest Records | False | name,location,platform |
 | G's Louise | 1 | no_candidate | — | None | nan |
 | Good Shepard Church | 1 | venue_ineligible | Good Shepard Church | False | name,directory |
 | Greenwich House Music School | 1 | one_signal_only | Greenwich House Music School | True | name |
-| InterContinental New York Barclay’s Club | 1 | venue_ineligible | InterContinental New York Barclay’s Club | False | name,directory |
 | Dizzys Club Coca-Cola | 1 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
-| 360 Record Shop | 1 | venue_ineligible | The Record Shop | False | name,location |
 | 304 bond | 1 | no_candidate | — | None | nan |
-| empire stage | 1 | one_signal_only | Empire Stage | True | name |
+| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
+| cutelab | 1 | no_candidate | — | None | nan |
+| alphaville | 1 | one_signal_only | Alphaville | True | name |
 | blank forms on lafayette | 1 | no_candidate | — | None | nan |
 | church of st. mary the virgin | 1 | one_signal_only | The Church of Saint Mary the Virgin | True | name |
 | Trinity Lutheran Church, Staten Island | 1 | one_signal_only | Trinity Lutheran Church | False | location |
-| alphaville | 1 | one_signal_only | Alphaville | True | name |
 | king killer studios | 1 | one_signal_only | King Killer Studios | True | name |
 | juna | 1 | no_candidate | — | None | nan |
 | issue project room | 1 | one_signal_only | ISSUE Project Room | False | name |
 | giorno poetry systems | 1 | no_candidate | — | None | nan |
-| figure 8 studios | 1 | no_candidate | — | None | nan |
 | flux iv | 1 | one_signal_only | Flux Factory | True | name |
-| cutelab | 1 | no_candidate | — | None | nan |
+| figure 8 studios | 1 | no_candidate | — | None | nan |
+| empire stage | 1 | one_signal_only | Empire Stage | True | name |
 | movement research at judson | 1 | no_candidate | — | None | nan |
 | shapeshifter lab | 1 | one_signal_only | ShapeShifter Lab | True | name |
 | pioneer works | 1 | one_signal_only | Pioneer Works | True | name |
@@ -147,7 +146,6 @@
 | 2026-12-05 | Quintin Harris Trio | Birdland | one_signal_only | best has name only | Birdland |
 | 2026-12-06 | Fricker, Botrytis, Catcher, Munt Cascade | fringe records | one_signal_only | best has name only | Fringe Records |
 | 2026-12-08 | Quentin Tolimieri, Katie Porter / Eli Wallace / James Ilgenf | scholes st. studio | one_signal_only | best has name only | Scholes Street Studio |
-| 2026-12-08 | Sam Weinberg / Kevin Sun / Henry Fraser / Jason Nazary | lowlands | one_signal_only | best has name only | Lowlands Bar |
 | 2026-12-09 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-10 | Bahar Badiei & Niloufar Shiri | zürcher gallery | one_signal_only | best has name only | Zürcher Gallery |
 | 2026-12-10 | Your Arms Too Short to Box With God 50th Anniversary Concert | New York Public Library for the Performing Arts -Bruno Walter Auditorium | one_signal_only | best has location only | CENTRAL PARK WEST between WEST 65 STREET and WEST 64 STREET |
@@ -164,7 +162,6 @@
 | 2026-12-13 | The Laurie Berkner Band | Tarrytown Music Hall | one_signal_only | best has name only | Tarrytown Music Hall |
 | 2026-12-13 | Eyal Maoz Band | big bar | one_signal_only | best has name only | BIG BAR |
 | 2026-12-14 | Macbeth | the laundromat | one_signal_only | best has name only | The Laundromat |
-| 2026-12-15 | Chris Morrissey / Satoshi Takeishi / Jonathan Goldberger / M | lowlands | one_signal_only | best has name only | Lowlands Bar |
 | 2026-12-15 | Macbeth | the laundromat | one_signal_only | best has name only | The Laundromat |
 | 2026-12-16 | Brian Newman | The Club Room | one_signal_only | best has directory only | The Club Room |
 | 2026-12-16 | Macbeth | the laundromat | one_signal_only | best has name only | The Laundromat |
@@ -183,7 +180,6 @@
 | 2026-12-20 | Aaron Dugan Trio (w/ Reid Taylor, Mike Pride) | big bar | one_signal_only | best has name only | BIG BAR |
 | 2026-12-20 | T. J. Borden solo | 440 Gallery | one_signal_only | best has directory only | 440 Gallery |
 | 2026-12-20 | Macbeth | the laundromat | one_signal_only | best has name only | The Laundromat |
-| 2026-12-22 | Tim Berne / Aliya Ultan / Brandon Seabrook / Trevor Dunn / T | lowlands | one_signal_only | best has name only | Lowlands Bar |
 | 2026-12-23 | MJ Songstress | The Club Room | one_signal_only | best has directory only | The Club Room |
 | 2026-12-27 | Anita Donndorff | The Club Room | one_signal_only | best has directory only | The Club Room |
 | 2026-12-28 | Holiday Interludes | Birdland | one_signal_only | best has name only | Birdland |

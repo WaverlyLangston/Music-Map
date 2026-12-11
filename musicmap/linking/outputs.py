@@ -100,6 +100,20 @@ def build(t=None):
             signals=r.signals, method="rule", distance_m=dist, distance_flag=bool(dflag),
             flags=",".join(flags), reason=reason[:200]))
     P = pd.DataFrame(rows)
+    # VS8: at a venue whose own site is collected (accepted), an event no venue-site observation backs that sits on
+    # the same date and start as a venue-site event is a stale or mis-titled aggregator listing: it is left off the
+    # map and written to review/superseded_by_venue_site.csv (the venue site's own listing stays)
+    vs_ev = set(eo[eo.source == "venue_site"].event_id)
+    P["_vs"] = P.event_id.isin(vs_ev)
+    slot = P[P._vs].groupby(["venue_id", "date", "start"]).size()
+    sup = P[~P._vs & P.set_index(["venue_id", "date", "start"]).index.isin(slot.index)
+            & P.start.notna()]
+    if len(sup):
+        (OUT / "review").mkdir(parents=True, exist_ok=True)
+        sup[["event_id", "venue_id", "venue_name", "date", "start", "event_name"]].to_csv(
+            OUT / "review/superseded_by_venue_site.csv", index=False)
+    P = P[~P.event_id.isin(sup.event_id)].drop(columns="_vs")
+    print(f"VS8: {len(sup)} aggregator events superseded by a venue-site event at the same slot")
     P["performer_cards"] = P.event_id.map(performer_cards())
     for c in ("performers",):
         P[c] = P[c].map(lambda x: json.dumps(list(x)) if isinstance(x, (list, np.ndarray)) else x)

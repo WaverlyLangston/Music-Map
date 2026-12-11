@@ -228,3 +228,9 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   `checker_p2b1c.md`. Next: accept what passes, emit → rebuild, batch report + vetting rows; batch 2 = next group-A
   venues in `phase2_groups.csv` (Wood Shop/Sugar Mouse need Inffuse ids; Hart Bar iCal; Union Hall, Elsewhere,
   St. Mazie, Anyone Comics Eventbrite; People's Forum tribe).
+- **2026-12-11 ~15:50 ET (session 2) — batch 1 integrated.** Check 3 (`checker_p2b1c.md`): Lowlands, Kato Sake Works,
+  Peck Slip Social accepted; Wonderville, Freddy's, The Broadway, Bowery Palace failed (fixes in for Wonderville /
+  Freddy's; Broadway 8PM line, '&' co-headliners and Bowery lineups open); Market Hotel, Trans-Pecos unverifiable
+  (JS widget). Found and fixed: single-source venue-site events had been hidden (date confidence 0.8) → rule VS7; the
+  stale aggregator duplicates that surfaced → rule VS8. App 1,418 → 1,666 events. Vetting tab "Phase 2 batch 1" (27
+  rows). Next: batch 2.
