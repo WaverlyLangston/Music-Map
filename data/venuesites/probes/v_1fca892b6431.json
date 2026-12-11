@@ -1,0 +1,1963 @@
+{
+ "venue_id": "v_1fca892b6431",
+ "venue_name": "Magnet Theater",
+ "probed_at": "2026-12-11T06:54:08+00:00",
+ "pages": [
+  {
+   "url": "https://magnettheater.com/calendar/",
+   "final_url": "https://magnettheater.com/calendar/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 44131,
+   "blocked": null,
+   "title": "Calendar \u2013 Magnet Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "magnettheater.com",
+    "use.fontawesome.com",
+    "use.typekit.net",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 63,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://magnettheater.com/show/61251",
+     "https://magnettheater.com/show/61301",
+     "https://magnettheater.com/show/61302",
+     "https://magnettheater.com/show/61328",
+     "https://magnettheater.com/show/tickets/61251",
+     "https://magnettheater.com/show/tickets/61301",
+     "https://magnettheater.com/show/tickets/61302",
+     "https://magnettheater.com/show/tickets/61328"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1809,
+   "dec_dates_in_text": 0,
+   "seconds": 0.29,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://magnettheater.com/comments/feed/",
+    "https://magnettheater.com/feed/",
+    "https://magnettheater.com/wp-json/",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F&#038;format=xml",
+    "https://magnettheater.com/wp-json/wp/v2/pages/5"
+   ],
+   "skeleton": [
+    {
+     "div[class=col-md-8 col-sm-6 id=schedule-holder]": [
+      {
+       "a[href=https://magnettheater.com/calendar/month/]": [
+        "i[class=fas fa-calendar-alt]",
+        "'View Full Month'"
+       ]
+      },
+      "br",
+      {
+       "a[href=https://magnettheater.com/calendar/week/]": [
+        "i[class=fas fa-calendar-minus]",
+        "'Week View'"
+       ]
+      },
+      "div[class=clear-all]",
+      {
+       "h2[class=title-font]": [
+        "'Tonight's Shows:'"
+       ]
+      },
+      "div[class=tail]",
+      {
+       "div[class=schedule]": [
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61328]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61328]": [
+                "'Spaghetti Presents: One-Hour Photo'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'6:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'World-famous improv team, Spaghetti, is '",
+            {
+             "p": [
+              "'In One-Hour Photo, Spaghetti will ask ea'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61301]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61301]": [
+                "'Premiere: The Improvised Musical'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'7:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Welcome to Premiere: The Improvised Musi'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61301]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61301]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61302]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61302]": [
+                "'The Friday Night Sh*w'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'9:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Obnoxious strangers, overbearing bosses '",
+            {
+             "p": [
+              "'The Friday Night Sh*w invites audience m'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61302]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61302]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61251]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61251]": [
+                "'LAff Fitness'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'10:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'Do you want to get in better shape? Need'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61251]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61251]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched2]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=#]": [
+              "img[class=show-logo col-md-6 col-sm-12]"
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/]": [
+                "'No Shows'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]"
+       ]
+      },
+      "'.schedule'"
+     ]
+    },
+    {
+     "div[class=show-desc ribbon-holder]": [
+      {
+       "a[href=https://magnettheater.com/show/61328]": [
+        "img[class=show-logo col-md-6 col-sm-12]",
+        {
+         "div[class=ribbon many-left]": [
+          {
+           "div[class=txt]": [
+            "'TICKETS AVAILABLE'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=show-title]": [
+        {
+         "a[href=https://magnettheater.com/show/61328]": [
+          "'Spaghetti Presents: One-Hour Photo'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=showtime]": [
+        "'6:00pm'"
+       ]
+      },
+      "'-'",
+      {
+       "span": [
+        "'($10)'"
+       ]
+      },
+      "br",
+      "'World-famous improv team, Spaghetti, is '",
+      {
+       "p": [
+        "'In One-Hour Photo, Spaghetti will ask ea'",
+        "br",
+        {
+         "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+          "'Tickets'",
+          "i[class=fa fa-ticket-alt]"
+         ]
+        },
+        {
+         "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+          "'More'",
+          "i[class=fa fa-info]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://magnettheater.com",
+   "final_url": "https://magnettheater.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 54440,
+   "blocked": null,
+   "title": "Magnet Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "magnettheater.com",
+    "use.fontawesome.com",
+    "use.typekit.net",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 86,
+    "eventish": 15,
+    "eventish_sample": [
+     "https://magnettheater.com/show/60992",
+     "https://magnettheater.com/show/61013",
+     "https://magnettheater.com/show/61116",
+     "https://magnettheater.com/show/61185",
+     "https://magnettheater.com/show/61249",
+     "https://magnettheater.com/show/61251",
+     "https://magnettheater.com/show/61298",
+     "https://magnettheater.com/show/61301",
+     "https://magnettheater.com/show/61302",
+     "https://magnettheater.com/show/61328",
+     "https://magnettheater.com/show/61330",
+     "https://magnettheater.com/show/tickets/61251"
+    ],
+    "ical": [
+     "https://magnettheater.com/2026/12/08/announcing-the-new-musical-megawatt-lineup-9/",
+     "https://magnettheater.com/2026/12/08/announcing-the-new-musical-megawatt-lineup-9/",
+     "https://magnettheater.com/2026/12/08/announcing-the-new-musical-megawatt-lineup-9/",
+     "https://magnettheater.com/2026/10/30/announcing-musical-megawatt-auditions-12/",
+     "https://magnettheater.com/2026/10/30/announcing-musical-megawatt-auditions-12/"
+    ],
+    "pagination": []
+   },
+   "text_len": 3206,
+   "dec_dates_in_text": 1,
+   "seconds": 1.98,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://magnettheater.com/comments/feed/",
+    "https://magnettheater.com/feed/",
+    "https://magnettheater.com/wp-json/"
+   ],
+   "skeleton": [
+    {
+     "ul[class=slides]": [
+      {
+       "li[class=slide-0 showing]": [
+        {
+         "a[href=https://magnettheater.com/show/60992]": [
+          "img[id=pic]",
+          {
+           "div[class=date-overlay]": [
+            "'Sat @ 4:30pm'"
+           ]
+          },
+          {
+           "div[class=name-overlay]": [
+            "'Team Performance Workshop Class Show'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=slide-1]": [
+        {
+         "a[href=https://magnettheater.com/show/61116]": [
+          "img[id=pic]",
+          {
+           "div[class=date-overlay]": [
+            "'Sun @ 4:30pm'"
+           ]
+          },
+          {
+           "div[class=name-overlay]": [
+            "'Musical Improv Level One Class Show'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=slide-2]": [
+        {
+         "a[href=https://magnettheater.com/show/61330]": [
+          "img[id=pic]",
+          {
+           "div[class=date-overlay]": [
+            "'Sun @ 7:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=slide-3]": [
+        {
+         "a[href=https://magnettheater.com/show/61013]": [
+          "img[id=pic]",
+          {
+           "div[class=date-overlay]": [
+            "'Sat @ 9:00pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=slide-4]": [
+        {
+         "a[href=https://magnettheater.com/show/61298]": [
+          "img[id=pic]",
+          {
+           "div[class=date-overlay]": [
+            "'Sat @ 7:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=slide-5]": [
+        {
+         "a[href=https://magnettheater.com/show/61185]": [
+          "img[id=pic]",
+          {
+           "div[class=date-overlay]": [
+            "'Sun @ 6:00pm'"
+           ]
+          },
+          {
+           "div[class=name-overlay]": [
+            "'Improv Level One Class Show'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=slide-6]": [
+        {
+         "a[href=https://magnettheater.com/show/61249]": [
+          "img[id=pic]",
+          {
+           "div[class=date-overlay]": [
+            "'Sat @ 10:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=show-desc ribbon-holder]": [
+      {
+       "a[href=https://magnettheater.com/show/61328]": [
+        "img[class=show-logo col-md-6 col-sm-12]",
+        {
+         "div[class=ribbon many-left]": [
+          {
+           "div[class=txt]": [
+            "'TICKETS AVAILABLE'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=show-title]": [
+        {
+         "a[href=https://magnettheater.com/show/61328]": [
+          "'Spaghetti Presents: One-Hour Photo'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=showtime]": [
+        "'6:00pm'"
+       ]
+      },
+      "'-'",
+      {
+       "span": [
+        "'($10)'"
+       ]
+      },
+      "br",
+      "'World-famous improv team, Spaghetti, is '",
+      {
+       "p": [
+        "'In One-Hour Photo, Spaghetti will ask ea'",
+        "br",
+        {
+         "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+          "'Tickets'",
+          "i[class=fa fa-ticket-alt]"
+         ]
+        },
+        {
+         "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+          "'More'",
+          "i[class=fa fa-info]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://magnettheater.com/show/",
+   "final_url": "https://magnettheater.com/show/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 44131,
+   "blocked": null,
+   "title": "Calendar \u2013 Magnet Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "magnettheater.com",
+    "use.fontawesome.com",
+    "use.typekit.net",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 63,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://magnettheater.com/show/61251",
+     "https://magnettheater.com/show/61301",
+     "https://magnettheater.com/show/61302",
+     "https://magnettheater.com/show/61328",
+     "https://magnettheater.com/show/tickets/61251",
+     "https://magnettheater.com/show/tickets/61301",
+     "https://magnettheater.com/show/tickets/61302",
+     "https://magnettheater.com/show/tickets/61328"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1809,
+   "dec_dates_in_text": 0,
+   "seconds": 2.05,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://magnettheater.com/comments/feed/",
+    "https://magnettheater.com/feed/",
+    "https://magnettheater.com/wp-json/",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F&#038;format=xml",
+    "https://magnettheater.com/wp-json/wp/v2/pages/5"
+   ],
+   "skeleton": [
+    {
+     "div[class=col-md-8 col-sm-6 id=schedule-holder]": [
+      {
+       "a[href=https://magnettheater.com/calendar/month/]": [
+        "i[class=fas fa-calendar-alt]",
+        "'View Full Month'"
+       ]
+      },
+      "br",
+      {
+       "a[href=https://magnettheater.com/calendar/week/]": [
+        "i[class=fas fa-calendar-minus]",
+        "'Week View'"
+       ]
+      },
+      "div[class=clear-all]",
+      {
+       "h2[class=title-font]": [
+        "'Tonight's Shows:'"
+       ]
+      },
+      "div[class=tail]",
+      {
+       "div[class=schedule]": [
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61328]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61328]": [
+                "'Spaghetti Presents: One-Hour Photo'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'6:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'World-famous improv team, Spaghetti, is '",
+            {
+             "p": [
+              "'In One-Hour Photo, Spaghetti will ask ea'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61301]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61301]": [
+                "'Premiere: The Improvised Musical'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'7:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Welcome to Premiere: The Improvised Musi'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61301]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61301]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61302]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61302]": [
+                "'The Friday Night Sh*w'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'9:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Obnoxious strangers, overbearing bosses '",
+            {
+             "p": [
+              "'The Friday Night Sh*w invites audience m'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61302]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61302]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61251]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61251]": [
+                "'LAff Fitness'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'10:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'Do you want to get in better shape? Need'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61251]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61251]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched2]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=#]": [
+              "img[class=show-logo col-md-6 col-sm-12]"
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/]": [
+                "'No Shows'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]"
+       ]
+      },
+      "'.schedule'"
+     ]
+    },
+    {
+     "div[class=show-desc ribbon-holder]": [
+      {
+       "a[href=https://magnettheater.com/show/61328]": [
+        "img[class=show-logo col-md-6 col-sm-12]",
+        {
+         "div[class=ribbon many-left]": [
+          {
+           "div[class=txt]": [
+            "'TICKETS AVAILABLE'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=show-title]": [
+        {
+         "a[href=https://magnettheater.com/show/61328]": [
+          "'Spaghetti Presents: One-Hour Photo'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=showtime]": [
+        "'6:00pm'"
+       ]
+      },
+      "'-'",
+      {
+       "span": [
+        "'($10)'"
+       ]
+      },
+      "br",
+      "'World-famous improv team, Spaghetti, is '",
+      {
+       "p": [
+        "'In One-Hour Photo, Spaghetti will ask ea'",
+        "br",
+        {
+         "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+          "'Tickets'",
+          "i[class=fa fa-ticket-alt]"
+         ]
+        },
+        {
+         "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+          "'More'",
+          "i[class=fa fa-info]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('No Shows')"
+  },
+  {
+   "url": "https://magnettheater.com/calendar",
+   "final_url": "https://magnettheater.com/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 44131,
+   "blocked": null,
+   "title": "Calendar \u2013 Magnet Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "magnettheater.com",
+    "use.fontawesome.com",
+    "use.typekit.net",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 63,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://magnettheater.com/show/61251",
+     "https://magnettheater.com/show/61301",
+     "https://magnettheater.com/show/61302",
+     "https://magnettheater.com/show/61328",
+     "https://magnettheater.com/show/tickets/61251",
+     "https://magnettheater.com/show/tickets/61301",
+     "https://magnettheater.com/show/tickets/61302",
+     "https://magnettheater.com/show/tickets/61328"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1809,
+   "dec_dates_in_text": 0,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://magnettheater.com/comments/feed/",
+    "https://magnettheater.com/feed/",
+    "https://magnettheater.com/wp-json/",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F&#038;format=xml",
+    "https://magnettheater.com/wp-json/wp/v2/pages/5"
+   ],
+   "skeleton": [
+    {
+     "div[class=col-md-8 col-sm-6 id=schedule-holder]": [
+      {
+       "a[href=https://magnettheater.com/calendar/month/]": [
+        "i[class=fas fa-calendar-alt]",
+        "'View Full Month'"
+       ]
+      },
+      "br",
+      {
+       "a[href=https://magnettheater.com/calendar/week/]": [
+        "i[class=fas fa-calendar-minus]",
+        "'Week View'"
+       ]
+      },
+      "div[class=clear-all]",
+      {
+       "h2[class=title-font]": [
+        "'Tonight's Shows:'"
+       ]
+      },
+      "div[class=tail]",
+      {
+       "div[class=schedule]": [
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61328]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61328]": [
+                "'Spaghetti Presents: One-Hour Photo'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'6:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'World-famous improv team, Spaghetti, is '",
+            {
+             "p": [
+              "'In One-Hour Photo, Spaghetti will ask ea'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61301]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61301]": [
+                "'Premiere: The Improvised Musical'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'7:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Welcome to Premiere: The Improvised Musi'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61301]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61301]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61302]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61302]": [
+                "'The Friday Night Sh*w'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'9:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Obnoxious strangers, overbearing bosses '",
+            {
+             "p": [
+              "'The Friday Night Sh*w invites audience m'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61302]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61302]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61251]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61251]": [
+                "'LAff Fitness'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'10:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'Do you want to get in better shape? Need'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61251]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61251]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched2]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=#]": [
+              "img[class=show-logo col-md-6 col-sm-12]"
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/]": [
+                "'No Shows'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]"
+       ]
+      },
+      "'.schedule'"
+     ]
+    },
+    {
+     "div[class=show-desc ribbon-holder]": [
+      {
+       "a[href=https://magnettheater.com/show/61328]": [
+        "img[class=show-logo col-md-6 col-sm-12]",
+        {
+         "div[class=ribbon many-left]": [
+          {
+           "div[class=txt]": [
+            "'TICKETS AVAILABLE'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=show-title]": [
+        {
+         "a[href=https://magnettheater.com/show/61328]": [
+          "'Spaghetti Presents: One-Hour Photo'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=showtime]": [
+        "'6:00pm'"
+       ]
+      },
+      "'-'",
+      {
+       "span": [
+        "'($10)'"
+       ]
+      },
+      "br",
+      "'World-famous improv team, Spaghetti, is '",
+      {
+       "p": [
+        "'In One-Hour Photo, Spaghetti will ask ea'",
+        "br",
+        {
+         "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+          "'Tickets'",
+          "i[class=fa fa-ticket-alt]"
+         ]
+        },
+        {
+         "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+          "'More'",
+          "i[class=fa fa-info]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Mainstage')"
+  },
+  {
+   "url": "https://magnettheater.com/calendar/?loc=studio",
+   "final_url": "https://magnettheater.com/calendar/?loc=studio",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 44345,
+   "blocked": null,
+   "title": "Calendar \u2013 Magnet Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "magnettheater.com",
+    "use.fontawesome.com",
+    "use.typekit.net",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 63,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://magnettheater.com/show/61251",
+     "https://magnettheater.com/show/61301",
+     "https://magnettheater.com/show/61302",
+     "https://magnettheater.com/show/61328",
+     "https://magnettheater.com/show/tickets/61251",
+     "https://magnettheater.com/show/tickets/61301",
+     "https://magnettheater.com/show/tickets/61302",
+     "https://magnettheater.com/show/tickets/61328"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1809,
+   "dec_dates_in_text": 0,
+   "seconds": 1.88,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://magnettheater.com/comments/feed/",
+    "https://magnettheater.com/feed/",
+    "https://magnettheater.com/wp-json/",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F",
+    "https://magnettheater.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmagnettheater.com%2Fcalendar%2F&#038;format=xml",
+    "https://magnettheater.com/wp-json/wp/v2/pages/5"
+   ],
+   "skeleton": [
+    {
+     "div[class=col-md-8 col-sm-6 id=schedule-holder]": [
+      {
+       "a[href=https://magnettheater.com/calendar/month/]": [
+        "i[class=fas fa-calendar-alt]",
+        "'View Full Month'"
+       ]
+      },
+      "br",
+      {
+       "a[href=https://magnettheater.com/calendar/week/]": [
+        "i[class=fas fa-calendar-minus]",
+        "'Week View'"
+       ]
+      },
+      "div[class=clear-all]",
+      {
+       "h2[class=title-font]": [
+        "'Tonight's Shows:'"
+       ]
+      },
+      "div[class=tail]",
+      {
+       "div[class=schedule]": [
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61328]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61328]": [
+                "'Spaghetti Presents: One-Hour Photo'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'6:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'World-famous improv team, Spaghetti, is '",
+            {
+             "p": [
+              "'In One-Hour Photo, Spaghetti will ask ea'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61301]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61301]": [
+                "'Premiere: The Improvised Musical'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'7:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Welcome to Premiere: The Improvised Musi'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61301]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61301]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61302]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61302]": [
+                "'The Friday Night Sh*w'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'9:00pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($17)'"
+             ]
+            },
+            "br",
+            "'Obnoxious strangers, overbearing bosses '",
+            {
+             "p": [
+              "'The Friday Night Sh*w invites audience m'",
+              "br",
+              {
+               "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61302]": [
+                "'Tickets'",
+                "i[class=fa fa-ticket-alt]"
+               ]
+              },
+              {
+               "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61302]": [
+                "'More'",
+                "i[class=fa fa-info]"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched1]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=https://magnettheater.com/show/61251]": [
+              "img[class=show-logo col-md-6 col-sm-12]",
+              {
+               "div[class=ribbon many-left]": [
+                {
+                 "div[class=txt]": [
+                  "'TICKETS AVAILABLE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/61251]": [
+                "'LAff Fitness'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=showtime]": [
+              "'10:30pm'"
+             ]
+            },
+            "'-'",
+            {
+             "span": [
+              "'($10)'"
+             ]
+            },
+            "br",
+            "'Do you want to get in better shape? Need'",
+            "br",
+            {
+             "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61251]": [
+              "'Tickets'",
+              "i[class=fa fa-ticket-alt]"
+             ]
+            },
+            {
+             "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61251]": [
+              "'More'",
+              "i[class=fa fa-info]"
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]",
+        {
+         "div[class=post sched2]": [
+          {
+           "div[class=show-desc ribbon-holder]": [
+            {
+             "a[href=#]": [
+              "img[class=show-logo col-md-6 col-sm-12]"
+             ]
+            },
+            {
+             "span[class=show-title]": [
+              {
+               "a[href=https://magnettheater.com/show/]": [
+                "'No Shows'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'.show-desc'"
+         ]
+        },
+        "'.post-'",
+        "div[class=clear-all]"
+       ]
+      },
+      "'.schedule'"
+     ]
+    },
+    {
+     "div[class=show-desc ribbon-holder]": [
+      {
+       "a[href=https://magnettheater.com/show/61328]": [
+        "img[class=show-logo col-md-6 col-sm-12]",
+        {
+         "div[class=ribbon many-left]": [
+          {
+           "div[class=txt]": [
+            "'TICKETS AVAILABLE'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=show-title]": [
+        {
+         "a[href=https://magnettheater.com/show/61328]": [
+          "'Spaghetti Presents: One-Hour Photo'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=showtime]": [
+        "'6:00pm'"
+       ]
+      },
+      "'-'",
+      {
+       "span": [
+        "'($10)'"
+       ]
+      },
+      "br",
+      "'World-famous improv team, Spaghetti, is '",
+      {
+       "p": [
+        "'In One-Hour Photo, Spaghetti will ask ea'",
+        "br",
+        {
+         "a[class=btn btn-success btn-xs href=https://magnettheater.com/show/tickets/61328]": [
+          "'Tickets'",
+          "i[class=fa fa-ticket-alt]"
+         ]
+        },
+        {
+         "a[class=btn btn-primary btn-xs href=https://magnettheater.com/show/61328]": [
+          "'More'",
+          "i[class=fa fa-info]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Studio')"
+  }
+ ],
+ "group": "C",
+ "collector": null,
+ "platforms": [
+  "wordpress"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}

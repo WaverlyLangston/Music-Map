@@ -1,0 +1,166 @@
+{
+ "venue_id": "v_5dc906215dc9",
+ "venue_name": "H0l0",
+ "probed_at": "2026-12-11T06:54:08+00:00",
+ "pages": [
+  {
+   "url": "https://h0l0.nyc",
+   "final_url": "https://h0l0.nyc",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 59966,
+   "blocked": null,
+   "title": "H0L0 \u2192 NEW YORK",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/",
+    "pageProps_keys": [
+     "data"
+    ],
+    "buildId": "N5TS90ctVkxu-hl8jrBuH",
+    "eventish_dicts": 0,
+    "shape": {
+     "data": [
+      8,
+      {
+       "__typename": "EventEntity",
+       "id": "1101",
+       "attributes": {
+        "__typename": "Event",
+        "Background": "green",
+        "Description": "Pupstar\nAJ the VJ\nShura McComb",
+        "EventDateTime": "2026-12-11T01:00:00.000Z",
+        "EventEndDateTime": null,
+        "createdAt": "2026-11-30T16:16:34.193Z",
+        "Title": "Technical Difficulties",
+        "Highlighted": true,
+        "Link": "https://ra.co/events/2592130",
+        "Poster": {
+         "__typename": "UploadFileEntityResponse",
+         "data": {
+          "__typename": "str",
+          "id": "str",
+          "attributes": "dict"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 11,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://ra.co/events/2524543",
+     "https://ra.co/events/2534629",
+     "https://ra.co/events/2540914",
+     "https://ra.co/events/2584328",
+     "https://ra.co/events/2592130",
+     "https://ra.co/events/2592867",
+     "https://ra.co/events/2597143",
+     "https://ra.co/events/2601147"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1846,
+   "dec_dates_in_text": 8,
+   "seconds": 0.4,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=MuiBox-root css-16483al]": [
+      {
+       "h2[class=MuiTypography-root MuiTypography-h2 css-wsru1l]": [
+        "'Technical Difficulties'"
+       ]
+      },
+      {
+       "p[class=MuiTypography-root MuiTypography-body1 css-1wyi766]": [
+        "'Thu, Dec 10 08:00pm'"
+       ]
+      },
+      {
+       "p[class=MuiTypography-root MuiTypography-body1 css-bfiww0]": [
+        "'Pupstar\nAJ the VJ\nShura McComb'"
+       ]
+      },
+      {
+       "div[class=MuiBox-root css-1bq8g41]": [
+        {
+         "a[class=MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary href=https://ra.co/events/2592130]": [
+          "'BUY TICKETS'"
+         ]
+        },
+        {
+         "button[class=MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary]": [
+          "'MORE'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=MuiBox-root css-16483al]": [
+      {
+       "h2[class=MuiTypography-root MuiTypography-h2 css-wsru1l]": [
+        "'KEIN KLUB'"
+       ]
+      },
+      {
+       "p[class=MuiTypography-root MuiTypography-body1 css-1wyi766]": [
+        "'Fri, Dec 11 10:00pm'"
+       ]
+      },
+      {
+       "p[class=MuiTypography-root MuiTypography-body1 css-bfiww0]": [
+        "'room 1\n03:00 - 06:00 - tba\n00:00 - 03:00'"
+       ]
+      },
+      {
+       "div[class=MuiBox-root css-1bq8g41]": [
+        {
+         "a[class=MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary href=https://ra.co/events/2524543]": [
+          "'BUY TICKETS'"
+         ]
+        },
+        {
+         "button[class=MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary]": [
+          "'MORE'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 8,
+   "why": "registry/hint"
+  }
+ ],
+ "group": "C",
+ "collector": null,
+ "platforms": [
+  "nextjs"
+ ],
+ "blocked": false,
+ "own_dec_events": 8
+}

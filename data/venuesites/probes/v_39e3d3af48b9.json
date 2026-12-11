@@ -1,0 +1,3011 @@
+{
+ "venue_id": "v_39e3d3af48b9",
+ "venue_name": "Judson Memorial Church",
+ "probed_at": "2026-12-11T06:54:08+00:00",
+ "pages": [
+  {
+   "url": "https://www.judson.org/calendar",
+   "final_url": "https://www.judson.org/calendar",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 767515,
+   "blocked": null,
+   "title": "Calendar of Events | Discover Upcoming Events \u2014 Judson",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 647,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSdRgZ7XAoGeuWUg6SXYpfigs7w8cC8PlOmoL79lO3xdjBp_0w/viewform",
+     "https://www.eventbrite.com/e/andplay-presents-habit-family-by-sarah-hennies-garden-tickets-2004246279575?aff=erelpanelorg",
+     "https://www.eventbrite.com/e/split-my-soul-tickets-1984193231368",
+     "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+     "https://www.eventbrite.com/e/winter-solstice-ecstatic-dance-with-dance-beyond-tickets-2003745037346"
+    ],
+    "ical": [
+     "https://www.judson.org/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical",
+     "https://www.judson.org/calendar/west-village-chorale-holiday-concert-12-12-26?format=ical",
+     "https://www.judson.org/calendar/peoples-voice-cafe-12-12-26?format=ical",
+     "https://www.judson.org/calendar/sunday-service-12-13-26?format=ical",
+     "https://www.judson.org/calendar/love-feast-12-13-26?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 35775,
+   "dec_dates_in_text": 75,
+   "seconds": 0.24,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://events.humanitix.com/mozart-s-requiem-sing-with-the-west-village-chorale",
+    "https://www.eventbrite.com/e/andplay-presents-habit-family-by-sarah-hennies-garden-tickets-2004246279575?aff=erelpanelorg",
+    "https://www.eventbrite.com/e/split-my-soul-tickets-1984193231368",
+    "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+    "https://www.eventbrite.com/e/winter-solstice-ecstatic-dance-with-dance-beyond-tickets-2003745037346",
+    "https://www.eventbrite.com/o/pioneers-go-east-collective-32986072425"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'12'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "div[class=eventlist-cats]": [
+          {
+           "a[href=?category=Spirit]": [
+            "'Spirit'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+            "'The Circle (Online Meditation & Prayer)'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-12]": [
+              "'Saturday, December 12, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-12]": [
+                "'9:00\u202fAM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-12]": [
+                "'10:00\u202fAM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=The%20Circle]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'Our Online Meditation & Prayer practice '",
+            "br",
+            "br",
+            "'These quiet, contemplative sessions last'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "div[class=eventlist-cats]": [
+        {
+         "a[href=?category=Spirit]": [
+          "'Spirit'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+          "'The Circle (Online Meditation & Prayer)'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-12]": [
+            "'Saturday, December 12, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-12]": [
+              "'9:00\u202fAM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-12]": [
+              "'10:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=The%20Circle]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'Our Online Meditation & Prayer practice '",
+          "br",
+          "br",
+          "'These quiet, contemplative sessions last'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 57,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://judson.org",
+   "final_url": "https://judson.org",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 286820,
+   "blocked": null,
+   "title": "Judson | Join Our Vibrant Community",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 64,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1699,
+   "dec_dates_in_text": 0,
+   "seconds": 0.31,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+   "final_url": "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 179518,
+   "blocked": null,
+   "title": "THAT SHOW: December 4, 2026 Tickets, Friday, December 4 \u00a0\u2022\u00a0 7 PM - 10 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Event": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "THAT SHOW: December 4, 2026",
+    "description": "Tickets available NOW!! Are you going to see THAT SHOW? Door",
+    "url": "https://www.eventbrite.com/e/that-show-december-4-2026-ticke",
+    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "The Gym at Judson",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "addressCountry": "US",
+      "streetAddress": "243 Thompson Street, New York, NY 10012"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Kayla White & Taylor Schmuelgen",
+     "url": "https://www.eventbrite.com/o/kayla-white-taylor-schmuelgen-1"
+    },
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "en-US",
+    "startDate": "2026-12-04T19:00:00-05:00",
+    "endDate": "2026-12-04T22:00:00-05:00"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "THAT SHOW: December 4, 2026",
+     "startDate": "2026-12-04T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Gym at Judson",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "aed6f450b2a312d2b864a1d7eafda655e9e730fa",
+    "eventish_dicts": 4,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2004232222530",
+       "name": "THAT SHOW: December 4, 2026",
+       "summary": "Tickets available NOW!! Are you going to see THAT SHOW? Door",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-04T19:00:00",
+        "utc": "2026-12-05T00:00:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-04T22:00:00",
+        "utc": "2026-12-05T03:00:00Z"
+       },
+       "organizationId": "2598769756761",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/that-show-december-4-2026-ticke",
+       "status": "completed",
+       "organizer": {
+        "id": "106607719571",
+        "image": null,
+        "name": "Kayla White & Taylor Schmuelgen",
+        "description": null,
+        "url": "https://www.eventbrite.com/o/kayla-white-taylor-schmuelgen-1",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": false,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 16,
+        "hostingSince": 1,
+        "totalAttendees": 600
+       },
+       "hideStartDate": false,
+       "hideEndDate": false,
+       "formatId": "6",
+       "created": "2026-11-02T14:26:21Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        1,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": null
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        0
+       ],
+       "supporters": [
+        0
+       ]
+      },
+      "taxonomies": {
+       "category": "Arts",
+       "subcategory": "Dance",
+       "format": "Performance"
+      },
+      "artistInfo": null,
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        1,
+        {
+         "type": "text",
+         "text": "<p><em><em>THAT SHOW i</em></em>s a community gathering and ",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": null,
+        "parking": null,
+        "agenda": {
+         "tabs": [
+          1,
+          "dict"
+         ]
+        },
+        "lineup": null
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "sales_ended",
+       "startSalesDate": null,
+       "messageCode": "tickets_with_sales_ended",
+       "messageType": "default",
+       "message": "Sales Ended"
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": null,
+        "parking": null,
+        "doorTime": null,
+        "locationType": "in_person",
+        "durationInMinutes": 180,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "no_refunds",
+        "isRefundAllowed": false,
+        "validDays": 0,
+        "refundRequestOrganizer": false
+       }
+      },
+      "seo": {
+       "isIndexable": true,
+       "offersSchema": [
+        0
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/that-show-december-4-2026-ticke",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "that-show-december-4-2026-tickets-2004232222530"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/that-show-december-4-2026-tickets-2004232222530"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 101,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+     "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530#location",
+     "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2666,
+   "dec_dates_in_text": 5,
+   "seconds": 0.04,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/ny--new-york/arts--performance",
+    "https://www.eventbrite.com/d/ny--new-york/performance",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/d/united-states--new-york/events",
+    "https://www.eventbrite.com/d/united-states/events",
+    "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+    "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530#location"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-04T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.judson.org/calendar?category=Arts",
+   "final_url": "https://www.judson.org/calendar?category=Arts",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 661133,
+   "blocked": null,
+   "title": "Calendar of Events | Discover Upcoming Events \u2014 Judson",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 438,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSdRgZ7XAoGeuWUg6SXYpfigs7w8cC8PlOmoL79lO3xdjBp_0w/viewform",
+     "https://www.eventbrite.com/e/ecstatic-dance-with-qvln-sunny-tickets-2003306019231?aff=erelpanelorg",
+     "https://www.eventbrite.com/e/small-plates-choreography-festival-nyc-tickets-2000287293140?aff=oddtdtcreator",
+     "https://www.eventbrite.com/e/split-my-soul-tickets-1984193231368",
+     "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+     "https://www.eventbrite.com/e/what-happens-to-boys-in-chelsea-act-up-40th-fundraiser-tickets-2002984276891?aff=oddtdtcreator&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacnTvKrtEmBJc7617xh6bQv-LDQynTCKwlJLjUCLEVdkYcmKIvhoIeL4HDpWA_aem_m0NxjFiXAkDvLpIl4G-crw",
+     "https://www.eventbrite.com/e/winter-solstice-ecstatic-dance-with-dance-beyond-tickets-2003745037346"
+    ],
+    "ical": [
+     "https://www.judson.org/calendar/west-village-chorale-holiday-concert-12-12-26?format=ical",
+     "https://www.judson.org/calendar/peoples-voice-cafe-12-12-26?format=ical",
+     "https://www.judson.org/calendar/notes-towards-12-15-26?format=ical",
+     "https://www.judson.org/calendar/nyc-friends-of-clearwater-monthly-gathering-12-18-26?format=ical",
+     "https://www.judson.org/calendar/fools-mass-12-18-26?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 21303,
+   "dec_dates_in_text": 31,
+   "seconds": 0.6,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://events.humanitix.com/mozart-s-requiem-sing-with-the-west-village-chorale",
+    "https://www.eventbrite.com/e/ecstatic-dance-with-qvln-sunny-tickets-2003306019231?aff=erelpanelorg",
+    "https://www.eventbrite.com/e/small-plates-choreography-festival-nyc-tickets-2000287293140?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/split-my-soul-tickets-1984193231368",
+    "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+    "https://www.eventbrite.com/e/what-happens-to-boys-in-chelsea-act-up-40th-fundraiser-tickets-2002984276891?aff=oddtdtcreator&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacnTvKrtEmBJc7617xh6bQv-LDQynTCKwlJLjUCLEVdkYcmKIvhoIeL4HDpWA_aem_m0NxjFiXAkDvLpIl4G-crw",
+    "https://www.eventbrite.com/e/winter-solstice-ecstatic-dance-with-dance-beyond-tickets-2003745037346",
+    "https://www.eventbrite.com/o/pioneers-go-east-collective-32986072425"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/west-village-chorale-holiday-concert-12-12-26]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'12'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "div[class=eventlist-cats]": [
+          {
+           "a[href=?category=Arts]": [
+            "'Arts'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/west-village-chorale-holiday-concert-12-12-26]": [
+            "'West Village Chorale: Holiday Concert'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-12]": [
+              "'Saturday, December 12, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-12]": [
+                "'7:30\u202fPM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-12]": [
+                "'11:00\u202fPM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+            "'Judson Memorial Church'",
+            {
+             "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=55 Washington Square South New York, New York]": [
+              "'(map)'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=West%20Villa]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/west-village-chorale-holiday-concert-12-12-26?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p[class=sqsrte-large]": [
+            {
+             "strong": [
+              "'Holiday Concert: I\u2019ve Got My Love to Kee'"
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "strong": [
+              "'Saturday, December 12, 2026 at\u00a07:30 PM'"
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            "'The West Village Chorale opens our 2026-'",
+            {
+             "strong": [
+              "'I\u2019ve Got My Love to Keep Me Warm'"
+             ]
+            },
+            "',\u00a0an eclectic program\u00a0featuring\u00a0favorite'"
+           ]
+          },
+          {
+           "p": [
+            "'Learn more:'",
+            {
+             "a[href=https://westvillagechorale.org/concerts/]": [
+              "'https://westvillagechorale.org/concerts/'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/west-village-chorale-holiday-concert-12-12-26]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "div[class=eventlist-cats]": [
+        {
+         "a[href=?category=Arts]": [
+          "'Arts'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/west-village-chorale-holiday-concert-12-12-26]": [
+          "'West Village Chorale: Holiday Concert'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-12]": [
+            "'Saturday, December 12, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-12]": [
+              "'7:30\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-12]": [
+              "'11:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+          "'Judson Memorial Church'",
+          {
+           "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=55 Washington Square South New York, New York]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=West%20Villa]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/west-village-chorale-holiday-concert-12-12-26?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p[class=sqsrte-large]": [
+          {
+           "strong": [
+            "'Holiday Concert: I\u2019ve Got My Love to Kee'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          {
+           "strong": [
+            "'Saturday, December 12, 2026 at\u00a07:30 PM'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          "'The West Village Chorale opens our 2026-'",
+          {
+           "strong": [
+            "'I\u2019ve Got My Love to Keep Me Warm'"
+           ]
+          },
+          "',\u00a0an eclectic program\u00a0featuring\u00a0favorite'"
+         ]
+        },
+        {
+         "p": [
+          "'Learn more:'",
+          {
+           "a[href=https://westvillagechorale.org/concerts/]": [
+            "'https://westvillagechorale.org/concerts/'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/west-village-chorale-holiday-concert-12-12-26]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 26,
+   "why": "linked from venue site ('ARTS')"
+  },
+  {
+   "url": "https://www.judson.org/calendar?category=Justice",
+   "final_url": "https://www.judson.org/calendar?category=Justice",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 487139,
+   "blocked": null,
+   "title": "Calendar of Events | Discover Upcoming Events \u2014 Judson",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 417,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/thrift4gaza-x-salamcharity-pop-up-tickets-1997450779050?aff=oddtdtcreator&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafu7a0XGJ6bLaGSgOvZq41Ymvn-L_Yj_VSTSKyK5muOVmyLmQCsl6wDC2fqmQ_aem_RC8jpXPj7ywsIVQHms5IjQ",
+     "https://www.eventbrite.com/e/what-happens-to-boys-in-chelsea-act-up-40th-fundraiser-tickets-2002984276891?aff=oddtdtcreator&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacnTvKrtEmBJc7617xh6bQv-LDQynTCKwlJLjUCLEVdkYcmKIvhoIeL4HDpWA_aem_m0NxjFiXAkDvLpIl4G-crw"
+    ],
+    "ical": [
+     "https://www.judson.org/calendar/peoples-voice-cafe-12-12-26?format=ical",
+     "https://www.judson.org/calendar/love-feast-12-13-26?format=ical",
+     "https://www.judson.org/calendar/nyc-friends-of-clearwater-monthly-gathering-12-18-26?format=ical",
+     "https://www.judson.org/calendar/peoples-voice-cafe-12-19-26?format=ical",
+     "https://www.judson.org/calendar/transmas-12-23-26?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 18112,
+   "dec_dates_in_text": 17,
+   "seconds": 1.45,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/thrift4gaza-x-salamcharity-pop-up-tickets-1997450779050?aff=oddtdtcreator&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafu7a0XGJ6bLaGSgOvZq41Ymvn-L_Yj_VSTSKyK5muOVmyLmQCsl6wDC2fqmQ_aem_RC8jpXPj7ywsIVQHms5IjQ",
+    "https://www.eventbrite.com/e/what-happens-to-boys-in-chelsea-act-up-40th-fundraiser-tickets-2002984276891?aff=oddtdtcreator&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacnTvKrtEmBJc7617xh6bQv-LDQynTCKwlJLjUCLEVdkYcmKIvhoIeL4HDpWA_aem_m0NxjFiXAkDvLpIl4G-crw",
+    "https://www.eventbrite.com/o/pioneers-go-east-collective-32986072425"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/peoples-voice-cafe-12-12-26]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'12'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "div[class=eventlist-cats]": [
+          {
+           "a[href=?category=Arts]": [
+            "'Arts'"
+           ]
+          },
+          "','",
+          {
+           "a[href=?category=Justice]": [
+            "'Justice'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/peoples-voice-cafe-12-12-26]": [
+            "'Peoples\u2019 Voice Cafe'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-12]": [
+              "'Saturday, December 12, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-12]": [
+                "'8:00\u202fPM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-12]": [
+                "'10:00\u202fPM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+            "'Judson Assembly Hall'",
+            {
+             "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=239 Thompson Street New York, NY, 10012 Unite]": [
+              "'(map)'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Peoples%E2%8]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/peoples-voice-cafe-12-12-26?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'PVC is an alternative coffeehouse offeri'"
+           ]
+          },
+          {
+           "p": [
+            "'For more info, including a performance s'",
+            {
+             "a[href=https://www.peoplesvoicecafe.org]": [
+              "'here'"
+             ]
+            },
+            "'.'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/peoples-voice-cafe-12-12-26]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "div[class=eventlist-cats]": [
+        {
+         "a[href=?category=Arts]": [
+          "'Arts'"
+         ]
+        },
+        "','",
+        {
+         "a[href=?category=Justice]": [
+          "'Justice'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/peoples-voice-cafe-12-12-26]": [
+          "'Peoples\u2019 Voice Cafe'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-12]": [
+            "'Saturday, December 12, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-12]": [
+              "'8:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-12]": [
+              "'10:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+          "'Judson Assembly Hall'",
+          {
+           "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=239 Thompson Street New York, NY, 10012 Unite]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Peoples%E2%8]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/peoples-voice-cafe-12-12-26?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'PVC is an alternative coffeehouse offeri'"
+         ]
+        },
+        {
+         "p": [
+          "'For more info, including a performance s'",
+          {
+           "a[href=https://www.peoplesvoicecafe.org]": [
+            "'here'"
+           ]
+          },
+          "'.'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/peoples-voice-cafe-12-12-26]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 16,
+   "why": "linked from venue site ('JUSTICE')"
+  },
+  {
+   "url": "https://www.judson.org/calendar?category=Spirit",
+   "final_url": "https://www.judson.org/calendar?category=Spirit",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 628780,
+   "blocked": null,
+   "title": "Calendar of Events | Discover Upcoming Events \u2014 Judson",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 499,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://www.judson.org/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical",
+     "https://www.judson.org/calendar/sunday-service-12-13-26?format=ical",
+     "https://www.judson.org/calendar/love-feast-12-13-26?format=ical",
+     "https://www.judson.org/calendar/excess-anonymous-12-14-26?format=ical",
+     "https://www.judson.org/calendar/bible-study-group-12-15-26?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 29161,
+   "dec_dates_in_text": 41,
+   "seconds": 1.58,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'12'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "div[class=eventlist-cats]": [
+          {
+           "a[href=?category=Spirit]": [
+            "'Spirit'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+            "'The Circle (Online Meditation & Prayer)'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-12]": [
+              "'Saturday, December 12, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-12]": [
+                "'9:00\u202fAM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-12]": [
+                "'10:00\u202fAM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=The%20Circle]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'Our Online Meditation & Prayer practice '",
+            "br",
+            "br",
+            "'These quiet, contemplative sessions last'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "div[class=eventlist-cats]": [
+        {
+         "a[href=?category=Spirit]": [
+          "'Spirit'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+          "'The Circle (Online Meditation & Prayer)'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-12]": [
+            "'Saturday, December 12, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-12]": [
+              "'9:00\u202fAM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-12]": [
+              "'10:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=The%20Circle]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'Our Online Meditation & Prayer practice '",
+          "br",
+          "br",
+          "'These quiet, contemplative sessions last'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 38,
+   "why": "linked from venue site ('SPIRIT')"
+  },
+  {
+   "url": "https://judson.org/calendar",
+   "final_url": "https://judson.org/calendar",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 767515,
+   "blocked": null,
+   "title": "Calendar of Events | Discover Upcoming Events \u2014 Judson",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 647,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSdRgZ7XAoGeuWUg6SXYpfigs7w8cC8PlOmoL79lO3xdjBp_0w/viewform",
+     "https://www.eventbrite.com/e/andplay-presents-habit-family-by-sarah-hennies-garden-tickets-2004246279575?aff=erelpanelorg",
+     "https://www.eventbrite.com/e/split-my-soul-tickets-1984193231368",
+     "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+     "https://www.eventbrite.com/e/winter-solstice-ecstatic-dance-with-dance-beyond-tickets-2003745037346"
+    ],
+    "ical": [
+     "https://judson.org/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical",
+     "https://judson.org/calendar/west-village-chorale-holiday-concert-12-12-26?format=ical",
+     "https://judson.org/calendar/peoples-voice-cafe-12-12-26?format=ical",
+     "https://judson.org/calendar/sunday-service-12-13-26?format=ical",
+     "https://judson.org/calendar/love-feast-12-13-26?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 35775,
+   "dec_dates_in_text": 75,
+   "seconds": 0.2,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://events.humanitix.com/mozart-s-requiem-sing-with-the-west-village-chorale",
+    "https://www.eventbrite.com/e/andplay-presents-habit-family-by-sarah-hennies-garden-tickets-2004246279575?aff=erelpanelorg",
+    "https://www.eventbrite.com/e/split-my-soul-tickets-1984193231368",
+    "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
+    "https://www.eventbrite.com/e/winter-solstice-ecstatic-dance-with-dance-beyond-tickets-2003745037346",
+    "https://www.eventbrite.com/o/pioneers-go-east-collective-32986072425"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'12'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "div[class=eventlist-cats]": [
+          {
+           "a[href=?category=Spirit]": [
+            "'Spirit'"
+           ]
+          }
+         ]
+        },
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+            "'The Circle (Online Meditation & Prayer)'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-12]": [
+              "'Saturday, December 12, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-12]": [
+                "'9:00\u202fAM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-12]": [
+                "'10:00\u202fAM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=The%20Circle]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'Our Online Meditation & Prayer practice '",
+            "br",
+            "br",
+            "'These quiet, contemplative sessions last'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "div[class=eventlist-cats]": [
+        {
+         "a[href=?category=Spirit]": [
+          "'Spirit'"
+         ]
+        }
+       ]
+      },
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+          "'The Circle (Online Meditation & Prayer)'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-12]": [
+            "'Saturday, December 12, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-12]": [
+              "'9:00\u202fAM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-12]": [
+              "'10:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=The%20Circle]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/the-circle-online-meditation-prayer-12-12-26?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'Our Online Meditation & Prayer practice '",
+          "br",
+          "br",
+          "'These quiet, contemplative sessions last'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/the-circle-online-meditation-prayer-12-12-26]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 57,
+   "why": "linked from venue site ('Attend Events')"
+  }
+ ],
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "squarespace_events",
+  "squarespace",
+  "nextjs",
+  "jsonld_event",
+  "humanitix",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 57
+}

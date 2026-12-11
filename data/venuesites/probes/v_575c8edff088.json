@@ -1,0 +1,863 @@
+{
+ "venue_id": "v_575c8edff088",
+ "venue_name": "Japan Society",
+ "probed_at": "2026-12-11T06:54:08+00:00",
+ "pages": [
+  {
+   "url": "https://japansociety.org/events-and-exhibitions/",
+   "final_url": "https://japansociety.org/events-and-exhibitions/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 80607,
+   "blocked": null,
+   "title": "Events & Exhibitions \u2014 Japan Society",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "japansociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 93,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://japansociety.org/events/japan-society-2026-annual-dinner/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1426,
+   "dec_dates_in_text": 0,
+   "seconds": 0.6,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5P8GRX3"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://japansociety.org/wp-json/",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2Fevents-and-exhibitions%2F",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2Fevents-and-exhibitions%2F&#038;format=xml",
+    "https://japansociety.org/wp-json/wp/v2/pages/782"
+   ],
+   "skeleton": [
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791 id=menu-item-67911]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44035]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585 id=menu-item-58565]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44051]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784 id=menu-item-57846]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5775 id=menu-item-57757]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722 id=menu-item-57221]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5775]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://japansociety.org",
+   "final_url": "https://japansociety.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 276880,
+   "blocked": null,
+   "title": "Home \u2014 Japan Society",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "challenges.cloudflare.com",
+    "japansociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 125,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://boxoffice.japansociety.org/events/019f90c6-014b-18c0-cd8a-eea7e73655ae?_gl=1%2a1uq6b16%2a_gcl_aw%2aR0NMLjE3ODk3NTYwNTcuQ2p3S0NBand3clBWQmhBMUVpd0F2X1lPLWUwNjVqMkh2TnpqYzFQa3N6aUQzYVQyNE5pUWtQeVpkNUdLVTlycGlKZHI5QWNRaWNmdFZob0NWaUlRQXZEX0J3RQ..%2a_gcl_au%2aMTM1MzM2NDMxLjE3ODc1OTAyODYuLS4tLjE3OTAzNTg5NzQuMTE5MDU5NTM2OS4xNzkwNzkzNzYwLjE3OTA3OTQwNjk.%2a_ga%2aODUxMDAwNTMzLjE3ODc1OTAyODY.%2a_ga_Z2Q5VRZM3W%2aczE3OTA3OTM2NTMkbzY5JGcxJHQxNzkwNzk2ODMyJGo1NiRsMCRoNTEyNzA4NzU5",
+     "https://japansociety.org/events/japan-society-2026-annual-dinner/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 13581,
+   "dec_dates_in_text": 6,
+   "seconds": 2.08,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5P8GRX3"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://japansociety.org/wp-json/",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2F",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2F&#038;format=xml",
+    "https://japansociety.org/wp-json/wp/v2/pages/52"
+   ],
+   "skeleton": [
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791 id=menu-item-67911]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44035]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585 id=menu-item-58565]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44051]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784 id=menu-item-57846]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5775 id=menu-item-57757]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722 id=menu-item-57221]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5775]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://japansociety.org/events/japan-society-2026-annual-dinner/",
+   "final_url": "https://japansociety.org/events/japan-society-2026-annual-dinner/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 126496,
+   "blocked": null,
+   "title": "Japan Society 2026 Annual Dinner \u2014 Japan Society",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Japan Society 2026 Annual Dinner",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": {
+     "@type": "ImageObject",
+     "url": "https://japansociety.org/wp-content/uploads/2025/02/226225_4",
+     "width": 2100,
+     "height": 1400
+    },
+    "description": "We are pleased to welcome you back to our Annual Dinner in 2",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "333 East 47th Street",
+      "addressLocality": "New York",
+      "postalCode": "10017",
+      "addressRegion": "NY",
+      "addressCountry": {
+       "@type": "str",
+       "name": "str"
+      }
+     }
+    },
+    "startDate": "1970-01-01T00:00:00+0000",
+    "endDate": null,
+    "previousStartDate": null,
+    "offers": {
+     "@type": "Offer",
+     "price": null,
+     "availability": null,
+     "priceCurrency": null,
+     "validFrom": null
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": null,
+     "url": null
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Japan Society 2026 Annual Dinner",
+     "startDate": "1970-01-01T00:00:00+0000",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "previousStartDate",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "japansociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 98,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://japansociety.org/events/japan-society-2026-annual-dinner/",
+     "https://japansociety.org/events/japan-society-2026-annual-dinner/#primary"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3968,
+   "dec_dates_in_text": 0,
+   "seconds": 1.64,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5P8GRX3"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://japansociety.org/wp-json/",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2Fevents%2Fjapan-society-2026-annual-dinner%2F",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2Fevents%2Fjapan-society-2026-annual-dinner%2F&#038;format=xml",
+    "https://japansociety.org/wp-json/wp/v2/events/71087"
+   ],
+   "skeleton": [
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791 id=menu-item-67911]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44035]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585 id=menu-item-58565]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44051]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784 id=menu-item-57846]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i id=menu-item-57757]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722 id=menu-item-57221]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "1970-01-01T00:00:00+0000"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Annual Dinner')"
+  },
+  {
+   "url": "https://japansociety.org/events",
+   "final_url": "https://japansociety.org/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 80607,
+   "blocked": null,
+   "title": "Events & Exhibitions \u2014 Japan Society",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "japansociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 93,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://japansociety.org/events/japan-society-2026-annual-dinner/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1426,
+   "dec_dates_in_text": 0,
+   "seconds": 2.12,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5P8GRX3"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://japansociety.org/wp-json/",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2Fevents-and-exhibitions%2F",
+    "https://japansociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjapansociety.org%2Fevents-and-exhibitions%2F&#038;format=xml",
+    "https://japansociety.org/wp-json/wp/v2/pages/782"
+   ],
+   "skeleton": [
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791 id=menu-item-67911]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44035]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585 id=menu-item-58565]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440 id=menu-item-44051]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784 id=menu-item-57846]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5775 id=menu-item-57757]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722 id=menu-item-57221]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-6791]": [
+        {
+         "a[href=https://japansociety.org/join-support/become-a-member/]": [
+          "'Become a Member'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/make-a-donation/]": [
+          "'Make a Donation'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-585]": [
+        {
+         "a[href=https://japansociety.org/about/careers/volunteer-opportunities/]": [
+          "'Volunteer'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-440]": [
+        {
+         "a[href=https://japansociety.org/join-support/corporate-membership/]": [
+          "'Corporate Membership'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5784]": [
+        {
+         "a[href=/join-support/corporate-membership/#sponsorships]": [
+          "'Sponsor Opportunities'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5775]": [
+        {
+         "a[href=/events/japan-society-2026-annual-dinner/]": [
+          "'Annual Dinner'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5722]": [
+        {
+         "a[href=https://shop.japansociety.org/]": [
+          "'Shop'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Events Calendar')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "wordpress",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}
