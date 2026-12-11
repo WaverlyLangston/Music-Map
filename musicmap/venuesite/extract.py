@@ -56,6 +56,7 @@ MIN_RX = re.compile(r"(?:\$\s?\d+(?:\.\d\d)?\s+(?:drink(?:\s*(?:and|&|or|/)\s*)+
                     r"(?:drink|food|food\s*(?:/|&|and|or)\s*(?:drink|beverage)|bar|table)\s*minimum\s*(?:of\s*)?"
                     r"(?:\$\s?\d+(?:\.\d\d)?|one|two|1|2)?(?:\s*(?:drinks?|items?))?(?:\s+per\s+(?:person|set|guest))?|"
                     r"(?<![\w$])(?:\$\s?\d+(?:\.\d\d)?)\s*minimum(?:\s+per\s+(?:person|set|guest))?|"
+                    r"\$\s?\d+(?:\.\d\d)?\s*(?:pp|per\s+person)\s+minimum(?:\s+(?:order|spend|purchase))?|"
                     r"minimum\s+(?:order|spend|purchase)\s+of\s+\$\s?\d+(?:\.\d\d)?(?:\s+spend)?(?:\s+per\s+(?:person|guest))?|"
                     r"\$\s?\d+(?:\.\d\d)?\s+(?:drink(?:\s*(?:and|&|or|/)\s*)+food|food(?:\s*(?:and|&|or|/)\s*)+drink)\s+minimum)", re.I)
 WORDNUM = {"one": 1, "two": 2, "three": 3, "1": 1, "2": 2, "3": 3}

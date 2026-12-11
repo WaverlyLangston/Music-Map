@@ -342,6 +342,16 @@ def ical_items(body_raw: str, src: str, fetched_at: str | None = None) -> list[d
             items.append({**base, "start": iso,
                           "end": ((occ + dur).strftime("%Y-%m-%dT%H:%M:%S") + ("Z" if z else "")) if dur else None,
                           "source_event_id": f"{uid}#{iso}", "extras": {"recurring": rr[:80]}})
+    # UTC times -> New York local, so a 7 pm show (00:00Z next day) isn't read as a date-only midnight (round 2)
+    from zoneinfo import ZoneInfo
+    for it in items:
+        for k in ("start", "end"):
+            v = it.get(k)
+            if isinstance(v, str) and v.endswith("Z") and "T" in v:
+                it[k] = datetime.fromisoformat(v[:-1] + "+00:00").astimezone(ZoneInfo("America/New_York")) \
+                    .strftime("%Y-%m-%dT%H:%M:%S")
+        if it.get("start") and "T" in it["start"]:
+            it["date"] = it["start"][:10]
     return items
 
 
@@ -355,7 +365,11 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
         if cfg.get("url_is_ticket"):      # the feed's URL field is the ticket page, not the event page
             for it in got:
                 if it.get("event_url"):
-                    it["ticket_url"], it["event_url"] = it["event_url"], None
+                    tk = it["event_url"]
+                    slug = tk.rstrip("/").rsplit("/", 1)[-1]
+                    it["ticket_url"] = tk
+                    it["event_url"] = cfg["event_url_from_ticket"].format(slug=slug) if cfg.get(
+                        "event_url_from_ticket") else None
         if cfg.get("price_from_description"):
             from .plat.squarespace_events import html_lines, price_line
             for it in got:
