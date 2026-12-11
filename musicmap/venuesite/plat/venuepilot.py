@@ -16,7 +16,7 @@ import re
 from ..settings import WINDOW_END, WINDOW_START
 from ._util import post_json
 
-VERSION = 3
+VERSION = 4
 SERVER = "https://www.venuepilot.co/graphql"
 QUERY = """query ($accountIds:[Int!]!,$startDate:String!,$endDate:String,$search:String,$searchScope:String,$limit:Int,$page:Int){
  paginatedEvents(arguments:{accountIds:$accountIds,startDate:$startDate,endDate:$endDate,search:$search,searchScope:$searchScope,limit:$limit,page:$page}){
@@ -47,7 +47,7 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
         status = e.get("status") or ""
         out.append({
             "title": (e.get("name") or "").strip(), "start": f"{d}T{shown}:00" if d and shown else None, "date": d,
-            "doors": f"{d}T{dr}:00" if d and dr and disp == "start" else None,
+            "doors": f"{d}T{dr}:00" if d and dr and disp == "start" and dr != st else None,   # v4: equal = not shown
             "time_text": shown or None, "end": None, "source_event_id": e.get("id"),
             "event_url": cfg["event_url"].format(id=e["id"]) if cfg.get("event_url") else None,
             "ticket_url": e.get("ticketsUrl") or None, "ticket_platform": "venuepilot" if e.get("ticketsUrl") else None,

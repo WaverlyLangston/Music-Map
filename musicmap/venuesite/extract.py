@@ -42,7 +42,7 @@ AGE_RX = re.compile(r"(?<![$\d.])\b(all ages|\d{1,2}\s?\+|(?:16|18|21) (?:and|&)
 # event_type evidence comes only from the site's own words (title, series label, description), first match wins.
 EVENT_TYPES = [
     ("jam_session", re.compile(r"\bjam\s*sessions?\b|\bopen\s+jams?\b|\bjam\s+night\b|\bjams?\s+(?:hosted|led)\b|"
-                               r"\bw/\s*jam\b|^\s*jam\b", re.I)),
+                               r"\bw/\s*jam\b|^\s*jam\b|\bmusic\s+jam\b|\bjam\s*$", re.I)),
     ("album_release", re.compile(r"\b(?:album|record|ep|lp|cd|single|vinyl)\s+release\b|\brelease\s+(?:show|party|"
                                  r"concert|celebration)\b", re.I)),
     ("happy_hour", re.compile(r"\bhappy\s*hour\b", re.I)),
@@ -344,15 +344,31 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
                 it = {**it, "performers": tp, "billing_rule": False}
         elif title_performers and not any((p or {}).get("role") == "headliner" for p in it["performers"]
                                           if isinstance(p, dict)):
-            # a lineup that names no headliner (e.g. a FEATURING line without the leader): the act named by the
-            # title (checker-verified pattern) is the headliner, the lineup its band (round 2)
-            tp = [h for h in title_split(it.get("event_name") or it.get("title"), title_performers)
-                  if h["role"] == "headliner"]
-            if tp:
-                names = {h["name"].lower() for h in tp}
-                rest = [{**p, "role": "band"} for p in it["performers"] if isinstance(p, dict)
-                        and p.get("name", "").lower() not in names]
-                it = {**it, "performers": tp + rest, "billing_rule": False}
+            # a lineup that names no headliner: the title's bill (checker-verified pattern) gives the roles.
+            # Sidemen lineups (players with instruments, e.g. a FEATURING line without the leader) become the band;
+            # act lineups (a platform's artist list) keep their entries and links, taking the title's role by name,
+            # and acts the title names that the list lacks are added (round 2, batch 1 checker)
+            tp = title_split(it.get("event_name") or it.get("title"), title_performers)
+            heads = [h for h in tp if h["role"] == "headliner"]
+            if heads:
+                lp = [p for p in it["performers"] if isinstance(p, dict)]
+                sidemen = sum(1 for p in lp if p.get("instrument")) >= max(1, len(lp) // 2)
+                if sidemen:
+                    names = {h["name"].lower() for h in heads}
+                    rest = [{**p, "role": "band"} for p in lp if p.get("name", "").lower() not in names]
+                    out = heads + rest
+                else:
+                    out, used = [], set()
+                    for t in tp:
+                        m = next((p for p in lp if id(p) not in used and (name_in(t["name"], p.get("name"))
+                                                                          or name_in(p.get("name"), t["name"]))), None)
+                        if m is not None:
+                            used.add(id(m))
+                            out.append({**m, "role": t["role"]})
+                        else:
+                            out.append(t)
+                    out += [{**p, "role": "support"} for p in lp if id(p) not in used]
+                it = {**it, "performers": out, "billing_rule": False}
         perfs = norm_performers(it)
         title_raw = clean_text(it.get("title_raw") or it.get("title"))
         ev_name = clean_text(it.get("event_name")) or clean_event_name(title_raw)

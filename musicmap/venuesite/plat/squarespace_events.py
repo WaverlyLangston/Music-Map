@@ -30,14 +30,15 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 5
+VERSION = 6
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
                 "axs.com": "axs", "opendate": "opendate", "showclix": "showclix", "ticketleap": "ticketleap",
                 "universe.com": "universe", "prekindle": "prekindle", "tickettailor": "tickettailor",
                 "humanitix": "humanitix", "simpletix": "simpletix", "brownpapertickets": "brownpapertickets",
-                "venuepilot": "venuepilot", "squadup": "squadup", "freshtix": "freshtix"}
+                "venuepilot": "venuepilot", "squadup": "squadup", "freshtix": "freshtix",
+                "partiful.com/e/": "partiful", "pools.events/event/": "pools", "posh.vip/e/": "posh"}
 NOT_TICKET_RX = re.compile(r"livestream|stream|sponsor|donat|gift|member|merch|subscri", re.I)
 INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|sax(?:ophones?)?|saxes|alto|tenor|"
          r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
@@ -205,7 +206,10 @@ def price_line(lines: list[str]) -> str | None:
     for ln in lines:
         if PRICE_LINE_RX.search(ln) and not PRICE_SKIP_RX.search(ln):
             ln = re.sub(r"\*{2,}", " ", ln).strip(" *")
-            return ln[:160]
+            if len(ln) > 90:      # v6: a sentence of description -> only the clause that states the price
+                parts = [c for c in re.split(r"(?<=[.!?;])\s+|\s+[-–|/]{1,2}\s+", ln) if PRICE_LINE_RX.search(c)]
+                ln = (parts[0] if parts else ln)[:90].strip()
+            return ln
     return None
 
 
@@ -399,6 +403,25 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         lt = sorted({t for lab, u, _ in links for t in _link_times(lab, u)})
         if len(lt) >= 2 and all(int(x[:2]) >= 12 for x in lt):
             sets, sets_raw = lt, " / ".join(lab or u for lab, u, _ in links)
+    # v6 (round 2): doors and the music start the event text states ('DOORS 8PM // MUSIC 9PM', '7:30PM Doors',
+    # '8PM start'), used when the page lists one time and no sets; config times_from_text: true
+    doors_t = None
+    txt = " ".join(ex_lines + body_lines)
+    dm = re.search(r"\bdoors?\s*(?:open\s*)?(?:at\s*|@\s*|:\s*)?(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)|"
+                   r"(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*doors\b", txt, re.I)
+    if not cfg.get("times_from_text"):
+        dm = None
+    if dm and not sets:
+        doors_t = times_in(dm.group(1) or dm.group(2))[:1]
+        doors_t = doors_t[0] if doors_t else None
+    mm = re.search(r"\b(?:music|show|showtime|bands?|start)s?\s*(?:at\s*|@\s*|:\s*)?(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)|"
+                   r"(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*(?:start|show|music)\b", txt, re.I)
+    if mm and not sets and cfg.get("times_from_text"):
+        mt = times_in(mm.group(1) or mm.group(2))[:1]
+        if mt and mt[0] != start:
+            start = mt[0]
+    if doors_t and doors_t == start:
+        doors_t = None
     slots = sets or [start]
     eid = urlsplit(ev.get("url") or "").path.rstrip("/").rsplit("/", 1)[-1] or None
     items = []
@@ -411,6 +434,7 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             items.append({
                 "title": ev.get("title"), "date": night.isoformat(),
                 "start": f"{cal.isoformat()}T{t}:00" if t else None,
+                "doors": f"{cal.isoformat()}T{doors_t}:00" if doors_t and single else None,
                 "end": (f"{d1.isoformat()}T{end}:00" if end and single and int(end[:2]) >= 6 else None),
                 "time_text": sets_raw or (" – ".join(ev.get("times") or []) or None),
                 "date_raw": " – ".join(ev.get("dates") or []) or ev.get("date_text"),

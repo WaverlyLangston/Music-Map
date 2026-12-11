@@ -1,7 +1,7 @@
 # Wonderville: round 2 phase 2 batch 1 (group A)
 venue_id: v_f4c45726e245
 name: Wonderville
-config_version: 3
+config_version: 4
 status: building
 min_interval: 2
 sources:
@@ -9,12 +9,16 @@ sources:
   tier: 2
   url_role: venue_calendar
   list_urls:
-  - https://www.wonderville.nyc/events?category=Live+Music
+  - https://www.wonderville.nyc/events
   price_from:
   - excerpt
   - body
-note: 'Arcade bar; the events collection mixes karaoke, movie nights and games: the venue''s own ''Live Music'' category is read. (round 2 phase 2 batch 1) Title pattern (contract v1.2, checker-verified):
-  Wonderville live-music titles: ''A w/ B & C'', ''A / B / C''; named nights not split.'
+  times_from_text: true
+  include_title: \b(?:punk|band|w/|music|showcase|concert|riot|rave|electronic|experimental|jam)\b|\s/\s
+  include_category: live music|concert|music
+note: 'Arcade bar; the events collection mixes karaoke, movie nights and games: the full list is read with a music filter (its ''Live Music'' category, or music words / a ''A / B'' bill in the title) (the
+  ''Live Music'' category missed music nights). (round 2 phase 2 batch 1) Title pattern (contract v1.2, checker-verified): Wonderville live-music titles: ''A w/ B & C'', ''A / B / C''; named nights not
+  split.'
 title_performers:
   sep: \s*(?:&|,|/)\s*
   patterns:

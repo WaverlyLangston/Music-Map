@@ -213,8 +213,13 @@ def run_one(vid: str, offline: bool = False) -> dict:
             items, err = [], f"{type(e).__name__}: {e}"
             traceback.print_exc()
         # optional per-source title filters (venues whose calendar also lists non-music nights, e.g. Sour Mouse)
-        if s.get("include_title"):
-            items = [it for it in items if re.search(s["include_title"], it.get("title") or "", re.I)]
+        if s.get("include_title") or s.get("include_category"):
+            # keep a night whose title matches include_title, or whose own site category matches include_category
+            def _keep(it):
+                cats = " ; ".join((it.get("extras") or {}).get("categories") or [])
+                return bool((s.get("include_title") and re.search(s["include_title"], it.get("title") or "", re.I))
+                            or (s.get("include_category") and re.search(s["include_category"], cats, re.I)))
+            items = [it for it in items if _keep(it)]
         if s.get("exclude_title_all"):
             items = [it for it in items if not re.search(s["exclude_title_all"], it.get("title") or "", re.I)]
         act_links(items)

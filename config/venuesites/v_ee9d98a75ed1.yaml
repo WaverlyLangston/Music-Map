@@ -1,7 +1,7 @@
 # Freddy's Bar: round 2 phase 2 batch 1 (group A)
 venue_id: v_ee9d98a75ed1
 name: Freddy's Bar
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -13,8 +13,7 @@ sources:
   price_from:
   - excerpt
   - body
-  exclude_title_all: \b(?:promo|paint|private party|comedy|movie|burlesque|laughs|pole
-    before dark|karaoke|film screening|cinema|writers studio|reading series|game night|happiness
-    exchange|parties in front|party in the frontroom|paintings|new material night)\b
-note: 'Squarespace events collection. (round 2 phase 2 batch 1) Mixed programming:
-  only music nights kept (include/exclude title filter, venue-specific).'
+  exclude_title_all: \b(?:promo|paint|private party|comedy|movie|burlesque|laughs|pole before dark|karaoke|film screening|cinema|writers studio|reading series|game night|happiness exchange|parties in front|party
+    in the frontroom|paintings|new material night)\b
+  times_from_text: true
+note: 'Squarespace events collection. (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude title filter, venue-specific).'
