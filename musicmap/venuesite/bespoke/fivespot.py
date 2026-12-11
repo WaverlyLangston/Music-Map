@@ -237,7 +237,7 @@ def posters(html: str, page_url: str, today: date) -> list[dict]:
         if "poster" not in src.lower() or src in seen:
             continue
         seen.add(src)
-        name = re.sub(r"[+_%20]+", " ", src.rsplit("/", 1)[-1])
+        name = re.sub(r"(?:\+|_|%20)+", " ", src.split("?")[0].rsplit("/", 1)[-1])
         m = POSTER_RANGE.search(name)
         if not m:
             continue
@@ -262,14 +262,33 @@ def cover_from_text(txt: str) -> dict:
     return out
 
 
+def _footer(img: bytes) -> list[bytes]:
+    """The cover is printed in the poster's footer (light text on black): crop the bottom quarter, invert to dark on
+    light, enlarge — tesseract reads that far better than the whole photo poster. Falls back to the raw image."""
+    try:
+        import io
+        from PIL import Image, ImageOps
+        im = Image.open(io.BytesIO(img)).convert("L")
+        w, h = im.size
+        crop = im.crop((0, int(h * 0.75), w, h))
+        crop = ImageOps.invert(crop)
+        crop = crop.resize((crop.width * 2, crop.height * 2))
+        crop = crop.point(lambda v: 255 if v > 150 else 0)
+        buf = io.BytesIO()
+        crop.save(buf, "PNG")
+        return [buf.getvalue(), img]
+    except Exception:  # noqa: BLE001
+        return [img]
+
+
 def ocr(img: bytes) -> str | None:
     import shutil
     import subprocess
     if not img or not shutil.which("tesseract"):
         return None
     out = []
-    for psm in ("6", "4", "11"):      # block, column and sparse layouts; the cover footer reads best as a block
-        r = subprocess.run(["tesseract", "stdin", "stdout", "--psm", psm], input=img, capture_output=True, timeout=120)
+    for data, psm in [(d, p) for d in _footer(img) for p in ("6", "4", "11")]:
+        r = subprocess.run(["tesseract", "stdin", "stdout", "--psm", psm], input=data, capture_output=True, timeout=120)
         if r.returncode == 0:
             t = r.stdout.decode("utf-8", "replace")
             out.append(t)
@@ -317,7 +336,8 @@ def collect(ctx, cfg: dict) -> list[dict]:
             txt = ocr(ctx.get_bytes(ps["url"] + "?format=1500w"))
             c = cover_from_text(txt) if txt else {"by_day": {}, "raw": []}
             ctx.stats.setdefault("notes", []).append(
-                f"poster {ps['first']}..{ps['last']}: ocr={'none' if txt is None else len(txt)} cover={c['raw']}")
+                f"poster {ps['first']}..{ps['last']}: ocr={'none' if txt is None else len(txt)} cover={c['raw']} "
+                f"text={' / '.join(ln for ln in (txt or '').splitlines() if re.search(r'[$§]|COVER|CHARGE|GUEST', ln, re.I))[:240]}")
             if c["by_day"]:
                 cover.append({**ps, **c})
         ctx.stats.setdefault("notes", []).append(f"posters read by OCR: {len(cover)}")

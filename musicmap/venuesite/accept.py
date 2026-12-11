@@ -57,15 +57,23 @@ def agree(cid: str) -> dict:
     a, b = a[a.run_id == last], b[b.run_id == last]
     today = date.today().isoformat()
     a, b = a[a.date >= today], b[b.date >= today]
-    k = ["venue_id", "date", "start_local"]
-    ia = a.astype({c: str for c in k}).drop_duplicates(k).set_index(k)
-    ib = b.astype({c: str for c in k}).drop_duplicates(k).set_index(k)
+    # the second source may list an event once where the emitted source has one row per set: compare per event
+    # (event id from its URL, night) on the first set's start, then titles
+    def ev_key(df):
+        df = df.copy()
+        df["eid"] = df.event_url.fillna("").str.extract(r"/events/(\d+)", expand=False).fillna(df.event_url)
+        g = df.sort_values("start_local").groupby(["venue_id", "eid", "date"], as_index=True)
+        return g.agg(start=("start_local", "first"), title=("title", "first"), sets=("start_local", "nunique"))
+    ia, ib = ev_key(a), ev_key(b)
     both = ia.index.intersection(ib.index)
+    sd = ia.loc[both, "start"].fillna("") != ib.loc[both, "start"].fillna("")
     norm = lambda x: x.fillna("").str.lower().str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip()  # noqa: E731
     td = norm(ia.loc[both, "title"]) != norm(ib.loc[both, "title"])
-    return {"run": last, "emitted": len(ia), "second": len(ib), "both": len(both),
+    return {"run": last, "emitted_events": len(ia), "second_events": len(ib), "both": len(both),
             "only_emitted": [str(x) for x in ia.index.difference(ib.index)[:15]],
             "only_second": [str(x) for x in ib.index.difference(ia.index)[:15]],
+            "start_differs": int(sd.sum()), "start_examples": [(str(x), ia.loc[x, "start"], ib.loc[x, "start"])
+                                                              for x in list(sd[sd].index)[:5]],
             "title_differs": int(td.sum()),
             "title_examples": [(str(x), ia.loc[x, "title"], ib.loc[x, "title"]) for x in list(td[td].index)[:5]]}
 

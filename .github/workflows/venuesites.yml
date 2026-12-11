@@ -57,7 +57,7 @@ jobs:
       - run: pip install -r requirements-collect.txt pyyaml
       - name: Tesseract OCR (Five Spot weekly posters; jobs that name it or 'ocr' / 'all')
         if: contains(matrix.job, 'v_08435fd0cd15') || contains(matrix.job, 'ocr') || contains(matrix.job, 'all')
-        run: sudo apt-get install -y -qq tesseract-ocr >/dev/null && tesseract --version | head -1
+        run: sudo apt-get install -y -qq tesseract-ocr >/dev/null && pip install -q pillow && tesseract --version | head -1
       - name: Playwright (only when a job asks for rendering)
         if: contains(matrix.job, 'render')
         run: pip install playwright && python -m playwright install --with-deps chromium

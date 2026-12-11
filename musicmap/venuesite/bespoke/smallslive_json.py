@@ -10,7 +10,7 @@ compares the two (slots and titles), which is the ongoing accuracy check of both
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from bs4 import BeautifulSoup
 
@@ -47,9 +47,12 @@ def parse_template(html: str, src: str, fetched_at: str | None = None) -> list[d
                 title = _txt(ev.select_one(".day_event_title"))
                 href = BASE + ev["href"] if ev["href"].startswith("/") else ev["href"]
                 eid = re.search(r"/events/(\d+)", href)
+                # the day header is the night: a set after midnight ('12:30 AM') is on the next calendar day
+                sd = d + timedelta(days=1) if ts and int(ts[0][:2]) < 6 else d
+                ed = d + timedelta(days=1) if len(ts) > 1 and int(ts[1][:2]) < 6 else d
                 items.append({"room": room, "date": d.isoformat(), "title": title, "time_text": tt,
-                              "start": f"{d.isoformat()}T{ts[0]}:00" if ts else None,
-                              "end": f"{d.isoformat()}T{ts[1]}:00" if len(ts) > 1 and int(ts[1][:2]) >= 6 else None,
+                              "start": f"{sd.isoformat()}T{ts[0]}:00" if ts else None,
+                              "end": f"{ed.isoformat()}T{ts[1]}:00" if len(ts) > 1 else None,
                               "event_url": href, "source_event_id": eid.group(1) if eid else href,
                               "source_url": src, "fetched_at": fetched_at, "robots_disallowed": True,
                               "extras": {"check_only": True, "second_source": "smallslive_json"}})
