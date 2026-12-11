@@ -18,11 +18,12 @@ same permissions, limits and tools as round 1, except where this prompt changes 
   as the site publishes.
 - **robots.txt:** may be ignored from now on. Every request it would disallow gets `robots_disallowed = true`
   (requests log and observation provenance). `docs/venuesites/blocked-sites.md` keeps the count of affected events.
-  Still never sign in, create accounts, solve CAPTCHAs, or get around bot walls or rate limits (403/429 stay
+  Keep honoring each site's crawl-delay. Still never sign in, create accounts, solve CAPTCHAs, or get around bot walls or rate limits (403/429 stay
   blocked).
-- **Smalls price:** when Smalls' own page shows no price, show no price. The only exception is a price from the page
-  Smalls links to for buying that event's tickets (the TicketWeb event page). Implement this as a per-venue config
-  flag, `site_price_authoritative`, read by display rule VS2, and add a rules-register row.
+- **SmallsLIVE price (Smalls, Mezzrow, Jazzcultural):** when the venue's own page shows no price, show no price. The
+  only exception is a price from the page it links to for buying that event's tickets (the TicketWeb event page).
+  Implement this as a per-venue config flag, `site_price_authoritative`, read by display rule VS2; set it for all
+  three rooms, and add a rules-register row.
 - **Second sources for custom-collected venues:** where a venue with a bespoke (tier 4) collector also publishes its
   events in another format or on another site (a platform page, a ticket seller, iCal), collect that too, eventually.
   Agreement between the two is the ongoing accuracy check for both collectors. Record each known second source in
@@ -118,15 +119,37 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
    - blocked status.
 
    Update the registry with the discovery results (`status` is still "unchecked" in it).
-2. **Prioritize small, hip, DIY venues.** Score group A venues on:
-   - December music events;
-   - the coverage gap;
-   - a small, independent or DIY profile: bars, clubs, galleries and DIY spaces rather than arenas, theaters or
-     institutions; no major ticketing parent; ticketing through Dice, VenuePilot, Viewcy, Eventbrite, Squarespace,
-     or none.
+2. **Prioritize small, hip, DIY venues.** Waverly's examples of the target kind:
 
-   Document the scoring in `docs/venuesites/README.md`. Send Waverly the top 20 with one-line reasons, then start
-   on them.
+   | Venue | venue_key | Rank now | Note |
+   |---|---|---|---|
+   | Baby's All Right | v_ec7b560dec02 | 34 | |
+   | Gold Sounds | v_00327e4c21c6 | 175 | |
+   | Rubulad | v_56fb5ac2ecf6 | 243 | |
+   | Littlefield | v_9ae2056a7143 | 76 | |
+   | Nublu | v_b878cae5a990 (Nublu Classic), n:nublu151 (Nublu 151) | 195 / 148 | two rooms |
+   | The Stone | v_fe70cabdecdf | 54 | |
+   | Public Records | v_b2857b248dec | 84 | rooms incl. Sound Room |
+   | Basement | v_164b03eb6189 | 272 | |
+   | TV Eye | v_37476141178c | 35 | blocked (403): skip unless that changes |
+   | Trans-Pecos | v_eb5504575e94 | 87 | |
+   | Wonderville | v_f4c45726e245 | 374 | |
+   | IBEAM | v_363d6773faec | 61 | |
+
+   - Most of these rank low only because aggregators under-list them; the coverage gap is the point. So
+     discovery in Actions also counts the **December events each venue's own site shows**, and scoring uses that
+     count in place of the aggregator volume wherever it is larger.
+   - Score a DIY/hip profile from signals and check it reproduces the list above. Signals:
+     - venue type: bar, club, gallery or DIY space rather than arena, theater or institution;
+     - small size; no major ticketing parent;
+     - ticketing through Dice, VenuePilot, Viewcy, Eventbrite, Squarespace, or none;
+     - listings on Oh My Rockness / DoNYC rather than Ticketmaster.
+
+     Calibrate it so these venues rank high, but don't hand-boost them.
+   - Discover the example venues first. Any that are group A join the first batch; record the group (A/B/C) of the
+     others.
+   - Document the scoring in `docs/venuesites/README.md`. Send Waverly the top 20 with one-line reasons, then start
+     on them.
 3. **Build in batches of about 10.** Each venue gets a config on an existing collector; fix the shared collector
    where a venue shows a new variant. Then two Actions runs, then one checker agent per batch. Venues that need
    new code beyond a small collector option move to group B or C with a note in the registry.
