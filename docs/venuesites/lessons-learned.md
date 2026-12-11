@@ -54,3 +54,16 @@
   poster's date range (from its file name); the page's own words win; Waverly's pattern is a cross-check only.
 - **Event types** are easy to over-match: 'Pearl Jam' is not a jam session and a description's 'holiday' is not a
   holiday show; types come from titles / series labels, and only jam sessions and releases from descriptions.
+- **Act links on residencies:** a link counts as "the venue's own" only if it appears on most *different* shows (by
+  title), not most rows — a 42-night Chris Botti residency had its artist links dropped as venue boilerplate. Artist
+  websites are kept when labelled as a website or when the host carries the act's name (`chrisbotti.com`).
+- **Roles follow the title's structure,** not mere presence in the title: names after "with" / "special guests" are
+  guests, or band when the lead is a named group ("Aaron Diehl Trio with Peter Washington and Kenny Washington").
+  Lineup and title spell names differently ("Elé Salif Howell" / "Elé Howell", "Will" / "William", "Richard" /
+  "Richie"): `extract.name_in` matches on the exact last name plus a first name sharing its first three letters.
+- **Minimums are not prices:** "$20 FOOD & DRINK MINIMUM" and dates inside URLs ("SourMouse-Dec-4-2026") were parsed
+  as prices; `norm_price` now strips URLs and minimum phrases first.
+- **Checker fetching:** the checker may only open URLs that came from its own searches or fetches; one unanswered
+  permission prompt blocks the rest of that site. Some venue checks (SmallsLIVE event pages, TicketWeb) stayed
+  unverifiable in round 2.
+- **"CLOSED FOR THE HOLIDAY"** rows are non-events (dropped in `extract.build`).
