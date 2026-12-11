@@ -1,0 +1,1230 @@
+{
+ "venue_id": "v_363d6773faec",
+ "venue_name": "IBeam Brooklyn",
+ "probed_at": "2026-12-11T06:54:09+00:00",
+ "pages": [
+  {
+   "url": "https://ibeambrooklyn.com/home/2026/9/25/we-the-gleaners-album-release-concert-hompulon",
+   "final_url": "https://ibeambrooklyn.com/home/2026/9/25/we-the-gleaners-album-release-concert-hompulon",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 86818,
+   "blocked": null,
+   "title": "We the Gleaners: Album Release Concert + Hompulon \u2014 IBeam Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "We the Gleaners: Album Release Concert + Hompulon \u2014 IBeam Br",
+    "startDate": "2026-09-25T20:00:00-0400",
+    "endDate": "2026-09-25T22:30:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/58d1e7a3414fb56e75885a"
+    ],
+    "location": {
+     "name": "Ibeam Brooklyn",
+     "address": "168 7th Street\nBrooklyn, NY, 11215\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "We the Gleaners: Album Release Concert + Hompulon \u2014 IBeam Brooklyn",
+     "startDate": "2026-09-25T20:00:00-0400",
+     "doorTime": null,
+     "venue": "Ibeam Brooklyn",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://ibeambrooklyn.com/home/2026/9/25/we-the-gleaners-album-release-concert-hompulon?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1244,
+   "dec_dates_in_text": 0,
+   "seconds": 0.23,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'We the Gleaners: Album Release Concert +'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-09-25]": [
+            "'Friday, September 25, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-12hr]": [
+            {
+             "time[class=event-time-12hr-start datetime=2026-09-25]": [
+              "'8:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-09-25]": [
+              "'10:30\u202fPM'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=event-time-24hr]": [
+            {
+             "time[class=event-time-24hr-start datetime=2026-09-25]": [
+              "'20:00'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-09-25]": [
+              "'22:30'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'Ibeam Brooklyn'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'168 7th Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'Brooklyn, NY, 11215'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=We%20the%20G]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/home/2026/9/25/we-the-gleaners-album-release-concert-hompulon?format=]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-09-25T20:00:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://ibeambrooklyn.com",
+   "final_url": "https://ibeambrooklyn.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 290518,
+   "blocked": null,
+   "title": "IBeam Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 269,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://ibeambrooklyn.com/home/2026/12/10/triplex-rosenbloom-fonda-garcia-wide-open-works?format=ical",
+     "https://ibeambrooklyn.com/home/2026/12/12/unscripted-soundscapes?format=ical",
+     "https://ibeambrooklyn.com/home/2026/12/18/michel-gentile-flow?format=ical",
+     "https://ibeambrooklyn.com/home/2027/1/2/jake-hart-solo-piano-john-hart-amp-ben-monder-duo?format=ical",
+     "https://ibeambrooklyn.com/home/2027/2/12/justin-mullens-septet?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 24540,
+   "dec_dates_in_text": 10,
+   "seconds": 1.86,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-10]": [
+          "'Thursday, December 10, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-12hr]": [
+          {
+           "time[class=event-time-12hr-start datetime=2026-12-10]": [
+            "'8:00\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-10]": [
+            "'10:00\u202fPM'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=event-time-24hr]": [
+          {
+           "time[class=event-time-24hr-start datetime=2026-12-10]": [
+            "'20:00'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-10]": [
+            "'22:00'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Ibeam Brooklyn'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=TRIPLEX%20%2]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/home/2026/12/10/triplex-rosenbloom-fonda-garcia-wide-open-works?forma]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-12]": [
+          "'Saturday, December 12, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-12hr]": [
+          {
+           "time[class=event-time-12hr-start datetime=2026-12-12]": [
+            "'7:00\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-12]": [
+            "'10:00\u202fPM'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=event-time-24hr]": [
+          {
+           "time[class=event-time-24hr-start datetime=2026-12-12]": [
+            "'19:00'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-12]": [
+            "'22:00'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Ibeam Brooklyn'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=UNSCRIPTED%2]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/home/2026/12/12/unscripted-soundscapes?format=ical]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://ibeambrooklyn.com/",
+   "final_url": "https://ibeambrooklyn.com/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 290518,
+   "blocked": null,
+   "title": "IBeam Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 269,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://ibeambrooklyn.com/home/2026/12/10/triplex-rosenbloom-fonda-garcia-wide-open-works?format=ical",
+     "https://ibeambrooklyn.com/home/2026/12/12/unscripted-soundscapes?format=ical",
+     "https://ibeambrooklyn.com/home/2026/12/18/michel-gentile-flow?format=ical",
+     "https://ibeambrooklyn.com/home/2027/1/2/jake-hart-solo-piano-john-hart-amp-ben-monder-duo?format=ical",
+     "https://ibeambrooklyn.com/home/2027/2/12/justin-mullens-septet?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 24540,
+   "dec_dates_in_text": 10,
+   "seconds": 1.66,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-10]": [
+          "'Thursday, December 10, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-12hr]": [
+          {
+           "time[class=event-time-12hr-start datetime=2026-12-10]": [
+            "'8:00\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-10]": [
+            "'10:00\u202fPM'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=event-time-24hr]": [
+          {
+           "time[class=event-time-24hr-start datetime=2026-12-10]": [
+            "'20:00'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-10]": [
+            "'22:00'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Ibeam Brooklyn'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=TRIPLEX%20%2]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/home/2026/12/10/triplex-rosenbloom-fonda-garcia-wide-open-works?forma]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-12]": [
+          "'Saturday, December 12, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-12hr]": [
+          {
+           "time[class=event-time-12hr-start datetime=2026-12-12]": [
+            "'7:00\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-12]": [
+            "'10:00\u202fPM'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=event-time-24hr]": [
+          {
+           "time[class=event-time-24hr-start datetime=2026-12-12]": [
+            "'19:00'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-12hr-end datetime=2026-12-12]": [
+            "'22:00'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Ibeam Brooklyn'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=UNSCRIPTED%2]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/home/2026/12/12/unscripted-soundscapes?format=ical]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "linked from venue site ('Back to All Events')"
+  },
+  {
+   "url": "https://ibeambrooklyn.com/home/2026/9/25/we-the-gleaners-album-release-concert-hompulon?format=ical",
+   "final_url": "https://ibeambrooklyn.com/home/2026/9/25/we-the-gleaners-album-release-concert-hompulon?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 412,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.77,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  },
+  {
+   "url": "https://ibeambrooklyn.com/home/2026/11/22/am",
+   "final_url": "https://ibeambrooklyn.com/home/2026/11/22/am",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 85609,
+   "blocked": null,
+   "title": "Adam Shead Trio + Michael Eaton Trio \u2014 IBeam Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Adam Shead Trio + Michael Eaton Trio \u2014 IBeam Brooklyn",
+    "startDate": "2026-11-22T18:00:00-0500",
+    "endDate": "2026-11-22T21:00:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/58d1e7a3414fb56e75885a"
+    ],
+    "location": {
+     "name": "Ibeam Brooklyn",
+     "address": "168 7th Street\nBrooklyn, NY, 11215\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Adam Shead Trio + Michael Eaton Trio \u2014 IBeam Brooklyn",
+     "startDate": "2026-11-22T18:00:00-0500",
+     "doorTime": null,
+     "venue": "Ibeam Brooklyn",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://ibeambrooklyn.com/home/2026/11/22/am?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 768,
+   "dec_dates_in_text": 0,
+   "seconds": 2.0,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Adam Shead Trio + Michael Eaton Trio'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-11-22]": [
+            "'Sunday, November 22, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-12hr]": [
+            {
+             "time[class=event-time-12hr-start datetime=2026-11-22]": [
+              "'6:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-11-22]": [
+              "'9:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=event-time-24hr]": [
+            {
+             "time[class=event-time-24hr-start datetime=2026-11-22]": [
+              "'18:00'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-11-22]": [
+              "'21:00'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'Ibeam Brooklyn'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'168 7th Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'Brooklyn, NY, 11215'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Adam%20Shead]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/home/2026/11/22/am?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-22T18:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('View Event \u2192')"
+  },
+  {
+   "url": "https://ibeambrooklyn.com/home/2027/6/8/9-horses",
+   "final_url": "https://ibeambrooklyn.com/home/2027/6/8/9-horses",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 85099,
+   "blocked": null,
+   "title": "9 Horses \u2014 IBeam Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "9 Horses \u2014 IBeam Brooklyn",
+    "startDate": "2027-06-08T20:00:00-0400",
+    "endDate": "2027-06-08T21:30:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/58d1e7a3414fb56e75885a"
+    ],
+    "location": {
+     "name": "Ibeam Brooklyn",
+     "address": "168 7th Street\nBrooklyn, NY, 11215\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "9 Horses \u2014 IBeam Brooklyn",
+     "startDate": "2027-06-08T20:00:00-0400",
+     "doorTime": null,
+     "venue": "Ibeam Brooklyn",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://ibeambrooklyn.com/home/2027/6/8/9-horses?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 724,
+   "dec_dates_in_text": 0,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'9 Horses'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2027-06-08]": [
+            "'Tuesday, June 8, 2027'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-12hr]": [
+            {
+             "time[class=event-time-12hr-start datetime=2027-06-08]": [
+              "'8:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2027-06-08]": [
+              "'9:30\u202fPM'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=event-time-24hr]": [
+            {
+             "time[class=event-time-24hr-start datetime=2027-06-08]": [
+              "'20:00'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2027-06-08]": [
+              "'21:30'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'Ibeam Brooklyn'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'168 7th Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'Brooklyn, NY, 11215'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=9%20Horses&d]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/home/2027/6/8/9-horses?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-06-08T20:00:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('View Event \u2192')"
+  },
+  {
+   "url": "https://ibeambrooklyn.com/home/2026/11/5/two-trios",
+   "final_url": "https://ibeambrooklyn.com/home/2026/11/5/two-trios",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 86122,
+   "blocked": null,
+   "title": "Two Trios \u2014 IBeam Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Two Trios \u2014 IBeam Brooklyn",
+    "startDate": "2026-11-05T20:00:00-0500",
+    "endDate": "2026-11-05T21:00:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/58d1e7a3414fb56e75885a"
+    ],
+    "location": {
+     "name": "Ibeam Brooklyn",
+     "address": "168 7th Street\nBrooklyn, NY, 11215\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Two Trios \u2014 IBeam Brooklyn",
+     "startDate": "2026-11-05T20:00:00-0500",
+     "doorTime": null,
+     "venue": "Ibeam Brooklyn",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://ibeambrooklyn.com/home/2026/11/5/two-trios?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1111,
+   "dec_dates_in_text": 0,
+   "seconds": 1.98,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Two Trios'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-11-05]": [
+            "'Thursday, November 5, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-12hr]": [
+            {
+             "time[class=event-time-12hr-start datetime=2026-11-05]": [
+              "'8:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-11-05]": [
+              "'9:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=event-time-24hr]": [
+            {
+             "time[class=event-time-24hr-start datetime=2026-11-05]": [
+              "'20:00'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-12hr-end datetime=2026-11-05]": [
+              "'21:00'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'Ibeam Brooklyn'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'168 7th Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'Brooklyn, NY, 11215'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=168 7th Street Brooklyn, NY, 11215 United Sta]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Two%20Trios&]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/home/2026/11/5/two-trios?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-05T20:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('View Event \u2192')"
+  }
+ ],
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 5
+}
