@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 7
+VERSION = 8
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -56,7 +56,7 @@ NAME_RX = re.compile(rf"^(?:{NAME_TOKEN}|de|da|del|della|di|van|von|der|la|le|du
                      rf"[A-Z]\.|Jr\.?|Sr\.?|III|II|IV)){{0,4}}$")
 LINEUP_RX = re.compile(r"^(?P<name>.{2,48}?)\s*(?:\s[~–—-]\s*|[~–—]\s*|-\s+|\s+-(?=[a-z]))(?P<inst>[A-Za-z].{0,60})$")
 PAREN_RX = re.compile(r"^(?P<name>.{2,48}?)\s*\((?P<inst>[^)]{1,40})\)\s*(?:for\s+.+)?$")
-PRICE_LINE_RX = re.compile(r"\$\s?\d|\bno cover\b|\bcover\b|\bsuggested donation\b|\bfree\b|\bno music charge\b|"
+PRICE_LINE_RX = re.compile(r"\$\s?\d|\bno cover\b|\bcover(?!\s+(?:bands?|show|collective|songs?|night|set))\b(?!\s+[A-Z])|\bsuggested donation\b|\bfree\b|\bno music charge\b|"
                            r"\bno charge\b|\badmission\b", re.I)
 PRICE_SKIP_RX = re.compile(r"sponsor|member|gift card|posted in|donations?\s*(?:page|link)|merch|parking", re.I)
 WEEKDAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
@@ -203,13 +203,20 @@ def find_sets(texts: list[str], need_word: bool) -> tuple[list[str], str | None]
 
 
 def price_line(lines: list[str]) -> str | None:
-    for ln in lines:
+    """First price-like line; v8: following lines that are also prices (tiers listed one per line) are joined."""
+    for i, ln in enumerate(lines):
         if PRICE_LINE_RX.search(ln) and not PRICE_SKIP_RX.search(ln):
-            ln = re.sub(r"\*{2,}", " ", ln).strip(" *")
-            if len(ln) > 90:      # v6: a sentence of description -> only the clause that states the price
-                parts = [c for c in re.split(r"(?<=[.!?;])\s+|\s+[-–|/]{1,2}\s+", ln) if PRICE_LINE_RX.search(c)]
-                ln = (" / ".join(parts) if parts else ln)[:160].strip()   # v7: every price clause (tiers)
-            return ln
+            out = []
+            for l2 in lines[i:i + 5]:
+                if not (PRICE_LINE_RX.search(l2) and not PRICE_SKIP_RX.search(l2)) or \
+                        (out and not re.search(r"\$\s?\d", l2)):
+                    break
+                l2 = re.sub(r"\*{2,}", " ", l2).strip(" *")
+                if len(l2) > 90:      # v6: a sentence of description -> only the clauses that state a price
+                    parts = [c for c in re.split(r"(?<=[.!?;])\s+|\s+[-–|/]{1,2}\s+", l2) if PRICE_LINE_RX.search(c)]
+                    l2 = (" / ".join(parts) if parts else l2)[:160].strip()
+                out.append(l2)
+            return " / ".join(out)[:200]
     return None
 
 

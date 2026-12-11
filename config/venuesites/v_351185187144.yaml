@@ -1,7 +1,7 @@
 # Hart Bar: round 2 phase 2 batch 2 (group A)
 venue_id: v_351185187144
 name: Hart Bar
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -18,6 +18,6 @@ title_performers:
   patterns:
   - ^tealeaf presents:\s*(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$
   - ^(?P<headliner>[^,+/]+?)(?:\s+show)?\s+w/\s+(?P<support>.+)$
-  - ^(?!.*\(|.*\b(?:presents|night|party|bash|anniversary|revenge)\b)(?P<headliner>[^,+/]+?)\s*[,+]\s*(?P<support>.+)$
+  - ^(?!.*\b(?:presents|night|party|bash|anniversary|revenge)\b)(?P<headliner>[^,+/(]+?)(?:\s*\([^)]*\))?\s*[,+]\s*(?P<support>.+)$
   sep: \s*(?:,|\+|/|\s+x\s+)\s*
-  drop: \btbd\b|\(.*?\)
+  drop: \btbd\b|\([^)]*\)
