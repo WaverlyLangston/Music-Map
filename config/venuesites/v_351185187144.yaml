@@ -1,7 +1,7 @@
 # Hart Bar: round 2 phase 2 batch 2 (group A)
 venue_id: v_351185187144
 name: Hart Bar
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -11,4 +11,13 @@ sources:
   price_from_description: true
   urls:
   - https://calendar.google.com/calendar/ical/qhsrkjv5s7mb4vidjem575jvt4%40group.calendar.google.com/public/basic.ics
-note: Squarespace site whose /shows page embeds a public Google Calendar; read from that calendar's public iCal feed. (round 2 phase 2 batch 2)
+  exclude_title_all: \bkaraoke\b
+note: 'Squarespace site whose /shows page embeds a public Google Calendar; read from that calendar''s public iCal feed. (round 2 phase 2 batch 2) Title pattern (contract v1.2, checker-verified): Hart Bar
+  bills: ''A, B, C'', ''A + B + C'', ''X w/ A & B'', ''TEALEAF PRESENTS: A / B / TBD'' (TBD dropped); DJ and theme nights not split.'
+title_performers:
+  patterns:
+  - ^tealeaf presents:\s*(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$
+  - ^(?P<headliner>[^,+/]+?)(?:\s+show)?\s+w/\s+(?P<support>.+)$
+  - ^(?!.*\(|.*\b(?:presents|night|party|bash|anniversary|revenge)\b)(?P<headliner>[^,+/]+?)\s*[,+]\s*(?P<support>.+)$
+  sep: \s*(?:,|\+|/|\s+x\s+)\s*
+  drop: \btbd\b|\(.*?\)

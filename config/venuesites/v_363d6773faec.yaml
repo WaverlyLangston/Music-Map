@@ -1,7 +1,7 @@
 # IBeam Brooklyn: round 2 phase 2 batch 2 (group A)
 venue_id: v_363d6773faec
 name: IBeam Brooklyn
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -14,4 +14,10 @@ sources:
   - excerpt
   - body
   times_from_text: true
-note: Squarespace events collection at /home. (round 2 phase 2 batch 2)
+note: 'Squarespace events collection at /home. (round 2 phase 2 batch 2) Title pattern (contract v1.2, checker-verified): IBeam titles: co-leaders ''A / B / C'' (all leaders), ''Act + Act''; named projects
+  not split.'
+title_performers:
+  patterns:
+  - ^(?P<headliner>[^()+]+/[^()+]+)$
+  - ^(?P<headliner>[^+()]+?)\s*\+\s*(?P<support>.+)$
+  sep: \s*(?:/|,)\s*

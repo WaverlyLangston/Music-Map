@@ -2,7 +2,7 @@
 venue_id: v_f19f4b8179a5
 name: Union Hall
 config_version: 1
-status: building
+status: deferred
 min_interval: 2
 sources:
 - adapter: eventbrite_org
@@ -12,4 +12,5 @@ sources:
   organizer_url: https://www.eventbrite.com/o/union-hall-17899496497
   charge_from_page: true
   exclude_title_all: \b(?:comedy|stand-?up|comedian|improv|trivia|storytelling)\b
-note: Eventbrite organizer behind the venue's calendar widget (unionhallny.com/calendar); comedy nights excluded. (round 2 phase 2 batch 2)
+note: 'Eventbrite organizer behind the venue''s calendar widget (unionhallny.com/calendar); comedy nights excluded. (round 2 phase 2 batch 2) Deferred: the organizer lists mostly comedy under comedians''
+  names; a music filter needs the event descriptions.'
