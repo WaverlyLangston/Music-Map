@@ -348,7 +348,18 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
         p = ctx.get(url)
         if not p.ok or "BEGIN:VCALENDAR" not in (p.body or "")[:500]:
             continue
-        items += ical_items(p.body, p.url, p.fetched_at)
+        got = ical_items(p.body, p.url, p.fetched_at)
+        if cfg.get("price_from_description"):
+            from .plat.squarespace_events import html_lines, price_line
+            for it in got:
+                pl = price_line([ln for ln in [it.get("title") or ""] if re.search(r"no cover|\$\d", ln, re.I)]
+                                + html_lines(it.get("description") or ""))
+                if pl:
+                    it["price_text"] = re.sub(r"^.*?(?=no cover|\$)", "", pl, flags=re.I) if re.search(
+                        r"no cover|\$", pl, re.I) else pl
+                    if re.search(r"\bno cover\b", pl, re.I) and not re.search(r"\$\s?\d", pl):
+                        it["free"] = True
+        items += got
     return items
 
 
