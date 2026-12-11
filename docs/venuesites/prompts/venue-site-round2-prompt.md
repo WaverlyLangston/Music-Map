@@ -1,0 +1,160 @@
+# Prompt: venue sites, round 2: improve the 20 accepted venues, then expand via existing platform collectors
+
+Read `claude/music-map-playbook.md`, `claude/venue-site-record.md` and `claude/venue-site-collection-prompt.md`. Then,
+in `WaverlyLangston/Music-Map`, read `docs/venuesites/` (README, playbook, data-contract, platforms, lessons-learned,
+open-decisions, blocked-sites, prompts/decisions-log) and `docs/rules.md`. Carry on the venue-sites process with the
+same permissions, limits and tools as round 1, except where this prompt changes them.
+
+## Standing decisions (Waverly, 2026-12-10/11)
+- **Window:** December 2026 only.
+- **Acceptance:** keep the current standard. An agent that did not build the collector checks the live site:
+  - recall ≥98%;
+  - every checked field correct on the sampled events;
+  - stable across two runs.
+  Do **not** pool checks across venues. Drop the Wilson intervals from reports. Report counts checked out of the
+  total, and which page formats or variants the sample covered. Errors cluster by page template, so the useful
+  question is whether every format was checked.
+- **Accuracy first.** Tune each collector to its own site. Harvest as much event, venue and performer information
+  as the site publishes.
+- **robots.txt:** may be ignored from now on. Every request it would disallow gets `robots_disallowed = true`
+  (requests log and observation provenance). `docs/venuesites/blocked-sites.md` keeps the count of affected events.
+  Still never sign in, create accounts, solve CAPTCHAs, or get around bot walls or rate limits (403/429 stay
+  blocked).
+- **Smalls price:** when Smalls' own page shows no price, show no price. The only exception is a price from the page
+  Smalls links to for buying that event's tickets (the TicketWeb event page). Implement this as a per-venue config
+  flag, `site_price_authoritative`, read by display rule VS2, and add a rules-register row.
+- **Second sources for custom-collected venues:** where a venue with a bespoke (tier 4) collector also publishes its
+  events in another format or on another site (a platform page, a ticket seller, iCal), collect that too, eventually.
+  Agreement between the two is the ongoing accuracy check for both collectors. Record each known second source in
+  the registry now; build them as capacity allows.
+- **Expansion order:**
+  1. Improve the 20 accepted venues (Phase 1).
+  2. Then venues on platforms we already have collectors for (group A, Phase 2).
+  3. Later rounds alternate between group B (a known platform without a collector; build one when ≥2 venues share
+     it) and group C (custom sites), picking the most important venues and events in each.
+  Record this order in the decisions log.
+
+## Using less Claude usage (accuracy still comes first)
+- All fetching, discovery, platform fingerprinting, OCR and repeat runs happen in GitHub Actions, which costs no
+  Claude usage. Use pipeline output (counts, diffs, health flags) to decide what to look at.
+- The main session makes the fixes. Spawn agents only for **independent checks**: one checker agent per batch,
+  covering several venues. Use builder agents only if a batch is too large for the main session.
+- Compare runs with scripts (`accept.stability`, diffs of fields between runs), not by reading pages.
+- Use the built-in browser only to understand a site's structure, not to collect data.
+- Before a long stretch of work, update this prompt's progress section. If usage runs out, schedule a resume
+  (`send_later`) with the current state.
+
+## Phase 1: improve the 20 accepted venues
+Waverly's vetting notes are in the sheet https://claude.ai/artifact/3oXQsCC7keKP5nocNPPQYx (column `correction`; read
+it back with `vetting read`). Turn each note into a fix that works for every page format on that site, and where the
+cause is shared, fix it for the whole platform.
+
+1. **Data contract v1.2.** Add to `docs/venuesites/data-contract.md` and `extract.build`:
+   - `event_type`: jam session, album/record release, happy hour, residency, holiday show, other, or null.
+     Evidence comes only from the site's own words.
+   - `purchase_minimum`: text such as "one drink minimum", plus a parsed form where clear.
+   - Performer links per performer: website, Instagram, Spotify, Bandcamp, YouTube and other socials, using the
+     existing `website` / `socials` fields.
+   - Group performers: one link for the whole act ("MOMENTUM WEBSITE") creates a performer for the group, with
+     that URL.
+   - `title_raw` stays as published. `event_name` becomes the clean name. Performers listed inside a title may be
+     split out **only** with a per-venue pattern in config that the checker verifies (an exception to "never split
+     names from titles alone").
+2. **Venue fixes:**
+   - **Five Spot:**
+     - Read the weekly image's text with free OCR (tesseract in Actions) for the cover price, hours and dates.
+       Cross-check against Waverly's pattern: $20 Tue–Thu, $30 Fri–Sun; Monday jam "No Music Charge" = free.
+     - Capture per-artist web and Instagram links.
+     - Use full titles (e.g. "RECORD RELEASE "HOUSE OF TRANE"").
+     - The Monday jam: event name "EVERY MONDAY [JIHEE HEO] w/ Jam Session", type jam session, host Jihee Heo as
+       headliner with links.
+   - **The Pocket:**
+     - Capture the Instagram links beside the artists and the Spotify link lower on the page.
+     - Keep one event per set: 7 and 9 pm are already separate. Check that multi-day runs (Dec 19–20, 23–24)
+       produce every set.
+   - **Bar Bayeux:**
+     - Clean event names ("SAT 8 & 9:30 - …" → name, sets, performers).
+     - "w/" support performers; "album release show" as `event_type`; jam session house band as headliner.
+     - "one drink minimum, tips encouraged" → `purchase_minimum`.
+3. **Sweep all 20 venues for the same kinds of gaps.** Check each site for:
+   - performer links;
+   - prices held only in images;
+   - event types;
+   - purchase minimums;
+   - titles that combine times and names.
+
+   Fix what is found. Also record `robots_disallowed` sources, and add second sources for the custom-collected
+   venues (Blue Note, Vanguard, Django, Five Spot, Pocket, SmallsLIVE, JALC/Dizzy's) to the registry.
+4. **Unlocked by the robots.txt decision.** Re-run and check:
+   - Bar LunAtico, with its `/api/` calendar;
+   - SmallsLIVE's calendar JSON, as a second source that must agree with the sitemap walk;
+   - Groove and Sour Mouse, through the Wix events API (fetching the page to get its token is normal page loading).
+
+   Accept the ones that pass the standard.
+5. **Re-check every collector that changed:** two runs after the fix, then an independent checker.
+   - The checker also looks for any **events or fields the site publishes that we don't collect**, not only for
+     errors in the fields we do collect.
+   - Also check that the vetting rows Waverly marked are fixed.
+6. **Integrate.**
+   - Run `emit` → event dedupe → display → linking, then the performer pipeline (Actions), so new performers and
+     links are consolidated.
+   - Snapshot and compare against `after.json` from round 1.
+   - Add new vetting rows only for changed fields and new venues.
+
+**Check-in A (short message):** report:
+- what was fixed;
+- fields gained (performer links, prices, types);
+- any venue that newly passed or fell back;
+- the robots.txt-flagged event count;
+- anything that needs Waverly's decision.
+
+Wait for her go-ahead only if a decision is needed; otherwise continue.
+
+## Phase 2: expand to group A venues (platforms we already collect)
+1. **Find candidates for free.** Run discovery in Actions over the ranked list (`priority.csv`) beyond the top 40
+   (a few hundred venues). Tag each venue with:
+   - its platform;
+   - group A / B / C (A = a collector exists in `adapters.py` / `plat/`);
+   - blocked status.
+
+   Update the registry with the discovery results (`status` is still "unchecked" in it).
+2. **Prioritize small, hip, DIY venues.** Score group A venues on:
+   - December music events;
+   - the coverage gap;
+   - a small, independent or DIY profile: bars, clubs, galleries and DIY spaces rather than arenas, theaters or
+     institutions; no major ticketing parent; ticketing through Dice, VenuePilot, Viewcy, Eventbrite, Squarespace,
+     or none.
+
+   Document the scoring in `docs/venuesites/README.md`. Send Waverly the top 20 with one-line reasons, then start
+   on them.
+3. **Build in batches of about 10.** Each venue gets a config on an existing collector; fix the shared collector
+   where a venue shows a new variant. Then two Actions runs, then one checker agent per batch. Venues that need
+   new code beyond a small collector option move to group B or C with a note in the registry.
+4. **After each batch:**
+   - emit → dedupe → display → linking → performer pipeline;
+   - a short report: venues accepted, events added, fields filled, conflicts;
+   - a vetting sheet with about 10 rows per new venue, added to the existing sheet or as a new tab.
+
+**Check-in B (after the first batch):** report:
+- accepted and failed venues and why;
+- coverage gains;
+- the projected group A pool size;
+- whether to continue in batches without checking in (default: continue, checking in every two batches).
+
+## Keep the records current
+- `docs/venuesites/`: decisions-log, lessons-learned, platforms, blocked-sites, open-decisions,
+  integration-report.
+- `docs/rules.md` and `docs/sources.md`.
+- Project docs `claude/venue-site-record.md` (add a round 2 section) and `claude/music-map-playbook.md`. Note there
+  that `PRIVATE_DATA_TOKEN` is already set and working; it was wrongly listed as missing.
+- Update this prompt's progress section before the chat gets long.
+- End with a short report:
+  - improvements to the 20;
+  - newly accepted venues and their tiers;
+  - failures and why;
+  - coverage gains;
+  - vetting sheet links;
+  - what waits on Waverly.
+
+## Progress
+(none yet)
