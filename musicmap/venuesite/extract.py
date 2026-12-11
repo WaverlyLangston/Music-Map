@@ -352,7 +352,7 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
             heads = [h for h in tp if h["role"] == "headliner"]
             if heads:
                 lp = [p for p in it["performers"] if isinstance(p, dict)]
-                sidemen = sum(1 for p in lp if p.get("instrument")) >= max(1, len(lp) // 2)
+                sidemen = not any(p.get("act_list") for p in lp)   # a platform's artist list marks its entries
                 if sidemen:
                     names = {h["name"].lower() for h in heads}
                     rest = [{**p, "role": "band"} for p in lp if p.get("name", "").lower() not in names]

@@ -51,7 +51,7 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
             "time_text": shown or None, "end": None, "source_event_id": e.get("id"),
             "event_url": cfg["event_url"].format(id=e["id"]) if cfg.get("event_url") else None,
             "ticket_url": e.get("ticketsUrl") or None, "ticket_platform": "venuepilot" if e.get("ticketsUrl") else None,
-            "performers": ([{"name": a.get("name"), "links": {k: a.get(k) for k in LINK_KEYS if a.get(k)}}
+            "performers": ([{"name": a.get("name"), "act_list": True, "links": {k: a.get(k) for k in LINK_KEYS if a.get(k)}}
                             for a in e.get("announceArtists") or [] if a.get("name")]
                            + [{"name": n} for n in support_names(e.get("support"))
                               if n.lower() not in {(a.get("name") or "").lower() for a in e.get("announceArtists") or []}]),
