@@ -1,2 +1,14 @@
 == venuesite collect v_30b93abfc57d
-v_30b93abfc57d Sour Mouse {'observations': 0, 'in_window': 0, 'requests': 1, 'bytes': 1870, 'seconds': 0.7, 'health_flags': ['no_in_window_events', 'http_non200 1']}
+/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:77: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
+
+However, if you want to parse some data that happens to look like a URL, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  el = BeautifulSoup(el, "lxml")
+v_30b93abfc57d Sour Mouse {'observations': 30, 'in_window': 30, 'requests': 2, 'bytes': 772721, 'seconds': 3.7, 'health_flags': []}
