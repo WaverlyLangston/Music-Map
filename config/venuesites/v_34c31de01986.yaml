@@ -1,7 +1,7 @@
 # Lowlands Bar: round 2 phase 2 batch 1 (group A)
 venue_id: v_34c31de01986
 name: Lowlands Bar
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -14,5 +14,10 @@ sources:
   - excerpt
   - body
   exclude_title_all: \bkaraoke\b
-note: 'Squarespace events collection. (round 2 phase 2 batch 1) Mixed programming:
-  only music nights kept (include/exclude title filter, venue-specific).'
+note: 'Squarespace events collection. (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude title filter, venue-specific). Title pattern (contract v1.2, checker-verified):
+  Lowlands titles name the players: comma lists (all leaders) or one act of up to four words; named nights (Blue Monday) not split.'
+title_performers:
+  sep: \s*(?:,|\band\b|&)\s*
+  patterns:
+  - ^(?P<headliner>[^:]+,[^:]+)$
+  - ^(?!blue monday$)(?P<headliner>(?:\S+\s){0,3}\S+)$

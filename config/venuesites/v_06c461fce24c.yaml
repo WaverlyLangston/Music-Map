@@ -1,7 +1,7 @@
 # Market Hotel: round 2 phase 2 batch 1 (group A)
 venue_id: v_06c461fce24c
 name: Market Hotel
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -10,6 +10,10 @@ sources:
   url_role: venue_calendar
   page_url: https://www.markethotel.org/calendar
   exclude_title_all: \bscreening\b
-note: 'VenuePilot widget on the venue calendar page; account id read from the page.
-  (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude
-  title filter, venue-specific).'
+note: 'VenuePilot widget on the venue calendar page; account id read from the page. (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude title filter, venue-specific). Title
+  pattern (contract v1.2, checker-verified): Market Hotel bills: ''A w/ B, C'', ''A / B''; party and screening nights not split.'
+title_performers:
+  sep: \s*(?:,\s*(?:and\s+)?|/|\+|&)\s*
+  patterns:
+  - ^(?!.*\b(?:party|rave|presents|screening)\b)(?P<headliner>[^:/]+?)\s+w/\s+(?P<support>.+)$
+  - ^(?!.*\b(?:party|rave|presents|screening)\b)(?P<headliner>[^:/]+?)\s*/\s*(?P<support>.+)$

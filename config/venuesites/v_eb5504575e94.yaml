@@ -1,7 +1,7 @@
 # Trans-Pecos: round 2 phase 2 batch 1 (group A)
 venue_id: v_eb5504575e94
 name: Trans-Pecos
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -9,5 +9,10 @@ sources:
   tier: 2
   url_role: venue_calendar
   page_url: https://thetranspecos.com/
-note: VenuePilot widget on the venue home page; account id read from the page. (round
-  2 phase 2 batch 1)
+note: 'VenuePilot widget on the venue home page; account id read from the page. (round 2 phase 2 batch 1) Title pattern (contract v1.2, checker-verified): Trans-Pecos titles are the bill: ''A / B / C''
+  (first headliner), ''NIGHT: A, B, C'' (curated night: the names after the colon); release shows and parties not split.'
+title_performers:
+  sep: \s*(?:/|,|\+)\s*
+  patterns:
+  - ^(?!.*(?:release|present|party|:))(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$
+  - ^(?!.*(?:release|present|party))[^:]{2,25}:\s*(?P<headliner>[^/,]+?)\s*[/,+]\s*(?P<support>.+)$
