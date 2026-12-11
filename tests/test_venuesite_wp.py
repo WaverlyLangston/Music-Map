@@ -144,3 +144,16 @@ def test_tw_list_mercury():
     assert (x["price_min"], x["price_max"], x["price_advance"], x["age_restriction"]) == (15, 20, 15, "18+")
     assert _names(x) == ["Chriswithawhy", "Kristen Ingrid"] and x["ticket_url"].endswith("00006562F232EF70")
     assert x["source_event_id"] == "00006562F232EF70" and x["room"] == "Mercury Lounge"
+
+
+def test_pocket_embeds_to_headliner():
+    from musicmap.venuesite.bespoke.pocket import parse_event, _with_embeds
+    h = ('<main><div class="tpnyc-event-musician"><div class="tpnyc-event-musician__name">Emily King –</div>'
+         '<div class="tpnyc-event-musician__credit">Guitar/Vocals</div><div class="tpnyc-event-musician__icons">'
+         '<a href="https://www.instagram.com/emilykingmusic/?hl=en"></a></div></div>'
+         '<div class="wp-block-thepocketnyc-event-embeds"><iframe src="https://open.spotify.com/embed/artist/'
+         '6jlWj6y00bMQt8XoKuCjyZ?utm_source=oembed"></iframe></div></main>')
+    e = parse_event(h)
+    p = _with_embeds([{**m, "role": "headliner"} for m in e["musicians"]], e["embeds"])
+    assert p[0]["links"] == {"instagram": "https://www.instagram.com/emilykingmusic/?hl=en",
+                             "spotify": "https://open.spotify.com/artist/6jlWj6y00bMQt8XoKuCjyZ"}

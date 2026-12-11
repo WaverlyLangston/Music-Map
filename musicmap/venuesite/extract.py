@@ -55,7 +55,7 @@ MIN_RX = re.compile(r"(?:(?:\$\s?\d+(?:\.\d\d)?|one|two|three|1|2|3)\s*(?:-|\s)?
                     r"\s*drink)?|food\s*or\s*beverage)s?\s*(?:/\s*\w+\s*)?minimum(?:\s+per\s+(?:person|set|guest))?|"
                     r"(?:drink|food|food\s*(?:/|&|and|or)\s*(?:drink|beverage)|bar|table)\s*minimum\s*(?:of\s*)?"
                     r"(?:\$\s?\d+(?:\.\d\d)?|one|two|1|2)?(?:\s*(?:drinks?|items?))?(?:\s+per\s+(?:person|set|guest))?|"
-                    r"\b(?:\$\s?\d+(?:\.\d\d)?)\s*minimum(?:\s+per\s+(?:person|set|guest))?)", re.I)
+                    r"(?<![\w$])(?:\$\s?\d+(?:\.\d\d)?)\s*minimum(?:\s+per\s+(?:person|set|guest))?)", re.I)
 WORDNUM = {"one": 1, "two": 2, "three": 3, "1": 1, "2": 2, "3": 3}
 
 
@@ -323,7 +323,8 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
                                          explicit=it.get("event_type"), description=desc)
         pmin, pmin_p = (it.get("purchase_minimum"), it.get("purchase_minimum_parsed"))
         if not pmin:
-            pmin, pmin_p = purchase_minimum_of(it.get("minimum_text"), it.get("price_text"), desc)
+            ex_txt = " | ".join(str(v) for v in (it.get("extras") or {}).values() if isinstance(v, str))
+            pmin, pmin_p = purchase_minimum_of(it.get("minimum_text"), it.get("price_text"), ex_txt, desc)
         elif pmin_p is None:
             pmin_p = purchase_minimum_of(pmin)[1]
         status, status_raw = norm_status(it.get("status_text"), it.get("title") if re.search(

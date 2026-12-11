@@ -1,7 +1,7 @@
 # Bar LunAtico: /calendar is a JS calendar (API disallowed); /music has the event summary blocks (upcoming only)
 venue_id: v_f2e9032588bb
 name: Bar LunAtico
-config_version: 1
+config_version: 2
 status: built
 min_interval: 2
 sources:
@@ -9,8 +9,9 @@ sources:
     tier: 2
     url_role: venue_calendar
     summary_urls: [https://www.barlunatico.com/music]
+    month_api_collection: 56ef53ec8259b5336168ca8c   # calendar block's month API (robots_disallowed, round 2)
     detail: true
     sets_from: [body]
     lineup_from: [body]
     price_from: [body]
-note: "Summary blocks list only the next ~15 nights, so past December nights survive only from earlier runs. Event pages (older template) give date/time via Event JSON-LD; TWO SETS 9PM & 10:15PM gives two rows; lineup from 'Name ~ Instrument' lines; price is the suggested-donation line. Event URL paths carry the creation date, not the show date."
+note: "v2: every December item from /api/open/GetItemsByMonth (robots-disallowed; flagged), event pages as before. Summary blocks list only the next ~15 nights, so past December nights survive only from earlier runs. Event pages (older template) give date/time via Event JSON-LD; TWO SETS 9PM & 10:15PM gives two rows; lineup from 'Name ~ Instrument' lines; price is the suggested-donation line. Event URL paths carry the creation date, not the show date."

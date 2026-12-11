@@ -1,13 +1,17 @@
-# Groove: Wix site; /events = "Ticket Spot" Wix app (client.geteventviewer.com) and /music-calendar = "Events Calendar"
-# (Inffuse, plugin.eventscalendar.co) - both Wix TPA iframes that need the visitor's Wix instance token.
+# Groove: Wix site; /music-calendar is the Inffuse "Events Calendar" Wix app, which mirrors the club's Eventbrite
+# organizer (calendar id 37068192633 = Eventbrite organizer id; seen in the widget's own data calls, 2026-12-11).
+# Collected from that organizer through the existing eventbrite_org platform module (group A).
 venue_id: v_e4dbe1c630bb
 name: Groove
-config_version: 1
-status: failed
+config_version: 2
+status: built
 min_interval: 2
 sources:
-  - adapter: jsonld
-    tier: 1
+  - adapter: eventbrite_org
+    tier: 2
     url_role: third_party_listing
-    urls: [https://www.ticketweb.com/venue/groove-new-york-ny/743383]
-note: "failed: the venue calendar (Inffuse Events Calendar in a Wix TPA iframe) is unreadable without the per-visitor Wix instance token, and the Inffuse API host's robots.txt disallows everything but /js/*/*/data (which needs the project id behind that token). The linked TicketWeb venue page (ticketed shows only; 1 in December on 2026-12-07) is collected as a partial third-party listing."
+    organizer_id: "37068192633"
+    organizer_url: https://www.eventbrite.com/o/37068192633
+    venue_match: "groove"
+    charge_from_page: true
+note: "v2 (round 2): the venue calendar widget (Inffuse, embedded on clubgroovenyc.com/music-calendar) reads Eventbrite organizer 37068192633; collected from that organizer's public list. Two sets of one act on a night are two Eventbrite events. The same owner runs Cafe Wha? (organizer 35169766023)."

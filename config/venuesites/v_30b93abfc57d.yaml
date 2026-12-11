@@ -1,8 +1,17 @@
-# Sour Mouse: Wix site; /events = "Events Calendar" (Inffuse) Wix TPA iframe
+# Sour Mouse: Wix site; /events is the Inffuse "Events Calendar" Wix app, fed by a public Google Calendar
+# (4f9ai9hf6b57datt4i9hma5e3s@group.calendar.google.com; seen in the widget's data calls, 2026-12-11) and an
+# Eventbrite organizer (31282224397, empty in December). Read from the Google Calendar's public iCal feed.
 venue_id: v_30b93abfc57d
 name: Sour Mouse
-config_version: 1
-status: failed
+config_version: 2
+status: built
 min_interval: 2
-sources: []
-note: "failed: the only calendar is the Inffuse Events Calendar in a Wix TPA iframe (needs the per-visitor Wix instance token; inffuse.eventscalendar.co robots.txt disallows its API). The Dice venue page (dice.fm/venue/sour-mouse-bblqg) lists no events (profile_has_events=false, 2026-12-07)."
+sources:
+  - adapter: ical
+    tier: 2
+    url_role: venue_calendar
+    urls: ["https://calendar.google.com/calendar/ical/4f9ai9hf6b57datt4i9hma5e3s%40group.calendar.google.com/public/basic.ics"]
+    # the calendar also lists speed dating, foosball, comedy, meetups: keep the music nights only (the venue's own
+    # labels 'LIVE MUSIC:' / 'Live:' and jazz / jam / band words)
+    include_title: '\b(?:live(?:\s+music)?\s*:|live music|jazz|jam|band|blues|concert|open mic|dj)\b'
+note: "v2 (round 2): Google Calendar iCal (recurring nights expanded from RRULE). Titles carry the lineup ('LIVE MUSIC: A, B, C'); performers not split (no checker-verified pattern yet). Price is in the description ('$10 advance; $15 day of show', 'No Cover')."

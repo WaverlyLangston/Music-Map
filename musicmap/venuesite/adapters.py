@@ -16,7 +16,7 @@ import importlib
 import json
 import re
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta
 from urllib.parse import urljoin, urlencode, urlsplit, parse_qsl, urlunsplit
 
 from bs4 import BeautifulSoup
@@ -276,38 +276,79 @@ def squarespace(ctx: Ctx, cfg: dict) -> list[dict]:
     return detail_pass(ctx, cfg, items)
 
 
+def ical_items(body_raw: str, src: str, fetched_at: str | None = None) -> list[dict]:
+    """VEVENTs -> items. Recurring events (RRULE, e.g. Google Calendar weekly shows) are expanded over the window;
+    EXDATE instances are dropped and RECURRENCE-ID overrides replace their instance."""
+    from dateutil.rrule import rrulestr
+    from .settings import WINDOW_END, WINDOW_START
+    body = re.sub(r"\r?\n[ \t]", "", body_raw)
+    un = lambda s: (s or "").replace("\\n", "\n").replace("\\,", ",").replace("\\;", ";")  # noqa: E731
+
+    def parse_dt(kk, v):
+        if not v:
+            return None
+        if len(v) == 8:
+            return f"{v[:4]}-{v[4:6]}-{v[6:]}"
+        return f"{v[:4]}-{v[4:6]}-{v[6:8]}T{v[9:11]}:{v[11:13]}:00" + ("Z" if v.endswith("Z") else "")
+
+    evs = []
+    for blk in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", body, re.S):
+        f, multi = {}, {}
+        for line in blk.strip().splitlines():
+            k, _, v = line.partition(":")
+            name = k.split(";")[0].upper()
+            f.setdefault(name, (k, v))
+            multi.setdefault(name, []).append((k, v))
+        evs.append((f, multi))
+    overrides = {}
+    for f, _ in evs:
+        if "RECURRENCE-ID" in f:
+            overrides[(f.get("UID", (None, None))[1], parse_dt(*f["RECURRENCE-ID"]))] = True
+    items = []
+    for f, multi in evs:
+        val = lambda k: f.get(k, (None, None))[1]  # noqa: E731
+        start, end = parse_dt(*f.get("DTSTART", (None, None))), parse_dt(*f.get("DTEND", (None, None)))
+        base = {"title": un(val("SUMMARY")), "event_url": val("URL"), "description": un(val("DESCRIPTION")),
+                "status_text": val("STATUS"), "room": un(val("LOCATION")) or None, "source_url": src,
+                "fetched_at": fetched_at}
+        uid = val("UID")
+        rr = val("RRULE")
+        if not rr or not start:
+            items.append({**base, "start": start, "end": end,
+                          "source_event_id": uid + ("#" + parse_dt(*f["RECURRENCE-ID"]) if "RECURRENCE-ID" in f
+                                                    else "")})
+            continue
+        z = start.endswith("Z")
+        d0 = datetime.fromisoformat(start.replace("Z", "+00:00")) if "T" in start else \
+            datetime.fromisoformat(start + "T00:00:00")
+        dur = (datetime.fromisoformat(end.replace("Z", "+00:00")) - d0) if end and "T" in end and "T" in start else None
+        ex = {parse_dt(k, v2) for k, v in multi.get("EXDATE", []) for v2 in v.split(",")}
+        try:
+            rule = rrulestr(rr, dtstart=d0)
+        except (ValueError, TypeError):
+            continue
+        lo = datetime.combine(WINDOW_START - timedelta(days=1), datetime.min.time())
+        hi = datetime.combine(WINDOW_END + timedelta(days=2), datetime.min.time())
+        if d0.tzinfo:
+            from datetime import timezone as _tz
+            lo, hi = lo.replace(tzinfo=_tz.utc), hi.replace(tzinfo=_tz.utc)
+        for occ in rule.between(lo, hi, inc=True):
+            iso = occ.strftime("%Y-%m-%dT%H:%M:%S") + ("Z" if z else "")
+            if iso in ex or (uid, iso) in overrides:
+                continue
+            items.append({**base, "start": iso,
+                          "end": ((occ + dur).strftime("%Y-%m-%dT%H:%M:%S") + ("Z" if z else "")) if dur else None,
+                          "source_event_id": f"{uid}#{iso}", "extras": {"recurring": rr[:80]}})
+    return items
+
+
 def ical(ctx: Ctx, cfg: dict) -> list[dict]:
     items = []
     for url in expand_urls(cfg):
         p = ctx.get(url)
         if not p.ok or "BEGIN:VCALENDAR" not in (p.body or "")[:500]:
             continue
-        body = re.sub(r"\r?\n[ \t]", "", p.body)
-        for blk in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", body, re.S):
-            f = {}
-            for line in blk.strip().splitlines():
-                k, _, v = line.partition(":")
-                f.setdefault(k.split(";")[0].upper(), (k, v))
-            def val(k):
-                return f.get(k, (None, None))[1]
-            def dt(k):
-                kk, v = f.get(k, (None, None))
-                if not v:
-                    return None
-                if "TZID=" in (kk or "") or v.endswith("Z") or len(v) == 8:
-                    tz = re.search(r"TZID=([^;:]+)", kk or "")
-                    if len(v) == 8:
-                        return f"{v[:4]}-{v[4:6]}-{v[6:]}"
-                    iso = f"{v[:4]}-{v[4:6]}-{v[6:8]}T{v[9:11]}:{v[11:13]}:00" + ("Z" if v.endswith("Z") else "")
-                    if tz and tz.group(1) not in ("America/New_York",):
-                        return iso   # other zones: rare; parse_start treats naive as local
-                    return iso
-                return v
-            un = lambda s: (s or "").replace("\\n", "\n").replace("\\,", ",").replace("\\;", ";")
-            items.append({"title": un(val("SUMMARY")), "start": dt("DTSTART"), "end": dt("DTEND"),
-                          "event_url": val("URL"), "source_event_id": val("UID"),
-                          "description": un(val("DESCRIPTION")), "status_text": val("STATUS"),
-                          "room": un(val("LOCATION")) or None, "source_url": p.url, "fetched_at": p.fetched_at})
+        items += ical_items(p.body, p.url, p.fetched_at)
     return items
 
 

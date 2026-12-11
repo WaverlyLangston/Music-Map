@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+from collections import Counter
 import time
 import traceback
 from datetime import datetime, timezone
@@ -91,6 +93,33 @@ def health(vid: str, obs: list[dict], stats: dict, fingerprint: list[str]) -> li
     return flags
 
 
+SOCIAL_RX = re.compile(r"https?://(?:www\.|open\.|m\.)?(instagram\.com|facebook\.com|spotify\.com|bandcamp\.com|"
+                       r"youtube\.com|youtu\.be|soundcloud\.com|tiktok\.com|music\.apple\.com|twitter\.com|x\.com|"
+                       r"linktr\.ee)[^\s\"'<>]*", re.I)
+IMG_RX = re.compile(r"<img[^>]+(?:src|data-src)=[\"']([^\"']+)", re.I)
+
+
+def link_census(ctx) -> dict:
+    """What the fetched pages publish that a collector might not read: performer/social/streaming links (links that
+    appear on most pages are the venue's own footer and are dropped) and images that look like flyers/posters."""
+    pages = [ctx.f.cached(u) for u in list(ctx.pages)[:400]]
+    pages = [p for p in pages if p is not None and p.body and "<" in p.body[:2000]]
+    if not pages:
+        return {}
+    per_page = [set(m.group(0).split("?")[0].rstrip("/") for m in SOCIAL_RX.finditer(p.body)) for p in pages]
+    cnt = Counter(u for s in per_page for u in s)
+    common = {u for u, c in cnt.items() if len(pages) >= 3 and c >= 0.5 * len(pages)}
+    kinds = Counter(SOCIAL_RX.match(u).group(1).lower() for u in cnt if u not in common)
+    imgs = Counter()
+    for p in pages:
+        for src in IMG_RX.findall(p.body):
+            if re.search(r"poster|flyer|schedule|lineup|calendar|price|menu", src, re.I):
+                imgs[src.split("?")[0]] += 1
+    return {"pages": len(pages), "pages_with_act_links": sum(1 for s in per_page if s - common),
+            "act_link_kinds": dict(kinds.most_common(8)), "flyer_like_images": len(imgs),
+            "flyer_examples": [u[-80:] for u in list(imgs)[:3]]}
+
+
 def run_one(vid: str, offline: bool = False) -> dict:
     cfg = load(vid)
     ctx = AD.Ctx(vid, offline=offline, min_interval=float(cfg.get("min_interval", 2.0)))
@@ -107,6 +136,11 @@ def run_one(vid: str, offline: bool = False) -> dict:
         except Exception as e:  # noqa: BLE001
             items, err = [], f"{type(e).__name__}: {e}"
             traceback.print_exc()
+        # optional per-source title filters (venues whose calendar also lists non-music nights, e.g. Sour Mouse)
+        if s.get("include_title"):
+            items = [it for it in items if re.search(s["include_title"], it.get("title") or "", re.I)]
+        if s.get("exclude_title_all"):
+            items = [it for it in items if not re.search(s["exclude_title_all"], it.get("title") or "", re.I)]
         dis = set(ctx.disallowed)
         for it in items:
             it.setdefault("url_role", s.get("url_role", "venue_calendar"))
@@ -131,6 +165,7 @@ def run_one(vid: str, offline: bool = False) -> dict:
         if c and c.body:
             fp += PF.platforms_in_html(c.body)
     fp = sorted(set(fp))
+    census = link_census(ctx)
     _write_obs(vid, all_obs, set())
     _write_private(vid, all_priv)
     st = {**ctx.stats, "seconds": round(time.time() - t0, 1)}
@@ -141,7 +176,7 @@ def run_one(vid: str, offline: bool = False) -> dict:
              "description_len", "age_restriction")} if len(inw) else {}
     n_dis = sum(1 for o in all_obs if o["in_window"] and o.get("extras") and '"robots_disallowed": true' in o["extras"])
     rec = {"run_id": RUN_ID, "venue_id": vid, "offline": offline, "finished_at": datetime.now(timezone.utc).isoformat(),
-           "robots_disallowed_requests": ctx.stats.get("robots_disallowed", 0),
+           "robots_disallowed_requests": ctx.stats.get("robots_disallowed", 0), "link_census": census,
            "robots_disallowed_obs_in_window": n_dis, "robots_disallowed_urls": ctx.disallowed[:50],
            "observations": len(df), "in_window": int(len(inw)), "per_source": per_source, "fill": fill,
            "fingerprint": fp, **{k: st[k] for k in ("requests", "bytes", "seconds", "cache_hits", "robots_blocked",

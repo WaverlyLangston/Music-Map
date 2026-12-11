@@ -64,6 +64,7 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
             continue
         O = latest_run(pd.read_parquet(fn))
         O = O[O.in_window == True]  # noqa: E712
+        O = O[~O.extras.fillna("").str.contains('"check_only": true')]     # second sources are checks, not emitted
         if not include_all:
             O = O[O.venue_id.isin(accepted_venues())]       # VS0: only rooms that passed acceptance
         kept = 0

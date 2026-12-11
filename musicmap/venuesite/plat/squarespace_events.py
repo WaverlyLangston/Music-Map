@@ -27,7 +27,7 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, NavigableString
 
-from ..extract import times_in
+from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
 VERSION = 3
@@ -449,6 +449,28 @@ def collect(ctx, cfg: dict) -> list[dict]:
             if d and not (WINDOW_START - timedelta(days=1) <= d <= WINDOW_END + timedelta(days=1)):
                 continue
             evs.append({**s, "dates": [], "times": [], "need_detail": True, "fetched_at": p.fetched_at})
+    # round 2: the calendar block's month API (`/api/open/GetItemsByMonth`, disallowed by Squarespace's default
+    # robots.txt; fetched with the robots_disallowed flag since 2026-12-10). One request per month gives every item of
+    # the collection with its URL and start; event pages then give the body as for summary items.
+    cid = cfg.get("month_api_collection")
+    if cid:
+        from ..adapters import months_in_window
+        base_url = cfg.get("month_api_base") or "/".join((cfg.get("summary_urls") or cfg.get("list_urls"))[0]
+                                                         .split("/")[:3])
+        for y, mo in months_in_window():
+            j, p = ctx.get_json(f"{base_url}/api/open/GetItemsByMonth", params={"month": f"{mo:02d}-{y}",
+                                                                              "collectionId": cid})
+            for it in j if isinstance(j, list) else []:
+                st = (it.get("structuredContent") or {}).get("startDate") or it.get("startDate")
+                if not st or not it.get("fullUrl"):
+                    continue
+                d, hhmm = parse_start(st)
+                evs.append({"url": urljoin(base_url + "/", it["fullUrl"]), "title": it.get("title"),
+                            "dates": [d.isoformat()], "times": [], "need_detail": True, "fetched_at": p.fetched_at,
+                            "robots_disallowed": bool(p.robots_disallowed), "api_start": hhmm, "from_api": True})
+    if cid:
+        api_urls = {e["url"] for e in evs if e.get("from_api")}
+        evs = [e for e in evs if not (e.get("need_detail") and not e.get("dates") and e.get("url") in api_urls)]
     # one base event per (url, first date); a list page may repeat items
     seen, base = set(), []
     for e in evs:
@@ -482,5 +504,9 @@ def collect(ctx, cfg: dict) -> list[dict]:
             e["dates"] = [sd.isoformat()]
         if not _in_window(e["dates"]):
             continue
-        items += expand(e, cfg, e.get("fetched_at"))
+        got = expand(e, cfg, e.get("fetched_at"))
+        if e.get("robots_disallowed"):
+            for g in got:
+                g["robots_disallowed"] = True
+        items += got
     return items

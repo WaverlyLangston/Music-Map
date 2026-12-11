@@ -12,4 +12,8 @@ sources:
     tier: 4
     url_role: venue_calendar
     stride: 25
-note: calendar JSON is under /search/ (robots-disallowed); walks the events sitemap (newest show date first) and event pages. No price on the site.
+  - adapter: bespoke          # second source (round 2): calendar JSON, check only (not emitted); must agree with the walk
+    bespoke: smallslive_json
+    tier: 4
+    url_role: venue_calendar
+note: calendar JSON is under /search/ (robots-disallowed; read since round 2 as a check-only second source, flagged robots_disallowed); emitted source walks the events sitemap (newest show date first) and event pages. No price on the site.

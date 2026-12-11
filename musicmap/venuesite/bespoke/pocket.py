@@ -107,6 +107,21 @@ def parse_event(html: str) -> dict:
             links.setdefault(k, h)
         musicians.append({"name": re.sub(r"\s*[–—-]\s*$", "", n), "instrument":
                           _txt(m.select_one(".tpnyc-event-musician__credit")) or None, "links": links or None})
+    # v3: the act's Spotify / YouTube / Bandcamp / SoundCloud embeds lower on the page (event-embeds block)
+    embeds = {}
+    for f in soup.select(".wp-block-thepocketnyc-event-embeds iframe[src], .wp-block-thepocketnyc-event-embeds a[href]"):
+        u = f.get("src") or f.get("href") or ""
+        m = re.search(r"open\.spotify\.com/embed/(artist|album|track|playlist)/(\w+)", u)
+        if m:
+            embeds.setdefault("spotify", f"https://open.spotify.com/{m.group(1)}/{m.group(2)}")
+            continue
+        m = re.search(r"youtube(?:-nocookie)?\.com/embed/([\w-]{6,})", u)
+        if m:
+            embeds.setdefault("youtube", f"https://www.youtube.com/watch?v={m.group(1)}")
+            continue
+        for k in ("bandcamp", "soundcloud"):
+            if k in u:
+                embeds.setdefault(k, u)
     doors = {}
     for t1, t2 in re.findall(r"doors for (\d{1,2}(?::\d\d)?\s*(?:[ap]m)?) (?:are|is) at (\d{1,2}(?::\d\d)?\s*(?:[ap]m)?)",
                              soup.get_text(" "), re.I):
@@ -115,7 +130,17 @@ def parse_event(html: str) -> dict:
         if a and b:
             doors[a[0]] = b[0]
     return {"ld": dict(ld), "rows": rows, "title": title, "description": desc, "status": status,
-            "musicians": musicians, "doors": doors}
+            "musicians": musicians, "doors": doors, "embeds": embeds}
+
+
+def _with_embeds(perfs: list[dict], embeds: dict) -> list[dict]:
+    """The page's Spotify/YouTube embed belongs to the act: attached to the single headliner (or a lone performer);
+    otherwise it stays in extras.act_links only."""
+    heads = [p for p in perfs if p["role"] == "headliner"] or (perfs if len(perfs) == 1 else [])
+    if embeds and len(heads) == 1:
+        heads[0]["links"] = {**(heads[0].get("links") or {}), **{k: v for k, v in embeds.items()
+                                                                 if k not in (heads[0].get("links") or {})}}
+    return perfs
 
 
 def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str | None) -> list[dict]:
@@ -137,10 +162,12 @@ def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str
             "currency": "USD" if prices else None, "price_text": (row or {}).get("text") if row and prices else None,
             "status_text": "sold out" if sold else (st if "cancel" in st.lower() or "postpon" in st.lower() else None),
             "description": ev.get("description"), "source_url": src, "fetched_at": fetched_at,
-            "performers": [{**m, "role": "headliner" if m["name"].lower() in c["title"].lower() else "band"}
-                           for m in ev.get("musicians") or []], "billing_rule": False,
+            "performers": _with_embeds([{**m, "role": "headliner" if m["name"].lower() in c["title"].lower()
+                                         else "band"} for m in ev.get("musicians") or []], ev.get("embeds") or {}),
+            "billing_rule": False,
             "doors_text": (ev.get("doors") or {}).get(c["time"]),
-            "extras": {"jsonld_prices": sorted(set(ldp))} if ldp else None,
+            "extras": {k: v for k, v in {"jsonld_prices": sorted(set(ldp)) if ldp else None,
+                                         "act_links": ev.get("embeds") or None}.items() if v} or None,
         })
     return items
 

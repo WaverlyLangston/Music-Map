@@ -2,9 +2,11 @@
 
   python -m musicmap.venuesite.accept stability <collector_id>        two latest runs: same events, same fields?
   python -m musicmap.venuesite.accept sample <collector_id> [n]       n random in-window observations to check live
+  python -m musicmap.venuesite.accept agree <collector_id>           second source vs emitted source (slots, titles)
   python -m musicmap.venuesite.accept record <venue_id> k=v ...       write/replace a row in data/venuesites/acceptance.csv
 
-Recall/precision are self-estimates with Wilson 95% intervals: recall = captured / visible-on-site for the checked
+Recall/precision are reported as counts checked out of the total, with the page formats the sample covered
+(round 2: no Wilson intervals; checks are never pooled across venues). Recall = captured / visible-on-site for the checked
 dates; precision per field = correct / checked (a field the site doesn't show and we left empty counts as correct).
 Accept when recall >= 0.98, every field >= 0.97, and the two runs are stable: >= 0.98 of future slots (venue, room,
 date, start) in both runs, and every field that changed between runs explained by a live edit on the site.
@@ -22,7 +24,8 @@ from .settings import DATA
 ACC_COLS = ["venue_id", "collector", "verdict", "recall", "recall_ci", "recall_n", "precision", "precision_ci",
             "precision_n", "field_detail", "stable", "runs_compared", "checked_on", "checked_by", "notes"]
 KEY = ["venue_id", "room", "date", "start_local"]                      # the slot
-FIELDS = ["title", "ticket_url", "price_raw", "performers", "doors_local", "status"]   # compared per slot
+FIELDS = ["title", "ticket_url", "price_raw", "price_min", "performers", "doors_local", "status", "event_name",
+          "event_type", "purchase_minimum"]   # compared per slot (contract v1.2 fields included)
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -35,9 +38,36 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return (round(max(0, c - m), 3), round(min(1, c + m), 3))
 
 
-def runs(cid: str) -> pd.DataFrame:
+def runs(cid: str, check_only: bool = False) -> pd.DataFrame:
     O = pd.read_parquet(DATA / "observations" / f"{cid}.parquet")
-    return O[O.in_window == True]  # noqa: E712
+    O = O[O.in_window == True]  # noqa: E712
+    co = O.extras.fillna("").str.contains('"check_only": true')
+    for f in FIELDS:
+        if f not in O:
+            O[f] = None
+    return O[co] if check_only else O[~co]
+
+
+def agree(cid: str) -> dict:
+    """Second source vs emitted source, latest run, future slots: (room venue, date, start) and title."""
+    a, b = runs(cid), runs(cid, check_only=True)
+    if b.empty:
+        return {"note": "no second-source rows"}
+    last = b.sort_values("fetched_at").run_id.iloc[-1]
+    a, b = a[a.run_id == last], b[b.run_id == last]
+    today = date.today().isoformat()
+    a, b = a[a.date >= today], b[b.date >= today]
+    k = ["venue_id", "date", "start_local"]
+    ia = a.astype({c: str for c in k}).drop_duplicates(k).set_index(k)
+    ib = b.astype({c: str for c in k}).drop_duplicates(k).set_index(k)
+    both = ia.index.intersection(ib.index)
+    norm = lambda x: x.fillna("").str.lower().str.replace(r"[^a-z0-9]+", " ", regex=True).str.strip()  # noqa: E731
+    td = norm(ia.loc[both, "title"]) != norm(ib.loc[both, "title"])
+    return {"run": last, "emitted": len(ia), "second": len(ib), "both": len(both),
+            "only_emitted": [str(x) for x in ia.index.difference(ib.index)[:15]],
+            "only_second": [str(x) for x in ib.index.difference(ia.index)[:15]],
+            "title_differs": int(td.sum()),
+            "title_examples": [(str(x), ia.loc[x, "title"], ib.loc[x, "title"]) for x in list(td[td].index)[:5]]}
 
 
 def stability(cid: str) -> dict:
@@ -93,5 +123,8 @@ if __name__ == "__main__":
         pd.set_option("display.width", 250)
         pd.set_option("display.max_colwidth", 90)
         print(sample(cid, int(rest[0]) if rest else 30).to_string())
+    elif cmd == "agree":
+        import json
+        print(json.dumps(agree(cid), indent=1, default=str))
     elif cmd == "record":
         record(cid, **dict(x.split("=", 1) for x in rest))
