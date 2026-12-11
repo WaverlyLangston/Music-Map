@@ -1,0 +1,3433 @@
+{
+ "venue_id": "v_abb027405ec9",
+ "venue_name": "The New York Public Library for the Performing Arts",
+ "probed_at": "2026-12-11T06:54:13+00:00",
+ "pages": [
+  {
+   "url": "https://www.nypl.org/events/programs/lpa",
+   "final_url": "https://www.nypl.org/events/programs/lpa",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 386933,
+   "blocked": null,
+   "title": "Events at the Library for the Performing Arts | The New York Public Library",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/[...slug]",
+    "pageProps_keys": [
+     "slug",
+     "uuid",
+     "isPreview",
+     "bundle",
+     "initialApolloState"
+    ],
+    "buildId": "scout",
+    "eventish_dicts": 0,
+    "shape": {
+     "slug": "/events/calendar/lpa",
+     "uuid": "d168ddbf-50e5-468d-9b5c-3629491aaeb0",
+     "isPreview": false,
+     "bundle": "calendar",
+     "initialApolloState": {
+      "DecoupledRouter:router-id-d168ddbf-50e5-468d-9b5c-3629491aaeb0": {
+       "__typename": "DecoupledRouter",
+       "id": "router-id-d168ddbf-50e5-468d-9b5c-3629491aaeb0",
+       "uuid": "d168ddbf-50e5-468d-9b5c-3629491aaeb0",
+       "redirect": null,
+       "bundle": "calendar"
+      },
+      "ROOT_QUERY": {
+       "__typename": "Query",
+       "decoupledRouter({\"isPreview\":false,\"path\":\"/events/calendar/lpa\"})": {
+        "__ref": "DecoupledRouter:router-id-d168ddbf-50e5-468d-9b5c-3629491aae"
+       },
+       "calendar({\"id\":\"d168ddbf-50e5-468d-9b5c-3629491aaeb0\"})": {
+        "__ref": "Calendar:d168ddbf-50e5-468d-9b5c-3629491aaeb0"
+       },
+       "menu({\"id\":\"public-programs\"})": {
+        "__typename": "MenuItemsConnection",
+        "items": [
+         1,
+         {
+          "__ref": "str"
+         }
+        ]
+       },
+       "allFilters": {
+        "__typename": "AllFilters",
+        "locationAndAudienceFilters": [
+         3,
+         {
+          "__ref": "str"
+         }
+        ],
+        "additionalFilters": [
+         4,
+         {
+          "__ref": "str"
+         }
+        ]
+       }
+      },
+      "Image:0edefd3c-1c29-4706-9b88-ff86dcaba935": {
+       "__typename": "Image",
+       "id": "0edefd3c-1c29-4706-9b88-ff86dcaba935",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/2026-06/l",
+       "alt": "",
+       "width": 941,
+       "height": 470
+      },
+      "Calendar:d168ddbf-50e5-468d-9b5c-3629491aaeb0": {
+       "__typename": "Calendar",
+       "id": "d168ddbf-50e5-468d-9b5c-3629491aaeb0",
+       "meta": {
+        "__typename": "Meta",
+        "title": "Events at the Library for the Performing Arts | The New York",
+        "description": null,
+        "canonical": "https://www.nypl.org/events/calendar/lpa",
+        "abstract": null,
+        "keywords": "NYPL, The New York Public Library, Manhattan, Bronx, Staten ",
+        "robots": null,
+        "openGraph": {
+         "__typename": "MetaOpenGraph",
+         "title": "Events at the Library for the Performing Arts",
+         "description": null,
+         "image": "https://drupal.nypl.org/sites-drupal/default/files/styles/2_",
+         "imageAlt": null,
+         "siteName": "The New York Public Library",
+         "url": "https://drupal.nypl.org/events/calendar/lpa"
+        },
+        "twitterCard": {
+         "__typename": "MetaTwitterCard",
+         "title": "Events at the Library for the Performing Arts",
+         "description": null,
+         "cardType": "summary_large_image",
+         "site": "@nypl",
+         "creator": null,
+         "image": "https://drupal.nypl.org/sites-drupal/default/files/styles/2_",
+         "imageAlt": null
+        }
+       },
+       "activeTrail": {
+        "__typename": "ActiveTrail",
+        "ids": [
+         2,
+         "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06"
+        ]
+       },
+       "title": "Events at the Library for the Performing Arts",
+       "description": "<h3><strong>Performing Arts History Comes Alive</strong></h3",
+       "summary": "",
+       "featuredImage": {
+        "__ref": "Image:0edefd3c-1c29-4706-9b88-ff86dcaba935"
+       },
+       "featuredText": "",
+       "copyrightAttribution": "",
+       "showFilters": false,
+       "showSearch": true,
+       "adminFilters": {
+        "location": [
+         1,
+         {
+          "name": "str",
+          "id": "int"
+         }
+        ]
+       }
+      },
+      "MenuItem:menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67fc47": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67fc47",
+       "label": "All Events",
+       "url": "/events/calendar",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:cce1b414-7e29-41d4-8848-8614788be065": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:cce1b414-7e29-41d4-8848-8614788be065",
+       "label": "LIVE from NYPL",
+       "url": "/spotlight/live",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:a73e9d15-024b-4ec5-b49c-ef706188bbcd": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:a73e9d15-024b-4ec5-b49c-ef706188bbcd",
+       "label": "Past Programs",
+       "url": "/events/calendar/past-programs/lpa",
+       "parentId": "menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false
+      },
+      "MenuItem:menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1",
+       "label": "Library for the Performing Arts",
+       "url": "/events/calendar/lpa",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        1,
+        {
+         "__ref": "MenuItem:menu_link_content:a73e9d15-024b-4ec5-b49c-ef706188b"
+        }
+       ]
+      },
+      "MenuItem:menu_link_content:fb7aee00-d5ed-46cf-8f7c-00a7080d74c6": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:fb7aee00-d5ed-46cf-8f7c-00a7080d74c6",
+       "label": "Past Programs",
+       "url": "/events/calendar/past-programs/schomburg",
+       "parentId": "menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false
+      },
+      "MenuItem:menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2",
+       "label": "Schomburg Center",
+       "url": "/events/calendar/schomburg",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        1,
+        {
+         "__ref": "MenuItem:menu_link_content:fb7aee00-d5ed-46cf-8f7c-00a7080d7"
+        }
+       ]
+      },
+      "MenuItem:menu_link_content:feb88b1a-84c8-4a15-b00d-4dc4df7c1dea": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:feb88b1a-84c8-4a15-b00d-4dc4df7c1dea",
+       "label": "Stephen A. Schwarzman Building",
+       "url": "/events/calendar/schwarzman",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:671def18-9f82-4751-a046-b8ed7f8569db": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:671def18-9f82-4751-a046-b8ed7f8569db",
+       "label": "Past Programs",
+       "url": "/events/calendar/cullman/past-programs",
+       "parentId": "menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false
+      },
+      "MenuItem:menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f",
+       "label": "Conversations from the Cullman Center",
+       "url": "/events/calendar/conversations-cullman-center",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        1,
+        {
+         "__ref": "MenuItem:menu_link_content:671def18-9f82-4751-a046-b8ed7f856"
+        }
+       ]
+      },
+      "MenuItem:menu_link_content:9084d972-4c67-4c8f-a45a-48d2aacf59bc": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:9084d972-4c67-4c8f-a45a-48d2aacf59bc",
+       "label": "Business Center at SNFL",
+       "url": "/events/calendar/snfl/business",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:febb5575-b925-4e75-8344-f257b7182f3d": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:febb5575-b925-4e75-8344-f257b7182f3d",
+       "label": "Benefit Events",
+       "url": "/support/benefit-events",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:86ea11d7-6ca4-43a0-9074-c354f55803a1": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:86ea11d7-6ca4-43a0-9074-c354f55803a1",
+       "label": "Classes & Workshops",
+       "url": "/events/calendar/classes-workshops",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:2fe9fc99-49d0-4ebe-a1f3-6d94e25ff4f2": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:2fe9fc99-49d0-4ebe-a1f3-6d94e25ff4f2",
+       "label": "Host Your Event at the Library",
+       "url": "/space-rental",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:745e01a0-9712-4dca-a0a5-b8b48278cf5f": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:745e01a0-9712-4dca-a0a5-b8b48278cf5f",
+       "label": "Exhibitions",
+       "url": "/events/exhibitions/current",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:c63eb134-3025-455d-86c1-1775631b6308": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:c63eb134-3025-455d-86c1-1775631b6308",
+       "label": "Tours at NYPL",
+       "url": "/connect/tours",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "label": "Public Programs",
+       "url": "/events/calendar",
+       "parentId": null,
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        12,
+        {
+         "__ref": "MenuItem:menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67f"
+        }
+       ]
+      },
+      "CalendarFilterItem:{\"id\":\"Bronx\",\"name\":\"Bronx\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "Bronx",
+       "name": "Bronx"
+      },
+      "CalendarFilterItem:{\"id\":\"New York\",\"name\":\"Manhattan\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "New York",
+       "name": "Manhattan"
+      },
+      "CalendarFilterItem:{\"id\":\"Staten Island\",\"name\":\"Staten Island\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "Staten Island",
+       "name": "Staten Island"
+      },
+      "CalendarFilter:borough": {
+       "__typename": "CalendarFilter",
+       "id": "borough",
+       "name": "Borough",
+       "type": "string",
+       "query_param": "locality",
+       "options": [
+        3,
+        {
+         "__ref": "CalendarFilterItem:{\"id\":\"Bronx\",\"name\":\"Bronx\"}"
+        }
+       ]
+      },
+      "CalendarFilterItem:{\"id\":\"39\",\"name\":\"125th Street Library\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "39",
+       "name": "125th Street Library"
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 13,
+    "eventish_sample": [
+     "https://www.nypl.org/events/calendar",
+     "https://www.nypl.org/events/calendar/classes-workshops",
+     "https://www.nypl.org/events/calendar/conversations-cullman-center",
+     "https://www.nypl.org/events/calendar/cullman/past-programs",
+     "https://www.nypl.org/events/calendar/lpa",
+     "https://www.nypl.org/events/calendar/past-programs/lpa",
+     "https://www.nypl.org/events/calendar/past-programs/schomburg",
+     "https://www.nypl.org/events/calendar/schomburg",
+     "https://www.nypl.org/events/calendar/schwarzman",
+     "https://www.nypl.org/events/calendar/snfl/business",
+     "https://www.nypl.org/events/exhibitions/current",
+     "https://www.nypl.org/events/programs/lpa#page-container--content-primary"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1811,
+   "dec_dates_in_text": 1,
+   "seconds": 0.91,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-RKWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=compact-top-spacing nypl-ds]": [
+      {
+       "nav[class=chakra-breadcrumb css-sm87g9]": [
+        {
+         "ol[class=chakra-breadcrumb__list css-70qvj9]": [
+          {
+           "li[class=chakra-breadcrumb__list-item css-18biwo]": [
+            {
+             "a[class=chakra-breadcrumb__link css-11nqwt6 href=/]": [
+              {
+               "span[class=ds-breadcrumbs-link-label]": [
+                "'Home'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=css-t4q1nq]": [
+              "'/'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=chakra-breadcrumb__list-item css-18biwo]": [
+            {
+             "a[class=chakra-breadcrumb__link css-11nqwt6 href=/events]": [
+              {
+               "span[class=ds-breadcrumbs-link-label]": [
+                "'Events'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=css-t4q1nq]": [
+              "'/'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=chakra-breadcrumb__list-item css-18biwo]": [
+            {
+             "a[class=chakra-breadcrumb__link css-11nqwt6 href=/events/calendar/lpa]": [
+              {
+               "span[class=ds-breadcrumbs-link-label]": [
+                "'Events at the Library for the...'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "main[class=PageContainer_mainContent__Lfcwp id=mainContent]": [
+        {
+         "div": [
+          {
+           "div[class=css-aflhba]": [
+            "div[class=heroBackgroundImage css-0]",
+            {
+             "div[class=css-1abnjod]": [
+              {
+               "div[class=css-1oeybjv]": [
+                {
+                 "div[class=css-0]": [
+                  "img[class=css-iypswb]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=css-htubkt]": [
+                {
+                 "h1[class=chakra-heading css-2av63c]": [
+                  "'Events at the Library for the Performing'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=PageContainer_gridWithLeftSidebar__ERdcW]": [
+          {
+           "div[class=PageContainer_contentPrimary__G7_Qj id=page-container--content-primary]": [
+            {
+             "a[class=chakra-link css-lfxn9s id=skip-to-secondary-nav href=#page-container--content-secondary]": [
+              "'Jump to secondary navigation'"
+             ]
+            },
+            {
+             "div[class=css-0]": [
+              {
+               "div[class=css-1jnposs]": [
+                {
+                 "h3[class=chakra-heading css-1f8froj]": [
+                  "strong"
+                 ]
+                },
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "'The New York Public Library for the Perf'",
+                  "a[class=chakra-link css-odm7zy href=https://www.nypl.org/locations/lpa]",
+                  "'about the Library for the Performing Art'"
+                 ]
+                },
+                {
+                 "h3[class=chakra-heading css-1f8froj]": [
+                  "strong"
+                 ]
+                },
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "a[class=chakra-link css-odm7zy href=https://www.nypl.org/lpanews]",
+                  "'for our monthly email newsletter to stay'"
+                 ]
+                },
+                {
+                 "h3[class=chakra-heading css-1f8froj]": [
+                  "strong"
+                 ]
+                },
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "'The Library for the Performing Arts is a'",
+                  "a[class=chakra-link css-odm7zy href=https://secure3.convio.net/nypl/site/Donation2?7826.donation=form1&df_]",
+                  "'to receive exclusive invitations and spe'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "h2[class=chakra-heading css-1gvv6ce]": [
+                  "'Search events'"
+                 ]
+                },
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "'Find events at the Library by searching '"
+                 ]
+                },
+                {
+                 "form[class=css-bq1g1i]": [
+                  "div[class=css-lltcoe]",
+                  "fieldset[class=css-4xi1ti]",
+                  "button[class=chakra-button css-krnz9h id=-rbn5qd5t6-]"
+                 ]
+                }
+               ]
+              },
+              "hr[class=css-1si0rm8]",
+              {
+               "div[class=css-18in51n]": [
+                {
+                 "h2[class=chakra-heading css-gf8sim]": [
+                  "'Search results'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=css-18in51n]": [
+                {
+                 "p[class=chakra-text css-1w0e41]": [
+                  "'Loading events...'",
+                  "span[class=css-1ww627l]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-1pv85cf]": [
+                {
+                 "div[class=css-1obbavn]": [
+                  "div[class=css-1w5j2d]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=PageContainer_contentSecondary__B40_H id=page-container--content-secondary]": [
+            {
+             "nav[class=css-fl13k4 id=public-programs-secondary-menu]": [
+              {
+               "h2[class=chakra-heading css-yhmlyi id=heading-public-programs-secondary-menu]": [
+                "'Public Programs'"
+               ]
+              },
+              {
+               "a[class=chakra-link css-lfxn9s id=skip-secondary-nav href=#page-container--content-primary]": [
+                "'Jump to main content'"
+               ]
+              },
+              {
+               "ul[class=css-6eu5v1 id=secondary-menu-list]": [
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67fc47]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:cce1b414-7e29-41d4-8848-8614788be065]": [
+                  "a[class=chakra-link css-1frao3w href=/spotlight/live]"
+                 ]
+                },
+                {
+                 "li[id=menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1]": [
+                  "div[class=css-1gyh6pr id=activeItem]",
+                  "ul[class=css-uejwmh id=child-list-menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1]"
+                 ]
+                },
+                {
+                 "li[id=menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2]": [
+                  "div[class=css-1gyh6pr]",
+                  "ul[class=css-uejwmh id=child-list-menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:feb88b1a-84c8-4a15-b00d-4dc4df7c1dea]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar/schwarzman]"
+                 ]
+                },
+                {
+                 "li[id=menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f]": [
+                  "div[class=css-1gyh6pr]",
+                  "ul[class=css-uejwmh id=child-list-menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:9084d972-4c67-4c8f-a45a-48d2aacf59bc]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar/snfl/business]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:febb5575-b925-4e75-8344-f257b7182f3d]": [
+                  "a[class=chakra-link css-1frao3w href=/support/benefit-events]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:86ea11d7-6ca4-43a0-9074-c354f55803a1]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar/classes-workshops]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:2fe9fc99-49d0-4ebe-a1f3-6d94e25ff4f2]": [
+                  "a[class=chakra-link css-1frao3w href=/space-rental]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:745e01a0-9712-4dca-a0a5-b8b48278cf5f]": [
+                  "a[class=chakra-link css-1frao3w href=/events/exhibitions/current]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:c63eb134-3025-455d-86c1-1775631b6308]": [
+                  "a[class=chakra-link css-1frao3w href=/connect/tours]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "span",
+      "span[id=__chakra_env]"
+     ]
+    },
+    {
+     "ul[class=css-6eu5v1 id=secondary-menu-list]": [
+      {
+       "li[class=css-18zarb4 id=menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67fc47]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/events/calendar]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:cce1b414-7e29-41d4-8848-8614788be065]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/spotlight/live]": [
+          "'LIVE from NYPL'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1]": [
+        {
+         "div[class=css-1gyh6pr id=activeItem]": [
+          {
+           "a[class=chakra-link css-1t1wjlx href=/events/calendar/lpa]": [
+            "'Library for the Performing Arts'"
+           ]
+          },
+          {
+           "button[class=chakra-button css-1ndgeik id=menu-item-toggle-button-menu_link_content:c4dab311-ec71-43aa-af19-8407]": [
+            {
+             "span": [
+              "'submenu of Library for the Performing Ar'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=css-uejwmh id=child-list-menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1]": [
+          {
+           "li[class=css-zf1eye id=menu_link_content:a73e9d15-024b-4ec5-b49c-ef706188bbcd]": [
+            {
+             "a[class=chakra-link css-1frao3w href=/events/calendar/past-programs/lpa]": [
+              "'Past Programs'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2]": [
+        {
+         "div[class=css-1gyh6pr]": [
+          {
+           "a[class=chakra-link css-1t1wjlx href=/events/calendar/schomburg]": [
+            "'Schomburg Center'"
+           ]
+          },
+          {
+           "button[class=chakra-button css-1ndgeik id=menu-item-toggle-button-menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2f]": [
+            {
+             "span": [
+              "'submenu of Schomburg Center'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=css-uejwmh id=child-list-menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2]": [
+          {
+           "li[class=css-zf1eye id=menu_link_content:fb7aee00-d5ed-46cf-8f7c-00a7080d74c6]": [
+            {
+             "a[class=chakra-link css-1frao3w href=/events/calendar/past-programs/schomburg]": [
+              "'Past Programs'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:feb88b1a-84c8-4a15-b00d-4dc4df7c1dea]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/events/calendar/schwarzman]": [
+          "'Stephen A. Schwarzman Building'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f]": [
+        {
+         "div[class=css-1gyh6pr]": [
+          {
+           "a[class=chakra-link css-1t1wjlx href=/events/calendar/conversations-cullman-center]": [
+            "'Conversations from the Cullman Center'"
+           ]
+          },
+          {
+           "button[class=chakra-button css-1ndgeik id=menu-item-toggle-button-menu_link_content:38c04cdb-32e2-4736-96f0-a0c7]": [
+            {
+             "span": [
+              "'submenu of Conversations from the Cullma'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=css-uejwmh id=child-list-menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f]": [
+          {
+           "li[class=css-zf1eye id=menu_link_content:671def18-9f82-4751-a046-b8ed7f8569db]": [
+            {
+             "a[class=chakra-link css-1frao3w href=/events/calendar/cullman/past-programs]": [
+              "'Past Programs'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:9084d972-4c67-4c8f-a45a-48d2aacf59bc]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/events/calendar/snfl/business]": [
+          "'Business Center at SNFL'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:febb5575-b925-4e75-8344-f257b7182f3d]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/support/benefit-events]": [
+          "'Benefit Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:86ea11d7-6ca4-43a0-9074-c354f55803a1]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/events/calendar/classes-workshops]": [
+          "'Classes & Workshops'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:2fe9fc99-49d0-4ebe-a1f3-6d94e25ff4f2]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/space-rental]": [
+          "'Host Your Event at the Library'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:745e01a0-9712-4dca-a0a5-b8b48278cf5f]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/events/exhibitions/current]": [
+          "'Exhibitions'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=css-18zarb4 id=menu_link_content:c63eb134-3025-455d-86c1-1775631b6308]": [
+        {
+         "a[class=chakra-link css-1frao3w href=/connect/tours]": [
+          "'Tours at NYPL'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/your-arms-too-short-to-box-with-god-50th-anniversary-concert-tickets-2004264863159",
+   "final_url": "https://www.eventbrite.com/e/your-arms-too-short-to-box-with-god-50th-anniversary-concert-tickets-2004264863159",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 188856,
+   "blocked": null,
+   "title": "Your Arms Too Short to Box With God 50th Anniversary Concert Tickets, Thursday, December 10 \u00a0\u2022\u00a0 1 PM - 4 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Event": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Your Arms Too Short to Box With God 50th Anniversary Concert",
+    "description": "The Library for the Performing Arts and the York Theatre pre",
+    "url": "https://www.eventbrite.com/e/your-arms-too-short-to-box-with",
+    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "New York Public Library for the Performing Arts -Bruno Walte",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "addressCountry": "US",
+      "streetAddress": "Enter via 111 Amsterdam Ave. between West 64th and 65th Stre"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "New York Public Library for the Performing Arts",
+     "url": "https://www.eventbrite.com/o/new-york-public-library-for-the",
+     "description": "TheNew York Public Library for the Performing Artshouses one"
+    },
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "en-US",
+    "startDate": "2026-12-10T13:00:00-05:00",
+    "endDate": "2026-12-10T16:00:00-05:00"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Your Arms Too Short to Box With God 50th Anniversary Concert",
+     "startDate": "2026-12-10T13:00:00-05:00",
+     "doorTime": null,
+     "venue": "New York Public Library for the Performing Arts -Bruno Walte",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2004264863159",
+       "name": "Your Arms Too Short to Box With God 50th Anniversary Concert",
+       "summary": "The Library for the Performing Arts and the York Theatre pre",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-10T13:00:00",
+        "utc": "2026-12-10T18:00:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-10T16:00:00",
+        "utc": "2026-12-10T21:00:00Z"
+       },
+       "organizationId": "86878728635",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/your-arms-too-short-to-box-with",
+       "status": "completed",
+       "organizer": {
+        "id": "5993389089",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+        "name": "New York Public Library for the Performing Arts",
+        "description": "TheNew York Public Library for the Performing Artshouses one",
+        "url": "https://www.eventbrite.com/o/new-york-public-library-for-the",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": true,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 1153,
+        "hostingSince": 10,
+        "totalAttendees": 198287
+       },
+       "hideStartDate": false,
+       "hideEndDate": false,
+       "formatId": "6",
+       "created": "2026-11-02T23:36:59Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        1,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": null
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        0
+       ],
+       "supporters": [
+        0
+       ]
+      },
+      "taxonomies": {
+       "category": "Arts",
+       "subcategory": "Musical",
+       "format": "Performance"
+      },
+      "artistInfo": null,
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        2,
+        {
+         "type": "text",
+         "text": "<p><em><strong>The 1PM performance concludes with talk-back ",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": null,
+        "parking": null,
+        "agenda": null,
+        "lineup": null
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "sales_ended",
+       "startSalesDate": null,
+       "messageCode": "tickets_with_sales_ended",
+       "messageType": "default",
+       "message": "Sales Ended"
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": null,
+        "parking": null,
+        "doorTime": null,
+        "locationType": "in_person",
+        "durationInMinutes": 180,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "custom",
+        "isRefundAllowed": false,
+        "validDays": 7,
+        "refundRequestOrganizer": false
+       }
+      },
+      "seo": {
+       "isIndexable": true,
+       "offersSchema": [
+        0
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/your-arms-too-short-to-box-with",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "your-arms-too-short-to-box-with-god-50th-anniversary-concert"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/your-arms-too-short-to-box-with-god-50th-anniversary-conc"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 101,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/your-arms-too-short-to-box-with-god-50th-anniversary-concert-tickets-2004264863159",
+     "https://www.eventbrite.com/e/your-arms-too-short-to-box-with-god-50th-anniversary-concert-tickets-2004264863159#location",
+     "https://www.eventbrite.com/e/your-arms-too-short-to-box-with-god-50th-anniversary-concert-tickets-2004264863159#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2852,
+   "dec_dates_in_text": 3,
+   "seconds": 0.85,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/ny--new-york/arts--performance",
+    "https://www.eventbrite.com/d/ny--new-york/performance",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/d/united-states--new-york/events",
+    "https://www.eventbrite.com/d/united-states/events",
+    "https://www.eventbrite.com/e/your-arms-too-short-to-box-with-god-50th-anniversary-concert-tickets-2004264863159",
+    "https://www.eventbrite.com/e/your-arms-too-short-to-box-with-god-50th-anniversary-concert-tickets-2004264863159#location"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-10T13:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.nypl.org/events",
+   "final_url": "https://www.nypl.org/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 456510,
+   "blocked": null,
+   "title": "Events | The New York Public Library",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/[...slug]",
+    "pageProps_keys": [
+     "slug",
+     "uuid",
+     "isPreview",
+     "bundle",
+     "initialApolloState"
+    ],
+    "buildId": "scout",
+    "eventish_dicts": 0,
+    "shape": {
+     "slug": "/events",
+     "uuid": "54dc69c0-1db6-4a45-828b-d43134e2e92a",
+     "isPreview": false,
+     "bundle": "section_front",
+     "initialApolloState": {
+      "DecoupledRouter:router-id-54dc69c0-1db6-4a45-828b-d43134e2e92a": {
+       "__typename": "DecoupledRouter",
+       "id": "router-id-54dc69c0-1db6-4a45-828b-d43134e2e92a",
+       "uuid": "54dc69c0-1db6-4a45-828b-d43134e2e92a",
+       "redirect": null,
+       "bundle": "section_front"
+      },
+      "ROOT_QUERY": {
+       "__typename": "Query",
+       "decoupledRouter({\"isPreview\":false,\"path\":\"/events\"})": {
+        "__ref": "DecoupledRouter:router-id-54dc69c0-1db6-4a45-828b-d43134e2e9"
+       },
+       "sectionFront({\"id\":\"54dc69c0-1db6-4a45-828b-d43134e2e92a\"})": {
+        "__ref": "SectionFront:54dc69c0-1db6-4a45-828b-d43134e2e92a"
+       }
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__1_1_960": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__1_1_960",
+       "label": "1_1_960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/1_"
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__2_1_320": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__2_1_320",
+       "label": "2_1_320",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/2_"
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__2_1_960": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__2_1_960",
+       "label": "2_1_960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/2_"
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__hero_header_focal_point_2400x400": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__hero_header_focal_poin",
+       "label": "hero_header_focal_point_2400x400",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/he"
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__max_width_960": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__max_width_960",
+       "label": "max_width_960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/ma"
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__medium": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__medium",
+       "label": "medium",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/me"
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__4_3_640": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__4_3_640",
+       "label": "4_3_640",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/4_"
+      },
+      "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__max_scale_960x960": {
+       "__typename": "ImageTransformation",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750__max_scale_960x960",
+       "label": "max_scale_960x960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/ma"
+      },
+      "Image:135739c0-cba9-4fe4-854e-85aa44dbe750": {
+       "__typename": "Image",
+       "id": "135739c0-cba9-4fe4-854e-85aa44dbe750",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/2023-04/2",
+       "alt": "An audience laughs joyously at an event.",
+       "transformations": [
+        8,
+        {
+         "__ref": "ImageTransformation:135739c0-cba9-4fe4-854e-85aa44dbe750__1_"
+        }
+       ],
+       "width": 2000,
+       "height": 1000
+      },
+      "BreadcrumbsItem:menu_link_content:40253284-c44b-4404-a7bf-3b2d8f361203": {
+       "__typename": "BreadcrumbsItem",
+       "id": "menu_link_content:40253284-c44b-4404-a7bf-3b2d8f361203",
+       "title": "Home",
+       "url": "/"
+      },
+      "BreadcrumbsItem:menu_link_content:a3b49c4b-b20a-451d-ac34-c825af03fbc8": {
+       "__typename": "BreadcrumbsItem",
+       "id": "menu_link_content:a3b49c4b-b20a-451d-ac34-c825af03fbc8",
+       "title": "Events",
+       "url": "/events"
+      },
+      "CardGridItem:068821f6-7a11-41d7-8e4d-a55e36fa7ba2": {
+       "__typename": "CardGridItem",
+       "id": "068821f6-7a11-41d7-8e4d-a55e36fa7ba2",
+       "title": "NYPL Events Calendar",
+       "description": "<p>Meet your favorite author, hear a live concert, or find s",
+       "link": "https://www.nypl.org/events/calendar",
+       "image": {
+        "__ref": "Image:135739c0-cba9-4fe4-854e-85aa44dbe750"
+       },
+       "buttonLinks": null
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__1_1_960": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__1_1_960",
+       "label": "1_1_960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/1_"
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__2_1_320": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__2_1_320",
+       "label": "2_1_320",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/2_"
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__2_1_960": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__2_1_960",
+       "label": "2_1_960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/2_"
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__hero_header_focal_point_2400x400": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__hero_header_focal_poin",
+       "label": "hero_header_focal_point_2400x400",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/he"
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__max_width_960": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__max_width_960",
+       "label": "max_width_960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/ma"
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__medium": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__medium",
+       "label": "medium",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/me"
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__4_3_640": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__4_3_640",
+       "label": "4_3_640",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/4_"
+      },
+      "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__max_scale_960x960": {
+       "__typename": "ImageTransformation",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b__max_scale_960x960",
+       "label": "max_scale_960x960",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/styles/ma"
+      },
+      "Image:c6b8650f-c863-4e9b-b448-bbdc220c8e1b": {
+       "__typename": "Image",
+       "id": "c6b8650f-c863-4e9b-b448-bbdc220c8e1b",
+       "uri": "https://drupal.nypl.org/sites-drupal/default/files/2026-08/L",
+       "alt": "Live from NYPL New Season",
+       "width": 1001,
+       "height": 501,
+       "transformations": [
+        8,
+        {
+         "__ref": "ImageTransformation:c6b8650f-c863-4e9b-b448-bbdc220c8e1b__1_"
+        }
+       ]
+      },
+      "CardGridItem:857f4401-445a-4698-9e38-a1f8f6a60c83": {
+       "__typename": "CardGridItem",
+       "id": "857f4401-445a-4698-9e38-a1f8f6a60c83",
+       "title": "New! Live from NYPL: Fall Season",
+       "description": "<p>The Library's premier cultural series brings you free eve",
+       "link": "https://www.nypl.org/spotlight/live",
+       "image": {
+        "__ref": "Image:c6b8650f-c863-4e9b-b448-bbdc220c8e1b"
+       },
+       "buttonLinks": null
+      },
+      "CardGrid:e99a2f9c-9fee-4446-91cb-f04a760fa7c3": {
+       "__typename": "CardGrid",
+       "id": "e99a2f9c-9fee-4446-91cb-f04a760fa7c3",
+       "type": "card_grid",
+       "title": "Explore Upcoming Events",
+       "description": null,
+       "layout": "column",
+       "colorway": {
+        "__typename": "Colorway",
+        "primary": "brand.primary"
+       },
+       "items": [
+        2,
+        {
+         "__ref": "CardGridItem:068821f6-7a11-41d7-8e4d-a55e36fa7ba2"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 22,
+    "eventish_sample": [
+     "https://www.nypl.org/events/calendar",
+     "https://www.nypl.org/events/calendar/author-talks-conversations/teen-live",
+     "https://www.nypl.org/events/calendar/book-discussion-groups",
+     "https://www.nypl.org/events/calendar/classes-workshops",
+     "https://www.nypl.org/events/calendar/snfl-teen-studios-media-lab",
+     "https://www.nypl.org/events/calendar/writing-publishing",
+     "https://www.nypl.org/events/calendar?audience=teens",
+     "https://www.nypl.org/events/calendar?audience_interest=1448",
+     "https://www.nypl.org/events/calendar?audience_interest=1449",
+     "https://www.nypl.org/events/calendar?audience_interest=1450",
+     "https://www.nypl.org/events/calendar?audience_interest=1451",
+     "https://www.nypl.org/events/calendar?location=10"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3353,
+   "dec_dates_in_text": 0,
+   "seconds": 9.76,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-RKWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=css-0]": [
+      {
+       "h3[class=chakra-heading css-hc8api]": [
+        {
+         "a[class=chakra-link css-odm7zy href=https://www.nypl.org/events/calendar]": [
+          "'NYPL Events Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=css-drqc66]": [
+        {
+         "div[class=css-shqehk]": [
+          {
+           "p": [
+            "'Meet your favorite author, hear a live c'"
+           ]
+          },
+          "p"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=css-0]": [
+      {
+       "h3[class=chakra-heading css-hc8api]": [
+        {
+         "a[class=chakra-link css-odm7zy href=https://www.nypl.org/events/calendar?series=2]": [
+          "'Author Talks'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=css-drqc66]": [
+        {
+         "div[class=css-shqehk]": [
+          {
+           "p": [
+            "'Join us for illuminating conversations w'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('arrow icon Events')"
+  },
+  {
+   "url": "https://www.nypl.org/events/calendar",
+   "final_url": "https://www.nypl.org/events/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 833154,
+   "blocked": null,
+   "title": "Calendar | The New York Public Library",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/[...slug]",
+    "pageProps_keys": [
+     "slug",
+     "uuid",
+     "isPreview",
+     "bundle",
+     "initialApolloState"
+    ],
+    "buildId": "scout",
+    "eventish_dicts": 0,
+    "shape": {
+     "slug": "/events/calendar",
+     "uuid": "1d1db0d1-c38e-41d5-a565-2768a11d45db",
+     "isPreview": false,
+     "bundle": "calendar",
+     "initialApolloState": {
+      "DecoupledRouter:router-id-1d1db0d1-c38e-41d5-a565-2768a11d45db": {
+       "__typename": "DecoupledRouter",
+       "id": "router-id-1d1db0d1-c38e-41d5-a565-2768a11d45db",
+       "uuid": "1d1db0d1-c38e-41d5-a565-2768a11d45db",
+       "redirect": null,
+       "bundle": "calendar"
+      },
+      "ROOT_QUERY": {
+       "__typename": "Query",
+       "decoupledRouter({\"isPreview\":false,\"path\":\"/events/calendar\"})": {
+        "__ref": "DecoupledRouter:router-id-1d1db0d1-c38e-41d5-a565-2768a11d45"
+       },
+       "calendar({\"id\":\"1d1db0d1-c38e-41d5-a565-2768a11d45db\"})": {
+        "__ref": "Calendar:1d1db0d1-c38e-41d5-a565-2768a11d45db"
+       },
+       "menu({\"id\":\"public-programs\"})": {
+        "__typename": "MenuItemsConnection",
+        "items": [
+         1,
+         {
+          "__ref": "str"
+         }
+        ]
+       },
+       "allFilters": {
+        "__typename": "AllFilters",
+        "locationAndAudienceFilters": [
+         3,
+         {
+          "__ref": "str"
+         }
+        ],
+        "additionalFilters": [
+         4,
+         {
+          "__ref": "str"
+         }
+        ]
+       }
+      },
+      "Calendar:1d1db0d1-c38e-41d5-a565-2768a11d45db": {
+       "__typename": "Calendar",
+       "id": "1d1db0d1-c38e-41d5-a565-2768a11d45db",
+       "meta": {
+        "__typename": "Meta",
+        "title": "Calendar | The New York Public Library",
+        "description": "The Library is here to help you learn and connect with your ",
+        "canonical": "https://www.nypl.org/events/calendar",
+        "abstract": null,
+        "keywords": "NYPL, The New York Public Library, Manhattan, Bronx, Staten ",
+        "robots": null,
+        "openGraph": {
+         "__typename": "MetaOpenGraph",
+         "title": "Calendar",
+         "description": "The Library is here to help you learn and connect with your ",
+         "image": null,
+         "imageAlt": null,
+         "siteName": "The New York Public Library",
+         "url": "https://drupal.nypl.org/events/calendar"
+        },
+        "twitterCard": {
+         "__typename": "MetaTwitterCard",
+         "title": "Calendar",
+         "description": "The Library is here to help you learn and connect with your ",
+         "cardType": "summary_large_image",
+         "site": "@nypl",
+         "creator": null,
+         "image": null,
+         "imageAlt": null
+        }
+       },
+       "activeTrail": {
+        "__typename": "ActiveTrail",
+        "ids": [
+         1,
+         "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06"
+        ]
+       },
+       "title": "Calendar",
+       "description": "<p>The Library is here to help you learn and connect with yo",
+       "summary": "<p>The Library is here to help you learn and connect with yo",
+       "featuredImage": null,
+       "featuredText": "",
+       "copyrightAttribution": "",
+       "showFilters": true,
+       "showSearch": true,
+       "adminFilters": {}
+      },
+      "MenuItem:menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67fc47": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67fc47",
+       "label": "All Events",
+       "url": "/events/calendar",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:cce1b414-7e29-41d4-8848-8614788be065": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:cce1b414-7e29-41d4-8848-8614788be065",
+       "label": "LIVE from NYPL",
+       "url": "/spotlight/live",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:a73e9d15-024b-4ec5-b49c-ef706188bbcd": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:a73e9d15-024b-4ec5-b49c-ef706188bbcd",
+       "label": "Past Programs",
+       "url": "/events/calendar/past-programs/lpa",
+       "parentId": "menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false
+      },
+      "MenuItem:menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1",
+       "label": "Library for the Performing Arts",
+       "url": "/events/calendar/lpa",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        1,
+        {
+         "__ref": "MenuItem:menu_link_content:a73e9d15-024b-4ec5-b49c-ef706188b"
+        }
+       ]
+      },
+      "MenuItem:menu_link_content:fb7aee00-d5ed-46cf-8f7c-00a7080d74c6": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:fb7aee00-d5ed-46cf-8f7c-00a7080d74c6",
+       "label": "Past Programs",
+       "url": "/events/calendar/past-programs/schomburg",
+       "parentId": "menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false
+      },
+      "MenuItem:menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2",
+       "label": "Schomburg Center",
+       "url": "/events/calendar/schomburg",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        1,
+        {
+         "__ref": "MenuItem:menu_link_content:fb7aee00-d5ed-46cf-8f7c-00a7080d7"
+        }
+       ]
+      },
+      "MenuItem:menu_link_content:feb88b1a-84c8-4a15-b00d-4dc4df7c1dea": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:feb88b1a-84c8-4a15-b00d-4dc4df7c1dea",
+       "label": "Stephen A. Schwarzman Building",
+       "url": "/events/calendar/schwarzman",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:671def18-9f82-4751-a046-b8ed7f8569db": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:671def18-9f82-4751-a046-b8ed7f8569db",
+       "label": "Past Programs",
+       "url": "/events/calendar/cullman/past-programs",
+       "parentId": "menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false
+      },
+      "MenuItem:menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f",
+       "label": "Conversations from the Cullman Center",
+       "url": "/events/calendar/conversations-cullman-center",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        1,
+        {
+         "__ref": "MenuItem:menu_link_content:671def18-9f82-4751-a046-b8ed7f856"
+        }
+       ]
+      },
+      "MenuItem:menu_link_content:9084d972-4c67-4c8f-a45a-48d2aacf59bc": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:9084d972-4c67-4c8f-a45a-48d2aacf59bc",
+       "label": "Business Center at SNFL",
+       "url": "/events/calendar/snfl/business",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:febb5575-b925-4e75-8344-f257b7182f3d": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:febb5575-b925-4e75-8344-f257b7182f3d",
+       "label": "Benefit Events",
+       "url": "/support/benefit-events",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:86ea11d7-6ca4-43a0-9074-c354f55803a1": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:86ea11d7-6ca4-43a0-9074-c354f55803a1",
+       "label": "Classes & Workshops",
+       "url": "/events/calendar/classes-workshops",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:2fe9fc99-49d0-4ebe-a1f3-6d94e25ff4f2": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:2fe9fc99-49d0-4ebe-a1f3-6d94e25ff4f2",
+       "label": "Host Your Event at the Library",
+       "url": "/space-rental",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:745e01a0-9712-4dca-a0a5-b8b48278cf5f": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:745e01a0-9712-4dca-a0a5-b8b48278cf5f",
+       "label": "Exhibitions",
+       "url": "/events/exhibitions/current",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:c63eb134-3025-455d-86c1-1775631b6308": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:c63eb134-3025-455d-86c1-1775631b6308",
+       "label": "Tours at NYPL",
+       "url": "/connect/tours",
+       "parentId": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": null
+      },
+      "MenuItem:menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06": {
+       "__typename": "MenuItem",
+       "id": "menu_link_content:407e3db0-9d3a-4a2a-b583-f0be842cef06",
+       "label": "Public Programs",
+       "url": "/events/calendar",
+       "parentId": null,
+       "showInSecondaryNav": true,
+       "linkVariantOne": false,
+       "children": [
+        12,
+        {
+         "__ref": "MenuItem:menu_link_content:d2d4b486-7b55-4cb2-a55f-cb323f67f"
+        }
+       ]
+      },
+      "CalendarFilterItem:{\"id\":\"Bronx\",\"name\":\"Bronx\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "Bronx",
+       "name": "Bronx"
+      },
+      "CalendarFilterItem:{\"id\":\"New York\",\"name\":\"Manhattan\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "New York",
+       "name": "Manhattan"
+      },
+      "CalendarFilterItem:{\"id\":\"Staten Island\",\"name\":\"Staten Island\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "Staten Island",
+       "name": "Staten Island"
+      },
+      "CalendarFilter:borough": {
+       "__typename": "CalendarFilter",
+       "id": "borough",
+       "name": "Borough",
+       "type": "string",
+       "query_param": "locality",
+       "options": [
+        3,
+        {
+         "__ref": "CalendarFilterItem:{\"id\":\"Bronx\",\"name\":\"Bronx\"}"
+        }
+       ]
+      },
+      "CalendarFilterItem:{\"id\":\"39\",\"name\":\"125th Street Library\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "39",
+       "name": "125th Street Library"
+      },
+      "CalendarFilterItem:{\"id\":\"41\",\"name\":\"53rd Street Library\"}": {
+       "__typename": "CalendarFilterItem",
+       "id": "41",
+       "name": "53rd Street Library"
+      }
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 14,
+    "eventish_sample": [
+     "https://www.nypl.org/events/calendar",
+     "https://www.nypl.org/events/calendar#page-container--content-primary",
+     "https://www.nypl.org/events/calendar#page-container--content-secondary",
+     "https://www.nypl.org/events/calendar/classes-workshops",
+     "https://www.nypl.org/events/calendar/conversations-cullman-center",
+     "https://www.nypl.org/events/calendar/cullman/past-programs",
+     "https://www.nypl.org/events/calendar/lpa",
+     "https://www.nypl.org/events/calendar/online",
+     "https://www.nypl.org/events/calendar/past-programs/lpa",
+     "https://www.nypl.org/events/calendar/past-programs/schomburg",
+     "https://www.nypl.org/events/calendar/schomburg",
+     "https://www.nypl.org/events/calendar/schwarzman"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 9125,
+   "dec_dates_in_text": 1,
+   "seconds": 8.82,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-RKWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=compact-top-spacing nypl-ds]": [
+      {
+       "nav[class=chakra-breadcrumb css-sm87g9]": [
+        {
+         "ol[class=chakra-breadcrumb__list css-70qvj9]": [
+          {
+           "li[class=chakra-breadcrumb__list-item css-18biwo]": [
+            {
+             "a[class=chakra-breadcrumb__link css-11nqwt6 href=/]": [
+              {
+               "span[class=ds-breadcrumbs-link-label]": [
+                "'Home'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=css-t4q1nq]": [
+              "'/'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=chakra-breadcrumb__list-item css-18biwo]": [
+            {
+             "a[class=chakra-breadcrumb__link css-11nqwt6 href=/events]": [
+              {
+               "span[class=ds-breadcrumbs-link-label]": [
+                "'Events'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=css-t4q1nq]": [
+              "'/'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=chakra-breadcrumb__list-item css-18biwo]": [
+            {
+             "a[class=chakra-breadcrumb__link css-11nqwt6 href=/events/calendar]": [
+              {
+               "span[class=ds-breadcrumbs-link-label]": [
+                "'Calendar'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "main[class=PageContainer_mainContent__Lfcwp id=mainContent]": [
+        {
+         "div[class=PageContainer_gridWithLeftSidebar__ERdcW]": [
+          {
+           "div[class=PageContainer_contentPrimary__G7_Qj id=page-container--content-primary]": [
+            {
+             "a[class=chakra-link css-lfxn9s id=skip-to-secondary-nav href=#page-container--content-secondary]": [
+              "'Jump to secondary navigation'"
+             ]
+            },
+            {
+             "div[class=css-0]": [
+              {
+               "h1[class=chakra-heading css-1xr9l5t]": [
+                "'Calendar'"
+               ]
+              },
+              {
+               "div[class=css-1jnposs]": [
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "'The Library is here to help you learn an'"
+                 ]
+                },
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "'If you have any questions about the even'",
+                  "a[class=chakra-link css-odm7zy href=https://www.nypl.org/locations/directory]"
+                 ]
+                },
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "a[class=chakra-link css-odm7zy href=https://www.nypl.org/events/calendar/online]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "h2[class=chakra-heading css-1gvv6ce]": [
+                  "'Search events'"
+                 ]
+                },
+                {
+                 "p[class=chakra-text css-1xdhyk6]": [
+                  "'Find events at the Library by searching '"
+                 ]
+                },
+                {
+                 "form[class=css-bq1g1i]": [
+                  "div[class=css-lltcoe]",
+                  "fieldset[class=css-4xi1ti]",
+                  "button[class=chakra-button css-krnz9h id=-rbn5qd5t6-]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3[class=chakra-heading css-1tugv72]": [
+                "'Refine your search'"
+               ]
+              },
+              {
+               "div[class=css-1d1d530 id=-r59qd5t6--componentWrapper]": [
+                {
+                 "div[class=chakra-stack css-uo9yi0]": [
+                  "fieldset[class=css-1ibk5je]",
+                  "fieldset[class=css-1ibk5je]"
+                 ]
+                },
+                {
+                 "div[class=css-8iu1j2 id=-r59qd5t6--helperErrorText]": [
+                  "div[class=css-0]"
+                 ]
+                }
+               ]
+              },
+              "hr[class=css-1si0rm8]",
+              {
+               "div[class=css-18in51n]": [
+                {
+                 "h2[class=chakra-heading css-gf8sim]": [
+                  "'Search results'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=css-18in51n]": [
+                {
+                 "p[class=chakra-text css-1w0e41]": [
+                  "'Loading events...'",
+                  "span[class=css-1ww627l]"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-0]": [
+                {
+                 "div[class=css-y5lqa]": [
+                  "div[class=chakra-skeleton css-13o3612]",
+                  "div[class=css-1onyhin]"
+                 ]
+                },
+                "hr[class=css-1si0rm8]"
+               ]
+              },
+              {
+               "div[class=css-1pv85cf]": [
+                {
+                 "div[class=css-1obbavn]": [
+                  "div[class=css-1w5j2d]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=PageContainer_contentSecondary__B40_H id=page-container--content-secondary]": [
+            {
+             "nav[class=css-fl13k4 id=public-programs-secondary-menu]": [
+              {
+               "h2[class=chakra-heading css-yhmlyi id=heading-public-programs-secondary-menu]": [
+                "'Public Programs'"
+               ]
+              },
+              {
+               "a[class=chakra-link css-lfxn9s id=skip-secondary-nav href=#page-container--content-primary]": [
+                "'Jump to main content'"
+               ]
+              },
+              {
+               "ul[class=css-6eu5v1 id=secondary-menu-list]": [
+                {
+                 "li[class=css-18zarb4 id=activeItem]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:cce1b414-7e29-41d4-8848-8614788be065]": [
+                  "a[class=chakra-link css-1frao3w href=/spotlight/live]"
+                 ]
+                },
+                {
+                 "li[id=menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1]": [
+                  "div[class=css-1gyh6pr]",
+                  "ul[class=css-uejwmh id=child-list-menu_link_content:c4dab311-ec71-43aa-af19-840785a9d0b1]"
+                 ]
+                },
+                {
+                 "li[id=menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2]": [
+                  "div[class=css-1gyh6pr]",
+                  "ul[class=css-uejwmh id=child-list-menu_link_content:f6ee0108-6f97-46d5-bb3a-4f2faff191d2]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:feb88b1a-84c8-4a15-b00d-4dc4df7c1dea]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar/schwarzman]"
+                 ]
+                },
+                {
+                 "li[id=menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f]": [
+                  "div[class=css-1gyh6pr]",
+                  "ul[class=css-uejwmh id=child-list-menu_link_content:38c04cdb-32e2-4736-96f0-a0c705bc1a9f]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:9084d972-4c67-4c8f-a45a-48d2aacf59bc]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar/snfl/business]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:febb5575-b925-4e75-8344-f257b7182f3d]": [
+                  "a[class=chakra-link css-1frao3w href=/support/benefit-events]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:86ea11d7-6ca4-43a0-9074-c354f55803a1]": [
+                  "a[class=chakra-link css-1frao3w href=/events/calendar/classes-workshops]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:2fe9fc99-49d0-4ebe-a1f3-6d94e25ff4f2]": [
+                  "a[class=chakra-link css-1frao3w href=/space-rental]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:745e01a0-9712-4dca-a0a5-b8b48278cf5f]": [
+                  "a[class=chakra-link css-1frao3w href=/events/exhibitions/current]"
+                 ]
+                },
+                {
+                 "li[class=css-18zarb4 id=menu_link_content:c63eb134-3025-455d-86c1-1775631b6308]": [
+                  "a[class=chakra-link css-1frao3w href=/connect/tours]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "span",
+      "span[id=__chakra_env]"
+     ]
+    },
+    {
+     "div[class=css-1jnposs]": [
+      {
+       "p[class=chakra-text css-1xdhyk6]": [
+        "'The Library is here to help you learn an'"
+       ]
+      },
+      {
+       "p[class=chakra-text css-1xdhyk6]": [
+        "'If
