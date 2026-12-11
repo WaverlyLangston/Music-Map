@@ -1,0 +1,1484 @@
+{
+ "venue_id": "v_599d1bea2eb2",
+ "venue_name": "Church of the Holy Apostles",
+ "probed_at": "2026-12-11T06:57:19+00:00",
+ "pages": [
+  {
+   "url": "https://www.holyapostlesnyc.org/music",
+   "final_url": "https://www.holyapostlesnyc.org/music",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 138489,
+   "blocked": null,
+   "title": "Music | Holy Apostles",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "holyapostlesnyc.org",
+    "kit.fontawesome.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 108,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5637,
+   "dec_dates_in_text": 0,
+   "seconds": 3.14,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5GLJ3ZWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://holyapostlesnyc.org/comments/feed/",
+    "https://holyapostlesnyc.org/feed/",
+    "https://holyapostlesnyc.org/wp-json/",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fchurch%2Fmusic%2F",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fchurch%2Fmusic%2F&#038;format=xml",
+    "https://holyapostlesnyc.org/wp-json/tribe/events/v1/",
+    "https://holyapostlesnyc.org/wp-json/wp/v2/pages/896"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://holyapostlesnyc.org/events/?ical=1",
+   "final_url": "https://holyapostlesnyc.org/events/?ical=1",
+   "status": 403,
+   "content_type": "text/html",
+   "bytes": 146,
+   "blocked": "http_403",
+   "title": "403 Forbidden",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 33,
+   "dec_dates_in_text": 0,
+   "seconds": 0.05,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://holyapostlesnyc.org",
+   "final_url": "https://holyapostlesnyc.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 222575,
+   "blocked": null,
+   "title": "Holy Apostles | A Tradition of Service",
+   "jsonld_types": {
+    "Event": 3,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Soup Kitchen Meal Service",
+    "description": "Our Soup Kitchen Meal Service provides a hot meal every week",
+    "url": "https://holyapostlesnyc.org/event/soup-kitchen-meal-service/",
+    "startDate": "2026-12-11T10:30:00-05:00",
+    "endDate": "2026-12-11T12:30:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "image": "https://holyapostlesnyc.org/wp-content/uploads/2021/03/Lates",
+    "location": {
+     "@type": "Place",
+     "name": "The Church of the Holy Apostles",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "296 9th Ave",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10001",
+      "addressCountry": "United States"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Holy Apostles Soup Kitchen",
+     "url": "http://www.holyapostlesnyc.org"
+    },
+    "offers": {
+     "@type": "Offer",
+     "url": "https://holyapostlesnyc.org/event/soup-kitchen-meal-service/",
+     "price": "",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-12-11T10:30:00-05:00"
+    },
+    "performer": {
+     "@type": "Person",
+     "name": "Holy Apostles Soup Kitchen"
+    }
+   },
+   "jsonld_events": 3,
+   "jsonld_sample": [
+    {
+     "name": "Soup Kitchen Meal Service",
+     "startDate": "2026-12-11T10:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "10:00 AM Advent Adult Forum Series &#8212; Saints of the Season",
+     "startDate": "2026-12-13T10:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "The Third Sunday of Advent &#8212; Holy Eucharist (with Music)",
+     "startDate": "2026-12-13T11:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "code.jquery.com",
+    "holyapostlesnyc.org",
+    "kit.fontawesome.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 166,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-saints-of-the-season/2026-12-13/",
+     "https://holyapostlesnyc.org/event/soup-kitchen-meal-service/2026-12-11/",
+     "https://holyapostlesnyc.org/event/the-third-sunday-of-advent-holy-eucharist-with-music-4/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10593,
+   "dec_dates_in_text": 5,
+   "seconds": 2.08,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5GLJ3ZWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://holyapostlesnyc.org/comments/feed/",
+    "https://holyapostlesnyc.org/feed/",
+    "https://holyapostlesnyc.org/wp-json/",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2F",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2F&#038;format=xml",
+    "https://holyapostlesnyc.org/wp-json/tribe/events/v1/",
+    "https://holyapostlesnyc.org/wp-json/wp/v2/pages/21"
+   ],
+   "skeleton": [
+    {
+     "div[class=decm-events-details]": [
+      {
+       "a[href=https://holyapostlesnyc.org/event/soup-kitchen-meal-service/2026-12-11]": [
+        {
+         "div[class=callout-box-cover]": [
+          {
+           "div[class=callout_date]": [
+            "'11'"
+           ]
+          },
+          {
+           "div[class=callout_month]": [
+            "'December'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h2[class=entry-title title2 summary]": [
+        {
+         "a[href=https://holyapostlesnyc.org/event/soup-kitchen-meal-service/2026-12-11]": [
+          "'Soup Kitchen Meal Service'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=decm-show-detail-center]": [
+        {
+         "span[class=decm-show-data-display-block ecs-eventDate duration time eventDate-ecs]": [
+          {
+           "span[class=ecs-detail-label]": [
+            "'Date'"
+           ]
+          },
+          {
+           "span[class=decm_date]": [
+            "'December 11, 2026'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=decm-show-data-display-block ecs-excerpt]": [
+        "'Our Soup Kitchen Meal Service provides a'"
+       ]
+      },
+      {
+       "p[class=ecs-showdetail et_pb_button_wrapper mb-2]": [
+        {
+         "a[class=act-view-more et_pb_button et_pb_custom_button_icon href=https://holyapostlesnyc.org/event/soup-kitchen-meal-service/2026-12-11]": [
+          "'Learn More'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=decm-events-details]": [
+      {
+       "a[href=https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-sa]": [
+        {
+         "div[class=callout-box-cover]": [
+          {
+           "div[class=callout_date]": [
+            "'13'"
+           ]
+          },
+          {
+           "div[class=callout_month]": [
+            "'December'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h2[class=entry-title title2 summary]": [
+        {
+         "a[href=https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-sa]": [
+          "'10:00 AM Advent Adult Forum Series \u2014 Sai'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=decm-show-detail-center]": [
+        {
+         "span[class=decm-show-data-display-block ecs-eventDate duration time eventDate-ecs]": [
+          {
+           "span[class=ecs-detail-label]": [
+            "'Date'"
+           ]
+          },
+          {
+           "span[class=decm_date]": [
+            "'December 13, 2026'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=decm-show-data-display-block ecs-excerpt]": [
+        "'Join us at 10:00 am for our Advent Adult'"
+       ]
+      },
+      {
+       "p[class=ecs-showdetail et_pb_button_wrapper mb-2]": [
+        {
+         "a[class=act-view-more et_pb_button et_pb_custom_button_icon href=https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-sa]": [
+          "'Learn More'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T10:30:00-05:00",
+    "2026-12-13T10:00:00-05:00",
+    "2026-12-13T11:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://holyapostlesnyc.org/church/music/",
+   "final_url": "https://holyapostlesnyc.org/church/music/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 138489,
+   "blocked": null,
+   "title": "Music | Holy Apostles",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "holyapostlesnyc.org",
+    "kit.fontawesome.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 108,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5637,
+   "dec_dates_in_text": 0,
+   "seconds": 1.87,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5GLJ3ZWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://holyapostlesnyc.org/comments/feed/",
+    "https://holyapostlesnyc.org/feed/",
+    "https://holyapostlesnyc.org/wp-json/",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fchurch%2Fmusic%2F",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fchurch%2Fmusic%2F&#038;format=xml",
+    "https://holyapostlesnyc.org/wp-json/tribe/events/v1/",
+    "https://holyapostlesnyc.org/wp-json/wp/v2/pages/896"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Music')"
+  },
+  {
+   "url": "https://www.holyapostlesnyc.org/the-latest/events",
+   "final_url": "https://www.holyapostlesnyc.org/the-latest/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1361614,
+   "blocked": null,
+   "title": "Events | Holy Apostles",
+   "jsonld_types": {
+    "Event": 120
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Soup Kitchen Meal Service",
+    "description": "&lt;p&gt;Our Soup Kitchen Meal Service provides a hot meal e",
+    "image": "https://holyapostlesnyc.org/wp-content/uploads/2021/03/Lates",
+    "url": "https://holyapostlesnyc.org/event/soup-kitchen-meal-service/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-11-30T10:30:00-05:00",
+    "endDate": "2026-11-30T12:30:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "The Church of the Holy Apostles",
+     "description": "",
+     "url": "https://holyapostlesnyc.org/venue/church-of-the-holy-apostle",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "296 9th Ave",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10001",
+      "addressCountry": "United States"
+     },
+     "telephone": "(212) 807-6799",
+     "sameAs": "http://www.holyapostlesnyc.local/contact-us/"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "Holy Apostles Soup Kitchen",
+     "description": "",
+     "url": "http://www.holyapostlesnyc.org",
+     "telephone": "212-924-0167",
+     "email": "&#104;&#97;&#115;&#107;&#64;holya&#112;o&#115;&#116;&#108;es",
+     "sameAs": "http://www.holyapostlesnyc.org"
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 120,
+   "jsonld_sample": [
+    {
+     "name": "Soup Kitchen Meal Service",
+     "startDate": "2026-11-30T10:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Soup Kitchen Meal Service",
+     "startDate": "2026-12-01T10:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Pantry",
+     "startDate": "2026-12-01T13:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "holyapostlesnyc.org",
+    "kit.fontawesome.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 902,
+    "eventish": 153,
+    "eventish_sample": [
+     "https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-saints-of-the-season/2026-12-06/",
+     "https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-saints-of-the-season/2026-12-13/",
+     "https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-saints-of-the-season/2026-12-20/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-03/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-10/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-17/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-24/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-31/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-02/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-09/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-16/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-23/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fholyapostlesnyc.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://holyapostlesnyc.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fholyapostlesnyc.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Holy+Apostles+Holy+Apostles",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fholyapostlesnyc.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Holy+Apostles+Holy+Apostles",
+     "https://holyapostlesnyc.org/events/month/?shortcode=42cf1b8c&ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 58337,
+   "dec_dates_in_text": 300,
+   "seconds": 0.85,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5GLJ3ZWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://holyapostlesnyc.org/comments/feed/",
+    "https://holyapostlesnyc.org/feed/",
+    "https://holyapostlesnyc.org/wp-json/",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fthe-latest%2Fevents%2F",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fthe-latest%2Fevents%2F&#038;format=xml",
+    "https://holyapostlesnyc.org/wp-json/tribe/events/v1/",
+    "https://holyapostlesnyc.org/wp-json/tribe/views/v2/html",
+    "https://holyapostlesnyc.org/wp-json/wp/v2/pages/932"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'Month'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/list/?shortcode=42cf1b8c]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/month/?shortcode=42cf1b8c]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/today/?shortcode=42cf1b8c]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'Month'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/list/?shortcode=42cf1b8c]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/month/?shortcode=42cf1b8c]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/today/?shortcode=42cf1b8c]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://holyapostlesnyc.org/events/month/2026-11/?shortcode=42cf1b8c]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve href=https://holyapostlesnyc.org/events/month/2027-01/?shortcode=42cf1b8c]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://holyapostlesnyc.org/events/month/?pagename=the-latest%2Fevents]": [
+          "'This Month'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'12/11/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'December 2026'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-30T10:30:00-05:00",
+    "2026-12-01T10:30:00-05:00",
+    "2026-12-01T13:30:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 65,
+   "why": "linked from venue site ('EVENTS')"
+  },
+  {
+   "url": "https://holyapostlesnyc.org/the-latest/events/",
+   "final_url": "https://holyapostlesnyc.org/the-latest/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1361606,
+   "blocked": null,
+   "title": "Events | Holy Apostles",
+   "jsonld_types": {
+    "Event": 120
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Soup Kitchen Meal Service",
+    "description": "&lt;p&gt;Our Soup Kitchen Meal Service provides a hot meal e",
+    "image": "https://holyapostlesnyc.org/wp-content/uploads/2021/03/Lates",
+    "url": "https://holyapostlesnyc.org/event/soup-kitchen-meal-service/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-11-30T10:30:00-05:00",
+    "endDate": "2026-11-30T12:30:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "The Church of the Holy Apostles",
+     "description": "",
+     "url": "https://holyapostlesnyc.org/venue/church-of-the-holy-apostle",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "296 9th Ave",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10001",
+      "addressCountry": "United States"
+     },
+     "telephone": "(212) 807-6799",
+     "sameAs": "http://www.holyapostlesnyc.local/contact-us/"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "Holy Apostles Soup Kitchen",
+     "description": "",
+     "url": "http://www.holyapostlesnyc.org",
+     "telephone": "212-924-0167",
+     "email": "&#104;&#97;&#115;&#107;&#64;holya&#112;o&#115;&#116;&#108;es",
+     "sameAs": "http://www.holyapostlesnyc.org"
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 120,
+   "jsonld_sample": [
+    {
+     "name": "Soup Kitchen Meal Service",
+     "startDate": "2026-11-30T10:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Soup Kitchen Meal Service",
+     "startDate": "2026-12-01T10:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Pantry",
+     "startDate": "2026-12-01T13:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Church of the Holy Apostles",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "holyapostlesnyc.org",
+    "kit.fontawesome.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 902,
+    "eventish": 153,
+    "eventish_sample": [
+     "https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-saints-of-the-season/2026-12-06/",
+     "https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-saints-of-the-season/2026-12-13/",
+     "https://holyapostlesnyc.org/event/1000-am-advent-adult-forum-series-saints-of-the-season/2026-12-20/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-03/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-10/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-17/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-24/",
+     "https://holyapostlesnyc.org/event/end-your-week-with-our-compline-service-on-zoom-2/2026-12-31/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-02/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-09/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-16/",
+     "https://holyapostlesnyc.org/event/join-deacon-bob-for-morning-prayer-and-bible-study-on-wednesdays-2-2/2026-12-23/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fholyapostlesnyc.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://holyapostlesnyc.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fholyapostlesnyc.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Holy+Apostles+Holy+Apostles",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fholyapostlesnyc.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Holy+Apostles+Holy+Apostles",
+     "https://holyapostlesnyc.org/events/month/?shortcode=42cf1b8c&ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 58337,
+   "dec_dates_in_text": 300,
+   "seconds": 0.62,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5GLJ3ZWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://holyapostlesnyc.org/comments/feed/",
+    "https://holyapostlesnyc.org/feed/",
+    "https://holyapostlesnyc.org/wp-json/",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fthe-latest%2Fevents%2F",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fthe-latest%2Fevents%2F&#038;format=xml",
+    "https://holyapostlesnyc.org/wp-json/tribe/events/v1/",
+    "https://holyapostlesnyc.org/wp-json/tribe/views/v2/html",
+    "https://holyapostlesnyc.org/wp-json/wp/v2/pages/932"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'Month'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/list/?shortcode=42cf1b8c]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/month/?shortcode=42cf1b8c]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/today/?shortcode=42cf1b8c]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'Month'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/list/?shortcode=42cf1b8c]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/month/?shortcode=42cf1b8c]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://holyapostlesnyc.org/events/today/?shortcode=42cf1b8c]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://holyapostlesnyc.org/events/month/2026-11/?shortcode=42cf1b8c]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve href=https://holyapostlesnyc.org/events/month/2027-01/?shortcode=42cf1b8c]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://holyapostlesnyc.org/events/month/?pagename=the-latest%2Fevents]": [
+          "'This Month'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'12/11/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'December 2026'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-30T10:30:00-05:00",
+    "2026-12-01T10:30:00-05:00",
+    "2026-12-01T13:30:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 65,
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "https://holyapostlesnyc.org/music",
+   "final_url": "https://holyapostlesnyc.org/music",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 138489,
+   "blocked": null,
+   "title": "Music | Holy Apostles",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "holyapostlesnyc.org",
+    "kit.fontawesome.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 108,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5637,
+   "dec_dates_in_text": 0,
+   "seconds": 1.47,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5GLJ3ZWC"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://holyapostlesnyc.org/comments/feed/",
+    "https://holyapostlesnyc.org/feed/",
+    "https://holyapostlesnyc.org/wp-json/",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fchurch%2Fmusic%2F",
+    "https://holyapostlesnyc.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fholyapostlesnyc.org%2Fchurch%2Fmusic%2F&#038;format=xml",
+    "https://holyapostlesnyc.org/wp-json/tribe/events/v1/",
+    "https://holyapostlesnyc.org/wp-json/wp/v2/pages/896"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('MUSIC')"
+  }
+ ],
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "tribe_events",
+  "wordpress",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 65
+}
