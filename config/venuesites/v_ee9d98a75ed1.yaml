@@ -1,0 +1,13 @@
+# Freddy's Bar: round 2 phase 2 batch 1 (group A)
+venue_id: v_ee9d98a75ed1
+name: Freddy's Bar
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://freddysbar.com/events
+note: Squarespace events collection. (round 2 phase 2 batch 1)

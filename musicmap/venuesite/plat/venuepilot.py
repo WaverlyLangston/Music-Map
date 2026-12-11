@@ -16,7 +16,7 @@ import re
 from ..settings import WINDOW_END, WINDOW_START
 from ._util import post_json
 
-VERSION = 2
+VERSION = 3
 SERVER = "https://www.venuepilot.co/graphql"
 QUERY = """query ($accountIds:[Int!]!,$startDate:String!,$endDate:String,$search:String,$searchScope:String,$limit:Int,$page:Int){
  paginatedEvents(arguments:{accountIds:$accountIds,startDate:$startDate,endDate:$endDate,search:$search,searchScope:$searchScope,limit:$limit,page:$page}){
@@ -66,8 +66,23 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
     return out
 
 
+def account_ids(ctx, cfg: dict) -> list[int]:
+    """config account_ids, else read from the venue page's window.venuepilotSettings (v3)."""
+    if cfg.get("account_ids"):
+        return cfg["account_ids"]
+    p = ctx.get(cfg["page_url"], max_age_h=24)
+    m = re.search(r"accountIds\W{1,6}\[([\d,\s\"']+)\]", p.body or "")
+    ids = [int(x) for x in re.findall(r"\d+", m.group(1))] if m else []
+    if not ids:
+        ctx.stats["errors"].append("venuepilot: no accountIds on the page")
+    return ids
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     items, page = [], 1
+    cfg = {**cfg, "account_ids": account_ids(ctx, cfg)}
+    if not cfg["account_ids"]:
+        return []
     while page <= 20:
         payload = {"query": QUERY, "variables": {"accountIds": cfg["account_ids"], "startDate": WINDOW_START.isoformat(),
                                                  "endDate": WINDOW_END.isoformat(), "search": "", "searchScope": "",

@@ -1,0 +1,13 @@
+# Market Hotel: round 2 phase 2 batch 1 (group A)
+venue_id: v_06c461fce24c
+name: Market Hotel
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: venuepilot
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://www.markethotel.org/calendar
+note: VenuePilot widget on the venue calendar page; account id read from the page.
+  (round 2 phase 2 batch 1)

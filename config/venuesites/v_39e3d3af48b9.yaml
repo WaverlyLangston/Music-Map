@@ -1,0 +1,14 @@
+# Judson Memorial Church: round 2 phase 2 batch 1 (group A)
+venue_id: v_39e3d3af48b9
+name: Judson Memorial Church
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.judson.org/calendar?category=Arts
+note: Church calendar; the venue's 'Arts' category holds concerts, theater and dance.
+  (round 2 phase 2 batch 1)

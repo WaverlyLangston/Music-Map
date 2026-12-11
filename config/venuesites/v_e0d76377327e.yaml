@@ -1,0 +1,14 @@
+# The Broadway: round 2 phase 2 batch 1 (group A)
+venue_id: v_e0d76377327e
+name: The Broadway
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.thebroadway.nyc/showcalendar
+note: Squarespace show calendar; tickets via TicketWeb / Eventbrite. (round 2 phase
+  2 batch 1)

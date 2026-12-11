@@ -1,0 +1,15 @@
+# Purgatory: round 2 phase 2 batch 1 (group A)
+venue_id: v_a1179def54d7
+name: Purgatory
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: eventbrite_org
+  tier: 2
+  url_role: third_party_listing
+  organizer_id: '27975284733'
+  organizer_url: https://www.eventbrite.com/o/purgatory-27975284733
+  charge_from_page: true
+note: Wix site whose events widget lists its Eventbrite organizer (linked from purgatorybk.com).
+  (round 2 phase 2 batch 1)
