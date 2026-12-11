@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 4
+VERSION = 5
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -375,8 +375,15 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         if perfs:
             break
     from ..extract import name_in
+    # v5: the title's lead (before '|', ':', 'ft.', 'feat', 'with') names the headliner; names after ft./feat./with
+    # are guests (support); names after '|' or ':' are the band ('Elé Howell Quintet ft. X | A | B')
+    title = ev.get("title") or ""
+    parts = re.split(r"\s+\|\s*|:\s+|\s+(?:ft\.?|feat\.?|featuring|with|w/)\s+", title, maxsplit=1, flags=re.I)
+    lead = parts[0]
+    guest_part = (re.search(r"\s(?:ft\.?|feat\.?|featuring|with|w/)\s+(.*?)(?:\s+\||$)", title, re.I) or [None, ""])[1]
     for p in perfs:
-        p["role"] = "headliner" if name_in(p["name"], ev.get("title")) else "band"
+        p["role"] = "headliner" if name_in(p["name"], lead) else \
+            "support" if guest_part and name_in(p["name"], guest_part) else "band"
     if perfs and not any(p["role"] == "headliner" for p in perfs):
         perfs = [{**p, "role": "unknown"} for p in perfs]
     ptxt = None

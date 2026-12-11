@@ -1,7 +1,7 @@
 # Bar Bayeux: Squarespace events collection /jazz
 venue_id: v_1205f1b20c0b
 name: Bar Bayeux
-config_version: 3
+config_version: 4
 status: accepted
 min_interval: 2
 sources:
@@ -17,6 +17,7 @@ note: "Set times come from the title (WED 8 & 9:30 = two rows; 8-11pm or 6-7:30 
 # Per-venue title pattern (exception to "never split names from titles"; checker-verified): leader / host = headliner,
 # names after "w/" = support; the jam session's house band and duet-set players are headliners.
 title_performers:
+  sep: '\s*(?:,|&|\band\b|\+|w/)\s*'
   prefix: '^(?:mon|tues?|wed|thurs?|fri|sat|sun)[a-z]*\.?\s*(?:\d{1,2}(?::\d\d)?\s*(?:[ap]m)?\s*(?:&|-|–|and)\s*\d{1,2}(?::\d\d)?\s*(?:[ap]m)?\s*)?(?:[-–:]\s*)?'
   patterns:
     - '^jam session\.?\s*house band(?: set)?\s*[-–:]\s*(?P<headliner>.+)$'
