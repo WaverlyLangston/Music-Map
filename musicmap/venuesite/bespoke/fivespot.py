@@ -150,7 +150,10 @@ def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[
             if ln:
                 p["links"] = {}
                 for lab, h in ln:
+                    if re.search(r"\S\s+website\s*$", lab, re.I):
+                        continue        # an act's 'MOMENTUM WEBSITE' button is the group's link, not this player's
                     p["links"].setdefault(link_kind(h), h)
+                p["links"] = p["links"] or None
         # a link for the whole act ('🔗MOMENTUM WEBSITE', '🔗Blue LLama Website') makes the group a performer
         group_links = [(re.sub(r"\s*website\s*$", "", lab, flags=re.I).strip(), h) for t, ls in line_links
                        for lab, h in ls if re.search(r"\S\s+website\s*$", lab, re.I)]

@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from urllib.parse import urlsplit
 from collections import Counter
 import time
 import traceback
@@ -105,28 +106,66 @@ KIND = [("instagram.com", "instagram"), ("facebook.com", "facebook"), ("spotify.
         ("tiktok.com", "tiktok"), ("music.apple.com", "apple_music"), ("linktr.ee", "linktree")]
 
 
+SKIP_HOSTS = re.compile(r"ticket|eventbrite|dice\.fm|squadup|ovationtix|resy|opentable|tock|sevenrooms|google\.|apple\.com/maps|"
+                        r"mailto:|tel:|wikipedia|twitter\.com/intent|x\.com/intent|bit\.ly|linkedin|paypal|venmo|"
+                        r"gofundme|patreon|squarespace|wix|wordpress", re.I)
+
+
+def _act_urls(h: str, venue_host: str | None) -> list[tuple[str, str]]:
+    """(kind, url) social / streaming links, plus 'website' for an external link labelled as a website or whose
+    host carries a word of its own label (an artist's site: 'chrisbotti.com' labelled 'Chris Botti')."""
+    from bs4 import BeautifulSoup
+    out = []
+    for a in BeautifulSoup(h or "", "lxml").select("a[href]"):
+        u = a["href"].strip()
+        if not u.lower().startswith("http") or re.search(r"/(?:share|sharer|intent)[/?]", u):
+            continue
+        k = next((k for host, k in KIND if host in u.lower()), None)
+        if k:
+            out.append((k, u.split("?")[0] if "youtube" not in u else u))
+            continue
+        host = urlsplit(u).netloc.lower().removeprefix("www.")
+        if not host or SKIP_HOSTS.search(u) or (venue_host and venue_host in host):
+            continue
+        lab = a.get_text(" ", strip=True).lower()
+        if re.search(r"\b(?:website|official site|web\s?site|homepage)\b", lab):
+            out.append(("website", u))
+        else:
+            out.append(("website?", u))      # kept only if its host carries the target act's name (below)
+    return out
+
+
+def _host_has_name(u: str, name: str | None) -> bool:
+    host = urlsplit(u).netloc.lower().removeprefix("www.").replace("-", "")
+    toks = [t for t in re.findall(r"[a-z]{4,}", (name or "").lower())]
+    return bool(toks) and all(t in host for t in toks[:2])
+
+
 def act_links(items: list[dict]) -> None:
-    """Performer links printed in an event's own text (contract v1.2): social / streaming links in the event body.
-    Links found in most events are the venue's own and are dropped. One headliner -> its links; otherwise the links
-    stay in extras.act_links (never guessed onto a performer)."""
-    found = []
+    """Performer links printed in an event's own text (contract v1.2): social / streaming / website links in the event
+    body. Links found on most *different* events are the venue's own and are dropped (counted per distinct event
+    title, so a 40-night residency keeps its act's links). One headliner -> its links; otherwise the links stay in
+    extras.act_links (never guessed onto a performer)."""
+    found, keys = [], []
     for it in items:
         h = it.pop("html_for_links", None)
-        urls = []
-        for u in HREF_RX.findall(h or ""):
-            k = next((k for host, k in KIND if host in u.lower()), None)
-            if k and not re.search(r"/(?:share|sharer|intent)[/?]", u):
-                urls.append((k, u.split("?")[0] if "youtube" not in u else u))
-        found.append(urls)
-    cnt = Counter(u for urls in found for _, u in set(urls))
-    common = {u for u, c in cnt.items() if len(items) >= 4 and c >= 0.5 * len(items)}
+        vh = urlsplit(it.get("event_url") or it.get("source_url") or "").netloc.lower().removeprefix("www.") or None
+        found.append(_act_urls(h, vh) if h else [])
+        keys.append(re.sub(r"\W+", " ", (it.get("title") or "").lower()).strip())
+    by_url = {}
+    for key, urls in zip(keys, found):
+        for _, u in set(urls):
+            by_url.setdefault(u, set()).add(key)
+    n_titles = len(set(keys))
+    common = {u for u, ks in by_url.items() if n_titles >= 4 and len(ks) >= 0.5 * n_titles}
     for it, urls in zip(items, found):
-        urls = [(k, u) for k, u in dict.fromkeys(urls) if u not in common]
-        if not urls:
-            continue
         heads = [p for p in it.get("performers") or [] if isinstance(p, dict) and p.get("role") == "headliner"]
         perfs = [p for p in it.get("performers") or [] if isinstance(p, dict)]
         target = heads[0] if len(heads) == 1 else (perfs[0] if len(perfs) == 1 else None)
+        urls = [(k.rstrip("?"), u) for k, u in dict.fromkeys(urls) if u not in common and
+                (k != "website?" or (target is not None and _host_has_name(u, target.get("name"))))]
+        if not urls:
+            continue
         by_kind = {}
         for k, u in urls:
             by_kind.setdefault(k, u)

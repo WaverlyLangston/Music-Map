@@ -3,7 +3,7 @@
 # Eventbrite organizer (31282224397, empty in December). Read from the Google Calendar's public iCal feed.
 venue_id: v_30b93abfc57d
 name: Sour Mouse
-config_version: 4
+config_version: 5
 status: built
 min_interval: 2
 sources:
@@ -18,7 +18,7 @@ sources:
     price_from_description: true
     # the calendar also lists speed dating, foosball, comedy, meetups: keep the music nights only (the venue's own
     # labels 'LIVE MUSIC:' / 'Live:' and jazz / jam / band words)
-    include_title: '\b(?:live(?:\s+music)?\s*:|live music|jazz|jam|band|blues|concert|open mic|dj)\b'
+    include_title: '\b(?:live(?:\s+music)?\s*:|live music|live at sour mouse|jazz|jam|band|blues|concert|open mic|dj)\b'
 note: "v3 (round 2): the Inffuse widget's own feeds via its broker (the Google Calendar's public iCal returns 404). Recurring nights come expanded. Titles carry the lineup ('LIVE MUSIC: A, B, C'); performers not split (no checker-verified pattern yet). Price from the title / description ('$10 advance; $15 day of show', 'No Cover')."
 # contract v1.2 title pattern (exception to 'never split names from titles'; checker-verified): Sour Mouse titles: 'LIVE MUSIC: A, B, C' / 'Live: Act - No Cover' (first act headliner, the rest support), 'X Presents A + B + C', 'Jazz Trio and Jam with Host', 'NYE Party with DJ'; house jazz/jam nights not split.
 title_performers:

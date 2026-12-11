@@ -163,6 +163,27 @@ def title_split(title: str | None, spec: dict | None) -> list[dict]:
     return out
 
 
+def name_in(name: str | None, text: str | None) -> bool:
+    """Lineup name appears in a title, allowing a middle name or a short form ('Elé Salif Howell' ~ 'Elé Howell',
+    'Will Shore' ~ 'William Shore', 'Richard' ~ 'Richie'): exact substring, or the last name as a word plus a first name that matches a word
+    of the text or is a prefix of one (>= 3 letters)."""
+    if not name or not text:
+        return False
+    n, t = name.lower().strip(), text.lower()
+    if n in t:
+        return True
+    toks = re.findall(r"[\w'’.-]+", n)
+    words = re.findall(r"[\w'’.-]+", t)
+    if len(toks) < 2 or toks[-1] not in words:
+        return False
+    f = toks[0]
+    # the last name must match exactly; the first name may be a short form sharing its first three letters
+    return any(w == f or (len(f) >= 3 and len(w) >= 3 and w[:3] == f[:3]) for w in words)
+
+
+CLOSED_RX = re.compile(r"^\W*(?:closed|venue closed)\b", re.I)
+
+
 def _h(*p) -> str:
     return hashlib.sha1("|".join(str(x) for x in p).encode()).hexdigest()[:20]
 
@@ -244,7 +265,10 @@ def norm_price(item: dict) -> dict:
            "free": item.get("free"), "currency": item.get("currency") or None, "price_raw": item.get("price_text")}
     txt = item.get("price_text")
     if txt and out["price_min"] is None:
-        p = PR.parse(txt)
+        # round 2: URLs (dates inside Eventbrite subdomains) and purchase minimums are not prices
+        clean = re.sub(r"https?://\S+|\b[\w.-]+\.(?:com|org|net|nyc)\b\S*", " ", txt)
+        clean = MIN_RX.sub(" ", clean)
+        p = PR.parse(clean) if re.search(r"\d|free|cover|donation", clean, re.I) else None
         if p:
             out["price_min"], out["price_max"] = p.get("min"), p.get("max")
             out["free"] = out["free"] if out["free"] is not None else (True if p.get("free") else None)
@@ -312,10 +336,23 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
         desc = clean_text(it.get("description"))
         if title_performers and not it.get("event_name"):
             it = {**it, "event_name": clean_name_with(it.get("title"), title_performers)}
+        if CLOSED_RX.search(it.get("title") or ""):
+            continue                  # 'CLOSED FOR THE HOLIDAY' is a non-event (round 2)
         if not it.get("performers") and title_performers:
             tp = title_split(it.get("event_name") or it.get("title"), title_performers)
             if tp:
                 it = {**it, "performers": tp, "billing_rule": False}
+        elif title_performers and not any((p or {}).get("role") == "headliner" for p in it["performers"]
+                                          if isinstance(p, dict)):
+            # a lineup that names no headliner (e.g. a FEATURING line without the leader): the act named by the
+            # title (checker-verified pattern) is the headliner, the lineup its band (round 2)
+            tp = [h for h in title_split(it.get("event_name") or it.get("title"), title_performers)
+                  if h["role"] == "headliner"]
+            if tp:
+                names = {h["name"].lower() for h in tp}
+                rest = [{**p, "role": "band"} for p in it["performers"] if isinstance(p, dict)
+                        and p.get("name", "").lower() not in names]
+                it = {**it, "performers": tp + rest, "billing_rule": False}
         perfs = norm_performers(it)
         title_raw = clean_text(it.get("title_raw") or it.get("title"))
         ev_name = clean_text(it.get("event_name")) or clean_event_name(title_raw)

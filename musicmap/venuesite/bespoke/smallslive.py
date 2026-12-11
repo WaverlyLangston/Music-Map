@@ -73,8 +73,12 @@ def parse_event(html: str, url: str, fetched_at: str | None = None) -> list[dict
         name, _, inst = t.partition(" / ")
         if not name.strip() or re.fullmatch(r"(?i)\s*(tba|tbd|tbc|special guests?|guests?)\s*", name):
             continue
-        role = "headliner" if name.strip().lower() in title.lower() else "band"
-        perfs.append({"name": name.strip(), "role": role, "instrument": inst.strip() or None,
+        from ..extract import name_in
+        role = "headliner" if name_in(name.strip(), title) else "band"
+        # round 2: the leader of a jam ('Jam Session Hosted By X', 'Jam in the Cafe with X') is its host
+        jam_host = role == "headliner" and re.search(r"\bjam\b.*\b(?:hosted by|with)\b", title, re.I)
+        perfs.append({"name": name.strip(), "role": role, **({"host": True} if jam_host else {}),
+                      "instrument": inst.strip() or None,
                       "links": {"smallslive": BASE + a["href"]} if a.get("href") else None})
     if perfs and not any(p["role"] == "headliner" for p in perfs):
         perfs = [{**p, "role": "unknown"} for p in perfs]

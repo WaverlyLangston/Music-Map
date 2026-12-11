@@ -30,7 +30,7 @@ INSTR = (r"(?:(?:alto|tenor|baritone|bari|soprano|bass|lead|electric|acoustic|up
          r"trombone|flute|clarinet|guitar|vocals?|voice|violin|viola|cello|vibes|vibraphone|harp|tuba|"
          r"flugelhorn|french horn|horn|accordion|harmonica|banjo|mandolin|turntables|dj|electronics|synths?|"
          r"cuatro|tres|bata|cajon|steelpan|musical director|md|conductor|leader|arranger)")
-LINEUP_RX = re.compile(rf"^(?P<name>[A-Z\u00C0-\u024F][^–—:\-]{{1,60}}?)\s+[–—-]\s+(?P<inst>{INSTR}(?:\s*(?:,|/|&|and)\s*{INSTR})*)\s*$",
+LINEUP_RX = re.compile(rf"^(?P<name>[A-Z\u00C0-\u024F][^–—:\-]{{1,60}}?)\s*[–—-]\s*(?P<inst>{INSTR}(?:\s*(?:,|/|&|and)\s*{INSTR})*)\s*$",
                        re.I)
 
 
@@ -168,9 +168,23 @@ def _with_embeds(perfs: list[dict], embeds: dict) -> list[dict]:
 def _perfs(title: str, musicians: list[dict], spec: dict | None) -> list[dict]:
     """Lineup names that appear in the title are headliners, the rest band (sidemen). When no lineup name is in the
     title, the act named by the title (config title_performers, checker-verified) is the headliner (a group)."""
-    from ..extract import title_split
-    out = [{**m, "role": "headliner" if m["name"].lower() in title.lower() else "band",
-            "name_basis": "lineup"} for m in musicians]
+    from ..extract import name_in, title_split
+    split = title_split(title, spec)
+    heads = [p["name"] for p in split if p["role"] == "headliner"]
+    sups = [p["name"] for p in split if p["role"] == "support"]
+    lead = re.split(r"\b(?:with|w/|feat\.?|featuring)\b|special guests?", title, flags=re.I)[0]
+    group_head = any(re.search(r"\b(?:trio|quartet|quintet|sextet|band|orchestra|ensemble|collective)\b", h, re.I)
+                     for h in heads)
+
+    def role(m):
+        # v5: roles follow the title's structure — names before 'with' / 'special guests' lead; names after it are
+        # guests (support), or band when the lead is a named group they belong to ('X Trio with A and B')
+        if any(name_in(m["name"], h) for h in heads) or (not split and name_in(m["name"], lead)):
+            return "headliner"
+        if any(name_in(m["name"], x) for x in sups) or name_in(m["name"], title):
+            return "band" if group_head and m.get("instrument") else "support"
+        return "band"
+    out = [{**m, "role": role(m), "name_basis": "lineup"} for m in musicians]
     if not any(p["role"] == "headliner" for p in out):
         heads = [{**h, "group": True} if musicians else h for h in title_split(title, spec)]
         out = heads + out

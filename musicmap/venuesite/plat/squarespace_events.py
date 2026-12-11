@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 3
+VERSION = 4
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -312,12 +312,23 @@ def ticket_links(html: str, page_url: str) -> list[tuple[str, str, str]]:
     return out
 
 
+def _link_times(lab: str, u: str) -> list[str]:
+    """Times in a ticket link's label, else in its URL slug ('…-8pm-early-show')."""
+    if re.search(r"\d", lab or ""):
+        t = times_in(_norm_set_text(lab))
+        if t:
+            return t
+    slug = urlsplit(u).path.rsplit("/", 1)[-1]
+    m = re.findall(r"(?<!\d)(\d{1,2})(?:-(\d\d))?(am|pm)\b", slug, re.I)
+    return times_in(" ".join(f"{h}:{mm or '00'}{ap}" for h, mm, ap in m)) if m else []
+
+
 def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: int):
     if not links:
         return None, None
     cands = []
     for lab, u, plat in links:
-        lt = times_in(_norm_set_text(lab)) if re.search(r"\d", lab) else []
+        lt = _link_times(lab, u)
         wd = WD_RX.search(lab)
         wdi = WEEKDAYS.get(wd.group(1).lower()[:3]) if wd else None
         cands.append((lt, wdi, u, plat))
@@ -363,9 +374,9 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         perfs = parse_lineup(src.get(f, []))
         if perfs:
             break
-    title_l = (ev.get("title") or "").lower()
+    from ..extract import name_in
     for p in perfs:
-        p["role"] = "headliner" if p["name"].lower() in title_l else "band"
+        p["role"] = "headliner" if name_in(p["name"], ev.get("title")) else "band"
     if perfs and not any(p["role"] == "headliner" for p in perfs):
         perfs = [{**p, "role": "unknown"} for p in perfs]
     ptxt = None
@@ -376,6 +387,11 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     ptxt = ptxt or cfg.get("price_default")
     links = ticket_links(ev.get("body_html") or "", ev.get("url") or "") + \
         ticket_links(ev.get("excerpt_html") or "", ev.get("url") or "")
+    if not sets and len(links) >= 2:
+        # v4 (round 2): separately ticketed shows ('…-8pm-early-show', '…-10pm-late-show'): one slot per ticket link
+        lt = sorted({t for lab, u, _ in links for t in _link_times(lab, u)})
+        if len(lt) >= 2 and all(int(x[:2]) >= 12 for x in lt):
+            sets, sets_raw = lt, " / ".join(lab or u for lab, u, _ in links)
     slots = sets or [start]
     eid = urlsplit(ev.get("url") or "").path.rstrip("/").rsplit("/", 1)[-1] or None
     items = []

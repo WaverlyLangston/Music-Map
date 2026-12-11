@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = 4
+VERSION = 5
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
 
 
@@ -65,7 +65,12 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
     return out
 
 
-CHARGE_RX = re.compile(r"\$\s?\d+(?:\.\d\d)?\s*(?:music charge|cover(?: charge)?|admission)[^.<\n\"\\{}]{0,40}", re.I)
+CHARGE_RX = re.compile(r"\$\s?\d+(?:\.\d\d)?\s*(?:music charge|cover(?: charge)?|admission)[^.<\n\"\\{}]{0,140}", re.I)
+
+
+FREE_RX = re.compile(r"\bfree (?:with|w/) rsvp\b|\bfree admission\b|\bfree entry\b|\bno cover(?: charge)?\b", re.I)
+DOORS_RX = re.compile(r"\b(\d{1,2}(?::\d\d)?\s*[ap]m)\s*doors\b|\bdoors(?:\s+open)?(?:\s+at)?\s*:?\s*(\d{1,2}(?::\d\d)?\s*[ap]m)",
+                      re.I)
 
 
 def page_charge(html: str) -> str | None:
@@ -100,4 +105,11 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 it["price_text"] = ch
             txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", q.body or ""))
             it["minimum_text"] = purchase_minimum_of(ch, txt)[0]
+            if not it.get("price_text"):
+                fm = FREE_RX.search(txt)
+                if fm:
+                    it["price_text"], it["free"] = fm.group(0), True
+            dm = DOORS_RX.search(txt)
+            if dm:
+                it["doors_text"] = dm.group(1) or dm.group(2)
     return items
