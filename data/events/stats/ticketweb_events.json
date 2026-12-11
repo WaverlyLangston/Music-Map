@@ -12,31 +12,34 @@
  "key": "",
  "terms": "",
  "status": "partial",
- "runtime_s": 219,
- "notes": "blocked: http_403 at https://ticketweb.com/event/queers-of-noise-holigay-edition-bowery-palace-tickets/14427314?REFERRAL_ID=tmfeedbuyat234705&wt.mc_id=aff_BUYAT_234705&camefrom=CFC_BUYAT_234705",
+ "runtime_s": 65,
+ "notes": "blocked: http_403 at https://ticketweb.com/event/yacht-lobsters-soft-rock-of-gramercy-theatre-tickets/14348654",
  "stats": {
-  "urls": 220,
-  "requests": 110,
-  "seen": 107,
-  "dropped_scope": 5,
-  "dropped_scope_always_out_karaoke": 4,
-  "kept": 87,
-  "scope_borderline": 35,
-  "dropped_outside_nyc": 13,
-  "scope_keep": 52,
-  "dropped_scope_generic_dj_without_live_music": 1,
-  "dropped_no_date": 1,
-  "dropped_location_unknown": 1,
-  "blocked_http_403": 1
+  "urls": 699,
+  "requests": 34,
+  "seen": 27,
+  "kept": 20,
+  "scope_keep": 16,
+  "dropped_outside_nyc": 7,
+  "scope_borderline": 4,
+  "blocked_http_403": 1,
+  "image_ocr": {
+   "queued": 2,
+   "processed": 2,
+   "with_performers": 2,
+   "skipped_seen": 0,
+   "errors": 0
+  }
  },
  "fetch": {
-  "fetched": 110,
+  "fetched": 32,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47916156359",
- "finished_at": "2026-12-07T20:56:03+00:00",
+ "run_id": "48829228132",
+ "finished_at": "2026-12-11T16:51:37+00:00",
  "history": [
   {
    "run_id": "47916156359",
@@ -44,6 +47,13 @@
    "runtime_s": 219,
    "finished_at": "2026-12-07T20:56:03+00:00",
    "kept": 87
+  },
+  {
+   "run_id": "48829228132",
+   "status": "partial",
+   "runtime_s": 65,
+   "finished_at": "2026-12-11T16:51:37+00:00",
+   "kept": 20
   }
  ]
 }
