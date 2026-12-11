@@ -399,6 +399,7 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
                 "status_text": ev.get("status_text"), "source_url": ev.get("source_url"),
                 "fetched_at": ev.get("fetched_at") or fetched_at,
                 "description": "\n".join(body_lines or ex_lines) or None,
+                "html_for_links": str(ev.get("body_html") or ev.get("excerpt_html") or "") or None,
                 "extras": {k: v for k, v in {"categories": ev.get("categories"), "sets": len(slots) if len(slots) > 1
                                              else None, "set": i + 1 if len(slots) > 1 else None,
                                              "nights": len(nights) if len(nights) > 1 else None,

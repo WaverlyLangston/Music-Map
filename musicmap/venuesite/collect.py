@@ -99,6 +99,43 @@ SOCIAL_RX = re.compile(r"https?://(?:www\.|open\.|m\.)?(instagram\.com|facebook\
 IMG_RX = re.compile(r"<img[^>]+(?:src|data-src)=[\"']([^\"']+)", re.I)
 
 
+HREF_RX = re.compile(r"href=[\"']([^\"']+)", re.I)
+KIND = [("instagram.com", "instagram"), ("facebook.com", "facebook"), ("spotify.com", "spotify"),
+        ("bandcamp.com", "bandcamp"), ("youtube.com", "youtube"), ("youtu.be", "youtube"), ("soundcloud.com", "soundcloud"),
+        ("tiktok.com", "tiktok"), ("music.apple.com", "apple_music"), ("linktr.ee", "linktree")]
+
+
+def act_links(items: list[dict]) -> None:
+    """Performer links printed in an event's own text (contract v1.2): social / streaming links in the event body.
+    Links found in most events are the venue's own and are dropped. One headliner -> its links; otherwise the links
+    stay in extras.act_links (never guessed onto a performer)."""
+    found = []
+    for it in items:
+        h = it.pop("html_for_links", None)
+        urls = []
+        for u in HREF_RX.findall(h or ""):
+            k = next((k for host, k in KIND if host in u.lower()), None)
+            if k and not re.search(r"/(?:share|sharer|intent)[/?]", u):
+                urls.append((k, u.split("?")[0] if "youtube" not in u else u))
+        found.append(urls)
+    cnt = Counter(u for urls in found for _, u in set(urls))
+    common = {u for u, c in cnt.items() if len(items) >= 4 and c >= 0.5 * len(items)}
+    for it, urls in zip(items, found):
+        urls = [(k, u) for k, u in dict.fromkeys(urls) if u not in common]
+        if not urls:
+            continue
+        heads = [p for p in it.get("performers") or [] if isinstance(p, dict) and p.get("role") == "headliner"]
+        perfs = [p for p in it.get("performers") or [] if isinstance(p, dict)]
+        target = heads[0] if len(heads) == 1 else (perfs[0] if len(perfs) == 1 else None)
+        by_kind = {}
+        for k, u in urls:
+            by_kind.setdefault(k, u)
+        if target is not None and len(urls) == len(by_kind):     # one link per kind: unambiguous for one act
+            target["links"] = {**by_kind, **(target.get("links") or {})}
+        else:
+            it["extras"] = {**(it.get("extras") or {}), "act_links": [u for _, u in urls][:10]}
+
+
 def link_census(ctx) -> dict:
     """What the fetched pages publish that a collector might not read: performer/social/streaming links (links that
     appear on most pages are the venue's own footer and are dropped) and images that look like flyers/posters."""
@@ -141,6 +178,7 @@ def run_one(vid: str, offline: bool = False) -> dict:
             items = [it for it in items if re.search(s["include_title"], it.get("title") or "", re.I)]
         if s.get("exclude_title_all"):
             items = [it for it in items if not re.search(s["exclude_title_all"], it.get("title") or "", re.I)]
+        act_links(items)
         dis = set(ctx.disallowed)
         for it in items:
             it.setdefault("url_role", s.get("url_role", "venue_calendar"))

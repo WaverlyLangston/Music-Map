@@ -207,6 +207,7 @@ def items_for(cal: list[dict], pages: dict[str, dict], cal_url: str, fetched: di
                 "status_text": "sold out" if s.get("sold_out") else None, "room": c["room"],
                 "age_text": ev.get("age_text"),
                 "description": ev.get("description"), "source_url": cal_url, "fetched_at": fetched.get(cal_url),
+                "html_for_links": str(ev.get("desc_el")) if ev.get("desc_el") is not None else None,
                 "date_raw": c["date"].isoformat(),
                 "extras": {k: v for k, v in {"series": ev.get("prefix"), "minimum": ev.get("minimum"),
                                              "set": i + 1 if len(slots) > 1 else None,
