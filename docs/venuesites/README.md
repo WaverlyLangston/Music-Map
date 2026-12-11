@@ -35,6 +35,25 @@ event source, +0.25 × music evidence (≤ 8). Gap = weighted share of missing s
 performers 7, ticket 6, name 5, description 4, performer description 3, performer links 2, other 1. Excluded:
 Bethel Woods (not NYC).
 
+## Phase 2 ordering (round 2): small, hip, DIY rooms first
+`python -m musicmap.venuesite.diy` → `data/venuesites/phase2_rank.csv` (pool: venues past the stage-2 top 40 without a
+collector config). phase2 = 2^(DIY points / 2) × volume2 × √gap.
+- **volume2** = max(stage-2 volume, own × music share) — *own* = December events the venue's own site shows at
+  discovery (aggregators under-list small rooms); *music share* = the venue's in-scope share of its aggregator events
+  (0.5 if unknown). The own count is used only for venues with ≥ 2 DIY points, so a church's or comedy club's own
+  calendar doesn't inflate it.
+- **DIY points** (signals only, no hand boosts): bar / club / nightclub / lounge / cafe / gallery / small music venue
+  +1; arena / stadium / concert hall / campus / museum / church −2; Oh My Rockness venue +2; Dice venue +1; DoNYC
+  +0.5; ≥ 20% of its events from NYC Noise / Club Free Time / Oh My Rockness +0.5; capacity ≤ 400 +1, 400–1000 −0.5,
+  > 1000 −2; ticketing seen at discovery Dice / VenuePilot / Viewcy / Eventbrite / Squarespace / Partiful / none +1,
+  Ticketmaster / Live Nation / AXS / SeeTickets / Etix / Eventim −1.5.
+- **Calibration** (Waverly's examples, `diy.CALIBRATION`, checked never boosted), 2026-12-11: Wonderville 2, Public
+  Records 6, Baby's All Right 13, The Stone 17, TV Eye 19, Gold Sounds 26, Trans-Pecos 31, Littlefield 33, IBEAM 56,
+  Nublu Classic 58, Basement 126, Rubulad 141 of 713. The last two have tiny aggregator counts and no own-site count
+  (Dice widget / no calendar page), which no signal can recover. Nublu 151 has no venue id yet (`n:nublu151`).
+- Group (A collector exists / B known platform without one / C custom) comes from discovery (`probes/<id>.json`);
+  a group-A tag is a hint that the build step confirms.
+
 ## Vetting sheet
 Vetting sheet: https://claude.ai/artifact/3oXQsCC7keKP5nocNPPQYx (10 events per accepted venue: site values, link to
 the source page; label columns `ok` y/n, `wrong_fields` (date, time, price, performers, ticket, name), `correction`).
