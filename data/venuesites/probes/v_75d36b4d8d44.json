@@ -1,0 +1,127 @@
+{
+ "venue_id": "v_75d36b4d8d44",
+ "venue_name": "Terminal 5",
+ "probed_at": "2026-12-11T06:54:02+00:00",
+ "pages": [
+  {
+   "url": "https://www.terminal5nyc.com/calendar",
+   "final_url": "https://www.terminal5nyc.com/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 149604,
+   "blocked": null,
+   "title": "The Bowery Presents",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "aegpresents.engine.adglare.net",
+    "aegwebprod.blob.core.windows.net",
+    "global.ketchcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 29,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1116,
+   "dec_dates_in_text": 0,
+   "seconds": 0.49,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PWK3ZXC"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.terminal5nyc.com/",
+   "final_url": "https://www.terminal5nyc.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 149604,
+   "blocked": null,
+   "title": "The Bowery Presents",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "aegpresents.engine.adglare.net",
+    "aegwebprod.blob.core.windows.net",
+    "global.ketchcdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 29,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1116,
+   "dec_dates_in_text": 0,
+   "seconds": 2.02,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-PWK3ZXC"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.axs.com/events/1645177/ian-asher-tickets?skin=terminal5",
+   "final_url": "https://www.axs.com/events/1645177/ian-asher-tickets?skin=terminal5",
+   "status": 403,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 152513,
+   "blocked": "http_403",
+   "title": "AXS Access Info",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 1,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.axs.com/events/1645177/ian-asher-tickets?skin=terminal5"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 105,
+   "dec_dates_in_text": 0,
+   "seconds": 0.08,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  }
+ ],
+ "group": "B",
+ "collector": "axs",
+ "platforms": [
+  "axs"
+ ],
+ "blocked": false,
+ "own_dec_events": 0
+}

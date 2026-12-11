@@ -1,0 +1,979 @@
+{
+ "venue_id": "v_d174277edec9",
+ "venue_name": "Melrose Ballroom",
+ "probed_at": "2026-12-11T06:54:02+00:00",
+ "pages": [
+  {
+   "url": "http://melroseballroom.com/events",
+   "final_url": "http://melroseballroom.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 498048,
+   "blocked": null,
+   "title": "Events | Explore Our Events \u2014 Melrose Ballroom",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 250,
+    "eventish": 70,
+    "eventish_sample": [
+     "http://melroseballroom.com/events/4th-rope-presents-heelmatic",
+     "http://melroseballroom.com/events/4th-rope-presents-heelmatic?format=ical",
+     "http://melroseballroom.com/events/a-wreath-to-remember",
+     "http://melroseballroom.com/events/a-wreath-to-remember?format=ical",
+     "http://melroseballroom.com/events/afrodesi-new-york",
+     "http://melroseballroom.com/events/afrodesi-new-york?format=ical",
+     "http://melroseballroom.com/events/alex-manga-y-enaldo-barrera-jr-en-queens-ny",
+     "http://melroseballroom.com/events/alex-manga-y-enaldo-barrera-jr-en-queens-ny?format=ical",
+     "http://melroseballroom.com/events/anacondaz-concert-in-new-york",
+     "http://melroseballroom.com/events/anacondaz-concert-in-new-york?format=ical",
+     "http://melroseballroom.com/events/angelo-tsarouchas-live",
+     "http://melroseballroom.com/events/angelo-tsarouchas-live?format=ical"
+    ],
+    "ical": [
+     "http://melroseballroom.com/events/a-wreath-to-remember?format=ical",
+     "http://melroseballroom.com/events/zapatea-tour-usa-2026-queens-ny?format=ical",
+     "http://melroseballroom.com/events/new-years-eve-with-saske-live?format=ical",
+     "http://melroseballroom.com/events/angelo-tsarouchas-live?format=ical",
+     "http://melroseballroom.com/events/ny-cocktail-expo-2027?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 18127,
+   "dec_dates_in_text": 12,
+   "seconds": 0.53,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/events/a-wreath-to-remember]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'12'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-enddate]": [
+              "'to Dec 13'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/events/a-wreath-to-remember]": [
+            "'A Wreath to Remember!'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-12]": [
+              "'Sat, Dec 12, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2026-12-12]": [
+                "'6:00\u202fPM'"
+               ]
+              }
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-date datetime=2026-12-13]": [
+              "'Sun, Dec 13, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2026-12-13]": [
+                "'12:00\u202fAM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+            "'Melrose Ballroom'",
+            {
+             "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=36-08 33rd Street Queens, NY, 11106 United St]": [
+              "'(map)'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=A%20Wreath%2]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/events/a-wreath-to-remember?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'\ud83c\udf84\u2728'",
+            {
+             "strong": [
+              "'A WREATH TO REMEMBER!'"
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            "'Celebrate the holiday season with'",
+            {
+             "strong": [
+              "'iRoses New York x Melrose Ballroom'"
+             ]
+            },
+            "'for a festive evening of creativity, win'"
+           ]
+          },
+          {
+           "p": [
+            "'Create your own'",
+            {
+             "strong": [
+              "'luxurious everlasting Christmas wreath'"
+             ]
+            },
+            "'while enjoying a beautiful night out wit'"
+           ]
+          },
+          {
+           "p": [
+            "'\ud83d\udcc5'",
+            {
+             "strong": [
+              "'Saturday, December 12, 2026'"
+             ]
+            },
+            "br",
+            "'\u23f0'",
+            {
+             "strong": [
+              "'6:00 PM'"
+             ]
+            },
+            "br",
+            "'\ud83d\udccd'",
+            {
+             "strong": [
+              "'Melrose Ballroom \u2013 Queens, NY'"
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "strong": [
+              "'Create. Sip. Celebrate. Take home a wrea'"
+             ]
+            },
+            "'\ud83c\udf84\u2728'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/a-wreath-to-remember]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/events/a-wreath-to-remember]": [
+          "'A Wreath to Remember!'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-12]": [
+            "'Sat, Dec 12, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-12]": [
+              "'6:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-date datetime=2026-12-13]": [
+            "'Sun, Dec 13, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-13]": [
+              "'12:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+          "'Melrose Ballroom'",
+          {
+           "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=36-08 33rd Street Queens, NY, 11106 United St]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=A%20Wreath%2]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/events/a-wreath-to-remember?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'\ud83c\udf84\u2728'",
+          {
+           "strong": [
+            "'A WREATH TO REMEMBER!'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          "'Celebrate the holiday season with'",
+          {
+           "strong": [
+            "'iRoses New York x Melrose Ballroom'"
+           ]
+          },
+          "'for a festive evening of creativity, win'"
+         ]
+        },
+        {
+         "p": [
+          "'Create your own'",
+          {
+           "strong": [
+            "'luxurious everlasting Christmas wreath'"
+           ]
+          },
+          "'while enjoying a beautiful night out wit'"
+         ]
+        },
+        {
+         "p": [
+          "'\ud83d\udcc5'",
+          {
+           "strong": [
+            "'Saturday, December 12, 2026'"
+           ]
+          },
+          "br",
+          "'\u23f0'",
+          {
+           "strong": [
+            "'6:00 PM'"
+           ]
+          },
+          "br",
+          "'\ud83d\udccd'",
+          {
+           "strong": [
+            "'Melrose Ballroom \u2013 Queens, NY'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          {
+           "strong": [
+            "'Create. Sip. Celebrate. Take home a wrea'"
+           ]
+          },
+          "'\ud83c\udf84\u2728'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/a-wreath-to-remember]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://melroseballroom.com/",
+   "final_url": "http://melroseballroom.com/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 294693,
+   "blocked": null,
+   "title": "Melrose Ballroom | Host Unforgettable Events",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 42,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 969,
+   "dec_dates_in_text": 0,
+   "seconds": 1.54,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://melroseballroom.com/events/mega-show-nyc",
+   "final_url": "http://melroseballroom.com/events/mega-show-nyc",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 480883,
+   "blocked": null,
+   "title": "MEGA SHOW NYC  \u2014 Melrose Ballroom",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "MEGA SHOW NYC  \u2014 Melrose Ballroom",
+    "startDate": "2026-11-28T22:00:00-0500",
+    "endDate": "2026-11-29T04:00:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/67b34f96a8b4fa734d7335"
+    ],
+    "location": {
+     "name": "Melrose Ballroom",
+     "address": "36-08 33rd Street\nQueens, NY, 11106\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "MEGA SHOW NYC  \u2014 Melrose Ballroom",
+     "startDate": "2026-11-28T22:00:00-0500",
+     "doorTime": null,
+     "venue": "Melrose Ballroom",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 46,
+    "eventish": 5,
+    "eventish_sample": [
+     "http://melroseballroom.com/events/a-wreath-to-remember",
+     "http://melroseballroom.com/events/make-the-greek-girls-dance-x-tge",
+     "http://melroseballroom.com/events/mega-show-nyc#page",
+     "http://melroseballroom.com/events/mega-show-nyc?format=ical",
+     "https://tickets.eventexpo.net/e/megashow"
+    ],
+    "ical": [
+     "http://melroseballroom.com/events/mega-show-nyc?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 959,
+   "dec_dates_in_text": 1,
+   "seconds": 2.02,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'MEGA SHOW NYC'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-11-28]": [
+            "'Saturday, November 28, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-11-28]": [
+              "'10:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          "br",
+          {
+           "time[class=event-date datetime=2026-11-29]": [
+            "'Sunday, November 29, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-11-29]": [
+              "'4:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'Melrose Ballroom'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'36-08 33rd Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'Queens, NY, 11106'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=36-08 33rd Street Queens, NY, 11106 United St]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=MEGA%20SHOW%]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/events/mega-show-nyc?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=col sqs-col-12 span-12]": [
+      {
+       "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-yui_3_17_2_1_1793106617480_1776]": [
+        {
+         "div[class=sqs-block-content]": [
+          {
+           "figure[class=sqs-block-image-figure image-block-outer-wrapper image-block-v2 design]": [
+            {
+             "div": [
+              {
+               "div[class=intrinsic]": [
+                {
+                 "div[class=image-inset]": [
+                  "div[class=sqs-image-shape-container-element js-image-container content-fit]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "figcaption[class=image-card-wrapper]": [
+              {
+               "div[class=image-card sqs-dynamic-text-container]": [
+                {
+                 "div[class=image-title-wrapper]": [
+                  "div[class=image-title sqs-cdk-dynamic-text]"
+                 ]
+                },
+                {
+                 "div[class=image-subtitle-wrapper]": [
+                  "div[class=image-subtitle sqs-cdk-dynamic-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-yui_3_17_2_1_1793106617480_2239]": [
+        {
+         "div[class=sqs-block-content]": [
+          {
+           "div[class=sqs-block-button-container sqs-button-block-container-system_desktop s]": [
+            {
+             "a[class=sqs-block-button-element--medium sqs-button-element--primary sqs-block href=https://tickets.eventexpo.net/e/megashow]": [
+              "'Get Tickets'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-28T22:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "http://melroseballroom.com/events/mega-show-nyc?format=ical",
+   "final_url": "http://melroseballroom.com/events/mega-show-nyc?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 380,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  },
+  {
+   "url": "http://melroseballroom.com/events/nervy-new-york",
+   "final_url": "http://melroseballroom.com/events/nervy-new-york",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 410049,
+   "blocked": null,
+   "title": "NERVY - New York \u2014 Melrose Ballroom",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "NERVY - New York \u2014 Melrose Ballroom",
+    "startDate": "2026-10-02T20:00:00-0400",
+    "endDate": "2026-10-03T02:00:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/67b34f96a8b4fa734d7335"
+    ],
+    "location": {
+     "name": "Melrose Ballroom",
+     "address": "36-08 33rd Street\nQueens, NY, 11106\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "NERVY - New York \u2014 Melrose Ballroom",
+     "startDate": "2026-10-02T20:00:00-0400",
+     "doorTime": null,
+     "venue": "Melrose Ballroom",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 46,
+    "eventish": 4,
+    "eventish_sample": [
+     "http://melroseballroom.com/events/alex-manga-y-enaldo-barrera-jr-en-queens-ny",
+     "http://melroseballroom.com/events/nervy-new-york#page",
+     "http://melroseballroom.com/events/nervy-new-york?format=ical",
+     "http://melroseballroom.com/events/playgrnd-series-nyc"
+    ],
+    "ical": [
+     "http://melroseballroom.com/events/nervy-new-york?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 761,
+   "dec_dates_in_text": 0,
+   "seconds": 2.2,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'NERVY - New York'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-10-02]": [
+            "'Friday, October 2, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-10-02]": [
+              "'8:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          "br",
+          {
+           "time[class=event-date datetime=2026-10-03]": [
+            "'Saturday, October 3, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-10-03]": [
+              "'2:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'Melrose Ballroom'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'36-08 33rd Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'Queens, NY, 11106'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=36-08 33rd Street Queens, NY, 11106 United St]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=NERVY%20-%20]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/events/nervy-new-york?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=item-pagination-link item-pagination-link--prev href=/events/alex-manga-y-enaldo-barrera-jr-en-queens-ny]": [
+      "div[class=item-pagination-icon icon icon--stroke]",
+      {
+       "span[class=pagination-title-wrapper]": [
+        {
+         "div[class=visually-hidden]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=item-pagination-prev-next]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=events-item-pagination-date]": [
+          "'September 26'"
+         ]
+        },
+        {
+         "h2[class=item-pagination-title]": [
+          "'Alex Manga y Enaldo Barrera Jr. en Queen'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-10-02T20:00:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ],
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 5
+}

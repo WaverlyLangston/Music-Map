@@ -1,0 +1,55 @@
+{
+ "venue_id": "v_4aba065f536f",
+ "venue_name": "United Palace",
+ "probed_at": "2026-12-11T06:54:02+00:00",
+ "pages": [
+  {
+   "url": "https://www.unitedpalace.org/",
+   "final_url": "https://www.unitedpalace.org/",
+   "status": 403,
+   "content_type": "text/html",
+   "bytes": 52,
+   "blocked": "http_403",
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 51,
+   "dec_dates_in_text": 0,
+   "seconds": 0.36,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://ticketmaster.com/wisin-new-york-new-york-12-03-2026/event/0000655C1286C99D",
+   "final_url": "https://ticketmaster.com/wisin-new-york-new-york-12-03-2026/event/0000655C1286C99D",
+   "status": 403,
+   "content_type": "application/json",
+   "bytes": 20,
+   "blocked": "http_403",
+   "json_shape": {
+    "response": "block"
+   },
+   "seconds": 0.39,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  }
+ ],
+ "group": "B",
+ "collector": "ticketmaster",
+ "platforms": [
+  "ticketmaster"
+ ],
+ "blocked": true,
+ "own_dec_events": 0
+}
