@@ -1,0 +1,820 @@
+{
+ "venue_id": "v_34c31de01986",
+ "venue_name": "Lowlands Bar",
+ "probed_at": "2026-12-11T06:54:15+00:00",
+ "pages": [
+  {
+   "url": "https://www.lowlandsbar.com/events",
+   "final_url": "https://www.lowlandsbar.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 386986,
+   "blocked": null,
+   "title": "Events \u2014 LOWLANDS",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 203,
+    "eventish": 74,
+    "eventish_sample": [
+     "https://www.lowlandsbar.com/events/3re9th74wdzssyshenx5hwds57lcc2",
+     "https://www.lowlandsbar.com/events/3re9th74wdzssyshenx5hwds57lcc2?format=ical",
+     "https://www.lowlandsbar.com/events/76ezk5wkmxbwlh9mt6yses4jfedmnd",
+     "https://www.lowlandsbar.com/events/76ezk5wkmxbwlh9mt6yses4jfedmnd?format=ical",
+     "https://www.lowlandsbar.com/events/alphabet-lounge-big-band-1",
+     "https://www.lowlandsbar.com/events/alphabet-lounge-big-band-1?format=ical",
+     "https://www.lowlandsbar.com/events/alphabet-lounge-big-band-2",
+     "https://www.lowlandsbar.com/events/alphabet-lounge-big-band-2?format=ical",
+     "https://www.lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7",
+     "https://www.lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7-mrcah",
+     "https://www.lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7-mrcah-6znjp",
+     "https://www.lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7-mrcah-6znjp?format=ical"
+    ],
+    "ical": [
+     "https://www.lowlandsbar.com/events/alphabet-lounge-big-band-2?format=ical",
+     "https://www.lowlandsbar.com/events/chris-morrissey-satoshi-takeishi-jonathan-goldberger-matt-glassmeyer?format=ical",
+     "https://www.lowlandsbar.com/events/kwtwt3gwllaldh8tbyakhzs3tydj4y-ekzzd-lh8bp-sdzb2-3fpcn-9t98n-g9a42?format=ical",
+     "https://www.lowlandsbar.com/events/3re9th74wdzssyshenx5hwds57lcc2?format=ical",
+     "https://www.lowlandsbar.com/events/tim-berne-aliya-ultan-brandon-seabrook-trevor-dunn-tom-rainey?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 4715,
+   "dec_dates_in_text": 24,
+   "seconds": 0.33,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming]": [
+      "a[class=eventlist-column-thumbnail content-fill href=/events/alphabet-lounge-big-band-2]",
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'14'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/events/alphabet-lounge-big-band-2]": [
+            "'Alphabet Lounge Big Band'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-14]": [
+              "'Monday, December 14, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-14]": [
+                "'8:00\u202fPM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-14]": [
+                "'11:00\u202fPM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Alphabet%20L]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/events/alphabet-lounge-big-band-2?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-description]": [
+          "div[class=sqs-layout sqs-grid-12 columns-12 empty id=item-6ae8f9dbc75ef51790def68f]"
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/alphabet-lounge-big-band-2]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/events/alphabet-lounge-big-band-2]": [
+          "'Alphabet Lounge Big Band'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-14]": [
+            "'Monday, December 14, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-14]": [
+              "'8:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-14]": [
+              "'11:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Alphabet%20L]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/events/alphabet-lounge-big-band-2?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-description]": [
+        "div[class=sqs-layout sqs-grid-12 columns-12 empty id=item-6ae8f9dbc75ef51790def68f]"
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/alphabet-lounge-big-band-2]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 24,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://lowlandsbar.com",
+   "final_url": "https://lowlandsbar.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 314479,
+   "blocked": null,
+   "title": "LOWLANDS",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 20,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 571,
+   "dec_dates_in_text": 0,
+   "seconds": 0.45,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.lowlandsbar.com/contact",
+   "final_url": "https://www.lowlandsbar.com/contact",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 265569,
+   "blocked": null,
+   "title": "Party & Event Booking \u2014 LOWLANDS",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 440,
+   "dec_dates_in_text": 0,
+   "seconds": 0.99,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Party & Event Booking')"
+  },
+  {
+   "url": "https://www.lowlandsbar.com/events/sam-decker-3",
+   "final_url": "https://www.lowlandsbar.com/events/sam-decker-3",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 321716,
+   "blocked": null,
+   "title": "Sam Decker \u2014 LOWLANDS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "Sam Decker \u2014 LOWLANDS",
+    "startDate": "2026-12-01T21:00:00-0500",
+    "endDate": "2026-12-01T23:00:00-0500",
+    "location": {
+     "name": "",
+     "address": "",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Sam Decker \u2014 LOWLANDS",
+     "startDate": "2026-12-01T21:00:00-0500",
+     "doorTime": null,
+     "venue": "",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://www.lowlandsbar.com/events/kevin-sun-jayla-chee-anthony-pearlman-eliza-salem",
+     "https://www.lowlandsbar.com/events/kwtwt3gwllaldh8tbyakhzs3tydj4y-ekzzd-lh8bp-sdzb2-3fpcn",
+     "https://www.lowlandsbar.com/events/sam-decker-3#page",
+     "https://www.lowlandsbar.com/events/sam-decker-3?format=ical"
+    ],
+    "ical": [
+     "https://www.lowlandsbar.com/events/sam-decker-3?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 630,
+   "dec_dates_in_text": 2,
+   "seconds": 2.19,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'Sam Decker'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-01]": [
+            "'Tuesday, December 1, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-01]": [
+              "'9:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-01]": [
+              "'11:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Sam%20Decker]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/events/sam-decker-3?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=item-pagination-link item-pagination-link--prev href=/events/kevin-sun-jayla-chee-anthony-pearlman-eliza-salem]": [
+      "div[class=item-pagination-icon icon icon--stroke]",
+      {
+       "span[class=pagination-title-wrapper]": [
+        {
+         "div[class=visually-hidden]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=item-pagination-prev-next]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=events-item-pagination-date]": [
+          "'November 30'"
+         ]
+        },
+        {
+         "h2[class=item-pagination-title]": [
+          "'Kevin Sun Jayla Chee Anthony Pearlman El'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-01T21:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.lowlandsbar.com/events/sam-decker-3?format=ical",
+   "final_url": "https://www.lowlandsbar.com/events/sam-decker-3?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 262,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.64,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  },
+  {
+   "url": "https://lowlandsbar.com/events",
+   "final_url": "https://lowlandsbar.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 386986,
+   "blocked": null,
+   "title": "Events \u2014 LOWLANDS",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 203,
+    "eventish": 74,
+    "eventish_sample": [
+     "https://lowlandsbar.com/events/3re9th74wdzssyshenx5hwds57lcc2",
+     "https://lowlandsbar.com/events/3re9th74wdzssyshenx5hwds57lcc2?format=ical",
+     "https://lowlandsbar.com/events/76ezk5wkmxbwlh9mt6yses4jfedmnd",
+     "https://lowlandsbar.com/events/76ezk5wkmxbwlh9mt6yses4jfedmnd?format=ical",
+     "https://lowlandsbar.com/events/alphabet-lounge-big-band-1",
+     "https://lowlandsbar.com/events/alphabet-lounge-big-band-1?format=ical",
+     "https://lowlandsbar.com/events/alphabet-lounge-big-band-2",
+     "https://lowlandsbar.com/events/alphabet-lounge-big-band-2?format=ical",
+     "https://lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7",
+     "https://lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7-mrcah",
+     "https://lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7-mrcah-6znjp",
+     "https://lowlandsbar.com/events/bdhf5x8llgntsd5ye4hx4mmzetcls2-jeblx-a552l-lbrg9-4awez-8y8y7-6sznh-jnw9b-y4zze-4jdrn-tht86-chkm7-mrcah-6znjp?format=ical"
+    ],
+    "ical": [
+     "https://lowlandsbar.com/events/alphabet-lounge-big-band-2?format=ical",
+     "https://lowlandsbar.com/events/chris-morrissey-satoshi-takeishi-jonathan-goldberger-matt-glassmeyer?format=ical",
+     "https://lowlandsbar.com/events/kwtwt3gwllaldh8tbyakhzs3tydj4y-ekzzd-lh8bp-sdzb2-3fpcn-9t98n-g9a42?format=ical",
+     "https://lowlandsbar.com/events/3re9th74wdzssyshenx5hwds57lcc2?format=ical",
+     "https://lowlandsbar.com/events/tim-berne-aliya-ultan-brandon-seabrook-trevor-dunn-tom-rainey?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 4715,
+   "dec_dates_in_text": 24,
+   "seconds": 0.28,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming]": [
+      "a[class=eventlist-column-thumbnail content-fill href=/events/alphabet-lounge-big-band-2]",
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'14'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/events/alphabet-lounge-big-band-2]": [
+            "'Alphabet Lounge Big Band'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-14]": [
+              "'Monday, December 14, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-14]": [
+                "'8:00\u202fPM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-14]": [
+                "'11:00\u202fPM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Alphabet%20L]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/events/alphabet-lounge-big-band-2?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-description]": [
+          "div[class=sqs-layout sqs-grid-12 columns-12 empty id=item-6ae8f9dbc75ef51790def68f]"
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/alphabet-lounge-big-band-2]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/events/alphabet-lounge-big-band-2]": [
+          "'Alphabet Lounge Big Band'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-14]": [
+            "'Monday, December 14, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-14]": [
+              "'8:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-14]": [
+              "'11:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Alphabet%20L]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/events/alphabet-lounge-big-band-2?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-description]": [
+        "div[class=sqs-layout sqs-grid-12 columns-12 empty id=item-6ae8f9dbc75ef51790def68f]"
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/alphabet-lounge-big-band-2]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 24,
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "https://lowlandsbar.com/contact",
+   "final_url": "https://lowlandsbar.com/contact",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 265569,
+   "blocked": null,
+   "title": "Party & Event Booking \u2014 LOWLANDS",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 18,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 440,
+   "dec_dates_in_text": 0,
+   "seconds": 1.63,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Party & Event Booking')"
+  }
+ ],
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 24
+}

@@ -1,0 +1,590 @@
+{
+ "venue_id": "v_ab49f3541794",
+ "venue_name": "Alamo Drafthouse Cinema Lower Manhattan",
+ "probed_at": "2026-12-11T06:54:15+00:00",
+ "pages": [
+  {
+   "url": "https://drafthouse.com/nyc/theater/lowermanhattan",
+   "final_url": "https://drafthouse.com/nyc/theater/lowermanhattan",
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 244109,
+   "blocked": null,
+   "title": "New York City | Alamo Drafthouse Cinema",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 45,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://drafthouse.com/show/all-of-a-sudden",
+     "https://drafthouse.com/show/rex-a-dinosaurs-story",
+     "https://drafthouse.com/show/this-symphony-may-contain-hope"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5776,
+   "dec_dates_in_text": 0,
+   "seconds": 4.17,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://drafthouse.com/nyc/theater/lowermanhattan"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=adc-de-list]": [
+      {
+       "li[class=adc-de-list__item ion-text-uppercase]": [
+        {
+         "a[class=adc-de-list__label href=/show/this-symphony-may-contain-hope]": [
+          "'This Symphony May Contain Hope.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=adc-de-list__item ion-text-uppercase]": [
+        {
+         "a[class=adc-de-list__label href=/show/rex-a-dinosaurs-story]": [
+          "'Rex: A Dinosaur's Story'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=adc-de-list__item ion-text-uppercase]": [
+        {
+         "a[class=adc-de-list__label href=/show/all-of-a-sudden]": [
+          "'All of a Sudden'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://drafthouse.com/nyc?showCalendar=true",
+   "final_url": "https://drafthouse.com/nyc?showCalendar=true",
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 410247,
+   "blocked": null,
+   "title": "Alamo Drafthouse NYC | Movie Theaters & Showtimes",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 1,
+    "CollectionPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 68,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://drafthouse.com/event/a24-x-alamo-cinema-club-mandatory-bundle-red-rocket",
+     "https://drafthouse.com/show/all-of-a-sudden",
+     "https://drafthouse.com/show/josephine",
+     "https://drafthouse.com/show/ray-gunn",
+     "https://drafthouse.com/show/this-symphony-may-contain-hope"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 19304,
+   "dec_dates_in_text": 71,
+   "seconds": 0.37,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://drafthouse.com/nyc?showCalendar=true"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=swiper-wrapper id=swiper-wrapper-e3daaf3f3f82410a4]": [
+      {
+       "div[class=swiper-slide swiper-slide-prev swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding image_onl]": [
+            {
+             "a[href=/offers/bfd-tuesdays]": [
+              {
+               "div[class=adc-alamo-picture]": [
+                {
+                 "picture": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=swiper-slide swiper-slide-active swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding not_image]": [
+            {
+             "div[class=adc-alamo-picture]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=adc-container adc-home_slider__hero_slides__main_container adc-contain]": [
+            {
+             "ion-grid[class=adc-home_slider__hero_slides__detail_container ion-no-padding md]": [
+              {
+               "ion-row[class=adc-home_slider__hero_slides__detail_container__row md]": [
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__headline ion-padding-b]": [
+                  "ion-text[class=ion-color ion-color-light md]"
+                 ]
+                },
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__button md]": [
+                  "ion-button[class=adc-button ion-text-uppercase ion-text-center adc-button__primary adc- href=/show/club-kid]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=swiper-slide swiper-slide-next swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding not_image]": [
+            {
+             "div[class=adc-alamo-picture]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=adc-container adc-home_slider__hero_slides__main_container adc-contain]": [
+            {
+             "ion-grid[class=adc-home_slider__hero_slides__detail_container ion-no-padding md]": [
+              {
+               "ion-row[class=adc-home_slider__hero_slides__detail_container__row md]": [
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__headline ion-padding-b]": [
+                  "ion-text[class=ion-color ion-color-light md]"
+                 ]
+                },
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__button md]": [
+                  "ion-button[class=adc-button ion-text-uppercase ion-text-center adc-button__primary adc- href=/show/violent-night-2]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=swiper-slide swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding image_onl]": [
+            {
+             "a[href=http://alamomart.com]": [
+              {
+               "div[class=adc-alamo-picture]": [
+                {
+                 "picture": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=swiper-slide swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding not_image]": [
+            {
+             "div[class=adc-alamo-picture]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=adc-container adc-home_slider__hero_slides__main_container adc-contain]": [
+            {
+             "ion-grid[class=adc-home_slider__hero_slides__detail_container ion-no-padding md]": [
+              {
+               "ion-row[class=adc-home_slider__hero_slides__detail_container__row md]": [
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__headline ion-padding-b]": [
+                  "ion-text[class=ion-color ion-color-light md]"
+                 ]
+                },
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__button md]": [
+                  "ion-button[class=adc-button ion-text-uppercase ion-text-center adc-button__primary adc- href=/news/holiday-menu-2026]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=swiper-slide swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding not_image]": [
+            {
+             "div[class=adc-alamo-picture]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=adc-container adc-home_slider__hero_slides__main_container adc-contain]": [
+            {
+             "ion-grid[class=adc-home_slider__hero_slides__detail_container ion-no-padding md]": [
+              {
+               "ion-row[class=adc-home_slider__hero_slides__detail_container__row md]": [
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__headline ion-padding-b]": [
+                  "ion-text[class=ion-color ion-color-light md]"
+                 ]
+                },
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__button md]": [
+                  "ion-button[class=adc-button ion-text-uppercase ion-text-center adc-button__primary adc- href=/news/destination-planet-holiday]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=swiper-slide swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding not_image]": [
+            {
+             "div[class=adc-alamo-picture]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=adc-container adc-home_slider__hero_slides__main_container adc-contain]": [
+            {
+             "ion-grid[class=adc-home_slider__hero_slides__detail_container ion-no-padding md]": [
+              {
+               "ion-row[class=adc-home_slider__hero_slides__detail_container__row md]": [
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__headline ion-padding-b]": [
+                  "ion-text[class=ion-color ion-color-light md]"
+                 ]
+                },
+                {
+                 "ion-col[class=adc-home_slider__hero_slides__detail_container__button md]": [
+                  "ion-button[class=adc-button ion-text-uppercase ion-text-center adc-button__primary adc- href=https://giftshop.drafthouse.com/products/avengers-doomsday-popcorn-buc]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=swiper-slide swiper_slide]": [
+        {
+         "div[class=adc-home_slider__hero_slides]": [
+          {
+           "ion-col[class=adc-home_slider__hero_slides__image_container ion-no-padding image_onl]": [
+            {
+             "a[href=/event/a24-x-alamo-cinema-club-mandatory-bundle-red-rocket]": [
+              {
+               "div[class=adc-alamo-picture]": [
+                {
+                 "picture": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=adc-movie-card__content]": [
+      {
+       "a[class=adc-movie-card__text-link href=/show/josephine]": [
+        {
+         "ion-card-title[class=adc-card-title adc-movie-card__title ion-inherit-color md]": [
+          "'Josephine'"
+         ]
+        }
+       ]
+      },
+      {
+       "ion-label[class=adc-card-description adc-movie-card__headline sc-ion-label-md-h sc-ion]": [
+        "'Channing Tatum and Gemma Chan star in th'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Monthly Calendar')"
+  },
+  {
+   "url": "https://drafthouse.com/show/all-of-a-sudden",
+   "final_url": "https://drafthouse.com/show/all-of-a-sudden",
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 282019,
+   "blocked": null,
+   "title": "All of a Sudden | Alamo Drafthouse Cinema",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 35,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://drafthouse.com/show/all-of-a-sudden",
+     "https://drafthouse.com/show/all-of-a-sudden#mainContent",
+     "https://drafthouse.com/show/theaters"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6294,
+   "dec_dates_in_text": 0,
+   "seconds": 1.58,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://drafthouse.com/show/all-of-a-sudden"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('All of a Sudden')"
+  },
+  {
+   "url": "https://drafthouse.com/show/rex-a-dinosaurs-story",
+   "final_url": "https://drafthouse.com/show/rex-a-dinosaurs-story",
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 280345,
+   "blocked": null,
+   "title": "Rex: A Dinosaur's Story | Alamo Drafthouse Cinema",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 35,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://drafthouse.com/show/rex-a-dinosaurs-story",
+     "https://drafthouse.com/show/rex-a-dinosaurs-story#mainContent",
+     "https://drafthouse.com/show/theaters"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6454,
+   "dec_dates_in_text": 0,
+   "seconds": 1.8,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://drafthouse.com/show/rex-a-dinosaurs-story"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Rex: A Dinosaur's Story')"
+  },
+  {
+   "url": "https://drafthouse.com/show/this-symphony-may-contain-hope",
+   "final_url": "https://drafthouse.com/show/this-symphony-may-contain-hope",
+   "status": 200,
+   "content_type": "text/html;charset=UTF-8",
+   "bytes": 283312,
+   "blocked": null,
+   "title": "This Symphony May Contain Hope. | Alamo Drafthouse Cinema",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 35,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://drafthouse.com/show/theaters",
+     "https://drafthouse.com/show/this-symphony-may-contain-hope",
+     "https://drafthouse.com/show/this-symphony-may-contain-hope#mainContent"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6493,
+   "dec_dates_in_text": 0,
+   "seconds": 1.84,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://drafthouse.com/show/this-symphony-may-contain-hope"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('This Symphony May Contain Hope.')"
+  }
+ ],
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 0
+}

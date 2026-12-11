@@ -1,0 +1,1048 @@
+{
+ "venue_id": "v_10cf8894a842",
+ "venue_name": "Film Society of Lincoln Center",
+ "probed_at": "2026-12-11T06:54:15+00:00",
+ "pages": [
+  {
+   "url": "https://www.filmlinc.org/events/film-comment-best-of-2026/",
+   "final_url": "https://www.filmlinc.org/events/film-comment-best-of-2026/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 210396,
+   "blocked": null,
+   "title": "Film Comment Live: Best of 2026",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Film Comment Live: Best of 2026",
+    "description": "Join Film Comment magazine for its annual overview of the hi",
+    "image": {
+     "@type": "ImageObject",
+     "url": "https://wp.filmlinc.org/wp-content/uploads/2026/09/Film-Comm",
+     "width": 1920,
+     "height": 1080
+    },
+    "startDate": "2026-12-09T19:00:00-05:00",
+    "location": {
+     "@type": "MovieTheater",
+     "name": "Amphitheater at Elinor Bunin Munroe Film Center"
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Film at Lincoln Center",
+     "url": "https://www.filmlinc.org",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.filmlinc.org/wp-content/themes/filmlinc-headless"
+     },
+     "sameAs": [
+      4,
+      "https://www.facebook.com/filmlinc"
+     ]
+    },
+    "performer": [
+     4,
+     {
+      "@type": "Person",
+      "name": "Devika Girish"
+     }
+    ],
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Film Comment Live: Best of 2026",
+     "startDate": "2026-12-09T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Amphitheater at Elinor Bunin Munroe Film Center",
+     "has_address": false,
+     "performers": 4,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 24,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2469,
+   "dec_dates_in_text": 2,
+   "seconds": 1.09,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col gap-6 max-w-md]": [
+      {
+       "div[class=flex gap-4]": [
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_twitter]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'x'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_facebook]": [
+          {
+           "span[class=sr-only]": [
+            "'facebook'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_instagram]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'instagram'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.youtube.com/user/filmlincdotcom]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'youtube'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG]": [
+          {
+           "span[class=sr-only]": [
+            "'spotify'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.linkedin.com/company/filmlinc]": [
+          {
+           "span[class=sr-only]": [
+            "'linkedin'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-col gap-4]": [
+        {
+         "p[class=text-sm]": [
+          "'Be the first to hear exciting news and a'"
+         ]
+        },
+        {
+         "form[class=flex items-center group relative]": [
+          "input[class=flex w-full shadow-sm transition-colors file:border-0 file:bg-transpar]",
+          {
+           "button[class=p-2 text-black group-focus-within:text-black/30 hover:text-black trans]": [
+            {
+             "span[class=sr-only]": [
+              "'Submit'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-09T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.filmlinc.org/",
+   "final_url": "https://www.filmlinc.org/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 802744,
+   "blocked": null,
+   "title": "Film at Lincoln Center",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 98,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG",
+     "https://www.filmlinc.org/events/film-comment-best-of-2026/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 9361,
+   "dec_dates_in_text": 9,
+   "seconds": 2.37,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://static.rolex.com/clocks/2025/film_lincoln_center_mobile_HTML_320x70/rolex.html"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col md:flex-row gap-10]": [
+      {
+       "div[class=relative w-full md:w-1/2]": [
+        {
+         "a[class=block relative href=/events/film-comment-best-of-2026/]": [
+          "img[class=object-cover aspect-video]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-col w-full md:w-1/2 justify-between]": [
+        {
+         "div[class=flex flex-col gap-6]": [
+          {
+           "div": [
+            {
+             "div[class=inline-flex items-center gap-[6px] rounded-sm border transition-colors]": [
+              "span[class=h-3.5 w-3.5 md:h-4 md:w-4 flex items-center justify-center]",
+              "'Event'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[href=/events/film-comment-best-of-2026/]": [
+            {
+             "h3[class=text-[24px] font-normal font-body leading-none tracking-[0.02em] xl:te]": [
+              "'Film Comment Live: Best of 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "p[class=text-[18px] font-normal font-body leading-[1.35] tracking-[0.02em] xl:]": [
+            "'Free event on December 10'"
+           ]
+          },
+          {
+           "div[class=typography prose dark:prose-invert text-foreground max-w-none prose lg]": [
+            {
+             "p": [
+              "'Join'",
+              {
+               "i": [
+                "'Film Comment'"
+               ]
+              },
+              "'magazine editors and a panel of special '",
+              {
+               "i": [
+                "'Film Comment'"
+               ]
+              },
+              "'\u2019s year-end critics\u2019 poll.'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=mt-6 md:mt-4]": [
+          {
+           "a[class=inline-flex items-center justify-center gap-2 whitespace-nowrap rounde href=/events/film-comment-best-of-2026/]": [
+            "'Learn More'",
+            "span[class=inline-flex shrink-0]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=flex flex-col gap-6]": [
+      {
+       "div": [
+        {
+         "div[class=inline-flex items-center gap-[6px] rounded-sm border transition-colors]": [
+          "span[class=h-3.5 w-3.5 md:h-4 md:w-4 flex items-center justify-center]",
+          "'Event'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/film-comment-best-of-2026/]": [
+        {
+         "h3[class=text-[24px] font-normal font-body leading-none tracking-[0.02em] xl:te]": [
+          "'Film Comment Live: Best of 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=text-[18px] font-normal font-body leading-[1.35] tracking-[0.02em] xl:]": [
+        "'Free event on December 10'"
+       ]
+      },
+      {
+       "div[class=typography prose dark:prose-invert text-foreground max-w-none prose lg]": [
+        {
+         "p": [
+          "'Join'",
+          {
+           "i": [
+            "'Film Comment'"
+           ]
+          },
+          "'magazine editors and a panel of special '",
+          {
+           "i": [
+            "'Film Comment'"
+           ]
+          },
+          "'\u2019s year-end critics\u2019 poll.'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.filmlinc.org/daily/film-at-lincoln-center-unveils-winter-2027-lineup/",
+   "final_url": "https://www.filmlinc.org/daily/film-at-lincoln-center-unveils-winter-2027-lineup/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 327883,
+   "blocked": null,
+   "title": "Film at Lincoln Center Unveils Winter 2027 Lineup",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 69,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 29232,
+   "dec_dates_in_text": 7,
+   "seconds": 1.07,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col gap-6 max-w-md]": [
+      {
+       "div[class=flex gap-4]": [
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_twitter]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'x'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_facebook]": [
+          {
+           "span[class=sr-only]": [
+            "'facebook'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_instagram]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'instagram'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.youtube.com/user/filmlincdotcom]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'youtube'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG]": [
+          {
+           "span[class=sr-only]": [
+            "'spotify'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.linkedin.com/company/filmlinc]": [
+          {
+           "span[class=sr-only]": [
+            "'linkedin'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-col gap-4]": [
+        {
+         "p[class=text-sm]": [
+          "'Be the first to hear exciting news and a'"
+         ]
+        },
+        {
+         "form[class=flex items-center group relative]": [
+          "input[class=flex w-full shadow-sm transition-colors file:border-0 file:bg-transpar]",
+          {
+           "button[class=p-2 text-black group-focus-within:text-black/30 hover:text-black trans]": [
+            {
+             "span[class=sr-only]": [
+              "'Submit'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.filmlinc.org/films/minotaur/",
+   "final_url": "https://www.filmlinc.org/films/minotaur/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 413021,
+   "blocked": null,
+   "title": "Minotaur",
+   "jsonld_types": {
+    "Movie": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 51,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3972,
+   "dec_dates_in_text": 6,
+   "seconds": 1.46,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col gap-6 max-w-md]": [
+      {
+       "div[class=flex gap-4]": [
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_twitter]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'x'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_facebook]": [
+          {
+           "span[class=sr-only]": [
+            "'facebook'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_instagram]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'instagram'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.youtube.com/user/filmlincdotcom]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'youtube'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG]": [
+          {
+           "span[class=sr-only]": [
+            "'spotify'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.linkedin.com/company/filmlinc]": [
+          {
+           "span[class=sr-only]": [
+            "'linkedin'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-col gap-4]": [
+        {
+         "p[class=text-sm]": [
+          "'Be the first to hear exciting news and a'"
+         ]
+        },
+        {
+         "form[class=flex items-center group relative]": [
+          "input[class=flex w-full shadow-sm transition-colors file:border-0 file:bg-transpar]",
+          {
+           "button[class=p-2 text-black group-focus-within:text-black/30 hover:text-black trans]": [
+            {
+             "span[class=sr-only]": [
+              "'Submit'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.filmlinc.org/films/la-gradiva/",
+   "final_url": "https://www.filmlinc.org/films/la-gradiva/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 386304,
+   "blocked": null,
+   "title": "La Gradiva",
+   "jsonld_types": {
+    "Movie": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 50,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4547,
+   "dec_dates_in_text": 15,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col gap-6 max-w-md]": [
+      {
+       "div[class=flex gap-4]": [
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_twitter]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'x'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_facebook]": [
+          {
+           "span[class=sr-only]": [
+            "'facebook'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_instagram]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'instagram'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.youtube.com/user/filmlincdotcom]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'youtube'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG]": [
+          {
+           "span[class=sr-only]": [
+            "'spotify'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.linkedin.com/company/filmlinc]": [
+          {
+           "span[class=sr-only]": [
+            "'linkedin'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-col gap-4]": [
+        {
+         "p[class=text-sm]": [
+          "'Be the first to hear exciting news and a'"
+         ]
+        },
+        {
+         "form[class=flex items-center group relative]": [
+          "input[class=flex w-full shadow-sm transition-colors file:border-0 file:bg-transpar]",
+          {
+           "button[class=p-2 text-black group-focus-within:text-black/30 hover:text-black trans]": [
+            {
+             "span[class=sr-only]": [
+              "'Submit'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.filmlinc.org/films/fatherland/",
+   "final_url": "https://www.filmlinc.org/films/fatherland/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 343652,
+   "blocked": null,
+   "title": "Fatherland",
+   "jsonld_types": {
+    "Movie": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 52,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG"
+    ],
+    "ical": [
+     "https://www.filmcomment.com/cannes-2026-no-2-historical-fictions-podcast-fatherland/"
+    ],
+    "pagination": []
+   },
+   "text_len": 4247,
+   "dec_dates_in_text": 6,
+   "seconds": 1.73,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col gap-6 max-w-md]": [
+      {
+       "div[class=flex gap-4]": [
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_twitter]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'x'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_facebook]": [
+          {
+           "span[class=sr-only]": [
+            "'facebook'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_instagram]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'instagram'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.youtube.com/user/filmlincdotcom]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'youtube'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG]": [
+          {
+           "span[class=sr-only]": [
+            "'spotify'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.linkedin.com/company/filmlinc]": [
+          {
+           "span[class=sr-only]": [
+            "'linkedin'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-col gap-4]": [
+        {
+         "p[class=text-sm]": [
+          "'Be the first to hear exciting news and a'"
+         ]
+        },
+        {
+         "form[class=flex items-center group relative]": [
+          "input[class=flex w-full shadow-sm transition-colors file:border-0 file:bg-transpar]",
+          {
+           "button[class=p-2 text-black group-focus-within:text-black/30 hover:text-black trans]": [
+            {
+             "span[class=sr-only]": [
+              "'Submit'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  },
+  {
+   "url": "https://www.filmlinc.org/films/all-of-a-sudden/",
+   "final_url": "https://www.filmlinc.org/films/all-of-a-sudden/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 420051,
+   "blocked": null,
+   "title": "All of a Sudden",
+   "jsonld_types": {
+    "Movie": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "self.__next_f",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 56,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5002,
+   "dec_dates_in_text": 6,
+   "seconds": 1.72,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=flex flex-col gap-6 max-w-md]": [
+      {
+       "div[class=flex gap-4]": [
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_twitter]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'x'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_facebook]": [
+          {
+           "span[class=sr-only]": [
+            "'facebook'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.filmlinc.org/mb_instagram]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'instagram'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.youtube.com/user/filmlincdotcom]": [
+          "div[class=w-6 h-6 rounded-full flex items-center justify-center bg-black group-h]",
+          {
+           "span[class=sr-only]": [
+            "'youtube'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://open.spotify.com/show/7JAd2zBeMtczVKVx4FRaGG]": [
+          {
+           "span[class=sr-only]": [
+            "'spotify'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=text-black hover:text-page-link group href=https://www.linkedin.com/company/filmlinc]": [
+          {
+           "span[class=sr-only]": [
+            "'linkedin'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=flex flex-col gap-4]": [
+        {
+         "p[class=text-sm]": [
+          "'Be the first to hear exciting news and a'"
+         ]
+        },
+        {
+         "form[class=flex items-center group relative]": [
+          "input[class=flex w-full shadow-sm transition-colors file:border-0 file:bg-transpar]",
+          {
+           "button[class=p-2 text-black group-focus-within:text-black/30 hover:text-black trans]": [
+            {
+             "span[class=sr-only]": [
+              "'Submit'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Get Tickets')"
+  }
+ ],
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "wordpress",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 1
+}

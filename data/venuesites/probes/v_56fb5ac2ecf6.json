@@ -1,21 +1,26 @@
 {
  "venue_id": "v_56fb5ac2ecf6",
  "venue_name": "Rubulad",
- "probed_at": "2026-12-11T06:54:09+00:00",
+ "probed_at": "2026-12-11T06:54:15+00:00",
  "pages": [
   {
    "url": "https://rubulad.com/",
    "final_url": "https://rubulad.com/",
-   "status": 429,
+   "status": 200,
    "content_type": "text/html; charset=\"utf-8\"",
-   "bytes": 0,
-   "blocked": "http_429",
-   "title": null,
+   "bytes": 407802,
+   "blocked": null,
+   "title": "Login \u2022 Instagram",
    "jsonld_types": {},
    "jsonld_events": 0,
    "jsonld_sample": [],
-   "markers": [],
-   "script_hosts": [],
+   "markers": [
+    "application/json",
+    "graphql"
+   ],
+   "script_hosts": [
+    "static.cdninstagram.com"
+   ],
    "feeds": [],
    "links": {
     "total": 0,
@@ -24,10 +29,20 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 0,
+   "text_len": 17,
    "dec_dates_in_text": 0,
-   "seconds": 0.55,
+   "seconds": 1.18,
    "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.instagram.com/_n/mainfeed/"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -35,7 +50,7 @@
    "final_url": "https://bsky.app/profile/donyc.bsky.social",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 46417,
+   "bytes": 46418,
    "blocked": null,
    "title": "@donyc.bsky.social on Bluesky",
    "jsonld_types": {
@@ -60,7 +75,7 @@
    },
    "text_len": 226,
    "dec_dates_in_text": 0,
-   "seconds": 0.22,
+   "seconds": 0.46,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
