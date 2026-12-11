@@ -81,3 +81,8 @@
   and Terra Blues "Doc / Bryan Band" co-leader roles (open, minor). Bar LunAtico, Groove and Sour Mouse not accepted
   (reasons in `acceptance.csv`).
 - New-field vetting rows (4 per accepted venue, 68) are the "Round 2 changes" tab of the vetting sheet.
+
+## SmallsLIVE price source order (Waverly, 2026-12-11 13:14 ET)
+- Where SmallsLIVE is confirmed as officially affiliated with a room and consistently matches it, SmallsLIVE counts as
+  the third price/event source for that room: the venue's own website, then its ticket page, then SmallsLIVE.
+  Pending: SmallsLIVE is already the collector for Smalls, Mezzrow and Jazzcultural (VS4); see open decision 11.
