@@ -96,7 +96,38 @@ def test_fivespot_blocks():
     assert _names(mon) == ["Jihee Heo"] and mon["ticket_url"] is None
     assert _names(ben) == ["Ben Barnett", "Ray Gallon", "Clovis Nicholas", "Chris Latona"]
     assert ben["title"] == "BEN BARNETT QUARTET" and ben["price_min"] is None and ben["start_local"] == "20:00"
-    assert dh["status"] == "sold_out" and dh["performers"] is None and dh["start_local"] == "19:00"
+    assert dh["status"] == "sold_out" and dh["start_local"] == "19:00"
+    assert _names(dh) == ["Tatiana Eva-Marie", "the Blue LLama Jazz Club House Band"]    # per-venue title pattern
     assert nye["ticket_url"].startswith("https://www.eventbrite.com/e/") and nye["price_min"] == 45
     assert _names(nye) == ["Diana “Gitesha” Hernandez", "Lucy Galliher", "Mark Everett Nelms", "Cam Yen",
                            "Kai Mandelbaum"]
+
+
+def test_fivespot_links_group_subtitle():
+    html = """<main>
+    <div class="sqs-block sqs-block-html"><p><strong>DEC 08 (TUE.) [MOMENTUM]</strong></p>
+    <p>Joy Hanson - Vocals</p><p>Kobi Abcede - Drums</p>
+    <p>🔗<a href="https://www.momentum-collective.com/">MOMENTUM WEBSITE</a></p>
+    <p>8PM-10PM (Doors Open: 5:30PM)</p></div>
+    <div class="sqs-block sqs-block-button"><a href="https://resy.com/cities/new-york-ny/venues/five-spot-jazz?date=2026-12-08&seats=2">RESV.</a></div>
+    <div class="sqs-block sqs-block-html"><p><strong>DEC 10 (THUR.) [JIM SNIDERO QUARTET]</strong></p>
+    <p>RECORD RELEASE "HOUSE OF TRANE"</p>
+    <p>Jim Snidero - Alto Saxophone 🔗<a href="https://jimsnidero.com/">W</a><a href="https://jimsnidero.com/">eb</a>
+    🔗<a href="https://www.instagram.com/jimsnidero/?hl=en">I</a><a href="https://www.instagram.com/jimsnidero/?hl=en">G</a></p>
+    <p>Stefan Karlsson - Piano 🔗<a href="https://stefankarlssonjazz.com/">Web</a></p>
+    <p>8PM-10PM (Doors Open: 5:30PM)</p></div>
+    <div class="sqs-block sqs-block-html"><p><strong>DEC 11 (FRI.) [Double Header: Tatiana Eva-Marie, and the Blue LLama Jazz Club House Band]</strong></p></div>
+    <div class="sqs-block sqs-block-html"><p>🔗<a href="https://bluellamaclub.com/">Blue LLama Website</a></p><p>7PM–11PM</p></div>
+    </main>"""
+    its = fivespot(html, "https://www.fivespotjazz.com/upcomingshows", "2026-12-07T21:00:00+00:00")
+    mo, js, dh = its
+    assert mo["event_name"] == "MOMENTUM"
+    assert [(p["name"], p["role"], p.get("group")) for p in mo["performers"]] == [
+        ("MOMENTUM", "headliner", True), ("Joy Hanson", "band", None), ("Kobi Abcede", "band", None)]
+    assert mo["performers"][0]["links"] == {"website": "https://www.momentum-collective.com/"}
+    assert js["event_name"] == 'JIM SNIDERO QUARTET – RECORD RELEASE "HOUSE OF TRANE"'
+    assert js["performers"][0]["links"] == {"website": "https://jimsnidero.com/",
+                                            "instagram": "https://www.instagram.com/jimsnidero/?hl=en"}
+    assert js["performers"][1]["links"] == {"website": "https://stefankarlssonjazz.com/"}
+    assert [p["name"] for p in dh["performers"]] == ["Tatiana Eva-Marie", "the Blue LLama Jazz Club House Band"]
+    assert dh["performers"][1]["links"] == {"website": "https://bluellamaclub.com/"} and dh["start"].endswith("19:00:00")

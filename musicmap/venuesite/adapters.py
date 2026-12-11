@@ -75,6 +75,31 @@ class Ctx:
         self._note(p, url)
         return p
 
+    def get_bytes(self, url: str, timeout: float = 45) -> bytes | None:
+        """Binary GET (images for OCR) through the same session, throttle and requests log; not cached."""
+        if self.f.offline:
+            return None
+        t0 = time.time()
+        disallowed = not self.f.allowed(url)
+        self.f._throttle(url)
+        try:
+            r = self.f.s.get(url, timeout=timeout)
+            st, body = r.status_code, r.content
+        except Exception as e:  # noqa: BLE001
+            st, body = -1, b""
+            if len(self.stats["errors"]) < 10:
+                self.stats["errors"].append(f"{type(e).__name__} {url[:100]}")
+        self.stats["seconds"] += time.time() - t0
+        self.stats["requests"] += 1
+        self.stats["bytes"] += len(body)
+        self.stats["statuses"][str(st)] = self.stats["statuses"].get(str(st), 0) + 1
+        if disallowed:
+            self.stats["robots_disallowed"] += 1
+            self.disallowed.append(url)
+        self.log.append({"url": url[:300], "status": st, "from_cache": False, "robots_disallowed": disallowed,
+                         "binary": True})
+        return body if 200 <= st < 300 else None
+
     def _note(self, p, url: str | None = None):
         u = url or p.url
         if p.robots_disallowed:

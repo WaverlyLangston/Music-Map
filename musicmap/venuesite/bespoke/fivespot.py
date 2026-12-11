@@ -11,7 +11,7 @@ import re
 from datetime import date, datetime, timedelta
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 from ..extract import NY, times_in
 from ..plat.squarespace_events import TICKET_HOSTS, html_lines, parse_lineup, price_line
@@ -30,11 +30,50 @@ def _year_for(mo: int, d: int, today: date) -> date:
     return min(cands, key=lambda c: abs((c - today).days))
 
 
-def _block_lines(b) -> list[str]:
+LINK_KINDS = [("instagram.com", "instagram"), ("facebook.com", "facebook"), ("spotify.com", "spotify"),
+              ("bandcamp.com", "bandcamp"), ("youtube.com", "youtube"), ("youtu.be", "youtube"),
+              ("soundcloud.com", "soundcloud"), ("tiktok.com", "tiktok"), ("twitter.com", "twitter"), ("x.com/", "x")]
+
+
+def link_kind(href: str) -> str:
+    return next((k for h, k in LINK_KINDS if h in href.lower()), "website")
+
+
+def _block_lines_links(b) -> list[tuple[str, list[tuple[str, str]]]]:
+    """Lines of a text block with the links printed on each line ('Name - Instrument 🔗Web 🔗IG').
+    Link labels are not text of the show; a label split over two <a>s with one href counts once."""
     b = BeautifulSoup(str(b), "lxml")
+    found = []
     for a in b.select("a"):
-        a.decompose()                       # link labels ('Web', 'IG') are not text of the show
-    return [re.sub(r"\s*🔗\s*", " ", ln).strip() for ln in html_lines(b) if ln.replace("🔗", "").strip()]
+        found.append((a.get_text(" ", strip=True), a.get("href") or ""))
+        a.replace_with(NavigableString(f" ⟦{len(found) - 1}⟧ "))
+    out = []
+    for ln in html_lines(b):
+        idx = [int(i) for i in re.findall(r"⟦(\d+)⟧", ln)]
+        txt = re.sub(r"⟦\d+⟧", " ", ln)
+        txt = re.sub(r"\s*🔗\s*", " ", txt)
+        txt = re.sub(r"\s+", " ", txt).strip()
+        links, seen = [], set()
+        for i in idx:
+            lab, h = found[i]
+            if h and h not in seen:
+                seen.add(h)
+                labs = [found[j][0] for j in idx if found[j][1] == h]
+                links.append(("".join(labs) if len(labs) > 1 else lab, h))
+        if txt or links:
+            out.append((txt, links))
+    # a line holding only links belongs to the line above it
+    merged = []
+    for txt, links in out:
+        if not txt and merged:
+            merged[-1] = (merged[-1][0], merged[-1][1] + links)
+        elif txt or links:
+            merged.append((txt, links))
+    return merged
+
+
+def _block_lines(b) -> list[str]:
+    return [t for t, _ in _block_lines_links(b) if t]
 
 
 def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[dict]:
@@ -51,16 +90,18 @@ def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[
             lab, u = a.get_text(" ", strip=True), urljoin(page_url, a["href"])
             cur["buttons"].append((lab, u))
             continue
-        lines = _block_lines(b)
-        if not lines:
+        ll = _block_lines_links(b)
+        lines = [t for t, _ in ll if t]
+        if not ll:
             continue
         head = " ".join(lines[:2])
         m = HEAD_RX.match(head)
         if m:
-            cur = {"head": head, "m": m, "lines": lines, "buttons": [], "links": [a["href"] for a in b.select("a[href]")]}
+            cur = {"head": head, "m": m, "lines": lines, "buttons": [], "line_links": ll}
             shows.append(cur)
         elif cur is not None:
             cur["lines"] += lines
+            cur["line_links"] += ll
     items = []
     for s in shows:
         m = s["m"]
@@ -86,8 +127,52 @@ def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[
             perfs = [{"name": ln.strip()} for ln in body if ln.strip().lower() == title.lower()][:1]
         for p in perfs:
             p["role"] = "headliner" if p["name"].lower() in title.lower() else "band"
+        # v2: links printed after each performer's line ('Name - Instrument 🔗Web 🔗IG')
+        line_links = s.get("line_links") or []
+        for p in perfs:
+            ln = next((ls for t, ls in line_links if t.lower().startswith(p["name"].lower())), None)
+            if ln:
+                p["links"] = {}
+                for lab, h in ln:
+                    p["links"].setdefault(link_kind(h), h)
+        # a link for the whole act ('🔗MOMENTUM WEBSITE', '🔗Blue LLama Website') makes the group a performer
+        group_links = [(re.sub(r"\s*website\s*$", "", lab, flags=re.I).strip(), h) for t, ls in line_links
+                       for lab, h in ls if re.search(r"\S\s+website\s*$", lab, re.I)]
+        double = re.match(r"^double\s+header\s*:\s*(.+)$", title, re.I)
+        if double and not perfs:        # 'Double Header: A, and the B House Band' (pattern checked by the checker)
+            perfs = [{"name": n.strip(" ,"), "role": "headliner", "name_basis": "title_pattern"}
+                     for n in re.split(r",\s*(?:and\s+)?|\s+and\s+", double.group(1)) if n.strip(" ,")]
+        for gname, h in group_links:
+            hit = next((p for p in perfs if gname.lower() in p["name"].lower()), None)
+            if hit is not None and hit.get("role") == "headliner":
+                hit.setdefault("links", {})["website"] = h
+                if double:
+                    hit["group"] = True
+            elif gname.lower() == title.lower() or gname.lower() in title.lower():
+                for p in perfs:
+                    if p["role"] == "headliner":
+                        p["role"] = "band"
+                perfs.insert(0, {"name": title if gname.lower() == title.lower() else gname, "role": "headliner",
+                                 "group": True, "links": {"website": h}})
         if perfs and not any(p["role"] == "headliner" for p in perfs):
             perfs = [{**p, "role": "unknown"} for p in perfs]
+        # v2: the full name as published: 'EVERY MONDAY [JIHEE HEO] w/ Jam Session'; a dated show is its bracket
+        # name plus any subtitle line under the heading ('RECORD RELEASE "HOUSE OF TRANE"')
+        if m.group("every"):
+            hl = next((ln for ln in s["lines"][:2] if "]" in ln), s["lines"][0])
+            ev_name = (s["lines"][0] + " " + hl if hl != s["lines"][0] and "]" not in s["lines"][0] else hl).strip()
+            for p in perfs:
+                if p["role"] == "headliner":
+                    p["host"] = True
+        else:
+            sub = []
+            for ln in body:
+                if ln == tline or parse_lineup([ln]) or ln.lower() == title.lower() or price_line([ln]):
+                    break
+                if re.sub(r"[^A-Za-z]", "", ln) and ln != ln.upper():
+                    break           # only an all-caps subtitle line is part of the name, not description prose
+                sub.append(ln)
+            ev_name = title + (" – " + " ".join(sub) if sub and len(" ".join(sub)) <= 80 else "")
         ptxt = price_line(body)
         free = True if ptxt and re.search(r"no music charge|no cover|free\b", ptxt, re.I) else None
         tk = next(((u, plat) for lab, u in s["buttons"] for k, plat in TICKET_HOSTS.items() if k in u), (None, None))
@@ -95,7 +180,7 @@ def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[
         sold = any(re.search(r"sold\s*out", lab, re.I) for lab, _ in s["buttons"])
         for n in nights:
             items.append({
-                "title": title, "date": n.isoformat(),
+                "title": title, "event_name": ev_name, "title_raw": s["head"], "date": n.isoformat(),
                 "start": f"{n.isoformat()}T{ts[0]}:00" if ts else None,
                 "end": f"{n.isoformat()}T{ts[1]}:00" if len(ts) > 1 and int(ts[1][:2]) >= 6 else None,
                 "time_text": tline, "doors_text": doors_m.group(1) if doors_m else None,
@@ -115,9 +200,102 @@ def parse_page(html: str, page_url: str, fetched_at: str | None = None) -> list[
     return items
 
 
+# ------------------------------------------------------------------ weekly poster (OCR) -----------------------
+# Each week's show poster (an image above that week's shows, named 'SHOW POSTER DEC08-DEC13') prints the music cover,
+# which the page text doesn't: 'MUSIC COVER | (MONDAY SPECIAL: NO MUSIC CHARGE) / TUE-THUR: $20 PER GUEST |
+# FRI-SUN: $30 PER GUEST'. Read with tesseract (free; installed in Actions) and applied to the shows of that poster's
+# dates. Waverly's pattern ($20 Tue-Thu, $30 Fri-Sun, Monday free) is a cross-check only (`expected_cover`).
+DAYIX = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+POSTER_RANGE = re.compile(r"(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s*(\d{1,2})(?:\s*-\s*(JAN|FEB|MAR|APR|MAY|JUN|"
+                          r"JUL|AUG|SEP|OCT|NOV|DEC)\s*(\d{1,2}))?", re.I)
+COVER_RX = re.compile(r"\b(MON|TUE|WED|THU|FRI|SAT|SUN)[A-Z]*\s*(?:-|–|TO)\s*(MON|TUE|WED|THU|FRI|SAT|SUN)[A-Z]*\s*[:.]?\s*"
+                      r"\$\s?(\d{1,3})(?:\.\d\d)?\s*(PER\s+(?:GUEST|PERSON))?", re.I)
+
+
+def posters(html: str, page_url: str, today: date) -> list[dict]:
+    """Poster images in page order with the date range in their file name."""
+    soup = BeautifulSoup(html, "lxml")
+    out, seen = [], set()
+    for img in (soup.select_one("main") or soup).select("img"):
+        src = img.get("data-src") or img.get("data-image") or img.get("src") or ""
+        if "poster" not in src.lower() or src in seen:
+            continue
+        seen.add(src)
+        name = re.sub(r"[+_%20]+", " ", src.rsplit("/", 1)[-1])
+        m = POSTER_RANGE.search(name)
+        if not m:
+            continue
+        a = _year_for(MONTHS[m.group(1).lower()], int(m.group(2)), today)
+        b = _year_for(MONTHS[(m.group(3) or m.group(1)).lower()], int(m.group(4) or m.group(2)), today)
+        out.append({"url": urljoin(page_url, src.split("?")[0]), "first": a, "last": b})
+    return out
+
+
+def cover_from_text(txt: str) -> dict:
+    """OCR text -> {weekday: price, ...}, 'mon_free', the line it came from."""
+    t = re.sub(r"[ \t]+", " ", txt.upper().replace("§", "$").replace("S20", "$20").replace("S30", "$30"))
+    out = {"by_day": {}, "raw": []}
+    for m in COVER_RX.finditer(t):
+        a, b, price = DAYIX[m.group(1)[:3].lower()], DAYIX[m.group(2)[:3].lower()], float(m.group(3))
+        for d in range(a, b + 1):
+            out["by_day"][d] = price
+        out["raw"].append(m.group(0).strip())
+    if re.search(r"MONDAY\s+SPECIAL\s*:?\s*NO\s+MUSIC\s+CHARGE", t):
+        out["by_day"].setdefault(0, 0.0)
+        out["raw"].append("MONDAY SPECIAL: NO MUSIC CHARGE")
+    return out
+
+
+def ocr(img: bytes) -> str | None:
+    import shutil
+    import subprocess
+    if not img or not shutil.which("tesseract"):
+        return None
+    r = subprocess.run(["tesseract", "stdin", "stdout", "--psm", "11"], input=img, capture_output=True, timeout=120)
+    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else None
+
+
+def apply_posters(items: list[dict], cover: list[dict], expected: dict | None) -> list[dict]:
+    exp = {DAYIX[k[:3].lower()]: float(v) for k, v in (expected or {}).items()}
+    for it in items:
+        d = date.fromisoformat(it["date"])
+        pc = next((c for c in cover if c["first"] <= d <= c["last"] and d.weekday() in c["by_day"]), None)
+        if pc is None:
+            continue
+        price = pc["by_day"][d.weekday()]
+        ex = it.setdefault("extras", {})
+        ex["poster_ocr"] = {"url": pc["url"], "text": " | ".join(pc["raw"])}
+        if exp:
+            ex["poster_ocr"]["pattern_check"] = "agrees" if exp.get(d.weekday()) == price else "differs"
+        if it.get("price_text") or it.get("price_min") is not None or it.get("free"):
+            continue        # the page's own words win over the poster
+        if it.get("status_text") == "sold out" and not it.get("ticket_url"):
+            continue        # e.g. Dec 11: a private party on the poster, SOLD OUT on the page — no public cover
+        if price == 0:
+            it["free"], it["price_text"] = True, "No music charge (weekly poster)"
+        else:
+            it["price_min"] = it["price_max"] = price
+            it["price_text"] = f"Music cover ${price:g} per guest (weekly poster)"
+    return items
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     p = ctx.get(cfg.get("url", URL))
     if not p.ok:
         return []
-    return [it for it in parse_page(p.body, p.url, p.fetched_at)
-            if WINDOW_START <= date.fromisoformat(it["date"]) <= WINDOW_END]
+    items = [it for it in parse_page(p.body, p.url, p.fetched_at)
+             if WINDOW_START <= date.fromisoformat(it["date"]) <= WINDOW_END]
+    if cfg.get("poster_ocr", True) and hasattr(ctx, "get_bytes"):
+        today = datetime.fromisoformat(p.fetched_at).astimezone(NY).date() if p.fetched_at else date.today()
+        cover = []
+        for ps in posters(p.body, p.url, today):
+            if ps["last"] < WINDOW_START or ps["first"] > WINDOW_END:
+                continue
+            txt = ocr(ctx.get_bytes(ps["url"] + "?format=1500w"))
+            if txt:
+                c = cover_from_text(txt)
+                if c["by_day"]:
+                    cover.append({**ps, **c})
+        ctx.stats.setdefault("notes", []).append(f"posters read by OCR: {len(cover)}")
+        items = apply_posters(items, cover, cfg.get("expected_cover"))
+    return items

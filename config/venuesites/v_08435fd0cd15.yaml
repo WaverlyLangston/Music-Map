@@ -1,12 +1,14 @@
 # Five Spot Jazz: free-form Squarespace page /upcomingshows (text + button blocks, not an events collection)
 venue_id: v_08435fd0cd15
 name: Five Spot Jazz
-config_version: 1
+config_version: 2
 status: accepted
 min_interval: 2
+poster_ocr: true          # weekly show poster -> music cover by weekday (tesseract in Actions)
+expected_cover: {mon: 0, tue: 20, wed: 20, thu: 20, fri: 30, sat: 30, sun: 30}   # Waverly's pattern: cross-check only
 sources:
   - adapter: bespoke
     bespoke: fivespot
     tier: 4
     url_role: venue_calendar
-note: "One text block per show (DEC 09 (WED.) [BAND], lineup 'Name - Instrument', 8PM-10PM, Doors Open 5:30PM) followed by a RESV. (Resy reservation, kept in extras, not a ticket), SOLD OUT or ticket button. EVERY MONDAY [JIHEE HEO] expands to the remaining Mondays of the window. Upcoming only; /pastshows is a video archive."
+note: "v2 (round 2): per-performer Web/IG links from the line they follow; an act link ('MOMENTUM WEBSITE') makes the group a performer; event_name = bracket name + all-caps subtitle line ('JIM SNIDERO QUARTET – RECORD RELEASE ...'), EVERY MONDAY heading kept as published with the host as headliner; per-venue title pattern 'Double Header: A, and B' -> both headliners; cover from the weekly poster by OCR. One text block per show (DEC 09 (WED.) [BAND], lineup 'Name - Instrument', 8PM-10PM, Doors Open 5:30PM) followed by a RESV. (Resy reservation, kept in extras, not a ticket), SOLD OUT or ticket button. EVERY MONDAY [JIHEE HEO] expands to the remaining Mondays of the window. Upcoming only; /pastshows is a video archive."
