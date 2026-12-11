@@ -47,7 +47,7 @@ EVENT_TYPES = [
                                  r"concert|celebration)\b", re.I)),
     ("happy_hour", re.compile(r"\bhappy\s*hour\b", re.I)),
     ("holiday_show", re.compile(r"\b(?:christmas|xmas|hanukk?ah|chanukah|kwanzaa|holiday|new\s+year'?s(?:\s+eve)?|nye|"
-                                r"solstice|festivus|yule(?:tide)?)\b", re.I)),
+                                r"solstice|festivus|yule(?:tide)?|holigay|holidaze|mistletoe|santa|xmas)\b", re.I)),
     ("residency", re.compile(r"\bresidency\b|\bin\s+residence\b|\bevery\s+(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\b|"
                              r"\bweekly\b", re.I)),
 ]
