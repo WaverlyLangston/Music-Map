@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 9
+VERSION = 10
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -117,6 +117,18 @@ def _ld_event(soup) -> dict | None:
     return None
 
 
+def _class_cats(el, sel: str) -> list[str]:
+    """v10: tags/categories as the page marks them: linked labels, else 'tag-live-music' / 'category-dj' class tokens."""
+    out = [_txt(c) for c in el.select(sel)] if hasattr(el, "select") else []
+    cls = (el.get("class") or []) if hasattr(el, "get") else []
+    out += [re.sub(r"^(?:tag|category)-", "", c).replace("-", " ") for c in cls if re.match(r"(?:tag|category)-.", c)]
+    seen, res = set(), []
+    for c in out:
+        if c and c.lower() not in seen:
+            seen.add(c.lower()); res.append(c)
+    return res
+
+
 def parse_list(html: str, page_url: str) -> list[dict]:
     """Collection page -> base events (one per article)."""
     soup = BeautifulSoup(html, "lxml")
@@ -129,7 +141,7 @@ def parse_list(html: str, page_url: str) -> list[dict]:
         out.append({"title": _txt(a.select_one(".eventlist-title")), "url": urljoin(page_url, link["href"]) if link else None,
                     "dates": m["dates"], "times": m["times"], "multiday": "multiday" in cls or len(set(m["dates"])) > 1,
                     "excerpt_html": str(ex) if ex else "", "past": "eventlist-event--past" in cls,
-                    "categories": [_txt(c) for c in a.select(".eventlist-cats a, .eventlist-tags a, .event-tags a")] or None,
+                    "categories": _class_cats(a, ".eventlist-cats a, .eventlist-tags a, .event-tags a") or None,
                     "status_text": _txt(a.select_one(".eventlist-datetag-status")) or None,
                     "source_url": page_url})
     return out
@@ -171,6 +183,8 @@ def parse_event_page(html: str, page_url: str) -> dict:
                     m["times"] = [t0] + ([t1] if t1 else [])
     return {"title": _txt(item.select_one(".eventitem-title")), "dates": m["dates"], "times": m["times"],
             "multiday": "multiday" in cls or len(set(m["dates"])) > 1, "body_html": str(body) if body else "",
+            "categories": _class_cats(item, ".eventitem-meta-cats a, .eventitem-meta-tags a, .eventitem-cats a, "
+                                            ".eventitem-tags a") or None,
             "url": page_url}
 
 
@@ -337,7 +351,7 @@ def _link_times(lab: str, u: str) -> list[str]:
 MONTHS3 = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 
 
-def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: int):
+def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: int, title: str = ""):
     if not links:
         return None, None
     cands = []
@@ -357,6 +371,14 @@ def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: i
         cands = [c for c, d in dated if d is None or d == (night.day, night.month)]
         if len(same) == 1 and n_slots == 1:
             return same[0][2], same[0][3]
+        if len(same) > 1 and n_slots == 1 and title:
+            # several links dated this night (two rooms): the one whose slug carries a title word the others lack
+            words = {w for w in re.findall(r"[a-z0-9]{3,}", title.lower())}
+            def _sc(u):
+                return len(words & set(re.findall(r"[a-z0-9]{3,}", urlsplit(u).path.lower())))
+            sc = sorted(((_sc(c[2]), c) for c in same), key=lambda x: -x[0])
+            if sc[0][0] > sc[1][0]:
+                return sc[0][1][2], sc[0][1][3]
         if not cands:
             return None, None
     exact = [c for c in cands if hhmm in c[0] and (c[1] is None and n_nights == 1 or c[1] == night.weekday())]
@@ -455,7 +477,7 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     items = []
     for night in nights:
         for i, t in enumerate(slots):
-            tk, plat = match_ticket(links, night, t, len(nights), len(slots))
+            tk, plat = match_ticket(links, night, t, len(nights), len(slots), ev.get("title") or "")
             cal = (night + timedelta(days=1)) if t and int(t[:2]) < 6 else night
             single = len(nights) == 1 and len(slots) == 1
             sfx = (f"@{night.isoformat()}" if len(nights) > 1 else "") + (f"#set{i + 1}" if len(slots) > 1 else "")
@@ -567,7 +589,8 @@ def collect(ctx, cfg: dict) -> list[dict]:
             if q.ok:
                 d = parse_event_page(q.body, q.url)
                 e = {**e, "body_html": d["body_html"], "fetched_at": q.fetched_at,
-                     "title": e.get("title") or d["title"]}
+                     "title": e.get("title") or d["title"],
+                     "categories": e.get("categories") or d.get("categories")}
                 if d["dates"]:
                     e.update(dates=d["dates"], times=d["times"] or e.get("times"),
                              multiday=d["multiday"] or e.get("multiday"))

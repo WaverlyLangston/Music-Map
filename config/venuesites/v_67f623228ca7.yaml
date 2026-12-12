@@ -1,7 +1,7 @@
 # Friends and Lovers: round 2 phase 2 batch 3 (group A)
 venue_id: v_67f623228ca7
 name: Friends and Lovers
-config_version: 4
+config_version: 5
 status: building
 min_interval: 2
 sources:
@@ -14,6 +14,7 @@ sources:
   - excerpt
   - body
   times_from_text: true
+  detail: true
   exclude_title_all: \b(?:social|dating|speed dating|trivia|comedy|workshop|class)\b
   include_category: live music|\bdj\b
   include_in_description: true
