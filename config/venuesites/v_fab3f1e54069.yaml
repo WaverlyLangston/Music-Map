@@ -1,0 +1,13 @@
+# Rough Trade NYC: round 2, group B (DICE venue page)
+venue_id: v_fab3f1e54069
+name: Rough Trade NYC
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: rough-trade-below-eoklo
+  detail: true
+note: 'DICE venue page dice.fm/venue/rough-trade-below-eoklo (discovery tagged it turntable; its shows sell on DICE). On hold with the other DICE venues until the browser check (Waverly 2026-12-12).'

@@ -1,0 +1,13 @@
+# The Sultan Room: round 2, group B (DICE venue page)
+venue_id: v_70567ccd8144
+name: The Sultan Room
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: the-sultan-room-e27w
+  detail: true
+note: 'DICE venue page dice.fm/venue/the-sultan-room-e27w (discovery tagged it turntable; its shows sell on DICE). On hold with the other DICE venues until the browser check (Waverly 2026-12-12).'
