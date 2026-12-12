@@ -443,6 +443,7 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     ptxt = ptxt or cfg.get("price_default")
     links = ticket_links(ev.get("body_html") or "", ev.get("url") or "") + \
         ticket_links(ev.get("excerpt_html") or "", ev.get("url") or "")
+    links = [x for i, x in enumerate(links) if x[1] not in [y[1] for y in links[:i]]]   # v10: page + excerpt repeat links
     if not sets and len(links) >= 2:
         # v4 (round 2): separately ticketed shows ('…-8pm-early-show', '…-10pm-late-show'): one slot per ticket link
         lt = sorted({t for lab, u, _ in links for t in _link_times(lab, u)})
