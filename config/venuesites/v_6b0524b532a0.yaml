@@ -1,7 +1,7 @@
 # Starr Bar: round 2 phase 2 batch 3 (group A)
 venue_id: v_6b0524b532a0
 name: Starr Bar
-config_version: 1
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -14,5 +14,12 @@ sources:
   - excerpt
   - body
   times_from_text: true
-  exclude_title_all: \b(?:comedy|boot camp|stand-?up|trivia|karaoke|drag|burlesque|workshop|class)\b
-note: Squarespace events collection; comedy and non-music nights excluded. (round 2 phase 2 batch 3)
+  exclude_title_all: \b(?:comedy|boot camp|stand-?up|trivia|karaoke|drag|burlesque|workshop|class|movie|film|dirty dancing)\b
+note: 'Squarespace events collection; comedy and non-music nights excluded. (round 2 phase 2 batch 3) Title pattern (contract v1.2, checker-verified): Starr Bar: ''DJ Name'', ''Name on the Decks'', ''Art
+  Rock with DJ'', ''Country Line dancing: … with the Band''.'
+title_performers:
+  patterns:
+  - ^(?P<headliner>dj [^:]+)$
+  - ^(?P<headliner>.+?) on the decks$
+  - ^art rock with (?P<headliner>.+)$
+  - ^country line dancing:.+? with (?:the )?(?P<headliner>.+)$

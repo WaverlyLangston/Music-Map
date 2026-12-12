@@ -1,7 +1,7 @@
 # Brooklyn Art Haus: round 2 phase 2 batch 3 (group A)
 venue_id: v_ad00b3f6578d
 name: Brooklyn Art Haus
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -11,4 +11,5 @@ sources:
   organizer_id: '65148790433'
   organizer_url: https://www.eventbrite.com/o/brooklyn-art-haus-65148790433
   charge_from_page: true
-note: Eventbrite organizer behind the venue's shows-events page. (round 2 phase 2 batch 3)
+  include_title: \b(?:jam|vinyl|folk\w*|concert|band|music|dj|remix|loops|heritage hybrids|songwriters?|sings?)\b
+note: 'Eventbrite organizer behind the venue''s shows-events page. (round 2 phase 2 batch 3) Mixed programming (comedy, writing, dance, circus): music nights kept by title.'

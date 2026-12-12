@@ -1,12 +1,12 @@
 # Roulette: round 2 phase 2 batch 3 (group A)
 venue_id: v_7e0fa4eada51
 name: Roulette
-config_version: 1
-status: building
+config_version: 2
+status: deferred
 min_interval: 2
 sources:
 - adapter: venuepilot
   tier: 2
   url_role: venue_calendar
   page_url: https://roulette.org/calendar/
-note: VenuePilot widget on the calendar page; account id read from the page. (round 2 phase 2 batch 3)
+note: 'VenuePilot widget on the calendar page; account id read from the page. (round 2 phase 2 batch 3) Deferred: the VenuePilot account id isn''t in the page HTML (widget loads it by script).'
