@@ -273,3 +273,10 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   Now: `dice_venue` collector (dice.fm/venue/<slug> __NEXT_DATA__ profile.sections[].events; event pages for lineup,
   doors, age, price) — first batch: Basement, Union Pool, Pianos, Sleepwalk, Alphaville, Saint Vitus, Cassette, Gold
   Sounds, The Delancey, Madame X (slugs from probes' dice.fm/venue links). Then two runs, one checker, integrate.
+- **2026-12-12 ~11:30 ET (session 2) — Dice batch 1 built.** `plat/dice_venue.py` v3 (DICE venue page Next.js data;
+  each event page's serialized store: lineup with DICE's headliner flag, doors when different, age, all-in price,
+  DICE tags; list-cut guard when a venue's 30-event list ends before Dec 31). Stable over two runs
+  (48962690560/48962881583): Union Pool 11, Pianos 13, Sleepwalk 19, Alphaville 28, Saint Vitus 9, Cassette 21, Gold
+  Sounds 9, The Delancey 6, Madame X 3, Public Records 16. Basement deferred (DICE page empty; site is a JS app).
+  Next: checker (ping Waverly first), accept, integrate, vetting tab "Dice batch 1"; then Rubulad (group C) and more
+  Dice venues.
