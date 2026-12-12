@@ -1,7 +1,7 @@
 # Elsewhere: round 2, phase 2 batch 4 (group A)
 venue_id: v_eb0c184e86fe
 name: Elsewhere
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -11,4 +11,14 @@ sources:
   organizer_id: '105655500371'
   organizer_url: https://www.eventbrite.com/o/elsewhere-105655500371
   charge_from_page: true
-note: 'Eventbrite organizer of the venue (elsewhere.club/events links to it; rooms Zone One, The Hall, Rooftop). (round 2 phase 2 batch 4)'
+  exclude_title_all: \s@\s|\b(?:99 scott|knockdown cent|h0l0)\b
+note: 'Elsewhere Presents shows at other venues (@ 99 Scott, Knockdown Center, H0L0) excluded. Title pattern (checker-verified): Elsewhere titles are comma lists of acts, optionally after a presents/NYE prefix, with ''w/'' support and a '' - '' tour/anniversary suffix. Eventbrite organizer of the venue (elsewhere.club/events links to it; rooms Zone One, The Hall, Rooftop). (round 2 phase 2 batch 4)'
+title_performers:
+  drop: \s*(?:&|\+|and)\s*(?:friends|more|guests)\b
+  sep: \s*,\s+|\s+\+\s+|\s*&\s+(?=[A-Z])
+  patterns:
+  - ^(?:lpr presents|elsewhere new year's eve)\s*:\s*(?P<headliner>.+?)$
+  - ^(?P<headliner>[^:]+?)\s+-\s+[^,]+?\s+w/\s+(?P<support>.+)$
+  - ^(?P<headliner>[^:]+?)\s+w/\s+(?P<support>.+)$
+  - ^(?P<headliner>[^:]+?)\s+-\s+(?:till|personal|all my|el tour|big soaps|americas|act two|in the round)\b.*$
+  - ^(?!.*\b(?:party|night|takeover|anniversary|summit|intenso|parad|rave|prom|presents|new year|with|by|yalda|disco|club)\b)(?P<headliner>[^:]+?)(?:\s+\((?:live|dj set|extended set|open to close|live hybrid)\))?$
