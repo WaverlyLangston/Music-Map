@@ -77,3 +77,13 @@
   start. iCal times are converted to local before extraction.
 - **Mixed-programming venues** (bars, cafes, churches) need a venue-specific music filter (`include_title`,
   `include_category`, `include_in_description`, `exclude_title_all`); the checker confirms no music night is lost.
+- (2026-12-12, batch 3) Python's `urllib.robotparser` ignores `*` wildcards, so Squarespace's default `Disallow: /*?tag=*`
+  (and `?format=json`, `?month=`) was never flagged. `fetch.py` now matches RFC 9309 (wildcards, `$`, longest match,
+  Allow wins ties). Prefer a site's plain list URL over tag/query views.
+- A Squarespace page often carries two ticket buttons: a site-wide "TICKETS" left from an old show and the event's own
+  (often unlabeled) link. Dice slugs carry the date ('-18th-dec-'): use it. When the event page and the list excerpt
+  both carry a link, count it once.
+- Squarespace tags live as `tag-…` / `category-…` class tokens on the event article; read them from the event page.
+- Doors/start in prose: 'Doors 7PM Music 8PM' (the time after "doors" is never the start), bare hours ('Doors at 6!',
+  'Show starts at 7!') are evening pm; doors later than the listed start stay dropped (T8 placeholder rule).
+- Many DIY-venue nights are DJ/dance nights or name acts only in prose: they are collected but few reach the map (M5, ES1).

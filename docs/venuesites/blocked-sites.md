@@ -35,3 +35,6 @@ Emitted events carrying the flag: **54** (all Bar LunAtico).
 - **TicketWeb event pages** (2026-12-11): the event pipeline's `ticketweb_events` collector got HTTP 403 after ~30 of
   699 pages from Actions and stopped. Left blocked (no retries around it). Affects the VS4 price exception for
   SmallsLIVE rooms.
+
+- 2026-12-12: robots.txt wildcard rules now flagged (RFC 9309). Friends and Lovers' `?tag=` lists are disallowed; the
+  collector reads `/upcoming` instead (allowed). Checkers also find `?format=json` disallowed on Squarespace sites.
