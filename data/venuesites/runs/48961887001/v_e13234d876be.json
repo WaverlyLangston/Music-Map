@@ -1,0 +1,64 @@
+{
+ "run_id": "48961887001",
+ "venue_id": "v_e13234d876be",
+ "offline": false,
+ "finished_at": "2026-12-12T10:13:54.334420+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 10,
+  "pages_with_act_links": 5,
+  "act_link_kinds": {
+   "spotify.com": 4,
+   "instagram.com": 1,
+   "facebook.com": 1,
+   "twitter.com": 1,
+   "music.apple.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": [
+  "dice venue events: 30",
+  "dice event shape: {\"id\": \"str\", \"name\": \"str\", \"status\": \"str\", \"images\": {\"square\": \"str\"}, \"dates\": {\"timezone\": \"str\", \"announcement_date\": \"str\", \"sale_end_date\": \"str\", \"sale_start_date\": \"str\", \"event_start_date\": \"str\", \"event_end_date\": \"str\", \"pre_sale_start_date\": \"NoneType\", \"is_multi_days_event\": \"bool\"}, \"venues\": [1, {\"id\": \"str\", \"name\": \"str\", \"address\": \"str\", \"city\": \"dict\", \"space_name\": \"NoneType\"}], \"price\": {\"currency\": \"str\", \"amount\": \"int\", \"amount_from\": \"NoneType\"}, \"impression_id\": \"str\", \"reasoning\": \"NoneType\", \"acquisition_type\": \"str\", \"event_tag\": \"NoneType\"}",
+  "dice event page keys: {\"headerProps\": {\"theme\": \"str\", \"disableAutoHide\": \"bool\"}, \"loaded\": \"bool\", \"statusCode\": \"int\", \"_nextI18Next\": {\"initialI18nStore\": {\"en-US\": \"dict\", \"en\": \"dict\"}, \"initialLocale\": \"str\", \"ns\": [3, \"str\"], \"userConfig\": \"NoneType\"}, \"initialState\": \"str\"}"
+ ],
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 9,
+ "in_window": 9,
+ "per_source": [
+  {
+   "adapter": "dice_venue",
+   "items": 9,
+   "obs": 9,
+   "in_window": 9,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 1.0,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "dice_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 10,
+ "bytes": 3666105,
+ "seconds": 19.4,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 10
+ },
+ "errors": [],
+ "health_flags": []
+}
