@@ -17,7 +17,7 @@ import re
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3
 BASE = "https://dice.fm"
 ND_RX = re.compile(r'<script id="__NEXT_DATA__" type="application/json"[^>]*>(.*?)</script>', re.S)
 
@@ -85,28 +85,36 @@ def _when(e: dict):
 
 
 def _lineup(ev: dict) -> list[dict]:
-    """The event page's own lineup list (names in billing order), never names split out of the event title."""
-    out, cands = [], []
-    for key in ("summary_lineup", "_lineup_list", "lineup", "artists"):
+    """The event page's own lineup (DICE's artist list), never names split out of the event title. DICE lists the
+    acts in playing order with an `is_headliner` flag: headliners first (as flagged), then the others from the last
+    to play to the first (billing order). The summary list (top names only) is used when the full one is empty."""
+    cands = []
+    for key in ("_lineup_list", "summary_lineup", "lineup", "artists"):
         v = ev.get(key)
         if isinstance(v, dict):
             v = _first(v, "top_artists", "artists", "items", "lineup")
         if not isinstance(v, list):
             continue
-        for i, a in enumerate(v):
+        out = []
+        for a in v:
             nm = (a.get("name") or a.get("details")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
             if not nm or re.search(r"\b(?:doors?|tba|special guests?)\b", nm, re.I):
                 continue
-            details = a.get("details") if isinstance(a, dict) else None
-            out.append({"name": nm.strip(), "role": "headliner" if i == 0 else "support",
-                        "name_basis": "platform_lineup", **({"links": {"dice": f"{BASE}/artist/{a['perm_name']}"}}
-                                                            if isinstance(a, dict) and a.get("perm_name") else {}),
-                        **({"note": details} if isinstance(details, str) and details and details.strip() != nm.strip() else {})})
+            out.append({"name": nm.strip(), "name_basis": "platform_lineup",
+                        "headliner_flag": a.get("is_headliner") if isinstance(a, dict) else None,
+                        **({"platform_url": f"{BASE}/artist/{a['perm_name']}"} if isinstance(a, dict) and a.get("perm_name") else {})})
         if out:
             cands.append(out)
-            out = []
-    best = max(cands, key=len) if cands else []        # summary_lineup holds only the top names: take the fuller list
-    return [{**p, "role": "headliner" if i == 0 else "support", "act_list": True} for i, p in enumerate(best)]
+    if not cands:
+        return []
+    best = max(cands, key=len)
+    flagged = [p for p in best if p.get("headliner_flag")]
+    if flagged:
+        rest = [p for p in best if not p.get("headliner_flag")][::-1]
+        order = [(p, "headliner") for p in flagged] + [(p, "support") for p in rest]
+    else:
+        order = [(p, "headliner" if i == 0 else "support") for i, p in enumerate(best)]
+    return [{k: v for k, v in {**p, "role": r, "act_list": True}.items() if k != "headliner_flag"} for p, r in order]
 
 
 def event_url(e: dict) -> str | None:
@@ -135,6 +143,8 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
     status = str(ev.get("status") or "").lower()
     url = event_url(ev)
     age = _first(ev, "age_limit", "age_restriction")
+    if doors and s and parse_start(doors) == (d0, t0):
+        doors = None        # DICE gives the doors time as the start; a separate doors time only when it differs
     return {"title": (ev.get("name") or "").strip(), "start": s, "date": d0.isoformat(),
             "end": en, "doors": doors, "event_url": url, "ticket_url": url, "ticket_platform": "dice",
             "source_event_id": str(ev.get("id")),
