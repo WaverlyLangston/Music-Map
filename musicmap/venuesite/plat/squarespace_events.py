@@ -334,6 +334,9 @@ def _link_times(lab: str, u: str) -> list[str]:
     return times_in(" ".join(f"{h}:{mm or '00'}{ap}" for h, mm, ap in m)) if m else []
 
 
+MONTHS3 = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
 def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: int):
     if not links:
         return None, None
@@ -343,6 +346,19 @@ def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: i
         wd = WD_RX.search(lab)
         wdi = WEEKDAYS.get(wd.group(1).lower()[:3]) if wd else None
         cands.append((lt, wdi, u, plat))
+    # v9 (round 2): Dice-style slugs carry the date ('…-18th-dec-…'): a link dated another night is not this
+    # event's (site-wide 'TICKETS' buttons left from an old show); one link dated this night wins
+    def _slug_day(u):
+        m = re.search(r"-(\d{1,2})(?:st|nd|rd|th)-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*-", u, re.I)
+        return (int(m.group(1)), MONTHS3.index(m.group(2).lower()[:3]) + 1) if m else None
+    dated = [(c, _slug_day(c[2])) for c in cands]
+    if any(d for _, d in dated):
+        same = [c for c, d in dated if d == (night.day, night.month)]
+        cands = [c for c, d in dated if d is None or d == (night.day, night.month)]
+        if len(same) == 1 and n_slots == 1:
+            return same[0][2], same[0][3]
+        if not cands:
+            return None, None
     exact = [c for c in cands if hhmm in c[0] and (c[1] is None and n_nights == 1 or c[1] == night.weekday())]
     if exact:
         return exact[0][2], exact[0][3]
@@ -418,6 +434,11 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
                    r"(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*doors\b", txt, re.I)
     if not cfg.get("times_from_text"):
         dm = None
+    if not dm and cfg.get("times_from_text"):
+        # v9: 'Doors at 6!' (bare hour after 'doors at/@'): evening pm
+        bm = re.search(r"\bdoors?\s*(?:open\s*)?(?:at|@)\s*(\d{1,2}(?::\d\d)?)(?![\d:]|\s*[ap]\.?m)", txt, re.I)
+        if bm and 1 <= int(bm.group(1).split(":")[0]) <= 11:
+            dm = re.match(r"(.*)", bm.group(1) + "pm")
     if dm and not sets:
         doors_t = times_in(dm.group(1) or dm.group(2))[:1]
         doors_t = doors_t[0] if doors_t else None
