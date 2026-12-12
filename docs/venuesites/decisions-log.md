@@ -9,3 +9,8 @@
 - **13 Five Spot NYE:** the site describes events in the first horizontal image carousel the visitor flips through; read it (see Five Spot notes).
 - **14 Phase 2 ordering:** Basement and Rubulad moved to the top by hand for now (`diy.py` MANUAL_TOP).
 - Five Spot carousel built (v4): the home page's first panel is an Instagram feed; each image caption opens 'DEC 20 (SUN.) [BAND]'. Run 48961571313: 7 cards, all on nights the shows page already lists, names agree (recorded as `extras.carousel_name`); no December 30–31 show in either as of 2026-12-12. A card for a night the shows page lacks becomes its own event. No accepted fields changed (stable 13/13 slots), so no re-check.
+
+## 2026-12-12 — DICE venues: checked in the built-in browser, on hold (Waverly)
+- DICE's robots.txt blocks ClaudeBot site-wide, so WebFetch checkers cannot open dice.fm (checker pd1: nothing verifiable). Our collector's user agent is not blocked (no robots flags).
+- Decision: the checker reads dice.fm pages in the built-in browser on Waverly's computer. **On hold** until she can run the Claude desktop app. The 10 DICE configs stay `building` (not emitted).
+- Defects pd1 found in the data, fixed in dice_venue v4: roles reversed (playing order), duplicate act, $0 DICE tickets marked free, doors time unlabeled, fees-included prices unlabeled, non-music events by DICE tags.
