@@ -7,6 +7,7 @@ to the end of the window. /pastshows is a video archive, not a calendar.
 """
 from __future__ import annotations
 
+import html as html_mod
 import re
 from datetime import date, datetime, timedelta
 from urllib.parse import urljoin
@@ -340,6 +341,7 @@ def carousel(html: str, page_url: str, today: date) -> list[dict]:
             v = el.get(att)
             if not isinstance(v, str) or "[" not in v:
                 continue
+            v = html_mod.unescape(v)
             m = CARD_RX.search(re.sub(r"^[^A-Za-z]+", "", v.strip()))
             if not m:
                 continue

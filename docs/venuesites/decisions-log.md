@@ -8,3 +8,4 @@
 - **12 Berlin "Album Listening Party":** not an album release; `event_type` stays empty ("listening party" is a different kind of event).
 - **13 Five Spot NYE:** the site describes events in the first horizontal image carousel the visitor flips through; read it (see Five Spot notes).
 - **14 Phase 2 ordering:** Basement and Rubulad moved to the top by hand for now (`diy.py` MANUAL_TOP).
+- Five Spot carousel built (v4): the home page's first panel is an Instagram feed; each image caption opens 'DEC 20 (SUN.) [BAND]'. Run 48961571313: 7 cards, all on nights the shows page already lists, names agree (recorded as `extras.carousel_name`); no December 30–31 show in either as of 2026-12-12. A card for a night the shows page lacks becomes its own event. No accepted fields changed (stable 13/13 slots), so no re-check.
