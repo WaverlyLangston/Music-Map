@@ -1,13 +1,14 @@
 # 3 Dollar Bill: round 2, phase 2 batch 4 (group A)
 venue_id: v_f3a4ce105a8e
 name: 3 Dollar Bill
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
 - adapter: squarespace_events
   tier: 2
   url_role: venue_calendar
+  exclude_title_all: \bmarket\b|\bscreener\b|\bbingo\b|\btrivia\b
   list_urls:
   - https://www.3dollarbillbk.com/rsvp
   price_from:
