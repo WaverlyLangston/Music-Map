@@ -1,0 +1,17 @@
+# Superior Ingredients: round 2 phase 2 batch 3 (group A)
+venue_id: v_a5a25d02ae0e
+name: Superior Ingredients
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.si-bk.com/shows
+  price_from:
+  - excerpt
+  - body
+  times_from_text: true
+note: 'Squarespace shows collection (rooms: The Room, The Roof). (round 2 phase 2 batch 3)'

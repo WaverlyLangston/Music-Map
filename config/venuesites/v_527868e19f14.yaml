@@ -1,0 +1,18 @@
+# B Scene: round 2 phase 2 batch 3 (group A)
+venue_id: v_527868e19f14
+name: B Scene
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.bscenenyc.com/events
+  price_from:
+  - excerpt
+  - body
+  times_from_text: true
+  exclude_title_all: \b(?:market|comedy|trivia|karaoke|workshop|class)\b
+note: Squarespace events collection; markets, comedy and classes excluded. (round 2 phase 2 batch 3)

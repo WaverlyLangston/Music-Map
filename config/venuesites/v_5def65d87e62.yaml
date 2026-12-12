@@ -1,0 +1,12 @@
+# Soho Live: round 2 phase 2 batch 3 (group A)
+venue_id: v_5def65d87e62
+name: Soho Live
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: venuepilot
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://www.soholivenyc.com/
+note: VenuePilot widget on the home page; account id read from the page. (round 2 phase 2 batch 3)

@@ -1,0 +1,14 @@
+# Bar Milagro: round 2 phase 2 batch 3 (group A)
+venue_id: v_2e45df7926f4
+name: Bar Milagro
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: eventbrite_org
+  tier: 2
+  url_role: third_party_listing
+  organizer_id: '120652893358'
+  organizer_url: https://www.eventbrite.com/o/bar-milagro-120652893358
+  charge_from_page: true
+note: Eventbrite organizer behind the venue's events page (xolobk.com/events). (round 2 phase 2 batch 3)
