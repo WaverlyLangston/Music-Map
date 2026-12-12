@@ -1,12 +1,12 @@
-# Unmatched displayable performances — review list (2026-12-11)
+# Unmatched displayable performances — review list (2026-12-12)
 
-126 of 1820 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+128 of 1821 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| one_signal_only | 55 |
+| one_signal_only | 57 |
 | venue_ineligible | 22 |
 | ambiguous | 18 |
 | no_candidate | 16 |
@@ -23,41 +23,42 @@
 | Jazz at Lincoln Center | 6 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | Dizzy’s Club | 5 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
 | scholes st. studio | 4 | one_signal_only | Scholes Street Studio | True | name |
-| The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,directory |
-| Seeds | 3 | venue_ineligible | Seeds | False | name,location |
+| Cafe Wha? | 3 | one_signal_only | Cafe Wha? | True | name |
 | Chamber Music Society of Lincoln Center | 3 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
+| Seeds | 3 | venue_ineligible | Seeds | False | name,location |
+| The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,directory |
 | p.i.t. (property is theft) | 3 | no_candidate | — | None | nan |
 | fringe records | 2 | one_signal_only | Fringe Records | True | name |
-| roulette | 2 | one_signal_only | Roulette | False | name |
 | big bar | 2 | one_signal_only | BIG BAR | False | name |
-| Birdland | 2 | one_signal_only | Birdland | False | name |
+| roulette | 2 | one_signal_only | Roulette | False | name |
 | st. michael's church | 2 | one_signal_only | Saint Michael's Russian Catholic Church | False | name |
+| JazzCultural | 2 | constraint_conflict | JazzCultural | True | name,location,platform,website |
 | the old american can factory | 2 | one_signal_only | The Old American Can Factory | True | name |
 | light & sound design | 2 | one_signal_only | Light & Sound Design | False | name |
-| Cafe Wha? | 2 | one_signal_only | Cafe Wha? | True | name |
-| JazzCultural | 2 | constraint_conflict | JazzCultural | True | name,location,platform,website |
+| Birdland | 2 | one_signal_only | Birdland | False | name |
+| Brooklyn Paramount | 1 | constraint_conflict | Irving Plaza | True | name,location,platform,website,phone |
 | Casa Clara | 1 | no_candidate | — | None | nan |
 | Big Bar | 1 | venue_ineligible | BIG BAR | False | name,location |
 | Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
-| Brooklyn Paramount | 1 | constraint_conflict | Irving Plaza | True | name,location,platform,website,phone |
+| 304 bond | 1 | no_candidate | — | None | nan |
 | Bethel Woods | 1 | venue_ineligible | Bethel Woods | False | name,platform |
-| 360 Record Shop | 1 | venue_ineligible | The Record Shop | False | name,location |
+| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
 | Tarrytown Music Hall | 1 | one_signal_only | Tarrytown Music Hall | False | name |
 | New York Public Library for the Performing Arts -Bruno Walter Auditorium | 1 | one_signal_only | CENTRAL PARK WEST between WEST 65 STREET and WEST 64 STREET | False | location |
 | Jamaica Center for Arts and Learning | 1 | venue_ineligible | Jamaica Center for Arts and Learning | False | name,directory |
-| InterContinental New York Barclay’s Club | 1 | venue_ineligible | InterContinental New York Barclay’s Club | False | name,directory |
 | Ernest Records | 1 | venue_ineligible | Ernest Records | False | name,location,platform |
 | G's Louise | 1 | no_candidate | — | None | nan |
 | Good Shepard Church | 1 | venue_ineligible | Good Shepard Church | False | name,directory |
 | Greenwich House Music School | 1 | one_signal_only | Greenwich House Music School | True | name |
+| InterContinental New York Barclay’s Club | 1 | venue_ineligible | InterContinental New York Barclay’s Club | False | name,directory |
 | Dizzys Club Coca-Cola | 1 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
-| 304 bond | 1 | no_candidate | — | None | nan |
-| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
+| 360 Record Shop | 1 | venue_ineligible | The Record Shop | False | name,location |
 | cutelab | 1 | no_candidate | — | None | nan |
-| alphaville | 1 | one_signal_only | Alphaville | True | name |
+| Trinity Lutheran Church, Staten Island | 1 | one_signal_only | Trinity Lutheran Church | False | location |
 | blank forms on lafayette | 1 | no_candidate | — | None | nan |
 | church of st. mary the virgin | 1 | one_signal_only | The Church of Saint Mary the Virgin | True | name |
-| Trinity Lutheran Church, Staten Island | 1 | one_signal_only | Trinity Lutheran Church | False | location |
+| close up jazz | 1 | one_signal_only | Close Up | True | name |
+| alphaville | 1 | one_signal_only | Alphaville | True | name |
 | king killer studios | 1 | one_signal_only | King Killer Studios | True | name |
 | juna | 1 | no_candidate | — | None | nan |
 | issue project room | 1 | one_signal_only | ISSUE Project Room | False | name |
@@ -154,6 +155,8 @@
 | 2026-12-10 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
 | 2026-12-11 | Kirin McElwain / Aimée Niemann | shapeshifter lab | one_signal_only | best has name only | ShapeShifter Lab |
 | 2026-12-11 | Tommy Martinez x Jazmin Jazzy Romero | the old american can factory | one_signal_only | best has name only | The Old American Can Factory |
+| 2026-12-11 | The Cafe Wha? House Band | Cafe Wha? | one_signal_only | best has name only | Cafe Wha? |
+| 2026-12-11 | Henry Fraser (w/ Brandon Seabrook, Randy Peterson) | close up jazz | one_signal_only | best has name only | Close Up |
 | 2026-12-11 | Filament, Anthony Coleman / Manin / Jayaram / Crane, Steven  | st. michael's church | one_signal_only | best has name only | Saint Michael's Russian Catholic Church |
 | 2026-12-12 | Joel Watson | issue project room | one_signal_only | best has name only | ISSUE Project Room |
 | 2026-12-12 | N’Kenge | The Club Room | one_signal_only | best has directory only | The Club Room |
@@ -186,10 +189,10 @@
 | 2026-12-02 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2026-12-02 | Beethoven Piano Sonatas III | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2026-12-03 | Gilles Vonsattel, piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
-| 2026-12-04 | Jazz Flute Fest | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-04 | Jonathan Moritz High Standard Trio with Shayna Dulberger, Ch | InterContinental New York Barclay’s Club | venue_ineligible | venue_ineligible: name_not_shown | InterContinental New York Barclay’s Club |
 | 2026-12-04 | Samantha Kochis Trio | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-04 | David Chesky Trio | Good Shepard Church | venue_ineligible | venue_ineligible: name_not_shown | Good Shepard Church |
+| 2026-12-04 | Alex Hamburger Trio | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-05 | TBA (🌀 notaflof) | 360 Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2026-12-06 | Devin Gray | Big Bar | venue_ineligible | venue_ineligible: not_music_candidate | BIG BAR |
 | 2026-12-10 | Thursday Night Jazz Presents: Tyreek McDole | Jamaica Center for Arts and Learning | venue_ineligible | venue_ineligible: closed | Jamaica Center for Arts and Learning |
