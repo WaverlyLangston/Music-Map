@@ -1,7 +1,7 @@
 # Friends and Lovers: round 2 phase 2 batch 3 (group A)
 venue_id: v_67f623228ca7
 name: Friends and Lovers
-config_version: 3
+config_version: 4
 status: building
 min_interval: 2
 sources:
@@ -9,11 +9,14 @@ sources:
   tier: 2
   url_role: venue_calendar
   list_urls:
-  - https://www.fnlbk.com/upcoming?tag=Live%20Music
-  - https://www.fnlbk.com/upcoming?tag=DJ
+  - https://www.fnlbk.com/upcoming
   price_from:
   - excerpt
   - body
   times_from_text: true
   exclude_title_all: \b(?:social|dating|speed dating|trivia|comedy|workshop|class)\b
-note: Squarespace 'upcoming' collection; its own 'Live Music' and 'DJ' tag lists are read. (round 2 phase 2 batch 3)
+  include_category: live music|\bdj\b
+  include_in_description: true
+  include_title: \b(?:dj|djs|jams?|vinyl|decks|live music|band|concert|night)\b
+note: Squarespace 'upcoming' collection; the full 'upcoming' list is read (the tag-list URLs are robots-disallowed and missed untagged music nights); music kept by the venue's Live Music / DJ tags or music
+  words. (round 2 phase 2 batch 3)

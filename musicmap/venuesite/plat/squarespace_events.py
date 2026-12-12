@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 8
+VERSION = 9
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -129,7 +129,7 @@ def parse_list(html: str, page_url: str) -> list[dict]:
         out.append({"title": _txt(a.select_one(".eventlist-title")), "url": urljoin(page_url, link["href"]) if link else None,
                     "dates": m["dates"], "times": m["times"], "multiday": "multiday" in cls or len(set(m["dates"])) > 1,
                     "excerpt_html": str(ex) if ex else "", "past": "eventlist-event--past" in cls,
-                    "categories": [_txt(c) for c in a.select(".eventlist-cats a")] or None,
+                    "categories": [_txt(c) for c in a.select(".eventlist-cats a, .eventlist-tags a, .event-tags a")] or None,
                     "status_text": _txt(a.select_one(".eventlist-datetag-status")) or None,
                     "source_url": page_url})
     return out

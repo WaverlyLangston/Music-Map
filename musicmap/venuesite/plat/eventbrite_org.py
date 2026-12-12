@@ -68,7 +68,8 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
 CHARGE_RX = re.compile(r"\$\s?\d+(?:\.\d\d)?\s*(?:music charge|cover(?: charge)?|admission)[^.<\n\"\\{}]{0,140}", re.I)
 
 
-FREE_RX = re.compile(r"\bfree (?:with|w/) rsvp\b|\bfree admission\b|\bfree entry\b|\bno cover(?: charge)?\b", re.I)
+FREE_RX = re.compile(r"\bfree (?:with|w/) rsvp\b|\bfree admission\b|\bfree entry\b|\bno cover(?: charge)?\b|"
+                     r"\ba free (?:club night|show|party|event|concert|night)\b|\bfree to attend\b", re.I)
 DOORS_RX = re.compile(r"\b(\d{1,2}(?::\d\d)?\s*[ap]m)\s*doors\b|\bdoors(?:\s+open)?(?:\s+at)?\s*:?\s*(\d{1,2}(?::\d\d)?\s*[ap]m)",
                       re.I)
 

@@ -14,6 +14,7 @@ import os
 import hashlib
 import json
 import time
+import re
 import urllib.robotparser
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -23,6 +24,35 @@ from urllib.parse import urlsplit
 import requests
 
 from . import config
+
+
+def _robots_rules(text: str, ua: str) -> list[tuple[bool, str]]:
+    """(allow, pattern) rules of the group for our user agent, else of '*'."""
+    groups, cur, agents, last_was_agent = {}, None, [], False
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        k, v = (x.strip() for x in line.split(":", 1))
+        k = k.lower()
+        if k == "user-agent":
+            if not last_was_agent:
+                agents = []
+            agents.append(v.lower())
+            for a in agents:
+                groups.setdefault(a, [])
+            last_was_agent = True
+        elif k in ("allow", "disallow"):
+            last_was_agent = False
+            for a in agents:
+                groups.setdefault(a, []).append((k == "allow", v))
+        else:
+            last_was_agent = False
+    name = ua.lower().split("/")[0]
+    for a in groups:
+        if a != "*" and a in name:
+            return groups[a]
+    return groups.get("*", [])
 
 
 @dataclass
@@ -116,6 +146,7 @@ class Fetcher:
                     rp.allow_all = True
                 else:
                     rp.parse(r.text.splitlines())
+                    rp._raw_rules = _robots_rules(r.text, config.USER_AGENT)   # wildcard-aware rules (below)
             except requests.RequestException:
                 rp = None  # robots unreachable: be conservative only if site unreachable anyway
             self._robots[host] = rp
@@ -123,7 +154,26 @@ class Fetcher:
 
     def allowed(self, url: str) -> bool:
         rp = self._robots_for(url)
-        return True if rp is None else rp.can_fetch(config.USER_AGENT, url)
+        if rp is None:
+            return True
+        rules = getattr(rp, "_raw_rules", None)
+        if rules is None:
+            return rp.can_fetch(config.USER_AGENT, url)
+        # RFC 9309 matching ('*' and '$' wildcards, longest match wins, Allow wins ties); the standard library's
+        # parser ignores wildcards, so 'Disallow: /*?tag=*' (the Squarespace default) was never flagged
+        parts = urlsplit(url)
+        path = (parts.path or "/") + (("?" + parts.query) if parts.query else "")
+        best = None
+        for allow, pat in rules:
+            if not pat:
+                continue
+            rx = "^" + re.escape(pat).replace(r"\*", ".*")
+            rx = rx[:-2] + "$" if rx.endswith(r"\$") else rx
+            if re.match(rx, path):
+                key = (len(pat), allow)
+                if best is None or key > best[0]:
+                    best = (key, allow)
+        return True if best is None else best[1]
 
     def _throttle(self, url: str) -> None:
         host = urlsplit(url).netloc
