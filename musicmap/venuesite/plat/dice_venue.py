@@ -148,6 +148,25 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
                                          "dice_tag": (ev.get("event_tag") or {}).get("name") if isinstance(ev.get("event_tag"), dict) else ev.get("event_tag")}.items() if v}}
 
 
+def _find_event(st, eid: str, depth: int = 0):
+    """The event dict inside the page's serialized store: a dict whose id is this event's id and that has a name."""
+    if depth > 6 or st is None:
+        return None
+    if isinstance(st, dict):
+        if str(st.get("id")) == eid and st.get("name"):
+            return st
+        for v in st.values():
+            r = _find_event(v, eid, depth + 1)
+            if r:
+                return r
+    elif isinstance(st, list):
+        for v in st[:200]:
+            r = _find_event(v, eid, depth + 1)
+            if r:
+                return r
+    return None
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     url = f"{BASE}/venue/{cfg['dice_slug']}"
     p = ctx.get(url, max_age_h=6)
@@ -158,8 +177,14 @@ def collect(ctx, cfg: dict) -> list[dict]:
     evs = venue_events(nd)
     notes = ctx.stats.setdefault("notes", [])
     notes.append(f"dice venue events: {len(evs)}")
-    if evs:
-        notes.append("dice event shape: " + json.dumps(_shape(evs[0]))[:1200])
+    prof = ((nd or {}).get("props") or {}).get("pageProps", {}).get("profile") or {}
+    for sec in prof.get("sections") or []:
+        if isinstance(sec, dict):
+            notes.append("dice section: " + json.dumps({k: (v if k in ("key", "load_more", "section_hash", "action",
+                                                                       "section_type", "title") else _shape(v))
+                                                        for k, v in sec.items()})[:600])
+    if not evs:
+        notes.append("dice venue page: " + json.dumps(_shape((nd or {}).get("props", {}).get("pageProps", {})))[:800])
     items, shaped = [], False
     for e in evs:
         s, _, _ = _when(e)
@@ -173,7 +198,17 @@ def collect(ctx, cfg: dict) -> list[dict]:
             if q is not None and q.ok:
                 dn = next_data(q.body) or {}
                 pp = (dn.get("props") or {}).get("pageProps") or {}
-                detail = pp.get("event") or pp.get("eventData") or None
+                st = pp.get("initialState")
+                if isinstance(st, str):
+                    try:
+                        st = json.loads(st)
+                    except json.JSONDecodeError:
+                        st = None
+                detail = pp.get("event") or pp.get("eventData") or _find_event(st, str(e.get("id")))
+                if not shaped and isinstance(st, dict):
+                    notes.append("dice initialState: " + json.dumps(_shape(st))[:1500])
+                    if detail:
+                        notes.append("dice event detail: " + json.dumps(_shape(detail))[:2500])
                 if not shaped:
                     notes.append("dice event page keys: " + json.dumps(_shape(pp))[:1500])
                     shaped = True
