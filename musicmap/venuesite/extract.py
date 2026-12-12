@@ -273,6 +273,8 @@ def norm_price(item: dict) -> dict:
         clean = MIN_RX.sub(" ", clean)
         clean = re.sub(r"\bfree[- ](?:jazz|form|improv\w*|style|range|spirit\w*|wifi|parking|food|drinks?|snacks?|pizza|popcorn|games?|of|roses?|gifts?|swag|merch|shots?|giveaways?|raffle|flowers?|candy|treats?|coffee|tea|beer|wine)\b",
                        " ", clean, flags=re.I)                     # 'free jazz trio' is a genre, not a price
+        clean = re.sub(r"\b(?:kids|children|toddlers|babies|infants|under\s*\d+s?)\b[^.$]{0,25}\bfree\b", " ", clean,
+                       flags=re.I)                                 # 'Kids under 1 are free': not the event's price
         p = PR.parse(clean) if re.search(r"\d|free|cover|donation", clean, re.I) else None
         if len(txt) > 60 and (not p or (p.get("min") is None and p.get("max") is None and not p.get("free"))):
             out["price_raw"] = None   # a sentence with no price in it is not a price (batch 1 checker)
