@@ -330,27 +330,31 @@ CARD_RX = re.compile(r"^\s*(?P<mon>JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|D
 
 
 def carousel(html: str, page_url: str, today: date) -> list[dict]:
-    """v4 (Waverly 2026-12-12): the home page's first image panel (cards 'DEC 20 (SUN.) [Band]', each linked to an
-    Instagram post). -> [{date, name, image, post}] for cards with a real date ('[DATE] ([DAY])' placeholders skipped)."""
+    """v4 (Waverly 2026-12-12): the home page's first image panel, an Instagram feed: each image's alt / caption
+    attribute is the post caption ('🎹 DEC 20 (SUN.) [BAND] @handle …'). -> [{date, name, image, post, caption}] for
+    captions with a real date ('[DATE] ([DAY])' placeholders skipped)."""
     soup = BeautifulSoup(html or "", "lxml")
     out, seen = [], set()
-    for a in soup.select("a[href*='instagram.com/p/']"):
-        box = a
-        for _ in range(6):                       # the card: the nearest ancestor whose text holds the label
-            if CARD_RX.search(box.get_text(" ", strip=True) or ""):
+    for el in soup.find_all(True):
+        for att in ("alt", "data-description", "title", "aria-label", "data-title"):
+            v = el.get(att)
+            if not isinstance(v, str) or "[" not in v:
+                continue
+            m = CARD_RX.search(re.sub(r"^[^A-Za-z]+", "", v.strip()))
+            if not m:
+                continue
+            d = _year_for(MONTHS[m.group("mon").lower()[:3]], int(m.group("day")), today)
+            key = (d, re.sub(r"\W+", " ", m.group("name")).strip().lower())
+            if key in seen:
                 break
-            box = box.parent if box.parent is not None else box
-        m = CARD_RX.search(box.get_text(" ", strip=True) or "")
-        if not m:
-            continue
-        d = _year_for(MONTHS[m.group("mon").lower()[:3]], int(m.group("day")), today)
-        key = (d, m.group("name").strip().lower())
-        if key in seen:
-            continue
-        seen.add(key)
-        img = box.select_one("img")
-        out.append({"date": d.isoformat(), "name": m.group("name").strip(), "post": a.get("href"),
-                    "image": (img.get("data-src") or img.get("src")) if img else None})
+            seen.add(key)
+            a = el if el.name == "a" else el.find_parent("a")
+            img = el if el.name == "img" else el.select_one("img")
+            out.append({"date": d.isoformat(), "name": m.group("name").strip(),
+                        "post": a.get("href") if a is not None else None,
+                        "image": (img.get("data-src") or img.get("src")) if img is not None else None,
+                        "caption": v.strip()[:500]})
+            break
     return out
 
 
