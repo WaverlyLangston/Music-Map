@@ -324,6 +324,56 @@ def apply_posters(items: list[dict], cover: list[dict], expected: dict | None) -
     return items
 
 
+HOME = "https://www.fivespotjazz.com/"
+CARD_RX = re.compile(r"^\s*(?P<mon>JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s+(?P<day>\d{1,2})\s*"
+                     r"\((?P<wd>[A-Z]+)\.?\)\s*\[(?P<name>[^\]]+)\]", re.I)
+
+
+def carousel(html: str, page_url: str, today: date) -> list[dict]:
+    """v4 (Waverly 2026-12-12): the home page's first image panel (cards 'DEC 20 (SUN.) [Band]', each linked to an
+    Instagram post). -> [{date, name, image, post}] for cards with a real date ('[DATE] ([DAY])' placeholders skipped)."""
+    soup = BeautifulSoup(html or "", "lxml")
+    out, seen = [], set()
+    for a in soup.select("a[href*='instagram.com/p/']"):
+        box = a
+        for _ in range(6):                       # the card: the nearest ancestor whose text holds the label
+            if CARD_RX.search(box.get_text(" ", strip=True) or ""):
+                break
+            box = box.parent if box.parent is not None else box
+        m = CARD_RX.search(box.get_text(" ", strip=True) or "")
+        if not m:
+            continue
+        d = _year_for(MONTHS[m.group("mon").lower()[:3]], int(m.group("day")), today)
+        key = (d, m.group("name").strip().lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        img = box.select_one("img")
+        out.append({"date": d.isoformat(), "name": m.group("name").strip(), "post": a.get("href"),
+                    "image": (img.get("data-src") or img.get("src")) if img else None})
+    return out
+
+
+def merge_carousel(items: list[dict], cards: list[dict], page_url: str, fetched_at: str | None) -> list[dict]:
+    """A card whose night the shows page lists is recorded on that show (agreement check); a card for a night the
+    shows page lacks becomes its own event (name and night from the card; no time, price or lineup)."""
+    by_date = {}
+    for it in items:
+        by_date.setdefault(it["date"], []).append(it)
+    for c in cards:
+        if c["date"] in by_date:
+            for it in by_date[c["date"]]:
+                it.setdefault("extras", {})["carousel_name"] = c["name"]
+            continue
+        items.append({"title": c["name"].upper() if c["name"].isupper() else c["name"], "event_name": c["name"],
+                      "title_raw": f"{c['date']} [{c['name']}]", "date": c["date"], "start": None,
+                      "date_raw": c["date"], "event_url": page_url, "source_event_id": f"{c['date']}|{c['name']}"[:120],
+                      "performers": [{"name": c["name"], "role": "headliner", "name_basis": "carousel_card"}],
+                      "source_url": page_url, "fetched_at": fetched_at, "url_role": "venue_home_carousel",
+                      "extras": {"carousel_only": True, "instagram_post": c["post"]}})
+    return items
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     p = ctx.get(cfg.get("url", URL))
     if not p.ok:
@@ -345,4 +395,14 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 cover.append({**ps, **c})
         ctx.stats.setdefault("notes", []).append(f"posters read by OCR: {len(cover)}")
         items = apply_posters(items, cover, cfg.get("expected_cover"))
+    if cfg.get("carousel", True):
+        h = ctx.get(HOME)
+        if h.ok:
+            today = datetime.fromisoformat(h.fetched_at).astimezone(NY).date() if h.fetched_at else date.today()
+            cards = [c for c in carousel(h.body, h.url, today)
+                     if WINDOW_START <= date.fromisoformat(c["date"]) <= WINDOW_END]
+            ctx.stats.setdefault("notes", []).append(f"home carousel cards: {len(cards)}; "
+                                                     f"not on the shows page: "
+                                                     f"{sorted(c['date'] for c in cards if c['date'] not in {i['date'] for i in items})}")
+            items = merge_carousel(items, cards, h.url, h.fetched_at)
     return items
