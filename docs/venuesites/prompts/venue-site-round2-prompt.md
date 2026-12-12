@@ -254,3 +254,16 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   Good Room, Roulette deferred (VenuePilot id not in page HTML). Check (`checker_p2b3.md`) blocked: the first fetch
   prompt timed out. Leads to verify: B Scene rows lack start/ticket, Superior Ingredients missing Dice links,
   Bar Milagro fee-inclusive prices. Next: re-run the batch 3 check when Waverly is present; then the Dice collector.
+- **2026-12-12 ~04:45 ET (session 2) — batch 3 accepted (5 of 7).** Checks p2b3c→p2b3g (checker agents, WebFetch with
+  Waverly approving). Accepted: Superior Ingredients 6/6, B Scene 12/12, Bar Milagro 5/5, Starr Bar 13/13, Friends and
+  Lovers 16/16 (all fields correct on every event checked; stable). Deferred: Brooklyn Art Haus (filter/venue mix-up),
+  Soho Live (VenuePilot widget lacks lineup/price/doors). Fixes on the way: robots.txt now RFC 9309 (wildcards; the
+  Squarespace `?tag=` lists were never flagged — F&L now reads /upcoming); Squarespace v9–v12 (dated Dice slugs pick the
+  event's own link, room word breaks same-night ties, page+excerpt links counted once, tags from class tokens and event
+  pages, event-page body without the column wrapper, bare-hour 'Doors at 6' / 'Show starts at 7', 'Doors 7PM Music 8PM',
+  promoter /tickets links, 'Band @handle' lineups for Starr Bar); Eventbrite v6 (listed Free + no stated charge = free);
+  prices '$5 online / $10 at door' and lone 'early bird' as advance; false frees ('free of…', 'Free roses', 'Kids under
+  1 are free'). Waverly decided: prose-only performers not required; drag nights that bill a DJ count. Integrated
+  (post_b3): map 1,694→1,693 performances, 157 venues with points; app 1,691 events. Most batch-3 nights are DJ/dance
+  nights or unnamed acts, so few reach the map (M5 DJ rule, ES1 performers required). Vetting tab "Phase 2 batch 3"
+  (52 rows). Phase 2 accepted total: 15. Next: Dice collector (group B, 36 venues); open defects list unchanged.
