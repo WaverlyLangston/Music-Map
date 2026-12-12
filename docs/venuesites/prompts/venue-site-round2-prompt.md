@@ -267,3 +267,9 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   (post_b3): map 1,694→1,693 performances, 157 venues with points; app 1,691 events. Most batch-3 nights are DJ/dance
   nights or unnamed acts, so few reach the map (M5 DJ rule, ES1 performers required). Vetting tab "Phase 2 batch 3"
   (52 rows). Phase 2 accepted total: 15. Next: Dice collector (group B, 36 venues); open defects list unchanged.
+- **2026-12-12 ~05:20 ET (session 2) — decisions 11–14 done; Dice collector started.** Waverly: VS4 kept (sliced
+  TicketWeb pulls later, rules.md); listening party ≠ album release; Five Spot home carousel read (v4; agrees with the
+  shows page, no NYE yet); Basement and Rubulad moved up by hand (`diy.py` MANUAL_TOP). She will label the vetting sheet.
+  Now: `dice_venue` collector (dice.fm/venue/<slug> __NEXT_DATA__ profile.sections[].events; event pages for lineup,
+  doors, age, price) — first batch: Basement, Union Pool, Pianos, Sleepwalk, Alphaville, Saint Vitus, Cassette, Gold
+  Sounds, The Delancey, Madame X (slugs from probes' dice.fm/venue links). Then two runs, one checker, integrate.
