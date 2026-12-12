@@ -1,0 +1,66 @@
+{
+ "run_id": "48916131827",
+ "venue_id": "v_67f623228ca7",
+ "offline": false,
+ "finished_at": "2026-12-12T01:58:21.144691+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 2,
+  "pages_with_act_links": 2,
+  "act_link_kinds": {
+   "instagram.com": 31,
+   "facebook.com": 2,
+   "spotify.com": 1
+  },
+  "flyer_like_images": 17,
+  "flyer_examples": [
+   "e8/1793219605218-EDAM90GLHTUJD82GX82R/Vintage+Red+and+Yellow+Open+Jam+Poster.png",
+   "/b09f0459-444a-4819-8924-de2774cd11a6/Vintage+Red+and+Yellow+Open+Jam+Poster.png",
+   "62cd9453ad1050e8/1793212848517-ILZFFHM0U09OCNRJFSND/leo+coltrane+flyer+copy.jpeg"
+  ]
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 13,
+ "in_window": 13,
+ "per_source": [
+  {
+   "adapter": "squarespace_events",
+   "items": 13,
+   "obs": 13,
+   "in_window": 13,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.692,
+  "performers": 0.0,
+  "ticket_url": 0.538,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.077
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "squarespace",
+  "squarespace_events",
+  "turntable",
+  "viewcy_widget"
+ ],
+ "requests": 2,
+ "bytes": 1536797,
+ "seconds": 3.0,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 2
+ },
+ "errors": [],
+ "health_flags": [
+  "fingerprint_change ['eventbrite_widget', 'squarespace', 'squarespace_events']->['eventbrite_widget', 'squarespace', 'squarespace_events', 'turntable', 'viewcy_widget']"
+ ]
+}
