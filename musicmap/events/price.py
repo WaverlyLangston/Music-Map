@@ -46,6 +46,8 @@ def parse(text) -> dict | None:
             return {"min": 0.0, "max": 0.0, "free": True} if v == 0 else {"min": v, "max": v}
         return None
     adv = re.search(r"\$?\s?" + NUM + r"\s*(?:adv|advance|pre-?sale|online)", s)
+    if not adv:     # 'early bird' is the advance price only when no price is labelled advance/online
+        adv = re.search(r"\$?\s?" + NUM + r"\s*early[- ]bird", s)
     door = re.search(r"\$?\s?" + NUM + r"\s*(?:door|dos|at (?:the )?door)", s)
     if adv:
         out["adv"] = float(adv.group(1))
