@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-VERSION = 5
+VERSION = 6
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
 
 
@@ -59,6 +59,7 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
                     "free": True if (ta.get("is_free") and not cfg.get("charge_from_page")) else None,
                     "currency": "USD" if (lo is not None and not zero) else None,
                     "status_text": st, "description": e.get("summary") or None,
+                    "_listed_free": bool(ta.get("is_free")),
                     "source_url": source_url, "fetched_at": fetched_at,
                     "extras": {k: v for k, v in {"sales_status": (e.get("event_sales_status") or {}).get("sales_status"),
                                                  "venue": pv.get("name")}.items() if v}})
@@ -110,7 +111,12 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 fm = FREE_RX.search(txt)
                 if fm:
                     it["price_text"], it["free"] = fm.group(0), True
+            if not it.get("price_text") and it.get("_listed_free"):
+                # v6: listed 'Free' and the page states no charge: free
+                it["price_text"], it["free"] = "Free", True
             dm = DOORS_RX.search(txt)
             if dm:
                 it["doors_text"] = dm.group(1) or dm.group(2)
+    for it in items:
+        it.pop("_listed_free", None)
     return items

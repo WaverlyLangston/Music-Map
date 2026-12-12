@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 10
+VERSION = 11
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -169,7 +169,8 @@ def parse_event_page(html: str, page_url: str) -> dict:
     soup = BeautifulSoup(html, "lxml")
     item = soup.select_one("article.eventitem") or soup.select_one(".eventitem") or soup
     m = _meta(item.select_one(".eventitem-meta") or item)
-    body = item.select_one(".eventitem-column-content")
+    body = item.select_one(".eventitem-column-content") or item.select_one(".sqs-layout") or \
+        item.select_one(".eventitem-content")      # v11: templates without the column wrapper
     cls = " ".join((item.get("class") or []) if hasattr(item, "get") else [])
     if not m["dates"]:          # older templates: no datetime attributes; the page's Event JSON-LD has them
         from ..extract import parse_start
@@ -330,6 +331,9 @@ def ticket_links(html: str, page_url: str) -> list[tuple[str, str, str]]:
         h = urlsplit(u).netloc.lower() + urlsplit(u).path.lower()   # v7: keys may carry a path ('partiful.com/e/')
         plat = next((v for k, v in TICKET_HOSTS.items() if k in h), None)
         lab = _txt(a)
+        if not plat and urlsplit(u).netloc.lower().removeprefix("www.") != urlsplit(page_url).netloc.lower().removeprefix("www.") \
+                and re.search(r"/tickets?(?:/|$|\?)", urlsplit(u).path + ("?" if urlsplit(u).query else ""), re.I):
+            plat = "other"      # v11: the promoter's own ticket page ('pickupline.dance/tickets?e=…')
         if not plat or NOT_TICKET_RX.search(lab) or re.search(r"/donations?/|giftcard|/store/", u, re.I):
             continue
         if u not in [x[1] for x in out]:
@@ -373,9 +377,9 @@ def match_ticket(links, night: date, hhmm: str | None, n_nights: int, n_slots: i
             return same[0][2], same[0][3]
         if len(same) > 1 and n_slots == 1 and title:
             # several links dated this night (two rooms): the one whose slug carries a title word the others lack
-            words = {w for w in re.findall(r"[a-z0-9]{3,}", title.lower())}
+            words = {w for w in re.findall(r"[a-z0-9]{4,}", title.lower())} - {"tickets", "york", "with", "presents"}
             def _sc(u):
-                return len(words & set(re.findall(r"[a-z0-9]{3,}", urlsplit(u).path.lower())))
+                return len(words & set(re.findall(r"[a-z0-9]{4,}", urlsplit(u).path.lower())))
             sc = sorted(((_sc(c[2]), c) for c in same), key=lambda x: -x[0])
             if sc[0][0] > sc[1][0]:
                 return sc[0][1][2], sc[0][1][3]
@@ -467,12 +471,17 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         doors_t = doors_t[0] if doors_t else None
     mm = re.search(r"\b(?:music|show|showtime|bands?|start)s?\s*(?:at\s*|@\s*|:\s*)?(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)|"
                    r"(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*(?:start|show|music)\b", txt, re.I)
+    if not mm and cfg.get("times_from_text"):
+        # v11: 'Show starts at 7!' (bare hour): evening pm
+        bm = re.search(r"\b(?:show|music|bands?)\s+starts?\s+(?:at|@)\s*(\d{1,2}(?::\d\d)?)(?![\d:]|\s*[ap]\.?m)", txt, re.I)
+        if bm and 1 <= int(bm.group(1).split(":")[0]) <= 11:
+            mm = re.match(r"(.*)", bm.group(1) + "pm")
     if mm and not sets and cfg.get("times_from_text"):
         mt = times_in(mm.group(1) or mm.group(2))[:1]
         if mt and mt[0] != start:
             start = mt[0]
-    if doors_t and start and doors_t >= start:
-        doors_t = None        # doors at or after the listed start: the page contradicts itself; keep its schedule
+    if doors_t and start and doors_t > start:
+        doors_t = None        # doors after the listed start: the page contradicts itself; keep its schedule (doors = start is kept)
     slots = sets or [start]
     eid = urlsplit(ev.get("url") or "").path.rstrip("/").rsplit("/", 1)[-1] or None
     items = []
