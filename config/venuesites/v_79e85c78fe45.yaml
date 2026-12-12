@@ -1,0 +1,13 @@
+# The DL: round 2, phase 2 batch 4 (group A)
+venue_id: v_79e85c78fe45
+name: The DL
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: jsonld
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.thedl-nyc.com/upcomingevents
+note: 'schema.org Event JSON-LD on the venue''s /upcomingevents page (club nights; performers from the JSON-LD performer list). (round 2 phase 2 batch 4)'
