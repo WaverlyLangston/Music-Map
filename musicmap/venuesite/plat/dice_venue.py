@@ -1,0 +1,183 @@
+"""DICE venue pages (dice.fm/venue/<slug>) — tier 2, group B's first collector (round 2, 2026-12-12).
+
+The venue page is a Next.js page; its __NEXT_DATA__ carries pageProps.profile.sections[]: the 'upcoming' section
+lists the venue's events ({id, name, status, dates, venues, price, ...}). Each event's own page
+(dice.fm/event/<perm_name or id>) carries the full event in __NEXT_DATA__ (lineup, doors, age, price tiers,
+description). Venue websites with a DICE widget show the same DICE events.
+
+Config: `dice_slug` (e.g. 'pianos-showroom-bpxm'), optional `detail: true` (read event pages; default true),
+`exclude_title_all` / `include_*` filters as for any source. Shape notes go to the run stats on first runs so the
+reader can be tuned without reading pages by hand.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from ..extract import parse_start
+from ..settings import WINDOW_END, WINDOW_START
+
+VERSION = 1
+BASE = "https://dice.fm"
+ND_RX = re.compile(r'<script id="__NEXT_DATA__" type="application/json"[^>]*>(.*?)</script>', re.S)
+
+
+def next_data(html: str | None) -> dict | None:
+    m = ND_RX.search(html or "")
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return None
+
+
+def _shape(v, depth=0):
+    """Keys and value types only (no values): for the run notes."""
+    if depth > 2:
+        return type(v).__name__
+    if isinstance(v, dict):
+        return {k: _shape(x, depth + 1) for k, x in list(v.items())[:40]}
+    if isinstance(v, list):
+        return [len(v), _shape(v[0], depth + 1)] if v else [0]
+    return type(v).__name__
+
+
+def venue_events(nd: dict) -> list[dict]:
+    prof = ((nd or {}).get("props") or {}).get("pageProps", {}).get("profile") or {}
+    out = []
+    for sec in prof.get("sections") or []:
+        if not isinstance(sec, dict):
+            continue
+        evs = sec.get("events") or [it.get("event") for it in (sec.get("items") or []) if isinstance(it, dict)]
+        for e in evs or []:
+            if isinstance(e, dict) and e.get("id") and e["id"] not in {x["id"] for x in out}:
+                out.append(e)
+    return out
+
+
+def _first(d: dict, *keys):
+    for k in keys:
+        v = d.get(k) if isinstance(d, dict) else None
+        if v not in (None, "", [], {}):
+            return v
+    return None
+
+
+def _money(v) -> float | None:
+    """DICE amounts are minor units (cents) in integers, or {amount, currency} dicts."""
+    if isinstance(v, dict):
+        v = _first(v, "amount", "value", "total")
+    if isinstance(v, (int, float)):
+        return round(v / 100.0, 2) if isinstance(v, int) and v >= 100 else float(v)
+    if isinstance(v, str) and re.fullmatch(r"\d+(?:\.\d+)?", v):
+        return float(v)
+    return None
+
+
+def _when(e: dict):
+    dates = e.get("dates") or {}
+    s = _first(dates, "event_start_date", "start_date", "start") or _first(e, "date", "start_date")
+    en = _first(dates, "event_end_date", "end_date", "end")
+    doors = _first(dates, "doors_open_date", "doors_open", "doors")
+    return s, en, doors
+
+
+def _lineup(ev: dict) -> list[dict]:
+    """The event page's own lineup list (names in billing order), never names split out of the event title."""
+    out = []
+    for key in ("lineup", "artists", "summary_lineup"):
+        v = ev.get(key)
+        if isinstance(v, dict):
+            v = _first(v, "top_artists", "artists", "items", "lineup")
+        if not isinstance(v, list):
+            continue
+        for i, a in enumerate(v):
+            nm = a.get("name") if isinstance(a, dict) else (a if isinstance(a, str) else None)
+            if not nm or re.search(r"\b(?:doors?|tba|special guests?)\b", nm, re.I):
+                continue
+            details = a.get("details") if isinstance(a, dict) else None
+            out.append({"name": nm.strip(), "role": "headliner" if i == 0 else "support",
+                        "name_basis": "platform_lineup", **({"links": {"dice": f"{BASE}/artist/{a['perm_name']}"}}
+                                                            if isinstance(a, dict) and a.get("perm_name") else {}),
+                        **({"note": details} if isinstance(details, str) and details else {})})
+        if out:
+            break
+    return out
+
+
+def event_url(e: dict) -> str | None:
+    pn = _first(e, "perm_name", "permName", "slug")
+    if pn:
+        return f"{BASE}/event/{pn}"
+    u = _first(e, "url", "share_url", "social_links")
+    if isinstance(u, str) and "dice.fm/event/" in u:
+        return u.split("?")[0]
+    return f"{BASE}/event/{e['id']}" if e.get("id") else None
+
+
+def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | None) -> dict | None:
+    ev = {**e, **(detail or {})}
+    s, en, doors = _when(ev)
+    d0, t0 = parse_start(s) if s else (None, None)
+    if not d0 or not (WINDOW_START <= d0 <= WINDOW_END):
+        return None
+    pr = ev.get("price") or {}
+    lo = _money(_first(pr, "amount_from", "min", "amount") if isinstance(pr, dict) else pr)
+    hi = _money(_first(pr, "amount_to", "max") if isinstance(pr, dict) else None)
+    tiers = [t for t in (ev.get("ticket_types") or ev.get("tickets") or []) if isinstance(t, dict)]
+    tier_prices = sorted({p for p in (_money(_first(t, "price", "total", "face_value")) for t in tiers) if p is not None})
+    if tier_prices:
+        lo, hi = tier_prices[0], tier_prices[-1]
+    status = str(ev.get("status") or "").lower()
+    url = event_url(ev)
+    age = _first(ev, "age_limit", "age_restriction")
+    return {"title": (ev.get("name") or "").strip(), "start": s, "date": d0.isoformat(),
+            "end": en, "doors": doors, "event_url": url, "ticket_url": url, "ticket_platform": "dice",
+            "source_event_id": str(ev.get("id")),
+            "price_min": lo, "price_max": hi if hi is not None else lo,
+            "price_text": (f"${lo:.2f}" + (f" - ${hi:.2f}" if hi and hi != lo else "")) if lo else None,
+            "free": True if lo == 0 and not hi else None, "currency": (pr.get("currency") if isinstance(pr, dict) else None) or "USD",
+            "status_text": "sold out" if "sold" in status else ("cancelled" if "cancel" in status else None),
+            "age_text": str(age) if age else None,
+            "performers": _lineup(ev),
+            "description": _first(ev, "about", "description", "summary") if isinstance(_first(ev, "about", "description", "summary"), str)
+            else (_first(ev.get("about") or {}, "description") if isinstance(ev.get("about"), dict) else None),
+            "source_url": source_url, "fetched_at": fetched_at,
+            "extras": {k: v for k, v in {"dice_status": status or None,
+                                         "dice_tag": (ev.get("event_tag") or {}).get("name") if isinstance(ev.get("event_tag"), dict) else ev.get("event_tag")}.items() if v}}
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    url = f"{BASE}/venue/{cfg['dice_slug']}"
+    p = ctx.get(url, max_age_h=6)
+    if not p.ok:
+        ctx.stats["errors"].append(f"dice_venue: {p.status} {url}")
+        return []
+    nd = next_data(p.body)
+    evs = venue_events(nd)
+    notes = ctx.stats.setdefault("notes", [])
+    notes.append(f"dice venue events: {len(evs)}")
+    if evs:
+        notes.append("dice event shape: " + json.dumps(_shape(evs[0]))[:1200])
+    items, shaped = [], False
+    for e in evs:
+        s, _, _ = _when(e)
+        d0, _ = parse_start(s) if s else (None, None)
+        if d0 and not (WINDOW_START <= d0 <= WINDOW_END):
+            continue
+        detail = None
+        if cfg.get("detail", True):
+            eu = event_url(e)
+            q = ctx.get(eu, max_age_h=24) if eu else None
+            if q is not None and q.ok:
+                dn = next_data(q.body) or {}
+                pp = (dn.get("props") or {}).get("pageProps") or {}
+                detail = pp.get("event") or pp.get("eventData") or None
+                if not shaped:
+                    notes.append("dice event page keys: " + json.dumps(_shape(pp))[:1500])
+                    shaped = True
+        it = item_of(e, detail, url, p.fetched_at)
+        if it:
+            items.append(it)
+    return items

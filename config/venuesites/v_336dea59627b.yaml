@@ -1,0 +1,13 @@
+# Union Pool: round 2, group B batch 1 (DICE venue page)
+venue_id: v_336dea59627b
+name: Union Pool
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: union-pool-nbvl
+  detail: true
+note: 'DICE venue page dice.fm/venue/union-pool-nbvl (the venue site embeds the DICE widget); events from the page''s Next.js data, lineup/doors/age/price from each event page. (round 2, group B batch 1)'

@@ -1,0 +1,13 @@
+# Public Records: round 2, group B batch 1 (DICE venue page)
+venue_id: v_b2857b248dec
+name: Public Records
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: public-records-w2qg
+  detail: true
+note: 'DICE venue page dice.fm/venue/public-records-w2qg (the venue site embeds the DICE widget); events from the page''s Next.js data, lineup/doors/age/price from each event page. (round 2, group B batch 1)'

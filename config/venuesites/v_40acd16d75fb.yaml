@@ -1,0 +1,13 @@
+# Sleepwalk: round 2, group B batch 1 (DICE venue page)
+venue_id: v_40acd16d75fb
+name: Sleepwalk
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: sleepwalk-dqgv
+  detail: true
+note: 'DICE venue page dice.fm/venue/sleepwalk-dqgv (the venue site embeds the DICE widget); events from the page''s Next.js data, lineup/doors/age/price from each event page. (round 2, group B batch 1)'
