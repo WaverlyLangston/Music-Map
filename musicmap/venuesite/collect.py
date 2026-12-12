@@ -223,7 +223,10 @@ def run_one(vid: str, offline: bool = False) -> dict:
                             or (s.get("include_category") and re.search(s["include_category"], cats, re.I)))
             items = [it for it in items if _keep(it)]
         if s.get("exclude_title_all"):
-            items = [it for it in items if not re.search(s["exclude_title_all"], it.get("title") or "", re.I)]
+            # exclude_keep_text: an excluded title is kept when its own text says music is billed (a drag night with a DJ)
+            kt = s.get("exclude_keep_text")
+            items = [it for it in items if not re.search(s["exclude_title_all"], it.get("title") or "", re.I)
+                     or (kt and re.search(kt, (it.get("title") or "") + " " + (it.get("description") or ""), re.I))]
         act_links(items)
         dis = set(ctx.disallowed)
         for it in items:
