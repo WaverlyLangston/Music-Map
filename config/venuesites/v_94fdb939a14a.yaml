@@ -1,7 +1,7 @@
 # Pianos: round 2, group B batch 1 (DICE venue page)
 venue_id: v_94fdb939a14a
 name: Pianos
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -10,4 +10,5 @@ sources:
   url_role: venue_ticketing
   dice_slug: pianos-showroom-bpxm
   detail: true
+  exclude_title_all: \bkaraoke\b|\bfilm fest\b
 note: 'DICE venue page dice.fm/venue/pianos-showroom-bpxm (the venue site embeds the DICE widget); events from the page''s Next.js data, lineup/doors/age/price from each event page. (round 2, group B batch 1)'
