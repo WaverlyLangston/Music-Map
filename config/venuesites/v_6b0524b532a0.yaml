@@ -1,7 +1,7 @@
 # Starr Bar: round 2 phase 2 batch 3 (group A)
 venue_id: v_6b0524b532a0
 name: Starr Bar
-config_version: 6
+config_version: 7
 status: building
 min_interval: 2
 sources:
@@ -14,6 +14,7 @@ sources:
   - excerpt
   - body
   times_from_text: true
+  lineup_handles: true
   exclude_keep_text: \b(?:dj|djs|dance party)\b
   detail: true
   exclude_title_all: \b(?:comedy|boot camp|stand-?up|trivia|karaoke|drag|burlesque|workshop|class|movie|film)\b
@@ -22,6 +23,7 @@ note: 'Squarespace events collection; comedy and non-music nights excluded; a dr
 title_performers:
   patterns:
   - ^(?P<headliner>dj [^:]+)$
+  - ^(?P<headliner>d\.j\.s\.) presents\b
   - ^(?P<headliner>.+?) on the decks$
   - ^art rock with (?P<host>.+)$
   - ^country line dancing:.+? with (?:the )?(?P<headliner>.+)$

@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 11
+VERSION = 12
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -259,6 +259,24 @@ def _lineup_entry(part: str):
     return None
 
 
+HANDLE_NAME = r"[A-Z0-9][\w'&.!-]*(?:\s+(?:[A-Z0-9][\w'&.!-]*|of|the|and|&|de|la|y))*"
+
+
+def handle_lineup(lines: list[str]) -> list[dict]:
+    """v12 (config lineup_handles): a lineup written as lines of 'Band Name @handle' (Starr Bar). Each name is
+    Title Case and directly followed by its @handle; a line may hold several. At least 3 names, else []."""
+    out = []
+    for ln in lines:
+        ln = re.sub(r"^[^\w@]*:\s*", "", ln.strip())          # '🎶🎤: Blair Mountain @…'
+        if not re.match(HANDLE_NAME + r"\s+@[\w.]+", ln):
+            continue
+        for m in re.finditer(r"(?:^|(?<=\s))(" + HANDLE_NAME + r")\s+@[\w.]+", ln):
+            n = m.group(1).strip()
+            if n and n.lower() not in [x["name"].lower() for x in out]:
+                out.append({"name": n, "instrument": None})
+    return out if len(out) >= 3 else []
+
+
 def parse_lineup(lines: list[str]) -> list[dict]:
     """Structured lineups only: 'Name -instrument' / 'Name ~ Instrument' lines, '(instrument)' entries, group
     headers ('SAXOPHONE', 'Vocalists:') followed by name-only lines, and 'Header: a, b, c' lists. Placeholders
@@ -427,6 +445,8 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         perfs = parse_lineup(src.get(f, []))
         if perfs:
             break
+    if not perfs and cfg.get("lineup_handles"):
+        perfs = handle_lineup(body_lines or ex_lines)
     from ..extract import name_in
     # v5: the title's lead (before '|', ':', 'ft.', 'feat', 'with') names the headliner; names after ft./feat./with
     # are guests (support); names after '|' or ':' are the band ('Elé Howell Quintet ft. X | A | B')
@@ -469,8 +489,10 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     if dm and not sets:
         doors_t = times_in(dm.group(1) or dm.group(2))[:1]
         doors_t = doors_t[0] if doors_t else None
-    mm = re.search(r"\b(?:music|show|showtime|bands?|start)s?\s*(?:at\s*|@\s*|:\s*)?(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)|"
-                   r"(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*(?:start|show|music)\b", txt, re.I)
+    # v12: 'MUSIC 8PM' wins over '8PM music'; and the time after 'Doors' is never the start ('Doors 7PM Music 8PM')
+    mm = re.search(r"\b(?:music|show|showtime|bands?|start)s?\s*(?:at\s*|@\s*|:\s*)?(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", txt, re.I) or \
+        next((m for m in re.finditer(r"(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*(?:start|show|music)\b", txt, re.I)
+              if not (doors_t and (times_in(m.group(1)) or [None])[0] == doors_t)), None)
     if not mm and cfg.get("times_from_text"):
         # v11: 'Show starts at 7!' (bare hour): evening pm
         bm = re.search(r"\b(?:show|music|bands?)\s+starts?\s+(?:at|@)\s*(\d{1,2}(?::\d\d)?)(?![\d:]|\s*[ap]\.?m)", txt, re.I)

@@ -1,7 +1,7 @@
 # Friends and Lovers: round 2 phase 2 batch 3 (group A)
 venue_id: v_67f623228ca7
 name: Friends and Lovers
-config_version: 5
+config_version: 6
 status: building
 min_interval: 2
 sources:
@@ -21,3 +21,7 @@ sources:
   include_title: \b(?:dj|djs|jams?|vinyl|decks|live music|band|concert|night)\b
 note: Squarespace 'upcoming' collection; the full 'upcoming' list is read (the tag-list URLs are robots-disallowed and missed untagged music nights); music kept by the venue's Live Music / DJ tags or music
   words. (round 2 phase 2 batch 3)
+title_performers:
+  sep: \s*&\s*|\s*,\s*
+  patterns:
+  - ^.+? presents [^:]+:\s*(?P<headliner>.+)$
