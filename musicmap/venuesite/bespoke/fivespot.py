@@ -404,5 +404,15 @@ def collect(ctx, cfg: dict) -> list[dict]:
             ctx.stats.setdefault("notes", []).append(f"home carousel cards: {len(cards)}; "
                                                      f"not on the shows page: "
                                                      f"{sorted(c['date'] for c in cards if c['date'] not in {i['date'] for i in items})}")
+            if not cards:      # structure note for the next fix (no page text beyond the card labels)
+                soup = BeautifulSoup(h.body or "", "lxml")
+                labs = [t for t in soup.find_all(string=re.compile(r"\[[^\]]{3,}\]")) if CARD_RX.search(str(t).strip())][:3]
+                chain = [" > ".join(f"{x.name}.{'.'.join((x.get('class') or [])[:2])}" for x in list(t.parents)[:7][::-1])
+                         for t in labs]
+                ig = [a.get("href") for a in soup.select("a[href*='instagram']")][:3]
+                attrs = re.findall(r'(?:alt|title|data-title|data-description|aria-label)="([^"]*\[[^"]{3,60})', h.body or "")[:3]
+                ctx.stats.setdefault("notes", []).append(
+                    f"carousel structure: labels_in_text={len(labs)} chains={chain} ig={ig} label_attrs={attrs} "
+                    f"scripts_with_label={len(re.findall(r'DEC\s+\d+\s*\([A-Z]+\.?\)\s*\[', h.body or ''))}")
             items = merge_carousel(items, cards, h.url, h.fetched_at)
     return items
