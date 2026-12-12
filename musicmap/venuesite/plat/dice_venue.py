@@ -17,7 +17,7 @@ import re
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 BASE = "https://dice.fm"
 ND_RX = re.compile(r'<script id="__NEXT_DATA__" type="application/json"[^>]*>(.*?)</script>', re.S)
 
@@ -79,31 +79,34 @@ def _when(e: dict):
     dates = e.get("dates") or {}
     s = _first(dates, "event_start_date", "start_date", "start") or _first(e, "date", "start_date")
     en = _first(dates, "event_end_date", "end_date", "end")
-    doors = _first(dates, "doors_open_date", "doors_open", "doors")
+    doors = _first(dates, "doors_open_date", "doors_open", "doors") or next(
+        (v.get("doors_open_date") for v in (e.get("venues") or []) if isinstance(v, dict) and v.get("doors_open_date")), None)
     return s, en, doors
 
 
 def _lineup(ev: dict) -> list[dict]:
     """The event page's own lineup list (names in billing order), never names split out of the event title."""
-    out = []
-    for key in ("lineup", "artists", "summary_lineup"):
+    out, cands = [], []
+    for key in ("summary_lineup", "_lineup_list", "lineup", "artists"):
         v = ev.get(key)
         if isinstance(v, dict):
             v = _first(v, "top_artists", "artists", "items", "lineup")
         if not isinstance(v, list):
             continue
         for i, a in enumerate(v):
-            nm = a.get("name") if isinstance(a, dict) else (a if isinstance(a, str) else None)
+            nm = (a.get("name") or a.get("details")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
             if not nm or re.search(r"\b(?:doors?|tba|special guests?)\b", nm, re.I):
                 continue
             details = a.get("details") if isinstance(a, dict) else None
             out.append({"name": nm.strip(), "role": "headliner" if i == 0 else "support",
                         "name_basis": "platform_lineup", **({"links": {"dice": f"{BASE}/artist/{a['perm_name']}"}}
                                                             if isinstance(a, dict) and a.get("perm_name") else {}),
-                        **({"note": details} if isinstance(details, str) and details else {})})
+                        **({"note": details} if isinstance(details, str) and details and details.strip() != nm.strip() else {})})
         if out:
-            break
-    return out
+            cands.append(out)
+            out = []
+    best = max(cands, key=len) if cands else []        # summary_lineup holds only the top names: take the fuller list
+    return [{**p, "role": "headliner" if i == 0 else "support", "act_list": True} for i, p in enumerate(best)]
 
 
 def event_url(e: dict) -> str | None:
@@ -145,6 +148,9 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
             else (_first(ev.get("about") or {}, "description") if isinstance(ev.get("about"), dict) else None),
             "source_url": source_url, "fetched_at": fetched_at,
             "extras": {k: v for k, v in {"dice_status": status or None,
+                                         "dice_tags": [t.get("title") or t.get("name") for t in ev.get("tags_types") or []
+                                                       if isinstance(t, dict)] or None,
+                                         "presented_by": ev.get("presented_by") or None,
                                          "dice_tag": (ev.get("event_tag") or {}).get("name") if isinstance(ev.get("event_tag"), dict) else ev.get("event_tag")}.items() if v}}
 
 
@@ -183,6 +189,11 @@ def collect(ctx, cfg: dict) -> list[dict]:
             notes.append("dice section: " + json.dumps({k: (v if k in ("key", "load_more", "section_hash", "action",
                                                                        "section_type", "title") else _shape(v))
                                                         for k, v in sec.items()})[:600])
+    for sec in prof.get("sections") or []:
+        if isinstance(sec, dict) and sec.get("load_more") and evs:
+            last = max((parse_start(_when(e)[0])[0] for e in evs if _when(e)[0]), default=None)
+            if last and last <= WINDOW_END:
+                ctx.stats["errors"].append(f"dice_venue: list cut at {len(evs)} events before the window ends ({last})")
     if not evs:
         notes.append("dice venue page: " + json.dumps(_shape((nd or {}).get("props", {}).get("pageProps", {})))[:800])
     items, shaped = [], False
@@ -205,6 +216,10 @@ def collect(ctx, cfg: dict) -> list[dict]:
                     except json.JSONDecodeError:
                         st = None
                 detail = pp.get("event") or pp.get("eventData") or _find_event(st, str(e.get("id")))
+                if detail and isinstance(st, dict) and isinstance((st.get("event") or {}).get("lineup"), list):
+                    detail = {**detail, "_lineup_list": st["event"]["lineup"]}
+                    if not shaped:
+                        notes.append("dice lineup list: " + json.dumps(_shape(st["event"]["lineup"]))[:600])
                 if not shaped and isinstance(st, dict):
                     notes.append("dice initialState: " + json.dumps(_shape(st))[:1500])
                     if detail:
