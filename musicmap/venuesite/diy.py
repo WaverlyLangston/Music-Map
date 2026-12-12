@@ -16,6 +16,8 @@ phase2 = diy_factor x volume2 x sqrt(gap)      (pool: venues past the stage-2 to
     + ticketing seen at discovery: Dice, VenuePilot, Viewcy, Eventbrite, Squarespace, Partiful, or none (+1)
     - major ticketing parent: Ticketmaster, Live Nation, AXS, SeeTickets, Etix, Eventim (-1.5)
 The calibration list (Waverly's examples) is checked, never boosted: CALIBRATION below.
+MANUAL_TOP (Waverly, 2026-12-12): venues moved to the top by hand because no signal sees their December volume
+(Dice widget / no calendar page); they keep their scores, the 'why' says so.
 """
 from __future__ import annotations
 
@@ -26,6 +28,7 @@ import pandas as pd
 
 from .settings import DATA, ROOT
 
+MANUAL_TOP = {"v_164b03eb6189": "Basement", "v_56fb5ac2ecf6": "Rubulad"}
 CALIBRATION = {"v_ec7b560dec02": "Baby's All Right", "v_00327e4c21c6": "Gold Sounds", "v_56fb5ac2ecf6": "Rubulad",
                "v_9ae2056a7143": "Littlefield", "v_b878cae5a990": "Nublu Classic", "v_fe70cabdecdf": "The Stone",
                "v_b2857b248dec": "Public Records", "v_164b03eb6189": "Basement", "v_37476141178c": "TV Eye",
@@ -117,7 +120,9 @@ def score() -> pd.DataFrame:
     S = pd.DataFrame(rows)
     done = {p.stem for p in (ROOT / "config/venuesites").glob("v_*.yaml")}
     S = S[((S.stage2_rank > 40) | S.venue_key.isin(CALIBRATION)) & ~S.venue_key.isin(done)]
-    S = S.sort_values("phase2", ascending=False).reset_index(drop=True)
+    S["manual_top"] = S.venue_key.isin(MANUAL_TOP)
+    S.loc[S.manual_top, "why"] = "moved up by hand (Waverly 2026-12-12); " + S.loc[S.manual_top, "why"]
+    S = S.sort_values(["manual_top", "phase2"], ascending=[False, False]).reset_index(drop=True)
     S["phase2_rank"] = S.index + 1
     S.to_csv(DATA / "phase2_rank.csv", index=False)
     return S

@@ -29,15 +29,15 @@
    sellers show ranges up to $1,116. Confirm, or add a curated row.
 
 ## Round 2 (2026-12-11)
-11. **SmallsLIVE prices under VS4** — with the venue page authoritative, SmallsLIVE price coverage on the map fell
+11. **[Decided 12-12: keep as is; slice TicketWeb pulls once checks run regularly]** **SmallsLIVE prices under VS4** — with the venue page authoritative, SmallsLIVE price coverage on the map fell
     from ~85% to ~4% (Mezzrow 79% → 11%, Jazzcultural 45% → 9%): the old prices came from aggregators, and the
     exception (the event's own TicketWeb page) needs those pages fetched. The event pipeline's TicketWeb collector
     got a 403 from TicketWeb after ~30 of 699 pages and stopped (bot block; left blocked). Options: keep VS4 as is
     (no price shown), fetch TicketWeb pages slowly over several runs (checkpointed; may keep hitting 403), or allow
     aggregator prices for these rooms when they agree with each other.
-12. **Berlin "Album Listening Party"** — count it as `album_release`, or keep the type empty (only "release" words
+12. **[Decided 12-12: not an album release; type stays empty]** **Berlin "Album Listening Party"** — count it as `album_release`, or keep the type empty (only "release" words
     count now)?
-13. **Five Spot NYE** — dropped from the venue page in the latest runs (the site removed it on Dec 11, by the run
+13. **[Decided 12-12: read the event image carousel]** **Five Spot NYE** — dropped from the venue page in the latest runs (the site removed it on Dec 11, by the run
     notes); the checker's Dec 10 copy still had it. Re-check on the next run.
-14. **Group A pool and calibration** — see the Phase 2 list in the round 2 report: Basement and Rubulad rank low
+14. **[Decided 12-12: Basement and Rubulad moved up by hand]** **Group A pool and calibration** — see the Phase 2 list in the round 2 report: Basement and Rubulad rank low
     because no signal sees their December volume (Dice widget / no calendar page).
