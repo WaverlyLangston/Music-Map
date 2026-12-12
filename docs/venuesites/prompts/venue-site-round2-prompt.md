@@ -249,3 +249,8 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   shows not on Eventbrite), Union Hall deferred (comedy-heavy; needs description filter), The Broadway / Bowery Palace
   open defects, Market Hotel / Trans-Pecos unverifiable (JS widgets). Map 1,692 performances, app 1,690 events.
   Next: batch 3 from `phase2_groups.csv`; then the Dice collector (group B, 36 venues).
+- **2026-12-11 ~21:45 ET (session 2) — batch 3 built.** Superior Ingredients, Friends and Lovers, B Scene, Starr Bar,
+  Soho Live, Brooklyn Art Haus, Bar Milagro: configs, filters, title patterns, stable (48916131827/48916337288).
+  Good Room, Roulette deferred (VenuePilot id not in page HTML). Check (`checker_p2b3.md`) blocked: the first fetch
+  prompt timed out. Leads to verify: B Scene rows lack start/ticket, Superior Ingredients missing Dice links,
+  Bar Milagro fee-inclusive prices. Next: re-run the batch 3 check when Waverly is present; then the Dice collector.

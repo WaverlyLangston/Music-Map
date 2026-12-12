@@ -1,7 +1,7 @@
 # Friends and Lovers: round 2 phase 2 batch 3 (group A)
 venue_id: v_67f623228ca7
 name: Friends and Lovers
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -15,4 +15,5 @@ sources:
   - excerpt
   - body
   times_from_text: true
+  exclude_title_all: \b(?:social|dating|speed dating|trivia|comedy|workshop|class)\b
 note: Squarespace 'upcoming' collection; its own 'Live Music' and 'DJ' tag lists are read. (round 2 phase 2 batch 3)
