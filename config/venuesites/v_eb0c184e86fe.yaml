@@ -2,7 +2,7 @@
 venue_id: v_eb0c184e86fe
 name: Elsewhere
 config_version: 2
-status: building
+status: deferred
 min_interval: 2
 sources:
 - adapter: eventbrite_org
@@ -12,7 +12,7 @@ sources:
   organizer_url: https://www.eventbrite.com/o/elsewhere-105655500371
   charge_from_page: true
   exclude_title_all: \s@\s|\b(?:99 scott|knockdown cent|h0l0)\b
-note: 'Elsewhere Presents shows at other venues (@ 99 Scott, Knockdown Center, H0L0) excluded. Title pattern (checker-verified): Elsewhere titles are comma lists of acts, optionally after a presents/NYE prefix, with ''w/'' support and a '' - '' tour/anniversary suffix. Eventbrite organizer of the venue (elsewhere.club/events links to it; rooms Zone One, The Hall, Rooftop). (round 2 phase 2 batch 4)'
+note: 'DEFERRED 2026-12-12 (checker p2b4): Eventbrite titles miss most acts (elsewhere.club lists full lineups by room) and its 6 PM ''Door time'' is read as the start; build from elsewhere.club (group C) instead. Elsewhere Presents shows at other venues (@ 99 Scott, Knockdown Center, H0L0) excluded. Title pattern (checker-verified): Elsewhere titles are comma lists of acts, optionally after a presents/NYE prefix, with ''w/'' support and a '' - '' tour/anniversary suffix. Eventbrite organizer of the venue (elsewhere.club/events links to it; rooms Zone One, The Hall, Rooftop). (round 2 phase 2 batch 4)'
 title_performers:
   drop: \s*(?:&|\+|and)\s*(?:friends|more|guests)\b
   sep: \s*,\s+|\s+\+\s+|\s*&\s+(?=[A-Z])

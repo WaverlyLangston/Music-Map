@@ -25,7 +25,7 @@ from ..events import ld
 from ..fetch import Fetcher
 from .settings import PRIVATE, WINDOW_END, WINDOW_START
 
-ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 1, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
+ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 2, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
 
 
 class Ctx:
@@ -195,6 +195,13 @@ def jsonld(ctx: Ctx, cfg: dict) -> list[dict]:
             items += new
             if not pag.get("param") or not new:
                 break
+    # two events on one night that share a page URL (rooms / series on one listing) are not one event:
+    # key them by title too (checker p2b4: The DL's Reggaeton and Rooftop nights merged)
+    from collections import Counter
+    c = Counter((it.get("event_url"), it.get("start")) for it in items)
+    for it in items:
+        if c[(it.get("event_url"), it.get("start"))] > 1:
+            it["source_event_id"] = f"{it.get('event_url')}|{it.get('title')}"
     return detail_pass(ctx, cfg, items)
 
 

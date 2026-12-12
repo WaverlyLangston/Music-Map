@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 12
+VERSION = 13
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -38,7 +38,7 @@ TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm
                 "universe.com": "universe", "prekindle": "prekindle", "tickettailor": "tickettailor",
                 "humanitix": "humanitix", "simpletix": "simpletix", "brownpapertickets": "brownpapertickets",
                 "venuepilot": "venuepilot", "squadup": "squadup", "freshtix": "freshtix",
-                "partiful.com/e/": "partiful", "checkout.square.site": "square", "pools.events/event/": "pools", "posh.vip/e/": "posh"}
+                "partiful.com/e/": "partiful", "checkout.square.site": "square", "pools.events/event/": "pools", "posh.vip/e/": "posh", "eventim.us/event": "eventim"}
 NOT_TICKET_RX = re.compile(r"livestream|stream|sponsor|donat|gift|member|merch|subscri", re.I)
 INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|sax(?:ophones?)?|saxes|alto|tenor|"
          r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
@@ -427,7 +427,7 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     d0 = date.fromisoformat(ev["dates"][0][:10])
     d1 = date.fromisoformat(ev["dates"][-1][:10]) if ev.get("multiday") else d0
     last_t = _to_time(ev["times"][-1]) if ev.get("times") else None
-    if (d1 - d0).days > 14 or d1 < d0 or ((d1 - d0).days == 1 and last_t and int(last_t[:2]) < 6):
+    if (d1 - d0).days > 14 or d1 < d0 or ((d1 - d0).days == 1 and last_t and int(last_t[:2]) <= 8):
         d1 = d0          # ends after midnight: one night, not a run
     nights = [d0 + timedelta(days=i) for i in range((d1 - d0).days + 1)]
     ex_lines = html_lines(ev.get("excerpt_html"))

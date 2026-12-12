@@ -43,7 +43,7 @@ AGE_RX = re.compile(r"(?<![$\d.])\b(all ages|\d{1,2}\s?\+|(?:16|18|21) (?:and|&)
 EVENT_TYPES = [
     ("jam_session", re.compile(r"\bjam\s*sessions?\b|\bopen\s+jams?\b|\bjam\s+night\b|\bjams?\s+(?:hosted|led)\b|"
                                r"\bw/\s*jam\b|^\s*jam\b|\bmusic\s+jam\b|\bjam\s*$", re.I)),
-    ("album_release", re.compile(r"\b(?:album|record|ep|lp|cd|single|vinyl)\s+release\b|\brelease\s+(?:show|party|"
+    ("album_release", re.compile(r"\b(?:album|record|ep|lp|cd|single|vinyl)\s+release\b|\b(?<!video )(?<!merch )(?<!book )release\s+(?:show|party|"
                                  r"concert|celebration)\b", re.I)),
     ("happy_hour", re.compile(r"\bhappy\s*hour\b", re.I)),
     ("holiday_show", re.compile(r"\b(?:christmas|xmas|hanukk?ah|chanukah|kwanzaa|holiday|new\s+year'?s(?:\s+eve)?|nye|"
@@ -275,8 +275,11 @@ def norm_price(item: dict) -> dict:
                        " ", clean, flags=re.I)                     # 'free jazz trio' is a genre, not a price
         clean = re.sub(r"\b(?:kids|children|toddlers|babies|infants|under\s*\d+s?)\b[^.$]{0,25}\bfree\b", " ", clean,
                        flags=re.I)                                 # 'Kids under 1 are free': not the event's price
+        clean = re.sub(r"(?:(?:grand\s+)?prizes?|winnings?|cash prize|pot)\b[^.$]{0,30}\$\s?\d[\d,]*(?:\.\d\d)?|"
+                       r"\$\s?\d[\d,]*(?:\.\d\d)?\s*(?:grand\s+)?(?:prize|cash prize|in prizes)", " ", clean,
+                       flags=re.I)                                 # '$3,000 grand prize': not a price
         p = PR.parse(clean) if re.search(r"\d|free|cover|donation", clean, re.I) else None
-        if len(txt) > 60 and (not p or (p.get("min") is None and p.get("max") is None and not p.get("free"))):
+        if (len(txt) > 60 or re.search(r"\bprizes?\b", txt, re.I)) and (not p or (p.get("min") is None and p.get("max") is None and not p.get("free"))):
             out["price_raw"] = None   # a sentence with no price in it is not a price (batch 1 checker)
         if p:
             out["price_min"], out["price_max"] = p.get("min"), p.get("max")
