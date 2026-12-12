@@ -1,0 +1,62 @@
+{
+ "run_id": "48948668988",
+ "venue_id": "v_f58690b5041b",
+ "offline": false,
+ "finished_at": "2026-12-12T07:58:35.625508+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 55,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 1,
+  "flyer_examples": [
+   "z.org//wp-content/themes/Jazz-at-Lincoln-Center/nav/assets/img/icon-calendar.svg"
+  ]
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 54,
+ "in_window": 54,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 54,
+   "obs": 54,
+   "in_window": 54,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.519,
+  "performers": 0.741,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventon",
+  "wordpress"
+ ],
+ "requests": 55,
+ "bytes": 6677766,
+ "seconds": 532.3,
+ "cache_hits": 12,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 64,
+  "404": 3
+ },
+ "errors": [
+  "404 https://ticketing.jazz.org/21959/21960",
+  "404 https://ticketing.jazz.org/21959/21960",
+  "404 https://ticketing.jazz.org/21959/21961"
+ ],
+ "health_flags": [
+  "http_non200 3"
+ ]
+}
