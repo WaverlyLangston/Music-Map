@@ -1,6 +1,6 @@
 # Unmatched displayable performances — review list (2026-12-12)
 
-128 of 1821 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+128 of 1819 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
@@ -16,12 +16,12 @@
 
 | event-side venue | events | reason(s) | top candidate | eligible | candidate signals |
 |---|---|---|---|---|---|
-| Dizzy's Club | 12 | ambiguous | Dizzy's Club | True | name,location,platform |
 | The Roxy Lounge at Roxy Hotel | 12 | constraint_conflict | The Django | True | name,directory |
 | The Club Room | 11 | one_signal_only | The Club Room | False | directory |
+| Dizzy's Club | 11 | ambiguous | Dizzy's Club | True | name,location,platform |
 | the laundromat | 8 | one_signal_only | The Laundromat | False | name |
 | Jazz at Lincoln Center | 6 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
-| Dizzy’s Club | 5 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
+| Dizzy’s Club | 6 | ambiguous | Jazz at Lincoln Center | | False | name,location,platform |
 | scholes st. studio | 4 | one_signal_only | Scholes Street Studio | True | name |
 | Cafe Wha? | 3 | one_signal_only | Cafe Wha? | True | name |
 | Chamber Music Society of Lincoln Center | 3 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
@@ -86,12 +86,12 @@
 | 2026-12-07 | Ted Nash Big Band | Dizzys Club Coca-Cola | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-09 | Ulysses Owens, Jr. Big Band | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-10 | Ulysses Owens, Jr. Big Band | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
-| 2026-12-11 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
+| 2026-12-11 | Ulysses Owens, Jr. Big Band | Dizzy’s Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Jazz at Lincoln Center | |
 | 2026-12-12 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-13 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-15 | The Pan-American Nutcracker Suite: Joe McCarthy's NY Afro Bo | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-16 | The Pan-American Nutcracker Suite | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
-| 2026-12-23 | Marcus Printup’s Ugly Holiday Sweater Party | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
+| 2026-12-23 | Marcus and Riza Printup’s Pajama Jam Jazz Party | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-24 | Marcus Printup’s Ugly Holiday Sweater Party | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-26 | Carlos Henriquez Nonet | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-27 | Carlos Henriquez Nonet | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
