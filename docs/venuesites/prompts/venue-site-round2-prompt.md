@@ -280,3 +280,12 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   Sounds 9, The Delancey 6, Madame X 3, Public Records 16. Basement deferred (DICE page empty; site is a JS app).
   Next: checker (ping Waverly first), accept, integrate, vetting tab "Dice batch 1"; then Rubulad (group C) and more
   Dice venues.
+- **2026-12-13 ~00:30 ET (session 2) — DICE on hold; batch 4.** DICE robots.txt blocks ClaudeBot, so WebFetch checkers
+  can't open dice.fm (pd1); Waverly: check DICE in the built-in browser once she can run the desktop app — on hold.
+  dice_venue v4 fixed pd1's data defects (roles from playing order, $0 RSVP ≠ free, doors, fees label, DICE-tag
+  filter). Held DICE configs: Union Pool, Pianos, Sleepwalk, Alphaville, Saint Vitus, Cassette, Gold Sounds, The
+  Delancey, Madame X, Public Records, The Sultan Room, Rough Trade. Batch 4: The DL accepted (15/15, p2b4b; JSON-LD
+  same-night events now kept apart); 3 Dollar Bill open (labeled description lineups, a contest prize, Gaytivity doors);
+  Elsewhere deferred (build from elsewhere.club). Shared fixes: prizes not prices, Eventim links, overnight to 8 AM =
+  one night, "video release party" ≠ album release. Integrated: map 1,691 performances, 156 venues with points, app
+  1,689 events. Phase 2 accepted: 16. Next: 3 Dollar Bill lineup labels; Elsewhere (elsewhere.club); more group A.
