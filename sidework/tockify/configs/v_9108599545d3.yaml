@@ -1,0 +1,14 @@
+# Seeds: side work (vet-venue-map-work), shared Tockify adapter. Kept out of config/venuesites until vetted.
+venue_id: v_9108599545d3
+name: Seeds
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: tockify
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://seedsbrooklyn.org/calendar/
+  calname: seeds.calendar
+  lineup: name_dash_instrument
+note: 'Tockify calendar on the calendar page (calendar seeds.calendar). Lineup from the description "Name - Instrument" pairs (all-or-nothing); a player named in the title is the headliner, the rest band. Group titles (The Choir Invisible) are not made performers. No price in the feed.'
