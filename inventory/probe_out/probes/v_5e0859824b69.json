@@ -1,0 +1,1084 @@
+{
+ "venue_id": "v_5e0859824b69",
+ "venue_name": "Haiti Cultural Exchange",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "wordpress",
+  "tribe_events",
+  "jsonld_event",
+  "eventbrite_widget",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 17,
+ "pages": [
+  {
+   "url": "https://haiticulturalx.org/calendar/?ical=1",
+   "final_url": "https://haiticulturalx.org/calendar/?ical=1",
+   "status": 200,
+   "content_type": "text/calendar; charset=UTF-8",
+   "bytes": 4877,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.58,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://haiticulturalx.org/events/",
+   "final_url": "https://haiticulturalx.org/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 281271,
+   "blocked": null,
+   "title": "Events \u2013 Haiti Cultural Exchange",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "haiticulturalx.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 430,
+    "eventish": 181,
+    "eventish_sample": [
+     "https://haiticulturalx.org/event/12090/",
+     "https://haiticulturalx.org/event/a-haitian-culinary-cocktail-experience/",
+     "https://haiticulturalx.org/event/allies-for-haitian-migrants-a-lakou-nou-artist-event/",
+     "https://haiticulturalx.org/event/an-n-pale-mini-jazz-an-immigration-story-through-les-shleu-shleu-with-herve-sabin/",
+     "https://haiticulturalx.org/event/an-n-pale-with-alaso-5-dous-pleasure-desire-contributors/",
+     "https://haiticulturalx.org/event/an-n-pale-with-alaso-6-mati-martyr-contributors/",
+     "https://haiticulturalx.org/event/an-n-pale-with-authors-jacques-philippe-piverger-alain-leroy-building-what-lasts/",
+     "https://haiticulturalx.org/event/an-n-pale-with-paul-beaubrun-vertieres-album-listening-party/",
+     "https://haiticulturalx.org/event/an-n-pale-with-rasanbleman-culture-in-place-curator-artists/",
+     "https://haiticulturalx.org/event/bazaar-kreyol-holiday-marketplace-2/",
+     "https://haiticulturalx.org/event/bazaar-kreyol-holiday-marketplace/",
+     "https://haiticulturalx.org/event/bazaar-kreyol-marketplace-exhibition/"
+    ],
+    "ical": [
+     "https://haiticulturalx.org/event/radical-self-care-with-phadia-jean-pierre/",
+     "https://haiticulturalx.org/event/radical-self-care-with-phadia-jean-pierre/"
+    ],
+    "pagination": []
+   },
+   "text_len": 18204,
+   "dec_dates_in_text": 19,
+   "seconds": 2.85,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://haiticulturalx.org/comments/feed/",
+    "https://haiticulturalx.org/feed/",
+    "https://haiticulturalx.org/wp-json/",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevents%2F",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevents%2F&#038;format=xml",
+    "https://haiticulturalx.org/wp-json/tribe/events/v1/",
+    "https://haiticulturalx.org/wp-json/tribe/tickets/v1/",
+    "https://haiticulturalx.org/wp-json/wp/v2/pages/255"
+   ],
+   "skeleton": [
+    {
+     "div[class=fusion-column-wrapper]": [
+      {
+       "div[class=fusion-events-thumbnail hover-type-none]": [
+        {
+         "a[class=url href=https://haiticulturalx.org/event/on-view-vizyon-atistik-the-hcx-collec]": [
+          "span[class=tribe-events-event-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fusion-events-content-wrapper]": [
+        {
+         "div[class=fusion-events-meta]": [
+          {
+           "h2": [
+            {
+             "a[class=url href=https://haiticulturalx.org/event/on-view-vizyon-atistik-the-hcx-collec]": [
+              "'ON VIEW | Vizyon Atistik | The HCX Colle'"
+             ]
+            }
+           ]
+          },
+          {
+           "h4": [
+            {
+             "span[class=tribe-event-date-start]": [
+              "'December 6, 2026'"
+             ]
+            },
+            "'-'",
+            {
+             "span[class=tribe-event-date-end]": [
+              "'January 24, 2027'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=url href=https://haiticulturalx.org/event/on-view-vizyon-atistik-the-hcx-collec]": [
+      "'ON VIEW | Vizyon Atistik | The HCX Colle'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 17,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://haiticulturalx.org",
+   "final_url": "https://haiticulturalx.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 117916,
+   "blocked": null,
+   "title": "Haiti Cultural Exchange \u2013 The Cultural Space for Haitian Heritage, Innovation & Creation",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "haiticulturalx.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 73,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1977,
+   "dec_dates_in_text": 0,
+   "seconds": 1.32,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://haiticulturalx.org/comments/feed/",
+    "https://haiticulturalx.org/feed/",
+    "https://haiticulturalx.org/wp-json/",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2F",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2F&#038;format=xml",
+    "https://haiticulturalx.org/wp-json/tribe/events/v1/",
+    "https://haiticulturalx.org/wp-json/tribe/tickets/v1/",
+    "https://haiticulturalx.org/wp-json/wp/v2/pages/249"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://haiticulturalx.org/event/12090/",
+   "final_url": "https://haiticulturalx.org/event/12090/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 96224,
+   "blocked": null,
+   "title": "Events for December 2026 \u2013 Haiti Cultural Exchange",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "&#8220;Nigeria Jones&#8221; by Ibi Zoboi Book Launch",
+    "description": "&lt;p&gt;Haiti Cultural Exchange presents the NYC book launc",
+    "image": "https://haiticulturalx.org/wp-content/uploads/2023/05/HCX_Ib",
+    "url": "https://haiticulturalx.org/event/12090/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2023-05-11T18:00:00+00:00",
+    "endDate": "2023-05-11T21:00:00+00:00",
+    "location": {
+     "@type": "Place",
+     "name": "FiveMyles Gallery",
+     "description": "",
+     "url": "",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "558 St. John\u2019s Place",
+      "addressLocality": "Brooklyn",
+      "addressRegion": "New York",
+      "postalCode": "11213"
+     },
+     "telephone": "",
+     "sameAs": ""
+    },
+    "offers": {
+     "@type": "Offer",
+     "price": "FREE!",
+     "priceCurrency": "USD",
+     "url": "https://haiticulturalx.org/event/12090/",
+     "category": "primary",
+     "availability": "inStock",
+     "validFrom": "2023-05-02T00:00:00+00:00"
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "&#8220;Nigeria Jones&#8221; by Ibi Zoboi Book Launch",
+     "startDate": "2023-05-11T18:00:00+00:00",
+     "doorTime": null,
+     "venue": "FiveMyles Gallery",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "haiticulturalx.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 74,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://haiticulturalx.org/event/12090/",
+     "https://haiticulturalx.org/event/12090/#content",
+     "https://haiticulturalx.org/event/drumming-for-the-healing-with-okai-fleurimont/",
+     "https://haiticulturalx.org/event/mizik-ayiti/",
+     "webcal://haiticulturalx.org/event/12090/?ical=1"
+    ],
+    "ical": [
+     "webcal://haiticulturalx.org/event/12090/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 3817,
+   "dec_dates_in_text": 0,
+   "seconds": 2.29,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDNsicAsP6-VuGtAb1O9riI3oc_NOb7IOU&q=558+St.+John%E2%80%99s+Place+Brooklyn+New+York+11213+&zoom=10"
+   ],
+   "ticket_links": [
+    "https://ibi-zoboi-book-launch.eventbrite.com"
+   ],
+   "api_hints": [
+    "https://haiticulturalx.org/comments/feed/",
+    "https://haiticulturalx.org/event/12090/feed/",
+    "https://haiticulturalx.org/feed/",
+    "https://haiticulturalx.org/wp-json/",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2F12090%2F",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2F12090%2F&#038;format=xml",
+    "https://haiticulturalx.org/wp-json/tribe/events/v1/events/12090",
+    "https://haiticulturalx.org/wp-json/tribe/tickets/v1/",
+    "https://haiticulturalx.org/wp-json/wp/v2/tribe_events/12090"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-c-subscribe-dropdown]": [
+      {
+       "div[class=tribe-common-c-btn-border tribe-events-c-subscribe-dropdown__button]": [
+        {
+         "button[class=tribe-events-c-subscribe-dropdown__button-text]": [
+          "'Add to calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-subscribe-dropdown__content id=tribe-events-subscribe-dropdown-content]": [
+        {
+         "ul[class=tribe-events-c-subscribe-dropdown__list]": [
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://www.google.com/calendar/event?action=TEMPLATE&dates=20230511T1]": [
+              "'Google Calendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=webcal://haiticulturalx.org/event/12090/?ical=1]": [
+              "'iCalendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.office.com/owa/?path=/calendar/action/compose&rrv=adde]": [
+              "'Outlook 365'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.live.com/owa/?path=/calendar/action/compose&rrv=addeve]": [
+              "'Outlook Live'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=fusion-social-networks-wrapper]": [
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-facebook awb-icon-fac href=https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhaiticulturalx.org]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Facebook'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-twitter awb-icon-twit href=https://x.com/intent/post?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'X'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-linkedin awb-icon-lin href=https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fhait]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'LinkedIn'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-whatsapp awb-icon-wha href=https://api.whatsapp.com/send?text=https%3A%2F%2Fhaiticulturalx.org%2F]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'WhatsApp'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-telegram awb-icon-tel href=https://t.me/share/url?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2F]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Telegram'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-tumblr awb-icon-tumbl href=https://www.tumblr.com/share/link?url=https%3A%2F%2Fhaiticulturalx.org]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Tumblr'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-pinterest awb-icon-pi href=https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fhaiticultur]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Pinterest'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-vk awb-icon-vk href=https://vk.com/share.php?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Vk'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-xing awb-icon-xing href=https://www.xing.com/social_plugins/share/new?sc_p=xing-share&h=1&url=]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Xing'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-mail awb-icon-mail fu href=mailto:?body=https://haiticulturalx.org/event/12090/&subject=%E2%80%9C]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Email'"
+         ]
+        }
+       ]
+      },
+      "div[class=fusion-clearfix]"
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2023-05-11T18:00:00+00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://haiticulturalx.org/event/stateless/",
+   "final_url": "https://haiticulturalx.org/event/stateless/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 95018,
+   "blocked": null,
+   "title": "Events for December 2026 \u2013 Haiti Cultural Exchange",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Stateless",
+    "description": "&lt;p&gt;Haiti Film Fest is presenting the diversity, depth ",
+    "image": "https://haiticulturalx.org/wp-content/uploads/2022/06/hff7.p",
+    "url": "https://haiticulturalx.org/event/stateless/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2022-06-26T18:00:00+00:00",
+    "endDate": "2022-06-26T20:00:00+00:00",
+    "location": {
+     "@type": "Place",
+     "name": "The Flea Theater",
+     "description": "",
+     "url": "",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "20 Thomas Street",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10007",
+      "addressCountry": "United States"
+     },
+     "telephone": "",
+     "sameAs": ""
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "Haiti Cultural Exchange",
+     "description": "",
+     "url": "",
+     "telephone": "",
+     "email": "",
+     "sameAs": ""
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Stateless",
+     "startDate": "2022-06-26T18:00:00+00:00",
+     "doorTime": null,
+     "venue": "The Flea Theater",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "haiticulturalx.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 75,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://haiticulturalx.org/event/jacques-stephen-alexis-how-not-to-build-a-school/",
+     "https://haiticulturalx.org/event/murder-in-pacot/",
+     "https://haiticulturalx.org/event/stateless/",
+     "https://haiticulturalx.org/event/stateless/#content",
+     "https://www.eventbrite.com/e/haiti-film-fest-stateless-tickets-359611767477?aff=odcleoeventsincollection",
+     "webcal://haiticulturalx.org/event/stateless/?ical=1"
+    ],
+    "ical": [
+     "webcal://haiticulturalx.org/event/stateless/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 2705,
+   "dec_dates_in_text": 0,
+   "seconds": 1.9,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "eventbrite_widget",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDNsicAsP6-VuGtAb1O9riI3oc_NOb7IOU&q=20+Thomas+Street+New+York+NY+10007+United+States+&zoom=10"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/haiti-film-fest-stateless-tickets-359611767477?aff=odcleoeventsincollection"
+   ],
+   "api_hints": [
+    "https://haiticulturalx.org/comments/feed/",
+    "https://haiticulturalx.org/event/stateless/feed/",
+    "https://haiticulturalx.org/feed/",
+    "https://haiticulturalx.org/wp-json/",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2Fstateless%2F",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2Fstateless%2F&#038;format=xml",
+    "https://haiticulturalx.org/wp-json/tribe/events/v1/events/11698",
+    "https://haiticulturalx.org/wp-json/tribe/tickets/v1/",
+    "https://haiticulturalx.org/wp-json/wp/v2/tribe_events/11698"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-c-subscribe-dropdown]": [
+      {
+       "div[class=tribe-common-c-btn-border tribe-events-c-subscribe-dropdown__button]": [
+        {
+         "button[class=tribe-events-c-subscribe-dropdown__button-text]": [
+          "'Add to calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-subscribe-dropdown__content id=tribe-events-subscribe-dropdown-content]": [
+        {
+         "ul[class=tribe-events-c-subscribe-dropdown__list]": [
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://www.google.com/calendar/event?action=TEMPLATE&dates=20220626T1]": [
+              "'Google Calendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=webcal://haiticulturalx.org/event/stateless/?ical=1]": [
+              "'iCalendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.office.com/owa/?path=/calendar/action/compose&rrv=adde]": [
+              "'Outlook 365'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.live.com/owa/?path=/calendar/action/compose&rrv=addeve]": [
+              "'Outlook Live'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=fusion-social-networks-wrapper]": [
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-facebook awb-icon-fac href=https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhaiticulturalx.org]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Facebook'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-twitter awb-icon-twit href=https://x.com/intent/post?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'X'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-linkedin awb-icon-lin href=https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fhait]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'LinkedIn'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-whatsapp awb-icon-wha href=https://api.whatsapp.com/send?text=https%3A%2F%2Fhaiticulturalx.org%2F]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'WhatsApp'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-telegram awb-icon-tel href=https://t.me/share/url?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2F]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Telegram'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-tumblr awb-icon-tumbl href=https://www.tumblr.com/share/link?url=https%3A%2F%2Fhaiticulturalx.org]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Tumblr'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-pinterest awb-icon-pi href=https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fhaiticultur]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Pinterest'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-vk awb-icon-vk href=https://vk.com/share.php?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Vk'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-xing awb-icon-xing href=https://www.xing.com/social_plugins/share/new?sc_p=xing-share&h=1&url=]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Xing'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-mail awb-icon-mail fu href=mailto:?body=https://haiticulturalx.org/event/stateless/&subject=State]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Email'"
+         ]
+        }
+       ]
+      },
+      "div[class=fusion-clearfix]"
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2022-06-26T18:00:00+00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://haiticulturalx.org/event/sip-n-paint/",
+   "final_url": "https://haiticulturalx.org/event/sip-n-paint/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 98677,
+   "blocked": null,
+   "title": "Events for December 2026 \u2013 Haiti Cultural Exchange",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Sip N&#8217; Paint",
+    "description": "&lt;p&gt;Join Haiti Cultural Exchange this Valentine\u2019s Day f",
+    "image": "https://haiticulturalx.org/wp-content/uploads/2024/01/HCX_Pr",
+    "url": "https://haiticulturalx.org/event/sip-n-paint/",
+    "offers": [
+     1,
+     {
+      "@type": "Offer",
+      "url": "https://haiticulturalx.org/event/sip-n-paint/",
+      "price": "20",
+      "category": "primary",
+      "availability": "LimitedAvailability",
+      "priceCurrency": "USD",
+      "validFrom": "2024-01-30T00:00:00+00:00",
+      "validThrough": "2024-02-15T00:00:00+00:00"
+     }
+    ],
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2024-02-14T19:00:00+00:00",
+    "endDate": "2024-02-14T22:00:00+00:00",
+    "location": {
+     "@type": "Place",
+     "name": "FiveMyles Gallery",
+     "description": "",
+     "url": "",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "558 St. John\u2019s Place",
+      "addressLocality": "Brooklyn",
+      "addressRegion": "New York",
+      "postalCode": "11213"
+     },
+     "telephone": "",
+     "sameAs": ""
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Sip N&#8217; Paint",
+     "startDate": "2024-02-14T19:00:00+00:00",
+     "doorTime": null,
+     "venue": "FiveMyles Gallery",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "haiticulturalx.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 75,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://haiticulturalx.org/event/lwa-pran-m-exhibition-closing/",
+     "https://haiticulturalx.org/event/sip-n-paint/",
+     "https://haiticulturalx.org/event/sip-n-paint/#content",
+     "https://haiticulturalx.org/event/ti-atis-second-saturdays-at-brooklyn-childrens-museum-3/",
+     "webcal://haiticulturalx.org/event/sip-n-paint/?ical=1"
+    ],
+    "ical": [
+     "webcal://haiticulturalx.org/event/sip-n-paint/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 2222,
+   "dec_dates_in_text": 0,
+   "seconds": 2.69,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDNsicAsP6-VuGtAb1O9riI3oc_NOb7IOU&q=558+St.+John%E2%80%99s+Place+Brooklyn+New+York+11213+&zoom=10"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://haiticulturalx.org/comments/feed/",
+    "https://haiticulturalx.org/event/sip-n-paint/feed/",
+    "https://haiticulturalx.org/feed/",
+    "https://haiticulturalx.org/wp-json/",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2Fsip-n-paint%2F",
+    "https://haiticulturalx.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2Fsip-n-paint%2F&#038;format=xml",
+    "https://haiticulturalx.org/wp-json/tribe/events/v1/events/12739",
+    "https://haiticulturalx.org/wp-json/tribe/tickets/v1/",
+    "https://haiticulturalx.org/wp-json/tribe/tickets/v1/cart/",
+    "https://haiticulturalx.org/wp-json/wp/v2/tribe_events/12739"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-c-subscribe-dropdown]": [
+      {
+       "div[class=tribe-common-c-btn-border tribe-events-c-subscribe-dropdown__button]": [
+        {
+         "button[class=tribe-events-c-subscribe-dropdown__button-text]": [
+          "'Add to calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-subscribe-dropdown__content id=tribe-events-subscribe-dropdown-content]": [
+        {
+         "ul[class=tribe-events-c-subscribe-dropdown__list]": [
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://www.google.com/calendar/event?action=TEMPLATE&dates=20240214T1]": [
+              "'Google Calendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=webcal://haiticulturalx.org/event/sip-n-paint/?ical=1]": [
+              "'iCalendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.office.com/owa/?path=/calendar/action/compose&rrv=adde]": [
+              "'Outlook 365'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.live.com/owa/?path=/calendar/action/compose&rrv=addeve]": [
+              "'Outlook Live'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=fusion-social-networks-wrapper]": [
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-facebook awb-icon-fac href=https://www.facebook.com/sharer.php?u=https%3A%2F%2Fhaiticulturalx.org]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Facebook'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-twitter awb-icon-twit href=https://x.com/intent/post?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'X'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-linkedin awb-icon-lin href=https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fhait]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'LinkedIn'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-whatsapp awb-icon-wha href=https://api.whatsapp.com/send?text=https%3A%2F%2Fhaiticulturalx.org%2F]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'WhatsApp'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-telegram awb-icon-tel href=https://t.me/share/url?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%2F]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Telegram'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-tumblr awb-icon-tumbl href=https://www.tumblr.com/share/link?url=https%3A%2F%2Fhaiticulturalx.org]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Tumblr'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-pinterest awb-icon-pi href=https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fhaiticultur]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Pinterest'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-vk awb-icon-vk href=https://vk.com/share.php?url=https%3A%2F%2Fhaiticulturalx.org%2Fevent%]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Vk'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-xing awb-icon-xing href=https://www.xing.com/social_plugins/share/new?sc_p=xing-share&h=1&url=]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Xing'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=fusion-social-network-icon fusion-tooltip fusion-mail awb-icon-mail fu href=mailto:?body=https://haiticulturalx.org/event/sip-n-paint/&subject=Sip]": [
+        {
+         "span[class=screen-reader-text]": [
+          "'Email'"
+         ]
+        }
+       ]
+      },
+      "div[class=fusion-clearfix]"
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2024-02-14T19:00:00+00:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ]
+}

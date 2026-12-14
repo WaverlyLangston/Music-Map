@@ -1,0 +1,1192 @@
+{
+ "venue_id": "v_adf9aa08accf",
+ "venue_name": "JamminsEvents.com",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "tribe_events",
+  "wordpress",
+  "eventbrite_widget",
+  "jsonld_event",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "https://jamminsevents.com/events/?ical=1",
+   "final_url": "https://jamminsevents.com/events/?ical=1",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 0,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 0,
+   "dec_dates_in_text": 0,
+   "seconds": 2.06,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://jamminsevents.com/events/",
+   "final_url": "https://jamminsevents.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 138274,
+   "blocked": null,
+   "title": "Upcoming Events \u2013 Jammins Events",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn-reach.hostinger.com",
+    "jamminsevents.com",
+    "stats.wp.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 156,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://jamminsevents.com/event/di-prodigal-pickney-live-in-hartford-ct/",
+     "https://jamminsevents.com/event/di-prodigal-pickney-live/",
+     "https://jamminsevents.com/event/di-prodigy-pickney-live-in-the-bronx/",
+     "https://jamminsevents.com/events/list/",
+     "https://jamminsevents.com/events/list/?eventDisplay=past",
+     "https://jamminsevents.com/events/month/",
+     "https://jamminsevents.com/events/today/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4115,
+   "dec_dates_in_text": 0,
+   "seconds": 2.31,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jamminsevents.com/comments/feed/",
+    "https://jamminsevents.com/events/feed/",
+    "https://jamminsevents.com/feed/",
+    "https://jamminsevents.com/wp-json/",
+    "https://jamminsevents.com/wp-json/tribe/events/v1/",
+    "https://jamminsevents.com/wp-json/tribe/tickets/v1/",
+    "https://jamminsevents.com/wp-json/tribe/views/v2/html",
+    "https://jamminsevents.com/wp-json/woocommerce-analytics/v1/track"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Views Navigation'"
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/today/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header]": [
+      {
+       "div[class=tribe-events-header__messages tribe-events-c-messages tribe-common-b2 ]": [
+        {
+         "div[class=tribe-events-c-messages__message tribe-events-c-messages__message--not]": [
+          {
+           "div": [
+            "'There are no upcoming events.'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__messages tribe-events-c-messages tribe-common-b2 ]": [
+        {
+         "div[class=tribe-events-c-messages__message tribe-events-c-messages__message--not]": [
+          {
+           "div": [
+            "'There are no upcoming events.'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/month/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/today/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://jamminsevents.com/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://jamminsevents.com/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://jamminsevents.com/",
+   "final_url": "http://jamminsevents.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 252018,
+   "blocked": null,
+   "title": "Home - Jammins Events",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn-reach.hostinger.com",
+    "jamminsevents.com",
+    "pagead2.googlesyndication.com",
+    "stats.wp.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 455,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/chef-garfield-dee-jay-roy-black-white-nye-ball-tickets-2003708600362?utm_campaign=social&utm_content=attendeeshare&utm_medium=discovery&utm_term=es1-listing-t&utm_source=wsa&aff=ebdsshwebmobile"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://jamminsevents.com/page/2/",
+     "https://jamminsevents.com/page/3/",
+     "https://jamminsevents.com/page/39/"
+    ]
+   },
+   "text_len": 12212,
+   "dec_dates_in_text": 2,
+   "seconds": 2.74,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/chef-garfield-dee-jay-roy-black-white-nye-ball-tickets-2003708600362?utm_campaign=social&utm_content=attendeeshare&utm_medium=discovery&utm_term=es1-listing-t&utm_source=wsa&aff=ebdsshwebmobile"
+   ],
+   "api_hints": [
+    "https://jamminsevents.com/comments/feed/",
+    "https://jamminsevents.com/feed/",
+    "https://jamminsevents.com/wp-json/",
+    "https://jamminsevents.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjamminsevents.com%2F",
+    "https://jamminsevents.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjamminsevents.com%2F&#038;format=xml",
+    "https://jamminsevents.com/wp-json/tribe/events/v1/",
+    "https://jamminsevents.com/wp-json/tribe/tickets/v1/",
+    "https://jamminsevents.com/wp-json/woocommerce-analytics/v1/track",
+    "https://jamminsevents.com/wp-json/wp/v2/pages/325"
+   ],
+   "skeleton": [
+    {
+     "div[class=elementor-element elementor-element-011add9 elementor-widget elementor data-id=011add9]": [
+      {
+       "div[class=elementor-widget-container]": [
+        {
+         "div[class=fn_cs_ad]": [
+          {
+           "div[class=container]": [
+            {
+             "div[class=fn_cs_ad_in]": [
+              {
+               "h3[class=ad_title]": [
+                "'Advertisement'"
+               ]
+              },
+              {
+               "div[class=ad_content]": [
+                {
+                 "a[href=https://www.eventbrite.com/e/chef-garfield-dee-jay-roy-black-white-nye]": [
+                  "img"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://jamminsevents.com/shows/",
+   "final_url": "https://jamminsevents.com/shows/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 100482,
+   "blocked": null,
+   "title": "Shows - Jammins Events",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn-reach.hostinger.com",
+    "jamminsevents.com",
+    "stats.wp.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 146,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2328,
+   "dec_dates_in_text": 0,
+   "seconds": 1.36,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jamminsevents.com/comments/feed/",
+    "https://jamminsevents.com/feed/",
+    "https://jamminsevents.com/wp-json/",
+    "https://jamminsevents.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjamminsevents.com%2Fshows%2F",
+    "https://jamminsevents.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fjamminsevents.com%2Fshows%2F&#038;format=xml",
+    "https://jamminsevents.com/wp-json/tribe/events/v1/",
+    "https://jamminsevents.com/wp-json/tribe/tickets/v1/",
+    "https://jamminsevents.com/wp-json/woocommerce-analytics/v1/track",
+    "https://jamminsevents.com/wp-json/wp/v2/pages/1708"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Shows')"
+  },
+  {
+   "url": "https://jamminsevents.com/events/list/",
+   "final_url": "https://jamminsevents.com/events/list/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 137747,
+   "blocked": null,
+   "title": "Upcoming Events \u2013 Jammins Events",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn-reach.hostinger.com",
+    "jamminsevents.com",
+    "stats.wp.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 156,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://jamminsevents.com/event/di-prodigal-pickney-live-in-hartford-ct/",
+     "https://jamminsevents.com/event/di-prodigal-pickney-live/",
+     "https://jamminsevents.com/event/di-prodigy-pickney-live-in-the-bronx/",
+     "https://jamminsevents.com/events/list/",
+     "https://jamminsevents.com/events/list/?eventDisplay=past",
+     "https://jamminsevents.com/events/month/",
+     "https://jamminsevents.com/events/today/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3588,
+   "dec_dates_in_text": 0,
+   "seconds": 2.0,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jamminsevents.com/comments/feed/",
+    "https://jamminsevents.com/events/feed/",
+    "https://jamminsevents.com/feed/",
+    "https://jamminsevents.com/wp-json/",
+    "https://jamminsevents.com/wp-json/tribe/events/v1/",
+    "https://jamminsevents.com/wp-json/tribe/tickets/v1/",
+    "https://jamminsevents.com/wp-json/tribe/views/v2/html",
+    "https://jamminsevents.com/wp-json/woocommerce-analytics/v1/track"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Views Navigation'"
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/today/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header]": [
+      {
+       "div[class=tribe-events-header__messages tribe-events-c-messages tribe-common-b2 ]": [
+        {
+         "div[class=tribe-events-c-messages__message tribe-events-c-messages__message--not]": [
+          {
+           "div": [
+            "'There are no upcoming events.'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__messages tribe-events-c-messages tribe-common-b2 ]": [
+        {
+         "div[class=tribe-events-c-messages__message tribe-events-c-messages__message--not]": [
+          {
+           "div": [
+            "'There are no upcoming events.'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/month/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/today/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://jamminsevents.com/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://jamminsevents.com/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('List')"
+  },
+  {
+   "url": "https://jamminsevents.com/events/list/?eventDisplay=past",
+   "final_url": "https://jamminsevents.com/events/list/?eventDisplay=past",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 159789,
+   "blocked": null,
+   "title": "Past Events from September 24, 2025 \u2013 November 23, 2025 \u2013 Jammins Events",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1,
+    "Event": 5
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "dancehall icon Baby Cham!",
+    "description": "&lt;p&gt;Get ready for a night of pure vibes as Beres Hammon",
+    "image": "https://jamminsevents.com/wp-content/uploads/2025/09/821001_",
+    "url": "https://jamminsevents.com/event/dancehall-icon-baby-cham/",
+    "offers": [
+     2,
+     {
+      "@type": "Offer",
+      "url": "https://jamminsevents.com/event/dancehall-icon-baby-cham/",
+      "price": "20",
+      "category": "primary",
+      "availability": "InStock",
+      "priceCurrency": "USD",
+      "validFrom": "2025-09-27T00:00:00+00:00",
+      "validThrough": "2025-09-28T00:00:00+00:00"
+     }
+    ],
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2025-09-24T00:00:00-04:00",
+    "endDate": "2025-09-24T23:59:59-04:00",
+    "performer": "Organization"
+   },
+   "jsonld_events": 5,
+   "jsonld_sample": [
+    {
+     "name": "dancehall icon Baby Cham!",
+     "startDate": "2025-09-24T00:00:00-04:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "DI Prodigy Pickney Live In Brooklyn!",
+     "startDate": "2025-11-15T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "Wingate High School",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "DI Prodigal Pickney Live In Queens NY!",
+     "startDate": "2025-11-21T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "Springfield Gardens High School",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn-reach.hostinger.com",
+    "jamminsevents.com",
+    "stats.wp.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 164,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://jamminsevents.com/event/dancehall-icon-baby-cham/",
+     "https://jamminsevents.com/event/di-prodigal-pickney-live-in-hartford-ct/",
+     "https://jamminsevents.com/event/di-prodigal-pickney-live-in-hartford-ct/#tribe-tickets__tickets-form",
+     "https://jamminsevents.com/event/di-prodigal-pickney-live/",
+     "https://jamminsevents.com/event/di-prodigy-pickney-live-in-brooklyn/",
+     "https://jamminsevents.com/event/di-prodigy-pickney-live-in-the-bronx/",
+     "https://jamminsevents.com/events/list/",
+     "https://jamminsevents.com/events/list/?eventDisplay=past",
+     "https://jamminsevents.com/events/list/?eventDisplay=past&ical=1",
+     "https://jamminsevents.com/events/list/?eventDisplay=past&outlook-ical=1#038;ical=1",
+     "https://jamminsevents.com/events/month/",
+     "https://jamminsevents.com/events/today/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fjamminsevents.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://jamminsevents.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fjamminsevents.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Jammins+Events+Events+Archive+-+Jammins+Events",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fjamminsevents.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Jammins+Events+Events+Archive+-+Jammins+Events",
+     "https://jamminsevents.com/events/list/?eventDisplay=past&ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 5134,
+   "dec_dates_in_text": 1,
+   "seconds": 1.9,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jamminsevents.com/comments/feed/",
+    "https://jamminsevents.com/events/feed/",
+    "https://jamminsevents.com/feed/",
+    "https://jamminsevents.com/wp-json/",
+    "https://jamminsevents.com/wp-json/tribe/events/v1/",
+    "https://jamminsevents.com/wp-json/tribe/tickets/v1/",
+    "https://jamminsevents.com/wp-json/tribe/views/v2/html",
+    "https://jamminsevents.com/wp-json/woocommerce-analytics/v1/track"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Views Navigation'"
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://jamminsevents.com/events/today/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+      {
+       "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+        {
+         "ul[class=tribe-events-c-top-bar__nav-list]": [
+          {
+           "li[class=tribe-events-c-top-bar__nav-list-item]": [
+            "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even]"
+           ]
+          },
+          {
+           "li[class=tribe-events-c-top-bar__nav-list-item]": [
+            "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve href=https://jamminsevents.com/events/list/]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://jamminsevents.com/events/list/]": [
+        "'Today'"
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar__datepicker]": [
+        {
+         "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+          {
+           "time[class=tribe-events-c-top-bar__datepicker-time datetime=2025-09-24]": [
+            {
+             "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+              "'9/24/2025'"
+             ]
+            },
+            {
+             "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+              "'September 24, 2025'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=tribe-events-c-top-bar__datepicker-separator]": [
+            "'-'"
+           ]
+          },
+          {
+           "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+            {
+             "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+              "'12/14/2026'"
+             ]
+            },
+            {
+             "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+              "'Now'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+          "'Select date.'"
+         ]
+        },
+        "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+        "div[class=tribe-events-c-top-bar__datepicker-container]",
+        "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+        "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+       ]
+      },
+      "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2025-09-24T00:00:00-04:00",
+    "2025-11-15T20:00:00-05:00",
+    "2025-11-21T20:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://jamminsevents.com/tag/concert/",
+   "final_url": "https://jamminsevents.com/tag/concert/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 141919,
+   "blocked": null,
+   "title": "concert Archives - Jammins Events",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn-reach.hostinger.com",
+    "jamminsevents.com",
+    "stats.wp.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 269,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6495,
+   "dec_dates_in_text": 2,
+   "seconds": 1.46,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://jamminsevents.com/comments/feed/",
+    "https://jamminsevents.com/feed/",
+    "https://jamminsevents.com/tag/concert/feed/",
+    "https://jamminsevents.com/wp-json/",
+    "https://jamminsevents.com/wp-json/tribe/events/v1/events/?tags=concert",
+    "https://jamminsevents.com/wp-json/tribe/tickets/v1/",
+    "https://jamminsevents.com/wp-json/woocommerce-analytics/v1/track",
+    "https://jamminsevents.com/wp-json/wp/v2/tags/241"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('concert')"
+  }
+ ]
+}

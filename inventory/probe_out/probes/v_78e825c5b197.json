@@ -1,0 +1,3263 @@
+{
+ "venue_id": "v_78e825c5b197",
+ "venue_name": "Prudential Center",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 13,
+ "pages": [
+  {
+   "url": "http://www.prucenter.com/events",
+   "final_url": "http://www.prucenter.com/events",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 172470,
+   "blocked": null,
+   "title": "Prudential Center Event Tickets | NJ Concerts & Sports | Prudential Center",
+   "jsonld_types": {
+    "WebPage": 1,
+    "StadiumOrArena": 1,
+    "Organization": 1,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "addsearch.com",
+    "cdn.addsearch.com",
+    "cdn.broadstreetads.com",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "www.prucenter.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 336,
+    "eventish": 90,
+    "eventish_sample": [
+     "http://www.prucenter.com/events/a-night-of-love",
+     "http://www.prucenter.com/events/a-perfect-circle",
+     "http://www.prucenter.com/events/anthony-santos",
+     "http://www.prucenter.com/events/banda-ms",
+     "http://www.prucenter.com/events/coretta-scott-king-classic",
+     "http://www.prucenter.com/events/dancing-with-the-stars-live",
+     "http://www.prucenter.com/events/def-leppard-goo-goo-dolls",
+     "http://www.prucenter.com/events/don-omar-2",
+     "http://www.prucenter.com/events/fantasia",
+     "http://www.prucenter.com/events/hans-zimmer",
+     "http://www.prucenter.com/events/jhene-aiko",
+     "http://www.prucenter.com/events/jo-koy"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6611,
+   "dec_dates_in_text": 10,
+   "seconds": 0.65,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MZGS2Q9",
+    "https://newjerseydevils.formstack.com/forms/prucenter_email_hp_tile"
+   ],
+   "ticket_links": [
+    "http://ticketmaster.com/venueartist/artist/4799111?venueId=16847",
+    "https://am.ticketmaster.com/prucenter/",
+    "https://www.ticketmaster.com/",
+    "https://www.ticketmaster.com/disney-on-ice-tickets/artist/803710?venueId=16847",
+    "https://www.ticketmaster.com/event/02006474C707EF0E",
+    "https://www.ticketmaster.com/event/020064D2FE182E30",
+    "https://www.ticketmaster.com/event/020064F091139ACA?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F0911C9AF8?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091219B05?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091269B24?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F0912B9B38?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091319B46?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091369B53?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F0913B9B67?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091409B8A?brand=devils&artistid=805982"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=menu]": [
+      {
+       "li": [
+        {
+         "a[href=/events]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/devils]": [
+          "'New Jersey Devils'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seton-hall-basketball]": [
+          "'Seton Hall Basketball'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/new-york-sirens]": [
+          "'New York Sirens'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/kpop]": [
+          "'K-Pop Concerts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seating]": [
+          "'Seating Map'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/group-events]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/jonas-brothers]": [
+        "img[class=promoTile]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=grid id=eventContain]": [
+      {
+       "div[class=element-item all latin]": [
+        {
+         "div[class=EventStuff id=suiteTile]": [
+          {
+           "div[class=eventCard]": [
+            {
+             "div[class=cardImg]": [
+              "'<a href=\"https://newjerseydevils.formsta'",
+              "img"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/new-york-rangers]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Rangers'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/new-york-rangers]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091E59D0B?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/toronto-maple-leafs]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Maple Leafs'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/toronto-maple-leafs]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091EA9D19?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/boston-bruins]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Bruins'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/boston-bruins]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091F09D2A?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events sports seasonalevent-new-york-sirens]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/new-york-sirens]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Sirens vs. Ottawa Charge'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/new-york-sirens]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/new-york-sirens-vs-ottawa-charge-newark-n]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/nashville-predators]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Predators'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/nashville-predators]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091F59D49?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/jonas-brothers]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=singleMonthText]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Jonas Brothers'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "p": [
+                "'Burning Up Tour All Over Again'"
+               ]
+              },
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/events/jonas-brothers]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/jonas-brothers-tickets/artist/1052712?ven]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events sports seasonalevent-seton-hall]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/seton-hall-vs-st-johns]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Seton Hall vs. St. John's'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/events/seton-hall-vs-st-johns]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-new]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/trans-siberian-orchestra]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Trans-Siberian Orchestra'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "p": [
+                "'The Ghosts of Christmas Eve'"
+               ]
+              },
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/events/trans-siberian-orchestra]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/trans-siberian-orchestra-tickets/artist/7]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/boston-bruins]": [
+            "div[class=eventCard]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 13,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://prucenter.com",
+   "final_url": "https://prucenter.com",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 90710,
+   "blocked": null,
+   "title": "Prudential Center, Newark, NJ: Jersey's Home For Live Entertainment | Prudential Center",
+   "jsonld_types": {
+    "Place": 1,
+    "StadiumOrArena": 1,
+    "Organization": 1,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "addsearch.com",
+    "cdn.addsearch.com",
+    "cdn.broadstreetads.com",
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "unpkg.com",
+    "www.prucenter.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 175,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://prucenter.com/events/jonas-brothers",
+     "https://prucenter.com/events/seton-hall-vs-st-johns",
+     "https://prucenter.com/events/trans-siberian-orchestra",
+     "https://www.ticketmaster.com/event/020064F091139ACA?brand=devils&artistid=805982",
+     "https://www.ticketmaster.com/event/020064F091E59D0B?brand=devils&artistid=805982",
+     "https://www.ticketmaster.com/event/020064F091EA9D19?brand=devils&artistid=805982",
+     "https://www.ticketmaster.com/event/020064F091F09D2A?brand=devils&artistid=805982",
+     "https://www.ticketmaster.com/event/020064F091F59D49?brand=devils&artistid=805982",
+     "https://www.ticketmaster.com/event/020064F091FB9D6C?brand=devils&artistid=805982",
+     "https://www.ticketmaster.com/new-york-sirens-vs-ottawa-charge-newark-new-jersey-12-19-2026/event/02006538CC184F1C",
+     "https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-newark-new-jersey-01-06-2027/event/02006549C239B953",
+     "https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-newark-new-jersey-12-23-2026/event/02006549C27CB9DA"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3662,
+   "dec_dates_in_text": 13,
+   "seconds": 0.49,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MZGS2Q9",
+    "https://newjerseydevils.formstack.com/forms/prucenter_email_hp_tile"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/prucenter/",
+    "https://www.ticketmaster.com/",
+    "https://www.ticketmaster.com/disney-on-ice-tickets/artist/803710?venueId=16847",
+    "https://www.ticketmaster.com/event/020064F091139ACA?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091E59D0B?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091EA9D19?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091F09D2A?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091F59D49?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091FB9D6C?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/jonas-brothers-tickets/artist/1052712?venueId=16847",
+    "https://www.ticketmaster.com/new-york-sirens-vs-ottawa-charge-newark-new-jersey-12-19-2026/event/02006538CC184F1C",
+    "https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-newark-new-jersey-01-06-2027/event/02006549C239B953",
+    "https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-newark-new-jersey-12-23-2026/event/02006549C27CB9DA",
+    "https://www.ticketmaster.com/trans-siberian-orchestra-tickets/artist/780815?venueId=16847"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=menu]": [
+      {
+       "li": [
+        {
+         "a[href=/events]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/devils]": [
+          "'New Jersey Devils'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seton-hall-basketball]": [
+          "'Seton Hall Basketball'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/new-york-sirens]": [
+          "'New York Sirens'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/kpop]": [
+          "'K-Pop Concerts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seating]": [
+          "'Seating Map'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/group-events]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/jonas-brothers]": [
+        "img[class=promoTile]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=slider slider-main]": [
+      {
+       "div[class=slideA]": [
+        {
+         "div[class=wrapColor]": [
+          {
+           "div[class=copyHWrap]": [
+            {
+             "h1": [
+              "'Jonas Brothers'"
+             ]
+            },
+            {
+             "h2": [
+              "'Burning Up Tour All Over Again'"
+             ]
+            },
+            {
+             "a[href=/events/jonas-brothers]": [
+              {
+               "button": [
+                "'Tickets'",
+                {
+                 "span": [
+                  "i[class=fa fa-angle-right]",
+                  "i[class=fa fa-angle-right]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=slideB]": [
+        {
+         "div[class=wrapColor]": [
+          {
+           "div[class=copyHWrap]": [
+            {
+             "h1": [
+              "'Trans-Siberian Orchestra'"
+             ]
+            },
+            {
+             "h2": [
+              "'The Ghosts of Christmas Eve'"
+             ]
+            },
+            {
+             "a[href=/events/trans-siberian-orchestra]": [
+              {
+               "button": [
+                "'Tickets'",
+                {
+                 "span": [
+                  "i[class=fa fa-angle-right]",
+                  "i[class=fa fa-angle-right]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=slideC]": [
+        {
+         "div[class=wrapColor]": [
+          {
+           "div[class=copyHWrap]": [
+            {
+             "h1": [
+              "'Seton Hall vs. St. John's'"
+             ]
+            },
+            {
+             "a[href=/events/seton-hall-vs-st-johns]": [
+              {
+               "button": [
+                "'Tickets'",
+                {
+                 "span": [
+                  "i[class=fa fa-angle-right]",
+                  "i[class=fa fa-angle-right]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 13,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.prucenter.com/kpop",
+   "final_url": "http://www.prucenter.com/kpop",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 78718,
+   "blocked": null,
+   "title": "K-Pop Concerts at the Prudential Center in Newark, NJ | Prudential Center",
+   "jsonld_types": {
+    "WebPage": 1,
+    "StadiumOrArena": 1,
+    "Organization": 1,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "addsearch.com",
+    "cdn.addsearch.com",
+    "cdn.broadstreetads.com",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "www.prucenter.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 140,
+    "eventish": 14,
+    "eventish_sample": [
+     "http://www.prucenter.com/events/aespa",
+     "http://www.prucenter.com/events/babymonster",
+     "http://www.prucenter.com/events/baekhyun",
+     "http://www.prucenter.com/events/bts",
+     "http://www.prucenter.com/events/g-dragon",
+     "http://www.prucenter.com/events/itzy",
+     "http://www.prucenter.com/events/ive",
+     "http://www.prucenter.com/events/ive-3",
+     "http://www.prucenter.com/events/jonas-brothers",
+     "http://www.prucenter.com/events/le-sserafim",
+     "http://www.prucenter.com/events/nct-127",
+     "http://www.prucenter.com/events/p1harmony"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3544,
+   "dec_dates_in_text": 0,
+   "seconds": 1.15,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MZGS2Q9",
+    "https://newjerseydevils.formstack.com/forms/kpop",
+    "https://newjerseydevils.formstack.com/forms/prucenter_email_hp_tile"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/prucenter/",
+    "https://www.ticketmaster.com/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=menu]": [
+      {
+       "li": [
+        {
+         "a[href=/events]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/devils]": [
+          "'New Jersey Devils'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seton-hall-basketball]": [
+          "'Seton Hall Basketball'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/new-york-sirens]": [
+          "'New York Sirens'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/kpop]": [
+          "'K-Pop Concerts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seating]": [
+          "'Seating Map'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/group-events]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/jonas-brothers]": [
+        "img[class=promoTile]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=grid id=eventContain]": [
+      {
+       "div[class=element-item all concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/bts]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'BTS'"
+               ]
+              },
+              {
+               "p": [
+                "'Love Yourself World Tour'"
+               ]
+              },
+              "div[class=bottomBar no-ticket]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/ive-3]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'IVE'"
+               ]
+              },
+              {
+               "p": [
+                "'THE 1ST WORLD TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/itzy]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'ITZY'"
+               ]
+              },
+              {
+               "p": [
+                "'Born to Be'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/iu]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'IU HEREH WORLD TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/aespa]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'aespa'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/babymonster]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'BABYMONSTER'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/nct-127]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'NCT 127'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/baekhyun]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'BAEKHYUN'"
+               ]
+              },
+              {
+               "p": [
+                "'ESSENCE OF REVERIE'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/runseokjin-ep-tour]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth startmonth]",
+                  "div[class=eventday startday]",
+                  "span[class=dashy]",
+                  "div[class=eventday endday]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'#RUNSEOKJIN _EP.TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/g-dragon]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth startmonth]",
+                  "div[class=eventday startday]",
+                  "span[class=dashy]",
+                  "div[class=eventday endday]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'G-DRAGON'"
+               ]
+              },
+              {
+               "p": [
+                "'G-DRAGON 2025 WORLD TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/p1harmony]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              "h3"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('K-Pop Concerts')"
+  },
+  {
+   "url": "http://www.prucenter.com/group-events",
+   "final_url": "http://www.prucenter.com/group-events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 50487,
+   "blocked": null,
+   "title": "Group Events & Tickets | Prudential Center",
+   "jsonld_types": {
+    "WebPage": 1,
+    "StadiumOrArena": 1,
+    "Organization": 1,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "addsearch.com",
+    "cdn.addsearch.com",
+    "cdn.broadstreetads.com",
+    "cdn.jsdelivr.net",
+    "newjerseydevils.formstack.com",
+    "unpkg.com",
+    "www.prucenter.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 129,
+    "eventish": 1,
+    "eventish_sample": [
+     "http://www.prucenter.com/events/jonas-brothers"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3165,
+   "dec_dates_in_text": 0,
+   "seconds": 1.73,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MZGS2Q9",
+    "https://newjerseydevils.formstack.com/forms/prucenter_email_hp_tile"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/prucenter/",
+    "https://www.ticketmaster.com/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=menu]": [
+      {
+       "li": [
+        {
+         "a[href=/events]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/devils]": [
+          "'New Jersey Devils'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seton-hall-basketball]": [
+          "'Seton Hall Basketball'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/new-york-sirens]": [
+          "'New York Sirens'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/kpop]": [
+          "'K-Pop Concerts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seating]": [
+          "'Seating Map'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/group-events]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/jonas-brothers]": [
+        "img[class=promoTile]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Group Sales')"
+  },
+  {
+   "url": "http://www.prucenter.com/events/jo-koy",
+   "final_url": "http://www.prucenter.com/events/jo-koy",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 105427,
+   "blocked": null,
+   "title": "Jo Koy | Prudential Center",
+   "jsonld_types": {
+    "Event": 1,
+    "StadiumOrArena": 1,
+    "Organization": 1,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "contributor": {
+     "@id": "https://www.prucenter.com/#creator"
+    },
+    "description": "Jo Koy is bringing the Koy Meets World Tour to Prudential Ce",
+    "endDate": "2027-05-08T21:00:00-04:00",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "funder": {
+     "@id": "https://www.prucenter.com/#identity"
+    },
+    "image": {
+     "@type": "ImageObject",
+     "url": "https://assets.prucenter.com/event-main/transforms/_1200x630"
+    },
+    "inLanguage": "en-us",
+    "location": {
+     "@type": "Place",
+     "address": "Jo Koy",
+     "name": "Jo Koy"
+    },
+    "mainEntityOfPage": "https://www.prucenter.com/events/jo-koy",
+    "name": "Jo Koy",
+    "organizer": {
+     "@id": "https://www.prucenter.com/#identity"
+    },
+    "startDate": "2027-05-08T20:00:00-04:00",
+    "url": "https://www.prucenter.com/events/jo-koy"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Jo Koy",
+     "startDate": "2027-05-08T20:00:00-04:00",
+     "doorTime": null,
+     "venue": "Jo Koy",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@type",
+      "contributor",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "funder",
+      "image",
+      "inLanguage",
+      "location",
+      "mainEntityOfPage",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "addsearch.com",
+    "cdn.addsearch.com",
+    "cdn.broadstreetads.com",
+    "cdn.jsdelivr.net",
+    "newjerseydevils.formstack.com",
+    "unpkg.com",
+    "www.prucenter.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 155,
+    "eventish": 8,
+    "eventish_sample": [
+     "http://www.prucenter.com/events/ical?id=29591",
+     "http://www.prucenter.com/events/jo-koy#UFCsign",
+     "http://www.prucenter.com/events/jonas-brothers",
+     "http://www.prucenter.com/events/seton-hall-vs-st-johns",
+     "http://www.prucenter.com/events/trans-siberian-orchestra",
+     "https://www.ticketmaster.com/event/0200652A96A084FC",
+     "https://www.ticketmaster.com/new-york-sirens-vs-ottawa-charge-newark-new-jersey-12-19-2026/event/02006538CC184F1C",
+     "https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-newark-new-jersey-12-23-2026/event/02006549C27CB9DA"
+    ],
+    "ical": [
+     "http://www.prucenter.com/events/ical?id=29591"
+    ],
+    "pagination": []
+   },
+   "text_len": 4255,
+   "dec_dates_in_text": 4,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MZGS2Q9",
+    "https://newjerseydevils.formstack.com/forms/prucenter_email_hp_tile"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/prucenter/",
+    "https://www.ticketmaster.com/",
+    "https://www.ticketmaster.com/event/0200652A96A084FC",
+    "https://www.ticketmaster.com/jonas-brothers-tickets/artist/1052712?venueId=16847",
+    "https://www.ticketmaster.com/new-york-sirens-vs-ottawa-charge-newark-new-jersey-12-19-2026/event/02006538CC184F1C",
+    "https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-newark-new-jersey-12-23-2026/event/02006549C27CB9DA",
+    "https://www.ticketmaster.com/trans-siberian-orchestra-tickets/artist/780815?venueId=16847"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=menu]": [
+      {
+       "li": [
+        {
+         "a[href=/events]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/devils]": [
+          "'New Jersey Devils'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seton-hall-basketball]": [
+          "'Seton Hall Basketball'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/new-york-sirens]": [
+          "'New York Sirens'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/kpop]": [
+          "'K-Pop Concerts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seating]": [
+          "'Seating Map'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/group-events]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/jonas-brothers]": [
+        "img[class=promoTile]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[id=pdpWrapp]": [
+      {
+       "time[id=normalTIme]": [
+        "'Sat May 8 | 8:00PM'"
+       ]
+      },
+      {
+       "time[id=vmaTime]": [
+        "'Sat May 8'"
+       ]
+      },
+      {
+       "h1": [
+        "'Jo Koy'"
+       ]
+      },
+      {
+       "h2": [
+        "'Koy Meets World Tour'"
+       ]
+      },
+      {
+       "div[id=ical]": [
+        {
+         "a[href=/events/ical?id=29591]": [
+          "'Add to Calendar \u00bb'"
+         ]
+        }
+       ]
+      },
+      "'image main'",
+      "'<div class=\"large-6 medium-6 small-12 ce'",
+      "'image main end'",
+      {
+       "div[class=buttonNew]": [
+        {
+         "div[class=buttonWrap]": [
+          {
+           "a[href=https://www.ticketmaster.com/event/0200652A96A084FC]": [
+            {
+             "button[class=leadticks]": [
+              {
+               "span": [
+                "img"
+               ]
+              },
+              "'GET TICKETS'"
+             ]
+            }
+           ]
+          },
+          "'<a data-open=\"premiumModal\" id=\"famSuite'",
+          {
+           "a[id=famSuite]": [
+            {
+             "button[class=ghost id=famButton]": [
+              "'PREMIUM SEATING'",
+              {
+               "span": [
+                {
+                 "em": [
+                  "'12+ Guests'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "a[href=https://newjerseydevils.formstack.com/forms/racquet_at_the_rock_presal]": [
+            {
+             "button[class=ghost id=eagles]": [
+              "'Presale Sign Up'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[href=https://www.prucenter.com/premium/bruce-springsteen-shop]": [
+            {
+             "button[class=ghost id=vmass]": [
+              "'PREMIUM SEATING'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[href=#UFCsign]": [
+            {
+             "button[class=ghost id=ufc328]": [
+              "'Presale Sign Up'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[href=https://www.prucenter.com/premium/ufc-328-shop]": [
+            {
+             "button[class=ghost id=ufcPremmyo]": [
+              "'Premium Seating'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'copy main'",
+      {
+       "div[class=large-6 medium-6 small-12 cell id=pdpCopy]": [
+        {
+         "span[id=ufc]": [
+          "'Postponed'"
+         ]
+        },
+        {
+         "span[id=tba]": [
+          "'Cancelled'"
+         ]
+        },
+        {
+         "span[id=legend]": [
+          "'November 22-23'"
+         ]
+        },
+        "div[class=yellowbar]",
+        "'<p><br><a href=\"#readMore\">READ MORE</a>'",
+        {
+         "div[class=buttonWrap]": [
+          {
+           "a[href=https://www.ticketmaster.com/event/0200652A96A084FC]": [
+            {
+             "button": [
+              {
+               "span": [
+                "img"
+               ]
+              },
+              {
+               "span[class=mobHide]": [
+                "'GET YOUR'"
+               ]
+              },
+              "'TICKETS'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[id=famSuite]": [
+            {
+             "button[class=ghost id=famButton]": [
+              "'PREMIUM'"
+             ]
+            }
+           ]
+          },
+          "'premium modal'",
+          {
+           "div[class=reveal cardy wide-cardy id=premiumModal]": [
+            {
+             "button[class=close-button]": [
+              {
+               "span": [
+                "'\u00d7'"
+               ]
+              }
+             ]
+            },
+            {
+             "h2[class=formHeader]": [
+              "'Premium Seating Interest Form'"
+             ]
+            },
+            {
+             "p": [
+              "'Fill out the form below to learn more ab'"
+             ]
+            },
+            {
+             "div[class=responsive-embed]": [
+              "'<iframe src=\"https://newjerseydevils.for'"
+             ]
+            }
+           ]
+          },
+          "'premium modal'"
+         ]
+        }
+       ]
+      },
+      "'copy main end'"
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-05-08T20:00:00-04:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 7,
+   "why": "linked from venue site ('May 8 8PM Jo Koy Koy Meets World Tour MO')"
+  },
+  {
+   "url": "https://prucenter.com/kpop",
+   "final_url": "https://prucenter.com/kpop",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 78718,
+   "blocked": null,
+   "title": "K-Pop Concerts at the Prudential Center in Newark, NJ | Prudential Center",
+   "jsonld_types": {
+    "WebPage": 1,
+    "StadiumOrArena": 1,
+    "Organization": 1,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "addsearch.com",
+    "cdn.addsearch.com",
+    "cdn.broadstreetads.com",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "www.prucenter.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 140,
+    "eventish": 14,
+    "eventish_sample": [
+     "https://prucenter.com/events/aespa",
+     "https://prucenter.com/events/babymonster",
+     "https://prucenter.com/events/baekhyun",
+     "https://prucenter.com/events/bts",
+     "https://prucenter.com/events/g-dragon",
+     "https://prucenter.com/events/itzy",
+     "https://prucenter.com/events/ive",
+     "https://prucenter.com/events/ive-3",
+     "https://prucenter.com/events/jonas-brothers",
+     "https://prucenter.com/events/le-sserafim",
+     "https://prucenter.com/events/nct-127",
+     "https://prucenter.com/events/p1harmony"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3544,
+   "dec_dates_in_text": 0,
+   "seconds": 0.29,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MZGS2Q9",
+    "https://newjerseydevils.formstack.com/forms/kpop",
+    "https://newjerseydevils.formstack.com/forms/prucenter_email_hp_tile"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/prucenter/",
+    "https://www.ticketmaster.com/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=menu]": [
+      {
+       "li": [
+        {
+         "a[href=/events]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/devils]": [
+          "'New Jersey Devils'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seton-hall-basketball]": [
+          "'Seton Hall Basketball'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/new-york-sirens]": [
+          "'New York Sirens'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/kpop]": [
+          "'K-Pop Concerts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seating]": [
+          "'Seating Map'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/group-events]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/jonas-brothers]": [
+        "img[class=promoTile]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=grid id=eventContain]": [
+      {
+       "div[class=element-item all concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/bts]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'BTS'"
+               ]
+              },
+              {
+               "p": [
+                "'Love Yourself World Tour'"
+               ]
+              },
+              "div[class=bottomBar no-ticket]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/ive-3]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'IVE'"
+               ]
+              },
+              {
+               "p": [
+                "'THE 1ST WORLD TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/itzy]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'ITZY'"
+               ]
+              },
+              {
+               "p": [
+                "'Born to Be'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/iu]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'IU HEREH WORLD TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/aespa]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'aespa'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/babymonster]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'BABYMONSTER'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/nct-127]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'NCT 127'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/baekhyun]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'BAEKHYUN'"
+               ]
+              },
+              {
+               "p": [
+                "'ESSENCE OF REVERIE'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/runseokjin-ep-tour]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth startmonth]",
+                  "div[class=eventday startday]",
+                  "span[class=dashy]",
+                  "div[class=eventday endday]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'#RUNSEOKJIN _EP.TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/g-dragon]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth startmonth]",
+                  "div[class=eventday startday]",
+                  "span[class=dashy]",
+                  "div[class=eventday endday]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'G-DRAGON'"
+               ]
+              },
+              {
+               "p": [
+                "'G-DRAGON 2025 WORLD TOUR'"
+               ]
+              },
+              "div[class=bottomBar]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts seasonalevent-k-pop]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/p1harmony]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              "h3"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('K-Pop Concerts')"
+  },
+  {
+   "url": "https://prucenter.com/events",
+   "final_url": "https://prucenter.com/events",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 172470,
+   "blocked": null,
+   "title": "Prudential Center Event Tickets | NJ Concerts & Sports | Prudential Center",
+   "jsonld_types": {
+    "WebPage": 1,
+    "StadiumOrArena": 1,
+    "Organization": 1,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "addsearch.com",
+    "cdn.addsearch.com",
+    "cdn.broadstreetads.com",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "www.prucenter.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 336,
+    "eventish": 90,
+    "eventish_sample": [
+     "https://prucenter.com/events/a-night-of-love",
+     "https://prucenter.com/events/a-perfect-circle",
+     "https://prucenter.com/events/anthony-santos",
+     "https://prucenter.com/events/banda-ms",
+     "https://prucenter.com/events/coretta-scott-king-classic",
+     "https://prucenter.com/events/dancing-with-the-stars-live",
+     "https://prucenter.com/events/def-leppard-goo-goo-dolls",
+     "https://prucenter.com/events/don-omar-2",
+     "https://prucenter.com/events/fantasia",
+     "https://prucenter.com/events/hans-zimmer",
+     "https://prucenter.com/events/jhene-aiko",
+     "https://prucenter.com/events/jo-koy"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6611,
+   "dec_dates_in_text": 10,
+   "seconds": 1.85,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MZGS2Q9",
+    "https://newjerseydevils.formstack.com/forms/prucenter_email_hp_tile"
+   ],
+   "ticket_links": [
+    "http://ticketmaster.com/venueartist/artist/4799111?venueId=16847",
+    "https://am.ticketmaster.com/prucenter/",
+    "https://www.ticketmaster.com/",
+    "https://www.ticketmaster.com/disney-on-ice-tickets/artist/803710?venueId=16847",
+    "https://www.ticketmaster.com/event/02006474C707EF0E",
+    "https://www.ticketmaster.com/event/020064D2FE182E30",
+    "https://www.ticketmaster.com/event/020064F091139ACA?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F0911C9AF8?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091219B05?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091269B24?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F0912B9B38?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091319B46?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091369B53?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F0913B9B67?brand=devils&artistid=805982",
+    "https://www.ticketmaster.com/event/020064F091409B8A?brand=devils&artistid=805982"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=menu]": [
+      {
+       "li": [
+        {
+         "a[href=/events]": [
+          "'All Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/devils]": [
+          "'New Jersey Devils'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seton-hall-basketball]": [
+          "'Seton Hall Basketball'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/new-york-sirens]": [
+          "'New York Sirens'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/kpop]": [
+          "'K-Pop Concerts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/seating]": [
+          "'Seating Map'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[href=/group-events]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[href=/events/jonas-brothers]": [
+        "img[class=promoTile]"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=grid id=eventContain]": [
+      {
+       "div[class=element-item all latin]": [
+        {
+         "div[class=EventStuff id=suiteTile]": [
+          {
+           "div[class=eventCard]": [
+            {
+             "div[class=cardImg]": [
+              "'<a href=\"https://newjerseydevils.formsta'",
+              "img"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/new-york-rangers]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Rangers'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/new-york-rangers]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091E59D0B?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/toronto-maple-leafs]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Maple Leafs'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/toronto-maple-leafs]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091EA9D19?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/boston-bruins]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Bruins'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/boston-bruins]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091F09D2A?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events sports seasonalevent-new-york-sirens]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/new-york-sirens]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Sirens vs. Ottawa Charge'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/new-york-sirens]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/new-york-sirens-vs-ottawa-charge-newark-n]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/nashville-predators]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Devils vs. Predators'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/devils/nashville-predators]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/event/020064F091F59D49?brand=devils&artis]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/jonas-brothers]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=singleMonthText]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Jonas Brothers'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "p": [
+                "'Burning Up Tour All Over Again'"
+               ]
+              },
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/events/jonas-brothers]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/jonas-brothers-tickets/artist/1052712?ven]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events sports seasonalevent-seton-hall]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/seton-hall-vs-st-johns]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]",
+                  "div[class=eventtime]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Seton Hall vs. St. John's'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/events/seton-hall-vs-st-johns]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/seton-hall-pirates-mens-basketball-vs-new]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events concerts]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/events/trans-siberian-orchestra]": [
+            {
+             "div[class=eventCard]": [
+              {
+               "div[class=cardImg]": [
+                "img[class=overlay]",
+                "img"
+               ]
+              },
+              {
+               "div[class=dates]": [
+                {
+                 "time": [
+                  "div[class=eventmonth]",
+                  "div[class=eventday]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3": [
+                "'Trans-Siberian Orchestra'"
+               ]
+              },
+              "img[class=ticki]",
+              {
+               "p": [
+                "'The Ghosts of Christmas Eve'"
+               ]
+              },
+              {
+               "div[class=bottomBar]": [
+                {
+                 "a[href=/events/trans-siberian-orchestra]": [
+                  "button[class=more]"
+                 ]
+                },
+                {
+                 "a[href=https://www.ticketmaster.com/trans-siberian-orchestra-tickets/artist/7]": [
+                  "button[class=cardBuy]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=element-item all upcoming-events nj-devils]": [
+        {
+         "div[class=EventStuff]": [
+          {
+           "a[href=/devils/boston-bruins]": [
+            "div[class=eventCard]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 13,
+   "why": "linked from venue site ('Events')"
+  }
+ ]
+}

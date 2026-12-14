@@ -1,0 +1,2850 @@
+{
+ "venue_id": "v_16d29bd21041",
+ "venue_name": "Badehaus Berlin",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "wordpress",
+  "eventbrite_widget",
+  "nextjs",
+  "jsonld_event",
+  "dice",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "https://badehaus-berlin.com/events/",
+   "final_url": "https://badehaus-berlin.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 226023,
+   "blocked": null,
+   "title": "Events - Badehaus Berlin",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "badehaus-berlin.com",
+    "pagead2.googlesyndication.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 356,
+    "eventish": 130,
+    "eventish_sample": [
+     "https://badehaus-berlin.com/events/11192/",
+     "https://badehaus-berlin.com/events/20tokens-special-xmas-show/",
+     "https://badehaus-berlin.com/events/aerial-salad/",
+     "https://badehaus-berlin.com/events/alice-stark/",
+     "https://badehaus-berlin.com/events/anna-erhard/",
+     "https://badehaus-berlin.com/events/antje-schomaker/",
+     "https://badehaus-berlin.com/events/atlas-2/",
+     "https://badehaus-berlin.com/events/atr-31-12-fiesta-fin-de-ano-nye/",
+     "https://badehaus-berlin.com/events/baby-bugs/",
+     "https://badehaus-berlin.com/events/berlin-rap-night-friends/",
+     "https://badehaus-berlin.com/events/cafe-com-samba-berlin-5/",
+     "https://badehaus-berlin.com/events/call-me-maybe-2000s-2010s-pop-party-10/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10624,
+   "dec_dates_in_text": 0,
+   "seconds": 1.95,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-WZH8QBN"
+   ],
+   "ticket_links": [
+    "https://link.dice.fm/n9f422bce610",
+    "https://link.dice.fm/u75fb6840652"
+   ],
+   "api_hints": [
+    "https://badehaus-berlin.com/comments/feed/",
+    "https://badehaus-berlin.com/feed/",
+    "https://badehaus-berlin.com/wp-json/",
+    "https://badehaus-berlin.com/wp-json/complianz/v1/",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fevents%2F",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fevents%2F&#038;format=xml",
+    "https://badehaus-berlin.com/wp-json/wp/v2/pages/12"
+   ],
+   "skeleton": [
+    {
+     "div[class=AUSVERKAUFT]": [
+      {
+       "div[class=eventlistimg eventoverlay]": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "img[class=attachment-360x0 size-360x0 wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nomargin]": [
+        {
+         "p[class=eventinfo]": [
+          "'Di. 15.12.2026 | 19:00 UHR'",
+          {
+           "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+            "'|'",
+            "i[class=fas fa-ticket-alt]",
+            "'TICKETS'"
+           ]
+          }
+         ]
+        },
+        {
+         "h2": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'doubtboy & goldy.mp3'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          "'Endstation Sehnsucht Tour 2026'"
+         ]
+        },
+        {
+         "p": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'MORE'",
+            "i[class=fas fa-arrow-alt-circle-right]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=nomargin]": [
+      {
+       "p[class=eventinfo]": [
+        "'Di. 15.12.2026 | 19:00 UHR'",
+        {
+         "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+          "'|'",
+          "i[class=fas fa-ticket-alt]",
+          "'TICKETS'"
+         ]
+        }
+       ]
+      },
+      {
+       "h2": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'doubtboy & goldy.mp3'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'Endstation Sehnsucht Tour 2026'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'MORE'",
+          "i[class=fas fa-arrow-alt-circle-right]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.badehaus-berlin.com/",
+   "final_url": "http://www.badehaus-berlin.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 138782,
+   "blocked": null,
+   "title": "Badehaus Berlin",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "badehaus-berlin.com",
+    "pagead2.googlesyndication.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 74,
+    "eventish": 13,
+    "eventish_sample": [
+     "https://badehaus-berlin.com/events/doubtboy-goldy-mp3/",
+     "https://badehaus-berlin.com/events/filmriss-2/",
+     "https://badehaus-berlin.com/events/gira-jazz/",
+     "https://badehaus-berlin.com/events/jamila-the-other-heroes/",
+     "https://badehaus-berlin.com/events/jamin/",
+     "https://badehaus-berlin.com/events/maffai/",
+     "https://badehaus-berlin.com/events/pubquiz-with-simply-quiz-197/",
+     "https://badehaus-berlin.com/events/schwuppenexpress-party-2/",
+     "https://badehaus-berlin.com/events/sean-haefeli/",
+     "https://badehaus-berlin.com/events/tiflis-transit/",
+     "https://badehaus-berlin.com/events/tir-nan-og-born-to-folk/",
+     "https://www.eventbrite.de/e/filmriss-festival-campingplatz-banger-badehaus-berlin-tickets-2002129791101"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3916,
+   "dec_dates_in_text": 0,
+   "seconds": 4.28,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "about:blank",
+    "https://www.googletagmanager.com/ns.html?id=GTM-WZH8QBN"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://badehaus-berlin.com/comments/feed/",
+    "https://badehaus-berlin.com/feed/",
+    "https://badehaus-berlin.com/wp-json/",
+    "https://badehaus-berlin.com/wp-json/complianz/v1/",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2F",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2F&#038;format=xml",
+    "https://badehaus-berlin.com/wp-json/wp/v2/pages/6"
+   ],
+   "skeleton": [
+    {
+     "div[class=AUSVERKAUFT]": [
+      {
+       "div[class=eventlistimg eventoverlay]": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "img[class=attachment-360x0 size-360x0 wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nomargin]": [
+        {
+         "p[class=eventinfo]": [
+          "'Di. 15.12.2026 | 19:00 UHR'",
+          {
+           "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+            "'|'",
+            "i[class=fas fa-ticket-alt]",
+            "'TICKETS'"
+           ]
+          }
+         ]
+        },
+        {
+         "h2": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'doubtboy & goldy.mp3'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          "'Endstation Sehnsucht Tour 2026'"
+         ]
+        },
+        {
+         "p": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'MORE'",
+            "i[class=fas fa-arrow-alt-circle-right]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=nomargin]": [
+      {
+       "p[class=eventinfo]": [
+        "'Di. 15.12.2026 | 19:00 UHR'",
+        {
+         "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+          "'|'",
+          "i[class=fas fa-ticket-alt]",
+          "'TICKETS'"
+         ]
+        }
+       ]
+      },
+      {
+       "h2": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'doubtboy & goldy.mp3'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'Endstation Sehnsucht Tour 2026'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'MORE'",
+          "i[class=fas fa-arrow-alt-circle-right]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-tickets-2004008437182",
+   "final_url": "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-tickets-2004008437182",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 202652,
+   "blocked": null,
+   "title": "FREE Mehr Als Musik - CLUBSHOW Tickets, Thursday, December 3 \u00a0\u2022\u00a0 7 PM - 10 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Event": 1,
+    "BreadcrumbList": 1,
+    "VideoObject": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "FREE Mehr Als Musik - CLUBSHOW",
+    "description": "Die FREE Mehr Als Musik - Clubshow findet am 03.12.2026 im B",
+    "url": "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-ti",
+    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "Badehaus Berlin",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Berlin",
+      "addressRegion": "BE",
+      "addressCountry": "DE",
+      "streetAddress": "Revaler Stra\u00dfe 99, 10245 Berlin"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Mehr Als Musik",
+     "url": "https://www.eventbrite.com/o/mehr-als-musik-94719436063"
+    },
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "en-US",
+    "startDate": "2026-12-03T19:00:00+01:00",
+    "endDate": "2026-12-03T22:00:00+01:00",
+    "performer": [
+     4,
+     {
+      "@type": "Person",
+      "name": "Joppe"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "FREE Mehr Als Musik - CLUBSHOW",
+     "startDate": "2026-12-03T19:00:00+01:00",
+     "doorTime": null,
+     "venue": "Badehaus Berlin",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2004008437182",
+       "name": "FREE Mehr Als Musik - CLUBSHOW",
+       "summary": "Die FREE Mehr Als Musik - Clubshow findet am 03.12.2026 im B",
+       "startDate": {
+        "timezone": "Europe/Berlin",
+        "local": "2026-12-03T19:00:00",
+        "utc": "2026-12-03T18:00:00Z"
+       },
+       "endDate": {
+        "timezone": "Europe/Berlin",
+        "local": "2026-12-03T22:00:00",
+        "utc": "2026-12-03T21:00:00Z"
+       },
+       "organizationId": "2004363311093",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": true,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-ti",
+       "status": "completed",
+       "organizer": {
+        "id": "94719436063",
+        "image": null,
+        "name": "Mehr Als Musik",
+        "description": null,
+        "url": "https://www.eventbrite.com/o/mehr-als-musik-94719436063",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": false,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 1,
+        "hostingSince": 0,
+        "totalAttendees": 285
+       },
+       "hideStartDate": false,
+       "hideEndDate": false,
+       "formatId": "6",
+       "created": "2026-10-28T11:04:04Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        5,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": {
+        "url": "https://d1xykzbd1twk8p.cloudfront.net/67ca4911-d0b7-4fe0-821",
+        "thumbnail": "https://d1xykzbd1twk8p.cloudfront.net/67ca4911-d0b7-4fe0-821"
+       }
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/germany/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        2,
+        {
+         "name": "Joppe"
+        }
+       ],
+       "supporters": [
+        2,
+        {
+         "name": "JonE"
+        }
+       ]
+      },
+      "taxonomies": {
+       "category": "Music",
+       "subcategory": "Hip Hop / Rap",
+       "format": "Performance"
+      },
+      "artistInfo": {
+       "artistType": "lineup",
+       "artists": [
+        4,
+        {
+         "id": "11260165",
+         "name": "Joppe",
+         "tagline": "",
+         "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "fullSizeImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "role": "headliner",
+         "socialMedia": [
+          0
+         ],
+         "bio": "JOPPE befindet sich irgendwo zwischen Indie und Pop, mit ehr"
+        }
+       ]
+      },
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        2,
+        {
+         "type": "text",
+         "text": "<p>Wann? 03.12.2026 / 19:00 - 22:00</p><p>Wo? Badehaus</p><p",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": {
+         "id": "67ca4911-d0b7-4fe0-8213-ae21a6c17f18"
+        },
+        "parking": null,
+        "agenda": null,
+        "lineup": {
+         "type": "LINEUP",
+         "artists": [
+          4,
+          "dict"
+         ]
+        }
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "sales_ended",
+       "startSalesDate": null,
+       "messageCode": "tickets_with_sales_ended",
+       "messageType": "default",
+       "message": "Sales Ended"
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": "under_16_with_guardian",
+        "parking": null,
+        "doorTime": "2026-12-03T18:30:00+01",
+        "locationType": "in_person",
+        "durationInMinutes": 180,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": null
+      },
+      "seo": {
+       "isIndexable": true,
+       "offersSchema": [
+        0
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-ti",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "free-mehr-als-musik-clubshow-tickets-2004008437182"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/free-mehr-als-musik-clubshow-tickets-2004008437182"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 101,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-tickets-2004008437182",
+     "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-tickets-2004008437182#location",
+     "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-tickets-2004008437182#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2693,
+   "dec_dates_in_text": 3,
+   "seconds": 0.06,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/germany--berlin--85682499/events",
+    "https://www.eventbrite.com/d/germany--berlin/music--performance",
+    "https://www.eventbrite.com/d/germany--berlin/performance",
+    "https://www.eventbrite.com/d/germany/events",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-tickets-2004008437182",
+    "https://www.eventbrite.com/e/free-mehr-als-musik-clubshow-tickets-2004008437182#location"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-03T19:00:00+01:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://badehaus-berlin.com/concerts/",
+   "final_url": "https://badehaus-berlin.com/concerts/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 186897,
+   "blocked": null,
+   "title": "Concerts - Badehaus Berlin",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "badehaus-berlin.com",
+    "pagead2.googlesyndication.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 265,
+    "eventish": 92,
+    "eventish_sample": [
+     "https://badehaus-berlin.com/concerts/www.prk-dreamhaus.com/max-grimm",
+     "https://badehaus-berlin.com/events/20tokens-special-xmas-show/",
+     "https://badehaus-berlin.com/events/aerial-salad/",
+     "https://badehaus-berlin.com/events/alice-stark/",
+     "https://badehaus-berlin.com/events/anna-erhard/",
+     "https://badehaus-berlin.com/events/antje-schomaker/",
+     "https://badehaus-berlin.com/events/atlas-2/",
+     "https://badehaus-berlin.com/events/baby-bugs/",
+     "https://badehaus-berlin.com/events/berlin-rap-night-friends/",
+     "https://badehaus-berlin.com/events/doubtboy-goldy-mp3/",
+     "https://badehaus-berlin.com/events/drogu-2/",
+     "https://badehaus-berlin.com/events/easy-easy-2/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 7760,
+   "dec_dates_in_text": 0,
+   "seconds": 0.34,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-WZH8QBN"
+   ],
+   "ticket_links": [
+    "https://link.dice.fm/n9f422bce610",
+    "https://link.dice.fm/u75fb6840652"
+   ],
+   "api_hints": [
+    "https://badehaus-berlin.com/comments/feed/",
+    "https://badehaus-berlin.com/feed/",
+    "https://badehaus-berlin.com/wp-json/",
+    "https://badehaus-berlin.com/wp-json/complianz/v1/",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fconcerts%2F",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fconcerts%2F&#038;format=xml",
+    "https://badehaus-berlin.com/wp-json/wp/v2/pages/4963"
+   ],
+   "skeleton": [
+    {
+     "div[class=AUSVERKAUFT]": [
+      {
+       "div[class=eventlistimg eventoverlay]": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "img[class=attachment-360x0 size-360x0 wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nomargin]": [
+        {
+         "p[class=eventinfo]": [
+          "'Di. 15.12.2026 | 19:00 UHR'",
+          {
+           "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+            "'|'",
+            "i[class=fas fa-ticket-alt]",
+            "'TICKETS'"
+           ]
+          }
+         ]
+        },
+        {
+         "h2": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'doubtboy & goldy.mp3'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          "'Endstation Sehnsucht Tour 2026'"
+         ]
+        },
+        {
+         "p": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'MORE'",
+            "i[class=fas fa-arrow-alt-circle-right]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=nomargin]": [
+      {
+       "p[class=eventinfo]": [
+        "'Di. 15.12.2026 | 19:00 UHR'",
+        {
+         "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+          "'|'",
+          "i[class=fas fa-ticket-alt]",
+          "'TICKETS'"
+         ]
+        }
+       ]
+      },
+      {
+       "h2": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'doubtboy & goldy.mp3'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'Endstation Sehnsucht Tour 2026'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'MORE'",
+          "i[class=fas fa-arrow-alt-circle-right]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('CONCERTS')"
+  },
+  {
+   "url": "https://badehaus-berlin.com/en/events/",
+   "final_url": "https://badehaus-berlin.com/en/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 230285,
+   "blocked": null,
+   "title": "Events - Badehaus Berlin",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "badehaus-berlin.com",
+    "pagead2.googlesyndication.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 356,
+    "eventish": 129,
+    "eventish_sample": [
+     "https://badehaus-berlin.com/en/events/11192/",
+     "https://badehaus-berlin.com/en/events/20tokens-special-xmas-show/",
+     "https://badehaus-berlin.com/en/events/aerial-salad/",
+     "https://badehaus-berlin.com/en/events/alice-stark/",
+     "https://badehaus-berlin.com/en/events/anna-erhard/",
+     "https://badehaus-berlin.com/en/events/antje-schomaker/",
+     "https://badehaus-berlin.com/en/events/atlas-2/",
+     "https://badehaus-berlin.com/en/events/atr-31-12-fiesta-fin-de-ano-nye/",
+     "https://badehaus-berlin.com/en/events/baby-bugs/",
+     "https://badehaus-berlin.com/en/events/berlin-rap-night-friends/",
+     "https://badehaus-berlin.com/en/events/cafe-com-samba-berlin-5/",
+     "https://badehaus-berlin.com/en/events/call-me-maybe-2000s-2010s-pop-party-10/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10598,
+   "dec_dates_in_text": 0,
+   "seconds": 1.87,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-WZH8QBN"
+   ],
+   "ticket_links": [
+    "https://link.dice.fm/n9f422bce610",
+    "https://link.dice.fm/u75fb6840652"
+   ],
+   "api_hints": [
+    "https://badehaus-berlin.com/en/comments/feed/",
+    "https://badehaus-berlin.com/en/feed/",
+    "https://badehaus-berlin.com/en/wp-json/",
+    "https://badehaus-berlin.com/en/wp-json/complianz/v1/",
+    "https://badehaus-berlin.com/en/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fen%2Fevents%2F",
+    "https://badehaus-berlin.com/en/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fen%2Fevents%2F&#038;format=xml",
+    "https://badehaus-berlin.com/en/wp-json/wp/v2/pages/12"
+   ],
+   "skeleton": [
+    {
+     "div[class=AUSVERKAUFT]": [
+      {
+       "div[class=eventlistimg eventoverlay]": [
+        {
+         "a[href=https://badehaus-berlin.com/en/events/doubtboy-goldy-mp3/]": [
+          "img[class=attachment-360x0 size-360x0 wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nomargin]": [
+        {
+         "p[class=eventinfo]": [
+          "'Tue 15.12.2026 | 19:00 UHR'",
+          {
+           "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+            "'|'",
+            "i[class=fas fa-ticket-alt]",
+            "'TICKETS'"
+           ]
+          }
+         ]
+        },
+        {
+         "h2": [
+          {
+           "a[href=https://badehaus-berlin.com/en/events/doubtboy-goldy-mp3/]": [
+            "'doubtboy & goldy.mp3'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          "'Endstation Sehnsucht Tour 2026'"
+         ]
+        },
+        {
+         "p": [
+          {
+           "a[href=https://badehaus-berlin.com/en/events/doubtboy-goldy-mp3/]": [
+            "'MORE'",
+            "i[class=fas fa-arrow-alt-circle-right]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=nomargin]": [
+      {
+       "p[class=eventinfo]": [
+        "'Tue 15.12.2026 | 19:00 UHR'",
+        {
+         "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+          "'|'",
+          "i[class=fas fa-ticket-alt]",
+          "'TICKETS'"
+         ]
+        }
+       ]
+      },
+      {
+       "h2": [
+        {
+         "a[href=https://badehaus-berlin.com/en/events/doubtboy-goldy-mp3/]": [
+          "'doubtboy & goldy.mp3'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'Endstation Sehnsucht Tour 2026'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://badehaus-berlin.com/en/events/doubtboy-goldy-mp3/]": [
+          "'MORE'",
+          "i[class=fas fa-arrow-alt-circle-right]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('EN')"
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/nep/",
+   "final_url": "https://badehaus-berlin.com/events/nep/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 98738,
+   "blocked": null,
+   "title": "Nep - Badehaus Berlin",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 2,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://badehaus-berlin.com/events/nep/#event",
+    "name": "Nep",
+    "description": "Indie-Pop, Indie-Folk",
+    "url": "https://badehaus-berlin.com/events/nep/",
+    "startDate": "2027-05-18T19:00:00+02:00",
+    "endDate": "2027-05-18T23:00:00+02:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": [
+     1,
+     "https://badehaus-berlin.com/wp-content/uploads/nep.png"
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Nep",
+     "startDate": "2027-05-18T19:00:00+02:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventStatus",
+      "image",
+      "name",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "badehaus-berlin.com",
+    "pagead2.googlesyndication.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 42,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://badehaus-berlin.com/en/events/nep/",
+     "https://badehaus-berlin.com/events/categories/concert/",
+     "https://badehaus-berlin.com/events/nep/",
+     "https://fb.me/e/7i3VY2fcF"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3263,
+   "dec_dates_in_text": 0,
+   "seconds": 1.72,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "about:blank",
+    "https://www.googletagmanager.com/ns.html?id=GTM-WZH8QBN"
+   ],
+   "ticket_links": [
+    "https://link.dice.fm/u75fb6840652"
+   ],
+   "api_hints": [
+    "https://badehaus-berlin.com/comments/feed/",
+    "https://badehaus-berlin.com/feed/",
+    "https://badehaus-berlin.com/wp-json/",
+    "https://badehaus-berlin.com/wp-json/complianz/v1/",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fevents%2Fnep%2F",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fevents%2Fnep%2F&#038;format=xml"
+   ],
+   "skeleton": [
+    {
+     "ul[class=menu id=menu-mainmenu]": [
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-941 id=menu-item-9412]": [
+        {
+         "a[href=https://badehaus-berlin.com/events/]": [
+          "'What\u2019s On?'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-has id=menu-item-45]": [
+        {
+         "a[href=https://badehaus-berlin.com/mieten/]": [
+          "'Mieten'"
+         ]
+        },
+        {
+         "ul[class=subnav]": [
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-945 id=menu-item-9459]": [
+            {
+             "a[href=https://badehaus-berlin.com/veranstalter/]": [
+              "'Veranstalter / Agentur'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-942 id=menu-item-9423]": [
+            {
+             "a[href=https://badehaus-berlin.com/privat-einmietung/]": [
+              "'Private Einmietung'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-946 id=menu-item-9464]": [
+            {
+             "a[href=https://badehaus-berlin.com/corporative/]": [
+              "'Firmen / Tagesnutzung'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-has id=menu-item-46]": [
+        {
+         "a[href=https://badehaus-berlin.com/contact/]": [
+          "'\u00dcber Uns'"
+         ]
+        },
+        {
+         "ul[class=subnav]": [
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-266 id=menu-item-2667]": [
+            {
+             "a[href=https://badehaus-berlin.com/about/]": [
+              "'Geschichte'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-710 id=menu-item-7107]": [
+            {
+             "a[href=https://badehaus-berlin.com/awareness/]": [
+              "'Awareness'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-951 id=menu-item-9514]": [
+            {
+             "a[href=https://badehaus-berlin.com/getraenkekarte/]": [
+              "'Getr\u00e4nkekarte'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-951 id=menu-item-9513]": [
+            {
+             "a[href=https://badehaus-berlin.com/jobs/]": [
+              "'Jobs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-758 id=menu-item-7587]": [
+            {
+             "a[href=https://badehaus-berlin.com/contact/]": [
+              "'kontakt'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-400 id=menu-item-4007]": [
+            {
+             "a[href=https://badehaus-berlin.com/the-orbit/]": [
+              "'The Orbit'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-760 id=menu-item-7601]": [
+        {
+         "a[href=https://badehaus-berlin.com/faq/]": [
+          "'FAQ'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-2629 id=menu-item-2629]": [
+        {
+         "a[href=https://www.facebook.com/Badehaus.Berlin]": [
+          "span[class=glyphicon Badehaus Facebook]",
+          "i[class=fab fa-facebook-square fa-2x]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-2630 id=menu-item-2630]": [
+        {
+         "a[href=https://www.instagram.com/badehaus_berlin]": [
+          "span[class=glyphicon Badehaus Instagram]",
+          "i[class=fab fa-instagram-square fa-2x]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-3232 id=menu-item-3232]": [
+        {
+         "a[href=https://www.youtube.com/c/BadehausBerlinTV]": [
+          "span[class=glyphicon Badehaus Youtube]",
+          "i[class=fab fa-youtube-square fa-2x]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=trp-language-switcher-container menu-item menu-item-type-post_type men id=menu-item-9484]": [
+        {
+         "a[href=https://badehaus-berlin.com/en/events/nep/]": [
+          {
+           "span": [
+            "img[class=trp-flag-image]",
+            {
+             "span[class=trp-ls-language-name]": [
+              "'EN'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=trp-language-switcher-container menu-item menu-item-type-post_type men id=menu-item-9485]": [
+        {
+         "a[href=https://badehaus-berlin.com/events/nep/]": [
+          {
+           "span": [
+            "img[class=trp-flag-image]",
+            {
+             "span[class=trp-ls-language-name]": [
+              "'DE'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=post-snippet mb64]": [
+      {
+       "a[href=https://badehaus-berlin.com/events/nep/]": [
+        "img[class=mb24 wp-post-image]"
+       ]
+      },
+      {
+       "div[class=post-title]": [
+        {
+         "a[href=https://badehaus-berlin.com/events/nep/]": [
+          {
+           "h4[class=inline-block]": [
+            {
+             "span[class=label]": [
+              "'18 Mai'"
+             ]
+            },
+            "'Nep'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=post-meta]": [
+        {
+         "li": [
+          "i[class=ti-user]",
+          {
+           "span": [
+            "'Written by'",
+            {
+             "a[href=https://badehaus-berlin.com/author/naomi/]": [
+              "'naomi'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          "i[class=ti-tag]",
+          {
+           "span": [
+            "'Categorised'",
+            {
+             "a[href=https://badehaus-berlin.com/events/categories/concert/]": [
+              "'Concert'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "hr",
+      {
+       "div[class=post-content]": [
+        {
+         "div[class=em em-view-container id=em-view-6]": [
+          {
+           "div[class=em-item em-item-single em-event em-event-single em-event-5088 id=em-event-6]": [
+            {
+             "div[class=single-event-image-wrap]": [
+              "img"
+             ]
+            },
+            {
+             "h3": [
+              "'Di. 18.05.2027 | 19:00 UHR'"
+             ]
+            },
+            {
+             "h1": [
+              "'Nep'"
+             ]
+            },
+            {
+             "a[class=ticketbtn href=https://link.dice.fm/u75fb6840652]": [
+              "i[class=fas fa-ticket-alt]",
+              "'TICKETS'"
+             ]
+            },
+            "br[class=mobile-break]",
+            "br[class=mobile-break]",
+            {
+             "a[class=fbbtn href=https://fb.me/e/7i3VY2fcF]": [
+              "i[class=fab fa-facebook]",
+              "'FB-EVENT'"
+             ]
+            },
+            "br[class=mobile-break]",
+            "br[class=mobile-break]",
+            {
+             "a[class=instabtn href=https://www.instagram.com/snottynep/]": [
+              "i[class=fab fa-instagram]",
+              "'INSTAGRAM'"
+             ]
+            },
+            "br[class=mobile-break]",
+            "br[class=mobile-break]",
+            {
+             "a[class=promoterbtn href=https://trinitymusic.de/]": [
+              "i[class=fas fa-share]",
+              "'TRINITY'"
+             ]
+            },
+            "br",
+            "br",
+            {
+             "p": [
+              "'18.05.2027'",
+              "br",
+              "'Badehaus Berlin'",
+              "br",
+              "'Einlass 19:00'",
+              "br",
+              "'Beginn 20:00'"
+             ]
+            },
+            {
+             "p": [
+              "'Nep ist in Daytona, Florida, aufgewachse'"
+             ]
+            },
+            {
+             "p": [
+              "'Angefangen hat alles mit Demos, die Nep '"
+             ]
+            },
+            {
+             "div[class=epyt-video-wrapper]": [
+              "iframe[class=cmplz-placeholder-element cmplz-video cmplz-iframe-styles cmplz-iframe id=_ytid_61540]"
+             ]
+            },
+            "div[class=clearfix]",
+            "br"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=tags pull-right]": [
+        {
+         "li": [
+          {
+           "a[class=btn btn-sm btn-icon href=https://twitter.com/share?url=https://badehaus-berlin.com/events/nep/]": [
+            "i[class=ti-twitter-alt]"
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[class=btn btn-sm btn-icon href=http://www.facebook.com/share.php?u=https://badehaus-berlin.com/events]": [
+            "i[class=ti-facebook]"
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          {
+           "a[class=btn btn-sm btn-icon href=http://pinterest.com/pin/create/button/?url=https://badehaus-berlin.co]": [
+            "i[class=ti-pinterest]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-05-18T19:00:00+02:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "http://www.badehaus-berlin.com/events/",
+   "final_url": "http://www.badehaus-berlin.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 226023,
+   "blocked": null,
+   "title": "Events - Badehaus Berlin",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "badehaus-berlin.com",
+    "pagead2.googlesyndication.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 356,
+    "eventish": 130,
+    "eventish_sample": [
+     "http://www.badehaus-berlin.com/events/www.prk-dreamhaus.com/max-grimm",
+     "https://badehaus-berlin.com/events/11192/",
+     "https://badehaus-berlin.com/events/20tokens-special-xmas-show/",
+     "https://badehaus-berlin.com/events/aerial-salad/",
+     "https://badehaus-berlin.com/events/alice-stark/",
+     "https://badehaus-berlin.com/events/anna-erhard/",
+     "https://badehaus-berlin.com/events/antje-schomaker/",
+     "https://badehaus-berlin.com/events/atlas-2/",
+     "https://badehaus-berlin.com/events/atr-31-12-fiesta-fin-de-ano-nye/",
+     "https://badehaus-berlin.com/events/baby-bugs/",
+     "https://badehaus-berlin.com/events/berlin-rap-night-friends/",
+     "https://badehaus-berlin.com/events/cafe-com-samba-berlin-5/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10624,
+   "dec_dates_in_text": 0,
+   "seconds": 1.31,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-WZH8QBN"
+   ],
+   "ticket_links": [
+    "https://link.dice.fm/n9f422bce610",
+    "https://link.dice.fm/u75fb6840652"
+   ],
+   "api_hints": [
+    "https://badehaus-berlin.com/comments/feed/",
+    "https://badehaus-berlin.com/feed/",
+    "https://badehaus-berlin.com/wp-json/",
+    "https://badehaus-berlin.com/wp-json/complianz/v1/",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fevents%2F",
+    "https://badehaus-berlin.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbadehaus-berlin.com%2Fevents%2F&#038;format=xml",
+    "https://badehaus-berlin.com/wp-json/wp/v2/pages/12"
+   ],
+   "skeleton": [
+    {
+     "div[class=AUSVERKAUFT]": [
+      {
+       "div[class=eventlistimg eventoverlay]": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "img[class=attachment-360x0 size-360x0 wp-post-image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=nomargin]": [
+        {
+         "p[class=eventinfo]": [
+          "'Di. 15.12.2026 | 19:00 UHR'",
+          {
+           "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+            "'|'",
+            "i[class=fas fa-ticket-alt]",
+            "'TICKETS'"
+           ]
+          }
+         ]
+        },
+        {
+         "h2": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'doubtboy & goldy.mp3'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          "'Endstation Sehnsucht Tour 2026'"
+         ]
+        },
+        {
+         "p": [
+          {
+           "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+            "'MORE'",
+            "i[class=fas fa-arrow-alt-circle-right]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=nomargin]": [
+      {
+       "p[class=eventinfo]": [
+        "'Di. 15.12.2026 | 19:00 UHR'",
+        {
+         "a[href=https://landstreicher-konzerte.de/konzerte/doubtboy-goldy-b-26]": [
+          "'|'",
+          "i[class=fas fa-ticket-alt]",
+          "'TICKETS'"
+         ]
+        }
+       ]
+      },
+      {
+       "h2": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'doubtboy & goldy.mp3'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'Endstation Sehnsucht Tour 2026'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://badehaus-berlin.com/events/doubtboy-goldy-mp3/]": [
+          "'MORE'",
+          "i[class=fas fa-arrow-alt-circle-right]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ALLE VERANSTALTUGEN')"
+  }
+ ]
+}
