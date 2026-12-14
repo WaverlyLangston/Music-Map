@@ -19,8 +19,6 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env:
-      MUSICMAP_PRIVATE: ${{ runner.temp }}/private
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, ref: aeg-collector }
@@ -30,6 +28,7 @@ jobs:
       - name: Run
         run: |
           set -o pipefail
+          export MUSICMAP_PRIVATE="$RUNNER_TEMP/private"
           MODE=$(head -n1 sidework/aeg/run.txt | awk '{print $1}')
           mkdir -p sidework_out
           if [ "$MODE" = "probe" ]; then
