@@ -1,0 +1,105 @@
+{
+ "venue_id": "v_e34e86b5fe91",
+ "probed_at": "2026-12-14T16:44:35+00:00",
+ "pages": [
+  {
+   "url": "https://www.middlechurch.org/events/?ical=1",
+   "error": "Error: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://www.middlechurch.org/events/?ical=1\", waiting until \"domcontentloaded\"\n",
+   "seconds": 0.5
+  },
+  {
+   "url": "https://middlechurch.org/events",
+   "status": 200,
+   "final_url": "https://www.middlechurch.org/events/",
+   "title": "Events for December 2026 \u2013 Middle Church",
+   "generator": "WordPress 7.0.9",
+   "bot_wall": false,
+   "fp": [
+    "jsonld_event",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "analytics.google.com",
+    "stats.g.doubleclick.net",
+    "www.googletagmanager.com"
+   ],
+   "request_hints": [],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 95,
+   "eventish_sample": [
+    "https://www.middlechurch.org/event/aa-2-2/2026-12-01/",
+    "https://www.middlechurch.org/event/aa-2-2/2026-12-08/",
+    "https://www.middlechurch.org/event/aa-2-2/2026-12-15/",
+    "https://www.middlechurch.org/event/aa-2-2/2026-12-22/",
+    "https://www.middlechurch.org/event/aa-2-2/2026-12-29/",
+    "https://www.middlechurch.org/event/acting-class-2-3-4-6-2/2026-11-30/"
+   ],
+   "jsonld_events": 104,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://www.middlechurch.org/events/",
+    "https://www.middlechurch.org/events",
+    "https://www.middlechurch.org/events/list/",
+    "https://www.middlechurch.org/events/month/",
+    "https://www.middlechurch.org/events/today/",
+    "https://www.middlechurch.org/events/month/2026-11/"
+   ],
+   "seconds": 5.1
+  },
+  {
+   "url": "https://middlechurch.org",
+   "status": 200,
+   "final_url": "https://www.middlechurch.org/",
+   "title": "Middle Church | LGBTQ Affirming Progressive Church in NYC",
+   "generator": "WordPress 7.0.9",
+   "bot_wall": false,
+   "fp": [
+    "timely",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.googletagmanager.com",
+    "www.youtube.com"
+   ],
+   "request_hints": [],
+   "frames": [
+    "https://www.youtube.com/embed/DIo0wx-hB9Y?controls=0&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=https%3A%2F%2Fwww.middlechurch.org&widgetid=1&forigin=https%3A%2F%2Fwww.middlechurch.org%",
+    "https://www.youtube.com/embed/J45crlGTsoI?controls=0&rel=0&playsinline=1&cc_load_policy=0&enablejsapi=1&origin=https%3A%2F%2Fwww.middlechurch.org&widgetid=3&forigin=https%3A%2F%2Fwww.middlechurch.org%",
+    "https://www.youtube.com/embed/U8ML0o1Yyd8?controls=1&rel=0&playsinline=0&cc_load_policy=0&autoplay=1&start=0.1&end=24&enablejsapi=1&origin=https%3A%2F%2Fwww.middlechurch.org&widgetid=5&forigin=https%3"
+   ],
+   "seller_links": {},
+   "eventish_links": 4,
+   "eventish_sample": [
+    "https://www.middlechurch.org/event/christmas-caroling/",
+    "https://www.middlechurch.org/event/each-others-light-portraits-of-love-faith-and-the-new-american-family-a-middle-church-story-in-photography-and-words/",
+    "https://www.middlechurch.org/event/middle-players-presents-angels-anonymous-by-harold-slazer/",
+    "https://www.middlechurch.org/event/reign-makers-advent-series-wisdom-and-money/2026-11-29/"
+   ],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://www.middlechurch.org/events",
+    "https://www.middlechurch.org/event/middle-players-presents-angels-anonymous-by-harold-slazer/",
+    "https://www.middlechurch.org/event/christmas-caroling/",
+    "https://www.middlechurch.org/event/each-others-light-portraits-of-love-faith-and-the-new-american-family-a-middle-church-story-in-photography-and-words/",
+    "https://www.middlechurch.org/event/reign-makers-advent-series-wisdom-and-money/2026-11-29/"
+   ],
+   "seconds": 6.6
+  },
+  {
+   "url": "webcal://www.middlechurch.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "error": "Error: Page.goto: net::ERR_ABORTED at webcal://www.middlechurch.org/?post_type=tribe_events&ical=1&eventDisplay=list\nCall log:\n  - navigating to \"webcal://www.middlechurch.org/?post_type=tribe_events&",
+   "seconds": 0.0
+  }
+ ]
+}

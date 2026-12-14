@@ -1,0 +1,116 @@
+{
+ "venue_id": "v_a177f332e447",
+ "probed_at": "2026-12-14T16:24:20+00:00",
+ "pages": [
+  {
+   "url": "https://peoplesforum.org/calendar/?ical=1",
+   "error": "Error: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://peoplesforum.org/calendar/?ical=1\", waiting until \"domcontentloaded\"\n",
+   "seconds": 0.6
+  },
+  {
+   "url": "https://peoplesforum.org/calendar/",
+   "status": 200,
+   "final_url": "https://peoplesforum.org/calendar/",
+   "title": "The People's Forum | Events from December 12 \u2013 December 12 \u2013 The People's Forum",
+   "generator": "WordPress 6.6.12",
+   "bot_wall": false,
+   "fp": [
+    "jsonld_event",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "assets.pinterest.com",
+    "cdnjs.cloudflare.com",
+    "fonts.googleapis.com",
+    "log.pinterest.com",
+    "maps.googleapis.com",
+    "maps.gstatic.com",
+    "maxcdn.bootstrapcdn.com",
+    "static.cloudflareinsights.com",
+    "www.google-analytics.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "request_hints": [],
+   "frames": [
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.344351413706!2d-73.99545298459384!3d40.7544503793272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259ad735f2a7b%3A0xf886bd6e5a6a73a"
+   ],
+   "seller_links": {},
+   "eventish_links": 24,
+   "eventish_sample": [
+    "https://peoplesforum.org/calendar/category/book-talks/",
+    "https://peoplesforum.org/calendar/category/culture/",
+    "https://peoplesforum.org/calendar/category/education/",
+    "https://peoplesforum.org/calendar/category/film-screenings/",
+    "https://peoplesforum.org/calendar/list/?eventDisplay=past",
+    "https://peoplesforum.org/calendar/list/?hide_subsequent_recurrences=1"
+   ],
+   "jsonld_events": 10,
+   "dec_dates_in_text": 9,
+   "calendar_candidates": [
+    "https://peoplesforum.org/calendar/",
+    "https://peoplesforum.org/calendar/category/education/",
+    "https://peoplesforum.org/calendar/category/film-screenings/",
+    "https://peoplesforum.org/calendar/category/book-talks/",
+    "https://peoplesforum.org/calendar/category/culture/",
+    "https://peoplesforum.org/calendar/list/?hide_subsequent_recurrences=1"
+   ],
+   "seconds": 5.3
+  },
+  {
+   "url": "https://peoplesforum.org",
+   "status": 200,
+   "final_url": "https://peoplesforum.org/",
+   "title": "The People's Forum | The People's Forum",
+   "generator": "WordPress 6.6.12",
+   "bot_wall": false,
+   "fp": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "assets.pinterest.com",
+    "cdnjs.cloudflare.com",
+    "fonts.googleapis.com",
+    "log.pinterest.com",
+    "maps.googleapis.com",
+    "maps.gstatic.com",
+    "maxcdn.bootstrapcdn.com",
+    "static.cloudflareinsights.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "request_hints": [],
+   "frames": [
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.344351413706!2d-73.99545298459384!3d40.7544503793272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259ad735f2a7b%3A0xf886bd6e5a6a73a"
+   ],
+   "seller_links": {},
+   "eventish_links": 11,
+   "eventish_sample": [
+    "https://peoplesforum.org/calendar/category/book-talks/",
+    "https://peoplesforum.org/calendar/category/culture/",
+    "https://peoplesforum.org/calendar/category/education/",
+    "https://peoplesforum.org/calendar/category/film-screenings/",
+    "https://peoplesforum.org/events/basic-portuguese-1-fall-2026/2026-12-14/",
+    "https://peoplesforum.org/events/community-dinner-community-church-of-new-york-x-the-peoples-forum/2027-01-07/"
+   ],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 8,
+   "calendar_candidates": [
+    "https://peoplesforum.org/calendar/",
+    "https://peoplesforum.org/calendar/category/education/",
+    "https://peoplesforum.org/calendar/category/film-screenings/",
+    "https://peoplesforum.org/calendar/category/book-talks/",
+    "https://peoplesforum.org/calendar/category/culture/",
+    "https://peoplesforum.org/events/house-dance-dec/"
+   ],
+   "seconds": 3.7
+  },
+  {
+   "url": "webcal://peoplesforum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "error": "Error: Page.goto: net::ERR_ABORTED at webcal://peoplesforum.org/?post_type=tribe_events&ical=1&eventDisplay=list\nCall log:\n  - navigating to \"webcal://peoplesforum.org/?post_type=tribe_events&ical=1&e",
+   "seconds": 0.0
+  }
+ ]
+}
