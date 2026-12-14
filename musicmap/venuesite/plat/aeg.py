@@ -16,7 +16,8 @@ Performers (VS6: never split from a title without a checked pattern):
   - support: anchors in title.supporting, else title.supportingText split all-or-nothing into names at commas
     ("A, B, and C"; a leading "with"/"w/"/"special guest(s)" dropped; a trailing "(...)" kept out of the name);
     a part joined by "&"/"and"/"x" (one act or two?) or a part that is not a plain name leaves the line blank.
-config: data_url; aeg_venue_ids: ["<venue.venueId>", ...] (required for the multi-venue file);
+config: data_url; ticket_skin (the AXS skin the site's buttons add, used when the file's venue has no skinCode);
+        aeg_venue_ids: ["<venue.venueId>", ...] (required for the multi-venue file);
         event_url: 'https://site/events/detail?event_id={id}'; page_url (the calendar page people use)
 """
 from __future__ import annotations
@@ -28,7 +29,7 @@ from urllib.parse import urlsplit
 from ..settings import WINDOW_END, WINDOW_START
 from ._util import html_lines
 
-VERSION = 1
+VERSION = 2   # v2: ticket_skin setting for files whose venue record has no skinCode (Racket)
 ARTIST_A_RX = re.compile(r"""<a[^>]*href=["']?/artists/(\d+)[^>]*>(.*?)</a>""", re.I | re.S)
 BUTTON_STATUSES = {"buy tickets", "get tickets", "tickets", "coming soon", "more info", "rsvp", "free", ""}
 LEAD_RX = re.compile(r"^\s*(?:(?:with|w/)\s+)?(?:(?:very\s+)?special\s+guests?\b)?\s*[:\-–]?\s*", re.I)
@@ -95,12 +96,12 @@ def support_names(txt: str | None) -> list[str]:
     return names
 
 
-def ticket_link(e: dict) -> str | None:
+def ticket_link(e: dict, cfg: dict | None = None) -> str | None:
     tk = e.get("ticketing") or {}
     u = tk.get("url") or tk.get("eventUrl") or tk.get("ticketURL")
     if not u:
         return None
-    skin = (e.get("venue") or {}).get("skinCode")
+    skin = (e.get("venue") or {}).get("skinCode") or (cfg or {}).get("ticket_skin")
     host = urlsplit(u).netloc.lower()
     if skin and host.endswith("axs.com") and "/events/" in u and "skin=" not in u:
         u += ("&" if "?" in u else "?") + f"skin={skin}"
@@ -137,7 +138,7 @@ def items_from(events: list[dict], cfg: dict, source_url: str, fetched_at: str |
         tk = e.get("ticketing") or {}
         st = (tk.get("status") or "").strip()
         doors = e.get("doorDateTime") or ""
-        tku = ticket_link(e)
+        tku = ticket_link(e, cfg)
         out.append({
             "title": title, "title_raw": title, "event_name": title,
             "start": None if date_only else when[:16] + ":00", "date": d,

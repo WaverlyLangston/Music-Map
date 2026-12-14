@@ -75,3 +75,9 @@ def test_build_contract():
     assert all(o["price_min"] is None and not o["free"] for o in obs)
     perf = json.loads(by["9003"]["performers"])
     assert [p["role"] for p in perf] == ["support"] * 4        # no headliner invented from the title
+
+
+def test_ticket_skin_setting_when_file_has_none():
+    e = {**FX[1], "venue": {**FX[1]["venue"], "skinCode": None}}
+    assert aeg.ticket_link(e) == "https://www.axs.com/events/9002/x-tickets"
+    assert aeg.ticket_link(e, {"ticket_skin": "racket"}) == "https://www.axs.com/events/9002/x-tickets?skin=racket"
