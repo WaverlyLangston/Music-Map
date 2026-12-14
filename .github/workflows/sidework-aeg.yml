@@ -1,7 +1,7 @@
 name: sidework-aeg
 # Side work (vet-venue-map-work): build and test an AEG Presents collector without touching the daily venue-site
 # collection. Runs only on pushes to the aeg-collector branch that change sidework/aeg/run.txt (the first word picks
-# the job: probe or collect). Outputs go to sidework/aeg/out/ on the aeg-collector branch (and an artifact); nothing
+# the job: probe, schema or collect). Outputs go to sidework/aeg/out/ on the aeg-collector branch (and an artifact); nothing
 # is ever pushed to main.
 # The collect job copies sidework/aeg/configs/*.yaml into config/venuesites/ inside this runner only.
 on:
@@ -35,6 +35,9 @@ jobs:
           if [ "$MODE" = "probe" ]; then
             python -m sidework.aeg.probe 2>&1 | tee sidework_out/log.txt
             cp -r sidework/aeg/probe_out sidework_out/ || true
+          elif [ "$MODE" = "schema" ]; then
+            python -m sidework.aeg.schema 2>&1 | tee sidework_out/log.txt
+            cp -r sidework/aeg/schema_out sidework_out/ || true
           elif [ "$MODE" = "collect" ]; then
             python -m pytest -q tests/test_sidework_aeg.py 2>&1 | tee sidework_out/tests.txt
             IDS=""
