@@ -1,0 +1,60 @@
+collector: v_34b63fdbb102
+name: Webster Hall
+checked_at: "2026-12-14T18:25Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.websterhall.com/shows/
+  - https://www.websterhall.com/events/detail/?event_id=1704391
+  - https://www.websterhall.com/events/detail/?event_id=1695029
+notes: "Pages drawn by script; read in a browser. The /shows list prints one time per show, and for the New Year's Eve show that is the door time (9:30 PM); event pages print 'Doors 9:30PM, Show 10:30PM'. Start = the Show time. No price anywhere. The December list holds three shows (Dec 18, 19, 31)."
+nights:
+  - {date: "2026-12-18", room: null}
+  - {date: "2026-12-19", room: null}
+  - {date: "2026-12-31", room: null}
+events:
+  - date: "2026-12-18"
+    starts: ["20:00"]
+    room: null
+    page: https://www.websterhall.com/events/detail/?event_id=1695029
+    event_url: https://www.websterhall.com/events/detail?event_id=1695029
+    title_raw: "Club 1BD ft. Durand Bernarr"
+    event_name: "Club 1BD ft. Durand Bernarr"
+    performers: [Durand Bernarr]
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1695029/club-1bd-ft-durand-bernarr-tickets?skin=websterhall
+    doors: "20:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "Doors 8:00PM, Show 8:00PM. Dance party with a DJ set by Durand Bernarr (named only in the title and description)."
+  - date: "2026-12-19"
+    starts: ["19:30"]
+    room: null
+    page: https://www.websterhall.com/shows/
+    event_url: https://www.websterhall.com/events/detail?event_id=1662606
+    title_raw: "Club 90s: GLEE NIGHT"
+    event_name: "Club 90s: GLEE NIGHT"
+    performers: []
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1662606/club-90s-glee-night-tickets?skin=websterhall
+    status: scheduled
+    unsure: []
+    note: "Read from the list and the related-shows list ('Sat, Dec 19, 2026 7:30 PM'); theme party, no lineup; doors not seen."
+  - date: "2026-12-31"
+    starts: ["22:30"]
+    room: null
+    page: https://www.websterhall.com/events/detail/?event_id=1704391
+    event_url: https://www.websterhall.com/events/detail?event_id=1704391
+    title_raw: "Heated Rivalry Night New Year's Eve"
+    event_name: "Heated Rivalry Night New Year's Eve"
+    performers: []
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1704391/heated-rivalry-night-new-year-s-eve-tickets?skin=websterhall
+    doors: "21:30"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Club 90s presents' above the title. Doors 9:30PM, Show 10:30PM (the /shows list prints 9:30 PM). Theme party, no lineup."

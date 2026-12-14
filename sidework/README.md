@@ -1,0 +1,40 @@
+# Side work (vet-venue-map-work)
+
+Collector work done outside the Venue App project's own sessions, kept apart so it never changes their collectors,
+configs, data or workflows.
+
+- New files only. Nothing here is read by the daily venue-site collection (`config/venuesites/` is not touched).
+- Each platform gets a folder: `sidework/<platform>/` with its configs, hand-checked samples and notes. The platform
+  module itself is a new file in `musicmap/venuesite/plat/` (found by `adapters.resolve`; no shared code is edited).
+- Test runs: `.github/workflows/sidework-<platform>.yml`, started only by a push that changes
+  `sidework/<platform>/run.txt` on the side branch. Output is committed to `sidework/<platform>/out/` on the side branch only, never to main.
+- `claims.csv` lists the venues this side work has taken, so the Venue App project can skip them.
+- Bringing a vetted collector into the project (moving configs into `config/venuesites/`, samples into
+  `scrapercheck/samples/`, accepting it) is left to Waverly and the Venue App project.
+
+## AEG Presents (`sidework/aeg/`)
+
+- Adapter: `musicmap/venuesite/plat/aeg.py` (shared by all four venues; per-venue settings in `sidework/aeg/configs/`).
+- `run.txt` first word: `probe` (find the data files), `schema` (read them in full), `collect` (tests, collect the four
+  configs in the runner, score against `sidework/aeg/samples/`).
+- Samples were read in a browser: the AEG pages are drawn by script, so a plain fetch shows no shows.
+
+### Status: not vetted — do not add to the venuesites workflow yet
+
+These four collectors (Racket, Webster Hall, Brooklyn Steel, Terminal 5) have **not** been through the Venue App
+project's acceptance process (`docs/venuesites/playbook.md` section 6, `musicmap/venuesite/accept.py`). They need that
+vetting, by a checker who did not build them, before anyone copies the settings into `config/venuesites`, sets
+`status: accepted`, or adds them to the venuesites workflow. Waverly will tell the venue project when to pick this up.
+
+What was checked here (2026-12-14): 10 hand-read December shows, scored with scrapercheck: 10/10 found, 64/64 core
+fields right (second run).
+
+Gaps against the acceptance process:
+- Built and checked by the same agent; acceptance needs a separate checker.
+- Full live-calendar recall was confirmed only for Racket and Webster Hall; Brooklyn Steel's and Terminal 5's whole
+  December calendars were not counted.
+- 10 shows in total (Terminal 5: 1, Brooklyn Steel: 2), far below the ~30 per venue that `accept.py sample` draws.
+  Adding January shows would give enough.
+- No `accept.py stability` comparison: the two runs were about an hour apart, with a code change between them.
+- Two Racket shows (Holidelic, DJ Amsal) had performers left unscored because the headliner is only in the title.
+- Nothing recorded in `data/venuesites/acceptance.csv` or `docs/venuesites/acceptance/`.

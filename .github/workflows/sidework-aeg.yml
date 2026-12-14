@@ -1,0 +1,74 @@
+name: sidework-aeg
+# Side work (vet-venue-map-work): build and test an AEG Presents collector without touching the daily venue-site
+# collection. Runs only on pushes to the aeg-collector branch that change sidework/aeg/run.txt (the first word picks
+# the job: probe, schema or collect). Outputs go to sidework/aeg/out/ on the aeg-collector branch (and an artifact); nothing
+# is ever pushed to main.
+# The collect job copies sidework/aeg/configs/*.yaml into config/venuesites/ inside this runner only.
+on:
+  push:
+    branches: [aeg-collector]
+    paths: ["sidework/aeg/run.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sidework-aeg
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: aeg-collector }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt pyyaml pytest
+      - name: Run
+        run: |
+          set -o pipefail
+          export MUSICMAP_PRIVATE="$RUNNER_TEMP/private"
+          MODE=$(head -n1 sidework/aeg/run.txt | awk '{print $1}')
+          mkdir -p sidework_out
+          if [ "$MODE" = "probe" ]; then
+            python -m sidework.aeg.probe 2>&1 | tee sidework_out/log.txt
+            cp -r sidework/aeg/probe_out sidework_out/ || true
+          elif [ "$MODE" = "schema" ]; then
+            python -m sidework.aeg.schema 2>&1 | tee sidework_out/log.txt
+            cp -r sidework/aeg/schema_out sidework_out/ || true
+          elif [ "$MODE" = "collect" ]; then
+            python -m pytest -q tests/test_sidework_aeg.py 2>&1 | tee sidework_out/tests.txt
+            IDS=""
+            for f in sidework/aeg/configs/v_*.yaml; do cp "$f" config/venuesites/; IDS="$IDS $(basename "$f" .yaml)"; done
+            python -m musicmap.venuesite collect $IDS 2>&1 | tee sidework_out/log.txt
+            for i in $IDS; do
+              cp "data/venuesites/observations/$i.parquet" sidework_out/ 2>/dev/null || true
+            done
+            for i in $IDS; do
+              for r in data/venuesites/runs/*/"$i".*; do [ -f "$r" ] && mkdir -p "sidework_out/runs/$(basename "$(dirname "$r")")" && cp "$r" "sidework_out/runs/$(basename "$(dirname "$r")")/"; done
+            done
+            SAMPLES=""
+            for i in $IDS; do [ -f "sidework/aeg/samples/$i.yaml" ] && cp "sidework/aeg/samples/$i.yaml" scrapercheck/samples/ && SAMPLES="$SAMPLES $i"; done
+            if [ -n "$SAMPLES" ]; then
+              python -m scrapercheck.score $SAMPLES --out sidework_out/score 2>&1 | tee sidework_out/score.txt || true
+            fi
+          else
+            echo "unknown mode '$MODE'"; exit 1
+          fi
+      - name: Keep the outputs on this branch only
+        if: always()
+        run: |
+          rm -rf sidework/aeg/out && mkdir -p sidework/aeg/out && cp -r sidework_out/. sidework/aeg/out/
+          git checkout -q -- config data scrapercheck 2>/dev/null || true; git clean -fdq config data scrapercheck
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sidework/aeg/out
+          git diff --cached --quiet || git commit -qm "sidework-aeg output (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin aeg-collector && git push -q origin HEAD:aeg-collector && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sidework-aeg-${{ github.run_id }}
+          path: sidework_out
+          retention-days: 14
