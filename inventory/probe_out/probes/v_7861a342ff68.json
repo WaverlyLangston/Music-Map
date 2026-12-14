@@ -1,0 +1,119 @@
+{
+ "venue_id": "v_7861a342ff68",
+ "venue_name": "Wildcard Bar",
+ "probed_at": "2026-12-14T15:18:00+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://wildcardbar.nyc/",
+   "final_url": "https://wildcardbar.nyc/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 17457,
+   "blocked": null,
+   "title": "Wildcard Bar \u2014 Japanese Speakeasy in Midtown Manhattan | Cocktail Lounge",
+   "jsonld_types": {
+    "BarOrNightClub": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Live Vocal Night at Wildcard Bar",
+    "description": "Every Thursday, the lounge comes alive with live vocal perfo",
+    "startDate": "2026-04-16T18:00:00-04:00",
+    "endDate": "2026-04-16T23:59:00-04:00",
+    "eventSchedule": {
+     "@type": "Schedule",
+     "byDay": "https://schema.org/Thursday",
+     "startTime": "18:00:00",
+     "repeatFrequency": "P1W"
+    },
+    "location": {
+     "@type": "BarOrNightClub",
+     "name": "Wildcard Bar",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "238 E 53rd St, 2nd Floor",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10022",
+      "addressCountry": "US"
+     }
+    },
+    "isAccessibleForFree": true,
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Wildcard Bar",
+     "url": "https://wildcardbar.nyc"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Live Vocal Night at Wildcard Bar",
+     "startDate": "2026-04-16T18:00:00-04:00",
+     "doorTime": null,
+     "venue": "Wildcard Bar",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventSchedule",
+      "isAccessibleForFree",
+      "location",
+      "name",
+      "organizer",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 20,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1615,
+   "dec_dates_in_text": 0,
+   "seconds": 0.63,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://maps.google.com/maps?q=238+E+53rd+St,+New+York,+NY+10022&t=&z=16&ie=UTF8&iwloc=&output=embed"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-04-16T18:00:00-04:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ]
+}

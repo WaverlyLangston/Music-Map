@@ -1,0 +1,798 @@
+{
+ "venue_id": "v_f3739aa99521",
+ "venue_name": "Razor Productions",
+ "probed_at": "2026-12-14T15:18:00+00:00",
+ "group": "A",
+ "collector": "inffuse",
+ "platforms": [
+  "inffuse_calendar",
+  "wix_events",
+  "wix",
+  "jsonld_event",
+  "humanitix"
+ ],
+ "blocked": false,
+ "own_dec_events": 3,
+ "pages": [
+  {
+   "url": "https://www.thecarriagehousebrooklyn.org/",
+   "final_url": "https://www.thecarriagehousebrooklyn.org/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1365588,
+   "blocked": null,
+   "title": "Visit HumorVille",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 17,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1985,
+   "dec_dates_in_text": 0,
+   "seconds": 0.85,
+   "robots_blocked": false,
+   "platforms": [
+    "inffuse_calendar",
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://events.humanitix.com/humorville"
+   ],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://events.humanitix.com/humorville",
+   "final_url": "https://events.humanitix.com/humorville",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 361310,
+   "blocked": null,
+   "title": "HumorVille",
+   "jsonld_types": {
+    "Event": 31
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "HumorVille",
+    "url": "https://events.humanitix.com/humorville",
+    "startDate": "2026-12-16T19:00:00-0500",
+    "endDate": "2026-12-16T21:00:00-0500",
+    "location": {
+     "@type": "Place",
+     "name": "HumorVille",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "164 Meserole St, Brooklyn, NY 11206, USA",
+      "postalCode": "11206",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "description": "HumorVille is the Tourist Attraction for Your Heart, the sma",
+    "image": "https://images.humanitix.com/i/43fa5d40-a6e3-47d3-8484-6f4b4",
+    "offers": [
+     4,
+     {
+      "@type": "AggregateOffer",
+      "offerCount": 3,
+      "priceCurrency": "USD",
+      "availabilityStarts": "2026-06-02T03:34:05.976Z",
+      "availability": "InStock",
+      "availabilityEnds": "2027-02-28T21:00:00.000Z"
+     }
+    ]
+   },
+   "jsonld_events": 31,
+   "jsonld_sample": [
+    {
+     "name": "HumorVille",
+     "startDate": "2026-12-16T19:00:00-0500",
+     "doorTime": null,
+     "venue": "HumorVille",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "HumorVille",
+     "startDate": "2026-12-17T19:00:00-0500",
+     "doorTime": null,
+     "venue": "HumorVille",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "HumorVille",
+     "startDate": "2026-12-18T19:00:00-0500",
+     "doorTime": null,
+     "venue": "HumorVille",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 89,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://humanitix.com/au/events/us--brooklyn--11206/nextweek",
+     "https://humanitix.com/au/events/us--brooklyn--11206/thisweekend",
+     "https://humanitix.com/events/united-states",
+     "https://humanitix.com/events/us--brooklyn--11206",
+     "https://humanitix.com/events/us--new-york"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6235,
+   "dec_dates_in_text": 18,
+   "seconds": 1.16,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyB072FWRNAb57JV1skCJC57u_mjCAxVChk&q=87G8P354%2B5VX&zoom=17&center=40.7079789%2C-73.9427592"
+   ],
+   "ticket_links": [
+    "https://console.humanitix.com/",
+    "https://events.humanitix.com/a-walk-to-remember?hxchl=hex-pfl",
+    "https://events.humanitix.com/here-i-am-i-think?hxchl=hex-pfl",
+    "https://events.humanitix.com/host/barbara-ann-michaels-jester-of-the-peace",
+    "https://events.humanitix.com/humorville",
+    "https://events.humanitix.com/humorville#footer",
+    "https://events.humanitix.com/humorville#main",
+    "https://events.humanitix.com/humorville#s8-after-map",
+    "https://events.humanitix.com/humorville#tickets",
+    "https://events.humanitix.com/humorville/contact",
+    "https://events.humanitix.com/humorville/tickets",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa5877e2719a46f8fc44554",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa587872719a46f8fc445bf",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa587902719a46f8fc4460c",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa587ae2719a46f8fc4470d"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "footer[class=Footer f-label-2 svelte-1vox1h9 id=footer]": [
+      {
+       "h2[class=u-visually-hidden]": [
+        "'Footer'"
+       ]
+      },
+      "'[0'",
+      "'[0'",
+      {
+       "nav[class=Breadcrumbs f-label-2 svelte-1i30dt8]": [
+        {
+         "ol": [
+          "'[0'",
+          "'['",
+          {
+           "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+            {
+             "a[class=svelte-1i30dt8 href=https://humanitix.com/events/united-states itemprop=item]": [
+              {
+               "span[itemprop=name]": [
+                "'United States'"
+               ]
+              }
+             ]
+            },
+            "meta[itemprop=position]",
+            {
+             "span[class=chevron svelte-1i30dt8]": [
+              "'\u203a'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+            {
+             "a[class=svelte-1i30dt8 href=https://humanitix.com/events/us--new-york itemprop=item]": [
+              {
+               "span[itemprop=name]": [
+                "'New York'"
+               ]
+              }
+             ]
+            },
+            "meta[itemprop=position]",
+            {
+             "span[class=chevron svelte-1i30dt8]": [
+              "'\u203a'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+            {
+             "a[class=svelte-1i30dt8 href=https://humanitix.com/events/us--brooklyn--11206 itemprop=item]": [
+              {
+               "span[itemprop=name]": [
+                "'Brooklyn'"
+               ]
+              }
+             ]
+            },
+            "meta[itemprop=position]",
+            {
+             "span[class=chevron svelte-1i30dt8]": [
+              "'\u203a'"
+             ]
+            }
+           ]
+          },
+          "']'",
+          {
+           "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+            {
+             "a[class=current-item svelte-1i30dt8 href=/humorville itemprop=item]": [
+              {
+               "span[itemprop=name]": [
+                "'HumorVille'"
+               ]
+              }
+             ]
+            },
+            "meta[itemprop=position]"
+           ]
+          },
+          "']'"
+         ]
+        }
+       ]
+      },
+      "']'",
+      "hr[class=svelte-1vox1h9]",
+      "']'",
+      {
+       "nav[class=top svelte-1vox1h9]": [
+        "'[0'",
+        {
+         "div[class=search svelte-1vox1h9]": [
+          {
+           "h3[class=f-label-2 svelte-1vox1h9]": [
+            "'Find events'"
+           ]
+          },
+          {
+           "ul[class=svelte-1vox1h9]": [
+            {
+             "li[class=svelte-1vox1h9]": [
+              {
+               "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/search/us--brooklyn--11206/]": [
+                "'[-1'",
+                "']'",
+                {
+                 "div[class=content-container svelte-17nnmqu]": [
+                  "'[-1'",
+                  "'Search events'",
+                  "']'"
+                 ]
+                },
+                "'[-1'",
+                "']'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=svelte-1vox1h9]": [
+              {
+               "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/events/us--brooklyn--11206/thisweekend]": [
+                "'[-1'",
+                "']'",
+                {
+                 "div[class=content-container svelte-17nnmqu]": [
+                  "'[-1'",
+                  "'Events on this weekend'",
+                  "']'"
+                 ]
+                },
+                "'[-1'",
+                "']'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=svelte-1vox1h9]": [
+              {
+               "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/events/us--brooklyn--11206/nextweek]": [
+                "'[-1'",
+                "']'",
+                {
+                 "div[class=content-container svelte-17nnmqu]": [
+                  "'[-1'",
+                  "'Events on next week'",
+                  "']'"
+                 ]
+                },
+                "'[-1'",
+                "']'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "']'",
+        {
+         "div[class=host svelte-1vox1h9]": [
+          {
+           "h3[class=f-label-2 svelte-1vox1h9]": [
+            "'Host events'"
+           ]
+          },
+          {
+           "ul[class=svelte-1vox1h9]": [
+            {
+             "li[class=svelte-1vox1h9]": [
+              {
+               "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/features]": [
+                "'[-1'",
+                "']'",
+                {
+                 "div[class=content-container svelte-17nnmqu]": [
+                  "'[-1'",
+                  "'All features'",
+                  "']'"
+                 ]
+                },
+                "'[-1'",
+                "']'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=svelte-1vox1h9]": [
+              {
+               "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/pricing]": [
+                "'[-1'",
+                "']'",
+                {
+                 "div[class=content-container svelte-17nnmqu]": [
+                  "'[-1'",
+                  "'Pricing'",
+                  "']'"
+                 ]
+                },
+                "'[-1'",
+                "']'"
+               ]
+              }
+             ]
+            },
+            {
+             "li[class=svelte-1vox1h9]": [
+              {
+               "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/faqs]": [
+                "'[-1'",
+                "']'",
+                {
+                 "div[class=content-container svelte-17nnmqu]": [
+                  "'[-1'",
+                  "'FAQs'",
+                  "']'"
+                 ]
+                },
+                "'[-1'",
+                "']'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=contact svelte-1vox1h9]": [
+          {
+           "h3[class=f-label-2 svelte-1vox1h9]": [
+            "'Get in touch'"
+           ]
+          },
+          {
+           "ul[class=svelte-1vox1h9]": [
+            {
+             "li[class=svelte-1vox1h9]": [
+              {
+               "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/contact-us]": [
+                "'[-1'",
+                "']'",
+                {
+                 "div[class=content-container svelte-17nnmqu]": [
+                  "'[-1'",
+                  "'Contact us'",
+                  "']'"
+                 ]
+                },
+                "'[-1'",
+                "']'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=charity-registered svelte-1vox1h9]": [
+          "img"
+         ]
+        }
+       ]
+      },
+      "hr[class=svelte-1vox1h9]",
+      {
+       "section[class=bottom svelte-1vox1h9]": [
+        {
+         "div[class=logo svelte-1vox1h9]": [
+          "a[class=svelte-1vox1h9 href=https://humanitix.com]"
+         ]
+        },
+        {
+         "div[class=copyright svelte-1vox1h9]": [
+          "'\u00a9 Humanitix Limited 2026'"
+         ]
+        },
+        {
+         "div[class=bottom-links svelte-1vox1h9]": [
+          {
+           "button[class=svelte-1vox1h9]": [
+            "'Your privacy choices'"
+           ]
+          },
+          {
+           "a[class=svelte-1vox1h9 href=https://static.humanitix.com/docs/privacy-and-cookies-notice-june-2025]": [
+            "'Privacy policy'",
+            {
+             "span[class=u-visually-hidden]": [
+              "'(Opens in new tab)'"
+             ]
+            }
+           ]
+          },
+          {
+           "a[class=svelte-1vox1h9 href=https://static.humanitix.com/docs/attendee-terms-of-use-june-2025.html]": [
+            "'Terms of use'",
+            {
+             "span[class=u-visually-hidden]": [
+              "'(Opens in new tab)'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=search svelte-1vox1h9]": [
+      {
+       "h3[class=f-label-2 svelte-1vox1h9]": [
+        "'Find events'"
+       ]
+      },
+      {
+       "ul[class=svelte-1vox1h9]": [
+        {
+         "li[class=svelte-1vox1h9]": [
+          {
+           "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/search/us--brooklyn--11206/]": [
+            "'[-1'",
+            "']'",
+            {
+             "div[class=content-container svelte-17nnmqu]": [
+              "'[-1'",
+              "'Search events'",
+              "']'"
+             ]
+            },
+            "'[-1'",
+            "']'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=svelte-1vox1h9]": [
+          {
+           "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/events/us--brooklyn--11206/thisweekend]": [
+            "'[-1'",
+            "']'",
+            {
+             "div[class=content-container svelte-17nnmqu]": [
+              "'[-1'",
+              "'Events on this weekend'",
+              "']'"
+             ]
+            },
+            "'[-1'",
+            "']'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=svelte-1vox1h9]": [
+          {
+           "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/events/us--brooklyn--11206/nextweek]": [
+            "'[-1'",
+            "']'",
+            {
+             "div[class=content-container svelte-17nnmqu]": [
+              "'[-1'",
+              "'Events on next week'",
+              "']'"
+             ]
+            },
+            "'[-1'",
+            "']'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-16T19:00:00-0500",
+    "2026-12-17T19:00:00-0500",
+    "2026-12-18T19:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://events.humanitix.com/humorville/tickets?dateId=6aa5877e2719a46f8fc44554",
+   "final_url": "https://events.humanitix.com/humorville/tickets?dateId=6aa5877e2719a46f8fc44554",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 214892,
+   "blocked": null,
+   "title": "Tickets for HumorVille",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3749,
+   "dec_dates_in_text": 8,
+   "seconds": 1.61,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://console.humanitix.com/",
+    "https://events.humanitix.com/humorville",
+    "https://events.humanitix.com/humorville/contact",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa5877e2719a46f8fc44554#footer",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa5877e2719a46f8fc44554#main",
+    "https://go.humanitix.com/request-a-demo",
+    "https://humanitix.com/us/about-us",
+    "https://humanitix.com/us/blog",
+    "https://humanitix.com/us/careers",
+    "https://humanitix.com/us/faqs",
+    "https://humanitix.com/us/features",
+    "https://humanitix.com/us/impact",
+    "https://humanitix.com/us/landing/create-your-event-listing-for-free",
+    "https://humanitix.com/us/landing/free-online-event-registration",
+    "https://humanitix.com/us/landing/free-online-events"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Wed, Dec 16, 7pm - 9pm EST , opens in ne')"
+  },
+  {
+   "url": "https://events.humanitix.com/humorville/tickets?dateId=6aa587872719a46f8fc445bf",
+   "final_url": "https://events.humanitix.com/humorville/tickets?dateId=6aa587872719a46f8fc445bf",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 214892,
+   "blocked": null,
+   "title": "Tickets for HumorVille",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3749,
+   "dec_dates_in_text": 8,
+   "seconds": 1.2,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://console.humanitix.com/",
+    "https://events.humanitix.com/humorville",
+    "https://events.humanitix.com/humorville/contact",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa587872719a46f8fc445bf#footer",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa587872719a46f8fc445bf#main",
+    "https://go.humanitix.com/request-a-demo",
+    "https://humanitix.com/us/about-us",
+    "https://humanitix.com/us/blog",
+    "https://humanitix.com/us/careers",
+    "https://humanitix.com/us/faqs",
+    "https://humanitix.com/us/features",
+    "https://humanitix.com/us/impact",
+    "https://humanitix.com/us/landing/create-your-event-listing-for-free",
+    "https://humanitix.com/us/landing/free-online-event-registration",
+    "https://humanitix.com/us/landing/free-online-events"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Thu, Dec 17, 7pm - 9pm EST , opens in ne')"
+  },
+  {
+   "url": "https://events.humanitix.com/humorville/tickets?dateId=6aa587902719a46f8fc4460c",
+   "final_url": "https://events.humanitix.com/humorville/tickets?dateId=6aa587902719a46f8fc4460c",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 214892,
+   "blocked": null,
+   "title": "Tickets for HumorVille",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3749,
+   "dec_dates_in_text": 8,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://console.humanitix.com/",
+    "https://events.humanitix.com/humorville",
+    "https://events.humanitix.com/humorville/contact",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa587902719a46f8fc4460c#footer",
+    "https://events.humanitix.com/humorville/tickets?dateId=6aa587902719a46f8fc4460c#main",
+    "https://go.humanitix.com/request-a-demo",
+    "https://humanitix.com/us/about-us",
+    "https://humanitix.com/us/blog",
+    "https://humanitix.com/us/careers",
+    "https://humanitix.com/us/faqs",
+    "https://humanitix.com/us/features",
+    "https://humanitix.com/us/impact",
+    "https://humanitix.com/us/landing/create-your-event-listing-for-free",
+    "https://humanitix.com/us/landing/free-online-event-registration",
+    "https://humanitix.com/us/landing/free-online-events"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Fri, Dec 18, 7pm - 9pm EST , opens in ne')"
+  }
+ ]
+}

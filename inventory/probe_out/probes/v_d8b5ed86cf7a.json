@@ -1,0 +1,2537 @@
+{
+ "venue_id": "v_d8b5ed86cf7a",
+ "venue_name": "Le Bain",
+ "probed_at": "2026-12-14T15:18:00+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "squarespace",
+  "dice_widget",
+  "nextjs",
+  "eventbrite",
+  "dice"
+ ],
+ "blocked": false,
+ "own_dec_events": 7,
+ "pages": [
+  {
+   "url": "https://lebainnewyork.com",
+   "final_url": "https://lebainnewyork.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 160865,
+   "blocked": null,
+   "title": "Le Bain",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "widgets.resy.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 69,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3068,
+   "dec_dates_in_text": 13,
+   "seconds": 0.86,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://dice.fm/venue/le-bain-39d8",
+   "final_url": "https://dice.fm/venue/le-bain-39d8",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 275841,
+   "blocked": null,
+   "title": "Le Bain tickets and events - New York, United States of America",
+   "jsonld_types": {
+    "Place": 1,
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/venue/[idOrSlug]",
+    "pageProps_keys": [
+     "profile",
+     "statusCode",
+     "_nextI18Next"
+    ],
+    "buildId": "ARQiZXqsSKLP5QTh6Pp7O",
+    "eventish_dicts": 0,
+    "shape": {
+     "profile": {
+      "venue": {
+       "attributes": null,
+       "id": "2519",
+       "links": {
+        "facebook": null,
+        "instagram": "https://www.instagram.com/lebainnyc/?hl=en",
+        "soundcloud": null,
+        "tiktok": null,
+        "twitter": null,
+        "website": "https://www.lebainnewyork.com/",
+        "youtube": null
+       },
+       "name": "Le Bain",
+       "address": "848 Washington St, New York, NY 10014, USA",
+       "description": null,
+       "location": {
+        "lat": 40.7409232,
+        "lng": -74.00811099999999
+       },
+       "image": null,
+       "capacity": null,
+       "city": {
+        "code": "NY",
+        "id": "5bbf4db0f06331478e9b2c59",
+        "name": "New York",
+        "location": {
+         "lat": 40.7127281,
+         "lng": -74.0060152,
+         "place": "America/New_York"
+        },
+        "country_code": "US",
+        "perm_name": "new_york",
+        "state_code": "NY",
+        "country_id": "US",
+        "country_name": "United States of America",
+        "country_perm_name": "united-states-of-america",
+        "viewport": {
+         "northeast": {
+          "lat": "float",
+          "lng": "float"
+         },
+         "southwest": {
+          "lat": "float",
+          "lng": "float"
+         }
+        }
+       },
+       "contacts": {
+        "phone": null,
+        "email": null
+       },
+       "followers_count": 452,
+       "branch_url": null,
+       "slug": "le-bain-39d8",
+       "cover_image": {
+        "url": "https://dice-media.imgix.net/attachments/2026-03-16/e7e3334b"
+       },
+       "impression_id": null,
+       "following_info": null,
+       "first_event_image": null,
+       "image_gallery": [
+        0
+       ]
+      },
+      "sections": [
+       0
+      ],
+      "profile_has_events": false
+     },
+     "statusCode": 200,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 825,
+   "dec_dates_in_text": 0,
+   "seconds": 0.42,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/download_the_app?lng=en-US",
+    "https://dice.fm/help/event_refund?lng=en-US",
+    "https://dice.fm/help?lng=en-US",
+    "https://dice.fm/jobs?lng=en-US",
+    "https://dice.fm/login?lng=en-US",
+    "https://dice.fm/partners/contact?lng=en-US",
+    "https://dice.fm/partners?lng=en-US",
+    "https://dice.fm/press?lng=en-US",
+    "https://dice.fm/privacy_policy.html"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548",
+   "final_url": "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 206226,
+   "blocked": null,
+   "title": "Le Bain New Years Eve 2027 Tickets, Thursday, December 31 \u00a0\u2022\u00a0 Starts at 9 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "SocialEvent": 1,
+    "BreadcrumbList": 1,
+    "VideoObject": 1
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Le Bain New Years Eve 2027",
+     "startDate": "2026-12-31T21:00:00-05:00",
+     "doorTime": null,
+     "venue": "Le Bain",
+     "has_address": true,
+     "performers": 3,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "d296bcece16fc20ffa28f7c13d080293767683dd",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2005170033548",
+       "name": "Le Bain New Years Eve 2027",
+       "summary": "Ring in the New Year at Le Bain with AQUTIE, Zillion, and Ul",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-31T21:00:00",
+        "utc": "2027-01-01T02:00:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2027-01-01T04:00:00",
+        "utc": "2027-01-01T09:00:00Z"
+       },
+       "organizationId": "289805383936",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tick",
+       "status": "live",
+       "organizer": {
+        "id": "18596726178",
+        "image": null,
+        "name": "The Standard",
+        "description": null,
+        "url": "https://www.eventbrite.com/o/the-standard-18596726178",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": false,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 42,
+        "hostingSince": 7,
+        "totalAttendees": 32351
+       },
+       "hideStartDate": false,
+       "hideEndDate": true,
+       "formatId": "11",
+       "created": "2026-11-20T23:16:22Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        1,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": {
+        "url": "https://d1xykzbd1twk8p.cloudfront.net/323e45dd-56d2-440a-a94",
+        "thumbnail": "https://d1xykzbd1twk8p.cloudfront.net/323e45dd-56d2-440a-a94"
+       }
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        0
+       ],
+       "supporters": [
+        3,
+        {
+         "name": "AQUTIE"
+        }
+       ]
+      },
+      "taxonomies": {
+       "category": "Holiday",
+       "subcategory": "New Years Eve",
+       "format": "Party"
+      },
+      "artistInfo": {
+       "artistType": "lineup",
+       "artists": [
+        3,
+        {
+         "id": "11295237",
+         "name": "AQUTIE",
+         "tagline": "",
+         "imageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "fullSizeImageUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "role": "supporter",
+         "socialMedia": [
+          2,
+          "dict"
+         ],
+         "bio": ""
+        }
+       ]
+      },
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        3,
+        {
+         "type": "text",
+         "text": "<p>General admission tickets on sale now.</p><p>Table packag",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": {
+         "id": "323e45dd-56d2-440a-a945-c58a9bfb5790"
+        },
+        "parking": null,
+        "agenda": null,
+        "lineup": {
+         "type": "LINEUP",
+         "artists": [
+          3,
+          "dict"
+         ]
+        }
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "on_sale",
+       "startSalesDate": {
+        "timezone": "America/New_York",
+        "local": "2026-11-24T19:00:00",
+        "utc": "2026-11-25T00:00:00Z"
+       },
+       "messageCode": null,
+       "messageType": null,
+       "message": null
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": "21+",
+        "parking": null,
+        "doorTime": null,
+        "locationType": "in_person",
+        "durationInMinutes": 420,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "no_refunds",
+        "isRefundAllowed": false,
+        "validDays": 0,
+        "refundRequestOrganizer": false
+       }
+      },
+      "seo": {
+       "isIndexable": true,
+       "offersSchema": [
+        1,
+        {
+         "schemaType": "AggregateOffer",
+         "priceCurrency": "USD",
+         "lowPrice": "75.0",
+         "highPrice": "3130.3",
+         "url": "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tick",
+         "availability": "InStock",
+         "availabilityStarts": "2026-11-25T00:00:00Z",
+         "availabilityEnds": "2027-01-01T02:00:00Z",
+         "validFrom": "2026-11-25T00:00:00Z"
+        }
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tick",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "le-bain-new-years-eve-2027-tickets-2005170033548"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/le-bain-new-years-eve-2027-tickets-2005170033548"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 106,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548",
+     "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548#location",
+     "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3585,
+   "dec_dates_in_text": 2,
+   "seconds": 0.19,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/ny--new-york/holiday--party",
+    "https://www.eventbrite.com/d/ny--new-york/party",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/d/united-states--new-york/events",
+    "https://www.eventbrite.com/d/united-states/events",
+    "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548",
+    "https://www.eventbrite.com/e/le-bain-new-years-eve-2027-tickets-2005170033548#location"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [
+    "2026-12-31T21:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://dice.fm/browse?lng=en-US",
+   "final_url": "https://dice.fm/browse?lng=en-US",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 434213,
+   "blocked": null,
+   "title": "Popular Events in Auburn | DICE",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/browse/[...slug]",
+    "pageProps_keys": [
+     "currency",
+     "city",
+     "events",
+     "primaryFilters",
+     "secondaryFilters",
+     "primaryFilterSlug",
+     "secondaryFilterSlug",
+     "nextCursor",
+     "_nextI18Next",
+     "initialState"
+    ],
+    "buildId": "ARQiZXqsSKLP5QTh6Pp7O",
+    "eventish_dicts": 30,
+    "shape": {
+     "currency": "USD",
+     "city": {
+      "code": "auburn",
+      "id": "6b19b4b3f6bfbb000100b301",
+      "name": "Auburn",
+      "location": {
+       "lat": 47.3075369,
+       "lng": -122.2301808,
+       "place": "America/New_York"
+      },
+      "country_code": "US",
+      "perm_name": "auburn",
+      "state_code": null,
+      "country_id": "US",
+      "country_name": "United States of America",
+      "country_perm_name": "united-states-of-america",
+      "viewport": {
+       "northeast": {
+        "lat": null,
+        "lng": null
+       },
+       "southwest": {
+        "lat": null,
+        "lng": null
+       }
+      }
+     },
+     "events": [
+      30,
+      {
+       "id": "6b122746d47b990001e9e096",
+       "name": "OF THE TREES at Exit 206",
+       "status": "on-sale",
+       "images": {
+        "square": "https://dice-media.imgix.net/attachments/2026-12-04/9067f7a4"
+       },
+       "dates": {
+        "timezone": "America/Los_Angeles",
+        "announcement_date": "2026-12-04T12:00:00-08:00",
+        "sale_end_date": "2027-01-03T01:00:00-08:00",
+        "sale_start_date": "2026-12-04T12:00:00-08:00",
+        "event_start_date": "2027-01-02T21:00:00-08:00",
+        "event_end_date": "2027-01-03T02:00:00-08:00",
+        "pre_sale_start_date": null,
+        "is_multi_days_event": false
+       },
+       "venues": [
+        1,
+        {
+         "id": "19093",
+         "name": "The Shop",
+         "address": "2233 6th Avenue South, Seattle, Washington 98134, United Sta",
+         "city": {
+          "id": "str",
+          "name": "str",
+          "location": "dict",
+          "country_code": "str",
+          "country_id": "str",
+          "country_name": "str"
+         },
+         "space_name": null
+        }
+       ],
+       "price": {
+        "currency": "USD",
+        "amount": null,
+        "amount_from": 8382
+       },
+       "impression_id": "b35c0376d0b252fd:0",
+       "reasoning": null,
+       "acquisition_type": "purchase",
+       "event_tag": null
+      }
+     ],
+     "primaryFilters": [
+      4,
+      {
+       "id": "music:gig",
+       "name": "Gigs",
+       "activateLink": "/browse/auburn-6b19b4b3f6bfbb000100b301/music/gig",
+       "clearLink": "/browse/auburn-6b19b4b3f6bfbb000100b301",
+       "active": false
+      }
+     ],
+     "secondaryFilters": null,
+     "primaryFilterSlug": null,
+     "secondaryFilterSlug": null,
+     "nextCursor": null,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     },
+     "initialState": "{\"auth\":{\"isValidating\":true,\"isRestored\":false,\"isNewUser\":"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 72,
+    "eventish": 30,
+    "eventish_sample": [
+     "https://dice.fm/event/6a57da973d4f6700018f0017?lng=en-US",
+     "https://dice.fm/event/6a5a89a106dbed0001bb5f36?lng=en-US",
+     "https://dice.fm/event/6ab5491c02f8750001102afa?lng=en-US",
+     "https://dice.fm/event/6ac4468f7577c30001484ba9?lng=en-US",
+     "https://dice.fm/event/6acfd544e5ae0c00017b1a39?lng=en-US",
+     "https://dice.fm/event/6ad1a08d07a54f0001d525aa?lng=en-US",
+     "https://dice.fm/event/6ad2809a849ebe00015684a1?lng=en-US",
+     "https://dice.fm/event/6ad92274aa2460000112fba3?lng=en-US",
+     "https://dice.fm/event/6ae97bce8184de0001e69994?lng=en-US",
+     "https://dice.fm/event/6aea443c8723ec0001ef886b?lng=en-US",
+     "https://dice.fm/event/6af22be3dc27ff00017b1d1d?lng=en-US",
+     "https://dice.fm/event/6af3ab409b05790001a8c714?lng=en-US"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2885,
+   "dec_dates_in_text": 7,
+   "seconds": 1.81,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/culture/workshop?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/dj?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/gig?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/party?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=ca",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=de",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=en-US",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=es",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=fr",
+    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=it"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 7,
+   "why": "linked from venue site ('Browse events')"
+  },
+  {
+   "url": "https://dice.fm/partners?lng=en-US",
+   "final_url": "https://dice.fm/partners?lng=en-US",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 320062,
+   "blocked": null,
+   "title": "Sell tickets on DICE \u2013 ticketing platform for promoters",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/b2b/[type]",
+    "pageProps_keys": [
+     "documents",
+     "type",
+     "_nextI18Next"
+    ],
+    "buildId": "ARQiZXqsSKLP5QTh6Pp7O",
+    "eventish_dicts": 0,
+    "shape": {
+     "documents": [
+      2,
+      {
+       "id": "atY3whEAAC0ATkIw",
+       "uid": "partners__new__v0",
+       "url": null,
+       "type": "b2b_post",
+       "href": "https://dicewebsite.cdn.prismic.io/api/v2/documents/search?r",
+       "tags": [
+        0
+       ],
+       "first_publication_date": "2026-11-04T16:54:38+0000",
+       "last_publication_date": "2026-11-05T16:29:25+0000",
+       "slugs": [
+        1,
+        "sell-tickets-on-dice--ticketing-platform-for-promoters"
+       ],
+       "linked_documents": [
+        0
+       ],
+       "lang": "en-gb",
+       "alternate_languages": [
+        0
+       ],
+       "data": {
+        "metadata": [
+         1,
+         {
+          "image": "dict",
+          "title": "list",
+          "description": "list",
+          "url": "dict"
+         }
+        ],
+        "header_type": "Partner",
+        "header": [
+         1,
+         {
+          "image": "dict",
+          "text_alignment": "str",
+          "title": "list",
+          "subtitle": "list",
+          "description": "list",
+          "primary_cta_label": "str",
+          "primary_cta_link": "dict",
+          "primary_cta_anchor": "NoneType",
+          "link_to_cta_form": "bool",
+          "secondary_cta_label": "str",
+          "secondary_cta_link": "dict",
+          "secondary_cta_anchor": "NoneType",
+          "secondary_link_to_cta_form": "bool"
+         }
+        ],
+        "body": [
+         15,
+         {
+          "primary": "dict",
+          "items": "list",
+          "id": "str",
+          "slice_type": "str",
+          "slice_label": "NoneType"
+         }
+        ]
+       }
+      }
+     ],
+     "type": "atY3whEAAC0ATkIw",
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4358,
+   "dec_dates_in_text": 0,
+   "seconds": 1.79,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/help/event_refund?lng=en-US",
+    "https://dice.fm/help?lng=en-US",
+    "https://dice.fm/jobs?lng=en-US",
+    "https://dice.fm/partners",
+    "https://dice.fm/partners/contact?lng=en-US",
+    "https://dice.fm/partners/ticketing?lng=en-US",
+    "https://dice.fm/partners?lng=ca",
+    "https://dice.fm/partners?lng=de",
+    "https://dice.fm/partners?lng=en-US",
+    "https://dice.fm/partners?lng=es",
+    "https://dice.fm/partners?lng=fr"
+   ],
+   "api_hints": [
+    "https://dicewebsite.cdn.prismic.io/api/v2/documents/search?ref=ax_qUhEAAC4A16kw\\u0026q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atY3whEAAC0ATkIw%22%29+%5D%5D"
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Create events')"
+  },
+  {
+   "url": "https://dice.fm/help/event_refund?lng=en-US",
+   "final_url": "https://dice.fm/help/event_refund?lng=en-US",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 278435,
+   "blocked": null,
+   "title": "DICE | Tickets for your kind of shows",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/help/event_refund",
+    "pageProps_keys": [
+     "inApp",
+     "hideHeader",
+     "_nextI18Next"
+    ],
+    "buildId": "ARQiZXqsSKLP5QTh6Pp7O",
+    "eventish_dicts": 0,
+    "shape": {
+     "inApp": false,
+     "hideHeader": false,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 589,
+   "dec_dates_in_text": 0,
+   "seconds": 1.39,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/download_the_app?lng=en-US",
+    "https://dice.fm/help/event_refund",
+    "https://dice.fm/help/event_refund?lng=ca",
+    "https://dice.fm/help/event_refund?lng=de",
+    "https://dice.fm/help/event_refund?lng=en-US",
+    "https://dice.fm/help/event_refund?lng=es",
+    "https://dice.fm/help/event_refund?lng=fr",
+    "https://dice.fm/help/event_refund?lng=it",
+    "https://dice.fm/help/event_refund?lng=pt"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Request a refund')"
+  },
+  {
+   "url": "https://www.eventbrite.com/",
+   "final_url": "https://www.eventbrite.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 238917,
+   "blocked": null,
+   "title": "Eventbrite - Discover the Best Local Events & Things to Do",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/home",
+    "pageProps_keys": [
+     "stage",
+     "env",
+     "globalHeaderProps",
+     "footerProps",
+     "i18nProps",
+     "isHomepageRoute",
+     "splitValues",
+     "initialState",
+     "homepageArm",
+     "homepageArmSource",
+     "homepageLoggedInVariant",
+     "homepageIsLoggedIn",
+     "location"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 0,
+    "shape": {
+     "stage": "Prod",
+     "env": {
+      "serverUrl": "https://www.eventbrite.com/",
+      "tld": ".com",
+      "ebDomain": "eventbrite.com",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      }
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/"
+      },
+      "isHomePage": true
+     },
+     "footerProps": {
+      "serverUrl": "https://www.eventbrite.com/",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      },
+      "isUserAuthenticated": false,
+      "globalFooterProps": {
+       "thirdFooterColumnName": "Find Events",
+       "thirdFooterColumn": [
+        10,
+        {
+         "pk": 642,
+         "link": "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+         "title": "New Orleans Food & Drink Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "popularSearches": [
+        10,
+        {
+         "pk": 564,
+         "link": "https://www.eventbrite.com/organizer/overview/",
+         "title": "Create Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "eventsToPlan": [
+        10,
+        {
+         "pk": 575,
+         "link": "https://www.eventbrite.com/organizer/features/sell-tickets/",
+         "title": "Sell Tickets Online",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "showMinimalLinks": false,
+       "impressumHelpLink": "https://www.eventbrite.com/support/articleredirect?anum=1098"
+      }
+     },
+     "i18nProps": {
+      "locale": "en-US",
+      "messages": {
+       "About": "About",
+       "Accessibility": "Accessibility",
+       "Accessories": "Accessories",
+       "Account settings": "Account settings",
+       "Acoustic": "Acoustic",
+       "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+       "Admin": "Admin",
+       "Adult": "Adult",
+       "After School Care": "After School Care",
+       "Agnosticism": "Agnosticism",
+       "Air": "Air",
+       "All": "All",
+       "Almost full": "Almost full",
+       "Alternative": "Alternative",
+       "Alumni": "Alumni",
+       "Americana": "Americana",
+       "An image of {displayName} super imposed with the text \"{displayName}\"": "An image of {displayName} super imposed with the text \"{disp",
+       "Animal Welfare": "Animal Welfare",
+       "Anime": "Anime",
+       "Anime/Comics": "Anime/Comics",
+       "Answer a few quick questions to generate an event that's ready to publish almost instantly": "Answer a few quick questions to generate an event that's rea",
+       "Any category": "Any category",
+       "Any currency": "Any currency",
+       "Any date": "Any date",
+       "Any event type": "Any event type"
+      }
+     },
+     "isHomepageRoute": true,
+     "splitValues": {
+      "showGuides": false,
+      "showHelpCenterMenu": true,
+      "showZendeskMenu": false,
+      "littleVeniceSpotlightEnabled": false,
+      "geoSeoLinksEnabled": true,
+      "homepageCreatorExperimentEnabled": false
+     },
+     "initialState": {
+      "app": {
+       "domain": "eventbrite.com",
+       "tld": ".com",
+       "locale": "en_US",
+       "experiments": {},
+       "featureFlags": {},
+       "isMobile": false,
+       "loadingState": {
+        "isFeLoading": true,
+        "isSearchLoading": false,
+        "isCityBrowseLoading": false,
+        "isProfilesLoading": false,
+        "isOrganizerArticlesLoading": false
+       },
+       "isBotRequest": false,
+       "uses_language_subdirectory": false,
+       "country_popular_cities": {},
+       "top_destinations_for_tld": {}
+      },
+      "env": {
+       "serverUrl": "https://www.eventbrite.com/",
+       "tld": ".com",
+       "ebDomain": "eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true,
+        "contact_us_path": "",
+        "contact_us_url": "",
+        "sales_contact_landing_page": "",
+        "sales_contact_link_text": "",
+        "twitter_page": "",
+        "facebook_page": "",
+        "linked_in_page": "",
+        "instagram_page": "",
+        "blog_url": ""
+       }
+      },
+      "location": {
+       "slug": null,
+       "placeId": null,
+       "latitude": null,
+       "longitude": null,
+       "currentPlace": null,
+       "currentPlaceParent": null,
+       "placeType": null,
+       "topSuggestions": [
+        0
+       ],
+       "isOnline": null
+      }
+     },
+     "homepageArm": "control",
+     "homepageArmSource": "disabled",
+     "homepageLoggedInVariant": false,
+     "homepageIsLoggedIn": false,
+     "location": {
+      "slug": null,
+      "placeId": null,
+      "latitude": null,
+      "longitude": null,
+      "currentPlace": null,
+      "currentPlaceParent": null,
+      "placeType": null,
+      "isOnline": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 226,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3775,
+   "dec_dates_in_text": 0,
+   "seconds": 0.14,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/about/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/b/ca--san-francisco/holiday/",
+    "https://www.eventbrite.com/b/co--denver/hobbies/",
+    "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
+    "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+    "https://www.eventbrite.com/b/local/arts",
+    "https://www.eventbrite.com/b/local/business",
+    "https://www.eventbrite.com/b/local/food-and-drink",
+    "https://www.eventbrite.com/b/local/hobbies",
+    "https://www.eventbrite.com/b/local/holiday",
+    "https://www.eventbrite.com/b/local/home-and-lifestyle/dating",
+    "https://www.eventbrite.com/b/local/music",
+    "https://www.eventbrite.com/b/local/nightlife"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Eventbrite')"
+  }
+ ]
+}

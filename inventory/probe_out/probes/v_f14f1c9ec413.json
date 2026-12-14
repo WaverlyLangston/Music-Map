@@ -1,0 +1,3221 @@
+{
+ "venue_id": "v_f14f1c9ec413",
+ "venue_name": "The Tiny Cupboard",
+ "probed_at": "2026-12-14T15:18:00+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 3,
+ "pages": [
+  {
+   "url": "https://thetinycupboard.com/calendar",
+   "final_url": "https://thetinycupboard.com/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 569682,
+   "blocked": null,
+   "title": "Comedy shows for December 2026 - The Tiny Cupboard, Brooklyn, NY",
+   "jsonld_types": {
+    "ComedyEvent": 109
+   },
+   "jsonld_events": 109,
+   "jsonld_sample": [
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 5,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T21:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "New Talent Open Mic Show",
+     "startDate": "2026-12-01T23:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "maxcdn.bootstrapcdn.com",
+    "use.typekit.net",
+    "widgets.leadconnectorhq.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 456,
+    "eventish": 68,
+    "eventish_sample": [
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17220000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18190000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18221500",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-19190000"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://thetinycupboard.com/calendar?page=2",
+     "https://thetinycupboard.com/calendar?page=3",
+     "https://thetinycupboard.com/calendar?page=4",
+     "https://thetinycupboard.com/calendar?page=2"
+    ]
+   },
+   "text_len": 49106,
+   "dec_dates_in_text": 18,
+   "seconds": 1.48,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=nycc-calendar]": [
+      {
+       "div[class=row]": [
+        {
+         "div[class=calendar-header]": [
+          {
+           "h4[class=calendar-title]": [
+            "'December 2026'"
+           ]
+          },
+          {
+           "div[id=calendar-nav]": [
+            {
+             "ul[class=events-sub-nav]": [
+              {
+               "li[class=nav-previous]": [
+                {
+                 "a[href=/calendar/2026-11]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-next]": [
+                {
+                 "a[href=/calendar/2027-01]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row visible-sm visible-md visible-lg]": [
+        {
+         "div[class=day-header-container]": [
+          {
+           "ul[class=day-header]": [
+            {
+             "li": [
+              "'SUN'"
+             ]
+            },
+            {
+             "li": [
+              "'MON'"
+             ]
+            },
+            {
+             "li": [
+              "'TUE'"
+             ]
+            },
+            {
+             "li": [
+              "'WED'"
+             ]
+            },
+            {
+             "li": [
+              "'THU'"
+             ]
+            },
+            {
+             "li": [
+              "'FRI'"
+             ]
+            },
+            {
+             "li": [
+              "'SAT'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row]": [
+        {
+         "div[class=day-num-header-container]": [
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr[class=day-header-container visible-xs]": [
+                {
+                 "td[class=day-header]": [
+                  "'SUN'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'MON'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'TUE'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'WED'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'THU'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'FRI'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'SAT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "tr": [
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td[class=day first-day data-date=2026-12-01]": [
+                  "div[class=hidden-xs day-num past-date first-day event-marker id=eventday_1]",
+                  "div[class=visible-xs day-num past-date first-day event-marker id=eventday_visible_1]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-02]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_2]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_2]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-03]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_3]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_3]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-04]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_4]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_4]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-05]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_5]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_5]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-06]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_6]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_6]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-07]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_7]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_7]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-08]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_8]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_8]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-09]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_9]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_9]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-10]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_10]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_10]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-11]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_11]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_11]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-12]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_12]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_12]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-13]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_13]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_13]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-14]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_14]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_14]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-15]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_15]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_15]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-16]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_16]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_16]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-17]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_17]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_17]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-18]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_18]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_18]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-19]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_19]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_19]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-20]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_20]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_20]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-21]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_21]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_21]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-22]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_22]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_22]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-23]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_23]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_23]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-24]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_24]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_24]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-25]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_25]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_25]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-26]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_26]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_26]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-27]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_27]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_27]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-28]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_28]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_28]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-29]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_29]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_29]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-30]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_30]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_30]"
+                 ]
+                },
+                {
+                 "td[class=day last-day data-date=2026-12-31]": [
+                  "div[class=hidden-xs day-num last-day event-marker id=eventday_31]",
+                  "div[class=visible-xs day-num last-day event-marker id=eventday_visible_31]"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              "tr"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=legend-container]": [
+            "span[class=event-legend]",
+            {
+             "span": [
+              "'Event Scheduled'"
+             ]
+            },
+            "span[class=date-range]",
+            {
+             "span": [
+              "'Date Range'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=row upcoming-container-list]": [
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description]": [
+        {
+         "ul": [
+          {
+           "li[class=featured-event-title]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Best of Brooklyn Stand-Up Comedy'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-date]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'8:00PM Monday'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-address]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Tiny Cupboard'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-6 text-center upcoming-image-thumb]": [
+        {
+         "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "img[class=img-responsive lazy]"
+         ]
+        },
+        {
+         "div[class=featured-event-description]": [
+          {
+           "p": [
+            {
+             "span": [
+              {
+               "strong": [
+                "'Best of Brooklyn Stand Up \u2014 Pro & Rising'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'at NYC\u2019s most unique comedy club'"
+                 ]
+                }
+               ]
+              },
+              {
+               "strong": [
+                "span"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[href=https://tinycupboardgames.com]": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'Before/after the show, hang out at our b'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "strong"
+             ]
+            },
+            {
+             "span": [
+              {
+               "strong": [
+                "'**No 2-item minimums** **Stay for multip'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description --btn-container]": [
+        {
+         "a[class=btn btn-default href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "'Buy Tickets'"
+         ]
+        },
+        {
+         "div[class=external-cost]": [
+          "'$13.50                                  '",
+          {
+           "span[class=--door-ticket-price]": [
+            "br",
+            "'Note that tickets at the door are $20, s'"
+           ]
+          },
+          "br",
+          "br",
+          {
+           "div[class=row]": [
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Molly Brenner'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Jabari Elzie'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Luis Lopez'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Danish Maqbool'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-01T20:00:00-05:00",
+    "2026-12-01T21:30:00-05:00",
+    "2026-12-01T23:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://thetinycupboard.com",
+   "final_url": "https://thetinycupboard.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 61291,
+   "blocked": null,
+   "title": "The Tiny Cupboard - Brooklyn Comedy Club & Board Game Bar",
+   "jsonld_types": {
+    "ComedyClub": 1,
+    "ComedyEvent": 21
+   },
+   "jsonld_events": 21,
+   "jsonld_sample": [
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-14T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-14T21:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "New Talent Open Mic Show",
+     "startDate": "2026-12-14T23:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "maxcdn.bootstrapcdn.com",
+    "use.typekit.net",
+    "widgets.leadconnectorhq.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 578,
+   "dec_dates_in_text": 0,
+   "seconds": 1.85,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-14T20:00:00-05:00",
+    "2026-12-14T21:30:00-05:00",
+    "2026-12-14T23:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://thetinycupboard.com/calendar?page=2",
+   "final_url": "https://thetinycupboard.com/calendar?page=2",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 569669,
+   "blocked": null,
+   "title": "Comedy shows for December 2026 - The Tiny Cupboard, Brooklyn, NY",
+   "jsonld_types": {
+    "ComedyEvent": 109
+   },
+   "jsonld_events": 109,
+   "jsonld_sample": [
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 5,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T21:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "New Talent Open Mic Show",
+     "startDate": "2026-12-01T23:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "maxcdn.bootstrapcdn.com",
+    "use.typekit.net",
+    "widgets.leadconnectorhq.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 456,
+    "eventish": 68,
+    "eventish_sample": [
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17220000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18190000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18221500",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-19190000"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://thetinycupboard.com/calendar?page=2#collapse-1",
+     "https://thetinycupboard.com/calendar?page=2",
+     "https://thetinycupboard.com/calendar?page=3",
+     "https://thetinycupboard.com/calendar?page=4",
+     "https://thetinycupboard.com/calendar?page=3"
+    ]
+   },
+   "text_len": 49106,
+   "dec_dates_in_text": 18,
+   "seconds": 3.58,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=nycc-calendar]": [
+      {
+       "div[class=row]": [
+        {
+         "div[class=calendar-header]": [
+          {
+           "h4[class=calendar-title]": [
+            "'December 2026'"
+           ]
+          },
+          {
+           "div[id=calendar-nav]": [
+            {
+             "ul[class=events-sub-nav]": [
+              {
+               "li[class=nav-previous]": [
+                {
+                 "a[href=/calendar/2026-11]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-next]": [
+                {
+                 "a[href=/calendar/2027-01]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row visible-sm visible-md visible-lg]": [
+        {
+         "div[class=day-header-container]": [
+          {
+           "ul[class=day-header]": [
+            {
+             "li": [
+              "'SUN'"
+             ]
+            },
+            {
+             "li": [
+              "'MON'"
+             ]
+            },
+            {
+             "li": [
+              "'TUE'"
+             ]
+            },
+            {
+             "li": [
+              "'WED'"
+             ]
+            },
+            {
+             "li": [
+              "'THU'"
+             ]
+            },
+            {
+             "li": [
+              "'FRI'"
+             ]
+            },
+            {
+             "li": [
+              "'SAT'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row]": [
+        {
+         "div[class=day-num-header-container]": [
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr[class=day-header-container visible-xs]": [
+                {
+                 "td[class=day-header]": [
+                  "'SUN'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'MON'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'TUE'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'WED'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'THU'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'FRI'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'SAT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "tr": [
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td[class=day first-day data-date=2026-12-01]": [
+                  "div[class=hidden-xs day-num past-date first-day event-marker id=eventday_1]",
+                  "div[class=visible-xs day-num past-date first-day event-marker id=eventday_visible_1]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-02]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_2]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_2]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-03]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_3]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_3]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-04]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_4]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_4]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-05]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_5]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_5]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-06]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_6]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_6]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-07]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_7]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_7]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-08]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_8]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_8]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-09]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_9]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_9]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-10]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_10]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_10]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-11]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_11]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_11]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-12]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_12]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_12]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-13]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_13]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_13]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-14]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_14]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_14]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-15]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_15]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_15]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-16]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_16]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_16]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-17]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_17]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_17]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-18]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_18]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_18]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-19]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_19]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_19]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-20]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_20]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_20]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-21]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_21]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_21]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-22]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_22]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_22]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-23]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_23]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_23]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-24]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_24]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_24]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-25]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_25]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_25]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-26]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_26]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_26]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-27]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_27]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_27]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-28]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_28]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_28]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-29]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_29]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_29]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-30]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_30]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_30]"
+                 ]
+                },
+                {
+                 "td[class=day last-day data-date=2026-12-31]": [
+                  "div[class=hidden-xs day-num last-day event-marker id=eventday_31]",
+                  "div[class=visible-xs day-num last-day event-marker id=eventday_visible_31]"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              "tr"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=legend-container]": [
+            "span[class=event-legend]",
+            {
+             "span": [
+              "'Event Scheduled'"
+             ]
+            },
+            "span[class=date-range]",
+            {
+             "span": [
+              "'Date Range'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=row upcoming-container-list]": [
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description]": [
+        {
+         "ul": [
+          {
+           "li[class=featured-event-title]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Best of Brooklyn Stand-Up Comedy'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-date]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'8:00PM Monday'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-address]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Tiny Cupboard'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-6 text-center upcoming-image-thumb]": [
+        {
+         "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "img[class=img-responsive lazy]"
+         ]
+        },
+        {
+         "div[class=featured-event-description]": [
+          {
+           "p": [
+            {
+             "span": [
+              {
+               "strong": [
+                "'Best of Brooklyn Stand Up \u2014 Pro & Rising'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'at NYC\u2019s most unique comedy club'"
+                 ]
+                }
+               ]
+              },
+              {
+               "strong": [
+                "span"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[href=https://tinycupboardgames.com]": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'Before/after the show, hang out at our b'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "strong"
+             ]
+            },
+            {
+             "span": [
+              {
+               "strong": [
+                "'**No 2-item minimums** **Stay for multip'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description --btn-container]": [
+        {
+         "a[class=btn btn-default href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "'Buy Tickets'"
+         ]
+        },
+        {
+         "div[class=external-cost]": [
+          "'$13.50                                  '",
+          {
+           "span[class=--door-ticket-price]": [
+            "br",
+            "'Note that tickets at the door are $20, s'"
+           ]
+          },
+          "br",
+          "br",
+          {
+           "div[class=row]": [
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Molly Brenner'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Jabari Elzie'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Luis Lopez'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Danish Maqbool'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-01T20:00:00-05:00",
+    "2026-12-01T21:30:00-05:00",
+    "2026-12-01T23:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('2')"
+  },
+  {
+   "url": "https://thetinycupboard.com/calendar?page=3",
+   "final_url": "https://thetinycupboard.com/calendar?page=3",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 569676,
+   "blocked": null,
+   "title": "Comedy shows for December 2026 - The Tiny Cupboard, Brooklyn, NY",
+   "jsonld_types": {
+    "ComedyEvent": 109
+   },
+   "jsonld_events": 109,
+   "jsonld_sample": [
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 5,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T21:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "New Talent Open Mic Show",
+     "startDate": "2026-12-01T23:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "maxcdn.bootstrapcdn.com",
+    "use.typekit.net",
+    "widgets.leadconnectorhq.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 456,
+    "eventish": 68,
+    "eventish_sample": [
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17220000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18190000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18221500",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-19190000"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://thetinycupboard.com/calendar?page=3#collapse-1",
+     "https://thetinycupboard.com/calendar?page=2",
+     "https://thetinycupboard.com/calendar?page=2",
+     "https://thetinycupboard.com/calendar?page=3",
+     "https://thetinycupboard.com/calendar?page=4"
+    ]
+   },
+   "text_len": 49106,
+   "dec_dates_in_text": 18,
+   "seconds": 2.59,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=nycc-calendar]": [
+      {
+       "div[class=row]": [
+        {
+         "div[class=calendar-header]": [
+          {
+           "h4[class=calendar-title]": [
+            "'December 2026'"
+           ]
+          },
+          {
+           "div[id=calendar-nav]": [
+            {
+             "ul[class=events-sub-nav]": [
+              {
+               "li[class=nav-previous]": [
+                {
+                 "a[href=/calendar/2026-11]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-next]": [
+                {
+                 "a[href=/calendar/2027-01]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row visible-sm visible-md visible-lg]": [
+        {
+         "div[class=day-header-container]": [
+          {
+           "ul[class=day-header]": [
+            {
+             "li": [
+              "'SUN'"
+             ]
+            },
+            {
+             "li": [
+              "'MON'"
+             ]
+            },
+            {
+             "li": [
+              "'TUE'"
+             ]
+            },
+            {
+             "li": [
+              "'WED'"
+             ]
+            },
+            {
+             "li": [
+              "'THU'"
+             ]
+            },
+            {
+             "li": [
+              "'FRI'"
+             ]
+            },
+            {
+             "li": [
+              "'SAT'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row]": [
+        {
+         "div[class=day-num-header-container]": [
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr[class=day-header-container visible-xs]": [
+                {
+                 "td[class=day-header]": [
+                  "'SUN'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'MON'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'TUE'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'WED'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'THU'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'FRI'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'SAT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "tr": [
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td[class=day first-day data-date=2026-12-01]": [
+                  "div[class=hidden-xs day-num past-date first-day event-marker id=eventday_1]",
+                  "div[class=visible-xs day-num past-date first-day event-marker id=eventday_visible_1]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-02]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_2]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_2]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-03]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_3]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_3]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-04]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_4]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_4]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-05]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_5]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_5]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-06]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_6]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_6]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-07]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_7]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_7]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-08]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_8]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_8]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-09]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_9]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_9]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-10]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_10]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_10]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-11]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_11]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_11]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-12]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_12]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_12]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-13]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_13]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_13]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-14]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_14]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_14]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-15]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_15]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_15]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-16]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_16]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_16]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-17]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_17]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_17]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-18]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_18]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_18]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-19]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_19]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_19]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-20]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_20]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_20]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-21]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_21]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_21]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-22]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_22]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_22]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-23]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_23]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_23]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-24]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_24]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_24]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-25]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_25]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_25]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-26]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_26]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_26]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-27]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_27]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_27]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-28]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_28]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_28]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-29]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_29]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_29]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-30]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_30]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_30]"
+                 ]
+                },
+                {
+                 "td[class=day last-day data-date=2026-12-31]": [
+                  "div[class=hidden-xs day-num last-day event-marker id=eventday_31]",
+                  "div[class=visible-xs day-num last-day event-marker id=eventday_visible_31]"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              "tr"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=legend-container]": [
+            "span[class=event-legend]",
+            {
+             "span": [
+              "'Event Scheduled'"
+             ]
+            },
+            "span[class=date-range]",
+            {
+             "span": [
+              "'Date Range'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=row upcoming-container-list]": [
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description]": [
+        {
+         "ul": [
+          {
+           "li[class=featured-event-title]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Best of Brooklyn Stand-Up Comedy'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-date]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'8:00PM Monday'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-address]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Tiny Cupboard'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-6 text-center upcoming-image-thumb]": [
+        {
+         "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "img[class=img-responsive lazy]"
+         ]
+        },
+        {
+         "div[class=featured-event-description]": [
+          {
+           "p": [
+            {
+             "span": [
+              {
+               "strong": [
+                "'Best of Brooklyn Stand Up \u2014 Pro & Rising'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'at NYC\u2019s most unique comedy club'"
+                 ]
+                }
+               ]
+              },
+              {
+               "strong": [
+                "span"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[href=https://tinycupboardgames.com]": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'Before/after the show, hang out at our b'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "strong"
+             ]
+            },
+            {
+             "span": [
+              {
+               "strong": [
+                "'**No 2-item minimums** **Stay for multip'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description --btn-container]": [
+        {
+         "a[class=btn btn-default href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "'Buy Tickets'"
+         ]
+        },
+        {
+         "div[class=external-cost]": [
+          "'$13.50                                  '",
+          {
+           "span[class=--door-ticket-price]": [
+            "br",
+            "'Note that tickets at the door are $20, s'"
+           ]
+          },
+          "br",
+          "br",
+          {
+           "div[class=row]": [
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Molly Brenner'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Jabari Elzie'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Luis Lopez'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Danish Maqbool'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-01T20:00:00-05:00",
+    "2026-12-01T21:30:00-05:00",
+    "2026-12-01T23:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('3')"
+  },
+  {
+   "url": "https://thetinycupboard.com/calendar?page=4",
+   "final_url": "https://thetinycupboard.com/calendar?page=4",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 569682,
+   "blocked": null,
+   "title": "Comedy shows for December 2026 - The Tiny Cupboard, Brooklyn, NY",
+   "jsonld_types": {
+    "ComedyEvent": 109
+   },
+   "jsonld_events": 109,
+   "jsonld_sample": [
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 5,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Best of Brooklyn Stand-Up Comedy",
+     "startDate": "2026-12-01T21:30:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 4,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "New Talent Open Mic Show",
+     "startDate": "2026-12-01T23:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Tiny Cupboard",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "maxcdn.bootstrapcdn.com",
+    "use.typekit.net",
+    "widgets.leadconnectorhq.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 456,
+    "eventish": 68,
+    "eventish_sample": [
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-14213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-15213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16200000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-16213000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-17220000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18190000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18203000",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-18221500",
+     "https://thetinycupboard.com/events/best-of-brooklyn-stand-up-comedy-2026-12-19190000"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://thetinycupboard.com/calendar?page=4#collapse-1",
+     "https://thetinycupboard.com/calendar?page=3",
+     "https://thetinycupboard.com/calendar?page=2",
+     "https://thetinycupboard.com/calendar?page=3",
+     "https://thetinycupboard.com/calendar?page=4"
+    ]
+   },
+   "text_len": 49106,
+   "dec_dates_in_text": 18,
+   "seconds": 2.55,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=nycc-calendar]": [
+      {
+       "div[class=row]": [
+        {
+         "div[class=calendar-header]": [
+          {
+           "h4[class=calendar-title]": [
+            "'December 2026'"
+           ]
+          },
+          {
+           "div[id=calendar-nav]": [
+            {
+             "ul[class=events-sub-nav]": [
+              {
+               "li[class=nav-previous]": [
+                {
+                 "a[href=/calendar/2026-11]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-next]": [
+                {
+                 "a[href=/calendar/2027-01]": [
+                  "img[class=img-responsive]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row visible-sm visible-md visible-lg]": [
+        {
+         "div[class=day-header-container]": [
+          {
+           "ul[class=day-header]": [
+            {
+             "li": [
+              "'SUN'"
+             ]
+            },
+            {
+             "li": [
+              "'MON'"
+             ]
+            },
+            {
+             "li": [
+              "'TUE'"
+             ]
+            },
+            {
+             "li": [
+              "'WED'"
+             ]
+            },
+            {
+             "li": [
+              "'THU'"
+             ]
+            },
+            {
+             "li": [
+              "'FRI'"
+             ]
+            },
+            {
+             "li": [
+              "'SAT'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row]": [
+        {
+         "div[class=day-num-header-container]": [
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr[class=day-header-container visible-xs]": [
+                {
+                 "td[class=day-header]": [
+                  "'SUN'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'MON'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'TUE'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'WED'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'THU'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'FRI'"
+                 ]
+                },
+                {
+                 "td[class=day-header]": [
+                  "'SAT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "tr": [
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td[class=day first-day data-date=2026-12-01]": [
+                  "div[class=hidden-xs day-num past-date first-day event-marker id=eventday_1]",
+                  "div[class=visible-xs day-num past-date first-day event-marker id=eventday_visible_1]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-02]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_2]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_2]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-03]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_3]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_3]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-04]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_4]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_4]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-05]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_5]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_5]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-06]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_6]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_6]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-07]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_7]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_7]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-08]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_8]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_8]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-09]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_9]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_9]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-10]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_10]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_10]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-11]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_11]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_11]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-12]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_12]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_12]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-13]": [
+                  "div[class=hidden-xs day-num past-date event-marker id=eventday_13]",
+                  "div[class=visible-xs day-num past-date event-marker id=eventday_visible_13]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-14]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_14]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_14]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-15]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_15]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_15]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-16]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_16]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_16]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-17]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_17]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_17]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-18]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_18]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_18]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-19]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_19]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_19]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-20]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_20]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_20]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-21]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_21]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_21]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-22]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_22]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_22]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-23]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_23]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_23]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-24]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_24]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_24]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-25]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_25]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_25]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-26]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_26]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_26]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              {
+               "tr": [
+                {
+                 "td[class=day data-date=2026-12-27]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_27]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_27]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-28]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_28]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_28]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-29]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_29]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_29]"
+                 ]
+                },
+                {
+                 "td[class=day data-date=2026-12-30]": [
+                  "div[class=hidden-xs day-num event-marker id=eventday_30]",
+                  "div[class=visible-xs day-num event-marker id=eventday_visible_30]"
+                 ]
+                },
+                {
+                 "td[class=day last-day data-date=2026-12-31]": [
+                  "div[class=hidden-xs day-num last-day event-marker id=eventday_31]",
+                  "div[class=visible-xs day-num last-day event-marker id=eventday_visible_31]"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                },
+                {
+                 "td": [
+                  "br"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "table[class=day-num-table]": [
+            {
+             "tbody": [
+              "tr"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=legend-container]": [
+            "span[class=event-legend]",
+            {
+             "span": [
+              "'Event Scheduled'"
+             ]
+            },
+            "span[class=date-range]",
+            {
+             "span": [
+              "'Date Range'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=row upcoming-container-list]": [
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description]": [
+        {
+         "ul": [
+          {
+           "li[class=featured-event-title]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Best of Brooklyn Stand-Up Comedy'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-date]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'8:00PM Monday'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=featured-event-address]": [
+            {
+             "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+              "'Tiny Cupboard'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-6 text-center upcoming-image-thumb]": [
+        {
+         "a[href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "img[class=img-responsive lazy]"
+         ]
+        },
+        {
+         "div[class=featured-event-description]": [
+          {
+           "p": [
+            {
+             "span": [
+              {
+               "strong": [
+                "'Best of Brooklyn Stand Up \u2014 Pro & Rising'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'at NYC\u2019s most unique comedy club'"
+                 ]
+                }
+               ]
+              },
+              {
+               "strong": [
+                "span"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[href=https://tinycupboardgames.com]": [
+              {
+               "span": [
+                {
+                 "strong": [
+                  "'Before/after the show, hang out at our b'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "strong"
+             ]
+            },
+            {
+             "span": [
+              {
+               "strong": [
+                "'**No 2-item minimums** **Stay for multip'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=col-xs-12 col-sm-3 upcoming-list-description --btn-container]": [
+        {
+         "a[class=btn btn-default href=/events/best-of-brooklyn-stand-up-comedy-2026-12-14200000]": [
+          "'Buy Tickets'"
+         ]
+        },
+        {
+         "div[class=external-cost]": [
+          "'$13.50                                  '",
+          {
+           "span[class=--door-ticket-price]": [
+            "br",
+            "'Note that tickets at the door are $20, s'"
+           ]
+          },
+          "br",
+          "br",
+          {
+           "div[class=row]": [
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Molly Brenner'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Jabari Elzie'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Luis Lopez'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=col-xs-6 col-sm-6 col-md-6]": [
+              {
+               "div[class=comedian-headshots-container text-center]": [
+                "img[class=img-responsive comedian-img]",
+                "'Danish Maqbool'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-01T20:00:00-05:00",
+    "2026-12-01T21:30:00-05:00",
+    "2026-12-01T23:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('4')"
+  },
+  {
+   "url": "https://thetinycupboard.com/produce-a-show-with-us",
+   "final_url": "https://thetinycupboard.com/produce-a-show-with-us",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 20461,
+   "blocked": null,
+   "title": "apply to perform with us - The Tiny Cupboard, Brooklyn, NY",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "maxcdn.bootstrapcdn.com",
+    "use.typekit.net",
+    "widgets.leadconnectorhq.com",
+    "www.google.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 31,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://docs.google.com/forms/d/e/1FAIpQLScfHt7cOn-XI-WcrqD4mz7BheMyG9gAOF487kmsqtea6rt-EA/viewform"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 833,
+   "dec_dates_in_text": 0,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "p": [
+      "'If you\u2019re interested in performing on a '",
+      {
+       "a[href=https://docs.google.com/forms/d/e/1FAIpQLScfHt7cOn-XI-WcrqD4mz7BheMyG9]": [
+        "'you can fill out this form,'"
+       ]
+      },
+      "'which we use as a resource for booking s'",
+      {
+       "strong": [
+        "'no guarantees'"
+       ]
+      },
+      "'). We have plenty of open mics too, whic'",
+      {
+       "a[href=https://tinycupboardgames.com/open-mic]": [
+        "'here'"
+       ]
+      },
+      "'and/or show up/sign up in person. Our ac'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('apply to perform with us')"
+  }
+ ]
+}

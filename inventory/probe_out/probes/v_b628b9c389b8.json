@@ -1,0 +1,530 @@
+{
+ "venue_id": "v_b628b9c389b8",
+ "venue_name": "CODE Astoria",
+ "probed_at": "2026-12-14T15:18:00+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "wix_events",
+  "wix",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "https://www.codeastorianyc.com/upcoming-events",
+   "final_url": "https://www.codeastorianyc.com/upcoming-events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1249367,
+   "blocked": null,
+   "title": "CODE Astoria - Nightlife, Events, & VIP Reservations in Queens, NY",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 67,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2527,
+   "dec_dates_in_text": 5,
+   "seconds": 0.24,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://codeastorianyc.com",
+   "final_url": "https://codeastorianyc.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1117768,
+   "blocked": null,
+   "title": "Code Astoria | Event & Birthday Venue - Nightclub in Astoria, NY",
+   "jsonld_types": {
+    "LocalBusiness": 1,
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 35,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2715,
+   "dec_dates_in_text": 0,
+   "seconds": 0.28,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.codeastorianyc.com/corporate-events",
+   "final_url": "https://www.codeastorianyc.com/corporate-events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1442819,
+   "blocked": null,
+   "title": "Corporate Events & Venue Rental in Astoria, NY - Code Astoria",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2157,
+   "dec_dates_in_text": 0,
+   "seconds": 0.94,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('CORPORATE EVENTS')"
+  },
+  {
+   "url": "https://www.codeastorianyc.com/event-details/new-years-eve-code?utm_campaign=nye2027&utm_content=events",
+   "final_url": "https://www.codeastorianyc.com/event-details/new-years-eve-code?utm_campaign=nye2027&utm_content=events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1636943,
+   "blocked": null,
+   "title": "NYE 2027 at CODE Astoria ft. Spinking & Pereira | Queens",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "NYE 2027 at CODE Astoria ft. Spinking & Pereira",
+    "description": "Ring in 2027 in Queens: hip-hop, R&B, reggaeton & Latin till",
+    "startDate": "2026-12-31T21:00:00-05:00",
+    "endDate": "2027-01-01T08:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "url": "https://www.codeastorianyc.com/event-details/new-years-eve-c",
+     "name": "CODE Astoria",
+     "address": "20-30 Steinway St, Astoria, NY 11105, USA"
+    },
+    "offers": {
+     "@type": "AggregateOffer",
+     "highPrice": "41.00",
+     "lowPrice": "41.00",
+     "offerCount": "1",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-11-17T19:50:44.669Z",
+     "url": "https://www.codeastorianyc.com/event-details/new-years-eve-c",
+     "offers": [
+      1,
+      {
+       "@type": "str",
+       "name": "str",
+       "price": "str",
+       "priceCurrency": "str",
+       "availability": "str",
+       "validFrom": "str",
+       "url": "str"
+      }
+     ]
+    },
+    "image": {
+     "@type": "ImageObject",
+     "url": "https://static.wixstatic.com/media/ac8115_8c4060cae2ac4003b6",
+     "width": "2240",
+     "height": "1120"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "NYE 2027 at CODE Astoria ft. Spinking & Pereira",
+     "startDate": "2026-12-31T21:00:00-05:00",
+     "doorTime": null,
+     "venue": "CODE Astoria",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1801,
+   "dec_dates_in_text": 2,
+   "seconds": 3.19,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-31T21:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.codeastorianyc.com/event-details/new-years-eve-code",
+   "final_url": "https://www.codeastorianyc.com/event-details/new-years-eve-code",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1636925,
+   "blocked": null,
+   "title": "NYE 2027 at CODE Astoria ft. Spinking & Pereira | Queens",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "NYE 2027 at CODE Astoria ft. Spinking & Pereira",
+    "description": "Ring in 2027 in Queens: hip-hop, R&B, reggaeton & Latin till",
+    "startDate": "2026-12-31T21:00:00-05:00",
+    "endDate": "2027-01-01T08:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "url": "https://www.codeastorianyc.com/event-details/new-years-eve-c",
+     "name": "CODE Astoria",
+     "address": "20-30 Steinway St, Astoria, NY 11105, USA"
+    },
+    "offers": {
+     "@type": "AggregateOffer",
+     "highPrice": "41.00",
+     "lowPrice": "41.00",
+     "offerCount": "1",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-11-17T19:50:44.669Z",
+     "url": "https://www.codeastorianyc.com/event-details/new-years-eve-c",
+     "offers": [
+      1,
+      {
+       "@type": "str",
+       "name": "str",
+       "price": "str",
+       "priceCurrency": "str",
+       "availability": "str",
+       "validFrom": "str",
+       "url": "str"
+      }
+     ]
+    },
+    "image": {
+     "@type": "ImageObject",
+     "url": "https://static.wixstatic.com/media/ac8115_8c4060cae2ac4003b6",
+     "width": "2240",
+     "height": "1120"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "NYE 2027 at CODE Astoria ft. Spinking & Pereira",
+     "startDate": "2026-12-31T21:00:00-05:00",
+     "doorTime": null,
+     "venue": "CODE Astoria",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1801,
+   "dec_dates_in_text": 2,
+   "seconds": 0.13,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-31T21:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('NYE 2027 at CODE Astoria ft. Spinking & ')"
+  },
+  {
+   "url": "https://www.codeastorianyc.com/event-details/new-years-eve-code?utm_campaign=nye2027&utm_content=home",
+   "final_url": "https://www.codeastorianyc.com/event-details/new-years-eve-code?utm_campaign=nye2027&utm_content=home",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1636906,
+   "blocked": null,
+   "title": "NYE 2027 at CODE Astoria ft. Spinking & Pereira | Queens",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "NYE 2027 at CODE Astoria ft. Spinking & Pereira",
+    "description": "Ring in 2027 in Queens: hip-hop, R&B, reggaeton & Latin till",
+    "startDate": "2026-12-31T21:00:00-05:00",
+    "endDate": "2027-01-01T08:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "url": "https://www.codeastorianyc.com/event-details/new-years-eve-c",
+     "name": "CODE Astoria",
+     "address": "20-30 Steinway St, Astoria, NY 11105, USA"
+    },
+    "offers": {
+     "@type": "AggregateOffer",
+     "highPrice": "41.00",
+     "lowPrice": "41.00",
+     "offerCount": "1",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-11-17T19:50:44.669Z",
+     "url": "https://www.codeastorianyc.com/event-details/new-years-eve-c",
+     "offers": [
+      1,
+      {
+       "@type": "str",
+       "name": "str",
+       "price": "str",
+       "priceCurrency": "str",
+       "availability": "str",
+       "validFrom": "str",
+       "url": "str"
+      }
+     ]
+    },
+    "image": {
+     "@type": "ImageObject",
+     "url": "https://static.wixstatic.com/media/ac8115_8c4060cae2ac4003b6",
+     "width": "2240",
+     "height": "1120"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "NYE 2027 at CODE Astoria ft. Spinking & Pereira",
+     "startDate": "2026-12-31T21:00:00-05:00",
+     "doorTime": null,
+     "venue": "CODE Astoria",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1801,
+   "dec_dates_in_text": 2,
+   "seconds": 2.83,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-31T21:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  }
+ ]
+}
