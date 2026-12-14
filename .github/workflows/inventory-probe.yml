@@ -35,7 +35,7 @@ jobs:
           while read -r vid; do
             [ -z "$vid" ] && continue
             if [ $((i % 16)) -eq "$CHUNK" ] && [ ! -f "inventory/render_out/$vid.json" ]; then
-              timeout -k 10 240 python inventory/render_probe.py one "$vid" < /dev/null || \
+              timeout -k 10 420 python inventory/render_probe.py one "$vid" < /dev/null || \
                 { echo "$vid timeout or error"; mkdir -p inventory/render_out; \
                   echo "{\"venue_id\": \"$vid\", \"error\": \"timed out or crashed in the rendered probe\", \"pages\": []}" > "inventory/render_out/$vid.json"; }
             fi

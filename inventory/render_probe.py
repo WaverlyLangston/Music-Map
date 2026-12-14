@@ -150,6 +150,11 @@ def one(br, vid: str, R: pd.DataFrame) -> None:
                 seen.add(u)
                 t0 = time.time()
                 pg = probe_page(page, u, reqs)
+                if "ERR_CERT" in (pg.get("error") or "") or "ERR_SSL" in (pg.get("error") or ""):
+                    if u.startswith("https://"):                 # broken certificate: try the plain-http address
+                        alt = probe_page(page, "http://" + u[8:], reqs)
+                        alt["note"] = "https certificate invalid; loaded over http"
+                        pg = alt if alt.get("status") else pg
                 pg["seconds"] = round(time.time() - t0, 1)
                 dig["pages"].append(pg)
                 if len(dig["pages"]) == 1 and pg.get("status") and pg["status"] < 400:
