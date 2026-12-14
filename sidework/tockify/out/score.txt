@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/Music-Map/Music-Map/scrapercheck/score.py", line 559, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/scrapercheck/score.py", line 541, in main
+    reports = [score_collector(p, a.today) for p in paths]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/scrapercheck/score.py", line 457, in score_collector
+    night, room = str(n.get("date"))[:10], n.get("room")
+                      ^^^^^
+AttributeError: 'str' object has no attribute 'get'
