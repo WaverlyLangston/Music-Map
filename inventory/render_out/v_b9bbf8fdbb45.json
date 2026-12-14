@@ -1,0 +1,90 @@
+{
+ "venue_id": "v_b9bbf8fdbb45",
+ "probed_at": "2026-12-14T16:31:18+00:00",
+ "pages": [
+  {
+   "url": "https://oberon.nyc/events/",
+   "status": 200,
+   "final_url": "https://oberon.nyc/events/",
+   "title": "Events from April 3 \u2013 April 14 \u2013 Oberon NYC",
+   "generator": "WordPress 7.2",
+   "bot_wall": false,
+   "fp": [
+    "jsonld_event",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.plyr.io",
+    "cdnjs.cloudflare.com",
+    "p.typekit.net",
+    "use.typekit.net"
+   ],
+   "request_hints": [],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 6,
+   "eventish_sample": [
+    "https://oberon.nyc/event/naija-couture-dj-set/",
+    "https://oberon.nyc/events/list/",
+    "https://oberon.nyc/events/list/?eventDisplay=past",
+    "https://oberon.nyc/events/list/?ical=1",
+    "https://oberon.nyc/events/list/?outlook-ical=1",
+    "https://oberon.nyc/events/month/"
+   ],
+   "jsonld_events": 1,
+   "dec_dates_in_text": 1,
+   "calendar_candidates": [
+    "https://oberon.nyc/events/",
+    "https://oberon.nyc/events/list/",
+    "https://oberon.nyc/events/month/",
+    "https://oberon.nyc/events/list/?eventDisplay=past",
+    "https://oberon.nyc/event/naija-couture-dj-set/",
+    "https://oberon.nyc/events/list/?ical=1"
+   ],
+   "seconds": 3.7
+  },
+  {
+   "url": "https://oberon.nyc/events/?ical=1",
+   "error": "Error: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://oberon.nyc/events/?ical=1\", waiting until \"domcontentloaded\"\n",
+   "seconds": 0.1
+  },
+  {
+   "url": "https://oberon.nyc",
+   "status": 200,
+   "final_url": "https://oberon.nyc/",
+   "title": "Oberon NYC - Oberon NYC",
+   "generator": "WordPress 7.2",
+   "bot_wall": false,
+   "fp": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.plyr.io",
+    "cdnjs.cloudflare.com",
+    "p.typekit.net",
+    "use.typekit.net"
+   ],
+   "request_hints": [],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 0,
+   "eventish_sample": [],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://oberon.nyc/events/",
+    "https://oberon.nyc/wp-content/uploads/2025/10/OBERON-EVENTS-MENU-PRICING-2025-2026.pdf"
+   ],
+   "seconds": 3.5
+  },
+  {
+   "url": "webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "error": "Error: Page.goto: net::ERR_ABORTED at webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=list\nCall log:\n  - navigating to \"webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=",
+   "seconds": 0.0
+  }
+ ]
+}
