@@ -5,7 +5,7 @@ name: inventory-probe
 on:
   push:
     branches: [inventory-probe]
-    paths: ["inventory/probe_ids.txt", ".github/workflows/inventory-probe.yml"]
+    paths: ["inventory/probe_ids.txt", "inventory/render_ids.txt", ".github/workflows/inventory-probe.yml"]
 
 permissions:
   contents: write
@@ -56,7 +56,51 @@ jobs:
           for p in glob.glob("data/venuesites/discovery/summary_*.csv"):
               shutil.copy(p, f"inventory/probe_out/summary/chunk{k}_" + os.path.basename(p))
           PY
+          git checkout -q -- data && git clean -fdq data
           git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
           git add inventory/probe_out
           git diff --cached --quiet || git commit -qm "inventory probe chunk $CHUNK (run ${{ github.run_id }})"
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin inventory-probe && git push -q origin HEAD:inventory-probe && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-${{ matrix.chunk }}
+          path: inventory/probe_out
+          retention-days: 14
+          if-no-files-found: ignore
+
+  render:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      CHUNK: ${{ matrix.chunk }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: inventory-probe }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt pyyaml playwright && python -m playwright install --with-deps chromium
+      - name: Render this chunk
+        run: python inventory/render_probe.py "$CHUNK" 16
+      - name: Keep the digests on this branch
+        if: always()
+        run: |
+          git checkout -q -- data && git clean -fdq data
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add inventory/render_out
+          git diff --cached --quiet || git commit -qm "inventory render chunk $CHUNK (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin inventory-probe && git push -q origin HEAD:inventory-probe && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render-${{ matrix.chunk }}
+          path: inventory/render_out
+          retention-days: 14
+          if-no-files-found: ignore
