@@ -1,0 +1,2070 @@
+{
+ "venue_id": "v_ccd4ba579eef",
+ "venue_name": "The Children's Art Carnival",
+ "probed_at": "2026-12-14T15:17:56+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "wordpress",
+  "tribe_events",
+  "eventbrite_widget",
+  "jsonld_event",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 19,
+ "pages": [
+  {
+   "url": "https://childrensartcarnival.org/events/?ical=1",
+   "final_url": "https://childrensartcarnival.org/events/?ical=1",
+   "status": 200,
+   "content_type": "text/calendar; charset=UTF-8",
+   "bytes": 6701,
+   "blocked": null,
+   "ical_events": 2,
+   "seconds": 0.55,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://childrensartcarnival.org/events/",
+   "final_url": "https://childrensartcarnival.org/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 362287,
+   "blocked": null,
+   "title": "Events from December 19 \u2013 December 20 \u00bb The Children's Art Carnival",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "WebSite": 1,
+    "None": 1,
+    "Event": 2
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Festive Upcycled Ornaments &#038; Holiday D\u00e9cor Workshop",
+    "description": "&lt;p&gt;Join us to design unique ornaments for your holiday",
+    "image": "https://childrensartcarnival.org/wp-content/uploads/2026/10/",
+    "url": "https://childrensartcarnival.org/event/festive-upcycled-orna",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-19T13:00:00-05:00",
+    "endDate": "2026-12-19T13:00:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/venue/the-childrens-art-car",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "62 Hamilton Terrace",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10031",
+      "addressCountry": "United States"
+     },
+     "telephone": "(212) 234-4093",
+     "sameAs": "www.childrensartcarnival.org"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "&lt;p&gt;The Children\u2019s Art Carnival is a Harlem-based not-f",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/",
+     "telephone": "",
+     "email": "i&#110;&#102;o&#64;ch&#105;l&#100;r&#101;&#110;s&#97;&#114;t",
+     "sameAs": "https://childrensartcarnival.org/"
+    },
+    "offers": {
+     "@type": "Offer",
+     "price": "5 \u2013 10",
+     "priceCurrency": "USD",
+     "url": "https://childrensartcarnival.org/event/festive-upcycled-orna",
+     "category": "primary",
+     "availability": "inStock",
+     "validFrom": "2026-10-04T00:00:00+00:00"
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "Festive Upcycled Ornaments &#038; Holiday D\u00e9cor Workshop",
+     "startDate": "2026-12-19T13:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Pencil Positive!  A 1:1 Drawing Class",
+     "startDate": "2026-12-20T14:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "childrensartcarnival.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 44,
+    "eventish": 9,
+    "eventish_sample": [
+     "https://childrensartcarnival.org/event/festive-upcycled-ornaments-holiday-decor-workshop/",
+     "https://childrensartcarnival.org/event/pencil-positive-a-11-drawing-class-6/",
+     "https://childrensartcarnival.org/events/category/community-workshops/",
+     "https://childrensartcarnival.org/events/list/",
+     "https://childrensartcarnival.org/events/list/?eventDisplay=past",
+     "https://childrensartcarnival.org/events/list/?ical=1",
+     "https://childrensartcarnival.org/events/list/?outlook-ical=1",
+     "https://www.eventbrite.com/e/festive-upcycled-ornaments-holiday-decor-workshop-tickets-2002921688688?aff=ebdsoporgprofile",
+     "https://www.eventbrite.com/e/pencil-positive-a-11-drawing-class-tickets-2003183009305?aff=ebdsoporgprofile"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://childrensartcarnival.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://childrensartcarnival.org/events/list/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 6657,
+   "dec_dates_in_text": 4,
+   "seconds": 9.94,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "eventbrite_widget",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=15",
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=14",
+    "https://www.googletagmanager.com/ns.html?id=GTM-5RJPSVW"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/festive-upcycled-ornaments-holiday-decor-workshop-tickets-2002921688688?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/pencil-positive-a-11-drawing-class-tickets-2003183009305?aff=ebdsoporgprofile"
+   ],
+   "api_hints": [
+    "https://childrensartcarnival.org/events/feed/",
+    "https://childrensartcarnival.org/feed/",
+    "https://childrensartcarnival.org/wp-json/",
+    "https://childrensartcarnival.org/wp-json/give-api/v2/",
+    "https://childrensartcarnival.org/wp-json/tribe/events/v1/",
+    "https://childrensartcarnival.org/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://childrensartcarnival.org/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://childrensartcarnival.org/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-19T13:00:00-05:00",
+    "2026-12-20T14:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 6,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://childrensartcarnival.org",
+   "final_url": "https://childrensartcarnival.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 358694,
+   "blocked": null,
+   "title": "Home \u00bb The Children's Art Carnival",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "childrensartcarnival.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 44,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://childrensartcarnival.org/event/festive-upcycled-ornaments-holiday-decor-workshop/",
+     "https://childrensartcarnival.org/event/pencil-positive-a-11-drawing-class-6/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 8161,
+   "dec_dates_in_text": 2,
+   "seconds": 9.82,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=15",
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=14",
+    "https://www.googletagmanager.com/ns.html?id=GTM-5RJPSVW"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://childrensartcarnival.org/feed/",
+    "https://childrensartcarnival.org/wp-json/",
+    "https://childrensartcarnival.org/wp-json/give-api/v2/",
+    "https://childrensartcarnival.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fchildrensartcarnival.org%2F",
+    "https://childrensartcarnival.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fchildrensartcarnival.org%2F&#038;format=xml",
+    "https://childrensartcarnival.org/wp-json/tribe/events/v1/",
+    "https://childrensartcarnival.org/wp-json/wp/v2/pages/7851"
+   ],
+   "skeleton": [
+    {
+     "section[class=elementor-section elementor-inner-section elementor-element elementor- data-id=cd168c0]": [
+      {
+       "div[class=elementor-container elementor-column-gap-default]": [
+        {
+         "div[class=elementor-column elementor-col-100 elementor-inner-column elementor-el data-id=3e4c08d]": [
+          {
+           "div[class=elementor-widget-wrap elementor-element-populated]": [
+            {
+             "div[class=elementor-element elementor-element-bd0906d elementor-widget elementor data-id=bd0906d]": [
+              {
+               "div[class=elementor-widget-container]": [
+                {
+                 "a[href=https://childrensartcarnival.org/event/festive-upcycled-ornaments-holi]": [
+                  "img[class=attachment-medium_large size-medium_large wp-image-22272]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=elementor-widget-wrap elementor-element-populated]": [
+      {
+       "section[class=elementor-section elementor-inner-section elementor-element elementor- data-id=cd168c0]": [
+        {
+         "div[class=elementor-container elementor-column-gap-default]": [
+          {
+           "div[class=elementor-column elementor-col-100 elementor-inner-column elementor-el data-id=3e4c08d]": [
+            {
+             "div[class=elementor-widget-wrap elementor-element-populated]": [
+              {
+               "div[class=elementor-element elementor-element-bd0906d elementor-widget elementor data-id=bd0906d]": [
+                {
+                 "div[class=elementor-widget-container]": [
+                  "a[href=https://childrensartcarnival.org/event/festive-upcycled-ornaments-holi]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=elementor-element elementor-element-e224a61 elementor-widget elementor data-id=e224a61]": [
+        {
+         "div[class=elementor-widget-container]": [
+          {
+           "div[class=tec-events-elementor-event-widget__datetime-wrapper]": [
+            {
+             "div[class=tec-events-elementor-event-widget__datetime]": [
+              {
+               "span[class=tec-events-elementor-event-widget__datetime-date tec-events-elementor-]": [
+                "'December 19, 2026'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=elementor-element elementor-element-702de77 elementor-widget elementor data-id=702de77]": [
+        {
+         "div[class=elementor-widget-container]": [
+          {
+           "h3[class=elementor-heading-title elementor-size-default]": [
+            {
+             "a[href=https://childrensartcarnival.org/event/festive-upcycled-ornaments-holi]": [
+              "'Festive Upcycled Ornaments & Holiday D\u00e9c'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=elementor-element elementor-element-5f48ca1 elementor-widget elementor data-id=5f48ca1]": [
+        {
+         "div[class=elementor-widget-container]": [
+          {
+           "p[class=elementor-heading-title elementor-size-default]": [
+            {
+             "a[href=https://childrensartcarnival.org/event/festive-upcycled-ornaments-holi]": [
+              "'Learn more'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "registry/hint"
+  },
+  {
+   "url": "webcal://childrensartcarnival.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "final_url": "webcal://childrensartcarnival.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "status": -1,
+   "content_type": "",
+   "bytes": 122,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 122,
+   "dec_dates_in_text": 0,
+   "seconds": 1.47,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('iCalendar')"
+  },
+  {
+   "url": "https://childrensartcarnival.org/events/list/",
+   "final_url": "https://childrensartcarnival.org/events/list/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 361734,
+   "blocked": null,
+   "title": "Events from December 19 \u2013 December 20 \u00bb The Children's Art Carnival",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "WebSite": 1,
+    "None": 1,
+    "Event": 2
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Festive Upcycled Ornaments &#038; Holiday D\u00e9cor Workshop",
+    "description": "&lt;p&gt;Join us to design unique ornaments for your holiday",
+    "image": "https://childrensartcarnival.org/wp-content/uploads/2026/10/",
+    "url": "https://childrensartcarnival.org/event/festive-upcycled-orna",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-19T13:00:00-05:00",
+    "endDate": "2026-12-19T13:00:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/venue/the-childrens-art-car",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "62 Hamilton Terrace",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10031",
+      "addressCountry": "United States"
+     },
+     "telephone": "(212) 234-4093",
+     "sameAs": "www.childrensartcarnival.org"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "&lt;p&gt;The Children\u2019s Art Carnival is a Harlem-based not-f",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/",
+     "telephone": "",
+     "email": "info&#64;c&#104;&#105;&#108;&#100;&#114;ensartcarn&#105;v&#9",
+     "sameAs": "https://childrensartcarnival.org/"
+    },
+    "offers": {
+     "@type": "Offer",
+     "price": "5 \u2013 10",
+     "priceCurrency": "USD",
+     "url": "https://childrensartcarnival.org/event/festive-upcycled-orna",
+     "category": "primary",
+     "availability": "inStock",
+     "validFrom": "2026-10-04T00:00:00+00:00"
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "Festive Upcycled Ornaments &#038; Holiday D\u00e9cor Workshop",
+     "startDate": "2026-12-19T13:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Pencil Positive!  A 1:1 Drawing Class",
+     "startDate": "2026-12-20T14:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "childrensartcarnival.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 44,
+    "eventish": 10,
+    "eventish_sample": [
+     "https://childrensartcarnival.org/event/festive-upcycled-ornaments-holiday-decor-workshop/",
+     "https://childrensartcarnival.org/event/pencil-positive-a-11-drawing-class-6/",
+     "https://childrensartcarnival.org/events/category/community-workshops/",
+     "https://childrensartcarnival.org/events/list/",
+     "https://childrensartcarnival.org/events/list/#elementor-action%3Aaction%3Dpopup%3Aclose%26settings%3DeyJkb19ub3Rfc2hvd19hZ2FpbiI6IiJ9",
+     "https://childrensartcarnival.org/events/list/?eventDisplay=past",
+     "https://childrensartcarnival.org/events/list/?ical=1",
+     "https://childrensartcarnival.org/events/list/?outlook-ical=1",
+     "https://www.eventbrite.com/e/festive-upcycled-ornaments-holiday-decor-workshop-tickets-2002921688688?aff=ebdsoporgprofile",
+     "https://www.eventbrite.com/e/pencil-positive-a-11-drawing-class-tickets-2003183009305?aff=ebdsoporgprofile"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://childrensartcarnival.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://childrensartcarnival.org/events/list/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 6655,
+   "dec_dates_in_text": 4,
+   "seconds": 10.31,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "eventbrite_widget",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=15",
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=14",
+    "https://www.googletagmanager.com/ns.html?id=GTM-5RJPSVW"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/festive-upcycled-ornaments-holiday-decor-workshop-tickets-2002921688688?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/pencil-positive-a-11-drawing-class-tickets-2003183009305?aff=ebdsoporgprofile"
+   ],
+   "api_hints": [
+    "https://childrensartcarnival.org/events/feed/",
+    "https://childrensartcarnival.org/feed/",
+    "https://childrensartcarnival.org/wp-json/",
+    "https://childrensartcarnival.org/wp-json/give-api/v2/",
+    "https://childrensartcarnival.org/wp-json/tribe/events/v1/",
+    "https://childrensartcarnival.org/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://childrensartcarnival.org/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://childrensartcarnival.org/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-19T13:00:00-05:00",
+    "2026-12-20T14:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 6,
+   "why": "linked from venue site ('List')"
+  },
+  {
+   "url": "https://childrensartcarnival.org/events/list/?eventDisplay=past",
+   "final_url": "https://childrensartcarnival.org/events/list/?eventDisplay=past",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 518075,
+   "blocked": null,
+   "title": "Past Events from October 4 \u2013 December 13 \u00bb The Children's Art Carnival",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "WebSite": 1,
+    "None": 1,
+    "Event": 24
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "MeWe Accordion Book Making Workshop",
+    "description": "&lt;p&gt;As part of\u00a0Fall of Freedom, a movement to celebrate",
+    "image": "https://childrensartcarnival.org/wp-content/uploads/2026/09/",
+    "url": "https://childrensartcarnival.org/event/mewe-accordion-book-m",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-10-04T13:00:00-04:00",
+    "endDate": "2026-10-04T15:00:00-04:00",
+    "location": {
+     "@type": "Place",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/venue/the-childrens-art-car",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "62 Hamilton Terrace",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10031",
+      "addressCountry": "United States"
+     },
+     "telephone": "(212) 234-4093",
+     "sameAs": "www.childrensartcarnival.org"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "&lt;p&gt;The Children\u2019s Art Carnival is a Harlem-based not-f",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/",
+     "telephone": "",
+     "email": "&#105;nf&#111;&#64;c&#104;&#105;l&#100;ren&#115;&#97;r&#116;",
+     "sameAs": "https://childrensartcarnival.org/"
+    },
+    "offers": {
+     "@type": "Offer",
+     "price": "5 \u2013 10",
+     "priceCurrency": "USD",
+     "url": "https://childrensartcarnival.org/event/mewe-accordion-book-m",
+     "category": "primary",
+     "availability": "inStock",
+     "validFrom": "2026-09-26T00:00:00+00:00"
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 24,
+   "jsonld_sample": [
+    {
+     "name": "MeWe Accordion Book Making Workshop",
+     "startDate": "2026-10-04T13:00:00-04:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Hand Building with Clay for Beginners Only (Oct 6 to Dec 8)",
+     "startDate": "2026-10-06T18:00:00-04:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "From Our Hands in Harlem &#8211; Art &#038; Craft Market",
+     "startDate": "2026-10-10T12:00:00-04:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "childrensartcarnival.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 154,
+    "eventish": 52,
+    "eventish_sample": [
+     "https://childrensartcarnival.org/event/artwork-television-show-watch-party/",
+     "https://childrensartcarnival.org/event/closing-reception-sonic-spectrum-exhibition-holiday-art-sale/",
+     "https://childrensartcarnival.org/event/cubist-masks-workshop/",
+     "https://childrensartcarnival.org/event/dance-dance-dance-color-collage-workshop-2/",
+     "https://childrensartcarnival.org/event/dance-dance-dance-color-collage-workshop/",
+     "https://childrensartcarnival.org/event/eco-friendly-holiday-newspaper-gift-bags/",
+     "https://childrensartcarnival.org/event/fabric-mosaic-workshop-for-adults-only/",
+     "https://childrensartcarnival.org/event/fabric-mosaic-workshop-for-adults/",
+     "https://childrensartcarnival.org/event/fabric-mosaic-workshop-for-families-with-kids/",
+     "https://childrensartcarnival.org/event/from-our-hands-in-harlem-art-craft-market/",
+     "https://childrensartcarnival.org/event/global-figures-upcycled-character-sculptures/",
+     "https://childrensartcarnival.org/event/hand-building-with-clay-for-beginners-only-last-day/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://childrensartcarnival.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://childrensartcarnival.org/events/list/?eventDisplay=past&ical=1"
+    ],
+    "pagination": [
+     "https://childrensartcarnival.org/events/list/page/2/?eventDisplay=past",
+     "https://childrensartcarnival.org/events/list/page/2/?eventDisplay=past"
+    ]
+   },
+   "text_len": 14482,
+   "dec_dates_in_text": 9,
+   "seconds": 9.83,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "eventbrite_widget",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=15",
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=14",
+    "https://www.googletagmanager.com/ns.html?id=GTM-5RJPSVW"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/closing-reception-sonic-spectrum-exhibition-holiday-art-sale-tickets-2006023613629?aff=ebemoffollowpublishemail&ref=eemail&utm_campaign=following_published_event&utm_content=follow_notification&utm_medium=email&utm_source=eventbrite",
+    "https://www.eventbrite.com/e/copy-of-pencil-positive-a-11-drawing-class-tickets-2002895238575?aff=ebdssbdestsearch",
+    "https://www.eventbrite.com/e/cubist-masks-workshop-tickets-2002896346890?aff=ebdssbdestsearch",
+    "https://www.eventbrite.com/e/dance-dance-dance-color-collage-workshop-tickets-2002921450977?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/eco-friendly-holiday-newspaper-gift-bags-tickets-2002918552307?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/fabric-mosaic-workshop-for-adults-tickets-2002759743305?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/fabric-mosaic-workshop-for-adults-tickets-2002947229080?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/fabric-mosaic-workshop-for-families-with-kids-tickets-2002758905800?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/global-figures-upcycled-character-sculptures-tickets-2002917783006?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/hand-building-with-clay-for-beginners-only-workshop-tickets-1981407262460?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/mewe-accordion-book-making-workshop-tickets-2002225732063?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/mourning-dove-thank-you-card-workshop-tickets-2002916932462?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/my-name-on-my-bedroom-door-custom-sign-workshop-tickets-2002769367090?aff=ebdssbdestsearch",
+    "https://www.eventbrite.com/e/opening-reception-sonic-spectrum-exhibition-tickets-2002386596212?aff=erelpanelorg",
+    "https://www.eventbrite.com/e/pencil-positive-a-11-drawing-class-tickets-2002768916743?aff=erelpanelorg"
+   ],
+   "api_hints": [
+    "https://childrensartcarnival.org/events/feed/",
+    "https://childrensartcarnival.org/feed/",
+    "https://childrensartcarnival.org/wp-json/",
+    "https://childrensartcarnival.org/wp-json/give-api/v2/",
+    "https://childrensartcarnival.org/wp-json/tribe/events/v1/",
+    "https://childrensartcarnival.org/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://childrensartcarnival.org/events/list/page/2/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve href=https://childrensartcarnival.org/events/list/]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://childrensartcarnival.org/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-10-04]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'10/4/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'October 4'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=tribe-events-c-top-bar__datepicker-separator]": [
+              "'-'"
+             ]
+            },
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'12/14/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Now'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-10-04T13:00:00-04:00",
+    "2026-10-06T18:00:00-04:00",
+    "2026-10-10T12:00:00-04:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 19,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://childrensartcarnival.org/event",
+   "final_url": "https://childrensartcarnival.org/event",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 361127,
+   "blocked": null,
+   "title": "Events from December 19 \u2013 December 20 \u00bb The Children's Art Carnival",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "WebSite": 1,
+    "None": 1,
+    "Event": 2
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Festive Upcycled Ornaments &#038; Holiday D\u00e9cor Workshop",
+    "description": "&lt;p&gt;Join us to design unique ornaments for your holiday",
+    "image": "https://childrensartcarnival.org/wp-content/uploads/2026/10/",
+    "url": "https://childrensartcarnival.org/event/festive-upcycled-orna",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-19T13:00:00-05:00",
+    "endDate": "2026-12-19T13:00:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/venue/the-childrens-art-car",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "62 Hamilton Terrace",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10031",
+      "addressCountry": "United States"
+     },
+     "telephone": "(212) 234-4093",
+     "sameAs": "www.childrensartcarnival.org"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "The Children&#8217;s Art Carnival",
+     "description": "&lt;p&gt;The Children\u2019s Art Carnival is a Harlem-based not-f",
+     "image": "https://childrensartcarnival.org/wp-content/uploads/2022/07/",
+     "url": "https://childrensartcarnival.org/",
+     "telephone": "",
+     "email": "i&#110;&#102;o&#64;c&#104;i&#108;dr&#101;&#110;s&#97;&#114;&",
+     "sameAs": "https://childrensartcarnival.org/"
+    },
+    "offers": {
+     "@type": "Offer",
+     "price": "5 \u2013 10",
+     "priceCurrency": "USD",
+     "url": "https://childrensartcarnival.org/event/festive-upcycled-orna",
+     "category": "primary",
+     "availability": "inStock",
+     "validFrom": "2026-10-04T00:00:00+00:00"
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "Festive Upcycled Ornaments &#038; Holiday D\u00e9cor Workshop",
+     "startDate": "2026-12-19T13:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Pencil Positive!  A 1:1 Drawing Class",
+     "startDate": "2026-12-20T14:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Children&#8217;s Art Carnival",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "challenges.cloudflare.com",
+    "childrensartcarnival.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 44,
+    "eventish": 9,
+    "eventish_sample": [
+     "https://childrensartcarnival.org/event/festive-upcycled-ornaments-holiday-decor-workshop/",
+     "https://childrensartcarnival.org/event/pencil-positive-a-11-drawing-class-6/",
+     "https://childrensartcarnival.org/events/category/community-workshops/",
+     "https://childrensartcarnival.org/events/list/",
+     "https://childrensartcarnival.org/events/list/?eventDisplay=past",
+     "https://childrensartcarnival.org/events/list/?ical=1",
+     "https://childrensartcarnival.org/events/list/?outlook-ical=1",
+     "https://www.eventbrite.com/e/festive-upcycled-ornaments-holiday-decor-workshop-tickets-2002921688688?aff=ebdsoporgprofile",
+     "https://www.eventbrite.com/e/pencil-positive-a-11-drawing-class-tickets-2003183009305?aff=ebdsoporgprofile"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://childrensartcarnival.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fchildrensartcarnival.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=The+Children's+Art+Carnival+Events+Archive+\u00bb+The+Children's+Art+Carnival",
+     "https://childrensartcarnival.org/events/list/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 6658,
+   "dec_dates_in_text": 4,
+   "seconds": 9.83,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "eventbrite_widget",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=15",
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyDP_oI2PR3dSv_jGabnOIr6TuaW5jYTUxc&q=The%20Children%27s%20Art%20Carnival&zoom=14",
+    "https://www.googletagmanager.com/ns.html?id=GTM-5RJPSVW"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/festive-upcycled-ornaments-holiday-decor-workshop-tickets-2002921688688?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/pencil-positive-a-11-drawing-class-tickets-2003183009305?aff=ebdsoporgprofile"
+   ],
+   "api_hints": [
+    "https://childrensartcarnival.org/events/feed/",
+    "https://childrensartcarnival.org/feed/",
+    "https://childrensartcarnival.org/wp-json/",
+    "https://childrensartcarnival.org/wp-json/give-api/v2/",
+    "https://childrensartcarnival.org/wp-json/tribe/events/v1/",
+    "https://childrensartcarnival.org/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://childrensartcarnival.org/events/list/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://childrensartcarnival.org/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://childrensartcarnival.org/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-19T13:00:00-05:00",
+    "2026-12-20T14:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 6,
+   "why": "linked from venue site ('learn more')"
+  }
+ ]
+}

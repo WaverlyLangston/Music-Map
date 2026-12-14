@@ -1,0 +1,2517 @@
+{
+ "venue_id": "v_257ba3757b71",
+ "venue_name": "New Jersey Performing Arts Center",
+ "probed_at": "2026-12-14T15:17:56+00:00",
+ "group": "B",
+ "collector": "ticketmaster",
+ "platforms": [
+  "wordpress",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 10,
+ "pages": [
+  {
+   "url": "https://www.njpac.org/tickets-events/",
+   "final_url": "https://www.njpac.org/tickets-events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 284712,
+   "blocked": null,
+   "title": "Tickets & Events - NJPAC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "my.hellobar.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 346,
+    "eventish": 66,
+    "eventish_sample": [
+     "https://www.njpac.org/event/aaron-branch/",
+     "https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-ilu-aye/",
+     "https://www.njpac.org/event/ali-hazelwood/",
+     "https://www.njpac.org/event/alvinailey/",
+     "https://www.njpac.org/event/batman-returns-in-concert/",
+     "https://www.njpac.org/event/blueys-big-play/",
+     "https://www.njpac.org/event/books-on-the-move-24-series/",
+     "https://www.njpac.org/event/brian-cox/",
+     "https://www.njpac.org/event/calema/",
+     "https://www.njpac.org/event/cassandra-wilson-bethany-baptist-church-jazz-vespers/",
+     "https://www.njpac.org/event/castlevania/",
+     "https://www.njpac.org/event/cinderella/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 13001,
+   "dec_dates_in_text": 22,
+   "seconds": 1.7,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-M74S8NH"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/njpac/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=content-listing-card content-listing-card--detailed]": [
+      {
+       "div[class=content-listing-card__image-container]": [
+        {
+         "a[class=content-listing-card__image-link href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+          "span[class=lazy-image content-listing-card__image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=content-listing-card__content-container]": [
+        {
+         "h3[class=content-listing-card__title]": [
+          {
+           "a[href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+            "'Afro-Cuban Dance Workshop: Celebrating O'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=content-listing-card__content]": [
+          "'Dec 17'"
+         ]
+        },
+        {
+         "a[class=content-listing-card__link href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+          "'Info'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=content-listing-card__content-container]": [
+      {
+       "h3[class=content-listing-card__title]": [
+        {
+         "a[href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+          "'Afro-Cuban Dance Workshop: Celebrating O'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=content-listing-card__content]": [
+        "'Dec 17'"
+       ]
+      },
+      {
+       "a[class=content-listing-card__link href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+        "'Info'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 10,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://njpac.org",
+   "final_url": "https://njpac.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 100293,
+   "blocked": null,
+   "title": "New Jersey Performing Arts Center | NJPAC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "my.hellobar.com",
+    "www.googletagmanager.com",
+    "www.njpac.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 146,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-ilu-aye/",
+     "https://www.njpac.org/event/breaking-barriers-to-affordable-healthcare/",
+     "https://www.njpac.org/event/castlevania/",
+     "https://www.njpac.org/event/cinderella/",
+     "https://www.njpac.org/event/cirque-dreams-holidaze/",
+     "https://www.njpac.org/event/kesmas-kes-the-band-live-in-concert/",
+     "https://www.njpac.org/event/kwanzaa-festival/",
+     "https://www.njpac.org/event/musiq-soulchild/",
+     "https://www.njpac.org/event/njpac-holiday-market/",
+     "https://www.njpac.org/event/sacred-visions/",
+     "https://www.njpac.org/event/shubha-mudgal/",
+     "https://www.njpac.org/event/theherav-the-ghazal-project/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4068,
+   "dec_dates_in_text": 12,
+   "seconds": 0.59,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-M74S8NH"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/njpac/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=home-slider__main slider]": [
+      {
+       "div[class=home-slider-card]": [
+        {
+         "div[class=home-slider-card__background home-slider-card__background--loading]": [
+          {
+           "span[class=responsive-picture responsive-picture--loading]": [
+            {
+             "picture": [
+              {
+               "source": [
+                {
+                 "source": [
+                  "img"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=home-slider-card__container]": [
+          {
+           "div[class=home-slider-card__headline]": [
+            {
+             "h3[class=block-title]": [
+              {
+               "a[href=https://www.njpac.org/event/shubha-mudgal/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Shubha'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Mudgal'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=home-slider-card__tagline]": [
+            {
+             "p[class=block-title block-title--secondary]": [
+              {
+               "a[href=https://www.njpac.org/event/shubha-mudgal/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Mar'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'26'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider-card]": [
+        {
+         "div[class=home-slider-card__background home-slider-card__background--loading]": [
+          {
+           "span[class=responsive-picture responsive-picture--loading]": [
+            {
+             "picture": [
+              {
+               "source": [
+                {
+                 "source": [
+                  "img"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=home-slider-card__container]": [
+          {
+           "div[class=home-slider-card__headline]": [
+            {
+             "h3[class=block-title]": [
+              {
+               "a[href=https://www.njpac.org/event/musiq-soulchild/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Musiq'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Soulchild'"
+                 ]
+                },
+                "br",
+                {
+                 "span[class=block-title__block]": [
+                  "'&'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Kindred'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'the'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Family'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Soul'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=home-slider-card__tagline]": [
+            {
+             "p[class=block-title block-title--secondary]": [
+              {
+               "a[href=https://www.njpac.org/event/musiq-soulchild/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Dec'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'19'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider-card]": [
+        {
+         "div[class=home-slider-card__background home-slider-card__background--loading]": [
+          {
+           "span[class=responsive-picture responsive-picture--loading]": [
+            {
+             "picture": [
+              {
+               "source": [
+                {
+                 "source": [
+                  "img"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=home-slider-card__container]": [
+          {
+           "div[class=home-slider-card__headline]": [
+            {
+             "h3[class=block-title]": [
+              {
+               "a[href=https://www.njpac.org/event/cirque-dreams-holidaze/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Cirque'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Dreams'"
+                 ]
+                },
+                "br",
+                {
+                 "span[class=block-title__block]": [
+                  "i"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=home-slider-card__tagline]": [
+            {
+             "p[class=block-title block-title--secondary]": [
+              {
+               "a[href=https://www.njpac.org/event/cirque-dreams-holidaze/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Dec'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'26'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider-card]": [
+        {
+         "div[class=home-slider-card__background home-slider-card__background--loading]": [
+          {
+           "span[class=responsive-picture responsive-picture--loading]": [
+            {
+             "picture": [
+              {
+               "source": [
+                {
+                 "source": [
+                  "img"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=home-slider-card__container]": [
+          {
+           "div[class=home-slider-card__headline]": [
+            {
+             "h3[class=block-title]": [
+              {
+               "a[href=https://www.njpac.org/event/cinderella/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "i"
+                 ]
+                },
+                "br",
+                {
+                 "span[class=block-title__block]": [
+                  "'the'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'State'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Ballet'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Theatre'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'of'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Ukraine'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=home-slider-card__tagline]": [
+            {
+             "p[class=block-title block-title--secondary]": [
+              {
+               "a[href=https://www.njpac.org/event/cinderella/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Jan'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'17'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider-card]": [
+        {
+         "div[class=home-slider-card__background home-slider-card__background--loading]": [
+          {
+           "span[class=responsive-picture responsive-picture--loading]": [
+            {
+             "picture": [
+              {
+               "source": [
+                {
+                 "source": [
+                  "img"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=home-slider-card__container]": [
+          {
+           "div[class=home-slider-card__headline]": [
+            {
+             "h3[class=block-title]": [
+              {
+               "a[href=https://www.njpac.org/event/castlevania/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Castlevania:'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'40th'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Anniversary'"
+                 ]
+                },
+                "br",
+                {
+                 "span[class=block-title__block]": [
+                  "'An'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Orchestral'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'Concert'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=home-slider-card__tagline]": [
+            {
+             "p[class=block-title block-title--secondary]": [
+              {
+               "a[href=https://www.njpac.org/event/castlevania/]": [
+                {
+                 "span[class=block-title__block]": [
+                  "'Mar'"
+                 ]
+                },
+                {
+                 "span[class=block-title__block]": [
+                  "'18'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=home-slider__nav__items__rail]": [
+      {
+       "div[class=home-slider__nav-item]": [
+        {
+         "span[class=home-slider__nav-item-headline]": [
+          "'Shubha Mudgal'"
+         ]
+        },
+        {
+         "p[class=home-slider__nav-item-tagline]": [
+          {
+           "span[class=home-slider__nav-item-date]": [
+            "'3/26'"
+           ]
+          },
+          {
+           "a[class=home-slider__nav-item-link id=nav-item-70475 href=https://www.njpac.org/event/shubha-mudgal/]": [
+            "'Tickets & Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider__nav-item]": [
+        {
+         "span[class=home-slider__nav-item-headline]": [
+          "'Musiq Soulchild'",
+          "br",
+          "'& Kindred the Family Soul'"
+         ]
+        },
+        {
+         "p[class=home-slider__nav-item-tagline]": [
+          {
+           "span[class=home-slider__nav-item-date]": [
+            "'12/19'"
+           ]
+          },
+          {
+           "a[class=home-slider__nav-item-link id=nav-item-64862 href=https://www.njpac.org/event/musiq-soulchild/]": [
+            "'Tickets & Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider__nav-item]": [
+        {
+         "span[class=home-slider__nav-item-headline]": [
+          "'Cirque Dreams'",
+          "br",
+          {
+           "i": [
+            "'Holidaze'"
+           ]
+          }
+         ]
+        },
+        {
+         "p[class=home-slider__nav-item-tagline]": [
+          {
+           "span[class=home-slider__nav-item-date]": [
+            "'12/26'"
+           ]
+          },
+          {
+           "a[class=home-slider__nav-item-link id=nav-item-64246 href=https://www.njpac.org/event/cirque-dreams-holidaze/]": [
+            "'Tickets & Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider__nav-item]": [
+        {
+         "span[class=home-slider__nav-item-headline]": [
+          {
+           "i": [
+            "'Cinderella'"
+           ]
+          },
+          "br",
+          "'the State Ballet Theatre of Ukraine'"
+         ]
+        },
+        {
+         "p[class=home-slider__nav-item-tagline]": [
+          {
+           "span[class=home-slider__nav-item-date]": [
+            "'1/17'"
+           ]
+          },
+          {
+           "a[class=home-slider__nav-item-link id=nav-item-38801 href=https://www.njpac.org/event/cinderella/]": [
+            "'Tickets & Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=home-slider__nav-item]": [
+        {
+         "span[class=home-slider__nav-item-headline]": [
+          "'Castlevania: 40th Anniversary'",
+          "br",
+          "'An Orchestral Concert'"
+         ]
+        },
+        {
+         "p[class=home-slider__nav-item-tagline]": [
+          {
+           "span[class=home-slider__nav-item-date]": [
+            "'3/18'"
+           ]
+          },
+          {
+           "a[class=home-slider__nav-item-link id=nav-item-70248 href=https://www.njpac.org/event/castlevania/]": [
+            "'Tickets & Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 8,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.njpac.org/event/calema/",
+   "final_url": "https://www.njpac.org/event/calema/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 81215,
+   "blocked": null,
+   "title": "Calema - NJPAC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "my.hellobar.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 105,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://es.njpac.org/event/calema/",
+     "https://www.njpac.org/event/calema/",
+     "https://www.njpac.org/event/calema/#gallery-item-video-modal",
+     "https://www.njpac.org/event/jorge-celedon/",
+     "https://www.njpac.org/event/kesmas-kes-the-band-live-in-concert/",
+     "https://www.njpac.org/event/theherav-the-ghazal-project/",
+     "https://www.ticketmaster.com/event/000064BC84B86CFF?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2563,
+   "dec_dates_in_text": 2,
+   "seconds": 0.18,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-M74S8NH"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/njpac/",
+    "https://www.ticketmaster.com/event/000064BC84B86CFF?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=header-nav__content]": [
+      {
+       "div[class=header-nav__brand]": [
+        "a[href=https://www.njpac.org/]"
+       ]
+      },
+      {
+       "div[class=header-nav__menu]": [
+        {
+         "nav[class=nav-menu nav-menu--responsive]": [
+          {
+           "div[class=nav-menu__overlay]": [
+            {
+             "ul[class=nav-menu__list id=menu-header-nav]": [
+              {
+               "li[class=d-md-block d-lg-none nav-menu__item menu-item-type-post_type menu-item id=menu-item-955]": [
+                {
+                 "a[class=nav-menu__item-link href=https://www.njpac.org/]": [
+                  "'Home'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60212]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1971]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5547]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1972]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-2712]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-146]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1201]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1200]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-14004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-959]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-960]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-956]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-961]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-957]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-958]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1202]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-865]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-42918]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5700]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-962]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-979]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1968]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-966]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5572]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-964]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60213]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59596]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59595]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-42004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-963]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-144]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1194]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44219]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-15818]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-26205]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38746]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38847]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44218]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-45810]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1203]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51819]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51820]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-980]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-976]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5591]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-52324]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "button[class=nav-menu__toggle]": [
+            {
+             "span[class=nav-menu__toggle-label]": [
+              "'Menu'"
+             ]
+            },
+            "span[class=nav-menu__toggle-bar]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav__util]": [
+        {
+         "ul": [
+          {
+           "li[class=header-nav__language sl_norewrite]": [
+            {
+             "a[href=#]": [
+              "'Language'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://www.njpac.org/event/calema/]": [
+                  "'English'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://es.njpac.org/event/calema/]": [
+                  "'Espa\u00f1ol'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__accessibility]": [
+            {
+             "a[href=https://www.njpac.org/visit/accessibility/]": [
+              "span[class=icon icon-accessibility]"
+             ]
+            }
+           ]
+          },
+          {
+           "li": [
+            {
+             "a[class=search-icon href=javascript:;]": [
+              "span[class=icon icon-search icon-style-primary]"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__calendar]": [
+            {
+             "a[href=https://www.njpac.org/tickets-events/#calendar]": [
+              "span[class=icon icon-calendar icon-style-primary]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-single-sidebar__content]": [
+      {
+       "a[class=btn btn-primary event-single-sidebar__buy-tickets href=https://www.ticketmaster.com/event/000064BC84B86CFF?brand=njpac&camefr]": [
+        "'Buy Tickets'",
+        {
+         "span[class=sr-only]": [
+          "'for Calema'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=btn btn-secondary event-single-sidebar__secondary-cta href=/tickets-events/series-and-festivals/create-your-own-series/]": [
+        "'Create your own series and save'"
+       ]
+      },
+      {
+       "ul[class=event-details-list]": [
+        {
+         "li": [
+          "'Dates:'",
+          {
+           "dl[class=event-details-list__performances]": [
+            {
+             "dt": [
+              {
+               "a[href=https://www.ticketmaster.com/event/000064BC84B86CFF?brand=njpac&camefr]": [
+                "'Sat, 03/27/27 @ 8:00PM'"
+               ]
+              }
+             ]
+            },
+            {
+             "dd": [
+              "'Available'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          "'Venue:'",
+          {
+           "span": [
+            "'Prudential Hall'",
+            "br",
+            "'betty wold johnson stage'"
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          "'Genre(s):'",
+          {
+           "span": [
+            {
+             "a[href=https://www.njpac.org/tickets-events/#?event-listing_related-genres=32]": [
+              "'World Music'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=accordion accordion--event-callouts-accordion]": [
+        {
+         "div[class=accordion-panel accordion-panel--expanded id=plan-your-trip]": [
+          {
+           "h2[class=accordion-panel__heading]": [
+            {
+             "button[class=accordion-panel__button id=plan-your-trip-id]": [
+              {
+               "span[class=accordion-panel__headline]": [
+                {
+                 "span[class=accordion-panel__headline__text]": [
+                  "'Plan Your Trip'"
+                 ]
+                }
+               ]
+              },
+              "span[class=accordion-panel__icon icon icon-plus]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=accordion-panel__content id=plan-your-trip]": [
+            {
+             "ul[class=list-primary]": [
+              {
+               "li": [
+                "'Accessibility:'",
+                {
+                 "span": [
+                  "a[href=https://www.njpac.org/visit/accessibility/]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li": [
+                "'Reservations:'",
+                {
+                 "span": [
+                  "a[href=https://www.opentable.com/r/nico-kitchen-and-bar-newark-reservations-n]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li": [
+                "'Book Your Parking:'",
+                {
+                 "ul[class=list-primary text--sentence]": [
+                  "li"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.njpac.org/event/ms-pat/",
+   "final_url": "https://www.njpac.org/event/ms-pat/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 78117,
+   "blocked": null,
+   "title": "Ms. Pat The Raising Chaos Tour - NJPAC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "my.hellobar.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 106,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://es.njpac.org/event/ms-pat/",
+     "https://www.njpac.org/event/comedy-pete-holmes/",
+     "https://www.njpac.org/event/ms-pat/",
+     "https://www.njpac.org/event/ms-pat/#gallery-item-video-modal",
+     "https://www.njpac.org/event/musiq-soulchild/",
+     "https://www.njpac.org/event/the-basement-yard-podcast/",
+     "https://www.ticketmaster.com/event/00006565B48F9F00?brand=njpac&camefrom=cfc_njpac_NJPACWebsite",
+     "https://www.ticketmaster.com/event/00006565B49C9F24?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2962,
+   "dec_dates_in_text": 1,
+   "seconds": 2.69,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-M74S8NH"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/njpac/",
+    "https://www.ticketmaster.com/artist/1868778?venueId=308",
+    "https://www.ticketmaster.com/event/00006565B48F9F00?brand=njpac&camefrom=cfc_njpac_NJPACWebsite",
+    "https://www.ticketmaster.com/event/00006565B49C9F24?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=header-nav__content]": [
+      {
+       "div[class=header-nav__brand]": [
+        "a[href=https://www.njpac.org/]"
+       ]
+      },
+      {
+       "div[class=header-nav__menu]": [
+        {
+         "nav[class=nav-menu nav-menu--responsive]": [
+          {
+           "div[class=nav-menu__overlay]": [
+            {
+             "ul[class=nav-menu__list id=menu-header-nav]": [
+              {
+               "li[class=d-md-block d-lg-none nav-menu__item menu-item-type-post_type menu-item id=menu-item-955]": [
+                {
+                 "a[class=nav-menu__item-link href=https://www.njpac.org/]": [
+                  "'Home'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60212]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1971]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5547]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1972]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-2712]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-146]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1201]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1200]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-14004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-959]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-960]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-956]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-961]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-957]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-958]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1202]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-865]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-42918]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5700]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-962]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-979]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1968]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-966]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5572]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-964]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60213]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59596]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59595]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-42004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-963]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-144]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1194]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44219]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-15818]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-26205]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38746]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38847]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44218]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-45810]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1203]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51819]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51820]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-980]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-976]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5591]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-52324]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "button[class=nav-menu__toggle]": [
+            {
+             "span[class=nav-menu__toggle-label]": [
+              "'Menu'"
+             ]
+            },
+            "span[class=nav-menu__toggle-bar]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav__util]": [
+        {
+         "ul": [
+          {
+           "li[class=header-nav__language sl_norewrite]": [
+            {
+             "a[href=#]": [
+              "'Language'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://www.njpac.org/event/ms-pat/]": [
+                  "'English'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://es.njpac.org/event/ms-pat/]": [
+                  "'Espa\u00f1ol'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__accessibility]": [
+            {
+             "a[href=https://www.njpac.org/visit/accessibility/]": [
+              "span[class=icon icon-accessibility]"
+             ]
+            }
+           ]
+          },
+          {
+           "li": [
+            {
+             "a[class=search-icon href=javascript:;]": [
+              "span[class=icon icon-search icon-style-primary]"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__calendar]": [
+            {
+             "a[href=https://www.njpac.org/tickets-events/#calendar]": [
+              "span[class=icon icon-calendar icon-style-primary]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-single-sidebar__content]": [
+      {
+       "a[class=btn btn-primary event-single-sidebar__buy-tickets href=https://www.ticketmaster.com/artist/1868778?venueId=308]": [
+        "'Buy Tickets'",
+        {
+         "span[class=sr-only]": [
+          "'for Ms. Pat  The Raising Chaos Tour'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=btn btn-secondary event-single-sidebar__secondary-cta href=/tickets-events/series-and-festivals/create-your-own-series/]": [
+        "'Create your own series and save'"
+       ]
+      },
+      {
+       "ul[class=event-details-list]": [
+        {
+         "li": [
+          "'Dates:'",
+          {
+           "dl[class=event-details-list__performances]": [
+            {
+             "dt": [
+              {
+               "a[href=https://www.ticketmaster.com/event/00006565B48F9F00?brand=njpac&camefr]": [
+                "'Fri, 06/18/27 @ 7:00PM'"
+               ]
+              }
+             ]
+            },
+            {
+             "dd": [
+              "'Available'"
+             ]
+            },
+            {
+             "dt": [
+              {
+               "a[href=https://www.ticketmaster.com/event/00006565B49C9F24?brand=njpac&camefr]": [
+                "'Sat, 06/19/27 @ 7:00PM'"
+               ]
+              }
+             ]
+            },
+            {
+             "dd": [
+              "'Available'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          "'Venue:'",
+          {
+           "span": [
+            "'Victoria Theater'",
+            "br",
+            "'lizzie & jonathan tisch stage'"
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          "'Genre(s):'",
+          {
+           "span": [
+            {
+             "a[href=https://www.njpac.org/tickets-events/#?event-listing_related-genres=13]": [
+              "'Comedy'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=accordion accordion--event-callouts-accordion]": [
+        {
+         "div[class=accordion-panel accordion-panel--expanded id=plan-your-trip]": [
+          {
+           "h2[class=accordion-panel__heading]": [
+            {
+             "button[class=accordion-panel__button id=plan-your-trip-id]": [
+              {
+               "span[class=accordion-panel__headline]": [
+                {
+                 "span[class=accordion-panel__headline__text]": [
+                  "'Plan Your Trip'"
+                 ]
+                }
+               ]
+              },
+              "span[class=accordion-panel__icon icon icon-plus]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=accordion-panel__content id=plan-your-trip]": [
+            {
+             "ul[class=list-primary]": [
+              {
+               "li": [
+                "'Accessibility:'",
+                {
+                 "span": [
+                  "a[href=https://www.njpac.org/visit/accessibility/]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li": [
+                "'Reservations:'",
+                {
+                 "span": [
+                  "a[href=https://www.opentable.com/r/nico-kitchen-and-bar-newark-reservations-n]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li": [
+                "'Book Your Parking:'",
+                {
+                 "ul[class=list-primary text--sentence]": [
+                  "li"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.njpac.org/event/raboday/",
+   "final_url": "https://www.njpac.org/event/raboday/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 72276,
+   "blocked": null,
+   "title": "Rab\u00f2day in Concert - NJPAC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "my.hellobar.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 101,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://es.njpac.org/event/raboday/",
+     "https://www.njpac.org/event/musiq-soulchild/",
+     "https://www.njpac.org/event/njpac-holiday-market/",
+     "https://www.njpac.org/event/raboday/",
+     "https://www.njpac.org/event/theherav-the-ghazal-project/",
+     "https://www.ticketmaster.com/event/00006569F8951483?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2434,
+   "dec_dates_in_text": 3,
+   "seconds": 1.21,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-M74S8NH"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/njpac/",
+    "https://www.ticketmaster.com/event/00006569F8951483?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=header-nav__content]": [
+      {
+       "div[class=header-nav__brand]": [
+        "a[href=https://www.njpac.org/]"
+       ]
+      },
+      {
+       "div[class=header-nav__menu]": [
+        {
+         "nav[class=nav-menu nav-menu--responsive]": [
+          {
+           "div[class=nav-menu__overlay]": [
+            {
+             "ul[class=nav-menu__list id=menu-header-nav]": [
+              {
+               "li[class=d-md-block d-lg-none nav-menu__item menu-item-type-post_type menu-item id=menu-item-955]": [
+                {
+                 "a[class=nav-menu__item-link href=https://www.njpac.org/]": [
+                  "'Home'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60212]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1971]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5547]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1972]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-2712]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-146]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1201]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1200]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-14004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-959]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-960]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-956]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-961]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-957]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-958]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1202]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-865]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-42918]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5700]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-962]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-979]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1968]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-966]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5572]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-964]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60213]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59596]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59595]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-42004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-963]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-144]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1194]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44219]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-15818]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-26205]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38746]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38847]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44218]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-45810]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1203]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51819]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51820]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-980]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-976]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5591]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-52324]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "button[class=nav-menu__toggle]": [
+            {
+             "span[class=nav-menu__toggle-label]": [
+              "'Menu'"
+             ]
+            },
+            "span[class=nav-menu__toggle-bar]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav__util]": [
+        {
+         "ul": [
+          {
+           "li[class=header-nav__language sl_norewrite]": [
+            {
+             "a[href=#]": [
+              "'Language'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://www.njpac.org/event/raboday/]": [
+                  "'English'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://es.njpac.org/event/raboday/]": [
+                  "'Espa\u00f1ol'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__accessibility]": [
+            {
+             "a[href=https://www.njpac.org/visit/accessibility/]": [
+              "span[class=icon icon-accessibility]"
+             ]
+            }
+           ]
+          },
+          {
+           "li": [
+            {
+             "a[class=search-icon href=javascript:;]": [
+              "span[class=icon icon-search icon-style-primary]"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__calendar]": [
+            {
+             "a[href=https://www.njpac.org/tickets-events/#calendar]": [
+              "span[class=icon icon-calendar icon-style-primary]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-single-sidebar__content]": [
+      {
+       "a[class=btn btn-primary event-single-sidebar__buy-tickets href= https://www.ticketmaster.com/event/00006569F8951483?brand=njpac&camef]": [
+        "'Buy Tickets'",
+        {
+         "span[class=sr-only]": [
+          "'for Rab\u00f2day in Concert'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=btn btn-secondary event-single-sidebar__secondary-cta href=/tickets-events/series-and-festivals/create-your-own-series/]": [
+        "'Create your own series and save'"
+       ]
+      },
+      {
+       "ul[class=event-details-list]": [
+        {
+         "li": [
+          "'Dates:'",
+          {
+           "dl[class=event-details-list__performances]": [
+            {
+             "dt": [
+              {
+               "a[href=https://www.ticketmaster.com/event/00006569F8951483?brand=njpac&camefr]": [
+                "'Sat, 01/23/27 @ 8:30PM'"
+               ]
+              }
+             ]
+            },
+            {
+             "dd": [
+              "'Available'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          "'Venue:'",
+          {
+           "span": [
+            "'Prudential Hall'",
+            "br",
+            "'betty wold johnson stage'"
+           ]
+          }
+         ]
+        },
+        {
+         "li": [
+          "'Genre(s):'",
+          {
+           "span": [
+            {
+             "a[href=https://www.njpac.org/tickets-events/#?event-listing_related-genres=32]": [
+              "'World Music'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "div[class=accordion accordion--event-callouts-accordion]"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://njpac.org/tickets-events",
+   "final_url": "https://njpac.org/tickets-events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 284712,
+   "blocked": null,
+   "title": "Tickets & Events - NJPAC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "my.hellobar.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 346,
+    "eventish": 66,
+    "eventish_sample": [
+     "https://www.njpac.org/event/aaron-branch/",
+     "https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-ilu-aye/",
+     "https://www.njpac.org/event/ali-hazelwood/",
+     "https://www.njpac.org/event/alvinailey/",
+     "https://www.njpac.org/event/batman-returns-in-concert/",
+     "https://www.njpac.org/event/blueys-big-play/",
+     "https://www.njpac.org/event/books-on-the-move-24-series/",
+     "https://www.njpac.org/event/brian-cox/",
+     "https://www.njpac.org/event/calema/",
+     "https://www.njpac.org/event/cassandra-wilson-bethany-baptist-church-jazz-vespers/",
+     "https://www.njpac.org/event/castlevania/",
+     "https://www.njpac.org/event/cinderella/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 13001,
+   "dec_dates_in_text": 22,
+   "seconds": 0.24,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-M74S8NH"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/njpac/"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=content-listing-card content-listing-card--detailed]": [
+      {
+       "div[class=content-listing-card__image-container]": [
+        {
+         "a[class=content-listing-card__image-link href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+          "span[class=lazy-image content-listing-card__image]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=content-listing-card__content-container]": [
+        {
+         "h3[class=content-listing-card__title]": [
+          {
+           "a[href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+            "'Afro-Cuban Dance Workshop: Celebrating O'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=content-listing-card__content]": [
+          "'Dec 17'"
+         ]
+        },
+        {
+         "a[class=content-listing-card__link href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+          "'Info'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=content-listing-card__content-container]": [
+      {
+       "h3[class=content-listing-card__title]": [
+        {
+         "a[href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+          "'Afro-Cuban Dance Workshop: Celebrating O'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=content-listing-card__content]": [
+        "'Dec 17'"
+       ]
+      },
+      {
+       "a[class=content-listing-card__link href=https://www.njpac.org/event/afro-cuban-dance-workshop-celebrating-oba-]": [
+        "'Info'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 10,
+   "why": "linked from venue site ('All Events')"
+  },
+  {
+   "url": "https://www.njpac.org/event/cinderella/",
+   "final_url": "https://www.njpac.org/event/cinderella/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 77033,
+   "blocked": null,
+   "title": "Cinderella the State Ballet Theatre of Ukraine - NJPAC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "my.hellobar.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 107,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://es.njpac.org/event/cinderella/",
+     "https://www.njpac.org/event/cinderella/",
+     "https://www.njpac.org/event/cinderella/#gallery-item-video-modal",
+     "https://www.njpac.org/event/cirque-dreams-holidaze/",
+     "https://www.njpac.org/event/riverdance/",
+     "https://www.njpac.org/event/sacred-visions/",
+     "https://www.ticketmaster.com/event/000064A69622CCBC?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2641,
+   "dec_dates_in_text": 2,
+   "seconds": 1.47,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-M74S8NH"
+   ],
+   "ticket_links": [
+    "https://am.ticketmaster.com/njpac/",
+    "https://www.ticketmaster.com/event/000064A69622CCBC?brand=njpac&camefrom=cfc_njpac_NJPACWebsite"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=header-nav__content]": [
+      {
+       "div[class=header-nav__brand]": [
+        "a[href=https://www.njpac.org/]"
+       ]
+      },
+      {
+       "div[class=header-nav__menu]": [
+        {
+         "nav[class=nav-menu nav-menu--responsive]": [
+          {
+           "div[class=nav-menu__overlay]": [
+            {
+             "ul[class=nav-menu__list id=menu-header-nav]": [
+              {
+               "li[class=d-md-block d-lg-none nav-menu__item menu-item-type-post_type menu-item id=menu-item-955]": [
+                {
+                 "a[class=nav-menu__item-link href=https://www.njpac.org/]": [
+                  "'Home'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60212]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1971]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5547]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1972]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-2712]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-146]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1201]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1200]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-14004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-959]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-960]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-956]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-961]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-957]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-958]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1202]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-865]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-42918]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5700]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-962]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-979]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-970]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1968]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-966]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5572]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-964]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-60213]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59596]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-59595]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-42004]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-963]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-144]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-1194]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44219]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-15818]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-26205]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38746]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-38847]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-44218]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-45810]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-menu__item menu-item-type-custom menu-item-object-custom nav-menu_ id=menu-item-1203]": [
+                {
+                 "button[class=nav-menu__item-link nav-menu__submenu-toggle]": [
+                  "span[class=sr-only]",
+                  "span[class=nav-menu__item-title]",
+                  "span[class=icon icon-arrow]"
+                 ]
+                },
+                {
+                 "ul[class=nav-menu__sub-list]": [
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51819]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-51820]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-980]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-976]",
+                  "li[class=nav-menu__sub-item menu-item-type-post_type menu-item-object-page menu id=menu-item-5591]",
+                  "li[class=nav-menu__sub-item menu-item-type-custom menu-item-object-custom menu- id=menu-item-52324]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "button[class=nav-menu__toggle]": [
+            {
+             "span[class=nav-menu__toggle-label]": [
+              "'Menu'"
+             ]
+            },
+            "span[class=nav-menu__toggle-bar]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav__util]": [
+        {
+         "ul": [
+          {
+           "li[class=header-nav__language sl_norewrite]": [
+            {
+             "a[href=#]": [
+              "'Language'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://www.njpac.org/event/cinderella/]": [
+                  "'English'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=notranslate]": [
+                {
+                 "a[href=https://es.njpac.org/event/cinderella/]": [
+                  "'Espa\u00f1ol'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__accessibility]": [
+            {
+             "a[href=https://www.njpac.org/visit/accessibility/]": [
+              "span[class=icon icon-accessibility]"
+             ]
+            }
+           ]
+          },
+          {
+           "li": [
+            {
+             "a[class=search-icon href=javascript:;]": [
+              "span[class=icon icon-search icon-style-primary]"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=header-nav__calendar]": [
+            {
+             "a[href=https://www.njpac.org/tickets-events/#calendar]": [
+              "span[class=icon icon-calendar icon-style-primary]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=btn btn-primary event-single-sidebar__buy-tickets href=https://www.ticketmaster.com/event/000064A69622CCBC?brand=njpac&camefr]": [
+      "'Buy Tickets'",
+      {
+       "span[class=sr-only]": [
+        "'for Cinderella  the State Ballet Theatre'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('Cinderella the State Ballet Theatre of U')"
+  }
+ ]
+}

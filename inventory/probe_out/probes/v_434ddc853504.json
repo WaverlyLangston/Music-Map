@@ -1,0 +1,1158 @@
+{
+ "venue_id": "v_434ddc853504",
+ "venue_name": "Nassau Coliseum",
+ "probed_at": "2026-12-14T15:17:56+00:00",
+ "group": "B",
+ "collector": "ticketspice",
+ "platforms": [
+  "ticketspice",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 5,
+ "pages": [
+  {
+   "url": "http://nassaucoliseum.com/events",
+   "final_url": "http://nassaucoliseum.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 49623,
+   "blocked": null,
+   "title": "Events | Nassau Coliseum",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cmp.osano.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com",
+    "www.nassaucoliseum.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 77,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651AABDF536B__;!!P9g1NVG6!q9c8kW9jXRWeh8H4vuGQ9RPZGVQgZLXc0xE3-N8sJsnln_e0mbL3y2CAGq-EwTeC1hwLuaeYw4h1tw$",
+     "https://www.nassaucoliseum.com/events/calendar",
+     "https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westchester-1",
+     "https://www.nassaucoliseum.com/events/detail/nassau-county-holiday-light-show",
+     "https://www.nassaucoliseum.com/events/group-sales",
+     "https://www.nassaucoliseum.com/events/holiday-deals",
+     "https://www.nassaucoliseum.com/events/seating-charts",
+     "https://www.nassaucoliseum.com/events/ticketmaster-box-office"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1379,
+   "dec_dates_in_text": 2,
+   "seconds": 1.49,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://boldmedia.ticketspice.com/nassau-county-holiday-light-show",
+    "https://oss.ticketmaster.com/aps/nassau1/EN/account/login"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=eventItem entry featured clearfix]": [
+      {
+       "div[class=thumb]": [
+        {
+         "a[href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+          "img"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=info clearfix]": [
+        {
+         "div[class=date]": [
+          {
+           "span[class=m-date__singleDate]": [
+            {
+             "span[class=m-date__month]": [
+              "'December'"
+             ]
+            },
+            {
+             "span[class=m-date__day]": [
+              "'16'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "h3[class=title long_title]": [
+          {
+           "a[href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+            "'Long Island Nets vs Westchester'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=buttons]": [
+          {
+           "a[class=tickets onsalenow href=https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651]": [
+            "'Buy Tickets'",
+            "span"
+           ]
+          },
+          {
+           "a[class=more buttons-hide href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+            "span",
+            "'More Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://nassaucoliseum.com",
+   "final_url": "https://nassaucoliseum.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 68559,
+   "blocked": null,
+   "title": "Nassau Coliseum",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cmp.osano.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com",
+    "www.nassaucoliseum.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 117,
+    "eventish": 19,
+    "eventish_sample": [
+     "https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651AABDF536B__;!!P9g1NVG6!q9c8kW9jXRWeh8H4vuGQ9RPZGVQgZLXc0xE3-N8sJsnln_e0mbL3y2CAGq-EwTeC1hwLuaeYw4h1tw$",
+     "https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651AABFA53F7__;!!P9g1NVG6!q9c8kW9jXRWeh8H4vuGQ9RPZGVQgZLXc0xE3-N8sJsnln_e0mbL3y2CAGq-EwTeC1hwLuafU8cs3cQ$",
+     "https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651AAC065449__;!!P9g1NVG6!q9c8kW9jXRWeh8H4vuGQ9RPZGVQgZLXc0xE3-N8sJsnln_e0mbL3y2CAGq-EwTeC1hwLuad7mvG5wA$",
+     "https://www.nassaucoliseum.com/events/calendar",
+     "https://www.nassaucoliseum.com/events/detail/harlem-globetrotters-1",
+     "https://www.nassaucoliseum.com/events/detail/hot-wheels-stunt-show",
+     "https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-grand-rapids",
+     "https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-grand-rapids-1",
+     "https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westchester-1",
+     "https://www.nassaucoliseum.com/events/detail/nassau-county-holiday-light-show",
+     "https://www.nassaucoliseum.com/events/detail/professional-championship-bull-riders-1",
+     "https://www.nassaucoliseum.com/events/detail/real-american-freesyle-16"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2564,
+   "dec_dates_in_text": 6,
+   "seconds": 1.17,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://boldmedia.ticketspice.com/nassau-county-holiday-light-show",
+    "https://oss.ticketmaster.com/aps/nassau1/EN/account/login",
+    "https://www.ticketmaster.com/event/0000650BD0464ECF",
+    "https://www.ticketmaster.com/event/0000651CBBD043FB",
+    "https://www.ticketmaster.com/real-american-freesyle-16-uniondale-new-york-12-19-2026/event/00006547CB7A982E",
+    "https://www.ticketmaster.com/venue/75?attractionId=3707664"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=rsContent]": [
+      {
+       "a[class=rsLink href=https://www.nassaucoliseum.com/events/detail/real-american-freesyle-16]": [
+        {
+         "span[class=hidden]": [
+          "'More Info for Real American Freestyle 16'"
+         ]
+        }
+       ]
+      },
+      {
+       "div": [
+        {
+         "a[class=rsImg href=https://www.nassaucoliseum.com/assets/img/1440x500-1-33cd911fbf.png]": [
+          {
+           "span[class=hidden]": [
+            "'Real American Freestyle 16'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=rsInfo infoBlock rsCaption rsABlock]": [
+          {
+           "div[class=desc]": [
+            {
+             "h4[class=date]": [
+              {
+               "span[class=m-date__singleDate]": [
+                {
+                 "span[class=m-date__month]": [
+                  "'December'"
+                 ]
+                },
+                {
+                 "span[class=m-date__day]": [
+                  "'19'"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "h3": [
+              {
+               "a[href=https://www.nassaucoliseum.com/events/detail/real-american-freesyle-16]": [
+                "'Real American Freestyle 16'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=buttons]": [
+            {
+             "a[class=tickets onsalenow href=https://www.ticketmaster.com/real-american-freesyle-16-uniondale-new-y]": [
+              "'Buy Tickets'",
+              "span"
+             ]
+            },
+            {
+             "a[class=more buttons-hide href=https://www.nassaucoliseum.com/events/detail/real-american-freesyle-16]": [
+              "span",
+              "'More Info'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.nassaucoliseum.com/events",
+   "final_url": "https://www.nassaucoliseum.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 49623,
+   "blocked": null,
+   "title": "Events | Nassau Coliseum",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cmp.osano.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com",
+    "www.nassaucoliseum.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 77,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651AABDF536B__;!!P9g1NVG6!q9c8kW9jXRWeh8H4vuGQ9RPZGVQgZLXc0xE3-N8sJsnln_e0mbL3y2CAGq-EwTeC1hwLuaeYw4h1tw$",
+     "https://www.nassaucoliseum.com/events/calendar",
+     "https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westchester-1",
+     "https://www.nassaucoliseum.com/events/detail/nassau-county-holiday-light-show",
+     "https://www.nassaucoliseum.com/events/group-sales",
+     "https://www.nassaucoliseum.com/events/holiday-deals",
+     "https://www.nassaucoliseum.com/events/seating-charts",
+     "https://www.nassaucoliseum.com/events/ticketmaster-box-office"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1379,
+   "dec_dates_in_text": 2,
+   "seconds": 0.03,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://boldmedia.ticketspice.com/nassau-county-holiday-light-show",
+    "https://oss.ticketmaster.com/aps/nassau1/EN/account/login"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=eventItem entry featured clearfix]": [
+      {
+       "div[class=thumb]": [
+        {
+         "a[href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+          "img"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=info clearfix]": [
+        {
+         "div[class=date]": [
+          {
+           "span[class=m-date__singleDate]": [
+            {
+             "span[class=m-date__month]": [
+              "'December'"
+             ]
+            },
+            {
+             "span[class=m-date__day]": [
+              "'16'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "h3[class=title long_title]": [
+          {
+           "a[href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+            "'Long Island Nets vs Westchester'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=buttons]": [
+          {
+           "a[class=tickets onsalenow href=https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651]": [
+            "'Buy Tickets'",
+            "span"
+           ]
+          },
+          {
+           "a[class=more buttons-hide href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+            "span",
+            "'More Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Events & Tickets')"
+  },
+  {
+   "url": "https://www.nassaucoliseum.com/events/calendar",
+   "final_url": "https://www.nassaucoliseum.com/events/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 32124,
+   "blocked": null,
+   "title": "Event Calendar | Nassau Coliseum",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cmp.osano.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com",
+    "www.nassaucoliseum.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 70,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://www.nassaucoliseum.com/events/calendar",
+     "https://www.nassaucoliseum.com/events/calendar#content",
+     "https://www.nassaucoliseum.com/events/group-sales",
+     "https://www.nassaucoliseum.com/events/holiday-deals",
+     "https://www.nassaucoliseum.com/events/seating-charts",
+     "https://www.nassaucoliseum.com/events/ticketmaster-box-office"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1207,
+   "dec_dates_in_text": 0,
+   "seconds": 2.31,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://oss.ticketmaster.com/aps/nassau1/EN/account/login"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 active href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 active href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Event Calendar')"
+  },
+  {
+   "url": "https://www.nassaucoliseum.com/events/group-sales",
+   "final_url": "https://www.nassaucoliseum.com/events/group-sales",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 31728,
+   "blocked": null,
+   "title": "Group Sales | Nassau Coliseum",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cmp.osano.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com",
+    "www.nassaucoliseum.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 71,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://www.nassaucoliseum.com/events/calendar",
+     "https://www.nassaucoliseum.com/events/group-sales",
+     "https://www.nassaucoliseum.com/events/group-sales#content",
+     "https://www.nassaucoliseum.com/events/holiday-deals",
+     "https://www.nassaucoliseum.com/events/seating-charts",
+     "https://www.nassaucoliseum.com/events/ticketmaster-box-office"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1410,
+   "dec_dates_in_text": 0,
+   "seconds": 2.0,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://oss.ticketmaster.com/aps/nassau1/EN/account/login"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 active href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 active href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Group Sales')"
+  },
+  {
+   "url": "https://nassaucoliseum.com/events",
+   "final_url": "https://nassaucoliseum.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 49623,
+   "blocked": null,
+   "title": "Events | Nassau Coliseum",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cmp.osano.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com",
+    "www.nassaucoliseum.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 77,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651AABDF536B__;!!P9g1NVG6!q9c8kW9jXRWeh8H4vuGQ9RPZGVQgZLXc0xE3-N8sJsnln_e0mbL3y2CAGq-EwTeC1hwLuaeYw4h1tw$",
+     "https://www.nassaucoliseum.com/events/calendar",
+     "https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westchester-1",
+     "https://www.nassaucoliseum.com/events/detail/nassau-county-holiday-light-show",
+     "https://www.nassaucoliseum.com/events/group-sales",
+     "https://www.nassaucoliseum.com/events/holiday-deals",
+     "https://www.nassaucoliseum.com/events/seating-charts",
+     "https://www.nassaucoliseum.com/events/ticketmaster-box-office"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1379,
+   "dec_dates_in_text": 2,
+   "seconds": 0.08,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://boldmedia.ticketspice.com/nassau-county-holiday-light-show",
+    "https://oss.ticketmaster.com/aps/nassau1/EN/account/login"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul": [
+      {
+       "li": [
+        {
+         "a[class=page_41 href=https://www.nassaucoliseum.com/events/calendar]": [
+          "'Event Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_42 gh_page_redirect page_42 href=https://oss.ticketmaster.com/aps/nassau1/EN/account/login]": [
+          "'Account Manager'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_43 href=https://www.nassaucoliseum.com/events/group-sales]": [
+          "'Group Sales'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_44 href=https://www.nassaucoliseum.com/events/seating-charts]": [
+          "'Seating Charts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_45 href=https://www.nassaucoliseum.com/events/ticketmaster-box-office]": [
+          "'Ticketmaster Box Office'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=gh_page page_47 gh_page_redirect page_47 href=https://longisland.gleague.nba.com/]": [
+          "'Long Island Nets'"
+         ]
+        }
+       ]
+      },
+      {
+       "li": [
+        {
+         "a[class=page_72 href=https://www.nassaucoliseum.com/events/holiday-deals]": [
+          "'Holiday Deals'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=eventItem entry featured clearfix]": [
+      {
+       "div[class=thumb]": [
+        {
+         "a[href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+          "img"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=info clearfix]": [
+        {
+         "div[class=date]": [
+          {
+           "span[class=m-date__singleDate]": [
+            {
+             "span[class=m-date__month]": [
+              "'December'"
+             ]
+            },
+            {
+             "span[class=m-date__day]": [
+              "'16'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "h3[class=title long_title]": [
+          {
+           "a[href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+            "'Long Island Nets vs Westchester'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=buttons]": [
+          {
+           "a[class=tickets onsalenow href=https://urldefense.com/v3/__https://www.ticketmaster.com/event/0000651]": [
+            "'Buy Tickets'",
+            "span"
+           ]
+          },
+          {
+           "a[class=more buttons-hide href=https://www.nassaucoliseum.com/events/detail/long-island-nets-vs-westc]": [
+            "span",
+            "'More Info'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Buy Tickets')"
+  }
+ ]
+}

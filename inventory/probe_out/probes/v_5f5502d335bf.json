@@ -1,0 +1,883 @@
+{
+ "venue_id": "v_5f5502d335bf",
+ "venue_name": "Flux Factory",
+ "probed_at": "2026-12-14T15:17:56+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "wordpress",
+  "tribe_events",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 14,
+ "pages": [
+  {
+   "url": "https://www.fluxfactory.org/events/?ical=1",
+   "final_url": "https://www.fluxfactory.org/events/?ical=1",
+   "status": 200,
+   "content_type": "text/calendar; charset=UTF-8",
+   "bytes": 3719,
+   "blocked": null,
+   "ical_events": 3,
+   "seconds": 3.25,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.fluxfactory.org/events",
+   "final_url": "https://www.fluxfactory.org/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 247718,
+   "blocked": null,
+   "title": "Events for December 2026 \u2013 Flux Factory",
+   "jsonld_types": {
+    "Event": 7
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "How to Be a Hooker",
+    "description": "&lt;p&gt;Join Ethan Shoshan and special guests for a series ",
+    "image": "https://www.fluxfactory.org/wp-content/uploads/2026/11/hooke",
+    "url": "https://www.fluxfactory.org/event/how-to-be-a-hooker/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-11-30T18:00:00-05:00",
+    "endDate": "2026-11-30T20:00:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "Flux IV",
+     "description": "",
+     "url": "",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "56-21 2nd St, Long Island City"
+     },
+     "telephone": "",
+     "sameAs": ""
+    },
+    "performer": "Organization"
+   },
+   "jsonld_events": 7,
+   "jsonld_sample": [
+    {
+     "name": "How to Be a Hooker",
+     "startDate": "2026-11-30T18:00:00-05:00",
+     "doorTime": null,
+     "venue": "Flux IV",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "The Tide Between Us",
+     "startDate": "2026-12-04T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "Flux IV",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Artist Talk: Wallace dos Santos",
+     "startDate": "2026-12-05T15:00:00-05:00",
+     "doorTime": null,
+     "venue": "Flux IV",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.fluxfactory.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 76,
+    "eventish": 20,
+    "eventish_sample": [
+     "https://www.fluxfactory.org/event/analogue-stat-sculpture-text-assemblage-tactility/",
+     "https://www.fluxfactory.org/event/artist-talk-wallace-dos-santos/",
+     "https://www.fluxfactory.org/event/how-to-be-a-hooker-2/",
+     "https://www.fluxfactory.org/event/how-to-be-a-hooker-3/",
+     "https://www.fluxfactory.org/event/how-to-be-a-hooker/",
+     "https://www.fluxfactory.org/event/the-tide-between-us/",
+     "https://www.fluxfactory.org/event/your-kunst-is-your-waffle/",
+     "https://www.fluxfactory.org/events/2026-11-30/",
+     "https://www.fluxfactory.org/events/2026-12-04/",
+     "https://www.fluxfactory.org/events/2026-12-05/",
+     "https://www.fluxfactory.org/events/2026-12-13/",
+     "https://www.fluxfactory.org/events/2026-12-14/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.fluxfactory.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://www.fluxfactory.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fwww.fluxfactory.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Flux+Factory+Flux+Factory",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fwww.fluxfactory.org%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Flux+Factory+Flux+Factory",
+     "https://www.fluxfactory.org/events/month/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 6150,
+   "dec_dates_in_text": 24,
+   "seconds": 5.12,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.fluxfactory.org/comments/feed/",
+    "https://www.fluxfactory.org/events/feed/",
+    "https://www.fluxfactory.org/feed/",
+    "https://www.fluxfactory.org/wp-json/",
+    "https://www.fluxfactory.org/wp-json/tribe/events/v1/",
+    "https://www.fluxfactory.org/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'Month'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://www.fluxfactory.org/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://www.fluxfactory.org/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://www.fluxfactory.org/events/today/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'Month'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://www.fluxfactory.org/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://www.fluxfactory.org/events/month/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://www.fluxfactory.org/events/today/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://www.fluxfactory.org/events/month/2026-11/]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://www.fluxfactory.org/events/month/]": [
+          "'This Month'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'2026-12-14'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'December 2026'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-30T18:00:00-05:00",
+    "2026-12-04T19:00:00-05:00",
+    "2026-12-05T15:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 14,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.fluxfactory.org/fluxiv/",
+   "final_url": "https://www.fluxfactory.org/fluxiv/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 87493,
+   "blocked": null,
+   "title": "Flux IV \u2013 Flux Factory",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "www.fluxfactory.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 48,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4290,
+   "dec_dates_in_text": 0,
+   "seconds": 4.01,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.fluxfactory.org/comments/feed/",
+    "https://www.fluxfactory.org/feed/",
+    "https://www.fluxfactory.org/wp-json/",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2Ffluxiv%2F",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2Ffluxiv%2F&#038;format=xml",
+    "https://www.fluxfactory.org/wp-json/tribe/events/v1/",
+    "https://www.fluxfactory.org/wp-json/wp/v2/pages/30439"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.fluxfactory.org/",
+   "final_url": "https://www.fluxfactory.org/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 100732,
+   "blocked": null,
+   "title": "Flux Factory \u2013 A not-for-profit arts community space in Queens",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "www.fluxfactory.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 51,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.fluxfactory.org/event/analogue-stat-sculpture-text-assemblage-tactility/",
+     "https://www.fluxfactory.org/event/how-to-be-a-hooker-2/",
+     "https://www.fluxfactory.org/event/how-to-be-a-hooker-3/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1769,
+   "dec_dates_in_text": 0,
+   "seconds": 2.48,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.fluxfactory.org/comments/feed/",
+    "https://www.fluxfactory.org/feed/",
+    "https://www.fluxfactory.org/wp-json/",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2F",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2F&#038;format=xml",
+    "https://www.fluxfactory.org/wp-json/tribe/events/v1/",
+    "https://www.fluxfactory.org/wp-json/wp/v2/pages/18032"
+   ],
+   "skeleton": [
+    {
+     "div[class=ect-list-post style-1 ect-simple-event future id=event-84598]": [
+      {
+       "div[class=ect-list-post-left]": [
+        {
+         "div[class=ect-list-img]": [
+          {
+           "a[href=https://www.fluxfactory.org/event/how-to-be-a-hooker-2/]": [
+            {
+             "div[class=ect-list-date]": [
+              {
+               "div[class=ect-date-area default-schedule]": [
+                {
+                 "span[class=ev-day]": [
+                  "'14'"
+                 ]
+                },
+                {
+                 "span[class=ev-mo]": [
+                  "'December'"
+                 ]
+                },
+                {
+                 "span[class=ev-yr]": [
+                  "'2026'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'left-post close'",
+      {
+       "div[class=ect-list-post-right]": [
+        {
+         "div[class=ect-list-post-right-table]": [
+          {
+           "div[class=ect-list-description]": [
+            {
+             "h2[class=ect-list-title]": [
+              {
+               "a[class=ect-event-url href=https://www.fluxfactory.org/event/how-to-be-a-hooker-2/]": [
+                "'How to Be a Hooker'"
+               ]
+              }
+             ]
+            },
+            "'Event Content'",
+            {
+             "div[class=ect-event-content]": [
+              {
+               "p": [
+                "'Join Ethan Shoshan and special guests fo'"
+               ]
+              }
+             ]
+            },
+            {
+             "a[class=ect-events-read-more href=https://www.fluxfactory.org/event/how-to-be-a-hooker-2/]": [
+              "'View event details'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=ect-list-venue default-venue]": [
+            {
+             "span[class=ect-icon]": [
+              "i[class=ect-icon-location]"
+             ]
+            },
+            "'Event Venue Info'",
+            {
+             "span[class=ect-venue-details ect-address]": [
+              {
+               "div": [
+                "'Flux IV,'",
+                {
+                 "span[class=tribe-address]": [
+                  "span[class=tribe-street-address]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=ect-google]": [
+                {
+                 "a[class=tribe-events-gmap href=https://maps.google.com/maps?f=q&source=s_q&hl=en&geocode=&q=56-21+2nd]": [
+                  "'+ Google Map'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'right-wrapper close'"
+     ]
+    },
+    {
+     "div[class=ect-list-description]": [
+      {
+       "h2[class=ect-list-title]": [
+        {
+         "a[class=ect-event-url href=https://www.fluxfactory.org/event/how-to-be-a-hooker-2/]": [
+          "'How to Be a Hooker'"
+         ]
+        }
+       ]
+      },
+      "'Event Content'",
+      {
+       "div[class=ect-event-content]": [
+        {
+         "p": [
+          "'Join Ethan Shoshan and special guests fo'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=ect-events-read-more href=https://www.fluxfactory.org/event/how-to-be-a-hooker-2/]": [
+        "'View event details'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Upcoming Events')"
+  },
+  {
+   "url": "webcal://www.fluxfactory.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "final_url": "webcal://www.fluxfactory.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "status": -1,
+   "content_type": "",
+   "bytes": 117,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 117,
+   "dec_dates_in_text": 0,
+   "seconds": 0.0,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('iCalendar')"
+  },
+  {
+   "url": "https://www.fluxfactory.org/residency/",
+   "final_url": "https://www.fluxfactory.org/residency/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 79427,
+   "blocked": null,
+   "title": "Residency \u2013 Flux Factory",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "www.fluxfactory.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 53,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6289,
+   "dec_dates_in_text": 0,
+   "seconds": 7.01,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.fluxfactory.org/comments/feed/",
+    "https://www.fluxfactory.org/feed/",
+    "https://www.fluxfactory.org/residency/feed/",
+    "https://www.fluxfactory.org/wp-json/",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2Fresidency%2F",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2Fresidency%2F&#038;format=xml",
+    "https://www.fluxfactory.org/wp-json/tribe/events/v1/",
+    "https://www.fluxfactory.org/wp-json/wp/v2/pages/1083"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Artist-in-Residency')"
+  },
+  {
+   "url": "https://www.fluxfactory.org/past-events/",
+   "final_url": "https://www.fluxfactory.org/past-events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 752899,
+   "blocked": null,
+   "title": "Past Events \u2013 Flux Factory",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events"
+   ],
+   "script_hosts": [
+    "www.fluxfactory.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 811,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://www.fluxfactory.org/alchemical-projections/",
+     "https://www.fluxfactory.org/alchemical-projections/",
+     "https://www.fluxfactory.org/physical-audit-by-cassandra-thornton/",
+     "https://www.fluxfactory.org/physical-audit-by-cassandra-thornton/",
+     "https://www.fluxfactory.org/special-musical-screening-of-marie-losiers-papal-broken-dance-cet-air-la-and-other-videos/"
+    ],
+    "pagination": []
+   },
+   "text_len": 86238,
+   "dec_dates_in_text": 4,
+   "seconds": 5.0,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.fluxfactory.org/comments/feed/",
+    "https://www.fluxfactory.org/feed/",
+    "https://www.fluxfactory.org/wp-json/",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2Fpast-events%2F",
+    "https://www.fluxfactory.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.fluxfactory.org%2Fpast-events%2F&#038;format=xml",
+    "https://www.fluxfactory.org/wp-json/tribe/events/v1/",
+    "https://www.fluxfactory.org/wp-json/wp/v2/pages/20615"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Past Events')"
+  }
+ ]
+}

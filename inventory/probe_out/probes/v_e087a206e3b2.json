@@ -1,0 +1,3282 @@
+{
+ "venue_id": "v_e087a206e3b2",
+ "venue_name": "Hi-ARTS",
+ "probed_at": "2026-12-14T15:17:56+00:00",
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "http://www.hi-artsnyc.org/calendar",
+   "final_url": "http://www.hi-artsnyc.org/calendar",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 337130,
+   "blocked": null,
+   "title": "Calendar \u2014 Hi-ARTS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 110,
+    "eventish": 8,
+    "eventish_sample": [
+     "http://www.hi-artsnyc.org/events/artist-lab-pitch-prep-project-proposals",
+     "http://www.hi-artsnyc.org/events/artist-lap-perfect-pitch-artist-bio-and-statement",
+     "http://www.hi-artsnyc.org/events/taor-celebration-of-movement-and-memory",
+     "http://www.hi-artsnyc.org/events/taor-closing-ceremony",
+     "http://www.hi-artsnyc.org/events/wip-duel",
+     "http://www.hi-artsnyc.org/events/wip-the-bad-american",
+     "http://www.hi-artsnyc.org/events/wip-the-line",
+     "https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3BwrWVjRW2ZIL5DGPH5hj3-A/viewform"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5104,
+   "dec_dates_in_text": 0,
+   "seconds": 0.98,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection header-nav-item--active]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection header-nav-item--active]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.hi-artsnyc.org/",
+   "final_url": "http://www.hi-artsnyc.org/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 484879,
+   "blocked": null,
+   "title": "Hi-ARTS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 258,
+    "eventish": 5,
+    "eventish_sample": [
+     "http://www.hi-artsnyc.org/events/wip-duel",
+     "http://www.hi-artsnyc.org/events/wip-the-bad-american",
+     "http://www.hi-artsnyc.org/events/wip-the-line",
+     "https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3BwrWVjRW2ZIL5DGPH5hj3-A/viewform",
+     "https://www.downtownbrooklyn.com/listing/l10-arts-and-cultural-center/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 30106,
+   "dec_dates_in_text": 0,
+   "seconds": 1.69,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.hi-artsnyc.org/events?tag=Robyn+Ayers",
+   "final_url": "http://www.hi-artsnyc.org/events?tag=Robyn+Ayers",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 171271,
+   "blocked": null,
+   "title": "Events \u2014 Hi-ARTS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 94,
+    "eventish": 5,
+    "eventish_sample": [
+     "http://www.hi-artsnyc.org/events/artist-lab-pitch-prep-project-proposals",
+     "http://www.hi-artsnyc.org/events/artist-lab-pitch-prep-project-proposals?format=ical",
+     "http://www.hi-artsnyc.org/events/artist-lap-perfect-pitch-artist-bio-and-statement",
+     "http://www.hi-artsnyc.org/events/artist-lap-perfect-pitch-artist-bio-and-statement?format=ical",
+     "https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3BwrWVjRW2ZIL5DGPH5hj3-A/viewform"
+    ],
+    "ical": [
+     "http://www.hi-artsnyc.org/events/artist-lab-pitch-prep-project-proposals?format=ical",
+     "http://www.hi-artsnyc.org/events/artist-lap-perfect-pitch-artist-bio-and-statement?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 2504,
+   "dec_dates_in_text": 0,
+   "seconds": 1.71,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": true,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Robyn Ayers')"
+  },
+  {
+   "url": "http://www.hi-artsnyc.org/events?tag=Tanya+Birl-Torres",
+   "final_url": "http://www.hi-artsnyc.org/events?tag=Tanya+Birl-Torres",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 259482,
+   "blocked": null,
+   "title": "Events \u2014 Hi-ARTS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 93,
+    "eventish": 5,
+    "eventish_sample": [
+     "http://www.hi-artsnyc.org/events/taor-celebration-of-movement-and-memory",
+     "http://www.hi-artsnyc.org/events/taor-celebration-of-movement-and-memory?format=ical",
+     "http://www.hi-artsnyc.org/events/the-zora-project",
+     "http://www.hi-artsnyc.org/events/the-zora-project?format=ical",
+     "https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3BwrWVjRW2ZIL5DGPH5hj3-A/viewform"
+    ],
+    "ical": [
+     "http://www.hi-artsnyc.org/events/taor-celebration-of-movement-and-memory?format=ical",
+     "http://www.hi-artsnyc.org/events/the-zora-project?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 2521,
+   "dec_dates_in_text": 0,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": true,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Tanya Birl-Torres')"
+  },
+  {
+   "url": "http://www.hi-artsnyc.org/events/wip-duel",
+   "final_url": "http://www.hi-artsnyc.org/events/wip-duel",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 189919,
+   "blocked": null,
+   "title": "WORK IN PROCESS: DUEL \u2014 Hi-ARTS \u2014 Hi-ARTS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "WORK IN PROCESS: DUEL \u2014 Hi-ARTS \u2014 Hi-ARTS",
+    "startDate": "2027-03-25T19:00:00-0400",
+    "endDate": "2027-03-25T21:00:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/63332f1a3de7c41be7330d"
+    ],
+    "location": {
+     "name": "Hi-ARTS",
+     "address": "10 Lafayette Avenue\nBrooklyn, NY, 11217\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "WORK IN PROCESS: DUEL \u2014 Hi-ARTS \u2014 Hi-ARTS",
+     "startDate": "2027-03-25T19:00:00-0400",
+     "doorTime": null,
+     "venue": "Hi-ARTS",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 93,
+    "eventish": 5,
+    "eventish_sample": [
+     "http://www.hi-artsnyc.org/events/wip-duel#page",
+     "http://www.hi-artsnyc.org/events/wip-duel?format=ical",
+     "http://www.hi-artsnyc.org/events/wip-the-bad-american",
+     "http://www.hi-artsnyc.org/events/wip-the-line",
+     "https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3BwrWVjRW2ZIL5DGPH5hj3-A/viewform"
+    ],
+    "ical": [
+     "http://www.hi-artsnyc.org/events/wip-duel?format=ical",
+     "http://www.hi-artsnyc.org/critical-breaks-residency",
+     "http://www.hi-artsnyc.org/events?category=CRITICAL+BREAKS"
+    ],
+    "pagination": []
+   },
+   "text_len": 3916,
+   "dec_dates_in_text": 0,
+   "seconds": 1.8,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-03-25T19:00:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Mar 25')"
+  },
+  {
+   "url": "http://www.hi-artsnyc.org/events/wip-the-line",
+   "final_url": "http://www.hi-artsnyc.org/events/wip-the-line",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 189090,
+   "blocked": null,
+   "title": "WORK IN PROCESS: The Line \u2014 Hi-ARTS \u2014 Hi-ARTS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "WORK IN PROCESS: The Line \u2014 Hi-ARTS \u2014 Hi-ARTS",
+    "startDate": "2027-04-29T19:00:00-0400",
+    "endDate": "2027-04-29T21:00:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/63332f1a3de7c41be7330d"
+    ],
+    "location": {
+     "name": "Hi-ARTS",
+     "address": "10 Lafayette Avenue\nBrooklyn, NY, 11217\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "WORK IN PROCESS: The Line \u2014 Hi-ARTS \u2014 Hi-ARTS",
+     "startDate": "2027-04-29T19:00:00-0400",
+     "doorTime": null,
+     "venue": "Hi-ARTS",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 92,
+    "eventish": 4,
+    "eventish_sample": [
+     "http://www.hi-artsnyc.org/events/wip-duel",
+     "http://www.hi-artsnyc.org/events/wip-the-line#page",
+     "http://www.hi-artsnyc.org/events/wip-the-line?format=ical",
+     "https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3BwrWVjRW2ZIL5DGPH5hj3-A/viewform"
+    ],
+    "ical": [
+     "http://www.hi-artsnyc.org/events/wip-the-line?format=ical",
+     "http://www.hi-artsnyc.org/critical-breaks-residency",
+     "http://www.hi-artsnyc.org/events?category=CRITICAL+BREAKS"
+    ],
+    "pagination": []
+   },
+   "text_len": 3876,
+   "dec_dates_in_text": 0,
+   "seconds": 2.08,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-04-29T19:00:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Apr 29')"
+  },
+  {
+   "url": "http://www.hi-artsnyc.org/artist-opportunities",
+   "final_url": "http://www.hi-artsnyc.org/artist-opportunities",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 228064,
+   "blocked": null,
+   "title": "Artist Residencies \u2014 Hi-ARTS",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 82,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3BwrWVjRW2ZIL5DGPH5hj3-A/viewform"
+    ],
+    "ical": [
+     "http://www.hi-artsnyc.org/critical-breaks-residency"
+    ],
+    "pagination": []
+   },
+   "text_len": 4546,
+   "dec_dates_in_text": 0,
+   "seconds": 1.73,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder header-nav-item--active]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--active]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nav[class=header-nav-list]": [
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/calendar]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'About'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=about]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/mission]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Mission'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/history]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'History'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/artists]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artists'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/team]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Team'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/annual-report]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Reports'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder header-nav-item--active]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Programming'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=programming]": [
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--active]": [
+            {
+             "a[href=/artist-opportunities]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Artist Residencies'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/civic-engagement]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Civic Engagement'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/hiarts-online]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Hi-ARTS Online'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--folder]": [
+        {
+         "button[class=header-nav-folder-title]": [
+          {
+           "span[class=header-nav-folder-title-text]": [
+            "'Space Rentals'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-nav-folder-content id=space-rentals]": [
+          {
+           "div[class=header-nav-folder-item]": [
+            {
+             "a[href=/rental]": [
+              {
+               "span[class=header-nav-folder-item-content]": [
+                "'Rental Program Info'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-nav-folder-item header-nav-folder-item--external]": [
+            {
+             "a[href=https://docs.google.com/forms/d/e/1FAIpQLSdz_d9lyiNlId6Jf4Re1cdPr-3Bwr]": [
+              "'Join Rental Community'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-nav-item header-nav-item--collection]": [
+        {
+         "a[href=/contact]": [
+          "'Contact'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Artist Residencies')"
+  }
+ ]
+}
