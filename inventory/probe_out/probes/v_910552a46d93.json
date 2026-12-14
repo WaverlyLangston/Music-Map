@@ -1,0 +1,2692 @@
+{
+ "venue_id": "v_910552a46d93",
+ "venue_name": "Kingsland Homestead",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "wordpress",
+  "eventbrite_widget",
+  "nextjs",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "http://www.queenshistoricalsociety.org/visit/events",
+   "final_url": "http://www.queenshistoricalsociety.org/visit/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 49642,
+   "blocked": null,
+   "title": "Events  |   \n\n      Queen Historical Society \u2013 Kingsland Homestead",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "queenshistoricalsociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 57,
+    "eventish": 14,
+    "eventish_sample": [
+     "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+     "https://queenshistoricalsociety.org/events/all-aboard-the-annual-qhs-holiday-house-tour/",
+     "https://queenshistoricalsociety.org/events/author-nicholas-freudenberg-at-qhs/",
+     "https://queenshistoricalsociety.org/events/between-donald-trump-and-zohran-mamdani-will-the-flushing-remonstrance-long-endure/",
+     "https://queenshistoricalsociety.org/events/bill-blyer-presents-long-island-and-the-civil-war/",
+     "https://queenshistoricalsociety.org/events/celebrating-casa-and-su-casa-programs-2026/",
+     "https://queenshistoricalsociety.org/events/fabric-greeting-card-workshop/",
+     "https://queenshistoricalsociety.org/events/fireboats-of-the-fdny-by-david-a-rocco-at-qhs/",
+     "https://queenshistoricalsociety.org/events/from-dinkins-to-willets-point-coalition-politics-and-the-search-for-civic-unity-in-queens/",
+     "https://queenshistoricalsociety.org/events/growing-up-rego-park-book-release-lecture/",
+     "https://queenshistoricalsociety.org/events/hidden-histories-of-jazz-age-new-york-at-qhs/",
+     "https://queenshistoricalsociety.org/events/rafael-herrin-ferri-presents-all-the-queens-gardens/"
+    ],
+    "ical": [
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org",
+     "http://www.queenshistoricalsociety.org/visit/events",
+     "http://www.queenshistoricalsociety.org/visit/location-hours",
+     "http://www.queenshistoricalsociety.org/visit/events"
+    ],
+    "pagination": []
+   },
+   "text_len": 3185,
+   "dec_dates_in_text": 0,
+   "seconds": 1.41,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://queenshistoricalsociety.org/wp-json/",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2F",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2F&#038;format=xml",
+    "https://queenshistoricalsociety.org/wp-json/wp/v2/pages/18"
+   ],
+   "skeleton": [
+    {
+     "div[class=card event-card]": [
+      {
+       "div[class=card-content]": [
+        {
+         "div[class=content-text]": [
+          {
+           "p[class=content-headline]": [
+            "'39th Annual Holiday Tour!'"
+           ]
+          },
+          {
+           "p[class=content-des]": [
+            "'Join us at Kingsland on December 13th fo'"
+           ]
+          }
+         ]
+        },
+        "'END CARD-TEXT'"
+       ]
+      },
+      "'END CARD CONTENT'",
+      {
+       "div[class=card-date]": [
+        {
+         "div[class=row]": [
+          {
+           "div[class=col-sm-12 col-md-12 col-lg-6]": [
+            {
+             "p[class=day]": [
+              "'Saturday'"
+             ]
+            },
+            {
+             "p[class=date]": [
+              "'December 13th, 2026'"
+             ]
+            },
+            {
+             "p[class=time]": [
+              "'12:00 pm'"
+             ]
+            }
+           ]
+          },
+          "'END COL'",
+          {
+           "div[class=col-sm-12 col-md-12 col-lg-6]": [
+            {
+             "a[href=https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/]": [
+              {
+               "div[class=btn btn-sm]": [
+                "'Learn More'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'END NESTED COL'"
+         ]
+        },
+        "'END NESTED ROW'"
+       ]
+      },
+      "'END CARD-DATE'"
+     ]
+    },
+    {
+     "div[class=card event-card]": [
+      {
+       "div[class=card-content]": [
+        {
+         "div[class=content-text]": [
+          {
+           "p[class=content-headline]": [
+            "'From Dinkins to Willets Point: Coalition'"
+           ]
+          },
+          {
+           "p[class=content-des]": [
+            "'Join us at Kingsland for a historic book'"
+           ]
+          }
+         ]
+        },
+        "'END CARD-TEXT'"
+       ]
+      },
+      "'END CARD CONTENT'",
+      {
+       "div[class=card-date]": [
+        {
+         "div[class=row]": [
+          {
+           "div[class=col-sm-12 col-md-12 col-lg-6]": [
+            {
+             "p[class=day]": [
+              "'Sunday'"
+             ]
+            },
+            {
+             "p[class=date]": [
+              "'November 22nd, 2026'"
+             ]
+            },
+            {
+             "p[class=time]": [
+              "'3:30 pm'"
+             ]
+            }
+           ]
+          },
+          "'END COL'",
+          {
+           "div[class=col-sm-12 col-md-12 col-lg-6]": [
+            {
+             "a[href=https://queenshistoricalsociety.org/events/from-dinkins-to-willets-poi]": [
+              {
+               "div[class=btn btn-sm]": [
+                "'Learn More'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'END NESTED COL'"
+         ]
+        },
+        "'END NESTED ROW'"
+       ]
+      },
+      "'END CARD-DATE'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.queenshistoricalsociety.org/",
+   "final_url": "http://www.queenshistoricalsociety.org/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 42907,
+   "blocked": null,
+   "title": "Queen Historical Society \u2013 Kingsland Homestead",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "queenshistoricalsociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 55,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+     "https://queenshistoricalsociety.org/events/fabric-greeting-card-workshop/",
+     "https://queenshistoricalsociety.org/events/from-dinkins-to-willets-point-coalition-politics-and-the-search-for-civic-unity-in-queens/",
+     "https://queenshistoricalsociety.org/events/we-cant-wait-to-welcome-you-back/"
+    ],
+    "ical": [
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org",
+     "http://www.queenshistoricalsociety.org/",
+     "http://www.queenshistoricalsociety.org/visit/location-hours",
+     "http://www.queenshistoricalsociety.org/visit/events"
+    ],
+    "pagination": []
+   },
+   "text_len": 2172,
+   "dec_dates_in_text": 0,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12087.714363911617!2d-73.8241469!3d40.7635953!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xf42c93721b2b6cab!2sQueens+Historical+Society!5e0!3m2!1sen!2sus!4v1496251318988"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://queenshistoricalsociety.org/wp-json/"
+   ],
+   "skeleton": [
+    {
+     "div[class=carousel-inner]": [
+      {
+       "div[class=item active]": [
+        "img[class=attachment-full size-full]",
+        {
+         "div[class=carousel-caption]": [
+          {
+           "h3[class=slider-subhead]": [
+            "'39th Annual Holiday Tour!'"
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[class=btn btn-lg btn-primary href=https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/]": [
+              "'Learn More'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'item active'",
+      {
+       "div[class=item]": [
+        "img[class=attachment-full size-full]",
+        {
+         "div[class=carousel-caption]": [
+          {
+           "h3[class=slider-subhead]": [
+            "'This Giving Tuesday, Give the Gift of Qu'"
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[class=btn btn-lg btn-primary href=https://queenshistoricalsociety.org/featured/from-dinkins-to-willets-p]": [
+              "'Learn More'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=item]": [
+        "img[class=attachment-full size-full]",
+        {
+         "div[class=carousel-caption]": [
+          {
+           "h3[class=slider-subhead]": [
+            "'From Dinkins to Willets Point: Coalition'"
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[class=btn btn-lg btn-primary href=https://queenshistoricalsociety.org/events/from-dinkins-to-willets-poi]": [
+              "'Learn More'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=item]": [
+        "img[class=attachment-full size-full]",
+        {
+         "div[class=carousel-caption]": [
+          {
+           "h3[class=slider-subhead]": [
+            "'Fabric Greeting Card Workshop'"
+           ]
+          },
+          {
+           "p": [
+            {
+             "a[class=btn btn-lg btn-primary href=https://queenshistoricalsociety.org/events/fabric-greeting-card-worksh]": [
+              "'Learn More'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=carousel-caption]": [
+      {
+       "h3[class=slider-subhead]": [
+        "'From Dinkins to Willets Point: Coalition'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[class=btn btn-lg btn-primary href=https://queenshistoricalsociety.org/events/from-dinkins-to-willets-poi]": [
+          "'Learn More'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator",
+   "final_url": "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 179444,
+   "blocked": null,
+   "title": "39th Annual Holly Tour Tickets, Multiple dates | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Festival": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Festival",
+    "name": "39th Annual Holly Tour",
+    "description": "Join us at Kingsland Homestead for an annual holiday tour",
+    "url": "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-",
+    "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "Queens Historical Society",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Flushing",
+      "addressRegion": "NY",
+      "addressCountry": "US",
+      "streetAddress": "143-35 37th Avenue, Flushing, NY 11354"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Queens Historical Society",
+     "url": "https://www.eventbrite.com/o/queens-historical-society-10724",
+     "description": "In an ever-changing borough that continues to undergo widesp"
+    },
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "inLanguage": "en-US",
+    "startDate": "2026-12-13T12:00:00-05:00",
+    "endDate": "2026-12-13T16:00:00-05:00"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "39th Annual Holly Tour",
+     "startDate": "2026-12-13T12:00:00-05:00",
+     "doorTime": null,
+     "venue": "Queens Historical Society",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "2004790069064",
+       "name": "39th Annual Holly Tour",
+       "summary": "Join us at Kingsland Homestead for an annual holiday tour",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-13T12:00:00",
+        "utc": "2026-12-13T17:00:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2026-12-13T16:00:00",
+        "utc": "2026-12-13T21:00:00Z"
+       },
+       "organizationId": "14048744609",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en_US",
+       "currency": "USD",
+       "isParentEvent": true,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-",
+       "status": "completed",
+       "organizer": {
+        "id": "1072470105",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+        "name": "Queens Historical Society",
+        "description": "In an ever-changing borough that continues to undergo widesp",
+        "url": "https://www.eventbrite.com/o/queens-historical-society-10724",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": false,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 768,
+        "hostingSince": 10,
+        "totalAttendees": 3778
+       },
+       "hideStartDate": false,
+       "hideEndDate": false,
+       "formatId": "5",
+       "created": "2026-11-12T20:22:06Z",
+       "isOnline": false,
+       "isSeries": true,
+       "seriesId": "2004790069064",
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        1,
+        {
+         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": null
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        0
+       ],
+       "supporters": [
+        0
+       ]
+      },
+      "taxonomies": {
+       "category": "Community",
+       "subcategory": "Historic",
+       "format": "Festival"
+      },
+      "artistInfo": null,
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        1,
+        {
+         "type": "text",
+         "text": "<p><strong>The Annual Holiday Historic House Tour is Back!</",
+         "alignment": "left",
+         "url": null,
+         "alt": null,
+         "caption": null,
+         "imageId": null,
+         "originalUrl": null,
+         "width": null,
+         "height": null,
+         "embedUrl": null
+        }
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": null,
+        "parking": null,
+        "agenda": null,
+        "lineup": null
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "sales_ended",
+       "startSalesDate": null,
+       "messageCode": "tickets_sold_out",
+       "messageType": "canonical",
+       "message": "Sold Out"
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": null,
+        "parking": null,
+        "doorTime": null,
+        "locationType": "in_person",
+        "durationInMinutes": null,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "custom",
+        "isRefundAllowed": false,
+        "validDays": 6,
+        "refundRequestOrganizer": false
+       }
+      },
+      "seo": {
+       "isIndexable": false,
+       "offersSchema": [
+        0
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "39th-annual-holly-tour-tickets-2004790069064"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/39th-annual-holly-tour-tickets-2004790069064"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 101,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator",
+     "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator#location",
+     "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2588,
+   "dec_dates_in_text": 0,
+   "seconds": 1.49,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/ny--new-york/community--festival",
+    "https://www.eventbrite.com/d/ny--new-york/festival",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/d/united-states--new-york/events",
+    "https://www.eventbrite.com/d/united-states/events",
+    "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator#location"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-13T12:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+   "final_url": "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 52909,
+   "blocked": null,
+   "title": "39th Annual Holiday Tour!  |   \n\n      Queen Historical Society \u2013 Kingsland Homestead",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "queenshistoricalsociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+     "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator"
+    ],
+    "ical": [
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+     "https://queenshistoricalsociety.org/visit/location-hours",
+     "https://queenshistoricalsociety.org/visit/events"
+    ],
+    "pagination": []
+   },
+   "text_len": 8606,
+   "dec_dates_in_text": 2,
+   "seconds": 0.27,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069064?aff=oddtdtcreator"
+   ],
+   "api_hints": [
+    "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/feed/",
+    "https://queenshistoricalsociety.org/wp-json/",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2F39th-annual-holiday-tour%2F",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2F39th-annual-holiday-tour%2F&#038;format=xml",
+    "https://queenshistoricalsociety.org/wp-json/wp/v2/posts/6486"
+   ],
+   "skeleton": [
+    {
+     "div": [
+      {
+       "h1[class=notron-headline]": [
+        "'39th Annual Holiday Tour!'"
+       ]
+      },
+      "img[class=img-responsive]",
+      "p[class=post-text]",
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Date'"
+         ]
+        },
+        "': December 13th, 2026'",
+        "br",
+        {
+         "strong": [
+          "'Time'"
+         ]
+        },
+        "':'",
+        {
+         "strong": [
+          {
+           "mark[class=has-inline-color has-luminous-vivid-orange-color]": [
+            "'12:00 pm.'"
+           ]
+          }
+         ]
+        },
+        "br",
+        {
+         "strong": [
+          "'Price'"
+         ]
+        },
+        "': Non-Members $25, Members $20, Children'",
+        "br",
+        {
+         "strong": [
+          "'Location'"
+         ]
+        },
+        "': In person at Kingsland Homestead, 143-'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "a[href=https://www.eventbrite.com/e/39th-annual-holly-tour-tickets-2004790069]": [
+          "'Get Tickets Here'"
+         ]
+        }
+       ]
+      },
+      "hr[class=wp-block-separator has-css-opacity]",
+      {
+       "p[class=has-text-align-center wp-block-paragraph]": [
+        {
+         "strong": [
+          {
+           "u": [
+            "'The Annual Holiday Historic House Tour i'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Take a trip through Colonial and Victori'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'On Sunday, December 13, five Queens hist'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Tickets for the 39th Annual Holiday Hist'",
+        {
+         "a[href=http://www.queenshistoricalsociety.org]": [
+          "'www.queenshistoricalsociety.org'"
+         ]
+        },
+        "'.'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'The program, which will run from 12 pm u'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Quaker Meeting House (1694) and Lewis La'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'\u201cCon Edison history is intertwined with '"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'The Kingsland Homestead, (the headquarte'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'\u201cThe Queens Historical Society is excite'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'The Voelker Orth Museum, Bird Sanctuary '"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'\u201cWillkommen! The Voelker Orth Museum, Bi'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'The Bowne House, (37-01 Bowne Street), w'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'\u201cJoin us at Bowne House for a charming t'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'The Lewis Latimer House Museum (31-41 13'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'\u201cThe holidays are here and so are the sp'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Lastly, is the Quaker Meeting House, (13'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'\u201cThe Quaker Meeting House is ready to we'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'VIPs planned to be present include, Quee'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'PHOTO OP: 11:45am at Kingsland Homestead'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Tickets for the 39th Annual Holiday Hist'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Tickets cost $25 per person, $20 for mem'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'For more information, contact QHS Execut'"
+       ]
+      },
+      {
+       "p[class=has-text-align-center wp-block-paragraph]": [
+        {
+         "strong": [
+          {
+           "u": [
+            "'THE ANNUAL HOLIDAY HOUSE TOUR IS SPONSOR'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "p[class=has-text-align-center wp-block-paragraph]",
+      {
+       "div[class=wp-block-image]": [
+        {
+         "figure[class=aligncenter size-full]": [
+          "img[class=wp-image-6488]"
+         ]
+        }
+       ]
+      },
+      "p[class=wp-block-paragraph]",
+      {
+       "div[class=wp-block-image]": [
+        {
+         "figure[class=aligncenter size-full]": [
+          "img[class=wp-image-6487]"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=has-text-align-center wp-block-paragraph]": [
+        {
+         "strong": [
+          "'AND BROUGHT TO YOU BY'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=row purchase-row]": [
+        {
+         "div[class=col-sm-3]": [
+          {
+           "p[class=price]": [
+            "'$25'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=col-sm-9]": [
+          {
+           "a": [
+            {
+             "div[class=btn side-btn]": [
+              "'RSVP'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Learn More')"
+  },
+  {
+   "url": "https://queenshistoricalsociety.org/events/author-nicholas-freudenberg-at-qhs/",
+   "final_url": "https://queenshistoricalsociety.org/events/author-nicholas-freudenberg-at-qhs/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 35008,
+   "blocked": null,
+   "title": "Author Nicholas Freudenberg at QHS  |   \n\n      Queen Historical Society \u2013 Kingsland Homestead",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "queenshistoricalsociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://queenshistoricalsociety.org/events/author-nicholas-freudenberg-at-qhs/",
+     "https://www.eventbrite.com/e/author-nicholas-freudenberg-at-qhs-tickets-2001782886500?aff=oddtdtcreator"
+    ],
+    "ical": [
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org/events/author-nicholas-freudenberg-at-qhs/",
+     "https://queenshistoricalsociety.org/visit/location-hours",
+     "https://queenshistoricalsociety.org/visit/events"
+    ],
+    "pagination": []
+   },
+   "text_len": 1857,
+   "dec_dates_in_text": 0,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/author-nicholas-freudenberg-at-qhs-tickets-2001782886500?aff=oddtdtcreator"
+   ],
+   "api_hints": [
+    "https://queenshistoricalsociety.org/events/author-nicholas-freudenberg-at-qhs/feed/",
+    "https://queenshistoricalsociety.org/wp-json/",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2Fauthor-nicholas-freudenberg-at-qhs%2F",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2Fauthor-nicholas-freudenberg-at-qhs%2F&#038;format=xml",
+    "https://queenshistoricalsociety.org/wp-json/wp/v2/posts/6444"
+   ],
+   "skeleton": [
+    {
+     "div": [
+      {
+       "h1[class=notron-headline]": [
+        "'Author Nicholas Freudenberg at QHS'"
+       ]
+      },
+      "img[class=img-responsive]",
+      "p[class=post-text]",
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Date'"
+         ]
+        },
+        "': September 25th, 2026'",
+        "br",
+        {
+         "strong": [
+          "'Time'"
+         ]
+        },
+        "':'",
+        {
+         "strong": [
+          {
+           "mark[class=has-inline-color has-luminous-vivid-orange-color]": [
+            "'7:00 pm.'"
+           ]
+          }
+         ]
+        },
+        "br",
+        {
+         "strong": [
+          "'Price'"
+         ]
+        },
+        "': Non-Members $10, Members $5'",
+        "br",
+        {
+         "strong": [
+          "'Location'"
+         ]
+        },
+        "': In person at Kingsland Homestead, 143-'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "a[href=https://www.eventbrite.com/e/author-nicholas-freudenberg-at-qhs-ticket]": [
+          "'Get Tickets Here'"
+         ]
+        }
+       ]
+      },
+      "hr[class=wp-block-separator has-css-opacity]",
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Join us at Kingsland Homestead for a boo'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'In'",
+          {
+           "em": [
+            "'Fighting for New York'"
+           ]
+          },
+          "', public health scholar and activist Nic'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'The event will be held Thursday Septembe'",
+          {
+           "a[href=https://www.google.com/maps/search/143-35+37th+Avenue,+Flushing,+NY,+1]": [
+            "'143-35 37th Avenue, Flushing, NY, 11354'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'$10 for non-members and $5 for QHS membe'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Limited on-site parking is available.'"
+       ]
+      },
+      "p[class=wp-block-paragraph]",
+      "p[class=wp-block-paragraph]",
+      {
+       "div[class=row purchase-row]": [
+        {
+         "div[class=col-sm-3]": [
+          {
+           "p[class=price]": [
+            "'$10'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=col-sm-9]": [
+          {
+           "a": [
+            {
+             "div[class=btn side-btn]": [
+              "'RSVP'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Learn More')"
+  },
+  {
+   "url": "https://queenshistoricalsociety.org/events/woven-in-cloth-the-fabric-of-history/",
+   "final_url": "https://queenshistoricalsociety.org/events/woven-in-cloth-the-fabric-of-history/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 46911,
+   "blocked": null,
+   "title": "Woven in Cloth: The Fabric of History  |   \n\n      Queen Historical Society \u2013 Kingsland Homestead",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "queenshistoricalsociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://queenshistoricalsociety.org/events/woven-in-cloth-the-fabric-of-history/",
+     "https://www.eventbrite.com/e/woven-in-cloth-the-fabric-of-history-tickets-2002642111465?aff=oddtdtcreator"
+    ],
+    "ical": [
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org/events/woven-in-cloth-the-fabric-of-history/",
+     "https://queenshistoricalsociety.org/visit/location-hours",
+     "https://queenshistoricalsociety.org/visit/events"
+    ],
+    "pagination": []
+   },
+   "text_len": 2925,
+   "dec_dates_in_text": 0,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/woven-in-cloth-the-fabric-of-history-tickets-2002642111465?aff=oddtdtcreator"
+   ],
+   "api_hints": [
+    "https://queenshistoricalsociety.org/events/woven-in-cloth-the-fabric-of-history/feed/",
+    "https://queenshistoricalsociety.org/wp-json/",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2Fwoven-in-cloth-the-fabric-of-history%2F",
+    "https://queenshistoricalsociety.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fqueenshistoricalsociety.org%2Fevents%2Fwoven-in-cloth-the-fabric-of-history%2F&#038;format=xml",
+    "https://queenshistoricalsociety.org/wp-json/wp/v2/posts/6457"
+   ],
+   "skeleton": [
+    {
+     "div": [
+      {
+       "h1[class=notron-headline]": [
+        "'Woven in Cloth: The Fabric of History'"
+       ]
+      },
+      "img[class=img-responsive]",
+      "p[class=post-text]",
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Date'"
+         ]
+        },
+        "': Sunday, October 11th, 2026'",
+        "br",
+        {
+         "strong": [
+          "'Time'"
+         ]
+        },
+        "':'",
+        {
+         "strong": [
+          {
+           "mark[class=has-inline-color has-luminous-vivid-orange-color]": [
+            "'2:30 pm.'"
+           ]
+          }
+         ]
+        },
+        "br",
+        {
+         "strong": [
+          "'Price'"
+         ]
+        },
+        "': Non-Members $10, Members $7. Children '",
+        "br",
+        {
+         "strong": [
+          "'Location'"
+         ]
+        },
+        "': In person at Kingsland Homestead, 143-'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "a[href=https://www.eventbrite.com/e/woven-in-cloth-the-fabric-of-history-tick]": [
+          "'Get Tickets Here'"
+         ]
+        }
+       ]
+      },
+      "hr[class=wp-block-separator has-css-opacity]",
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'The history of Queens and greater New Yo'",
+          {
+           "em": [
+            "'Oh, Freedom!'"
+           ]
+          },
+          "'Quilting Project.'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Each quilt features highly detailed visu'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Quilters, Thadine Wormly and Jacqueline '"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Admission is $10 for non-members and $7 '"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Queens Historical Society at Kingsland H'",
+          {
+           "a[href=https://www.google.com/maps/search/143-35+37th+Avenue,+Flushing,+NY,+1]": [
+            "'143-35 37th Avenue, Flushing, NY, 11354'"
+           ]
+          },
+          "'.'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'This program features the work of Quilt-'",
+          {
+           "em": [
+            "'Oh, Freedom!'"
+           ]
+          },
+          "'; a program of the Mid-Hudson Antislaver'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Funding for this program was provided in'"
+         ]
+        }
+       ]
+      },
+      "p[class=wp-block-paragraph]",
+      "p[class=wp-block-paragraph]",
+      {
+       "div[class=wp-block-image]": [
+        {
+         "figure[class=aligncenter size-large is-resized]": [
+          "img[class=wp-image-6458]"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'This program features the work of Quilt-'",
+          {
+           "em": [
+            "'Oh, Freedom!'"
+           ]
+          },
+          "'; a program of the Mid-Hudson Antislaver'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        {
+         "strong": [
+          "'Funding for this program was provided in'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-image]": [
+        {
+         "figure[class=aligncenter size-full is-resized]": [
+          "img[class=wp-image-6073]"
+         ]
+        }
+       ]
+      },
+      "p[class=wp-block-paragraph]",
+      {
+       "div[class=row purchase-row]": [
+        {
+         "div[class=col-sm-3]": [
+          {
+           "p[class=price]": [
+            "'$10'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=col-sm-9]": [
+          {
+           "a": [
+            {
+             "div[class=btn side-btn]": [
+              "'RSVP'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Learn More')"
+  },
+  {
+   "url": "https://queenshistoricalsociety.org/events/we-cant-wait-to-welcome-you-back/",
+   "final_url": "https://queenshistoricalsociety.org/events/we-cant-wait-to-welcome-you-back/",
+   "status": 404,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 42997,
+   "blocked": null,
+   "title": "Page not found  |   \n\n      Queen Historical Society \u2013 Kingsland Homestead",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "queenshistoricalsociety.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 55,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://queenshistoricalsociety.org/events/39th-annual-holiday-tour/",
+     "https://queenshistoricalsociety.org/events/fabric-greeting-card-workshop/",
+     "https://queenshistoricalsociety.org/events/from-dinkins-to-willets-point-coalition-politics-and-the-search-for-civic-unity-in-queens/",
+     "https://queenshistoricalsociety.org/events/we-cant-wait-to-welcome-you-back/",
+     "https://queenshistoricalsociety.org/events/we-cant-wait-to-welcome-you-back/#carousel-example-generic"
+    ],
+    "ical": [
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org",
+     "https://queenshistoricalsociety.org/events/we-cant-wait-to-welcome-you-back/",
+     "https://queenshistoricalsociety.org/visit/location-hours",
+     "https://queenshistoricalsociety.org/visit/events"
+    ],
+    "pagination": []
+   },
+   "text_len": 2200,
+   "dec_dates_in_text": 0,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "why": "linked from venue site ('*Museum Hours For Guided Tours')"
+  }
+ ]
+}

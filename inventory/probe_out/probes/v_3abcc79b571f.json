@@ -1,0 +1,1494 @@
+{
+ "venue_id": "v_3abcc79b571f",
+ "venue_name": "So & So's",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 10,
+ "pages": [
+  {
+   "url": "https://www.soandsosbar.com/calendar/",
+   "final_url": "https://www.soandsosbar.com/calendar/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 54393,
+   "blocked": null,
+   "title": "Calendar | So & So's in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 20,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.soandsosbar.com/event/silvanomonasterios-2/#even",
+    "url": "https://www.soandsosbar.com/event/silvanomonasterios-2/"
+   },
+   "jsonld_events": 20,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 10,
+    "eventish_sample": [
+     "https://www.soandsosbar.com/event/artistdetailscomingsoon1218/",
+     "https://www.soandsosbar.com/event/cameroncampbell/",
+     "https://www.soandsosbar.com/event/dec17pe/",
+     "https://www.soandsosbar.com/event/gabrielle-stravellixmas/",
+     "https://www.soandsosbar.com/event/mamiko17/",
+     "https://www.soandsosbar.com/event/mccarthy2/",
+     "https://www.soandsosbar.com/event/pe1216/",
+     "https://www.soandsosbar.com/event/peterh12/",
+     "https://www.soandsosbar.com/event/silvanomonasterios-2/",
+     "https://www.soandsosbar.com/event/yago-vasquez/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2087,
+   "dec_dates_in_text": 10,
+   "seconds": 0.18,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/silvanomonasterios-2/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 15'"
+             ]
+            },
+            "'Silvano Monasterios'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/mamiko17/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 15'"
+             ]
+            },
+            "'Mamiko Watanabe'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/dec17pe/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Thurs, Dec 17'"
+             ]
+            },
+            "'Private Event'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/pe1216/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 16'"
+             ]
+            },
+            "'Private Event'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/artistdetailscomingsoon1218/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Fri, Dec 18'"
+             ]
+            },
+            "'Live Music'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/gabrielle-stravellixmas/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Sat, Dec 19'"
+             ]
+            },
+            "'Christmas According to Gabrielle Stravel'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/cameroncampbell/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 22'"
+             ]
+            },
+            "'Cameron Campbell'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/mccarthy2/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 22'"
+             ]
+            },
+            "'Chris McCarthy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/peterh12/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 23'"
+             ]
+            },
+            "'Peter Hoerenz'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/yago-vasquez/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 23'"
+             ]
+            },
+            "'Yago Vazquez'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 10,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://soandsosbar.com",
+   "final_url": "https://soandsosbar.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 47564,
+   "blocked": null,
+   "title": "So & So | Piano Bar and Restaurant in Hell's Kitchen, NYC",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 1,
+    "WebPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 37,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.sevenrooms.com/events/ahNzfnNldmVucm9vbXMtc2VjdXJlchwLEg9uaWdodGxvb3BfVmVudWUYgIDmipPJuggM?event_id=ahNzfnNldmVucm9vbXMtc2VjdXJlcjkLEg9uaWdodGxvb3BfVmVudWUYgIDmipPJuggMCxIQc3JfR2VuVmVudWVFdmVudBiAgP7FkLOBCww"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2858,
+   "dec_dates_in_text": 0,
+   "seconds": 0.47,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=rounded]": [
+      {
+       "h2": [
+        "'Faces & Names'"
+       ]
+      },
+      {
+       "p": [
+        "'Reserve your spot for So & So\u2019s Supper C'"
+       ]
+      },
+      {
+       "p": [
+        "a[href=https://www.sevenrooms.com/events/ahNzfnNldmVucm9vbXMtc2VjdXJlchwLEg9u]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.sevenrooms.com/events/ahNzfnNldmVucm9vbXMtc2VjdXJlchwLEg9uaWdodGxvb3BfVmVudWUYgIDmipPJuggM?event_id=ahNzfnNldmVucm9vbXMtc2VjdXJlcjkLEg9uaWdodGxvb3BfVmVudWUYgIDmipPJuggMCxIQc3JfR2VuVmVudWVFdmVudBiAgP7FkLOBCww",
+   "final_url": "https://www.sevenrooms.com/events/ahNzfnNldmVucm9vbXMtc2VjdXJlchwLEg9uaWdodGxvb3BfVmVudWUYgIDmipPJuggM?event_id=ahNzfnNldmVucm9vbXMtc2VjdXJlcjkLEg9uaWdodGxvb3BfVmVudWUYgIDmipPJuggMCxIQc3JfR2VuVmVudWVFdmVudBiAgP7FkLOBCww",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 101292,
+   "blocked": null,
+   "title": "So & So's Events",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "accounts.google.com",
+    "apis.google.com",
+    "cdn.sevenrooms.com",
+    "js.stripe.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 16,
+   "dec_dates_in_text": 0,
+   "seconds": 0.44,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-WP7S5QH5"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.soandsosbar.com/calendar/?p=2",
+   "final_url": "https://www.soandsosbar.com/calendar/?p=2",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 54353,
+   "blocked": null,
+   "title": "Calendar | So & So's in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 20,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.soandsosbar.com/event/silvanomonasterios-2/#even",
+    "url": "https://www.soandsosbar.com/event/silvanomonasterios-2/"
+   },
+   "jsonld_events": 20,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 10,
+    "eventish_sample": [
+     "https://www.soandsosbar.com/event/ariacne12/",
+     "https://www.soandsosbar.com/event/artistdetailscomingsoon1224/",
+     "https://www.soandsosbar.com/event/artistdetailscomingsoon1226/",
+     "https://www.soandsosbar.com/event/axel-tosca/",
+     "https://www.soandsosbar.com/event/liya20grigoryan-/",
+     "https://www.soandsosbar.com/event/newyearsday/",
+     "https://www.soandsosbar.com/event/noachait-/",
+     "https://www.soandsosbar.com/event/nyess-/",
+     "https://www.soandsosbar.com/event/rhyuhn-/",
+     "https://www.soandsosbar.com/event/span-styledisplayblockfont-size5emmargin-bottom1emthurs-nov-26span-closed-copy/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2072,
+   "dec_dates_in_text": 9,
+   "seconds": 0.97,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/artistdetailscomingsoon1224/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Thurs, Dec 24'"
+             ]
+            },
+            "'Melodie Ray's Special Christmas Show'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/span-styledisplayblockfont-size5emmargin-bottom1emthurs-nov-26s]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Fri, Dec 25'"
+             ]
+            },
+            "'CLOSED'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/artistdetailscomingsoon1226/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Sat, Dec 26'"
+             ]
+            },
+            "'Live Music'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/liya20grigoryan-/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 29'"
+             ]
+            },
+            "'Liya Grigoryan'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/noachait-/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Sat, Dec 26'"
+             ]
+            },
+            "'Noa Lee Chait Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/ariacne12/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 29'"
+             ]
+            },
+            "'Ariacne Trujillo'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/rhyuhn-/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 30'"
+             ]
+            },
+            "'Rhyuhn'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/axel-tosca/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 30'"
+             ]
+            },
+            "'Axel Tosca'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/nyess-/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Thurs, Dec 31'"
+             ]
+            },
+            "'The New Year\u2019s Eve Burlesque Soir\u00e9e'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/newyearsday/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Fri, Jan 1'"
+             ]
+            },
+            "'CLOSED'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 10,
+   "why": "linked from venue site ('Previous')"
+  },
+  {
+   "url": "https://www.soandsosbar.com/event/pe1216/",
+   "final_url": "https://www.soandsosbar.com/event/pe1216/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 43512,
+   "blocked": null,
+   "title": "Private Event",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.soandsosbar.com/event/pe1216//#event",
+    "url": "https://www.soandsosbar.com/event/pe1216/",
+    "name": "<span style='display:block;font-size:.5em;margin-bottom:1em'",
+    "description": "We will be closed to the public for a private event. Join us",
+    "startDate": "2026-12-16",
+    "endDate": "2026-12-16",
+    "sameAs": "https://resy.com/cities/new-york-ny/venues/so-and-sos",
+    "organizer": {
+     "@id": "https://www.soandsosbar.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/7546b9a8fa400f4aef04606",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "FoodEstablishment",
+     "@id": "https://www.soandsosbar.com/location/so-and-so/#foodestablis"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "<span style='display:block;font-size:.5em;margin-bottom:1em'>Wed, Dec 16</span> ",
+     "startDate": "2026-12-16",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 29,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.soandsosbar.com/event/pe1216/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1620,
+   "dec_dates_in_text": 3,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-16"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('Wed, Dec 16 Private Event')"
+  },
+  {
+   "url": "https://www.soandsosbar.com/event/dec17pe/",
+   "final_url": "https://www.soandsosbar.com/event/dec17pe/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 43520,
+   "blocked": null,
+   "title": "Private Event",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.soandsosbar.com/event/dec17pe//#event",
+    "url": "https://www.soandsosbar.com/event/dec17pe/",
+    "name": "<span style='display:block;font-size:.5em;margin-bottom:1em'",
+    "description": "We will be closed to the public for a private event. Join us",
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-17",
+    "sameAs": "https://resy.com/cities/new-york-ny/venues/so-and-sos",
+    "organizer": {
+     "@id": "https://www.soandsosbar.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/7546b9a8fa400f4aef04606",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "FoodEstablishment",
+     "@id": "https://www.soandsosbar.com/location/so-and-so/#foodestablis"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "<span style='display:block;font-size:.5em;margin-bottom:1em'>Thurs, Dec 17</span",
+     "startDate": "2026-12-17",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 29,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.soandsosbar.com/event/dec17pe/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1622,
+   "dec_dates_in_text": 3,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-17"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('Thurs, Dec 17 Private Event')"
+  },
+  {
+   "url": "https://soandsosbar.com/calendar",
+   "final_url": "https://soandsosbar.com/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 54393,
+   "blocked": null,
+   "title": "Calendar | So & So's in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 20,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.soandsosbar.com/event/silvanomonasterios-2/#even",
+    "url": "https://www.soandsosbar.com/event/silvanomonasterios-2/"
+   },
+   "jsonld_events": 20,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 10,
+    "eventish_sample": [
+     "https://soandsosbar.com/event/artistdetailscomingsoon1218/",
+     "https://soandsosbar.com/event/cameroncampbell/",
+     "https://soandsosbar.com/event/dec17pe/",
+     "https://soandsosbar.com/event/gabrielle-stravellixmas/",
+     "https://soandsosbar.com/event/mamiko17/",
+     "https://soandsosbar.com/event/mccarthy2/",
+     "https://soandsosbar.com/event/pe1216/",
+     "https://soandsosbar.com/event/peterh12/",
+     "https://soandsosbar.com/event/silvanomonasterios-2/",
+     "https://soandsosbar.com/event/yago-vasquez/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2087,
+   "dec_dates_in_text": 10,
+   "seconds": 0.31,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/silvanomonasterios-2/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 15'"
+             ]
+            },
+            "'Silvano Monasterios'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/mamiko17/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 15'"
+             ]
+            },
+            "'Mamiko Watanabe'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/dec17pe/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Thurs, Dec 17'"
+             ]
+            },
+            "'Private Event'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/pe1216/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 16'"
+             ]
+            },
+            "'Private Event'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/artistdetailscomingsoon1218/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Fri, Dec 18'"
+             ]
+            },
+            "'Live Music'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/gabrielle-stravellixmas/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Sat, Dec 19'"
+             ]
+            },
+            "'Christmas According to Gabrielle Stravel'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/cameroncampbell/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 22'"
+             ]
+            },
+            "'Cameron Campbell'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/mccarthy2/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Tues, Dec 22'"
+             ]
+            },
+            "'Chris McCarthy'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/peterh12/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 23'"
+             ]
+            },
+            "'Peter Hoerenz'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/yago-vasquez/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            {
+             "span": [
+              "'Wed, Dec 23'"
+             ]
+            },
+            "'Yago Vazquez'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 10,
+   "why": "linked from venue site ('What\u2019s Happening')"
+  }
+ ]
+}

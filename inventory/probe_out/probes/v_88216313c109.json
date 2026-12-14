@@ -1,0 +1,143 @@
+{
+ "venue_id": "v_88216313c109",
+ "venue_name": "Gosp\u00ebl",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://www.gospelnyc.com/private-events",
+   "final_url": "https://www.gospelnyc.com/private-events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 15047,
+   "blocked": null,
+   "title": "Private Events",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdn.prod.website-files.com",
+    "code.jquery.com",
+    "d3e54v103j8qbb.cloudfront.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 26,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.gospelnyc.com/events/m/private-event-inquiry",
+     "https://www.gospelnyc.com/events/private-event-inquiry"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1443,
+   "dec_dates_in_text": 0,
+   "seconds": 0.15,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=w-layout-vflex mobile_div_overlay_blue]": [
+      {
+       "h2[class=mobile_heading text-center]": [
+        "'Private Events'"
+       ]
+      },
+      {
+       "p[class=main_body_text center_text]": [
+        "'Our venue is a premium destination for c'"
+       ]
+      },
+      {
+       "div[class=w-layout-vflex mobile_button_v_block]": [
+        {
+         "a[class=border_button border_button_light w-button href=/events/m/private-event-inquiry]": [
+          "'Book an Event'"
+         ]
+        },
+        {
+         "a[class=border_button border_button_light w-button href=#]": [
+          "'Download Deck'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=w-layout-vflex button_block]": [
+      {
+       "h2[class=heading_2]": [
+        "'BOOK\u00a0AN\u00a0EVENT'"
+       ]
+      },
+      {
+       "div[class=text-block-5 main_body_text]": [
+        "'For all inquiries, please fill out the f'"
+       ]
+      },
+      {
+       "a[class=border_button w-button href=/events/private-event-inquiry]": [
+        "'Inquire Now'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.gospelnyc.com/",
+   "final_url": "https://www.gospelnyc.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 9797,
+   "blocked": null,
+   "title": "Landing",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdn.prod.website-files.com",
+    "code.jquery.com",
+    "d3e54v103j8qbb.cloudfront.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 21,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 289,
+   "dec_dates_in_text": 0,
+   "seconds": 2.01,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ]
+}

@@ -1,0 +1,1515 @@
+{
+ "venue_id": "v_504a7bc04640",
+ "venue_name": "Sankofa Haus",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "tribe_events",
+  "wix_events",
+  "wordpress",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 7,
+ "pages": [
+  {
+   "url": "https://sankofahaus.com/events/?ical=1",
+   "final_url": "https://sankofahaus.com/events/?ical=1",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 0,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 0,
+   "dec_dates_in_text": 0,
+   "seconds": 1.2,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://sankofahaus.com/events/",
+   "final_url": "https://sankofahaus.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 231661,
+   "blocked": null,
+   "title": "Events for December 2026 \u2013 Sankofa Haus",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "Event": 2,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Off The Clock: A Reset for Moms",
+    "description": "",
+    "image": {
+     "@type": "ImageObject",
+     "inLanguage": "en-US",
+     "@id": "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms",
+     "url": "https://sankofahaus.com/wp-content/uploads/2026/11/WhatsApp-",
+     "contentUrl": "https://sankofahaus.com/wp-content/uploads/2026/11/WhatsApp-",
+     "width": 1545,
+     "height": 1999
+    },
+    "url": "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-09T11:00:00-05:00",
+    "endDate": "2026-12-09T12:30:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "Sankofa Haus",
+     "description": "",
+     "image": "https://sankofahaus.com/wp-content/uploads/2022/08/banner-im",
+     "url": "",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2422 3rd Ave.",
+      "addressLocality": "Bronx",
+      "addressRegion": "NY",
+      "postalCode": "10454",
+      "addressCountry": "United States"
+     },
+     "telephone": "6462584549",
+     "sameAs": "https://sankofahaus.com"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "Hope Asana",
+     "description": "",
+     "url": "https://www.eventbrite.com/o/hope-asana-15176314733",
+     "telephone": "",
+     "email": ""
+    },
+    "@id": "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms"
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "Off The Clock: A Reset for Moms",
+     "startDate": "2026-12-09T11:00:00-05:00",
+     "doorTime": null,
+     "venue": "Sankofa Haus",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "SALSA BEMBE!",
+     "startDate": "2026-12-12T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "Sankofa Haus",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "sankofahaus.com",
+    "stats.wp.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 49,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms/",
+     "https://sankofahaus.com/event/salsa-bembe/",
+     "https://sankofahaus.com/events/2026-12-09/",
+     "https://sankofahaus.com/events/2026-12-12/",
+     "https://sankofahaus.com/events/2026-12-13/",
+     "https://sankofahaus.com/events/list/",
+     "https://sankofahaus.com/events/mailtoinfo@sankofahaus.com",
+     "https://sankofahaus.com/events/month/",
+     "https://sankofahaus.com/events/month/2026-11/",
+     "https://sankofahaus.com/events/month/?ical=1",
+     "https://sankofahaus.com/events/month/?outlook-ical=1",
+     "https://sankofahaus.com/events/today/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://sankofahaus.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Sankofa+Haus+Events+Archive+-+Sankofa+Haus",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Sankofa+Haus+Events+Archive+-+Sankofa+Haus",
+     "https://sankofahaus.com/events/month/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 3786,
+   "dec_dates_in_text": 12,
+   "seconds": 2.18,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wix_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KT5HTDWL",
+    "https://www.googletagmanager.com/ns.html?id=GTM-T2BJKTN4"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://sankofahaus.com/comments/feed/",
+    "https://sankofahaus.com/events/feed/",
+    "https://sankofahaus.com/feed/",
+    "https://sankofahaus.com/wp-json/",
+    "https://sankofahaus.com/wp-json/tribe/events/v1/",
+    "https://sankofahaus.com/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'Month'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/today/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'Month'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/month/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/today/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://sankofahaus.com/events/month/2026-11/]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://sankofahaus.com/events/month/]": [
+          "'This Month'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'12/14/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'December 2026'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-09T11:00:00-05:00",
+    "2026-12-12T20:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 7,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.sankofahaus.com/",
+   "final_url": "http://www.sankofahaus.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 277570,
+   "blocked": null,
+   "title": "Home - Sankofa Haus",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "sankofahaus.com",
+    "stats.wp.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 87,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 12222,
+   "dec_dates_in_text": 2,
+   "seconds": 1.23,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wix_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KT5HTDWL",
+    "https://www.googletagmanager.com/ns.html?id=GTM-T2BJKTN4"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://sankofahaus.com/comments/feed/",
+    "https://sankofahaus.com/feed/",
+    "https://sankofahaus.com/wp-json/",
+    "https://sankofahaus.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsankofahaus.com%2F",
+    "https://sankofahaus.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsankofahaus.com%2F&#038;format=xml",
+    "https://sankofahaus.com/wp-json/tribe/events/v1/",
+    "https://sankofahaus.com/wp-json/tribe/views/v2/html",
+    "https://sankofahaus.com/wp-json/wp/v2/pages/18"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "webcal://sankofahaus.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "final_url": "webcal://sankofahaus.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "status": -1,
+   "content_type": "",
+   "bytes": 113,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 113,
+   "dec_dates_in_text": 0,
+   "seconds": 0.0,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('iCalendar')"
+  },
+  {
+   "url": "https://sankofahaus.com/events/list/",
+   "final_url": "https://sankofahaus.com/events/list/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 126916,
+   "blocked": null,
+   "title": "Upcoming Events \u2013 Sankofa Haus",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "sankofahaus.com",
+    "stats.wp.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://sankofahaus.com/events/list/",
+     "https://sankofahaus.com/events/list/?eventDisplay=past",
+     "https://sankofahaus.com/events/list/?ical=1",
+     "https://sankofahaus.com/events/list/?outlook-ical=1",
+     "https://sankofahaus.com/events/list/mailtoinfo@sankofahaus.com",
+     "https://sankofahaus.com/events/month/",
+     "https://sankofahaus.com/events/today/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://sankofahaus.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Sankofa+Haus+Events+Archive+-+Sankofa+Haus",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Sankofa+Haus+Events+Archive+-+Sankofa+Haus",
+     "https://sankofahaus.com/events/list/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 1029,
+   "dec_dates_in_text": 0,
+   "seconds": 2.78,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wix_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KT5HTDWL",
+    "https://www.googletagmanager.com/ns.html?id=GTM-T2BJKTN4"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://sankofahaus.com/comments/feed/",
+    "https://sankofahaus.com/events/feed/",
+    "https://sankofahaus.com/feed/",
+    "https://sankofahaus.com/wp-json/",
+    "https://sankofahaus.com/wp-json/tribe/events/v1/",
+    "https://sankofahaus.com/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/today/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__messages tribe-events-c-messages tribe-common-b2 ]": [
+        {
+         "div[class=tribe-events-c-messages__message tribe-events-c-messages__message--not]": [
+          {
+           "span[class=tribe-common-a11y-visual-hide]": [
+            "'Notice'"
+           ]
+          },
+          {
+           "div": [
+            "'There are no upcoming events.'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__messages tribe-events-c-messages tribe-common-b2 ]": [
+        {
+         "div[class=tribe-events-c-messages__message tribe-events-c-messages__message--not]": [
+          {
+           "span[class=tribe-common-a11y-visual-hide]": [
+            "'Notice'"
+           ]
+          },
+          {
+           "div": [
+            "'There are no upcoming events.'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/month/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/today/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://sankofahaus.com/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://sankofahaus.com/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-14]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('List')"
+  },
+  {
+   "url": "https://sankofahaus.com/events/month/",
+   "final_url": "https://sankofahaus.com/events/month/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 231622,
+   "blocked": null,
+   "title": "Events for December 2026 \u2013 Sankofa Haus",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "Event": 2,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Off The Clock: A Reset for Moms",
+    "description": "",
+    "image": {
+     "@type": "ImageObject",
+     "inLanguage": "en-US",
+     "@id": "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms",
+     "url": "https://sankofahaus.com/wp-content/uploads/2026/11/WhatsApp-",
+     "contentUrl": "https://sankofahaus.com/wp-content/uploads/2026/11/WhatsApp-",
+     "width": 1545,
+     "height": 1999
+    },
+    "url": "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-09T11:00:00-05:00",
+    "endDate": "2026-12-09T12:30:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "Sankofa Haus",
+     "description": "",
+     "image": "https://sankofahaus.com/wp-content/uploads/2022/08/banner-im",
+     "url": "",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2422 3rd Ave.",
+      "addressLocality": "Bronx",
+      "addressRegion": "NY",
+      "postalCode": "10454",
+      "addressCountry": "United States"
+     },
+     "telephone": "6462584549",
+     "sameAs": "https://sankofahaus.com"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "Hope Asana",
+     "description": "",
+     "url": "https://www.eventbrite.com/o/hope-asana-15176314733",
+     "telephone": "",
+     "email": ""
+    },
+    "@id": "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms"
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "Off The Clock: A Reset for Moms",
+     "startDate": "2026-12-09T11:00:00-05:00",
+     "doorTime": null,
+     "venue": "Sankofa Haus",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "SALSA BEMBE!",
+     "startDate": "2026-12-12T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "Sankofa Haus",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "sankofahaus.com",
+    "stats.wp.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 49,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://sankofahaus.com/event/off-the-clock-a-reset-for-moms/",
+     "https://sankofahaus.com/event/salsa-bembe/",
+     "https://sankofahaus.com/events/2026-12-09/",
+     "https://sankofahaus.com/events/2026-12-12/",
+     "https://sankofahaus.com/events/2026-12-13/",
+     "https://sankofahaus.com/events/list/",
+     "https://sankofahaus.com/events/month/",
+     "https://sankofahaus.com/events/month/2026-11/",
+     "https://sankofahaus.com/events/month/?ical=1",
+     "https://sankofahaus.com/events/month/?outlook-ical=1",
+     "https://sankofahaus.com/events/month/mailtoinfo@sankofahaus.com",
+     "https://sankofahaus.com/events/today/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://sankofahaus.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Sankofa+Haus+Events+Archive+-+Sankofa+Haus",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fsankofahaus.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Sankofa+Haus+Events+Archive+-+Sankofa+Haus",
+     "https://sankofahaus.com/events/month/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 3786,
+   "dec_dates_in_text": 12,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wix_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KT5HTDWL",
+    "https://www.googletagmanager.com/ns.html?id=GTM-T2BJKTN4"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://sankofahaus.com/comments/feed/",
+    "https://sankofahaus.com/events/feed/",
+    "https://sankofahaus.com/feed/",
+    "https://sankofahaus.com/wp-json/",
+    "https://sankofahaus.com/wp-json/tribe/events/v1/",
+    "https://sankofahaus.com/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'Month'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/today/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'Month'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/month/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://sankofahaus.com/events/today/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://sankofahaus.com/events/month/2026-11/]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://sankofahaus.com/events/month/]": [
+          "'This Month'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'12/14/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'December 2026'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-09T11:00:00-05:00",
+    "2026-12-12T20:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 7,
+   "why": "linked from venue site ('Month')"
+  },
+  {
+   "url": "http://www.sankofahaus.com/?type_0=gallery&album_gallery_id_0=2",
+   "final_url": "http://www.sankofahaus.com/?type_0=gallery&album_gallery_id_0=2",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 283629,
+   "blocked": null,
+   "title": "Home - Sankofa Haus",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "sankofahaus.com",
+    "stats.wp.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 90,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 12131,
+   "dec_dates_in_text": 2,
+   "seconds": 1.74,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wix_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KT5HTDWL",
+    "https://www.googletagmanager.com/ns.html?id=GTM-T2BJKTN4"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://sankofahaus.com/comments/feed/",
+    "https://sankofahaus.com/feed/",
+    "https://sankofahaus.com/wp-json/",
+    "https://sankofahaus.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsankofahaus.com%2F",
+    "https://sankofahaus.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsankofahaus.com%2F&#038;format=xml",
+    "https://sankofahaus.com/wp-json/tribe/events/v1/",
+    "https://sankofahaus.com/wp-json/tribe/views/v2/html",
+    "https://sankofahaus.com/wp-json/wp/v2/pages/18"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Sankofa Events')"
+  }
+ ]
+}

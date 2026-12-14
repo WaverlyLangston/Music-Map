@@ -1,0 +1,330 @@
+{
+ "venue_id": "v_f36a8f06f4b3",
+ "venue_name": "Film Forum",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 4,
+ "pages": [
+  {
+   "url": "https://filmforum.org/events",
+   "final_url": "https://filmforum.org/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 39736,
+   "blocked": null,
+   "title": "Film Forum \u00b7 Events",
+   "jsonld_types": {
+    "CollectionPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 105,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://filmforum.org/events/event/accident-december-19",
+     "https://filmforum.org/events/event/live-piano-accompaniment-by-steve-sterner",
+     "https://filmforum.org/events/event/to-hold-a-mountain-december-16",
+     "https://filmforum.org/events/event/to-hold-a-mountain-december-18",
+     "https://filmforum.org/events/event/toni-erdmann-december-15"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3827,
+   "dec_dates_in_text": 7,
+   "seconds": 0.36,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-NC7QPMH"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "section": [
+      {
+       "h5[class=title]": [
+        {
+         "a[href=https://filmforum.org/events/event/toni-erdmann-december-15]": [
+          "'The Young Film Forum (YFF) Archive Dive:'",
+          "br",
+          "'TONI ERDMANN'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=showtimes]": [
+        {
+         "p": [
+          "'Tuesday, December 15'",
+          "br",
+          "'6:00'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[href=https://filmforum.org/events/event/to-hold-a-mountain-december-16]": [
+      "'TO HOLD A MOUNTAIN'",
+      "br",
+      "'Q&A with Filmmakers Biljana Tutorov & Pe'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://filmforum.org",
+   "final_url": "https://filmforum.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 109391,
+   "blocked": null,
+   "title": "Film Forum",
+   "jsonld_types": {
+    "CollectionPage": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 174,
+    "eventish": 12,
+    "eventish_sample": [
+     "https://filmforum.org/events/event/to-hold-a-mountain-december-16",
+     "https://filmforum.org/events/event/to-hold-a-mountain-december-18",
+     "https://filmforum.org/events/event/toni-erdmann-december-15",
+     "https://my.filmforum.org/events/accident",
+     "https://my.filmforum.org/events/all-of-a-sudden",
+     "https://my.filmforum.org/events/fatherland-pawel",
+     "https://my.filmforum.org/events/linnocente",
+     "https://my.filmforum.org/events/once-upon-a-time-in-harlem",
+     "https://my.filmforum.org/events/the-friends-house-is-here",
+     "https://my.filmforum.org/events/to-hold-a-mountain",
+     "https://my.filmforum.org/events/trouble-in-paradise",
+     "https://my.filmforum.org/events/un-flic"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6180,
+   "dec_dates_in_text": 13,
+   "seconds": 2.24,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-NC7QPMH"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "section": [
+      {
+       "h5[class=title]": [
+        {
+         "a[href=https://filmforum.org/events/event/toni-erdmann-december-15]": [
+          "'The Young Film Forum (YFF) Archive Dive:'",
+          "br",
+          "'TONI ERDMANN'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=showtimes]": [
+        {
+         "p": [
+          "'Tuesday, December 15'",
+          "br",
+          "'6:00'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[href=https://filmforum.org/events/event/to-hold-a-mountain-december-16]": [
+      "'TO HOLD A MOUNTAIN'",
+      "br",
+      "'Q&A with Filmmakers Biljana Tutorov & Pe'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://filmforum.org/more/calendars",
+   "final_url": "https://filmforum.org/more/calendars",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 50109,
+   "blocked": null,
+   "title": "Film Forum \u00b7 Program Calendar Archive",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 189,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://filmforum.org/events/event/to-hold-a-mountain-december-16",
+     "https://filmforum.org/events/event/to-hold-a-mountain-december-18",
+     "https://filmforum.org/events/event/toni-erdmann-december-15"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 6147,
+   "dec_dates_in_text": 3,
+   "seconds": 1.57,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-NC7QPMH"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "section": [
+      {
+       "h5[class=title]": [
+        {
+         "a[href=https://filmforum.org/events/event/toni-erdmann-december-15]": [
+          "'The Young Film Forum (YFF) Archive Dive:'",
+          "br",
+          "'TONI ERDMANN'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=showtimes]": [
+        {
+         "p": [
+          "'Tuesday, December 15'",
+          "br",
+          "'6:00'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[href=https://filmforum.org/events/event/to-hold-a-mountain-december-16]": [
+      "'TO HOLD A MOUNTAIN'",
+      "br",
+      "'Q&A with Filmmakers Biljana Tutorov & Pe'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Calendar PDF Archive')"
+  },
+  {
+   "url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/ffjr_Blowup_Winter2026-27_v2.pdf",
+   "final_url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/ffjr_Blowup_Winter2026-27_v2.pdf",
+   "status": 200,
+   "content_type": "application/pdf",
+   "bytes": 1824030,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1374575,
+   "dec_dates_in_text": 0,
+   "seconds": 2.08,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('New! FFJR\u00a0Winter 2027 Calendar')"
+  },
+  {
+   "url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/FF_Oct-Dec_2026_PrinterFriendly_Sept17.pdf",
+   "final_url": "https://filmforum.org/do-not-enter-or-modify-or-erase/client-uploads/FF_Oct-Dec_2026_PrinterFriendly_Sept17.pdf",
+   "status": 200,
+   "content_type": "application/pdf",
+   "bytes": 7101746,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5549665,
+   "dec_dates_in_text": 0,
+   "seconds": 1.46,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Oct-Dec 2026 Calendar')"
+  }
+ ]
+}

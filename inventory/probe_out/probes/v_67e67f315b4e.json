@@ -1,0 +1,66 @@
+{
+ "venue_id": "v_67e67f315b4e",
+ "venue_name": "The Puffin Foundation",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "B",
+ "collector": "wix_events",
+ "platforms": [
+  "wix_events",
+  "wix"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://puffinfoundation.org",
+   "final_url": "https://puffinfoundation.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1004788,
+   "blocked": null,
+   "title": "Home | The Puffin Foundation",
+   "jsonld_types": {
+    "WebSite": 2,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1774,
+   "dec_dates_in_text": 0,
+   "seconds": 0.8,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ]
+}

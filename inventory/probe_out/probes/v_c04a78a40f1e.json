@@ -1,0 +1,967 @@
+{
+ "venue_id": "v_c04a78a40f1e",
+ "venue_name": "Haswell Green's",
+ "probed_at": "2026-12-14T15:17:49+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://www.haswellgreens.com/live-music/",
+   "final_url": "https://www.haswellgreens.com/live-music/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 49044,
+   "blocked": null,
+   "title": "Live Music | Haswell Green's in New York, NY",
+   "jsonld_types": {
+    "None": 2,
+    "Event": 7
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.haswellgreens.com/event/local-nyc-bands-sundays-",
+    "url": "https://www.haswellgreens.com/event/local-nyc-bands-sundays-"
+   },
+   "jsonld_events": 7,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 47,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://www.haswellgreens.com/event/alan-buko/",
+     "https://www.haswellgreens.com/event/big-woozy/",
+     "https://www.haswellgreens.com/event/flying-ivories-dueling-pianos/",
+     "https://www.haswellgreens.com/event/live-band-karaoke/",
+     "https://www.haswellgreens.com/event/local-nyc-bands-sundays-at-930pm/",
+     "https://www.haswellgreens.com/event/madame-daley/",
+     "https://www.haswellgreens.com/event/piano-brunch/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2195,
+   "dec_dates_in_text": 0,
+   "seconds": 0.23,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/local-nyc-bands-sundays-at-930pm/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Local NYC Bands | Sundays at 9:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/live-band-karaoke/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Live Band Karaoke | Mondays at 9:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/madame-daley/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Madame Daley | Lauren Craig'",
+            "br",
+            "'Tuesdays at 9:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/alan-buko/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Alan Buko Request Show | Wednesdays at 9'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/big-woozy/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'The Big Woozy Band & Kelsey Pierce | Thu'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/flying-ivories-dueling-pianos/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Flying Ivories Dueling Pianos | Friday &'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/piano-brunch/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Bottomless Piano Brunch | Saturdays at 1'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://haswellgreens.com",
+   "final_url": "https://haswellgreens.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 56307,
+   "blocked": null,
+   "title": "Haswell Green's | Cocktail bar in New York, NY",
+   "jsonld_types": {
+    "None": 1,
+    "WebSite": 1,
+    "WebPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 56,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://haswellgreens.com/event/big-woozy/",
+     "https://haswellgreens.com/event/flying-ivories-dueling-pianos/",
+     "https://haswellgreens.com/event/live-band-karaoke/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2287,
+   "dec_dates_in_text": 0,
+   "seconds": 0.4,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/live-band-karaoke/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h3[class=h2 card__heading]": [
+            "'Live Band Karaoke | Mondays at 9:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/big-woozy/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h3[class=h2 card__heading]": [
+            "'The Big Woozy Band & Kelsey Pierce | Thu'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/flying-ivories-dueling-pianos/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h3[class=h2 card__heading]": [
+            "'Flying Ivories Dueling Pianos | Friday &'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.sevenrooms.com/experiences/haswellgreens",
+   "final_url": "https://www.sevenrooms.com/experiences/haswellgreens",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 63670,
+   "blocked": null,
+   "title": "Haswell Greens | Offers",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "accounts.google.com",
+    "apis.google.com",
+    "browser.sentry-cdn.com",
+    "cdn.sevenrooms.com",
+    "cdnjs.cloudflare.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 23,
+   "dec_dates_in_text": 0,
+   "seconds": 0.52,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.haswellgreens.com/event-menus/",
+   "final_url": "https://www.haswellgreens.com/event-menus/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 201113,
+   "blocked": null,
+   "title": "Event Packages | Haswell Green's NYC",
+   "jsonld_types": {
+    "None": 1,
+    "Menu": 10
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 50,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 14631,
+   "dec_dates_in_text": 0,
+   "seconds": 0.99,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Event Packages')"
+  },
+  {
+   "url": "https://www.haswellgreens.com/event/alan-buko/",
+   "final_url": "https://www.haswellgreens.com/event/alan-buko/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 41890,
+   "blocked": null,
+   "title": "Alan Buko Request Show | Wednesdays at 9pm | Haswell Green's | Cocktail bar in New York, NY",
+   "jsonld_types": {
+    "None": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.haswellgreens.com/event/alan-buko//#event",
+    "url": "https://www.haswellgreens.com/event/alan-buko/",
+    "name": "Alan Buko Request Show | Wednesdays at 9pm",
+    "description": "Join us every Wednesday night at Haswell Greens for a musica",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.haswellgreens.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/4c06de34b74b0887fc2a5d8",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.haswellgreens.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Alan Buko Request Show | Wednesdays at 9pm",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.haswellgreens.com/event/alan-buko/",
+     "https://www.haswellgreens.com/event/alan-buko/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2076,
+   "dec_dates_in_text": 0,
+   "seconds": 1.75,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Alan Buko Request Show | Wednesdays at 9')"
+  },
+  {
+   "url": "https://www.haswellgreens.com/event/big-woozy/",
+   "final_url": "https://www.haswellgreens.com/event/big-woozy/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 42764,
+   "blocked": null,
+   "title": "The Big Woozy Band & Kelsey Pierce | Thursdays at 10pm | Haswell Green's | Cocktail bar in New York, NY",
+   "jsonld_types": {
+    "None": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.haswellgreens.com/event/big-woozy//#event",
+    "url": "https://www.haswellgreens.com/event/big-woozy/",
+    "name": "The Big Woozy Band & Kelsey Pierce | Thursdays at 10pm",
+    "description": "The Big Woozy Band is New York City&#39;s premiere live band",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.haswellgreens.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/4c06de34b74b0887fc2a5d8",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.haswellgreens.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "The Big Woozy Band & Kelsey Pierce | Thursdays at 10pm",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.haswellgreens.com/event/big-woozy/",
+     "https://www.haswellgreens.com/event/big-woozy/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2433,
+   "dec_dates_in_text": 0,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('The Big Woozy Band & Kelsey Pierce | Thu')"
+  },
+  {
+   "url": "https://haswellgreens.com/live-music/",
+   "final_url": "https://haswellgreens.com/live-music/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 49044,
+   "blocked": null,
+   "title": "Live Music | Haswell Green's in New York, NY",
+   "jsonld_types": {
+    "None": 2,
+    "Event": 7
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.haswellgreens.com/event/local-nyc-bands-sundays-",
+    "url": "https://www.haswellgreens.com/event/local-nyc-bands-sundays-"
+   },
+   "jsonld_events": 7,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 47,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://haswellgreens.com/event/alan-buko/",
+     "https://haswellgreens.com/event/big-woozy/",
+     "https://haswellgreens.com/event/flying-ivories-dueling-pianos/",
+     "https://haswellgreens.com/event/live-band-karaoke/",
+     "https://haswellgreens.com/event/local-nyc-bands-sundays-at-930pm/",
+     "https://haswellgreens.com/event/madame-daley/",
+     "https://haswellgreens.com/event/piano-brunch/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2195,
+   "dec_dates_in_text": 0,
+   "seconds": 0.11,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/local-nyc-bands-sundays-at-930pm/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Local NYC Bands | Sundays at 9:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/live-band-karaoke/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Live Band Karaoke | Mondays at 9:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/madame-daley/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Madame Daley | Lauren Craig'",
+            "br",
+            "'Tuesdays at 9:30pm'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/alan-buko/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Alan Buko Request Show | Wednesdays at 9'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/big-woozy/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'The Big Woozy Band & Kelsey Pierce | Thu'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/flying-ivories-dueling-pianos/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Flying Ivories Dueling Pianos | Friday &'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/piano-brunch/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Bottomless Piano Brunch | Saturdays at 1'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Live Music')"
+  }
+ ]
+}
