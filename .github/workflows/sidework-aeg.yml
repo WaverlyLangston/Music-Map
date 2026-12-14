@@ -1,7 +1,8 @@
 name: sidework-aeg
 # Side work (vet-venue-map-work): build and test an AEG Presents collector without touching the daily venue-site
 # collection. Runs only on pushes to the aeg-collector branch that change sidework/aeg/run.txt (the first word picks
-# the job: probe or collect). Outputs are a downloadable artifact only: nothing is committed or pushed anywhere.
+# the job: probe or collect). Outputs go to sidework/aeg/out/ on the aeg-collector branch (and an artifact); nothing
+# is ever pushed to main.
 # The collect job copies sidework/aeg/configs/*.yaml into config/venuesites/ inside this runner only.
 on:
   push:
@@ -9,7 +10,7 @@ on:
     paths: ["sidework/aeg/run.txt"]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sidework-aeg
@@ -51,6 +52,15 @@ jobs:
           else
             echo "unknown mode '$MODE'"; exit 1
           fi
+      - name: Keep the outputs on this branch only
+        if: always()
+        run: |
+          rm -rf sidework/aeg/out && mkdir -p sidework/aeg/out && cp -r sidework_out/. sidework/aeg/out/
+          git checkout -q -- config data scrapercheck 2>/dev/null || true; git clean -fdq config data scrapercheck
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sidework/aeg/out
+          git diff --cached --quiet || git commit -qm "sidework-aeg output (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin aeg-collector && git push -q origin HEAD:aeg-collector && break; sleep $((i*7)); done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
