@@ -1,0 +1,54 @@
+{
+ "venue_key": "v_a9a9dda5da43",
+ "venue_name": "Smash Studios",
+ "types": {
+  "shows": {
+   "status": 200,
+   "n": 0,
+   "keys": []
+  },
+  "event": {
+   "status": 200,
+   "n": 0,
+   "keys": []
+  }
+ },
+ "em": {},
+ "pages": [
+  {
+   "url": "http://smashstudios.com/",
+   "jsonld": 0
+  },
+  {
+   "url": "https://smashstudios.com/events/",
+   "jsonld": 0
+  }
+ ],
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://smashstudios.com/wp-json/wp/v2/shows?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://smashstudios.com/wp-json/wp/v2/event?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "http://smashstudios.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://smashstudios.com/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

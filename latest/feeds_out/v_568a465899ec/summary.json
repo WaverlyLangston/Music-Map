@@ -1,0 +1,88 @@
+{
+ "venue_key": "v_568a465899ec",
+ "venue_name": "The Young People\u2019s Chorus of New York City",
+ "types": {
+  "ypc-events": {
+   "status": 200,
+   "n": 10,
+   "keys": [
+    "_links",
+    "acf",
+    "class_list",
+    "content",
+    "date",
+    "date_gmt",
+    "event-categories",
+    "excerpt",
+    "featured_media",
+    "guid",
+    "id",
+    "link",
+    "modified",
+    "modified_gmt",
+    "slug",
+    "status",
+    "template",
+    "title",
+    "type",
+    "yoast_head",
+    "yoast_head_json"
+   ]
+  }
+ },
+ "em": {},
+ "pages": [
+  {
+   "url": "https://ypc.org/events/",
+   "jsonld": 0
+  },
+  {
+   "url": "https://ypc.org/ypc-events/songs-of-the-season-26/",
+   "jsonld": 0,
+   "detail": true
+  },
+  {
+   "url": "https://ypc.org/ypc-events/ny-living-26/",
+   "jsonld": 0,
+   "detail": true
+  },
+  {
+   "url": "https://ypc.org/ypc-events/cbs-sunday-morning26/",
+   "jsonld": 0,
+   "detail": true
+  }
+ ],
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://ypc.org/wp-json/wp/v2/ypc-events?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://ypc.org/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://ypc.org/ypc-events/songs-of-the-season-26/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://ypc.org/ypc-events/ny-living-26/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://ypc.org/ypc-events/cbs-sunday-morning26/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

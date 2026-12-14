@@ -1,0 +1,89 @@
+{
+ "venue_key": "v_d2ecd9e6a7d9",
+ "venue_name": "Brooklyn Society for Ethical Culture",
+ "types": {
+  "mec-events": {
+   "status": 200,
+   "n": 10,
+   "keys": [
+    "_links",
+    "author",
+    "class_list",
+    "comment_status",
+    "content",
+    "date",
+    "date_gmt",
+    "excerpt",
+    "featured_media",
+    "guid",
+    "id",
+    "link",
+    "mec_category",
+    "modified",
+    "modified_gmt",
+    "ping_status",
+    "slug",
+    "status",
+    "tags",
+    "template",
+    "title",
+    "type"
+   ]
+  }
+ },
+ "em": {},
+ "pages": [
+  {
+   "url": "https://bsec.org/events/",
+   "jsonld": 12
+  },
+  {
+   "url": "https://bsec.org/events/homegrown/",
+   "jsonld": 1,
+   "detail": true
+  },
+  {
+   "url": "https://bsec.org/events/kwanzaa2026/",
+   "jsonld": 1,
+   "detail": true
+  },
+  {
+   "url": "https://bsec.org/events/the-stories-we-share/",
+   "jsonld": 1,
+   "detail": true
+  }
+ ],
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://bsec.org/wp-json/wp/v2/mec-events?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bsec.org/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bsec.org/events/homegrown/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bsec.org/events/kwanzaa2026/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bsec.org/events/the-stories-we-share/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "venue_key": "v_fbe005b211e0",
+ "venue_name": "Row House",
+ "types": {},
+ "em": {
+  "https://rowhouseharlem.com/events.ics": {
+   "status": 200,
+   "ctype": "text/calendar; charset=utf-8",
+   "bytes": 141
+  },
+  "https://rowhouseharlem.com/events/feed/": {
+   "status": 200,
+   "ctype": "text/xml;charset=UTF-8",
+   "bytes": 504
+  }
+ },
+ "pages": [
+  {
+   "url": "https://rowhouseharlem.com/events-2/",
+   "jsonld": 0
+  }
+ ],
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://rowhouseharlem.com/events.ics",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://rowhouseharlem.com/events/feed/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://rowhouseharlem.com/events-2/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

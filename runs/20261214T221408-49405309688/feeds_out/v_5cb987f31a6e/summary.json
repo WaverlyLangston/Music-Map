@@ -1,0 +1,55 @@
+{
+ "venue_key": "v_5cb987f31a6e",
+ "venue_name": "The Ainsworth",
+ "types": {
+  "events_dates": {
+   "status": 200,
+   "n": 0,
+   "keys": []
+  },
+  "events": {
+   "status": 200,
+   "n": 0,
+   "keys": []
+  }
+ },
+ "em": {},
+ "pages": [
+  {
+   "url": "https://the-ainsworth.com/events/",
+   "jsonld": 0
+  },
+  {
+   "url": "https://the-ainsworth.com/events/feed/",
+   "jsonld": 0,
+   "detail": true
+  }
+ ],
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://the-ainsworth.com/wp-json/wp/v2/events_dates?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://the-ainsworth.com/wp-json/wp/v2/events?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://the-ainsworth.com/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://the-ainsworth.com/events/feed/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

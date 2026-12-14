@@ -1,0 +1,77 @@
+{
+ "venue_key": "v_16d29bd21041",
+ "venue_name": "Badehaus Berlin",
+ "types": {},
+ "em": {
+  "https://badehaus-berlin.com/events.ics": {
+   "status": 200,
+   "ctype": "text/calendar; charset=utf-8",
+   "bytes": 22581
+  },
+  "https://badehaus-berlin.com/events/feed/": {
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 90576
+  }
+ },
+ "pages": [
+  {
+   "url": "https://badehaus-berlin.com/events/",
+   "jsonld": 0
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/doubtboy-goldy-mp3/",
+   "jsonld": 1,
+   "detail": true
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/pubquiz-with-simply-quiz-197/",
+   "jsonld": 1,
+   "detail": true
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/jamin/",
+   "jsonld": 1,
+   "detail": true
+  }
+ ],
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://badehaus-berlin.com/events.ics",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/feed/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/doubtboy-goldy-mp3/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/pubquiz-with-simply-quiz-197/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://badehaus-berlin.com/events/jamin/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

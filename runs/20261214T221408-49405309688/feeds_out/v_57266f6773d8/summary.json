@@ -1,0 +1,101 @@
+{
+ "venue_key": "v_57266f6773d8",
+ "venue_name": "Mad Radio NYC",
+ "types": {
+  "shows": {
+   "status": 200,
+   "n": 10,
+   "keys": [
+    "_links",
+    "class_list",
+    "comment_status",
+    "content",
+    "date",
+    "date_gmt",
+    "excerpt",
+    "featured_media",
+    "genre",
+    "guid",
+    "id",
+    "link",
+    "menu_order",
+    "modified",
+    "modified_gmt",
+    "ping_status",
+    "slug",
+    "status",
+    "template",
+    "title",
+    "type",
+    "yoast_head",
+    "yoast_head_json"
+   ]
+  },
+  "event": {
+   "status": 200,
+   "n": 0,
+   "keys": []
+  }
+ },
+ "em": {},
+ "pages": [
+  {
+   "url": "https://madradio.co/the-night-we-remember-possessed-by-music/",
+   "jsonld": 0
+  },
+  {
+   "url": "https://madradio.co/shows/tlb-records/",
+   "jsonld": 0,
+   "detail": true
+  },
+  {
+   "url": "https://madradio.co/shows/better-call-funk-guille-katorzi/",
+   "jsonld": 0,
+   "detail": true
+  },
+  {
+   "url": "https://madradio.co/shows/the-vinyl-brothers/",
+   "jsonld": 0,
+   "detail": true
+  }
+ ],
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://madradio.co/wp-json/wp/v2/shows?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/wp-json/wp/v2/event?per_page=10",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/the-night-we-remember-possessed-by-music/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/shows/tlb-records/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/shows/better-call-funk-guille-katorzi/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/shows/the-vinyl-brothers/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}
