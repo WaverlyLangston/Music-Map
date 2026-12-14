@@ -1,0 +1,1388 @@
+{
+ "venue_id": "v_8b1843495e53",
+ "venue_name": "Telos.Haus",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "B",
+ "collector": "dice_widget",
+ "platforms": [
+  "dice_widget",
+  "nextjs",
+  "dice"
+ ],
+ "blocked": false,
+ "own_dec_events": 10,
+ "pages": [
+  {
+   "url": "https://telos.haus/events",
+   "final_url": "https://telos.haus/events",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 270591,
+   "blocked": null,
+   "title": "telos.haus",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "code.jquery.com",
+    "withfriends.co",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 113,
+    "eventish": 109,
+    "eventish_sample": [
+     "https://telos.haus/events/4nexchange",
+     "https://telos.haus/events/AFTER-HOURS-NYC-CREATIVES-MIXER",
+     "https://telos.haus/events/aci-d-005",
+     "https://telos.haus/events/aci-d-006",
+     "https://telos.haus/events/aci-d-009",
+     "https://telos.haus/events/aci-d-010",
+     "https://telos.haus/events/aci-d-012",
+     "https://telos.haus/events/aci-d-013",
+     "https://telos.haus/events/aci-d-014",
+     "https://telos.haus/events/aci-d-015",
+     "https://telos.haus/events/aci-d-016",
+     "https://telos.haus/events/aci-d-017"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 22883,
+   "dec_dates_in_text": 0,
+   "seconds": 1.18,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://withfriends.co/api/withfriends.js"
+   ],
+   "skeleton": [
+    {
+     "a[class=group flex flex-col flex-start lg:flex-row gap-4 justify-start w-full  href=/events/lets-get-off-together-3]": [
+      {
+       "div[class=flex gap-2 lg:hidden w-full]": [
+        {
+         "div[class=w-24 h-24 flex-shrink-0 relative overflow-hidden]": [
+          "img[class=[&:not(:hover)]:grayscale [&:not(:hover)]:mix-blend-multiply dark:[&:n]"
+         ]
+        },
+        {
+         "div[class=flex flex-col]": [
+          {
+           "time[datetime=YYYY-MM-DD]": [
+            "'jul 3'"
+           ]
+          },
+          {
+           "p[class=group-hover:underline mt-1 mb-1]": [
+            "'LET'S GET OFF TOGETHER 3'"
+           ]
+          },
+          {
+           "div": [
+            {
+             "span": [
+              {
+               "span[class=group-hover:underline]": [
+                "'party'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "'with'",
+              {
+               "span[class=group-hover:underline]": [
+                "'summer of ludd'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=hidden lg:flex flex-row gap-4 w-full]": [
+        {
+         "time[class=w-[6ch] flex-shrink-0 datetime=YYYY-MM-DD]": [
+          "'jul 3'"
+         ]
+        },
+        "'<picture class=\"flex-shrink-0 w-[300px] '",
+        {
+         "picture[class=flex-shrink-0 w-[300px] h-[225px] relative overflow-hidden]": [
+          "img[class=[&:not(:hover)]:grayscale [&:not(:hover)]:mix-blend-multiply dark:[&:n]"
+         ]
+        },
+        {
+         "div": [
+          {
+           "p[class=mb-4 group-hover:underline]": [
+            "'LET'S GET OFF TOGETHER 3'"
+           ]
+          },
+          {
+           "p": [
+            "'drinks and potions, annual cog pageant, '"
+           ]
+          },
+          {
+           "div[class=mb-4]": [
+            {
+             "span": [
+              {
+               "span[class=group-hover:underline]": [
+                "'party'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "'with'",
+              {
+               "span[class=group-hover:underline]": [
+                "'summer of ludd'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=group flex flex-col flex-start lg:flex-row gap-4 justify-start w-full  href=/events/cooking-for-the-end-of-the-world]": [
+      {
+       "div[class=flex gap-2 lg:hidden w-full]": [
+        {
+         "div[class=w-24 h-24 flex-shrink-0 relative overflow-hidden]": [
+          "img[class=[&:not(:hover)]:grayscale [&:not(:hover)]:mix-blend-multiply dark:[&:n]"
+         ]
+        },
+        {
+         "div[class=flex flex-col]": [
+          {
+           "time[datetime=YYYY-MM-DD]": [
+            "'may 12'"
+           ]
+          },
+          {
+           "p[class=group-hover:underline mt-1 mb-1]": [
+            "'Cooking for the End of the World'"
+           ]
+          },
+          {
+           "div": [
+            {
+             "span": [
+              {
+               "span[class=group-hover:underline]": [
+                "'talk'"
+               ]
+              },
+              "'and'",
+              {
+               "span[class=group-hover:underline]": [
+                "'workshop'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "'with'",
+              {
+               "span[class=group-hover:underline]": [
+                "'adriana gallo'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=hidden lg:flex flex-row gap-4 w-full]": [
+        {
+         "time[class=w-[6ch] flex-shrink-0 datetime=YYYY-MM-DD]": [
+          "'may 12'"
+         ]
+        },
+        "'<picture class=\"flex-shrink-0 w-[300px] '",
+        {
+         "picture[class=flex-shrink-0 w-[300px] h-[225px] relative overflow-hidden]": [
+          "img[class=[&:not(:hover)]:grayscale [&:not(:hover)]:mix-blend-multiply dark:[&:n]"
+         ]
+        },
+        {
+         "div": [
+          {
+           "p[class=mb-4 group-hover:underline]": [
+            "'Cooking for the End of the World'"
+           ]
+          },
+          {
+           "p": [
+            "'A talk and diy bouillon workshop by adri'"
+           ]
+          },
+          {
+           "div[class=mb-4]": [
+            {
+             "span": [
+              {
+               "span[class=group-hover:underline]": [
+                "'talk'"
+               ]
+              },
+              "'and'",
+              {
+               "span[class=group-hover:underline]": [
+                "'workshop'"
+               ]
+              }
+             ]
+            },
+            {
+             "span": [
+              "'with'",
+              {
+               "span[class=group-hover:underline]": [
+                "'adriana gallo'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 10,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://telos.haus/",
+   "final_url": "https://telos.haus/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 35555,
+   "blocked": null,
+   "title": "telos.haus",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "code.jquery.com",
+    "withfriends.co",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 48,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2140,
+   "dec_dates_in_text": 0,
+   "seconds": 1.17,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://withfriends.co/api/withfriends.js"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://dice.fm/venue/teloshaus-k6v29",
+   "final_url": "https://dice.fm/venue/teloshaus-k6v29",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 272868,
+   "blocked": null,
+   "title": "telos.haus tickets and events - Long Island City, United States of America",
+   "jsonld_types": {
+    "Place": 1,
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/venue/[idOrSlug]",
+    "pageProps_keys": [
+     "profile",
+     "statusCode",
+     "_nextI18Next"
+    ],
+    "buildId": "ARQiZXqsSKLP5QTh6Pp7O",
+    "eventish_dicts": 0,
+    "shape": {
+     "profile": {
+      "venue": {
+       "attributes": null,
+       "id": "19552",
+       "links": {
+        "facebook": null,
+        "instagram": null,
+        "soundcloud": null,
+        "tiktok": null,
+        "twitter": null,
+        "website": null,
+        "youtube": null
+       },
+       "name": "telos.haus",
+       "address": "303 Ten Eyck Street, Brooklyn, New York 11206, United States",
+       "description": null,
+       "location": {
+        "lat": 40.711533,
+        "lng": -73.936957
+       },
+       "image": null,
+       "capacity": 250,
+       "city": {
+        "code": "LIC",
+        "id": "690b63f79270390acd411475",
+        "name": "Long Island City",
+        "location": {
+         "lat": 40.7455316,
+         "lng": -73.9484995,
+         "place": "America/New_York"
+        },
+        "country_code": "US",
+        "perm_name": "long_island_city",
+        "state_code": null,
+        "country_id": "US",
+        "country_name": "United States of America",
+        "country_perm_name": "united-states-of-america",
+        "viewport": {
+         "northeast": {
+          "lat": "float",
+          "lng": "float"
+         },
+         "southwest": {
+          "lat": "float",
+          "lng": "float"
+         }
+        }
+       },
+       "contacts": {
+        "phone": null,
+        "email": null
+       },
+       "followers_count": 3,
+       "branch_url": null,
+       "slug": "teloshaus-k6v29",
+       "cover_image": null,
+       "impression_id": null,
+       "following_info": null,
+       "first_event_image": null,
+       "image_gallery": [
+        0
+       ]
+      },
+      "sections": [
+       0
+      ],
+      "profile_has_events": false
+     },
+     "statusCode": 200,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 845,
+   "dec_dates_in_text": 0,
+   "seconds": 0.44,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/download_the_app?lng=en-US",
+    "https://dice.fm/help/event_refund?lng=en-US",
+    "https://dice.fm/help?lng=en-US",
+    "https://dice.fm/jobs?lng=en-US",
+    "https://dice.fm/login?lng=en-US",
+    "https://dice.fm/partners/contact?lng=en-US",
+    "https://dice.fm/partners?lng=en-US",
+    "https://dice.fm/press?lng=en-US",
+    "https://dice.fm/privacy_policy.html"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://telos.haus/events/twa",
+   "final_url": "https://telos.haus/events/twa",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 8734,
+   "blocked": null,
+   "title": "telos.haus",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "code.jquery.com",
+    "withfriends.co",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 9,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://telos.haus/events/4nexchange",
+     "https://telos.haus/events/tatosando"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2657,
+   "dec_dates_in_text": 0,
+   "seconds": 1.41,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://withfriends.co/api/withfriends.js"
+   ],
+   "skeleton": [
+    {
+     "div[class=p-4 dark:text-white]": [
+      {
+       "h2[class=text-center mb-4 w-full]": [
+        {
+         "a[class=hover:underline block w-full id=0.7290966347143542 href=/]": [
+          "'TWA: Total Work of Art'"
+         ]
+        }
+       ]
+      },
+      {
+       "picture": [
+        "img[class=block mx-auto max-h-[65vh] w-full h-full object-contain]"
+       ]
+      },
+      {
+       "div[class=mt-4 mb-4 dark:text-white]": [
+        {
+         "a[href=/]": [
+          "'home'"
+         ]
+        },
+        "','",
+        {
+         "a[href=/events/tatosando]": [
+          "'previous,'"
+         ]
+        },
+        {
+         "a[href=/events/4nexchange]": [
+          "'next,'"
+         ]
+        },
+        {
+         "a[href=/events]": [
+          "'all'"
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=dark:text-white]": [
+        {
+         "time": [
+          "'jun 22, 12pm'"
+         ]
+        },
+        "','",
+        {
+         "span": [
+          {
+           "span": [
+            {
+             "span[class=hover:underline]": [
+              "'course'"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'with'",
+            {
+             "span[class=hover:underline]": [
+              "'ultralight.school'"
+             ]
+            },
+            "','"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=underline hover:no-underline id=signup-button href=https://airtable.com/app6YcoLwGTDvNMGy/pag99YNuxMHMYmxEk/form]": [
+          "'sign up'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=prose mb-8 pt-4 text-black dark:text-white]": [
+        {
+         "p": [
+          "'In \u201cTWA: Total Work of Art\u201d we invite ar'"
+         ]
+        },
+        {
+         "p": [
+          "'This 7 week class is led by three teache'"
+         ]
+        },
+        {
+         "p": [
+          "'//application deadline'"
+         ]
+        },
+        {
+         "p": [
+          "'june 1, 2025 at 1159pm EST'"
+         ]
+        },
+        {
+         "p": [
+          "'//class dates'"
+         ]
+        },
+        {
+         "p": [
+          "'Jun 22 through Aug 3'"
+         ]
+        },
+        {
+         "p": [
+          "'13 sessions (over 7 weeks)'"
+         ]
+        },
+        {
+         "p": [
+          "'//location'"
+         ]
+        },
+        {
+         "p": [
+          "'telos.haus, 303 Ten Eyck, Brooklyn, NY 1'"
+         ]
+        },
+        {
+         "p": [
+          "'Also: Some events will happen at nearby '"
+         ]
+        },
+        {
+         "p": [
+          "'//about the host'"
+         ]
+        },
+        {
+         "p": [
+          "'Stephen Kwok creates situations in which'"
+         ]
+        },
+        {
+         "p": [
+          "'Laurel Schwulst is an artist, designer, '"
+         ]
+        },
+        {
+         "p": [
+          "'Bryant Wells is a New York-based designe'"
+         ]
+        },
+        {
+         "p": [
+          {
+           "a[href=http://www.ultralight.school/classes/twa/index.html]": [
+            "'www.ultralight.school/classes/twa/index.'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('jun 22 TWA: Total Work of Art course wit')"
+  },
+  {
+   "url": "https://telos.haus/events/echoes",
+   "final_url": "https://telos.haus/events/echoes",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 7666,
+   "blocked": null,
+   "title": "telos.haus",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "code.jquery.com",
+    "withfriends.co",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 9,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://telos.haus/events/aci-d-024",
+     "https://telos.haus/events/firstlight"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1549,
+   "dec_dates_in_text": 0,
+   "seconds": 1.99,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://withfriends.co/api/withfriends.js"
+   ],
+   "skeleton": [
+    {
+     "div[class=p-4 dark:text-white]": [
+      {
+       "h2[class=text-center mb-4 w-full]": [
+        {
+         "a[class=hover:underline block w-full id=0.08997141024890487 href=/]": [
+          "'work in progress annual showcase: echoes'"
+         ]
+        }
+       ]
+      },
+      {
+       "picture": [
+        "img[class=block mx-auto max-h-[65vh] w-full h-full object-contain]"
+       ]
+      },
+      {
+       "div[class=mt-4 mb-4 dark:text-white]": [
+        {
+         "a[href=/]": [
+          "'home'"
+         ]
+        },
+        "','",
+        {
+         "a[href=/events/aci-d-024]": [
+          "'previous,'"
+         ]
+        },
+        {
+         "a[href=/events/firstlight]": [
+          "'next,'"
+         ]
+        },
+        {
+         "a[href=/events]": [
+          "'all'"
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=dark:text-white]": [
+        {
+         "time": [
+          "'may 31, 430pm'"
+         ]
+        },
+        "','",
+        {
+         "span": [
+          {
+           "span": [
+            {
+             "span[class=hover:underline]": [
+              "'gallery'"
+             ]
+            },
+            "','",
+            {
+             "span[class=hover:underline]": [
+              "'performance'"
+             ]
+            },
+            "'and'",
+            {
+             "span[class=hover:underline]": [
+              "'workshop'"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'with'",
+            {
+             "span[class=hover:underline]": [
+              "'Work In Progress NYC'"
+             ]
+            },
+            "','"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=underline hover:no-underline id=signup-button href=https://lu.ma/tw8k27tc]": [
+          "'sign up'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=prose mb-8 pt-4 text-black dark:text-white]": [
+        {
+         "p": [
+          "'workinprogressnyc\u2019s third annual showcas'"
+         ]
+        },
+        {
+         "p": [
+          "'//tickets'"
+         ]
+        },
+        {
+         "p": [
+          "'$15-$40 suggested donation'"
+         ]
+        },
+        {
+         "p": [
+          "'//schedule'"
+         ]
+        },
+        {
+         "p": [
+          "'doors open - 430pm'"
+         ]
+        },
+        {
+         "p": [
+          "'gallery start - 500pm'"
+         ]
+        },
+        {
+         "p": [
+          "'Performances - 700pm'"
+         ]
+        },
+        {
+         "p": [
+          "'//about the host'"
+         ]
+        },
+        {
+         "p": [
+          "'Work In Progress NYC is a monthly series'"
+         ]
+        },
+        {
+         "p": [
+          "'//price and accessibility commitment'"
+         ]
+        },
+        {
+         "p": [
+          "'We want all our events to be accessible '"
+         ]
+        },
+        {
+         "p": [
+          {
+           "a[href=http://www.instagram.com/workinprogressnyc/]": [
+            "'www.instagram.com/workinprogressnyc/'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('may 31 work in progress annual showcase:')"
+  },
+  {
+   "url": "https://telos.haus/events/stories",
+   "final_url": "https://telos.haus/events/stories",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 7048,
+   "blocked": null,
+   "title": "telos.haus",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "code.jquery.com",
+    "withfriends.co",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 8,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://telos.haus/events/tatosando",
+     "https://telos.haus/events/teahaus-002"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1106,
+   "dec_dates_in_text": 0,
+   "seconds": 1.99,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://withfriends.co/api/withfriends.js"
+   ],
+   "skeleton": [
+    {
+     "div[class=p-4 dark:text-white]": [
+      {
+       "h2[class=text-center mb-4 w-full]": [
+        {
+         "a[class=hover:underline block w-full id=0.3099472673778678 href=/]": [
+          "'stories we tell'"
+         ]
+        }
+       ]
+      },
+      {
+       "picture": [
+        "img[class=block mx-auto max-h-[65vh] w-full h-full object-contain]"
+       ]
+      },
+      {
+       "div[class=mt-4 mb-4 dark:text-white]": [
+        {
+         "a[href=/]": [
+          "'home'"
+         ]
+        },
+        "','",
+        {
+         "a[href=/events/teahaus-002]": [
+          "'previous,'"
+         ]
+        },
+        {
+         "a[href=/events/tatosando]": [
+          "'next,'"
+         ]
+        },
+        {
+         "a[href=/events]": [
+          "'all'"
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=dark:text-white]": [
+        {
+         "time": [
+          "'jun 14, 1pm'"
+         ]
+        },
+        "','",
+        {
+         "span": [
+          {
+           "span": [
+            {
+             "span[class=hover:underline]": [
+              "'exhibition'"
+             ]
+            },
+            "'and'",
+            {
+             "span[class=hover:underline]": [
+              "'tea pop up'"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'with'",
+            {
+             "span[class=hover:underline]": [
+              "'Lucy Hwang'"
+             ]
+            },
+            "','"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=underline hover:no-underline id=signup-button href=https://lu.ma/lyk2ckn8]": [
+          "'sign up'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=prose mb-8 pt-4 text-black dark:text-white]": [
+        {
+         "p": [
+          "'Stories We Tell is a moment suspended \u2014 '"
+         ]
+        },
+        {
+         "p": [
+          "'More than a collection of objects, this '"
+         ]
+        },
+        {
+         "p": [
+          "'//tickets'"
+         ]
+        },
+        {
+         "p": [
+          "'FREE'"
+         ]
+        },
+        {
+         "p": [
+          "'//featured artists'"
+         ]
+        },
+        {
+         "p": [
+          "'\u200bRachel Karls | Jessica Nguyen | Lucy Hw'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('jun 14 stories we tell exhibition and te')"
+  },
+  {
+   "url": "https://telos.haus/gallery/site",
+   "final_url": "https://telos.haus/gallery/site",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 5000,
+   "blocked": null,
+   "title": "telos.haus",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "code.jquery.com",
+    "withfriends.co",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 5,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 202,
+   "dec_dates_in_text": 0,
+   "seconds": 1.99,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://withfriends.co/api/withfriends.js"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('group shows and exhibitions')"
+  }
+ ]
+}

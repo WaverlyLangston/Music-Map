@@ -1,0 +1,864 @@
+{
+ "venue_id": "v_331052cf5aa6",
+ "venue_name": "Green-Wood Cemetery",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "tribe_events",
+  "wordpress",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 3,
+ "pages": [
+  {
+   "url": "http://www.green-wood.com/",
+   "final_url": "http://www.green-wood.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 155746,
+   "blocked": null,
+   "title": "Welcome - Green-Wood",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "gwc-14060.kxcdn.com",
+    "t.contentsquare.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 176,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3830,
+   "dec_dates_in_text": 0,
+   "seconds": 3.74,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.green-wood.com/wp-json/tribe/events/v1/"
+   ],
+   "skeleton": [
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-3564 id=menu-item-35649]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-7745 id=menu-item-77451]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/month/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5763 id=menu-item-57633]": [
+        {
+         "a[href=https://store.green-wood.com/products/private-walking-tour-gift-certif]": [
+          "'Gift Certificates'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-366 id=menu-item-36628]": [
+        {
+         "a[href=https://www.green-wood.com/group-tours/]": [
+          "'PRIVATE Tours'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-428 id=menu-item-42865]": [
+        {
+         "a[href=https://www.green-wood.com/art/]": [
+          "'Visual & Performing Arts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-505 id=menu-item-50555]": [
+        {
+         "a[href=https://www.green-wood.com/death-education/]": [
+          "'Death Education'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-789 id=menu-item-78970]": [
+        {
+         "a[href=https://www.green-wood.com/pathways/]": [
+          "'Pathways'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-752 id=menu-item-75295]": [
+        {
+         "a[href=https://www.green-wood.com/america250/]": [
+          "'AMERICA 250'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-3564]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-7745]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/month/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5763]": [
+        {
+         "a[href=https://store.green-wood.com/products/private-walking-tour-gift-certif]": [
+          "'Gift Certificates'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-366]": [
+        {
+         "a[href=https://www.green-wood.com/group-tours/]": [
+          "'PRIVATE Tours'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-428]": [
+        {
+         "a[href=https://www.green-wood.com/art/]": [
+          "'Visual & Performing Arts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-505]": [
+        {
+         "a[href=https://www.green-wood.com/death-education/]": [
+          "'Death Education'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-789]": [
+        {
+         "a[href=https://www.green-wood.com/pathways/]": [
+          "'Pathways'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-752]": [
+        {
+         "a[href=https://www.green-wood.com/america250/]": [
+          "'AMERICA 250'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.green-wood.com/calendar/",
+   "final_url": "https://www.green-wood.com/calendar/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 170551,
+   "blocked": null,
+   "title": "Events from December 15th \u2013 December 22nd \u2013 Green-Wood",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1,
+    "Event": 10
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Signatures for Safekeeping: Preparing End-of-Life Documents",
+    "description": "&lt;p&gt;Most of our decisions around end-of-life not only i",
+    "image": "https://gwc-14060.kxcdn.com/wp-content/uploads/2026/03/IMG_7",
+    "url": "https://www.green-wood.com/event/signatures-for-safekeeping-",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-15T18:30:00-05:00",
+    "endDate": "2026-12-15T20:00:00-05:00",
+    "performer": "Organization"
+   },
+   "jsonld_events": 10,
+   "jsonld_sample": [
+    {
+     "name": "Signatures for Safekeeping: Preparing End-of-Life Documents",
+     "startDate": "2026-12-15T18:30:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Pathways Virtual Open House",
+     "startDate": "2026-12-17T12:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "Pathways Virtual Open House",
+     "startDate": "2026-12-17T18:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "name",
+      "offers",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "gwc-14060.kxcdn.com",
+    "t.contentsquare.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 187,
+    "eventish": 10,
+    "eventish_sample": [
+     "https://www.green-wood.com/event/an-evening-of-remembrance-community-memorial-service/",
+     "https://www.green-wood.com/event/an-evening-of-remembrance-pet-memorial-service/",
+     "https://www.green-wood.com/event/night-of-the-invincible-sun-2/",
+     "https://www.green-wood.com/event/night-of-the-invincible-sun/",
+     "https://www.green-wood.com/event/pathways-virtual-open-house-2/",
+     "https://www.green-wood.com/event/pathways-virtual-open-house/",
+     "https://www.green-wood.com/event/rest-in-pace-winter-solstice/",
+     "https://www.green-wood.com/event/signatures-for-safekeeping-preparing-end-of-life-documents-postponed/",
+     "https://www.green-wood.com/event/tgif-6/",
+     "https://www.green-wood.com/event/toddler-takeover-at-the-green-house-3/2026-12-22/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.green-wood.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://www.green-wood.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fwww.green-wood.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Green-Wood+Events+Archive+-+Green-Wood",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fwww.green-wood.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Green-Wood+Events+Archive+-+Green-Wood",
+     "https://www.green-wood.com/calendar/list/?ical=1"
+    ],
+    "pagination": [
+     "https://www.green-wood.com/calendar/list/page/2/",
+     "https://www.green-wood.com/calendar/list/page/2/"
+    ]
+   },
+   "text_len": 7270,
+   "dec_dates_in_text": 1,
+   "seconds": 3.99,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.green-wood.com/wp-json/tribe/events/v1/",
+    "https://www.green-wood.com/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i id=menu-item-35649]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-7745 id=menu-item-77451]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/month/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5763 id=menu-item-57633]": [
+        {
+         "a[href=https://store.green-wood.com/products/private-walking-tour-gift-certif]": [
+          "'Gift Certificates'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-366 id=menu-item-36628]": [
+        {
+         "a[href=https://www.green-wood.com/group-tours/]": [
+          "'PRIVATE Tours'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-428 id=menu-item-42865]": [
+        {
+         "a[href=https://www.green-wood.com/art/]": [
+          "'Visual & Performing Arts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-505 id=menu-item-50555]": [
+        {
+         "a[href=https://www.green-wood.com/death-education/]": [
+          "'Death Education'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-789 id=menu-item-78970]": [
+        {
+         "a[href=https://www.green-wood.com/pathways/]": [
+          "'Pathways'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-752 id=menu-item-75295]": [
+        {
+         "a[href=https://www.green-wood.com/america250/]": [
+          "'AMERICA 250'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-7745]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/month/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5763]": [
+        {
+         "a[href=https://store.green-wood.com/products/private-walking-tour-gift-certif]": [
+          "'Gift Certificates'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-366]": [
+        {
+         "a[href=https://www.green-wood.com/group-tours/]": [
+          "'PRIVATE Tours'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-428]": [
+        {
+         "a[href=https://www.green-wood.com/art/]": [
+          "'Visual & Performing Arts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-505]": [
+        {
+         "a[href=https://www.green-wood.com/death-education/]": [
+          "'Death Education'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-789]": [
+        {
+         "a[href=https://www.green-wood.com/pathways/]": [
+          "'Pathways'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-752]": [
+        {
+         "a[href=https://www.green-wood.com/america250/]": [
+          "'AMERICA 250'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-15T18:30:00-05:00",
+    "2026-12-17T12:00:00-05:00",
+    "2026-12-17T18:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Programs')"
+  },
+  {
+   "url": "https://www.green-wood.com/calendar/month/",
+   "final_url": "https://www.green-wood.com/calendar/month/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 405327,
+   "blocked": null,
+   "title": "Events for December 2026 \u2013 Green-Wood",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "Event": 49,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Grave Beginnings: Walking Green-Wood\u00a0",
+    "description": "Discover Green-Wood\u2019s stunning landscape and remarkable hist",
+    "image": {
+     "@type": "ImageObject",
+     "inLanguage": "en-US",
+     "@id": "https://www.green-wood.com/event/grave-beginnings-walking-gr",
+     "url": "https://www.green-wood.com/wp-content/uploads/2026/03/Grave-",
+     "contentUrl": "https://www.green-wood.com/wp-content/uploads/2026/03/Grave-",
+     "width": 2560,
+     "height": 1920
+    },
+    "url": "https://www.green-wood.com/event/grave-beginnings-walking-gr",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-11-29T10:00:00-05:00",
+    "endDate": "2026-11-29T11:30:00-05:00",
+    "@id": "https://www.green-wood.com/event/grave-beginnings-walking-gr"
+   },
+   "jsonld_events": 49,
+   "jsonld_sample": [
+    {
+     "name": "Grave Beginnings: Walking Green-Wood\u00a0",
+     "startDate": "2026-11-29T10:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "name",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "A Day in the Life of a Hospice Clinician",
+     "startDate": "2026-12-02T18:30:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "name",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "(Cancelled)TGIF! Afterschool Story and Craft Hour",
+     "startDate": "2026-12-04T14:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "name",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "gwc-14060.kxcdn.com",
+    "t.contentsquare.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 313,
+    "eventish": 24,
+    "eventish_sample": [
+     "https://www.green-wood.com/event/a-day-in-the-life-of-a-hospice-clinician/",
+     "https://www.green-wood.com/event/an-evening-of-remembrance-community-memorial-service/",
+     "https://www.green-wood.com/event/an-evening-of-remembrance-pet-memorial-service/",
+     "https://www.green-wood.com/event/birding-in-peace-36/",
+     "https://www.green-wood.com/event/birding-in-peace-37/",
+     "https://www.green-wood.com/event/birding-in-peace-38/",
+     "https://www.green-wood.com/event/conifers-2/",
+     "https://www.green-wood.com/event/conifers/",
+     "https://www.green-wood.com/event/discover-green-wood-trolley-tour-31/",
+     "https://www.green-wood.com/event/discover-green-wood-trolley-tour-32/",
+     "https://www.green-wood.com/event/grave-beginnings-green-wood-by-trolley-3/",
+     "https://www.green-wood.com/event/grave-beginnings-green-wood-by-trolley-4/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Fwww.green-wood.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://www.green-wood.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fwww.green-wood.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Green-Wood+Events+Archive+-+Green-Wood",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Fwww.green-wood.com%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Green-Wood+Events+Archive+-+Green-Wood",
+     "https://www.green-wood.com/calendar/month/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 17936,
+   "dec_dates_in_text": 1,
+   "seconds": 4.81,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.green-wood.com/wp-json/tribe/events/v1/",
+    "https://www.green-wood.com/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-3564 id=menu-item-35649]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i id=menu-item-77451]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/month/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5763 id=menu-item-57633]": [
+        {
+         "a[href=https://store.green-wood.com/products/private-walking-tour-gift-certif]": [
+          "'Gift Certificates'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-366 id=menu-item-36628]": [
+        {
+         "a[href=https://www.green-wood.com/group-tours/]": [
+          "'PRIVATE Tours'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-428 id=menu-item-42865]": [
+        {
+         "a[href=https://www.green-wood.com/art/]": [
+          "'Visual & Performing Arts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-505 id=menu-item-50555]": [
+        {
+         "a[href=https://www.green-wood.com/death-education/]": [
+          "'Death Education'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-789 id=menu-item-78970]": [
+        {
+         "a[href=https://www.green-wood.com/pathways/]": [
+          "'Pathways'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-752 id=menu-item-75295]": [
+        {
+         "a[href=https://www.green-wood.com/america250/]": [
+          "'AMERICA 250'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=sub-menu]": [
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-3564]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom current-menu-i]": [
+        {
+         "a[href=https://www.green-wood.com/calendar/month/]": [
+          "'Calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-custom menu-item-object-custom menu-item-5763]": [
+        {
+         "a[href=https://store.green-wood.com/products/private-walking-tour-gift-certif]": [
+          "'Gift Certificates'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-366]": [
+        {
+         "a[href=https://www.green-wood.com/group-tours/]": [
+          "'PRIVATE Tours'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-428]": [
+        {
+         "a[href=https://www.green-wood.com/art/]": [
+          "'Visual & Performing Arts'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-505]": [
+        {
+         "a[href=https://www.green-wood.com/death-education/]": [
+          "'Death Education'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-789]": [
+        {
+         "a[href=https://www.green-wood.com/pathways/]": [
+          "'Pathways'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=menu-item menu-item-type-post_type menu-item-object-page menu-item-752]": [
+        {
+         "a[href=https://www.green-wood.com/america250/]": [
+          "'AMERICA 250'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-29T10:00:00-05:00",
+    "2026-12-02T18:30:00-05:00",
+    "2026-12-04T14:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "linked from venue site ('Calendar')"
+  }
+ ]
+}

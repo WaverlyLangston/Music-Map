@@ -1,0 +1,960 @@
+{
+ "venue_id": "v_443522ed5b05",
+ "venue_name": "Housing Works Bookstore Cafe",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://www.housingworks.org/events",
+   "final_url": "https://www.housingworks.org/events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 88732,
+   "blocked": null,
+   "title": "Events | Housing Works",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Corporation": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-cf.bc0a.com",
+    "cdnjs.cloudflare.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 52,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://www.housingworks.org/events/brakingaidsride2025",
+     "https://www.housingworks.org/events/design-on-a-dime",
+     "https://www.housingworks.org/events/fashion-for-action",
+     "https://www.housingworks.org/events/feast-for-the-books",
+     "https://www.housingworks.org/events/the-groundbreaker-awards",
+     "https://www.housingworks.org/events/world-aids-day"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1269,
+   "dec_dates_in_text": 0,
+   "seconds": 1.41,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=AW-857918530",
+    "https://www.googletagmanager.com/ns.html?id=GTM-KSWLPW4"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "template": [
+      {
+       "section[class=event-page-intro id=page-intro]": [
+        {
+         "div[class=container]": [
+          {
+           "div[class=page-heading]": [
+            {
+             "h1[class=hero-img]": [
+              "'Events'"
+             ]
+            },
+            {
+             "h1[class=hero-bg]": [
+              "'Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=lead rich-text]": [
+            {
+             "p": [
+              "'There\u2019s never a dull moment here at Hous'"
+             ]
+            },
+            {
+             "p": [
+              "'Learn more about our'",
+              {
+               "a[href=#annual]": [
+                "'Annual Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "nav": [
+            {
+             "ul[class=nav nav-pills category-nav]": [
+              {
+               "li[class=nav-item]": [
+                {
+                 "a[class=nav-link href=#]": [
+                  "span[class=badge]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-item]": [
+                {
+                 "a[class=nav-link href=#]": [
+                  "span[class=badge]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-item]": [
+                {
+                 "a[class=nav-link href=#]": [
+                  "span[class=badge]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-item]": [
+                {
+                 "a[class=nav-link href=#]": [
+                  "span[class=badge]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-item]": [
+                {
+                 "a[class=nav-link href=#]": [
+                  "span[class=badge]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=nav-item]": [
+                {
+                 "a[class=nav-link href=#]": [
+                  "span[class=badge]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "transition": [
+        {
+         "div[id=loading]": [
+          {
+           "div": [
+            {
+             "div[class=loader-wheel]": [
+              {
+               "i": [
+                {
+                 "i": [
+                  "i"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "p[class=h5]": [
+              "'Loading'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=section-gray id=todays-events]": [
+        {
+         "div[class=container]": [
+          {
+           "h6": [
+            "'MONDAY, DECEMBER 14, 2026'"
+           ]
+          },
+          {
+           "h2[class=mb-3]": [
+            "'Today at Housing Works'"
+           ]
+          },
+          {
+           "template": [
+            {
+             "div[class=events-alert mb-3]": [
+              {
+               "div": [
+                {
+                 "span[class=badge text-primary mr-3]": [
+                  "'Alert'"
+                 ]
+                },
+                {
+                 "span[class=badge]": [
+                  "'${ event.eventLocation }'"
+                 ]
+                },
+                "p"
+               ]
+              },
+              {
+               "span[class=exclamation-icon]": [
+                "'!'"
+               ]
+              }
+             ]
+            },
+            {
+             "a[class=event-listing-today]": [
+              {
+               "div[class=card card-event]": [
+                {
+                 "div[class=card-event-date]": [
+                  "template",
+                  "template"
+                 ]
+                },
+                "img[class=card-event-img]",
+                {
+                 "div[class=card-event-text]": [
+                  "span[class=badge]",
+                  "h3[class=card-title]",
+                  "p[class=card-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=section-gray]": [
+        {
+         "div[class=container]": [
+          {
+           "h2": [
+            "'Upcoming Events'"
+           ]
+          },
+          {
+           "template": [
+            {
+             "a[class=card card-featured-event]": [
+              "div[class=bg-img]",
+              {
+               "div[class=card-block]": [
+                {
+                 "div[class=card-event-date]": [
+                  "p[class=month]",
+                  "p[class=h5]"
+                 ]
+                },
+                {
+                 "div[class=card-event-date]": [
+                  "p[class=month]",
+                  "p[class=h5]"
+                 ]
+                },
+                {
+                 "div[class=featured-event-text]": [
+                  "h4[class=card-title]",
+                  "div[class=badge]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "'Start of Upcoming Events'",
+          {
+           "div[class=sticky id=calendar-wrapper]": [
+            "button[class=btn id=btn-datepicker]",
+            "div[id=datepicker]",
+            {
+             "div": [
+              {
+               "h3[class=month-listing sticky]": [
+                "'${ month.monthFullName } ${ month.year }'"
+               ]
+              },
+              {
+               "template": [
+                {
+                 "p": [
+                  "'No events'"
+                 ]
+                },
+                "div",
+                {
+                 "div[class=events-alert]": [
+                  "div[class=card-event-date]",
+                  "div[class=card-event-date]",
+                  "div"
+                 ]
+                },
+                {
+                 "a[class=event-listing href=#]": [
+                  "div[class=card-event-date]",
+                  "div[class=card-event-date]",
+                  "div[class=upcomingEvent-block]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[id=annual]": [
+        {
+         "div[class=container]": [
+          {
+           "h2": [
+            "'Annual Events'"
+           ]
+          },
+          {
+           "div[class=card-group annual-event]": [
+            {
+             "div[class=card annual-event-card]": [
+              {
+               "a[href=https://www.housingworks.org/events/world-aids-day]": [
+                {
+                 "div[class=card-block]": [
+                  "span[class=badge]",
+                  "h3[class=card-title]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=card annual-event-card]": [
+              {
+               "a[href=https://www.housingworks.org/events/brakingaidsride2025]": [
+                {
+                 "div[class=card-block]": [
+                  "span[class=badge]",
+                  "h3[class=card-title]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=card annual-event-card]": [
+              {
+               "a[href=https://www.housingworks.org/events/fashion-for-action]": [
+                {
+                 "div[class=card-block]": [
+                  "span[class=badge]",
+                  "h3[class=card-title]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=card annual-event-card]": [
+              {
+               "a[href=https://www.housingworks.org/events/feast-for-the-books]": [
+                {
+                 "div[class=card-block]": [
+                  "span[class=badge]",
+                  "h3[class=card-title]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=card annual-event-card]": [
+              {
+               "a[href=https://www.housingworks.org/events/the-groundbreaker-awards]": [
+                {
+                 "div[class=card-block]": [
+                  "span[class=badge]",
+                  "h3[class=card-title]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=card annual-event-card]": [
+              {
+               "a[href=https://www.housingworks.org/events/design-on-a-dime]": [
+                {
+                 "div[class=card-block]": [
+                  "span[class=badge]",
+                  "h3[class=card-title]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://shop.housingworks.org/events/?ical=1",
+   "final_url": "https://shop.housingworks.org/events/?ical=1",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 0,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 0,
+   "dec_dates_in_text": 0,
+   "seconds": 0.37,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.housingworks.org/",
+   "final_url": "http://www.housingworks.org/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 62371,
+   "blocked": null,
+   "title": "Homepage | Housing Works",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Corporation": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-cf.bc0a.com",
+    "cdnjs.cloudflare.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 46,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.housingworks.org/events/92y-presents-from-esther-to-haman-a-roast-of-cancelled-men",
+     "https://www.housingworks.org/events/pretty-in-thrift-2025"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3122,
+   "dec_dates_in_text": 0,
+   "seconds": 1.57,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=AW-857918530",
+    "https://www.googletagmanager.com/ns.html?id=GTM-KSWLPW4"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=be-list]": [
+      {
+       "li[class=be-list-item]": [
+        {
+         "a[class=be-related-link href=https://www.housingworks.org/events/92y-presents-from-esther-to-haman-]": [
+          "'Celebrating Women and Roasting Cancelled'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=be-list-item]": [
+        {
+         "a[class=be-related-link href=https://www.housingworks.org/events/pretty-in-thrift-2025]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=be-list-item]": [
+        {
+         "a[class=be-related-link href=https://www.housingworks.org/%5C]": [
+          "'Healing Community of Integrated Healthca'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.housingworks.org/events/world-aids-day",
+   "final_url": "https://www.housingworks.org/events/world-aids-day",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 67026,
+   "blocked": null,
+   "title": "World AIDS Day | Housing Works",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Corporation": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-cf.bc0a.com",
+    "cdnjs.cloudflare.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 47,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://actionnetwork.org/events/nyc-world-aids-day-at-times-square",
+     "https://www.housingworks.org/events/world-aids-day"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2821,
+   "dec_dates_in_text": 0,
+   "seconds": 1.75,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=AW-857918530",
+    "https://www.googletagmanager.com/ns.html?id=GTM-KSWLPW4"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "a[href=https://actionnetwork.org/events/nyc-world-aids-day-at-times-square]": [
+      {
+       "strong": [
+        "'Sign up here to participate in reading t'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.housingworks.org/events/design-on-a-dime",
+   "final_url": "https://www.housingworks.org/events/design-on-a-dime",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 69948,
+   "blocked": null,
+   "title": "Design on a Dime | Housing Works",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Corporation": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 41,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.housingworks.org/events/design-on-a-dime"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1943,
+   "dec_dates_in_text": 0,
+   "seconds": 2.33,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=AW-857918530",
+    "https://www.googletagmanager.com/ns.html?id=GTM-KSWLPW4",
+    "https://www.youtube.com/embed/edP7TXi6k5o?si=ImF78JOcNukb9blZ"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.housingworks.org/events/fashion-for-action",
+   "final_url": "https://www.housingworks.org/events/fashion-for-action",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 70274,
+   "blocked": null,
+   "title": "Fashion for Action | Housing Works",
+   "jsonld_types": {
+    "WebPage": 1,
+    "Corporation": 2,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-cf.bc0a.com",
+    "cdnjs.cloudflare.com",
+    "static.klaviyo.com",
+    "use.fontawesome.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 46,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.housingworks.org/events/fashion-for-action",
+     "https://www.housingworks.org/press/category/events/fashion-for-action"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2765,
+   "dec_dates_in_text": 0,
+   "seconds": 1.66,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=AW-857918530",
+    "https://www.googletagmanager.com/ns.html?id=GTM-KSWLPW4"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=be-list]": [
+      {
+       "li[class=be-list-item]": [
+        {
+         "a[class=be-related-link href=https://www.housingworks.org/press/housing-works-to-host-2019-fashion-]": [
+          "'HOUSING WORKS TO HOST 2019 \u201cFASHION FOR '"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=be-list-item]": [
+        {
+         "a[class=be-related-link href=https://www.housingworks.org/press/housing-works-announces-line-up-for]": [
+          "'Line-up for Fashion for Action Annual Be'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=be-list-item]": [
+        {
+         "a[class=be-related-link href=https://www.housingworks.org/press/category/events/fashion-for-action]": [
+          "'Press'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://www.housingworks.org/events/pretty-in-thrift-2025",
+   "final_url": "https://www.housingworks.org/events/pretty-in-thrift-2025",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 71848,
+   "blocked": null,
+   "title": "Housing Works",
+   "jsonld_types": {
+    "Corporation": 3,
+    "BreadcrumbList": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-cf.bc0a.com",
+    "cdnjs.cloudflare.com",
+    "maps.googleapis.com",
+    "static.klaviyo.com",
+    "unpkg.com",
+    "use.fontawesome.com",
+    "www.housingworks.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 47,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/pretty-in-thrift-tickets-1343886914939?aff=hworg",
+     "https://www.housingworks.org/events/92y-presents-from-esther-to-haman-a-roast-of-cancelled-men",
+     "https://www.housingworks.org/events/pretty-in-thrift-2025"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2130,
+   "dec_dates_in_text": 0,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=AW-857918530",
+    "https://www.googletagmanager.com/ns.html?id=GTM-KSWLPW4"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/pretty-in-thrift-tickets-1343886914939?aff=hworg"
+   ],
+   "api_hints": [
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyDkxmBuQ-Ba1g7Q0sitE49D9np4glmc_Vo"
+   ],
+   "skeleton": [
+    {
+     "div[class=event-content d-flex]": [
+      {
+       "div[class=share-wrapper hidden-md-down]": [
+        {
+         "div[class=share-block]": [
+          {
+           "h6": [
+            "'Share'"
+           ]
+          },
+          {
+           "div[class=btn-group-vertical]": [
+            {
+             "a[class=btn btn-info href=https://www.facebook.com/sharer/sharer.php?u=https://www.housingworks.]": [
+              "i[class=fa fa-facebook]"
+             ]
+            },
+            {
+             "a[class=btn btn-info href=https://twitter.com/intent/tweet?text=https://www.housingworks.org/eve]": [
+              "i[class=fa fa-twitter]"
+             ]
+            },
+            {
+             "a[class=btn btn-info href=mailto:?subject=Pretty In Thrift&body=https://www.housingworks.org/eve]": [
+              "i[class=fa fa-envelope]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-content-inner]": [
+        {
+         "div[class=rich-text]": [
+          {
+           "p": [
+            "'Get ready to discover your next treasure'",
+            "br",
+            "br",
+            "'This event is open to the public for fre'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=event-meta-wrapper sticky-top]": [
+      {
+       "a[class=btn btn-primary href=https://www.eventbrite.com/e/pretty-in-thrift-tickets-1343886914939?af]": [
+        "'Get Tickets'"
+       ]
+      },
+      {
+       "h6": [
+        "'Cost:'"
+       ]
+      },
+      {
+       "h5": [
+        "'Free General Admission | $15 Bottomless '"
+       ]
+      },
+      {
+       "h6": [
+        "'Date:'"
+       ]
+      },
+      {
+       "h5": [
+        "'Thursday, May 15'"
+       ]
+      },
+      {
+       "h5": [
+        "'5pm\u20138pm'"
+       ]
+      },
+      {
+       "h6": [
+        "'LOCATION:'"
+       ]
+      },
+      {
+       "div": [
+        {
+         "div[class=gm-map id=map-iyhytt]": [
+          "'Loading map...'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=location-link href=https://www.housingworks.org/locations/bookstore-cafe]": [
+        {
+         "h5[class=mt-2]": [
+          "'Bookstore'"
+         ]
+        }
+       ]
+      },
+      {
+       "address[class=label]": [
+        "'126 Crosby St'",
+        "br",
+        "'New York,\n                  NY,\n        '"
+       ]
+      },
+      {
+       "a[class=btn btn-sm btn-secondary]": [
+        "'GET DIRECTIONS'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Events')"
+  }
+ ]
+}
