@@ -1,0 +1,89 @@
+{
+ "venue_key": "v_76e0e3ba076d",
+ "venue_name": "54 Below",
+ "rank": "42",
+ "base": "https://54below.org",
+ "calendar_url": "https://54below.org/calendar/?month=November%202026",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://54below.org/",
+   "is_wp": true,
+   "plugins": [],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://54below.org/wp-json/",
+   "bytes": 133243
+  },
+  {
+   "url": "https://54below.org/calendar/?month=November%202026",
+   "is_wp": true,
+   "plugins": [],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://54below.org/wp-json/",
+   "bytes": 969233
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "ithemes-security/rpc",
+   "ithemes-security/v1",
+   "oembed/1.0",
+   "easy-accordion/v2",
+   "post-smtp/v1",
+   "post-smtp/v2",
+   "psd/v1",
+   "yoast/v1",
+   "duplicate-post/v1",
+   "wp-smush/v1",
+   "hub-connector/v1",
+   "wp-offload-media/v1",
+   "eap-accordion/v2",
+   "regenerate-thumbnails/v1",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/ithemes-security/v1/dashboard/events"
+  ]
+ },
+ "types": {
+  "status": 401
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://54below.org/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://54below.org/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://54below.org/wp-json/wp/v2/types",
+   "status": 401,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://54below.org/calendar/?month=November%202026",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

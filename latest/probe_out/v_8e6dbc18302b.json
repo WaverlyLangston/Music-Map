@@ -1,0 +1,193 @@
+{
+ "venue_key": "v_8e6dbc18302b",
+ "venue_name": "Campos Plaza Community Center",
+ "rank": "293",
+ "base": "https://universitysettlement.org",
+ "calendar_url": "https://www.universitysettlement.org/programs/mental-health-wellness/prevention-program/",
+ "inventory_platform": "Modern Events Calendar (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://universitysettlement.org/",
+   "is_wp": true,
+   "plugins": [
+    "accessibility-plugin-onetap-pro",
+    "astra-addon",
+    "conditional-fields-for-elementor-form",
+    "elementor",
+    "elementor-pro",
+    "elementskit-lite",
+    "happy-elementor-addons",
+    "header-footer-elementor",
+    "jetformbuilder",
+    "modern-events-calendar-lite",
+    "quadmenu",
+    "repeater-for-elementor",
+    "social-pug",
+    "ultimate-elementor",
+    "wpforms"
+   ],
+   "class_hints": [
+    "modern-events-calendar"
+   ],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://www.universitysettlement.org/wp-json/",
+   "bytes": 850903
+  },
+  {
+   "url": "https://www.universitysettlement.org/programs/mental-health-wellness/prevention-program/",
+   "is_wp": true,
+   "plugins": [
+    "accessibility-plugin-onetap-pro",
+    "astra-addon",
+    "conditional-fields-for-elementor-form",
+    "elementor",
+    "elementor-pro",
+    "elementskit-lite",
+    "happy-elementor-addons",
+    "header-footer-elementor",
+    "jetformbuilder",
+    "modern-events-calendar-lite",
+    "quadmenu",
+    "repeater-for-elementor",
+    "social-pug",
+    "ultimate-elementor",
+    "wpforms"
+   ],
+   "class_hints": [
+    "modern-events-calendar"
+   ],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://www.universitysettlement.org/wp-json/",
+   "bytes": 752935
+  },
+  {
+   "url": "https://universitysettlement.org/events/",
+   "is_wp": true,
+   "plugins": [
+    "accessibility-plugin-onetap-pro",
+    "astra-addon",
+    "conditional-fields-for-elementor-form",
+    "elementor",
+    "elementor-pro",
+    "elementskit-lite",
+    "happy-elementor-addons",
+    "header-footer-elementor",
+    "jetformbuilder",
+    "modern-events-calendar-lite",
+    "quadmenu",
+    "repeater-for-elementor",
+    "social-pug",
+    "ultimate-elementor",
+    "wpforms"
+   ],
+   "class_hints": [
+    "modern-events-calendar"
+   ],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://www.universitysettlement.org/wp-json/",
+   "bytes": 749226
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "wpe/cache-plugin/v1",
+   "wpe_sign_on_plugin/v1",
+   "envato-elements/v2",
+   "mec/v1",
+   "wordfence-login-security/v1",
+   "wordfence/v1",
+   "yoast/v1",
+   "v1",
+   "elementor-mcp-composer/v1.0.22",
+   "elementor-one/v1",
+   "wp-rollback/v1",
+   "elementor/v1",
+   "elementor-pro/v1",
+   "happy/v1",
+   "hfe/v1",
+   "spectra/v1",
+   "uag/v1",
+   "uael/v1",
+   "elementskit/v1/ajaxselect2",
+   "astra/v1",
+   "jet-form-builder/v1",
+   "google-site-kit/v1",
+   "elementor/v1/documents",
+   "elementor-ai/v1",
+   "elementskit/v1/widget/mailchimp",
+   "elementskit/v1/dynamic-content",
+   "elementskit/v1/layout-manager-api",
+   "elementskit/v1/my-template",
+   "elementskit/v1/megamenu",
+   "elementskit/v1/widget-builder",
+   "elementskit/v1",
+   "mv-grow-social/v1",
+   "one-onboarding/v1",
+   "altpilot/v1",
+   "bsf-core/v1",
+   "zipwp-images/v1",
+   "nps-survey/v1",
+   "zipwp/v1",
+   "gutenberg-templates/v1",
+   "elementskit",
+   "mcp",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event",
+   "/google-site-kit/v1/core/user/data/survey-event",
+   "/mec/v1/events",
+   "/wp/v2/mec-events",
+   "/wp/v2/mec-events/(?P<id>[\\d]+)",
+   "/wp/v2/mec-events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/mec-events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "status": 504
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://universitysettlement.org/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://universitysettlement.org/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://universitysettlement.org/wp-json/wp/v2/types",
+   "status": 504,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://www.universitysettlement.org/programs/mental-health-wellness/prevention-program/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://universitysettlement.org/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

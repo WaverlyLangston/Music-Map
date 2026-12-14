@@ -1,0 +1,194 @@
+{
+ "venue_key": "v_82e9104064fd",
+ "venue_name": "Broadway Comedy Club",
+ "rank": "71",
+ "base": "https://broadwaycomedyclub.com",
+ "calendar_url": "https://broadwaycomedyclub.com",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://broadwaycomedyclub.com/",
+   "is_wp": true,
+   "plugins": [
+    "contact-form-7",
+    "wp-data-access"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://broadwaycomedyclub.com/wp-json/",
+   "bytes": 977982
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "wp/v2",
+   "oembed/1.0",
+   "contact-form-7/v1",
+   "jetpack/v4",
+   "wpcom/v2",
+   "jwt-auth/v1",
+   "members/v1",
+   "redirection/v1",
+   "wordfence-login-security/v1",
+   "wordfence/v1",
+   "wpda",
+   "v1",
+   "cptui/v1",
+   "gtm4wp/v2",
+   "wp-mail-smtp/setup-wizard/v1",
+   "wpforms/v1",
+   "jetpack/v4/stats-app",
+   "jetpack-boost/v1",
+   "my-jetpack/v1",
+   "jetpack/v4/explat",
+   "code-snippets/v1",
+   "wpcom/v3",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1",
+   "acf/v3"
+  ],
+  "event_routes": [
+   "/acf/v3/activity-log-events",
+   "/acf/v3/activity-log-events/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/show_templates",
+   "/acf/v3/show_templates/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/shows",
+   "/acf/v3/shows/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/jetpack/v4/site/backup/undo-event",
+   "/my-jetpack/v1/site/backup/undo-event",
+   "/wp/v2/activity-log-events",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/activity-log-events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/show_templates",
+   "/wp/v2/show_templates/(?P<id>[\\d]+)",
+   "/wp/v2/show_templates/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/show_templates/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/shows",
+   "/wp/v2/shows/(?P<id>[\\d]+)",
+   "/wp/v2/shows/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/shows/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "comedians": {
+   "rest_base": "comedians",
+   "name": "Comedians"
+  },
+  "shows": {
+   "rest_base": "shows",
+   "name": "Shows"
+  },
+  "venues": {
+   "rest_base": "venues",
+   "name": "Venues"
+  },
+  "show_templates": {
+   "rest_base": "show_templates",
+   "name": "Show Templates"
+  },
+  "ads": {
+   "rest_base": "ads",
+   "name": "Ads"
+  },
+  "specialty": {
+   "rest_base": "specialty",
+   "name": "Specialties"
+  },
+  "landing": {
+   "rest_base": "landing",
+   "name": "Landing Pages"
+  },
+  "terms-conditions": {
+   "rest_base": "terms-conditions",
+   "name": "Terms &amp; Conditions"
+  },
+  "jp_act_log_event": {
+   "rest_base": "activity-log-events",
+   "name": "Activity Log Events"
+  },
+  "wp_knowledge": {
+   "rest_base": "knowledge",
+   "name": "Guidelines"
+  }
+ },
+ "errors": [
+  "https://broadwaycomedyclub.com/events/ 404"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://broadwaycomedyclub.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://broadwaycomedyclub.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://broadwaycomedyclub.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://broadwaycomedyclub.com/events/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

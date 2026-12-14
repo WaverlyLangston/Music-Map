@@ -1,0 +1,182 @@
+{
+ "venue_key": "v_37ed6b24d697",
+ "venue_name": "Arthur's Tavern",
+ "rank": "14",
+ "base": "https://arthurstavern.nyc",
+ "calendar_url": "https://arthurstavern.nyc/events/",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://arthurstavern.nyc/",
+   "is_wp": true,
+   "plugins": [
+    "elementor",
+    "elementor-pro",
+    "ewww-image-optimizer",
+    "gravityforms",
+    "jet-popup",
+    "rocket-lazy-load"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://arthurstavern.nyc/wp-json/",
+   "bytes": 131814
+  },
+  {
+   "url": "https://arthurstavern.nyc/events/",
+   "is_wp": true,
+   "plugins": [
+    "elementor",
+    "elementor-pro",
+    "ewww-image-optimizer",
+    "gravityforms",
+    "jet-popup",
+    "rocket-lazy-load"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://arthurstavern.nyc/wp-json/",
+   "bytes": 350424
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "wp-toolkit/api",
+   "code-snippets/v1",
+   "duplicator/v1",
+   "webp-converter/v1",
+   "yoast/v1",
+   "elementor-one/v1",
+   "elementor/v1",
+   "elementor-pro/v1",
+   "elementor/v1/documents",
+   "elementor-ai/v1",
+   "elementor/v1/feedback",
+   "wp-offload-media/v1",
+   "bsf-core/v1",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event",
+   "/wp/v2/events",
+   "/wp/v2/events/(?P<id>[\\d]+)",
+   "/wp/v2/events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/events/(?P<parent>[\\d]+)/revisions",
+   "/wp/v2/events/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)",
+   "/wp/v2/events_dates",
+   "/wp/v2/events_dates/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "e-floating-buttons": {
+   "rest_base": "e-floating-buttons",
+   "name": "Floating Elements"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "elementor_snippet": {
+   "rest_base": "elementor_snippet",
+   "name": "Custom Code"
+  },
+  "events_dates": {
+   "rest_base": "events_dates",
+   "name": "Events Date"
+  },
+  "events": {
+   "rest_base": "events",
+   "name": "Events"
+  },
+  "press": {
+   "rest_base": "press",
+   "name": "Press"
+  },
+  "reviews": {
+   "rest_base": "reviews",
+   "name": "Reviews"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://arthurstavern.nyc/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://arthurstavern.nyc/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://arthurstavern.nyc/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://arthurstavern.nyc/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

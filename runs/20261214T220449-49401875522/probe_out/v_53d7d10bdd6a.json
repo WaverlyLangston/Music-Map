@@ -1,0 +1,208 @@
+{
+ "venue_key": "v_53d7d10bdd6a",
+ "venue_name": "The Gallery at Dream Downtown",
+ "rank": "311",
+ "base": "https://taogroup.com",
+ "calendar_url": "https://taogroup.com/venues/the-beach-at-dream-downtown-new-york",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://taogroup.com/",
+   "is_wp": true,
+   "plugins": [
+    "cf7-conditional-fields",
+    "contact-form-7",
+    "google-site-kit",
+    "instagram-feed",
+    "weglot",
+    "wp-rest-filter",
+    "wppopups"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://taogroup.com/wp-json/",
+   "bytes": 357657
+  },
+  {
+   "url": "https://taogroup.com/venues/the-beach-at-dream-downtown-new-york",
+   "is_wp": true,
+   "plugins": [
+    "cf7-conditional-fields",
+    "contact-form-7",
+    "google-site-kit",
+    "instagram-feed",
+    "weglot",
+    "wp-rest-filter",
+    "wppopups"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://taogroup.com/wp-json/",
+   "bytes": 420902
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "tao-sec/v1",
+   "contact-form-7/v1",
+   "tao-menus/v1",
+   "yoast/v1",
+   "cptui/v1",
+   "duplicate-post/v1",
+   "objectcache/v1",
+   "weglot/v1",
+   "weglot/v2",
+   "wp-mail-smtp/setup-wizard/v1",
+   "tao-group/v1",
+   "google-site-kit/v1",
+   "sbc/v1",
+   "sb-customizer/v1",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1",
+   "acf/v3"
+  ],
+  "event_routes": [
+   "/acf/v3/event_artist",
+   "/acf/v3/event_artist/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/event_city",
+   "/acf/v3/event_city/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/event_holiday",
+   "/acf/v3/event_holiday/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/event_misc",
+   "/acf/v3/event_misc/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/event_night_day",
+   "/acf/v3/event_night_day/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/event_restaurant",
+   "/acf/v3/event_restaurant/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/event_type",
+   "/acf/v3/event_type/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/event_venue",
+   "/acf/v3/event_venue/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/acf/v3/events",
+   "/acf/v3/events/(?P<id>[\\d]+)/?(?P<field>[\\w\\-\\_]+)?",
+   "/google-site-kit/v1/core/user/data/survey-event",
+   "/wp/v2/event_artist",
+   "/wp/v2/event_artist/(?P<id>[\\d]+)",
+   "/wp/v2/event_city",
+   "/wp/v2/event_city/(?P<id>[\\d]+)",
+   "/wp/v2/event_holiday",
+   "/wp/v2/event_holiday/(?P<id>[\\d]+)",
+   "/wp/v2/event_misc",
+   "/wp/v2/event_misc/(?P<id>[\\d]+)",
+   "/wp/v2/event_night_day",
+   "/wp/v2/event_night_day/(?P<id>[\\d]+)",
+   "/wp/v2/event_restaurant",
+   "/wp/v2/event_restaurant/(?P<id>[\\d]+)",
+   "/wp/v2/event_type",
+   "/wp/v2/event_type/(?P<id>[\\d]+)",
+   "/wp/v2/event_venue",
+   "/wp/v2/event_venue/(?P<id>[\\d]+)",
+   "/wp/v2/events",
+   "/wp/v2/events/(?P<id>[\\d]+)",
+   "/wp/v2/events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "venues": {
+   "rest_base": "venues",
+   "name": "Venues"
+  },
+  "events": {
+   "rest_base": "events",
+   "name": "Events"
+  },
+  "promo": {
+   "rest_base": "promo",
+   "name": "Promos"
+  },
+  "artists": {
+   "rest_base": "artists",
+   "name": "Artists"
+  },
+  "wppopups-templates": {
+   "rest_base": "wppopups-templates",
+   "name": "Content Templates"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://taogroup.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://taogroup.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://taogroup.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://taogroup.com/venues/the-beach-at-dream-downtown-new-york",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

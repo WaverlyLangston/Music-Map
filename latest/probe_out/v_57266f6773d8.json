@@ -1,0 +1,257 @@
+{
+ "venue_key": "v_57266f6773d8",
+ "venue_name": "Mad Radio NYC",
+ "rank": "313",
+ "base": "https://madradio.co",
+ "calendar_url": "https://madradio.co/the-night-we-remember-possessed-by-music/",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://madradio.co/",
+   "is_wp": true,
+   "plugins": [
+    "contact-form-7",
+    "elementor",
+    "icons2go",
+    "onesignal-free-web-push-notifications",
+    "pro-elements",
+    "proradio-chartvote",
+    "proradio-dedications",
+    "proradio-elementor",
+    "proradio-reaktions",
+    "proradio-sidekick",
+    "proradio-simplechat",
+    "proradio-swipebox",
+    "proradio-videogalleries",
+    "proradio-voiceline",
+    "qi-addons-for-elementor",
+    "qt-places",
+    "qtmplayer",
+    "woocommerce"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://madradio.co/wp-json/",
+   "bytes": 229301
+  },
+  {
+   "url": "https://madradio.co/the-night-we-remember-possessed-by-music/",
+   "is_wp": true,
+   "plugins": [
+    "contact-form-7",
+    "elementor",
+    "icons2go",
+    "onesignal-free-web-push-notifications",
+    "pro-elements",
+    "proradio-chartvote",
+    "proradio-dedications",
+    "proradio-elementor",
+    "proradio-reaktions",
+    "proradio-sidekick",
+    "proradio-simplechat",
+    "proradio-swipebox",
+    "proradio-videogalleries",
+    "proradio-voiceline",
+    "qi-addons-for-elementor",
+    "qt-places",
+    "qtmplayer",
+    "woocommerce"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://madradio.co/wp-json/",
+   "bytes": 157747
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "akismet/v1",
+   "contact-form-7/v1",
+   "docket-cache/v1",
+   "prvoiceline/v1",
+   "wc/v3",
+   "wc/v1",
+   "woocommerce",
+   "wc/pos/v1/catalog",
+   "wordfence-login-security/v1",
+   "wordfence/v1",
+   "yoast/v1",
+   "elementor-mcp-composer/v1.0.22",
+   "elementor-one/v1",
+   "jetpack/v4",
+   "mc4wp/v1",
+   "gravityforms/v2",
+   "elementor/v1",
+   "elementor-pro/v1",
+   "wc-site-health/v1",
+   "wc-admin",
+   "wc-analytics",
+   "wc/store",
+   "wc/store/v1",
+   "wc/private",
+   "wc/v2",
+   "proradio/v1",
+   "elementor/v1/documents",
+   "elementor-ai/v1",
+   "wc-admin-email",
+   "wc-push-notifications",
+   "wc-telemetry",
+   "wccom-site/v3",
+   "mcp",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event",
+   "/proradio/v1/current-show",
+   "/wp/v2/event",
+   "/wp/v2/event/(?P<id>[\\d]+)",
+   "/wp/v2/event/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/event/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/event/(?P<parent>[\\d]+)/revisions",
+   "/wp/v2/event/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)",
+   "/wp/v2/eventtype",
+   "/wp/v2/eventtype/(?P<id>[\\d]+)",
+   "/wp/v2/shows",
+   "/wp/v2/shows/(?P<id>[\\d]+)",
+   "/wp/v2/shows/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/shows/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/shows/(?P<parent>[\\d]+)/revisions",
+   "/wp/v2/shows/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Entradas"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "P\u00e1ginas"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Medios"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Elementos del men\u00fa de navegaci\u00f3n"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patrones"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Plantillas"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Partes de plantilla"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Estilos globales"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Men\u00fas de navegaci\u00f3n"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Familias de fuentes"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Fuentes"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "Mis plantillas"
+  },
+  "elementor_snippet": {
+   "rest_base": "elementor_snippet",
+   "name": "Custom Code"
+  },
+  "product": {
+   "rest_base": "product",
+   "name": "Productos"
+  },
+  "prdedicationslist": {
+   "rest_base": "dedications",
+   "name": "Dedication list"
+  },
+  "proradio_voiceline": {
+   "rest_base": "voiceline",
+   "name": "Voice Messages"
+  },
+  "radiochannel": {
+   "rest_base": "radiochannel",
+   "name": "Canales de radio"
+  },
+  "shows": {
+   "rest_base": "shows",
+   "name": "Programas"
+  },
+  "schedule": {
+   "rest_base": "schedule",
+   "name": "Programar"
+  },
+  "chart": {
+   "rest_base": "chart",
+   "name": "Listas"
+  },
+  "members": {
+   "rest_base": "members",
+   "name": "Miembros del Equipo"
+  },
+  "podcast": {
+   "rest_base": "podcast",
+   "name": "Podcast"
+  },
+  "qtsponsor": {
+   "rest_base": "qtsponsor",
+   "name": "Patrocinador"
+  },
+  "event": {
+   "rest_base": "event",
+   "name": "Evento"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://madradio.co/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://madradio.co/the-night-we-remember-possessed-by-music/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

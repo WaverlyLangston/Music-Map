@@ -1,0 +1,156 @@
+{
+ "venue_key": "v_d2ecd9e6a7d9",
+ "venue_name": "Brooklyn Society for Ethical Culture",
+ "rank": "474",
+ "base": "https://bsec.org",
+ "calendar_url": "https://bsec.org/",
+ "inventory_platform": "Modern Events Calendar (WordPress)",
+ "inventory_builder": "wordpress, godaddy",
+ "pages": [
+  {
+   "url": "https://bsec.org/",
+   "is_wp": true,
+   "plugins": [
+    "custom-facebook-feed",
+    "modern-events-calendar-lite",
+    "wp-stats-manager"
+   ],
+   "class_hints": [
+    "modern-events-calendar"
+   ],
+   "ical_links": [],
+   "jsonld_events": 12,
+   "rest_link": "https://bsec.org/wp-json/",
+   "bytes": 277464
+  },
+  {
+   "url": "https://bsec.org/events/",
+   "is_wp": true,
+   "plugins": [
+    "custom-facebook-feed",
+    "modern-events-calendar-lite",
+    "wp-stats-manager"
+   ],
+   "class_hints": [
+    "modern-events-calendar"
+   ],
+   "ical_links": [],
+   "jsonld_events": 12,
+   "rest_link": "https://bsec.org/wp-json/",
+   "bytes": 191203
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "two-factor",
+   "wp-site-designer/v1",
+   "wpaas/v1",
+   "sbc/v1",
+   "sb-customizer/v1",
+   "gdl/v1",
+   "objectcache/v1",
+   "duplicate-post/v1",
+   "spc/v1",
+   "google-site-kit/v1",
+   "divi/v1",
+   "mec/v1",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/google-site-kit/v1/core/user/data/survey-event",
+   "/mec/v1/events",
+   "/wp/v2/mec-events",
+   "/wp/v2/mec-events/(?P<id>[\\d]+)",
+   "/wp/v2/mec-events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/mec-events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "project": {
+   "rest_base": "project",
+   "name": "Projects"
+  },
+  "mec-events": {
+   "rest_base": "mec-events",
+   "name": "Events"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://bsec.org/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bsec.org/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bsec.org/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bsec.org/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "venue_key": "v_3992db8d5219",
+ "venue_name": "February Media",
+ "rank": "460",
+ "base": "https://februarymedia.net",
+ "calendar_url": "https://februarymedia.net",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://februarymedia.net/",
+   "is_wp": true,
+   "plugins": [
+    "cleantalk-spam-protect",
+    "elementor",
+    "elementor-pro",
+    "orqadesign-bluesky-feed",
+    "safe-svg",
+    "video-background",
+    "wp-rss-aggregator"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://www.februarymedia.net/wp-json/",
+   "bytes": 91507
+  }
+ ],
+ "rest": {
+  "status": 401,
+  "namespaces": null
+ },
+ "types": null,
+ "errors": [
+  "https://februarymedia.net/events/ 404"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://februarymedia.net/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://februarymedia.net/wp-json/",
+   "status": 401,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://februarymedia.net/events/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

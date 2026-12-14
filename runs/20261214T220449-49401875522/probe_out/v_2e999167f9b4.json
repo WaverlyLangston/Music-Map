@@ -1,0 +1,242 @@
+{
+ "venue_key": "v_2e999167f9b4",
+ "venue_name": "Ace Hotel Brooklyn",
+ "rank": "126",
+ "base": "https://acehotel.com",
+ "calendar_url": "https://acehotel.com/brooklyn/",
+ "inventory_platform": "undetermined (site blocked or down)",
+ "inventory_builder": "",
+ "pages": [],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "akismet/v1",
+   "activity-log/v1",
+   "jetpack/v4",
+   "jetpack-boost/v1",
+   "my-jetpack/v1",
+   "wpcom/v2",
+   "jetpack/v4/explat",
+   "post-smtp/v1",
+   "post-smtp/v2",
+   "psd/v1",
+   "redirection/v1",
+   "safe-svg/v1",
+   "pgc_simply_gallery/v2",
+   "pgc-sgb/v1",
+   "yoast/v1",
+   "wpmudev-dashboard/v1",
+   "tec/migrations/v1",
+   "liquidweb/harbor/v1",
+   "tec/tickets/onboarding",
+   "tribe/tickets/v1",
+   "tribe/event-aggregator/v1",
+   "tribe/events/v1",
+   "tribe/views/v2",
+   "tec/v2/onboarding",
+   "tec/v1",
+   "tribe/zapier/v1",
+   "tribe/power-automate/v1",
+   "pll/v1",
+   "wp-umbrella/v1",
+   "duplicate-post/v1",
+   "wp-2fa-methods/v1",
+   "wp-2fa-passkeys/v1",
+   "ace/v1",
+   "publishpress-future/v1",
+   "jetpack/v4/import",
+   "jetpack/v4/stats-app",
+   "videopress/v1",
+   "jetpack/v4/videopress",
+   "wpcom/v3",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/jetpack/v4/site/backup/undo-event",
+   "/my-jetpack/v1/site/backup/undo-event",
+   "/tec/v1/events",
+   "/tec/v1/events/(?P<id>\\d+)",
+   "/tec/v1/events/(?P<id>\\d+)/notices/occurrences",
+   "/tec/v1/events/calendar-embed",
+   "/tribe/event-aggregator/v1",
+   "/tribe/event-aggregator/v1/import/(?P<import_id>\\w+)/batch",
+   "/tribe/event-aggregator/v1/import/(?P<import_id>\\w+)/state",
+   "/tribe/events/v1",
+   "/tribe/events/v1/categories",
+   "/tribe/events/v1/categories/(?P<id>\\d+)",
+   "/tribe/events/v1/doc",
+   "/tribe/events/v1/events",
+   "/tribe/events/v1/events/(?P<id>\\d+)",
+   "/tribe/events/v1/events/by-slug/(?P<slug>[^/]+)",
+   "/tribe/events/v1/organizers",
+   "/tribe/events/v1/organizers/(?P<id>\\d+)",
+   "/tribe/events/v1/organizers/by-slug/(?P<slug>[^/]+)",
+   "/tribe/events/v1/tags",
+   "/tribe/events/v1/tags/(?P<id>\\d+)",
+   "/tribe/events/v1/venues",
+   "/tribe/events/v1/venues/(?P<id>\\d+)",
+   "/tribe/events/v1/venues/by-slug/(?P<slug>[^/]+)",
+   "/tribe/power-automate/v1/canceled-events",
+   "/tribe/power-automate/v1/create-events",
+   "/tribe/power-automate/v1/new-events",
+   "/tribe/power-automate/v1/updated-events",
+   "/tribe/zapier/v1/canceled-events",
+   "/tribe/zapier/v1/create-events",
+   "/tribe/zapier/v1/find-events",
+   "/tribe/zapier/v1/new-events",
+   "/tribe/zapier/v1/update-events",
+   "/tribe/zapier/v1/updated-events",
+   "/wp/v2/activity-log-events",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/activity-log-events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/tec_calendar_embed",
+   "/wp/v2/tec_calendar_embed/(?P<id>[\\d]+)",
+   "/wp/v2/tribe_events",
+   "/wp/v2/tribe_events/(?P<id>[\\d]+)",
+   "/wp/v2/tribe_events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/tribe_events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/tribe_events/(?P<parent>[\\d]+)/revisions",
+   "/wp/v2/tribe_events/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)",
+   "/wp/v2/tribe_events_cat",
+   "/wp/v2/tribe_events_cat/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "feedback": {
+   "rest_base": "feedback",
+   "name": "Form Responses"
+  },
+  "jetpack_form": {
+   "rest_base": "jetpack-forms",
+   "name": "Forms"
+  },
+  "pgc_simply_gallery": {
+   "rest_base": "pgc_simply_gallery",
+   "name": "SimpLy Galleries"
+  },
+  "tribe_rsvp_tickets": {
+   "rest_base": "tribe_rsvp_tickets",
+   "name": "RSVP Tickets"
+  },
+  "tribe_venue": {
+   "rest_base": "tribe_venue",
+   "name": "Venues"
+  },
+  "tribe_organizer": {
+   "rest_base": "tribe_organizer",
+   "name": "Organizers"
+  },
+  "tribe_events": {
+   "rest_base": "tribe_events",
+   "name": "Events"
+  },
+  "jp_act_log_event": {
+   "rest_base": "activity-log-events",
+   "name": "Activity Log Events"
+  },
+  "room": {
+   "rest_base": "room",
+   "name": "Rooms"
+  },
+  "food-drink": {
+   "rest_base": "food-drink",
+   "name": "Eat + Drink"
+  },
+  "jp_pay_order": {
+   "rest_base": "jp_pay_order",
+   "name": "Order"
+  },
+  "jp_pay_product": {
+   "rest_base": "jp_pay_product",
+   "name": "Product"
+  },
+  "tec_calendar_embed": {
+   "rest_base": "tec_calendar_embed",
+   "name": "Calendar Embeds"
+  }
+ },
+ "errors": [
+  "home 403",
+  "https://acehotel.com/brooklyn/ 403"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [
+  "https://acehotel.com/wp-json/",
+  "https://acehotel.com/wp-json/wp/v2/types"
+ ],
+ "requests": [
+  {
+   "url": "https://acehotel.com/",
+   "status": 403,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://acehotel.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": true
+  },
+  {
+   "url": "https://acehotel.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": true
+  },
+  {
+   "url": "https://acehotel.com/brooklyn/",
+   "status": 403,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

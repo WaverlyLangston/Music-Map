@@ -1,0 +1,148 @@
+{
+ "venue_key": "v_a66b536bcd5b",
+ "venue_name": "Obvio",
+ "rank": "370",
+ "base": "https://obvionyc.com",
+ "calendar_url": "https://obvionyc.com",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://obvionyc.com/",
+   "is_wp": true,
+   "plugins": [
+    "advanced-popups",
+    "all-in-one-seo-pack",
+    "all-in-one-wp-security-and-firewall",
+    "elementor",
+    "elementor-pro",
+    "google-site-kit",
+    "header-footer-elementor",
+    "instagram-widget-by-wpzoom",
+    "smooth-scrolling-with-lenis"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://www.obvionyc.com/wp-json/",
+   "bytes": 139546
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "aioseo/v1",
+   "contact-form-7/v1",
+   "powerpack/v1",
+   "elementor-mcp-composer/v1.0.18",
+   "elementor-one/v1",
+   "elementor/v1",
+   "hfe/v1",
+   "wp-rocket/v1",
+   "google-site-kit/v1",
+   "aios/v1/onboarding",
+   "elementor/v1/documents",
+   "elementor-ai/v1",
+   "elementor/v1/feedback",
+   "elementor-pro/v1",
+   "nps-survey/v1",
+   "mcp",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/events/api/(?P<path>.+)",
+   "/elementor/v1/events/libs/(?P<file>[\\w\\-.]+)",
+   "/elementor/v1/send-event",
+   "/google-site-kit/v1/core/user/data/survey-event"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Attachments"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "adp-popup": {
+   "rest_base": "adp-popup",
+   "name": "Popups"
+  }
+ },
+ "errors": [
+  "https://obvionyc.com/events/ 404"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://obvionyc.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://obvionyc.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://obvionyc.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://obvionyc.com/events/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

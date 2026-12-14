@@ -1,0 +1,176 @@
+{
+ "venue_key": "v_d98e34f23664",
+ "venue_name": "UPTOWN Magazine",
+ "rank": "648",
+ "base": "https://uptownmagazine.com",
+ "calendar_url": "https://uptownmagazine.com/2026/09/25/the-return-of-a-legend-sinbad-headlines-thankful-comedy-event-in-oakland-this-thanksgiving-weekend/",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://uptownmagazine.com/",
+   "is_wp": true,
+   "plugins": [],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://uptownmagazine.com/wp-json/",
+   "bytes": 130655
+  },
+  {
+   "url": "https://uptownmagazine.com/2026/09/25/the-return-of-a-legend-sinbad-headlines-thankful-comedy-event-in-oakland-this-thanksgiving-weekend/",
+   "is_wp": true,
+   "plugins": [
+    "theia-post-slider-premium"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://uptownmagazine.com/wp-json/",
+   "bytes": 98166
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "wp/v2",
+   "oembed/1.0",
+   "elasticpress/v1",
+   "vip/v1",
+   "cron-control/v1",
+   "akismet/v1",
+   "jetpack/v4",
+   "wpcom/v2",
+   "yoast/v1",
+   "jetpack/v4/stats-app",
+   "remote-data-blocks/v1",
+   "jetpack/v4/blaze-app",
+   "jetpack/v4/blaze",
+   "regenerate-thumbnails/v1",
+   "two-factor/1.0",
+   "wp-parsely/v2",
+   "jetpack/v4/import",
+   "videopress/v1",
+   "jetpack/v4/videopress",
+   "jetpack-boost/v1",
+   "my-jetpack/v1",
+   "jetpack/v4/explat",
+   "wpcom/v3",
+   "mcp",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/jetpack/v4/site/backup/undo-event",
+   "/my-jetpack/v1/site/backup/undo-event",
+   "/wp/v2/activity-log-events",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/activity-log-events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "jp_search_overlay": {
+   "rest_base": "jetpack-search-overlay",
+   "name": "Search overlay template"
+  },
+  "feedback": {
+   "rest_base": "feedback",
+   "name": "Form Responses"
+  },
+  "jetpack_form": {
+   "rest_base": "jetpack-forms",
+   "name": "Forms"
+  },
+  "jp_act_log_event": {
+   "rest_base": "activity-log-events",
+   "name": "Activity Log Events"
+  },
+  "wp_knowledge": {
+   "rest_base": "knowledge",
+   "name": "Guidelines"
+  },
+  "jp_pay_order": {
+   "rest_base": "jp_pay_order",
+   "name": "Order"
+  },
+  "jp_pay_product": {
+   "rest_base": "jp_pay_product",
+   "name": "Product"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://uptownmagazine.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://uptownmagazine.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://uptownmagazine.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://uptownmagazine.com/2026/09/25/the-return-of-a-legend-sinbad-headlines-thankful-comedy-event-in-oakland-this-thanksgiving-weekend/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

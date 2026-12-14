@@ -1,0 +1,163 @@
+{
+ "venue_key": "v_bb1b1fe182ae",
+ "venue_name": "Capitale",
+ "rank": "247",
+ "base": "https://capitaleny.com",
+ "calendar_url": "https://capitaleny.com",
+ "inventory_platform": "Posh (seller)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://capitaleny.com/",
+   "is_wp": true,
+   "plugins": [
+    "elementor",
+    "elementor-pro",
+    "essential-addons-for-elementor-lite",
+    "presto-player"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://capitaleny.com/wp-json/",
+   "bytes": 234726
+  },
+  {
+   "url": "https://capitaleny.com/events/",
+   "is_wp": true,
+   "plugins": [
+    "elementor",
+    "elementor-pro",
+    "essential-addons-for-elementor-lite",
+    "presto-player"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://capitaleny.com/wp-json/",
+   "bytes": 203902
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "presto-player/v1",
+   "presto-player/v1/license",
+   "rankmath/v1",
+   "rankmath/v1/setupWizard",
+   "elementor-mcp-composer/v1.0.22",
+   "elementor-one/v1",
+   "elementor/v1",
+   "elementor-pro/v1",
+   "figwp/v1",
+   "hostinger-tools-plugin/v1",
+   "astra/v1",
+   "rankmath/v1/ai-visibility",
+   "rankmath/v1/an",
+   "rankmath/v1/status",
+   "elementor/v1/documents",
+   "elementor-ai/v1",
+   "nps-survey/v1",
+   "mcp",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "e-floating-buttons": {
+   "rest_base": "e-floating-buttons",
+   "name": "Floating Elements"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "elementor_snippet": {
+   "rest_base": "elementor_snippet",
+   "name": "Custom Code"
+  },
+  "pp_video_block": {
+   "rest_base": "presto-videos",
+   "name": "Media Hub"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://capitaleny.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://capitaleny.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://capitaleny.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://capitaleny.com/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

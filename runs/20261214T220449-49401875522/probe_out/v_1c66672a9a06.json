@@ -1,0 +1,37 @@
+{
+ "venue_key": "v_1c66672a9a06",
+ "venue_name": "Barnes & Noble Cafe",
+ "rank": "528",
+ "base": "https://columbia-med.bncollege.com",
+ "calendar_url": "https://columbia-med.bncollege.com/",
+ "inventory_platform": "custom site (hand-built)",
+ "inventory_builder": "",
+ "pages": [],
+ "rest": {
+  "status": 403,
+  "namespaces": null
+ },
+ "types": null,
+ "errors": [
+  "home 403"
+ ],
+ "is_wp": false,
+ "robots_disallowed": [
+  "https://columbia-med.bncollege.com/",
+  "https://columbia-med.bncollege.com/wp-json/"
+ ],
+ "requests": [
+  {
+   "url": "https://columbia-med.bncollege.com/",
+   "status": 403,
+   "from_cache": false,
+   "robots_disallowed": true
+  },
+  {
+   "url": "https://columbia-med.bncollege.com/wp-json/",
+   "status": 403,
+   "from_cache": false,
+   "robots_disallowed": true
+  }
+ ]
+}

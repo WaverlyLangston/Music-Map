@@ -1,0 +1,66 @@
+{
+ "venue_key": "v_7545ac684301",
+ "venue_name": "Electric Room",
+ "rank": "440",
+ "base": "https://electricroomnyc.com",
+ "calendar_url": "http://www.electricroomnyc.com/",
+ "inventory_platform": "undetermined (site blocked or down)",
+ "inventory_builder": "",
+ "pages": [
+  {
+   "url": "https://electricroomnyc.com/",
+   "is_wp": true,
+   "plugins": [
+    "cf7-conditional-fields",
+    "contact-form-7",
+    "google-site-kit",
+    "instagram-feed",
+    "weglot",
+    "wp-rest-filter",
+    "wppopups"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://taogroup.com/wp-json/",
+   "bytes": 306248
+  }
+ ],
+ "rest": {
+  "status": 404,
+  "namespaces": null
+ },
+ "types": null,
+ "errors": [
+  "http://www.electricroomnyc.com/ -1",
+  "https://electricroomnyc.com/events/ 404"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://electricroomnyc.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://electricroomnyc.com/wp-json/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "http://www.electricroomnyc.com/",
+   "status": -1,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://electricroomnyc.com/events/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

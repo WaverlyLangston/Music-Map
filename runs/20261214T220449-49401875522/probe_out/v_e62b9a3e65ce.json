@@ -1,0 +1,162 @@
+{
+ "venue_key": "v_e62b9a3e65ce",
+ "venue_name": "Connect Astoria",
+ "rank": "503",
+ "base": "https://connectastoriany.com",
+ "calendar_url": "https://connectastoriany.com/events/",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://connectastoriany.com/",
+   "is_wp": true,
+   "plugins": [
+    "elementor"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://connectastoriany.com/wp-json/",
+   "bytes": 127438
+  },
+  {
+   "url": "https://connectastoriany.com/events/",
+   "is_wp": true,
+   "plugins": [
+    "elementor"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://connectastoriany.com/wp-json/",
+   "bytes": 107844
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "two-factor",
+   "wp-site-designer/v1",
+   "wpaas/v1",
+   "akismet/v1",
+   "royal-mcp/v1",
+   "royal-mcp",
+   "rankmath/v1",
+   "rankmath/v1/setupWizard",
+   "wsgl/v1",
+   "wsve/v1",
+   "wsvs/v1",
+   "elementor-mcp-composer/v1.0.22",
+   "elementor-one/v1",
+   "objectcache/v1",
+   "elementor-hello-elementor/v1",
+   "rankmath/v1/ai-visibility",
+   "rankmath/v1/ca",
+   "rankmath/v1/an",
+   "rankmath/v1/in",
+   "rankmath/v1/status",
+   "elementor/v1/documents",
+   "elementor/v1",
+   "elementor-ai/v1",
+   "royal-mcp-server/v1",
+   "mcp",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/events/api/(?P<path>.+)",
+   "/elementor/v1/events/libs/(?P<file>[\\w\\-.]+)",
+   "/elementor/v1/send-event"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "e-floating-buttons": {
+   "rest_base": "e-floating-buttons",
+   "name": "Floating Elements"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "rm_content_editor": {
+   "rest_base": "rm_content_editor",
+   "name": "RM Content Editor"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://connectastoriany.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://connectastoriany.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://connectastoriany.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://connectastoriany.com/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

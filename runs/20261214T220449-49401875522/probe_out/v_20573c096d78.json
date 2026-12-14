@@ -1,0 +1,198 @@
+{
+ "venue_key": "v_20573c096d78",
+ "venue_name": "Bowtie Bar",
+ "rank": "559",
+ "base": "https://bowtie-bar.com",
+ "calendar_url": "https://bowtie-bar.com",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://bowtie-bar.com/",
+   "is_wp": true,
+   "plugins": [
+    "elementor",
+    "elementor-pro"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://bowtie-bar.com/wp-json/",
+   "bytes": 142483
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "wp/v2",
+   "oembed/1.0",
+   "jetpack/v4",
+   "wpcom/v2",
+   "altcha/v1",
+   "akismet/v1",
+   "jet-engine/v1",
+   "jetpack-boost-ds",
+   "redirection/v1",
+   "wordfence-login-security/v1",
+   "wordfence/v1",
+   "jetpack-premium-analytics/v1",
+   "jetpack/v4/woocommerce-stats",
+   "elementor-mcp-composer/v1.0.22",
+   "elementor-one/v1",
+   "jetpack-boost/v1",
+   "my-jetpack/v1",
+   "jetpack/v4/explat",
+   "jetpack/v4/stats-app",
+   "CatFolders/v1",
+   "CatFolders/v1/public",
+   "elementor/v1",
+   "elementor-pro/v1",
+   "elementor-hello-elementor/v1",
+   "jet-engine/v2",
+   "croco/v1",
+   "elementor/v1/documents",
+   "elementor-ai/v1",
+   "elementor/v1/feedback",
+   "slim-seo",
+   "slim-seo-redirection",
+   "jetpack-protect/v1",
+   "jetpack/v4/import",
+   "videopress/v1",
+   "jetpack/v4/videopress",
+   "wpcom/v3",
+   "mcp",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event",
+   "/jetpack/v4/site/backup/undo-event",
+   "/wp/v2/activity-log-events",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)",
+   "/wp/v2/activity-log-events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/activity-log-events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "e-floating-buttons": {
+   "rest_base": "e-floating-buttons",
+   "name": "Floating Elements"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "elementor_snippet": {
+   "rest_base": "elementor_snippet",
+   "name": "Custom Code"
+  },
+  "jp_search_overlay": {
+   "rest_base": "jetpack-search-overlay",
+   "name": "Search overlay template"
+  },
+  "feedback": {
+   "rest_base": "feedback",
+   "name": "Form Responses"
+  },
+  "jetpack_form": {
+   "rest_base": "jetpack-forms",
+   "name": "Forms"
+  },
+  "jp_act_log_event": {
+   "rest_base": "activity-log-events",
+   "name": "Activity Log Events"
+  },
+  "wp_knowledge": {
+   "rest_base": "knowledge",
+   "name": "Guidelines"
+  },
+  "jp_pay_order": {
+   "rest_base": "jp_pay_order",
+   "name": "Order"
+  },
+  "jp_pay_product": {
+   "rest_base": "jp_pay_product",
+   "name": "Product"
+  },
+  "jet-engine": {
+   "rest_base": "jet-engine",
+   "name": "Listing Items/Components"
+  }
+ },
+ "errors": [
+  "https://bowtie-bar.com/events/ 404"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://bowtie-bar.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bowtie-bar.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bowtie-bar.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bowtie-bar.com/events/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

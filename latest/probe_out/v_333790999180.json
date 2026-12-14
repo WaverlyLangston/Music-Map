@@ -1,0 +1,165 @@
+{
+ "venue_key": "v_333790999180",
+ "venue_name": "Pa-Nash Eurosoul Catering & Events",
+ "rank": "624",
+ "base": "https://panashcatering.com",
+ "calendar_url": "https://panashcatering.com",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://panashcatering.com/",
+   "is_wp": true,
+   "plugins": [
+    "contact-form-7",
+    "elementor",
+    "elementskit-lite",
+    "essential-addons-for-elementor-lite",
+    "eventprime-event-calendar-management",
+    "header-footer-elementor",
+    "premium-addons-for-elementor",
+    "smart-slider-3"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://panashcatering.com/wp-json/",
+   "bytes": 465845
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "contact-form-7/v1",
+   "eventprime/v1",
+   "litespeed/v1",
+   "litespeed/v3",
+   "trustindex_feed_hook_instagram",
+   "wordfence-login-security/v1",
+   "wordfence/v1",
+   "elementor-mcp-composer/v1.0.22",
+   "elementor-one/v1",
+   "hfe/v1",
+   "elementskit/v1/ajaxselect2",
+   "aios/v1/onboarding",
+   "elementor/v1/documents",
+   "elementor/v1",
+   "elementor-ai/v1",
+   "elementskit/v1/widget/mailchimp",
+   "elementskit/v1/dynamic-content",
+   "elementskit/v1/layout-manager-api",
+   "elementskit/v1/my-template",
+   "elementskit/v1/megamenu",
+   "elementskit/v1/widget-builder",
+   "elementskit/v1",
+   "nps-survey/v1",
+   "elementskit",
+   "mcp",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/events/api/(?P<path>.+)",
+   "/elementor/v1/events/libs/(?P<file>[\\w\\-.]+)",
+   "/elementor/v1/send-event",
+   "/eventprime/v1",
+   "/eventprime/v1/events"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "e-floating-buttons": {
+   "rest_base": "e-floating-buttons",
+   "name": "Floating Elements"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "elementskit_content": {
+   "rest_base": "elementskit-content",
+   "name": "ElementsKit items"
+  },
+  "elementskit_template": {
+   "rest_base": "elementskit-template",
+   "name": "Templates"
+  }
+ },
+ "errors": [
+  "https://panashcatering.com/events/ 404"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://panashcatering.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://panashcatering.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://panashcatering.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://panashcatering.com/events/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "venue_key": "v_3bcaee7a29aa",
+ "venue_name": "West End Presbyterian Church",
+ "rank": "428",
+ "base": "https://westendchurchny.org",
+ "calendar_url": "https://westendchurchny.org",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://westendchurchny.org/",
+   "is_wp": true,
+   "plugins": [
+    "absolute-addons",
+    "addon-elements-for-elementor-page-builder",
+    "astra-sites",
+    "bloglentor-for-elementor",
+    "elementor",
+    "essential-addons-for-elementor-lite",
+    "jetpack",
+    "smart-slider-3"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://westendchurchny.org/wp-json/",
+   "bytes": 454320
+  },
+  {
+   "url": "https://westendchurchny.org/events/",
+   "is_wp": true,
+   "plugins": [
+    "absolute-addons",
+    "addon-elements-for-elementor-page-builder",
+    "astra-sites",
+    "bloglentor-for-elementor",
+    "elementor",
+    "essential-addons-for-elementor-lite",
+    "jetpack"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://westendchurchny.org/wp-json/",
+   "bytes": 382203
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "jetpack/v4",
+   "wpchill/v1",
+   "modula-best-grid-gallery/v1",
+   "rankmath/v1",
+   "rankmath/v1/setupWizard",
+   "elementor-one/v1",
+   "wpcom/v2",
+   "jetpack/v4/stats-app",
+   "zipwp/v1",
+   "wpcom/v3",
+   "modula-ai-image-descriptor/v1",
+   "jetpack-boost/v1",
+   "my-jetpack/v1",
+   "jetpack/v4/explat",
+   "astra/v1",
+   "jetpack/v4/blaze-app",
+   "jetpack/v4/blaze",
+   "rankmath/v1/ca",
+   "rankmath/v1/an",
+   "rankmath/v1/in",
+   "rankmath/v1/status",
+   "elementor/v1/documents",
+   "elementor/v1",
+   "elementor-ai/v1",
+   "elementor/v1/feedback",
+   "one-onboarding/v1",
+   "getting-started/v1",
+   "zipwp-images/v1",
+   "nps-survey/v1",
+   "gutenberg-templates/v1",
+   "bsf-core/v1",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event",
+   "/jetpack/v4/site/backup/undo-event",
+   "/my-jetpack/v1/site/backup/undo-event"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "portfolio": {
+   "rest_base": "portfolio",
+   "name": "Portfolio"
+  },
+  "faq": {
+   "rest_base": "faq",
+   "name": "FAQs"
+  },
+  "feedback": {
+   "rest_base": "feedback",
+   "name": "Form Responses"
+  },
+  "modula-gallery": {
+   "rest_base": "modula-gallery",
+   "name": "Modula Galleries"
+  },
+  "jp_pay_order": {
+   "rest_base": "jp_pay_order",
+   "name": "Order"
+  },
+  "jp_pay_product": {
+   "rest_base": "jp_pay_product",
+   "name": "Product"
+  },
+  "rm_content_editor": {
+   "rest_base": "rm_content_editor",
+   "name": "RM Content Editor"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://westendchurchny.org/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://westendchurchny.org/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://westendchurchny.org/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://westendchurchny.org/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

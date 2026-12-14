@@ -1,0 +1,184 @@
+{
+ "venue_key": "v_3e7e4eafbac4",
+ "venue_name": "Engine Room Audio",
+ "rank": "507",
+ "base": "https://engineroomaudio.com",
+ "calendar_url": "https://engineroomaudio.com",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://engineroomaudio.com/",
+   "is_wp": true,
+   "plugins": [
+    "360-image",
+    "automatic-responsive-tables",
+    "contact-form-7",
+    "elementor",
+    "genesis-blocks",
+    "genesis-featured-content-widget",
+    "header-footer-elementor",
+    "ml-slider",
+    "simple-social-icons",
+    "ultimate-member",
+    "woocommerce",
+    "woocommerce-payments",
+    "wp-responsive-menu",
+    "wpvr"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://engineroomaudio.com/wp-json/",
+   "bytes": 125317
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "contact-form-7/v1",
+   "extendify-gutenberg-patterns-and-templates/v1",
+   "wp/v2",
+   "wc/v3",
+   "wc/v1",
+   "yoast/v1",
+   "wpvr/v1",
+   "jetpack/v4",
+   "genesisblocks/v1",
+   "hfe/v1",
+   "metaslider/v1",
+   "wc-admin",
+   "wc-analytics",
+   "wc/store",
+   "wc/store/v1",
+   "wc/private",
+   "wpgmza/v1",
+   "payments/woopay",
+   "wc/v2",
+   "genesis/v1",
+   "elementor/v1/documents",
+   "elementor/v1",
+   "elementor-ai/v1",
+   "regenerate-thumbnails/v1",
+   "wc-admin-email",
+   "wc-telemetry",
+   "wccom-site/v3",
+   "nps-survey/v1",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event",
+   "/metaslider/v1/settings/slideshow/defaults",
+   "/metaslider/v1/settings/slideshow/defaults/save",
+   "/metaslider/v1/settings/slideshow/save",
+   "/metaslider/v1/settings/slideshow/save-single",
+   "/metaslider/v1/slideshow/all",
+   "/metaslider/v1/slideshow/delete",
+   "/metaslider/v1/slideshow/duplicate",
+   "/metaslider/v1/slideshow/export",
+   "/metaslider/v1/slideshow/import",
+   "/metaslider/v1/slideshow/legacy",
+   "/metaslider/v1/slideshow/list",
+   "/metaslider/v1/slideshow/preview",
+   "/metaslider/v1/slideshow/save",
+   "/metaslider/v1/slideshow/search",
+   "/metaslider/v1/slideshow/single"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "um_form": {
+   "rest_base": "um_form",
+   "name": "Forms"
+  },
+  "um_directory": {
+   "rest_base": "um_directory",
+   "name": "Member Directories"
+  },
+  "product": {
+   "rest_base": "product",
+   "name": "Products"
+  }
+ },
+ "errors": [
+  "https://engineroomaudio.com/events/ 404"
+ ],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://engineroomaudio.com/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://engineroomaudio.com/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://engineroomaudio.com/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://engineroomaudio.com/events/",
+   "status": 404,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "venue_key": "v_632db850cf45",
+ "venue_name": "Bronx Music Hall",
+ "rank": "427",
+ "base": "https://bronxmusichall.org",
+ "calendar_url": "https://bronxmusichall.org/bronx-music-history/",
+ "inventory_platform": "OvationTix (seller)",
+ "inventory_builder": "wordpress, godaddy",
+ "pages": [
+  {
+   "url": "https://bronxmusichall.org/",
+   "is_wp": true,
+   "plugins": [
+    "elementor",
+    "elementor-pro",
+    "essential-addons-for-elementor-lite",
+    "genesis-blocks",
+    "pojo-accessibility"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://bronxmusichall.org/wp-json/",
+   "bytes": 139307
+  },
+  {
+   "url": "https://bronxmusichall.org/bronx-music-history/",
+   "is_wp": true,
+   "plugins": [
+    "elementor",
+    "elementor-pro",
+    "essential-addons-for-elementor-lite",
+    "genesis-blocks",
+    "pojo-accessibility"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://bronxmusichall.org/wp-json/",
+   "bytes": 123206
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "oembed/1.0",
+   "two-factor",
+   "wp-site-designer/v1",
+   "wpaas/v1",
+   "litespeed/v1",
+   "litespeed/v3",
+   "yoast/v1",
+   "elementor-mcp-composer/v1.0.22",
+   "elementor-one/v1",
+   "gdl/v1",
+   "objectcache/v1",
+   "ai1wm/v1",
+   "elementor/v1",
+   "elementor-pro/v1",
+   "figwp/v1",
+   "genesisblocks/v1",
+   "ea11y/v1",
+   "site-mailer/v1",
+   "elementor-hello-elementor/v1",
+   "elementor/v1/documents",
+   "elementor-ai/v1",
+   "mcp",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/elementor/v1/send-event"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "e-floating-buttons": {
+   "rest_base": "e-floating-buttons",
+   "name": "Floating Elements"
+  },
+  "elementor_library": {
+   "rest_base": "elementor_library",
+   "name": "My Templates"
+  },
+  "elementor_snippet": {
+   "rest_base": "elementor_snippet",
+   "name": "Custom Code"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://bronxmusichall.org/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bronxmusichall.org/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bronxmusichall.org/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://bronxmusichall.org/bronx-music-history/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}

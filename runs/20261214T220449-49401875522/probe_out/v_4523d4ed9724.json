@@ -1,0 +1,37 @@
+{
+ "venue_key": "v_4523d4ed9724",
+ "venue_name": "The Wellmont Theater",
+ "rank": "375",
+ "base": "https://wellmonttheater.com",
+ "calendar_url": "http://www.wellmonttheater.com/",
+ "inventory_platform": "undetermined (site blocked or down)",
+ "inventory_builder": "",
+ "pages": [],
+ "rest": {
+  "status": 403,
+  "namespaces": null
+ },
+ "types": null,
+ "errors": [
+  "home 403"
+ ],
+ "is_wp": false,
+ "robots_disallowed": [
+  "https://wellmonttheater.com/",
+  "https://wellmonttheater.com/wp-json/"
+ ],
+ "requests": [
+  {
+   "url": "https://wellmonttheater.com/",
+   "status": 403,
+   "from_cache": false,
+   "robots_disallowed": true
+  },
+  {
+   "url": "https://wellmonttheater.com/wp-json/",
+   "status": 403,
+   "from_cache": false,
+   "robots_disallowed": true
+  }
+ ]
+}

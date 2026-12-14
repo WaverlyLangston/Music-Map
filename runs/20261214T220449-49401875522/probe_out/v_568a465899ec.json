@@ -1,0 +1,187 @@
+{
+ "venue_key": "v_568a465899ec",
+ "venue_name": "The Young People\u2019s Chorus of New York City",
+ "rank": "301",
+ "base": "https://ypc.org",
+ "calendar_url": "https://ypc.org/events/",
+ "inventory_platform": "custom site (WordPress)",
+ "inventory_builder": "wordpress",
+ "pages": [
+  {
+   "url": "https://ypc.org/",
+   "is_wp": true,
+   "plugins": [
+    "genesis-blocks",
+    "give",
+    "give-recurring",
+    "give-salesforce",
+    "give-tributes",
+    "litespeed-cache",
+    "wp-pagenavi"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://ypc.org/wp-json/",
+   "bytes": 73568
+  },
+  {
+   "url": "https://ypc.org/events/",
+   "is_wp": true,
+   "plugins": [
+    "genesis-blocks",
+    "give",
+    "give-recurring",
+    "give-salesforce",
+    "give-tributes",
+    "gravityforms",
+    "litespeed-cache",
+    "wp-pagenavi"
+   ],
+   "class_hints": [],
+   "ical_links": [],
+   "jsonld_events": 0,
+   "rest_link": "https://ypc.org/wp-json/",
+   "bytes": 165336
+  }
+ ],
+ "rest": {
+  "status": 200,
+  "namespaces": [
+   "give-api/v2",
+   "oembed/1.0",
+   "litespeed/v1",
+   "litespeed/v3",
+   "wordfence-login-security/v1",
+   "wordfence/v1",
+   "yoast/v1",
+   "liquidweb/harbor/v1",
+   "givewp/v3",
+   "givewp/form-builder/email-preview",
+   "givewp-tributes",
+   "popup-maker/v2",
+   "pum/v1",
+   "cptui/v1",
+   "genesisblocks/v1",
+   "wp-mail-smtp/setup-wizard/v1",
+   "wp/v2",
+   "wp-site-health/v1",
+   "wp-block-editor/v1",
+   "wp-abilities/v1"
+  ],
+  "event_routes": [
+   "/givewp/form-builder/email-preview/show",
+   "/wp/v2/event-categories",
+   "/wp/v2/event-categories/(?P<id>[\\d]+)",
+   "/wp/v2/ypc-events",
+   "/wp/v2/ypc-events/(?P<id>[\\d]+)",
+   "/wp/v2/ypc-events/(?P<id>[\\d]+)/autosaves",
+   "/wp/v2/ypc-events/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+   "/wp/v2/ypc-events/(?P<parent>[\\d]+)/revisions",
+   "/wp/v2/ypc-events/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)"
+  ]
+ },
+ "types": {
+  "post": {
+   "rest_base": "posts",
+   "name": "Posts"
+  },
+  "page": {
+   "rest_base": "pages",
+   "name": "Pages"
+  },
+  "attachment": {
+   "rest_base": "media",
+   "name": "Media"
+  },
+  "nav_menu_item": {
+   "rest_base": "menu-items",
+   "name": "Navigation Menu Items"
+  },
+  "wp_block": {
+   "rest_base": "blocks",
+   "name": "Patterns"
+  },
+  "wp_template": {
+   "rest_base": "templates",
+   "name": "Templates"
+  },
+  "wp_template_part": {
+   "rest_base": "template-parts",
+   "name": "Template Parts"
+  },
+  "wp_global_styles": {
+   "rest_base": "global-styles",
+   "name": "Global Styles"
+  },
+  "wp_navigation": {
+   "rest_base": "navigation",
+   "name": "Navigation Menus"
+  },
+  "wp_font_family": {
+   "rest_base": "font-families",
+   "name": "Font Families"
+  },
+  "wp_font_face": {
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "name": "Font Faces"
+  },
+  "give_forms": {
+   "rest_base": "give_forms",
+   "name": "Donation Forms"
+  },
+  "people": {
+   "rest_base": "people",
+   "name": "People"
+  },
+  "ypc-events": {
+   "rest_base": "ypc-events",
+   "name": "Events"
+  },
+  "virtual_platform": {
+   "rest_base": "virtual_platform",
+   "name": "Virtual Platform"
+  },
+  "popup": {
+   "rest_base": "popups",
+   "name": "Popups"
+  },
+  "popup_theme": {
+   "rest_base": "popup-themes",
+   "name": "Popup Themes"
+  },
+  "pum_cta": {
+   "rest_base": "ctas",
+   "name": "Calls to Action"
+  }
+ },
+ "errors": [],
+ "is_wp": true,
+ "robots_disallowed": [],
+ "requests": [
+  {
+   "url": "https://ypc.org/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://ypc.org/wp-json/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://ypc.org/wp-json/wp/v2/types",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  },
+  {
+   "url": "https://ypc.org/events/",
+   "status": 200,
+   "from_cache": false,
+   "robots_disallowed": false
+  }
+ ]
+}
