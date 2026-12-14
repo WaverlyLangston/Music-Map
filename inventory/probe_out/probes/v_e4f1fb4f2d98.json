@@ -1,0 +1,1245 @@
+{
+ "venue_id": "v_e4f1fb4f2d98",
+ "venue_name": "Nurse Bettie",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "nextjs",
+  "jsonld_event",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "https://nursebettie.com",
+   "final_url": "https://nursebettie.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 40255,
+   "blocked": null,
+   "title": "Nurse Bettie | Cocktail Bar in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 1,
+    "WebPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 35,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1211,
+   "dec_dates_in_text": 0,
+   "seconds": 0.38,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TSF4ZHHN"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/o/nurse-bettie-12278781996",
+   "final_url": "https://www.eventbrite.com/o/nurse-bettie-12278781996",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 195134,
+   "blocked": null,
+   "title": "Nurse Bettie Cocktail Bar",
+   "jsonld_types": {
+    "ProfilePage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/organizer-profile/[organizerId]",
+    "pageProps_keys": [
+     "globalHeaderProps",
+     "footerProps",
+     "serverUrl",
+     "featureFlags",
+     "locale",
+     "messages",
+     "stage",
+     "organizer",
+     "upcomingEvents",
+     "featuredEvent",
+     "hasMoreUpcoming",
+     "upcomingEventsTotal",
+     "upcomingEventsFailed",
+     "collections",
+     "collectionsHasMore",
+     "collectionsTotal",
+     "qualitySignalsFailed"
+    ],
+    "buildId": "d296bcece16fc20ffa28f7c13d080293767683dd",
+    "eventish_dicts": 2,
+    "shape": {
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/organizer-profile/nurse-bettie-12278781996/"
+      },
+      "isHomePage": false
+     },
+     "footerProps": {
+      "serverUrl": "https://www.eventbrite.com",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      },
+      "isUserAuthenticated": false,
+      "globalFooterProps": {
+       "thirdFooterColumnName": "Find Events",
+       "thirdFooterColumn": [
+        10,
+        {
+         "pk": 642,
+         "link": "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+         "title": "New Orleans Food & Drink Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "popularSearches": [
+        10,
+        {
+         "pk": 564,
+         "link": "https://www.eventbrite.com/organizer/overview/",
+         "title": "Create Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "eventsToPlan": [
+        10,
+        {
+         "pk": 575,
+         "link": "https://www.eventbrite.com/organizer/features/sell-tickets/",
+         "title": "Sell Tickets Online",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "showMinimalLinks": false,
+       "impressumHelpLink": "https://www.eventbrite.com/support/articleredirect?anum=1098"
+      }
+     },
+     "serverUrl": "https://www.eventbrite.com",
+     "featureFlags": {
+      "featuredEvent": true
+     },
+     "locale": "en-US",
+     "messages": {
+      "About": "About",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Agnosticism": "Agnosticism",
+      "Air": "Air",
+      "Almost full": "Almost full",
+      "Alternative": "Alternative",
+      "Alumni": "Alumni",
+      "Americana": "Americana",
+      "Animal Welfare": "Animal Welfare",
+      "Anime": "Anime",
+      "Anime/Comics": "Anime/Comics",
+      "Answer a few quick questions to generate an event that's ready to publish almost instantly": "Answer a few quick questions to generate an event that's rea",
+      "Any category": "Any category",
+      "Any currency": "Any currency",
+      "Any date": "Any date",
+      "Any event type": "Any event type",
+      "Any experience": "Any experience",
+      "Any language": "Any language"
+     },
+     "stage": "Prod",
+     "organizer": {
+      "id": "12278781996",
+      "name": "Nurse Bettie Cocktail Bar",
+      "locations": [
+       0
+      ],
+      "verified": false,
+      "avatarUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+      "bio": "<p></p>",
+      "metrics": {
+       "followers": "623",
+       "hostingYears": "10 years",
+       "totalEvents": 647,
+       "attendeesHosted": "7.5k"
+      },
+      "hasQualitySignalsRecord": true,
+      "socials": {
+       "website": "http://nursebettie.com",
+       "x": "https://x.com/nursebettienyc",
+       "facebook": "https://www.facebook.com/nursebettienyc"
+      },
+      "profilePageUrl": "https://www.eventbrite.com/o/nurse-bettie-cocktail-bar-12278",
+      "medias": [
+       0
+      ],
+      "hideAttendeeCount": false,
+      "hideTotalEvents": false
+     },
+     "upcomingEvents": [
+      2,
+      {
+       "id": "2004862601009",
+       "eid": "2004862601009",
+       "eventbrite_event_id": "2004862601009",
+       "name": "Nurse Bettie Burlesque Show",
+       "url": "https://www.eventbrite.com/e/nurse-bettie-burlesque-show-tic",
+       "start_date": "2026-12-17",
+       "start_time": "21:00:00",
+       "end_date": "2026-12-17",
+       "end_time": "21:00:00",
+       "timezone": "America/New_York",
+       "is_online_event": false,
+       "is_cancelled": false,
+       "is_protected_event": false,
+       "hide_start_date": false,
+       "hide_end_date": false,
+       "summary": "",
+       "language": "en",
+       "checkout_flow": "widget",
+       "published": "2026-12-17",
+       "_type": "event",
+       "image_id": "",
+       "series_id": null,
+       "primary_organizer_id": "12278781996",
+       "image": {
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+        "edge_color": "#2a0e07",
+        "image_sizes": {
+         "small": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "medium": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        },
+        "focal_point": {
+         "x": 0.495,
+         "y": 0.025
+        }
+       },
+       "primary_venue": {
+        "_type": "venue",
+        "name": "Nurse Bettie",
+        "id": "300245080",
+        "address": {
+         "city": "New York",
+         "country": "US",
+         "region": "NY",
+         "longitude": "-73.98700079999998",
+         "latitude": "40.7189072",
+         "postal_code": "10002",
+         "address_1": "106 Norfolk Street",
+         "localized_address_display": "106 Norfolk Street, New York, NY 10002",
+         "localized_multi_line_address_display": [
+          2,
+          "str"
+         ],
+         "localized_area_display": "New York, NY"
+        }
+       }
+      }
+     ],
+     "featuredEvent": null,
+     "hasMoreUpcoming": false,
+     "upcomingEventsTotal": 2,
+     "upcomingEventsFailed": false,
+     "collections": [
+      0
+     ],
+     "collectionsHasMore": false,
+     "collectionsTotal": 0,
+     "qualitySignalsFailed": false
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 135,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/nurse-bettie-burlesque-show-tickets-2004862601009?aff=ebdsoporgprofile",
+     "https://www.eventbrite.com/e/nurse-bettie-new-years-eve-celebration-2027-tickets-2006075520885?aff=ebdsoporgprofile"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3165,
+   "dec_dates_in_text": 4,
+   "seconds": 0.12,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/about/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/b/ca--san-francisco/holiday/",
+    "https://www.eventbrite.com/b/co--denver/hobbies/",
+    "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
+    "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+    "https://www.eventbrite.com/b/mexico--tulum/music/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/blog/press/",
+    "https://www.eventbrite.com/corporate/accessibility/"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://nursebettie.com/entertainment",
+   "final_url": "https://nursebettie.com/entertainment",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 36499,
+   "blocked": null,
+   "title": "Entertainment | Nurse Bettie in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 2,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.nursebettie.com/event/burlesque-show-december-17",
+    "url": "https://www.nursebettie.com/event/burlesque-show-december-17"
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://nursebettie.com/event/burlesque-show-december-17th-1/",
+     "https://nursebettie.com/event/nurse-bettie-new-years-eve-celebration-2027/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 998,
+   "dec_dates_in_text": 0,
+   "seconds": 1.72,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TSF4ZHHN"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/o/nurse-bettie-12278781996"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('View Events')"
+  },
+  {
+   "url": "https://nursebettie.com/entertainment/",
+   "final_url": "https://nursebettie.com/entertainment/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 36499,
+   "blocked": null,
+   "title": "Entertainment | Nurse Bettie in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 2,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.nursebettie.com/event/burlesque-show-december-17",
+    "url": "https://www.nursebettie.com/event/burlesque-show-december-17"
+   },
+   "jsonld_events": 2,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://nursebettie.com/event/burlesque-show-december-17th-1/",
+     "https://nursebettie.com/event/nurse-bettie-new-years-eve-celebration-2027/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 998,
+   "dec_dates_in_text": 0,
+   "seconds": 1.85,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-TSF4ZHHN"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/o/nurse-bettie-12278781996"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "https://www.eventbrite.com/",
+   "final_url": "https://www.eventbrite.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 238917,
+   "blocked": null,
+   "title": "Eventbrite - Discover the Best Local Events & Things to Do",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/home",
+    "pageProps_keys": [
+     "stage",
+     "env",
+     "globalHeaderProps",
+     "footerProps",
+     "i18nProps",
+     "isHomepageRoute",
+     "splitValues",
+     "initialState",
+     "homepageArm",
+     "homepageArmSource",
+     "homepageLoggedInVariant",
+     "homepageIsLoggedIn",
+     "location"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 0,
+    "shape": {
+     "stage": "Prod",
+     "env": {
+      "serverUrl": "https://www.eventbrite.com/",
+      "tld": ".com",
+      "ebDomain": "eventbrite.com",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      }
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/"
+      },
+      "isHomePage": true
+     },
+     "footerProps": {
+      "serverUrl": "https://www.eventbrite.com/",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      },
+      "isUserAuthenticated": false,
+      "globalFooterProps": {
+       "thirdFooterColumnName": "Find Events",
+       "thirdFooterColumn": [
+        10,
+        {
+         "pk": 642,
+         "link": "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+         "title": "New Orleans Food & Drink Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "popularSearches": [
+        10,
+        {
+         "pk": 564,
+         "link": "https://www.eventbrite.com/organizer/overview/",
+         "title": "Create Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "eventsToPlan": [
+        10,
+        {
+         "pk": 575,
+         "link": "https://www.eventbrite.com/organizer/features/sell-tickets/",
+         "title": "Sell Tickets Online",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "showMinimalLinks": false,
+       "impressumHelpLink": "https://www.eventbrite.com/support/articleredirect?anum=1098"
+      }
+     },
+     "i18nProps": {
+      "locale": "en-US",
+      "messages": {
+       "About": "About",
+       "Accessibility": "Accessibility",
+       "Accessories": "Accessories",
+       "Account settings": "Account settings",
+       "Acoustic": "Acoustic",
+       "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+       "Admin": "Admin",
+       "Adult": "Adult",
+       "After School Care": "After School Care",
+       "Agnosticism": "Agnosticism",
+       "Air": "Air",
+       "All": "All",
+       "Almost full": "Almost full",
+       "Alternative": "Alternative",
+       "Alumni": "Alumni",
+       "Americana": "Americana",
+       "An image of {displayName} super imposed with the text \"{displayName}\"": "An image of {displayName} super imposed with the text \"{disp",
+       "Animal Welfare": "Animal Welfare",
+       "Anime": "Anime",
+       "Anime/Comics": "Anime/Comics",
+       "Answer a few quick questions to generate an event that's ready to publish almost instantly": "Answer a few quick questions to generate an event that's rea",
+       "Any category": "Any category",
+       "Any currency": "Any currency",
+       "Any date": "Any date",
+       "Any event type": "Any event type"
+      }
+     },
+     "isHomepageRoute": true,
+     "splitValues": {
+      "showGuides": false,
+      "showHelpCenterMenu": true,
+      "showZendeskMenu": false,
+      "littleVeniceSpotlightEnabled": false,
+      "geoSeoLinksEnabled": true,
+      "homepageCreatorExperimentEnabled": false
+     },
+     "initialState": {
+      "app": {
+       "domain": "eventbrite.com",
+       "tld": ".com",
+       "locale": "en_US",
+       "experiments": {},
+       "featureFlags": {},
+       "isMobile": false,
+       "loadingState": {
+        "isFeLoading": true,
+        "isSearchLoading": false,
+        "isCityBrowseLoading": false,
+        "isProfilesLoading": false,
+        "isOrganizerArticlesLoading": false
+       },
+       "isBotRequest": false,
+       "uses_language_subdirectory": false,
+       "country_popular_cities": {},
+       "top_destinations_for_tld": {}
+      },
+      "env": {
+       "serverUrl": "https://www.eventbrite.com/",
+       "tld": ".com",
+       "ebDomain": "eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true,
+        "contact_us_path": "",
+        "contact_us_url": "",
+        "sales_contact_landing_page": "",
+        "sales_contact_link_text": "",
+        "twitter_page": "",
+        "facebook_page": "",
+        "linked_in_page": "",
+        "instagram_page": "",
+        "blog_url": ""
+       }
+      },
+      "location": {
+       "slug": null,
+       "placeId": null,
+       "latitude": null,
+       "longitude": null,
+       "currentPlace": null,
+       "currentPlaceParent": null,
+       "placeType": null,
+       "topSuggestions": [
+        0
+       ],
+       "isOnline": null
+      }
+     },
+     "homepageArm": "control",
+     "homepageArmSource": "disabled",
+     "homepageLoggedInVariant": false,
+     "homepageIsLoggedIn": false,
+     "location": {
+      "slug": null,
+      "placeId": null,
+      "latitude": null,
+      "longitude": null,
+      "currentPlace": null,
+      "currentPlaceParent": null,
+      "placeType": null,
+      "isOnline": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 226,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3775,
+   "dec_dates_in_text": 0,
+   "seconds": 0.11,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/about/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/b/ca--san-francisco/holiday/",
+    "https://www.eventbrite.com/b/co--denver/hobbies/",
+    "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
+    "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+    "https://www.eventbrite.com/b/local/arts",
+    "https://www.eventbrite.com/b/local/business",
+    "https://www.eventbrite.com/b/local/food-and-drink",
+    "https://www.eventbrite.com/b/local/hobbies",
+    "https://www.eventbrite.com/b/local/holiday",
+    "https://www.eventbrite.com/b/local/home-and-lifestyle/dating",
+    "https://www.eventbrite.com/b/local/music",
+    "https://www.eventbrite.com/b/local/nightlife"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Eventbrite')"
+  },
+  {
+   "url": "https://www.eventbrite.com/apps/",
+   "final_url": "https://www.eventbrite.com/apps/",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 96537,
+   "blocked": null,
+   "title": "Eventbrite App Marketplace",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "cdn.evbstatic.com",
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 61,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1526,
+   "dec_dates_in_text": 0,
+   "seconds": 2.06,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5P8FXJ"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/about/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/apps/#skip-heading",
+    "https://www.eventbrite.com/b/ca--san-francisco/holiday/",
+    "https://www.eventbrite.com/b/co--denver/hobbies/",
+    "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
+    "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+    "https://www.eventbrite.com/b/mexico--tulum/music/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/press/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/corporate/legal/legalterms/",
+    "https://www.eventbrite.com/d/ca--los-angeles/events/",
+    "https://www.eventbrite.com/d/dc--washington/events/",
+    "https://www.eventbrite.com/d/il--chicago/events/"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Eventbrite App Marketplace')"
+  },
+  {
+   "url": "https://www.eventbrite.com/l/music/",
+   "final_url": "https://www.eventbrite.com/l/music/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 162082,
+   "blocked": null,
+   "title": "Sell Music Tickets Online & Reach More Fans | Eventbrite",
+   "jsonld_types": {
+    "Article": 1,
+    "BreadcrumbList": 1,
+    "FAQPage": 1,
+    "Product": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/creator-mlps/organizer/[...slug]",
+    "pageProps_keys": [
+     "env",
+     "user",
+     "isUserAuthenticated",
+     "cmsResponse",
+     "locale",
+     "messages"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 0,
+    "shape": {
+     "env": {
+      "ebHost": "www.eventbrite.com",
+      "stage": "Prod",
+      "pagePath": "/organizer/event-industry/music",
+      "tld": ".com",
+      "locale": "en_US",
+      "ebLocale": "en_US",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true
+      },
+      "serverUrl": "https://www.eventbrite.com/organizer/event-industry/music",
+      "slug": "event-industry/music"
+     },
+     "user": {
+      "userId": ""
+     },
+     "isUserAuthenticated": false,
+     "cmsResponse": {
+      "data": {
+       "pageType": "organizer",
+       "requestedPage": "https://www.eventbrite.com/organizer/event-industry/music",
+       "theme": "Core",
+       "locale": "en-US",
+       "url_slug": "event-industry/music",
+       "include_navbar": true,
+       "include_footer": true,
+       "seo": {
+        "title": "Sell Music Tickets Online & Reach More Fans",
+        "description": "Looking for the best way to sell music tickets online? Event",
+        "shouldIndex": true,
+        "shouldFollow": true,
+        "canonicalUrl": "https://www.eventbrite.com/organizer/event-industry/music/",
+        "hrefLangAlternates": [
+         15,
+         {
+          "hrefLang": "str",
+          "href": "str"
+         }
+        ],
+        "imageUrl": "https://images.ctfassets.net/cocwkk0wzcrd/HjCshTjn6sNRvgwZJf",
+        "metaTags": [
+         7,
+         {
+          "key": "str",
+          "value": "str"
+         }
+        ],
+        "schemas": [
+         4,
+         {
+          "@context": "str",
+          "@type": "str",
+          "headline": "str",
+          "author": "dict",
+          "dateModified": "str",
+          "image": "list"
+         }
+        ]
+       },
+       "breadcrumbs": {
+        "items": [
+         3,
+         {
+          "label": "str",
+          "link": "str",
+          "dataHeapId": "str"
+         }
+        ],
+        "density": "default",
+        "alignment": "left",
+        "position": "page-top"
+       },
+       "navigation": {
+        "title": "https://images.ctfassets.net/cocwkk0wzcrd/4WEjQC1LFgmryo6Esw",
+        "titleLink": "https://www.eventbrite.com/organizer/overview/",
+        "navItems": [
+         4,
+         {
+          "title": "str",
+          "type": "str",
+          "expansionItems": "list"
+         }
+        ],
+        "ctas": [
+         2,
+         {
+          "label": "str",
+          "link": "str",
+          "type": "str",
+          "dataHeapId": "str"
+         }
+        ]
+       },
+       "modules": [
+        11,
+        {
+         "type": "HeroCtaModuleV2",
+         "value": {
+          "container": "str",
+          "fillType": "str",
+          "gradientFillToken": "str",
+          "layout": "str",
+          "title": "str",
+          "titleType": "str",
+          "titleSize": "str",
+          "alignment": "str",
+          "bodyRichTextAsHTML": "str",
+          "ctas": "list",
+          "publishedAt": "str",
+          "image": "dict",
+          "breadcrumbs": "dict"
+         }
+        }
+       ],
+       "marketingFooter": {
+        "sections": [
+         10,
+         {
+          "sectionName": "str",
+          "marketingLinks": "list"
+         }
+        ],
+        "socialMediaIconLinks": [
+         5,
+         {
+          "icon": "str",
+          "link": "str"
+         }
+        ],
+        "ctas": [
+         2,
+         {
+          "label": "str",
+          "link": "str",
+          "type": "str"
+         }
+        ]
+       }
+      },
+      "isError": false
+     },
+     "locale": "en-US",
+     "messages": {
+      "Accessibility": "Accessibility",
+      "Back": "Back",
+      "Cookies": "Cookies",
+      "Create An Event": "Create An Event",
+      "DON'T MISS A THING": "DON'T MISS A THING",
+      "Do Not Sell or Share My Personal Information": "Do Not Sell or Share My Personal Information",
+      "Find An Event": "Find An Event",
+      "Find Events": "Find Events",
+      "Find my tickets": "Find my tickets",
+      "Follow us": "Follow us",
+      "From feature drops to product updates\u2014catch it first on our Instagram.": "From feature drops to product updates\u2014catch it first on our ",
+      "Help Center": "Help Center",
+      "Load more": "Load more",
+      "Loading...": "Loading...",
+      "Log In": "Log In",
+      "Menu": "Menu",
+      "Oops! Something went wrong, please try again later": "Oops! Something went wrong, please try again later",
+      "Privacy": "Privacy",
+      "Privacy Preferences": "Privacy Preferences",
+      "Product updates": "Product updates",
+      "Sign Up": "Sign Up",
+      "Status": "Status",
+      "Terms": "Terms",
+      "Whoops, the page you are looking for was not found.": "Whoops, the page you are looking for was not found.",
+      "productRoadmap.biggerChanges.para1": "Eventbrite supports more than 4 million events every year. I"
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 103,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 8105,
+   "dec_dates_in_text": 0,
+   "seconds": 1.56,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/blog/press/newsroom/eventbrite-named-to-steering-committee-of-the-fix-the-tix-coalition-founded-by-niva/",
+    "https://www.eventbrite.com/blog/press/press-releases/eventbrite-and-bandsintown-partner-to-connect-concert-creators-to-music-fans/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/corporate/legal/legalterms/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/help/en-us/",
+    "https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tickets/",
+    "https://www.eventbrite.com/help/en-us/articles/460838/eventbrite-privacy-policy/"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Music')"
+  }
+ ]
+}

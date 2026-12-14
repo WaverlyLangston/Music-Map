@@ -1,0 +1,101 @@
+{
+ "venue_id": "v_300c344dfd63",
+ "venue_name": "The Gem Saloon",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://thegemsaloonnyc.com",
+   "final_url": "https://thegemsaloonnyc.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 47317,
+   "blocked": null,
+   "title": "The Gem Saloon | Bar in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 1,
+    "WebPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 34,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2432,
+   "dec_dates_in_text": 0,
+   "seconds": 0.4,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://thegemsaloonnyc.com/parties/",
+   "final_url": "https://thegemsaloonnyc.com/parties/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 44396,
+   "blocked": null,
+   "title": "Parties | The Gem Saloon in New York, NY",
+   "jsonld_types": {
+    "Organization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "api.tripleseat.com",
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 34,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2111,
+   "dec_dates_in_text": 0,
+   "seconds": 1.88,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Private Events')"
+  }
+ ]
+}

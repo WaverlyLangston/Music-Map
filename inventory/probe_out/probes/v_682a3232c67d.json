@@ -1,0 +1,106 @@
+{
+ "venue_id": "v_682a3232c67d",
+ "venue_name": "Trinity Lutheran Church",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://zoom.us/",
+   "final_url": "https://zoom.us/",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 344015,
+   "blocked": null,
+   "title": "One platform to connect | Zoom",
+   "jsonld_types": {
+    "Corporation": 1,
+    "WebSite": 2,
+    "WebPage": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.bc0a.com",
+    "cdn.cookielaw.org",
+    "st1.zoom.us",
+    "us01ccistatic.zoom.us"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 391,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 12173,
+   "dec_dates_in_text": 0,
+   "seconds": 0.32,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5WKFT9"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://developers.zoom.us/docs/api/",
+    "https://www.zoom.com/api/coveo-search/"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://zoom.us/meeting/schedule",
+   "final_url": "https://zoom.us/meeting/schedule",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 167196,
+   "blocked": null,
+   "title": "Sign In | Zoom",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json"
+   ],
+   "script_hosts": [
+    "cdn.cookielaw.org",
+    "file-paa.zoom.us",
+    "st1.zoom.us",
+    "us01ccistatic.zoom.us"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 3,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 198,
+   "dec_dates_in_text": 0,
+   "seconds": 1.46,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Schedule a meeting')"
+  }
+ ]
+}

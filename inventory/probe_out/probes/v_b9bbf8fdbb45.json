@@ -1,0 +1,1519 @@
+{
+ "venue_id": "v_b9bbf8fdbb45",
+ "venue_name": "Oberon",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "tribe_events",
+  "wordpress",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 5,
+ "pages": [
+  {
+   "url": "https://oberon.nyc/events/",
+   "final_url": "https://oberon.nyc/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 78390,
+   "blocked": null,
+   "title": "Events from April 3 \u2013 April 14 \u2013 Oberon NYC",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Naija Couture DJ Set",
+    "description": "",
+    "url": "https://oberon.nyc/event/naija-couture-dj-set/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-19T22:00:00-05:00",
+    "endDate": "2026-12-19T22:00:00-05:00",
+    "performer": "Organization"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Naija Couture DJ Set",
+     "startDate": "2026-12-19T22:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.plyr.io",
+    "cdnjs.cloudflare.com",
+    "oberon.nyc"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://oberon.nyc/event/naija-couture-dj-set/",
+     "https://oberon.nyc/events/list/",
+     "https://oberon.nyc/events/list/?eventDisplay=past",
+     "https://oberon.nyc/events/list/?ical=1",
+     "https://oberon.nyc/events/list/?outlook-ical=1",
+     "https://oberon.nyc/events/month/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Oberon+NYC+Events+Archive+-+Oberon+NYC",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Oberon+NYC+Events+Archive+-+Oberon+NYC",
+     "https://oberon.nyc/events/list/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 588,
+   "dec_dates_in_text": 1,
+   "seconds": 0.32,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://oberon.nyc/comments/feed/",
+    "https://oberon.nyc/events/feed/",
+    "https://oberon.nyc/feed/",
+    "https://oberon.nyc/wp-json/",
+    "https://oberon.nyc/wp-json/tribe/events/v1/",
+    "https://oberon.nyc/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/month/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://oberon.nyc/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://oberon.nyc/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-13]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-19T22:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://oberon.nyc/events/?ical=1",
+   "final_url": "https://oberon.nyc/events/?ical=1",
+   "status": 200,
+   "content_type": "text/calendar; charset=UTF-8",
+   "bytes": 1335,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.86,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://oberon.nyc",
+   "final_url": "https://oberon.nyc",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 194107,
+   "blocked": null,
+   "title": "Oberon NYC - Oberon NYC",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.plyr.io",
+    "cdnjs.cloudflare.com",
+    "oberon.nyc"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 20,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSfhpNwlsK0Zi5DCIcM4SXh_lyp5g90B_OQIXngJkc9hoytuKw/viewform",
+     "https://docs.google.com/forms/d/e/1FAIpQLSfrfycL09BvBROjAqAaBsABfDLawwqCgVmHE5zJhITKouDM9g/viewform"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3109,
+   "dec_dates_in_text": 0,
+   "seconds": 2.11,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://oberon.nyc/comments/feed/",
+    "https://oberon.nyc/feed/",
+    "https://oberon.nyc/wp-json/",
+    "https://oberon.nyc/wp-json/oembed/1.0/embed?url=https%3A%2F%2Foberon.nyc%2F",
+    "https://oberon.nyc/wp-json/oembed/1.0/embed?url=https%3A%2F%2Foberon.nyc%2F&#038;format=xml",
+    "https://oberon.nyc/wp-json/tribe/events/v1/",
+    "https://oberon.nyc/wp-json/wp/v2/pages/10"
+   ],
+   "skeleton": [
+    {
+     "div[class=content-margins]": [
+      "hr[class=wp-block-separator alignwide has-alpha-channel-opacity is-style-decora]",
+      {
+       "h2[class=wp-block-heading has-text-align-center alignwide has-mint-color has-te]": [
+        "'inquiries & BOOKINGS'"
+       ]
+      },
+      {
+       "div[class=wp-block-columns is-layout-flex wp-container-core-columns-is-layout-73]": [
+        {
+         "div[class=wp-block-column is-vertically-aligned-center is-layout-flow wp-block-c]": [
+          {
+           "p[class=has-text-align-center wp-block-paragraph]": [
+            "'Interested in booking Oberon for an even'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=wp-block-column is-vertically-aligned-center is-layout-flow wp-block-c]": [
+          {
+           "p[class=has-text-align-center wp-block-paragraph]": [
+            "'Looking for a place to host your next sh'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=wp-block-column is-vertically-aligned-center is-layout-flow wp-block-c]": [
+          {
+           "p[class=has-text-align-center wp-block-paragraph]": [
+            "'Want to DJ at Oberon? Fill out the form '"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-columns is-layout-flex wp-container-core-columns-is-layout-73]": [
+        {
+         "div[class=wp-block-column is-layout-flow wp-block-column-is-layout-flow]": [
+          {
+           "div[class=wp-block-buttons is-content-justification-center is-layout-flex wp-con]": [
+            {
+             "div[class=wp-block-button]": [
+              {
+               "a[class=wp-block-button__link wp-element-button href=https://oberon.tripleseat.com/dynamic_party_request/959]": [
+                "'inquire here'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=wp-block-column is-layout-flow wp-block-column-is-layout-flow]": [
+          {
+           "div[class=wp-block-buttons is-content-justification-center is-layout-flex wp-con]": [
+            {
+             "div[class=wp-block-button]": [
+              {
+               "a[class=wp-block-button__link wp-element-button href=https://docs.google.com/forms/d/e/1FAIpQLSfrfycL09BvBROjAqAaBsABfDLaww]": [
+                "'Program Form'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=wp-block-column is-layout-flow wp-block-column-is-layout-flow]": [
+          {
+           "div[class=wp-block-buttons is-content-justification-center is-layout-flex wp-con]": [
+            {
+             "div[class=wp-block-button]": [
+              {
+               "a[class=wp-block-button__link wp-element-button href=https://docs.google.com/forms/d/e/1FAIpQLSfhpNwlsK0Zi5DCIcM4SXh_lyp5g9]": [
+                "'Dj form'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-columns alignwide is-layout-flex wp-container-core-columns-is]": [
+        {
+         "div[class=wp-block-column is-layout-flow wp-block-column-is-layout-flow]": [
+          "div[class=wp-block-spacer]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-group alignwide is-layout-constrained wp-block-group-is-layou]": [
+        {
+         "div[class=wp-block-columns is-layout-flex wp-container-core-columns-is-layout-73]": [
+          {
+           "div[class=wp-block-column is-vertically-aligned-center is-layout-flow wp-block-c]": [
+            {
+             "div[class=wp-block-buttons alignwide is-content-justification-right is-layout-fl]": [
+              {
+               "div[class=wp-block-button]": [
+                {
+                 "a[class=wp-block-button__link has-text-align-center wp-element-button href=https://oberon.nyc/wp-content/uploads/2025/10/OBERON-EVENTS-MENU-PRICI]": [
+                  "'see more'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=wp-block-column is-vertically-aligned-center is-layout-flow wp-block-c]": [
+            {
+             "p[class=has-text-align-center wp-block-paragraph]": [
+              "'. . . . . . . .'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=wp-block-column is-vertically-aligned-center is-layout-flow wp-block-c]": [
+            {
+             "div[class=wp-block-buttons is-content-justification-left is-layout-flex wp-conta]": [
+              {
+               "div[class=wp-block-button]": [
+                {
+                 "a[class=wp-block-button__link has-text-align-center wp-element-button href=oberonbrooklyn@gmail.com]": [
+                  "'EMail us'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "div[class=wp-block-spacer]"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "final_url": "webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "status": -1,
+   "content_type": "",
+   "bytes": 108,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 108,
+   "dec_dates_in_text": 0,
+   "seconds": 1.7,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('iCalendar')"
+  },
+  {
+   "url": "https://oberon.nyc/events/list/",
+   "final_url": "https://oberon.nyc/events/list/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 78372,
+   "blocked": null,
+   "title": "Events from April 3 \u2013 April 14 \u2013 Oberon NYC",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "Naija Couture DJ Set",
+    "description": "",
+    "url": "https://oberon.nyc/event/naija-couture-dj-set/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-19T22:00:00-05:00",
+    "endDate": "2026-12-19T22:00:00-05:00",
+    "performer": "Organization"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Naija Couture DJ Set",
+     "startDate": "2026-12-19T22:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.plyr.io",
+    "cdnjs.cloudflare.com",
+    "oberon.nyc"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://oberon.nyc/event/naija-couture-dj-set/",
+     "https://oberon.nyc/events/list/",
+     "https://oberon.nyc/events/list/#primary",
+     "https://oberon.nyc/events/list/?eventDisplay=past",
+     "https://oberon.nyc/events/list/?ical=1",
+     "https://oberon.nyc/events/list/?outlook-ical=1",
+     "https://oberon.nyc/events/month/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Oberon+NYC+Events+Archive+-+Oberon+NYC",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Oberon+NYC+Events+Archive+-+Oberon+NYC",
+     "https://oberon.nyc/events/list/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 588,
+   "dec_dates_in_text": 1,
+   "seconds": 2.09,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://oberon.nyc/comments/feed/",
+    "https://oberon.nyc/events/feed/",
+    "https://oberon.nyc/feed/",
+    "https://oberon.nyc/wp-json/",
+    "https://oberon.nyc/wp-json/tribe/events/v1/",
+    "https://oberon.nyc/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/month/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://oberon.nyc/events/list/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "button[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://oberon.nyc/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-13]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'Upcoming'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Upcoming'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-19T22:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('List')"
+  },
+  {
+   "url": "https://oberon.nyc/events/list/?eventDisplay=past",
+   "final_url": "https://oberon.nyc/events/list/?eventDisplay=past",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 101905,
+   "blocked": null,
+   "title": "Past Events from April 14 \u2013 April 3 \u2013 Oberon NYC",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1,
+    "Event": 12
+   },
+   "jsonld_first_shape": {
+    "@context": "http://schema.org",
+    "@type": "Event",
+    "name": "RECESS Happy Hour",
+    "description": "",
+    "url": "https://oberon.nyc/event/recess-happy-hour-2/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-11-19T18:00:00-05:00",
+    "endDate": "2026-11-19T22:00:00-05:00",
+    "performer": "Organization"
+   },
+   "jsonld_events": 12,
+   "jsonld_sample": [
+    {
+     "name": "RECESS Happy Hour",
+     "startDate": "2026-11-19T18:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "k0ty9v0s DJ Set",
+     "startDate": "2026-11-19T22:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    },
+    {
+     "name": "The Zoo",
+     "startDate": "2026-11-20T22:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "name",
+      "performer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.plyr.io",
+    "cdnjs.cloudflare.com",
+    "oberon.nyc"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 36,
+    "eventish": 18,
+    "eventish_sample": [
+     "https://oberon.nyc/event/alex-dropo-dj-set/",
+     "https://oberon.nyc/event/brutal-twink-x-subcultures-dj-set/",
+     "https://oberon.nyc/event/extra-dirty-with-olive-and-jon-ali-6/",
+     "https://oberon.nyc/event/intellectual-cruising-presented-by-adam-nye/",
+     "https://oberon.nyc/event/k0ty9v0s-dj-set/",
+     "https://oberon.nyc/event/ovah-with-essa-noche-19/",
+     "https://oberon.nyc/event/recess-happy-hour-2/",
+     "https://oberon.nyc/event/the-zoo-2/",
+     "https://oberon.nyc/event/the-zoo-3/",
+     "https://oberon.nyc/event/the-zoo-4/",
+     "https://oberon.nyc/event/the-zoo-5/",
+     "https://oberon.nyc/event/verdigris-dj-set/"
+    ],
+    "ical": [
+     "https://www.google.com/calendar/render?cid=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist",
+     "webcal://oberon.nyc/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "https://outlook.office.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Oberon+NYC+Events+Archive+-+Oberon+NYC",
+     "https://outlook.live.com/owa?path=/calendar/action/compose&rru=addsubscription&url=webcal%3A%2F%2Foberon.nyc%2F%3Fpost_type%3Dtribe_events%26ical%3D1%26eventDisplay%3Dlist&name=Oberon+NYC+Events+Archive+-+Oberon+NYC",
+     "https://oberon.nyc/events/list/?eventDisplay=past&ical=1"
+    ],
+    "pagination": [
+     "https://oberon.nyc/events/list/page/2/?eventDisplay=past",
+     "https://oberon.nyc/events/list/page/2/?eventDisplay=past"
+    ]
+   },
+   "text_len": 1404,
+   "dec_dates_in_text": 5,
+   "seconds": 1.95,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://oberon.nyc/comments/feed/",
+    "https://oberon.nyc/events/feed/",
+    "https://oberon.nyc/feed/",
+    "https://oberon.nyc/wp-json/",
+    "https://oberon.nyc/wp-json/tribe/events/v1/",
+    "https://oberon.nyc/wp-json/tribe/views/v2/html"
+   ],
+   "skeleton": [
+    {
+     "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+      {
+       "h2[class=tribe-common-a11y-visual-hide]": [
+        "'Events Search and Views Navigation'"
+       ]
+      },
+      {
+       "button[class=tribe-events-c-events-bar__search-button]": [
+        {
+         "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+          "'Search'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+        {
+         "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+          {
+           "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+            "input",
+            {
+             "div[class=tribe-events-c-search__input-group]": [
+              {
+               "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                {
+                 "label[class=tribe-common-form-control-text__label]": [
+                  "'Enter Keyword. Search for Events by Keyw'"
+                 ]
+                },
+                "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+               ]
+              }
+             ]
+            },
+            {
+             "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+              "'Find Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-events-bar__views]": [
+        {
+         "h3[class=tribe-common-a11y-visual-hide]": [
+          "'Event Views Navigation'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+          {
+           "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+            "span[class=tribe-events-c-view-selector__button-icon]",
+            {
+             "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+              "'List'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+            {
+             "ul[class=tribe-events-c-view-selector__list]": [
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/list/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                {
+                 "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/month/]": [
+                  "span[class=tribe-events-c-view-selector__list-item-icon]",
+                  "span[class=tribe-events-c-view-selector__list-item-text]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "header[class=tribe-events-header tribe-events-header--has-event-search]": [
+      {
+       "div[class=tribe-events-header__content-title]": [
+        {
+         "h1[class=screen-reader-text tec-a11y-title-hidden]": [
+          "'Events'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-header__events-bar tribe-events-c-events-bar tribe-events]": [
+        {
+         "h2[class=tribe-common-a11y-visual-hide]": [
+          "'Events Search and Views Navigation'"
+         ]
+        },
+        {
+         "button[class=tribe-events-c-events-bar__search-button]": [
+          {
+           "span[class=tribe-events-c-events-bar__search-button-text tribe-common-a11y-visual]": [
+            "'Search'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__search-container id=tribe-events-search-container]": [
+          {
+           "div[class=tribe-events-c-events-bar__search id=tribe-events-events-bar-search]": [
+            {
+             "form[class=tribe-events-c-search tribe-events-c-events-bar__search-form]": [
+              "input",
+              {
+               "div[class=tribe-events-c-search__input-group]": [
+                {
+                 "div[class=tribe-common-form-control-text tribe-events-c-search__input-control tr]": [
+                  "label[class=tribe-common-form-control-text__label]",
+                  "input[class=tribe-common-form-control-text__input tribe-events-c-search__input id=tribe-events-events-bar-keyword]"
+                 ]
+                }
+               ]
+              },
+              {
+               "button[class=tribe-common-c-btn tribe-events-c-search__button]": [
+                "'Find Events'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tribe-events-c-events-bar__views]": [
+          {
+           "h3[class=tribe-common-a11y-visual-hide]": [
+            "'Event Views Navigation'"
+           ]
+          },
+          {
+           "div[class=tribe-events-c-view-selector tribe-events-c-view-selector--labels trib]": [
+            {
+             "button[class=tribe-events-c-view-selector__button tribe-common-c-btn__clear]": [
+              "span[class=tribe-events-c-view-selector__button-icon]",
+              {
+               "span[class=tribe-events-c-view-selector__button-text tribe-common-a11y-visual-hid]": [
+                "'List'"
+               ]
+              }
+             ]
+            },
+            {
+             "div[class=tribe-events-c-view-selector__content id=tribe-events-view-selector-content]": [
+              {
+               "ul[class=tribe-events-c-view-selector__list]": [
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/list/]"
+                 ]
+                },
+                {
+                 "li[class=tribe-events-c-view-selector__list-item tribe-events-c-view-selector__]": [
+                  "a[class=tribe-events-c-view-selector__list-item-link href=https://oberon.nyc/events/month/]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-top-bar tribe-events-header__top-bar]": [
+        {
+         "nav[class=tribe-events-c-top-bar__nav tribe-common-a11y-hidden]": [
+          {
+           "ul[class=tribe-events-c-top-bar__nav-list]": [
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-left tribe-even href=https://oberon.nyc/events/list/page/2/?eventDisplay=past]"
+             ]
+            },
+            {
+             "li[class=tribe-events-c-top-bar__nav-list-item]": [
+              "a[class=tribe-common-c-btn-icon tribe-common-c-btn-icon--caret-right tribe-eve href=https://oberon.nyc/events/list/]"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=tribe-common-c-btn-border-small tribe-events-c-top-bar__today-button t href=https://oberon.nyc/events/list/]": [
+          "'Today'"
+         ]
+        },
+        {
+         "div[class=tribe-events-c-top-bar__datepicker]": [
+          {
+           "button[class=tribe-common-c-btn__clear tribe-common-h3 tribe-common-h--alt tribe-ev]": [
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-11-19]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'11/19/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'November 19'"
+               ]
+              }
+             ]
+            },
+            {
+             "span[class=tribe-events-c-top-bar__datepicker-separator]": [
+              "'-'"
+             ]
+            },
+            {
+             "time[class=tribe-events-c-top-bar__datepicker-time datetime=2026-12-13]": [
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-mobile]": [
+                "'12/13/2026'"
+               ]
+              },
+              {
+               "span[class=tribe-events-c-top-bar__datepicker-desktop tribe-common-a11y-hidden]": [
+                "'Now'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label[class=tribe-events-c-top-bar__datepicker-label tribe-common-a11y-visual-hide]": [
+            "'Select date.'"
+           ]
+          },
+          "input[class=tribe-events-c-top-bar__datepicker-input tribe-common-a11y-visual-hide id=tribe-events-top-bar-date]",
+          "div[class=tribe-events-c-top-bar__datepicker-container]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-prev-icon]",
+          "template[class=tribe-events-c-top-bar__datepicker-template-next-icon]"
+         ]
+        },
+        "div[class=tribe-events-c-top-bar__actions tribe-common-a11y-hidden]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-11-19T18:00:00-05:00",
+    "2026-11-19T22:00:00-05:00",
+    "2026-11-20T22:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://oberon.nyc/wp-content/uploads/2025/10/OBERON-EVENTS-MENU-PRICING-2025-2026.pdf",
+   "final_url": "https://oberon.nyc/wp-content/uploads/2025/10/OBERON-EVENTS-MENU-PRICING-2025-2026.pdf",
+   "status": 200,
+   "content_type": "application/pdf",
+   "bytes": 14697955,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 12228218,
+   "dec_dates_in_text": 7,
+   "seconds": 4.17,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('see more')"
+  }
+ ]
+}

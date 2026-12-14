@@ -1,0 +1,1190 @@
+{
+ "venue_id": "v_d566c8306d05",
+ "venue_name": "Farm.One",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "wordpress",
+  "tribe_events",
+  "eventbrite_widget",
+  "jsonld_event",
+  "partiful",
+  "posh",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 16,
+ "pages": [
+  {
+   "url": "https://farm.one/events/?ical=1",
+   "final_url": "https://farm.one/events/?ical=1",
+   "status": 200,
+   "content_type": "text/calendar; charset=UTF-8",
+   "bytes": 27352,
+   "blocked": null,
+   "ical_events": 30,
+   "seconds": 1.74,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://farm.one/events-classes/",
+   "final_url": "http://farm.one/events-classes/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 89177,
+   "blocked": null,
+   "title": "Events",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "farm.one",
+    "s0.wp.com",
+    "stats.wp.com",
+    "widget.privy.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 31,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://farm.one/event/burlesque-at-farm-one-3/",
+     "https://farm.one/event/christmas-classic-ping-pong-tournament-3/",
+     "https://farm.one/event/consumption-book-club-ruins-child/"
+    ],
+    "ical": [
+     "http://farm.one/botanical-tasting-tour/"
+    ],
+    "pagination": []
+   },
+   "text_len": 1526,
+   "dec_dates_in_text": 3,
+   "seconds": 0.31,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T4SB8KH"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://farm.one/comments/feed/",
+    "https://farm.one/feed/",
+    "https://farm.one/wp-json/",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevents-classes%2F",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevents-classes%2F&#038;format=xml",
+    "https://farm.one/wp-json/tribe/events/v1/",
+    "https://farm.one/wp-json/wp/v2/pages/98"
+   ],
+   "skeleton": [
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/burlesque-at-farm-one-3/]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/burlesque-at-farm-one-3/]": [
+          "'Burlesque at Farm.One'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 11, 2026 8:00pm'"
+       ]
+      },
+      {
+       "div": [
+        {
+         "p[class=_2023-home-paragraphi pricing _2023-event-price-title]": [
+          "'$30'"
+         ]
+        },
+        {
+         "a[class=_2023-event-link href=https://farm.one/event/burlesque-at-farm-one-3/]": [
+          "'More info'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/5bmzddpz]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+          "'Christmas Classic Ping Pong Tournament'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 18, 2026 6:00pm'"
+       ]
+      },
+      {
+       "div": [
+        {
+         "p[class=_2023-home-paragraphi pricing _2023-event-price-title]": [
+          "'$20'"
+         ]
+        },
+        {
+         "a[class=_2023-event-link href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+          "'More info'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/wd1lwarz]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://farm.one",
+   "final_url": "https://farm.one",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 106647,
+   "blocked": null,
+   "title": "Farm.One",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "farm.one",
+    "s0.wp.com",
+    "stats.wp.com",
+    "widget.privy.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 52,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://farm.one/event/bingo-night-2/2026-12-15/",
+     "https://farm.one/event/bingo-night/2027-01-05/",
+     "https://farm.one/event/christmas-classic-ping-pong-tournament-3/",
+     "https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-buildings/",
+     "https://farm.one/event/trivia-night-2/2026-12-17/",
+     "https://farm.one/event/trivia-night-2/2026-12-24/",
+     "https://farm.one/event/trivia-night-2/2026-12-31/",
+     "https://farm.one/event/trivia-night-2/2027-01-07/"
+    ],
+    "ical": [
+     "https://farm.one/botanical-tasting-tour/",
+     "https://www.farm.one/botanical-tasting-tour"
+    ],
+    "pagination": []
+   },
+   "text_len": 2920,
+   "dec_dates_in_text": 6,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T4SB8KH"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://farm.one/comments/feed/",
+    "https://farm.one/feed/",
+    "https://farm.one/wp-json/",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2F",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2F&#038;format=xml",
+    "https://farm.one/wp-json/tribe/events/v1/",
+    "https://farm.one/wp-json/wp/v2/pages/55"
+   ],
+   "skeleton": [
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+          "'Christmas Classic Ping Pong Tournament'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 18, 2026 6:00pm'"
+       ]
+      },
+      {
+       "div": [
+        {
+         "p[class=_2023-home-paragraphi pricing _2023-event-price-title]": [
+          "'$20'"
+         ]
+        },
+        {
+         "a[class=_2023-event-link href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+          "'More info'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/wd1lwarz]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+          "'Designed to Grow: Integrating Farms Into'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 15, 2026 6:00pm'"
+       ]
+      },
+      {
+       "a[class=_2023-event-link href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+        "'More info'"
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/calendar/cal-Qbu9oiqpKxRtwHu?e=evt-YRFv2hzpXTJMvzD]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 7,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://farm.one/farm-one-events",
+   "final_url": "http://farm.one/farm-one-events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 170163,
+   "blocked": null,
+   "title": "Farm.One Events",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "farm.one",
+    "s0.wp.com",
+    "stats.wp.com",
+    "widget.privy.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 261,
+    "eventish": 90,
+    "eventish_sample": [
+     "https://farm.one/event/8-24-paint-the-farm-a-botanical-watercolor-night-in-partnership-with-analog-stationer/",
+     "https://farm.one/event/acid-anniversary-party/",
+     "https://farm.one/event/ami-a-collective-screening-qa-with-cameron-berg-jeff-sebo/",
+     "https://farm.one/event/asano-cafe-pop-up-december-11-14-2/",
+     "https://farm.one/event/bingo-night-2/2026-12-15/",
+     "https://farm.one/event/bingo-night/2027-01-05/",
+     "https://farm.one/event/blackletter-calligraphy-for-goths-freaks-and-final-girls-with-analog-stationer/",
+     "https://farm.one/event/blackletter-calligraphy-with-analog-stationers/",
+     "https://farm.one/event/book-trivia-night-brooklyn-november-23/",
+     "https://farm.one/event/burlesque-at-farm-one-2/",
+     "https://farm.one/event/burlesque-at-farm-one-3/",
+     "https://farm.one/event/burlesque-at-farm-one/"
+    ],
+    "ical": [
+     "http://farm.one/botanical-tasting-tour/",
+     "https://farm.one/event/8-24-paint-the-farm-a-botanical-watercolor-night-in-partnership-with-analog-stationer/",
+     "https://farm.one/event/8-24-paint-the-farm-a-botanical-watercolor-night-in-partnership-with-analog-stationer/",
+     "https://farm.one/event/8-24-paint-the-farm-a-botanical-watercolor-night-in-partnership-with-analog-stationer/",
+     "https://theanalogstationer.com/collections/community-workshops/products/paint-the-farm-a-botanical-watercolor-night"
+    ],
+    "pagination": []
+   },
+   "text_len": 5644,
+   "dec_dates_in_text": 15,
+   "seconds": 1.94,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T4SB8KH"
+   ],
+   "ticket_links": [
+    "https://partiful.com/e/GwkZirknTTjISAEMm9ZH",
+    "https://partiful.com/e/HkRvdMRRaoVWFOFIqHkp?",
+    "https://partiful.com/e/hulY6tNEn8fNn1TrfA2h?",
+    "https://partiful.com/e/k6nFGb6FZLGmhCfiAZhS?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
+    "https://partiful.com/e/pfRq9vpmCtgaaCcDPyCv?ac=true",
+    "https://posh.vip/e/breakfast-club-kickoffft-dayguard",
+    "https://www.eventbrite.com/e/drink-n-draft-tickets-1969869745436?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/drink-n-draft-tickets-1980496982789?aff=oddtdtcreator",
+    "https://www.eventbrite.com/e/journal-club-at-farmone-hot-takes-tickets-1998503093551?aff=oddtdtcreator&keep_tld=true",
+    "https://www.eventbrite.com/e/journal-club-inspired-by-the-lyrics-of-dolly-parton-tickets-2003210535637?aff=oddtdtcreator&keep_tld=true",
+    "https://www.eventbrite.com/e/journal-club-tickets-1980140726216?aff=erelexpmlt",
+    "https://www.eventbrite.com/e/written-in-brooklyn-storytelling-series-presents-adulting-tickets-2003214814435?aff=oddtdtcreator&keep_tld=true",
+    "https://www.eventbrite.com/e/written-in-brooklyn-storytelling-series-presents-goodbyes-hellos-tickets-2004445033052?aff=ebemoffollowpublishemail&ref=eemail&utm_campaign=following_published_event&utm_content=follow_notification&utm_medium=email&utm_source=eventbrite",
+    "https://www.eventbrite.com/e/written-in-brooklyn-storytelling-series-presents-growth-spurt-tickets-1982451236013?aff=ebdsoporgprofile",
+    "https://www.eventbrite.com/e/written-in-brooklyn-storytelling-series-presents-love-other-mistakes-tickets-1979633631482?aff=oddtdtcreator"
+   ],
+   "api_hints": [
+    "https://farm.one/comments/feed/",
+    "https://farm.one/feed/",
+    "https://farm.one/wp-json/",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Ffarm-one-events%2F",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Ffarm-one-events%2F&#038;format=xml",
+    "https://farm.one/wp-json/tribe/events/v1/",
+    "https://farm.one/wp-json/wp/v2/pages/1390"
+   ],
+   "skeleton": [
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/consumption-book-club-ruins-child/]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/consumption-book-club-ruins-child/]": [
+          "'Consumption Book Club: Ruins, Child'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 13, 2026 4:00pm'"
+       ]
+      },
+      {
+       "div": [
+        {
+         "p[class=_2023-home-paragraphi pricing _2023-event-price-title]": [
+          "'$35'"
+         ]
+        },
+        {
+         "a[class=_2023-event-link href=https://farm.one/event/consumption-book-club-ruins-child/]": [
+          "'More info'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/520jlwvz]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+          "'Designed to Grow: Integrating Farms Into'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 15, 2026 6:00pm'"
+       ]
+      },
+      {
+       "a[class=_2023-event-link href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+        "'More info'"
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/calendar/cal-Qbu9oiqpKxRtwHu?e=evt-YRFv2hzpXTJMvzD]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 16,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://farm.one/event/burlesque-at-farm-one-3/",
+   "final_url": "https://farm.one/event/burlesque-at-farm-one-3/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 103496,
+   "blocked": null,
+   "title": "Burlesque at Farm.One - Farm.One",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "Event": 1,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Burlesque at Farm.One",
+    "description": "Join us for Tassels to Table. Farm.One&#8217;s back lounge i",
+    "image": {
+     "@id": "https://farm.one/event/burlesque-at-farm-one-3/#primaryimage"
+    },
+    "url": "https://farm.one/event/burlesque-at-farm-one-3/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-11T20:00:00-05:00",
+    "endDate": "2026-12-11T22:00:00-05:00",
+    "offers": {
+     "@type": "Offer",
+     "price": "30",
+     "priceCurrency": "USD",
+     "url": "https://farm.one/event/burlesque-at-farm-one-3/",
+     "category": "primary",
+     "availability": "inStock",
+     "validFrom": "2026-11-10T00:00:00+00:00"
+    },
+    "@id": "https://farm.one/event/burlesque-at-farm-one-3/#event",
+    "mainEntityOfPage": {
+     "@id": "https://farm.one/event/burlesque-at-farm-one-3/"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Burlesque at Farm.One",
+     "startDate": "2026-12-11T20:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "mainEntityOfPage",
+      "name",
+      "offers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "connect.facebook.net",
+    "farm.one",
+    "s0.wp.com",
+    "stats.wp.com",
+    "widget.privy.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 25,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://farm.one/event/asano-cafe-pop-up-december-11-14-2/",
+     "https://farm.one/event/burlesque-at-farm-one-3/",
+     "https://farm.one/event/consumption-book-club-ruins-child/",
+     "webcal://farm.one/event/burlesque-at-farm-one-3/?ical=1"
+    ],
+    "ical": [
+     "https://farm.one/botanical-tasting-tour/",
+     "webcal://farm.one/event/burlesque-at-farm-one-3/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 1629,
+   "dec_dates_in_text": 5,
+   "seconds": 1.83,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T4SB8KH"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://farm.one/comments/feed/",
+    "https://farm.one/feed/",
+    "https://farm.one/wp-json/",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevent%2Fburlesque-at-farm-one-3%2F",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevent%2Fburlesque-at-farm-one-3%2F&#038;format=xml",
+    "https://farm.one/wp-json/tribe/events/v1/events/3227",
+    "https://farm.one/wp-json/wp/v2/tribe_events/3227"
+   ],
+   "skeleton": [
+    {
+     "ul[class=tribe-events-sub-nav]": [
+      {
+       "li[class=tribe-events-nav-previous]": [
+        {
+         "a[href=https://farm.one/event/asano-cafe-pop-up-december-11-14-2/]": [
+          {
+           "span": [
+            "'\u00ab'"
+           ]
+          },
+          "'Asano Cafe Pop-Up December 11-14'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=tribe-events-nav-next]": [
+        {
+         "a[href=https://farm.one/event/consumption-book-club-ruins-child/]": [
+          "'Consumption Book Club: Ruins, Child'",
+          {
+           "span": [
+            "'\u00bb'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=tribe-events-c-subscribe-dropdown]": [
+      {
+       "div[class=tribe-common-c-btn-border tribe-events-c-subscribe-dropdown__button]": [
+        {
+         "button[class=tribe-events-c-subscribe-dropdown__button-text]": [
+          "'Add to calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-subscribe-dropdown__content id=tribe-events-subscribe-dropdown-content]": [
+        {
+         "ul[class=tribe-events-c-subscribe-dropdown__list]": [
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://www.google.com/calendar/event?action=TEMPLATE&dates=20261211T2]": [
+              "'Google Calendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=webcal://farm.one/event/burlesque-at-farm-one-3/?ical=1]": [
+              "'iCalendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.office.com/owa/?path=/calendar/action/compose&rrv=adde]": [
+              "'Outlook 365'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.live.com/owa/?path=/calendar/action/compose&rrv=addeve]": [
+              "'Outlook Live'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-11T20:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://farm.one/event/consumption-book-club-ruins-child/",
+   "final_url": "https://farm.one/event/consumption-book-club-ruins-child/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 107643,
+   "blocked": null,
+   "title": "Consumption Book Club: Ruins, Child - Farm.One",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "Event": 1,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Consumption Book Club: Ruins, Child",
+    "description": "From the hosts: \u200bA gathering celebrating preservation, commu",
+    "image": {
+     "@id": "https://farm.one/event/consumption-book-club-ruins-child/#pr"
+    },
+    "url": "https://farm.one/event/consumption-book-club-ruins-child/",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2026-12-13T16:00:00-05:00",
+    "endDate": "2026-12-13T19:00:00-05:00",
+    "offers": {
+     "@type": "Offer",
+     "price": "35",
+     "priceCurrency": "USD",
+     "url": "https://farm.one/event/consumption-book-club-ruins-child/",
+     "category": "primary",
+     "availability": "inStock",
+     "validFrom": "2026-11-16T00:00:00+00:00"
+    },
+    "@id": "https://farm.one/event/consumption-book-club-ruins-child/#ev",
+    "mainEntityOfPage": {
+     "@id": "https://farm.one/event/consumption-book-club-ruins-child/"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Consumption Book Club: Ruins, Child",
+     "startDate": "2026-12-13T16:00:00-05:00",
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "mainEntityOfPage",
+      "name",
+      "offers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "connect.facebook.net",
+    "farm.one",
+    "s0.wp.com",
+    "stats.wp.com",
+    "widget.privy.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 29,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://farm.one/event/burlesque-at-farm-one-3/",
+     "https://farm.one/event/consumption-book-club-ruins-child/",
+     "https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-buildings/",
+     "webcal://farm.one/event/consumption-book-club-ruins-child/?ical=1"
+    ],
+    "ical": [
+     "https://farm.one/botanical-tasting-tour/",
+     "webcal://farm.one/event/consumption-book-club-ruins-child/?ical=1"
+    ],
+    "pagination": []
+   },
+   "text_len": 4311,
+   "dec_dates_in_text": 3,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T4SB8KH"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://farm.one/comments/feed/",
+    "https://farm.one/feed/",
+    "https://farm.one/wp-json/",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevent%2Fconsumption-book-club-ruins-child%2F",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevent%2Fconsumption-book-club-ruins-child%2F&#038;format=xml",
+    "https://farm.one/wp-json/tribe/events/v1/events/3242",
+    "https://farm.one/wp-json/wp/v2/tribe_events/3242"
+   ],
+   "skeleton": [
+    {
+     "ul[class=tribe-events-sub-nav]": [
+      {
+       "li[class=tribe-events-nav-previous]": [
+        {
+         "a[href=https://farm.one/event/burlesque-at-farm-one-3/]": [
+          {
+           "span": [
+            "'\u00ab'"
+           ]
+          },
+          "'Burlesque at Farm.One'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=tribe-events-nav-next]": [
+        {
+         "a[href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+          "'Designed to Grow: Integrating Farms Into'",
+          {
+           "span": [
+            "'\u00bb'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=tribe-events-c-subscribe-dropdown]": [
+      {
+       "div[class=tribe-common-c-btn-border tribe-events-c-subscribe-dropdown__button]": [
+        {
+         "button[class=tribe-events-c-subscribe-dropdown__button-text]": [
+          "'Add to calendar'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=tribe-events-c-subscribe-dropdown__content id=tribe-events-subscribe-dropdown-content]": [
+        {
+         "ul[class=tribe-events-c-subscribe-dropdown__list]": [
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://www.google.com/calendar/event?action=TEMPLATE&dates=20261213T1]": [
+              "'Google Calendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=webcal://farm.one/event/consumption-book-club-ruins-child/?ical=1]": [
+              "'iCalendar'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.office.com/owa/?path=/calendar/action/compose&rrv=adde]": [
+              "'Outlook 365'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=tribe-events-c-subscribe-dropdown__list-item tribe-events-c-subscribe-]": [
+            {
+             "a[class=tribe-events-c-subscribe-dropdown__list-item-link href=https://outlook.live.com/owa/?path=/calendar/action/compose&rrv=addeve]": [
+              "'Outlook Live'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-13T16:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://farm.one/events-classes/",
+   "final_url": "https://farm.one/events-classes/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 89041,
+   "blocked": null,
+   "title": "Events",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "farm.one",
+    "s0.wp.com",
+    "stats.wp.com",
+    "widget.privy.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://farm.one/event/bingo-night-2/2026-12-15/",
+     "https://farm.one/event/christmas-classic-ping-pong-tournament-3/",
+     "https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-buildings/"
+    ],
+    "ical": [
+     "https://farm.one/botanical-tasting-tour/"
+    ],
+    "pagination": []
+   },
+   "text_len": 1527,
+   "dec_dates_in_text": 3,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-T4SB8KH"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://farm.one/comments/feed/",
+    "https://farm.one/feed/",
+    "https://farm.one/wp-json/",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevents-classes%2F",
+    "https://farm.one/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffarm.one%2Fevents-classes%2F&#038;format=xml",
+    "https://farm.one/wp-json/tribe/events/v1/",
+    "https://farm.one/wp-json/wp/v2/pages/98"
+   ],
+   "skeleton": [
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+          "'Christmas Classic Ping Pong Tournament'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 18, 2026 6:00pm'"
+       ]
+      },
+      {
+       "div": [
+        {
+         "p[class=_2023-home-paragraphi pricing _2023-event-price-title]": [
+          "'$20'"
+         ]
+        },
+        {
+         "a[class=_2023-event-link href=https://farm.one/event/christmas-classic-ping-pong-tournament-3/]": [
+          "'More info'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/wd1lwarz]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=wp-block-column]": [
+      {
+       "a[href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+        "img[class=attachment-large size-large wp-post-image]"
+       ]
+      },
+      {
+       "h2[class=_2023-event-title]": [
+        {
+         "a[href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+          "'Designed to Grow: Integrating Farms Into'"
+         ]
+        }
+       ]
+      },
+      {
+       "h3[class=_2023-event-date]": [
+        "'December 15, 2026 6:00pm'"
+       ]
+      },
+      {
+       "a[class=_2023-event-link href=https://farm.one/event/designed-to-grow-integrating-farms-into-nyc-bui]": [
+        "'More info'"
+       ]
+      },
+      {
+       "div[class=wp-block-buttons]": [
+        {
+         "div[class=wp-block-button _2023-button banner event-right]": [
+          {
+           "a[class=wp-block-button__link wp-element-button href=https://luma.com/calendar/cal-Qbu9oiqpKxRtwHu?e=evt-YRFv2hzpXTJMvzD]": [
+            "'BOOK'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('Events & Classes')"
+  }
+ ]
+}

@@ -1,0 +1,963 @@
+{
+ "venue_id": "v_abc8e9952965",
+ "venue_name": "Wild East Brewing Co.",
+ "probed_at": "2026-12-14T15:17:48+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "squarespace",
+  "eventbrite_widget",
+  "partiful",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://www.wildeastbrewing.com/events",
+   "final_url": "https://www.wildeastbrewing.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 121346,
+   "blocked": null,
+   "title": "Wild East Brewing Co. | Brooklyn, New York",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "api.tripleseat.com",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2603,
+   "dec_dates_in_text": 0,
+   "seconds": 0.13,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://wildeastbrewing.com",
+   "final_url": "https://wildeastbrewing.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 171851,
+   "blocked": null,
+   "title": "Wild East Brewing Co. | Brooklyn, New York",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "api.tripleseat.com",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 37,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://partiful.com/e/53L0lgg7vvYzA7nm89Fn",
+     "https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-the-wisdom-bar-tickets-2004023823202?aff=odcleoeventsincollection"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10047,
+   "dec_dates_in_text": 0,
+   "seconds": 0.19,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://partiful.com/e/53L0lgg7vvYzA7nm89Fn",
+    "https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-the-wisdom-bar-tickets-2004023823202?aff=odcleoeventsincollection"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "p": [
+      {
+       "strong": [
+        "'Wed, Dec 9th:'"
+       ]
+      },
+      "'Harry Potter Trivia by Tally Ho w/ food '",
+      {
+       "a[href=https://partiful.com/e/53L0lgg7vvYzA7nm89Fn?]": [
+        "'RSVP here'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=sqs-html-content]": [
+      {
+       "p": [
+        "'Check our Instagram story highlights for'"
+       ]
+      },
+      {
+       "h3": [
+        {
+         "strong": [
+          "'DECEMBER 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 2nd:'"
+         ]
+        },
+        "'Taproom Trivia from 7-9pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Thurs, Dec 3rd:'"
+         ]
+        },
+        "'Landline Comedy from 8-10:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 9th:'"
+         ]
+        },
+        "'Harry Potter Trivia by Tally Ho w/ food '",
+        {
+         "a[href=https://partiful.com/e/53L0lgg7vvYzA7nm89Fn?]": [
+          "'RSVP here'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Fri, Dec 11th:'"
+         ]
+        },
+        "'Very Good Comedy from 7-10pm.'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 12th:'"
+         ]
+        },
+        "'Dadurday with special guest SANTA! from '"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 12th:'"
+         ]
+        },
+        "'Bad Movie Night from 7-9:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sun, Dec 13th:'"
+         ]
+        },
+        "'Drunken Stoner Comedy Show from 7-8:30pm'",
+        {
+         "a[href=https://www.thedrunkenstoner.com/event-details/the-drunken-stoner-come]": [
+          "'here'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 16th:'"
+         ]
+        },
+        "'The Wisdom Bar from 6:30-9pm. Tickets'",
+        {
+         "a[href=https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-]": [
+          {
+           "span": [
+            "'here'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Thurs, Dec 17th:'"
+         ]
+        },
+        "'Landline Comedy from 8-9:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 19th:'"
+         ]
+        },
+        "'Pop-Up Gallery Market from 1-5pm. Free e'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 19th:'"
+         ]
+        },
+        "'Brass Band Caroling from 3-5pm'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 22nd:'"
+         ]
+        },
+        "'NYBC Blood Drive from 2-6:30pm'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 22nd:'"
+         ]
+        },
+        "'Harry Potter Trivia by Tally Ho (Pt. II)'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 26th:'"
+         ]
+        },
+        "'AAPI Comedy Night - Friendsmas from 7-10'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 29th:'"
+         ]
+        },
+        "'CocuSocial Sushi Class from 6-8:30pm. Ti'",
+        {
+         "a[href=https://www.cocusocial.com/newevent/New-York-City_The-Art-of-Hand-Roll]": [
+          {
+           "span": [
+            "'here'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.wildeastbrewing.com/",
+   "final_url": "https://www.wildeastbrewing.com/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 171851,
+   "blocked": null,
+   "title": "Wild East Brewing Co. | Brooklyn, New York",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "api.tripleseat.com",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 37,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://partiful.com/e/53L0lgg7vvYzA7nm89Fn",
+     "https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-the-wisdom-bar-tickets-2004023823202?aff=odcleoeventsincollection"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10047,
+   "dec_dates_in_text": 0,
+   "seconds": 1.59,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://partiful.com/e/53L0lgg7vvYzA7nm89Fn",
+    "https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-the-wisdom-bar-tickets-2004023823202?aff=odcleoeventsincollection"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "p": [
+      {
+       "strong": [
+        "'Wed, Dec 9th:'"
+       ]
+      },
+      "'Harry Potter Trivia by Tally Ho w/ food '",
+      {
+       "a[href=https://partiful.com/e/53L0lgg7vvYzA7nm89Fn?]": [
+        "'RSVP here'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=sqs-html-content]": [
+      {
+       "p": [
+        "'Check our Instagram story highlights for'"
+       ]
+      },
+      {
+       "h3": [
+        {
+         "strong": [
+          "'DECEMBER 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 2nd:'"
+         ]
+        },
+        "'Taproom Trivia from 7-9pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Thurs, Dec 3rd:'"
+         ]
+        },
+        "'Landline Comedy from 8-10:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 9th:'"
+         ]
+        },
+        "'Harry Potter Trivia by Tally Ho w/ food '",
+        {
+         "a[href=https://partiful.com/e/53L0lgg7vvYzA7nm89Fn?]": [
+          "'RSVP here'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Fri, Dec 11th:'"
+         ]
+        },
+        "'Very Good Comedy from 7-10pm.'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 12th:'"
+         ]
+        },
+        "'Dadurday with special guest SANTA! from '"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 12th:'"
+         ]
+        },
+        "'Bad Movie Night from 7-9:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sun, Dec 13th:'"
+         ]
+        },
+        "'Drunken Stoner Comedy Show from 7-8:30pm'",
+        {
+         "a[href=https://www.thedrunkenstoner.com/event-details/the-drunken-stoner-come]": [
+          "'here'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 16th:'"
+         ]
+        },
+        "'The Wisdom Bar from 6:30-9pm. Tickets'",
+        {
+         "a[href=https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-]": [
+          {
+           "span": [
+            "'here'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Thurs, Dec 17th:'"
+         ]
+        },
+        "'Landline Comedy from 8-9:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 19th:'"
+         ]
+        },
+        "'Pop-Up Gallery Market from 1-5pm. Free e'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 19th:'"
+         ]
+        },
+        "'Brass Band Caroling from 3-5pm'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 22nd:'"
+         ]
+        },
+        "'NYBC Blood Drive from 2-6:30pm'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 22nd:'"
+         ]
+        },
+        "'Harry Potter Trivia by Tally Ho (Pt. II)'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 26th:'"
+         ]
+        },
+        "'AAPI Comedy Night - Friendsmas from 7-10'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 29th:'"
+         ]
+        },
+        "'CocuSocial Sushi Class from 6-8:30pm. Ti'",
+        {
+         "a[href=https://www.cocusocial.com/newevent/New-York-City_The-Art-of-Hand-Roll]": [
+          {
+           "span": [
+            "'here'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Private Events')"
+  },
+  {
+   "url": "https://www.wildeastbrewing.com/events2",
+   "final_url": "https://www.wildeastbrewing.com/events2",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 136606,
+   "blocked": null,
+   "title": "Wild East Brewing Co. | Brooklyn, New York",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 21,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 570,
+   "dec_dates_in_text": 0,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('CLICK HERE FOR PRICING & MORE INFO \u2014\u2014\u2014\u2014\u2014')"
+  },
+  {
+   "url": "https://wildeastbrewing.com/",
+   "final_url": "https://wildeastbrewing.com/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 171851,
+   "blocked": null,
+   "title": "Wild East Brewing Co. | Brooklyn, New York",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "api.tripleseat.com",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 37,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://partiful.com/e/53L0lgg7vvYzA7nm89Fn",
+     "https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-the-wisdom-bar-tickets-2004023823202?aff=odcleoeventsincollection"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 10047,
+   "dec_dates_in_text": 0,
+   "seconds": 0.06,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://partiful.com/e/53L0lgg7vvYzA7nm89Fn",
+    "https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-the-wisdom-bar-tickets-2004023823202?aff=odcleoeventsincollection"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "p": [
+      {
+       "strong": [
+        "'Wed, Dec 9th:'"
+       ]
+      },
+      "'Harry Potter Trivia by Tally Ho w/ food '",
+      {
+       "a[href=https://partiful.com/e/53L0lgg7vvYzA7nm89Fn?]": [
+        "'RSVP here'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=sqs-html-content]": [
+      {
+       "p": [
+        "'Check our Instagram story highlights for'"
+       ]
+      },
+      {
+       "h3": [
+        {
+         "strong": [
+          "'DECEMBER 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 2nd:'"
+         ]
+        },
+        "'Taproom Trivia from 7-9pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Thurs, Dec 3rd:'"
+         ]
+        },
+        "'Landline Comedy from 8-10:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 9th:'"
+         ]
+        },
+        "'Harry Potter Trivia by Tally Ho w/ food '",
+        {
+         "a[href=https://partiful.com/e/53L0lgg7vvYzA7nm89Fn?]": [
+          "'RSVP here'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Fri, Dec 11th:'"
+         ]
+        },
+        "'Very Good Comedy from 7-10pm.'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 12th:'"
+         ]
+        },
+        "'Dadurday with special guest SANTA! from '"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 12th:'"
+         ]
+        },
+        "'Bad Movie Night from 7-9:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sun, Dec 13th:'"
+         ]
+        },
+        "'Drunken Stoner Comedy Show from 7-8:30pm'",
+        {
+         "a[href=https://www.thedrunkenstoner.com/event-details/the-drunken-stoner-come]": [
+          "'here'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Wed, Dec 16th:'"
+         ]
+        },
+        "'The Wisdom Bar from 6:30-9pm. Tickets'",
+        {
+         "a[href=https://www.eventbrite.com/e/tuned-in-what-music-does-to-your-brain-l-]": [
+          {
+           "span": [
+            "'here'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Thurs, Dec 17th:'"
+         ]
+        },
+        "'Landline Comedy from 8-9:30pm. Free'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 19th:'"
+         ]
+        },
+        "'Pop-Up Gallery Market from 1-5pm. Free e'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 19th:'"
+         ]
+        },
+        "'Brass Band Caroling from 3-5pm'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 22nd:'"
+         ]
+        },
+        "'NYBC Blood Drive from 2-6:30pm'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 22nd:'"
+         ]
+        },
+        "'Harry Potter Trivia by Tally Ho (Pt. II)'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Sat, Dec 26th:'"
+         ]
+        },
+        "'AAPI Comedy Night - Friendsmas from 7-10'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "strong": [
+          "'Tues, Dec 29th:'"
+         ]
+        },
+        "'CocuSocial Sushi Class from 6-8:30pm. Ti'",
+        {
+         "a[href=https://www.cocusocial.com/newevent/New-York-City_The-Art-of-Hand-Roll]": [
+          {
+           "span": [
+            "'here'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Private Events')"
+  },
+  {
+   "url": "https://wildeastbrewing.com/events2",
+   "final_url": "https://wildeastbrewing.com/events2",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 136606,
+   "blocked": null,
+   "title": "Wild East Brewing Co. | Brooklyn, New York",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 21,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 570,
+   "dec_dates_in_text": 0,
+   "seconds": 2.02,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('CLICK HERE FOR PRICING & MORE INFO \u2014\u2014\u2014\u2014\u2014')"
+  }
+ ]
+}
