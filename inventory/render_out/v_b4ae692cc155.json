@@ -1,0 +1,21 @@
+{
+ "venue_id": "v_b4ae692cc155",
+ "probed_at": "2026-12-14T16:35:34+00:00",
+ "pages": [
+  {
+   "url": "https://www.printersalleynyc.com/events",
+   "error": "TimeoutError: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.printersalleynyc.com/events\", waiting until \"domcontentloaded\"\n",
+   "seconds": 30.0
+  },
+  {
+   "url": "https://printersalleynyc.com",
+   "error": "TimeoutError: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://printersalleynyc.com/\", waiting until \"domcontentloaded\"\n",
+   "seconds": 30.0
+  },
+  {
+   "url": "https://printersalleynyc.com/events",
+   "error": "TimeoutError: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://printersalleynyc.com/events\", waiting until \"domcontentloaded\"\n",
+   "seconds": 30.0
+  }
+ ]
+}

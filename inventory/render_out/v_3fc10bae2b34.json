@@ -1,0 +1,78 @@
+{
+ "venue_id": "v_3fc10bae2b34",
+ "probed_at": "2026-12-14T16:30:30+00:00",
+ "pages": [
+  {
+   "url": "https://11thstbar.com/new-york-east-village-11th-st-bar-events",
+   "error": "TimeoutError: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://11thstbar.com/new-york-east-village-11th-st-bar-events\", waiting until \"domcontentloaded\"\n",
+   "seconds": 30.0
+  },
+  {
+   "url": "https://11thstbar.com",
+   "status": 200,
+   "final_url": "https://11thstbar.com/",
+   "title": "Must-Try Pub in East Village, NY | 11th St. Bar",
+   "generator": null,
+   "bot_wall": false,
+   "fp": [
+    "wp_tw_ticketing"
+   ],
+   "request_hosts": [
+    "a.tile.openstreetmap.org",
+    "analytics.google.com",
+    "b.tile.openstreetmap.org",
+    "c.tile.openstreetmap.org",
+    "cdn.spotapps.co",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "static.spotapps.co",
+    "unpkg.com",
+    "wcache-plugins.spotapps.co",
+    "www.googletagmanager.com",
+    "www.spothopperapp.com"
+   ],
+   "request_hints": [],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 0,
+   "eventish_sample": [],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://11thstbar.com/new-york-east-village-11th-st-bar-events",
+    "https://11thstbar.com/new-york-east-village-11th-st-bar-music"
+   ],
+   "seconds": 5.1
+  },
+  {
+   "url": "https://11thstbar.com/new-york-east-village-11th-st-bar-music",
+   "status": 200,
+   "final_url": "https://11thstbar.com/new-york-east-village-11th-st-bar-music",
+   "title": "11th St. Bar - Music",
+   "generator": null,
+   "bot_wall": false,
+   "fp": [],
+   "request_hosts": [
+    "analytics.google.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "static.spotapps.co",
+    "unpkg.com",
+    "wcache-plugins.spotapps.co",
+    "www.googletagmanager.com"
+   ],
+   "request_hints": [],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 0,
+   "eventish_sample": [],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://11thstbar.com/new-york-east-village-11th-st-bar-music",
+    "https://11thstbar.com/new-york-east-village-11th-st-bar-events"
+   ],
+   "seconds": 3.9
+  }
+ ]
+}
