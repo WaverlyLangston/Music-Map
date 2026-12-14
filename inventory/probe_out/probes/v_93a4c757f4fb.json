@@ -1,0 +1,117 @@
+{
+ "venue_id": "v_93a4c757f4fb",
+ "venue_name": "Callari Engravers",
+ "probed_at": "2026-12-14T15:17:50+00:00",
+ "group": "B",
+ "collector": "wix_events",
+ "platforms": [
+  "wix_events",
+  "wix"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "http://callariengravers.com/",
+   "final_url": "http://callariengravers.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 481556,
+   "blocked": null,
+   "title": "Home | callariengravers",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 25,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1692,
+   "dec_dates_in_text": 0,
+   "seconds": 0.98,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [
+    "http://callariengravers.com/",
+    "https://static.parastorage.com/services/santa/1.13152.0/node_modules/@wix/santa-galleries/target/Accordion/Accordion.html?compId=hytbrjj4&deviceType=desktop&locale=en&viewMode=site"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.callariengravers.com/our_story",
+   "final_url": "https://www.callariengravers.com/our_story",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 390079,
+   "blocked": null,
+   "title": "Event Engravers: Our Story | callariengravers",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 15,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2996,
+   "dec_dates_in_text": 0,
+   "seconds": 0.25,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [
+    "https://static.parastorage.com/services/santa/1.13152.0/node_modules/@wix/santa-galleries/target/Thumbnails/Thumbnails.html?compId=hzx92adx&deviceType=desktop&locale=en&viewMode=site"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Event Engravers: Our Story')"
+  }
+ ]
+}
