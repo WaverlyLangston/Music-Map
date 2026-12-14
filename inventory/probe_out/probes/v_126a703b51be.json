@@ -1,0 +1,1468 @@
+{
+ "venue_id": "v_126a703b51be",
+ "venue_name": "The Rabbit Books & Bar",
+ "probed_at": "2026-12-14T15:17:46+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "wordpress",
+  "nextjs",
+  "jsonld_event",
+  "partiful"
+ ],
+ "blocked": false,
+ "own_dec_events": 55,
+ "pages": [
+  {
+   "url": "https://www.therabbitbooksandbar.com/events/",
+   "final_url": "https://www.therabbitbooksandbar.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 122100,
+   "blocked": null,
+   "title": "Events - The Rabbit Books & Bar",
+   "jsonld_types": {
+    "WebSite": 1,
+    "WebPage": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.googletagmanager.com",
+    "www.therabbitbooksandbar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 21,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1253,
+   "dec_dates_in_text": 1,
+   "seconds": 0.34,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.therabbitbooksandbar.com/comments/feed/",
+    "https://www.therabbitbooksandbar.com/feed/",
+    "https://www.therabbitbooksandbar.com/wp-json/",
+    "https://www.therabbitbooksandbar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.therabbitbooksandbar.com%2Fevents%2F",
+    "https://www.therabbitbooksandbar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.therabbitbooksandbar.com%2Fevents%2F&#038;format=xml",
+    "https://www.therabbitbooksandbar.com/wp-json/wp/v2/pages/357"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://therabbitbooksandbar.com",
+   "final_url": "https://therabbitbooksandbar.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 136915,
+   "blocked": null,
+   "title": "The Rabbit Books & Bar - Where literature meets libation",
+   "jsonld_types": {
+    "WebSite": 1,
+    "WebPage": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "www.googletagmanager.com",
+    "www.therabbitbooksandbar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 25,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 840,
+   "dec_dates_in_text": 0,
+   "seconds": 0.79,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.therabbitbooksandbar.com/comments/feed/",
+    "https://www.therabbitbooksandbar.com/feed/",
+    "https://www.therabbitbooksandbar.com/wp-json/",
+    "https://www.therabbitbooksandbar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.therabbitbooksandbar.com%2F",
+    "https://www.therabbitbooksandbar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.therabbitbooksandbar.com%2F&#038;format=xml",
+    "https://www.therabbitbooksandbar.com/wp-json/wp/v2/pages/2"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://partiful.com/e/enh6NjuQMnK4uSe9Sp3u",
+   "final_url": "https://partiful.com/e/enh6NjuQMnK4uSe9Sp3u",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 78131,
+   "blocked": null,
+   "title": "Crochet & Cocktails \ud83e\uddf6\ud83c\udf77 ~ Beginner-Friendly Workshop \u00b7 Thu, Dec 3 \u00b7 New York | Partiful",
+   "jsonld_types": {
+    "Event": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Crochet & Cocktails \ud83e\uddf6\ud83c\udf77 ~ Beginner-Friendly Workshop",
+    "description": "It's getting chilly out ~ what better time to pick up a new ",
+    "startDate": "2026-12-03T19:00:00-05:00",
+    "endDate": "2026-12-03T21:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "name": "The Rabbit Books And Bar",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "170 Avenue A",
+      "addressLocality": "New York",
+      "addressRegion": "New York",
+      "addressCountry": "US",
+      "postalCode": "10009"
+     }
+    },
+    "image": [
+     2,
+     "https://partiful.imgix.net/external/user/W4MuHzwZ5VN1yUTPLQY"
+    ],
+    "organizer": [
+     1,
+     {
+      "@type": "Person",
+      "name": "Becks & Butters",
+      "url": "https://partiful.com/u/W4MuHzwZ5VN1yUTPLQYWKCmMKqA2"
+     }
+    ],
+    "url": "https://partiful.com/e/enh6NjuQMnK4uSe9Sp3u",
+    "offers": {
+     "@type": "Offer",
+     "price": 59,
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "url": "https://partiful.com/e/enh6NjuQMnK4uSe9Sp3u"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Crochet & Cocktails \ud83e\uddf6\ud83c\udf77 ~ Beginner-Friendly Workshop",
+     "startDate": "2026-12-03T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "The Rabbit Books And Bar",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/e/[event]",
+    "pageProps_keys": [
+     "event",
+     "guest",
+     "hosts",
+     "similarEvents",
+     "similarEventsRegion",
+     "similarEventsExploreArea",
+     "offersJsonLd",
+     "structuredEventLocationJsonLd",
+     "browseMoreFacet",
+     "passwordRequired",
+     "optimizeForFB",
+     "hostname",
+     "isAppClipEnabled"
+    ],
+    "buildId": "build-TfctsWXpff2fKS",
+    "eventish_dicts": 6,
+    "shape": {
+     "event": {
+      "timezone": "America/New_York",
+      "visibility": "public",
+      "allowGuestPhotoUpload": true,
+      "enableGuestReminders": false,
+      "displayInviteButton": true,
+      "questionnaireEnabled": false,
+      "showHostList": true,
+      "showGuestList": true,
+      "showGuestCount": false,
+      "showActivityTimestamps": true,
+      "maxCountPerGuest": 5,
+      "allowGuestsToInviteMutuals": true,
+      "disableMaybe": false,
+      "plusOneNamesRequired": false,
+      "publishedAt": "2026-11-18T17:05:43.628Z",
+      "status": "PUBLISHED",
+      "owners": [
+       1,
+       {
+        "id": "W4MuHzwZ5VN1yUTPLQYWKCmMKqA2",
+        "path": "users/W4MuHzwZ5VN1yUTPLQYWKCmMKqA2"
+       }
+      ],
+      "createdAt": "2026-11-18T17:05:43.628Z",
+      "createdBy": {
+       "id": "W4MuHzwZ5VN1yUTPLQYWKCmMKqA2",
+       "path": "users/W4MuHzwZ5VN1yUTPLQYWKCmMKqA2"
+      },
+      "updatedBy": {
+       "id": "W4MuHzwZ5VN1yUTPLQYWKCmMKqA2",
+       "path": "users/W4MuHzwZ5VN1yUTPLQYWKCmMKqA2"
+      },
+      "publicShortUrl": "https://go.partiful.com/atc9FDg3",
+      "startDate": "2026-12-04T00:00:00.000Z",
+      "endDate": "2026-12-04T02:00:00.000Z",
+      "ticketing": {
+       "mode": "required",
+       "payment": {
+        "venmoUsername": "Jennifer-Beckstrom"
+       },
+       "price": 59,
+       "currency": "USD",
+       "type": "chip_in"
+      },
+      "image": {
+       "source": "upload",
+       "type": "image",
+       "upload": {
+        "type": "image",
+        "fileCreatedAt": "2026-11-20T15:13:16.522Z",
+        "uploadedAt": "2026-11-20T15:13:16.522Z",
+        "path": "external/user/W4MuHzwZ5VN1yUTPLQYWKCmMKqA2/Gjd8SPM6w5PDk8kmk",
+        "name": "Gjd8SPM6w5PDk8kmkjzrQ",
+        "width": 1080,
+        "height": 1350,
+        "contentType": "image/png",
+        "storageUri": "gs://getpartiful.appspot.com/external/user/W4MuHzwZ5VN1yUTPL",
+        "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+        "size": 1695366
+       },
+       "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+       "crop": null,
+       "contentType": "image/png",
+       "name": "Gjd8SPM6w5PDk8kmkjzrQ",
+       "height": 1350,
+       "width": 1080,
+       "blurHash": "e6Prd}~p+lK3x_00KJ^S%MwPQm5Oi%$lrXCp^,vRIVbwO;rfJ}k;NZ",
+       "contentWarningMetadata": {
+        "warningAdult": null,
+        "warningMedical": null,
+        "warningRacy": null,
+        "warningSpoof": null,
+        "warningViolence": null
+       }
+      }
+     },
+     "guest": null,
+     "hosts": [
+      1,
+      {
+       "name": "Becks & Butters",
+       "id": "W4MuHzwZ5VN1yUTPLQYWKCmMKqA2",
+       "photo": {
+        "source": "upload",
+        "type": "image",
+        "upload": {
+         "type": "image",
+         "path": "profileImages/d2ce9e48-c18e-4db8-b9",
+         "uploadedAt": "2024-12-28T23:10:29.003Z",
+         "name": "1eea7efb-735f-4d13-afd9-22cf6791c964.png",
+         "size": 470368,
+         "width": 1440,
+         "height": 1440,
+         "contentType": "image/png",
+         "storageUri": "gs://getpartiful.appspot.com/profileImages/d2ce9e48-c18e-4db",
+         "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps"
+        },
+        "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+        "crop": {
+         "x": 0,
+         "y": 0,
+         "width": 1440,
+         "height": 1440
+        },
+        "contentType": "image/png",
+        "name": "1eea7efb-735f-4d13-afd9-22cf6791c964.png",
+        "height": 1440,
+        "width": 1440
+       },
+       "bio": {
+        "value": "\u1d07\u1d00\ua731\u1d1b \ua731\u026a\u1d05\u1d07 + \u1d07\u1d00\ua731\u1d1b \u1d20\u026a\u029f\u029f\u1d00\u0262\u1d07 \u1d00\u0280\u1d1b\ua731 \ua731\u1d0f\u1d04\u026a\u1d00\u029f \u1d04\u029f\u1d1c\u0299 | \u0274\u028f\u1d04",
+        "visibility": "MUTUALS"
+       },
+       "socials": {
+        "instagram": {
+         "value": "becksandbutters",
+         "visibility": "MUTUALS"
+        }
+       },
+       "_tags": [
+        0
+       ],
+       "isManaged": false,
+       "onPartiful": true
+      }
+     ],
+     "similarEvents": [
+      5,
+      {
+       "id": "edIXTvQfzoZKwxHc4pAI",
+       "title": "Steve Aoki | Live @ Marquee New York, New York",
+       "startDate": "2026-12-31T04:00:00.000Z",
+       "timezone": "America/New_York",
+       "image": {
+        "source": "upload",
+        "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+        "name": "s_GqLEtIMNUpfiM-Ib7bg",
+        "contentType": "image/png",
+        "width": 1480,
+        "height": 832,
+        "upload": {
+         "type": "image",
+         "fileCreatedAt": "2026-11-30T10:17:33.139Z",
+         "uploadedAt": "2026-11-30T10:17:33.139Z",
+         "path": "external/user/cH2kEyPpWdfQf0Vq59nG/s_GqLEtIMNUpfiM-Ib7bg",
+         "name": "s_GqLEtIMNUpfiM-Ib7bg",
+         "width": 1480,
+         "height": 832,
+         "contentType": "image/png",
+         "storageUri": "gs://getpartiful.appspot.com/external/user/cH2kEyPpWdfQf0Vq5",
+         "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+         "size": 716811
+        },
+        "blurHash": "M7CP|v.8?wR:4m~qIVD%oyWBn%ahIUoys;"
+       }
+      }
+     ],
+     "similarEventsRegion": "NYC",
+     "similarEventsExploreArea": null,
+     "offersJsonLd": {
+      "@type": "Offer",
+      "price": 59,
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://partiful.com/e/enh6NjuQMnK4uSe9Sp3u"
+     },
+     "structuredEventLocationJsonLd": {
+      "@type": "Place",
+      "name": "The Rabbit Books And Bar",
+      "address": {
+       "@type": "PostalAddress",
+       "streetAddress": "170 Avenue A",
+       "addressLocality": "New York",
+       "addressRegion": "New York",
+       "addressCountry": "US",
+       "postalCode": "10009"
+      }
+     },
+     "browseMoreFacet": null,
+     "passwordRequired": false,
+     "optimizeForFB": false,
+     "hostname": "partiful.com",
+     "isAppClipEnabled": true
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "transcend-cdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://partiful.com/e/OZsYz9ICSljoLOHbGDfw?source=discover",
+     "https://partiful.com/e/edIXTvQfzoZKwxHc4pAI?source=discover",
+     "https://partiful.com/e/wSYTaU8vcVdOERnha5XS?source=discover"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1489,
+   "dec_dates_in_text": 2,
+   "seconds": 0.53,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MXM9LZLS"
+   ],
+   "ticket_links": [
+    "https://help.partiful.com/hc/en-us",
+    "https://m.partiful.com/tWYe6pHVg3b",
+    "https://m.partiful.com/to/app",
+    "https://partiful.com/",
+    "https://partiful.com/about",
+    "https://partiful.com/create",
+    "https://partiful.com/createCard",
+    "https://partiful.com/e/OZsYz9ICSljoLOHbGDfw?source=discover",
+    "https://partiful.com/e/edIXTvQfzoZKwxHc4pAI?source=discover",
+    "https://partiful.com/e/wSYTaU8vcVdOERnha5XS?source=discover",
+    "https://partiful.com/events",
+    "https://partiful.com/explore/l/nyc/events",
+    "https://partiful.com/explore/local",
+    "https://partiful.com/explore/nyc",
+    "https://partiful.com/login?redirect=%2Fe%2Fenh6NjuQMnK4uSe9Sp3u"
+   ],
+   "api_hints": [
+    "https://storage.googleapis.com/download/storage/v1/b/getpartiful.appspot.com/o/public%2Fevents%2Fenh6NjuQMnK4uSe9Sp3u%2Fevent.ics?generation=1795266879745223\\u0026alt=media"
+   ],
+   "skeleton": [
+    {
+     "div[class=i0CMNq_similarEvents]": [
+      {
+       "a[class=ptf-He5d7 ptf-ACnt4 ptf-hYckG ptf-KYJ29 i0CMNq_card href=/e/edIXTvQfzoZKwxHc4pAI?source=discover]": [
+        {
+         "div[class=ptf-l-JdEsD i0CMNq_cardImage ptf-l-Y5b4L]": [
+          {
+           "div[class=ptf-l--FIe4]": [
+            "span[class=ptf--7nAv ptf-l-gj-Y4]",
+            {
+             "div[class=ptf-l-JgI2K]": [
+              "canvas"
+             ]
+            }
+           ]
+          },
+          "img[class=ptf-l-tLnXQ]"
+         ]
+        },
+        {
+         "span[class=ptf-tzbCO ptf-S0u32 i0CMNq_cardTitle]": [
+          "'Steve Aoki | Live @ Marquee New York, Ne'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=ptf-He5d7 ptf-ACnt4 ptf-hYckG ptf-KYJ29 i0CMNq_card href=/e/wSYTaU8vcVdOERnha5XS?source=discover]": [
+        {
+         "div[class=ptf-l-JdEsD i0CMNq_cardImage ptf-l-Y5b4L]": [
+          {
+           "div[class=ptf-l--FIe4]": [
+            "span[class=ptf--7nAv ptf-l-gj-Y4]",
+            {
+             "div[class=ptf-l-JgI2K]": [
+              "canvas"
+             ]
+            }
+           ]
+          },
+          "img[class=ptf-l-tLnXQ]"
+         ]
+        },
+        {
+         "span[class=ptf-tzbCO ptf-S0u32 i0CMNq_cardTitle]": [
+          "'Pink Martini | Live @ Hackensack Meridia'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=ptf-He5d7 ptf-ACnt4 ptf-hYckG ptf-KYJ29 i0CMNq_card href=/e/OZsYz9ICSljoLOHbGDfw?source=discover]": [
+        {
+         "div[class=ptf-l-JdEsD i0CMNq_cardImage ptf-l-Y5b4L]": [
+          {
+           "div[class=ptf-l--FIe4]": [
+            "span[class=ptf--7nAv ptf-l-gj-Y4]",
+            {
+             "div[class=ptf-l-JgI2K]": [
+              "canvas"
+             ]
+            }
+           ]
+          },
+          "img[class=ptf-l-tLnXQ]"
+         ]
+        },
+        {
+         "span[class=ptf-tzbCO ptf-S0u32 i0CMNq_cardTitle]": [
+          "'Marc Rebillet | Live @ Bowery Ballroom, '"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=ptf-He5d7 ptf-ACnt4 ptf-hYckG ptf-KYJ29 i0CMNq_card href=/e/wSYTaU8vcVdOERnha5XS?source=discover]": [
+      {
+       "div[class=ptf-l-JdEsD i0CMNq_cardImage ptf-l-Y5b4L]": [
+        {
+         "div[class=ptf-l--FIe4]": [
+          "span[class=ptf--7nAv ptf-l-gj-Y4]",
+          {
+           "div[class=ptf-l-JgI2K]": [
+            "canvas"
+           ]
+          }
+         ]
+        },
+        "img[class=ptf-l-tLnXQ]"
+       ]
+      },
+      {
+       "span[class=ptf-tzbCO ptf-S0u32 i0CMNq_cardTitle]": [
+        "'Pink Martini | Live @ Hackensack Meridia'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-03T19:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://partiful.com/events",
+   "final_url": "https://partiful.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 33172,
+   "blocked": null,
+   "title": "Home | Partiful",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events",
+    "pageProps_keys": [],
+    "buildId": "build-TfctsWXpff2fKS",
+    "eventish_dicts": 0,
+    "shape": {}
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "transcend-cdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 13,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 72,
+   "dec_dates_in_text": 0,
+   "seconds": 1.7,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MXM9LZLS"
+   ],
+   "ticket_links": [
+    "https://m.partiful.com/tWYe6pHVg3b",
+    "https://partiful.com/",
+    "https://partiful.com/create",
+    "https://partiful.com/createCard",
+    "https://partiful.com/events",
+    "https://partiful.com/explore/local",
+    "https://partiful.com/login?redirect=%2Fevents"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://partiful.com/create",
+   "final_url": "https://partiful.com/create",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 35116,
+   "blocked": null,
+   "title": "Create Free Invitations | Partiful",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/create",
+    "pageProps_keys": [],
+    "buildId": "build-TfctsWXpff2fKS",
+    "eventish_dicts": 0,
+    "shape": {}
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "transcend-cdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 13,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 91,
+   "dec_dates_in_text": 0,
+   "seconds": 2.0,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MXM9LZLS"
+   ],
+   "ticket_links": [
+    "https://m.partiful.com/tWYe6pHVg3b",
+    "https://partiful.com/",
+    "https://partiful.com/create",
+    "https://partiful.com/createCard",
+    "https://partiful.com/events",
+    "https://partiful.com/explore/local",
+    "https://partiful.com/login?redirect=%2Fcreate"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Create a free event')"
+  },
+  {
+   "url": "https://partiful.com/explore/nyc",
+   "final_url": "https://partiful.com/explore/nyc",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 1565906,
+   "blocked": null,
+   "title": "New York City Events This Week & Things to Do | Partiful",
+   "jsonld_types": {
+    "BreadcrumbList": 1,
+    "ListItem": 167,
+    "ItemList": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/explore/[region]",
+    "pageProps_keys": [
+     "hostname",
+     "region",
+     "globalArea",
+     "emptyState",
+     "trendingSection",
+     "sections",
+     "feedItems",
+     "activeCategoryFacets"
+    ],
+    "buildId": "build-TfctsWXpff2fKS",
+    "eventish_dicts": 199,
+    "shape": {
+     "hostname": "partiful.com",
+     "region": "NYC",
+     "globalArea": null,
+     "emptyState": null,
+     "trendingSection": {
+      "id": "nyc-dynamic-trending-events",
+      "title": "Trending in NYC",
+      "subtitle": "Public events you can crash",
+      "headline": "",
+      "subheadline": "",
+      "region": "NYC",
+      "icon": "\ud83d\uddfd",
+      "presentationStyle": "carousel-small",
+      "items": [
+       12,
+       {
+        "id": "event-pDVmNLEjGuwwo5Hqyhre",
+        "type": "event",
+        "approvalMethod": "curator",
+        "descriptionTags": null,
+        "event": {
+         "id": "pDVmNLEjGuwwo5Hqyhre",
+         "title": "How The Transplants Stole Christmas\ud83c\udf84\ud83c\udf81",
+         "description": "OFFICIAL CHRISTMAS SWEATER PARTY\ud83c\udf84\ud83c\udf81\n\nNew to The Big Apple and",
+         "locationInfo": {
+          "type": "str",
+          "hasPostCode": "bool",
+          "mapsInfo": "dict",
+          "displayName": "str",
+          "displayAddressLines": "list",
+          "neighborhood": "str"
+         },
+         "startDate": "2026-12-19T03:00:00.000Z",
+         "endDate": "2026-12-19T08:00:00.000Z",
+         "timezone": "America/New_York",
+         "ownerIds": [
+          3,
+          "str"
+         ],
+         "interestedGuestCount": 335,
+         "goingGuestCount": 233,
+         "approvedGuestCount": 0,
+         "maybeGuestCount": 0,
+         "waitlistGuestCount": 0,
+         "showGuestCount": true,
+         "isPublic": true,
+         "status": "PUBLISHED",
+         "image": {
+          "source": "str",
+          "type": "str",
+          "upload": "dict",
+          "url": "str",
+          "crop": "dict",
+          "contentType": "str",
+          "name": "str",
+          "height": "int",
+          "width": "int",
+          "blurHash": "str",
+          "contentWarningMetadata": "dict"
+         },
+         "displaySettings": {
+          "theme": "str",
+          "effect": "str",
+          "titleFont": "str"
+         }
+        },
+        "tags": [
+         0
+        ]
+       }
+      ],
+      "curatorInfo": null
+     },
+     "sections": [
+      16,
+      {
+       "id": "nyc-pop-ups-markets",
+       "title": "Pop-Ups & Markets",
+       "subtitle": null,
+       "headline": null,
+       "subheadline": null,
+       "region": "NYC",
+       "icon": null,
+       "presentationStyle": "carousel-medium",
+       "items": [
+        11,
+        {
+         "id": "event-pEG53JVC4oxIzjzOpDxU",
+         "type": "event",
+         "approvalMethod": "curator",
+         "descriptionTags": null,
+         "event": {
+          "id": "str",
+          "title": "str",
+          "description": "str",
+          "locationInfo": "dict",
+          "startDate": "str",
+          "endDate": "str",
+          "timezone": "str",
+          "hostName": "str",
+          "ownerIds": "list",
+          "interestedGuestCount": "int",
+          "goingGuestCount": "int",
+          "approvedGuestCount": "int",
+          "maybeGuestCount": "int",
+          "waitlistGuestCount": "int",
+          "showGuestCount": "bool",
+          "isPublic": "bool",
+          "status": "str",
+          "image": "dict",
+          "displaySettings": "dict"
+         },
+         "tags": [
+          0
+         ]
+        }
+       ],
+       "curatorInfo": null
+      }
+     ],
+     "feedItems": [
+      20,
+      {
+       "id": "event-wW1qzagwHb0MT7OgMirt",
+       "type": "event",
+       "approvalMethod": "curator",
+       "descriptionTags": null,
+       "event": {
+        "id": "wW1qzagwHb0MT7OgMirt",
+        "title": "Show (don\u2019t) Tell \ud83e\udd2b",
+        "description": "Show (don't) Tell \ud83e\udd2b is Bad Student's year-ender exhibit, art",
+        "locationInfo": {
+         "type": "structured",
+         "hasPostCode": true,
+         "mapsInfo": {
+          "name": "str",
+          "addressLines": "list",
+          "approximateLocation": "str",
+          "appleMapsUrl": "str",
+          "googleMapsUrl": "str"
+         },
+         "displayAddressLines": [
+          2,
+          "str"
+         ],
+         "neighborhood": "Sunnyside"
+        },
+        "startDate": "2026-12-19T19:30:00.000Z",
+        "endDate": "2026-12-20T01:00:00.000Z",
+        "timezone": "America/New_York",
+        "ownerIds": [
+         2,
+         "JNth7TgeHGTZL1DLFAIa6lvbvhu2"
+        ],
+        "interestedGuestCount": null,
+        "goingGuestCount": null,
+        "approvedGuestCount": null,
+        "maybeGuestCount": null,
+        "waitlistGuestCount": null,
+        "showGuestCount": false,
+        "isPublic": true,
+        "status": "PUBLISHED",
+        "image": {
+         "source": "upload",
+         "type": "image",
+         "upload": {
+          "path": "str",
+          "url": "str",
+          "contentType": "str"
+         },
+         "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+         "crop": {
+          "x": "int",
+          "y": "int",
+          "width": "int",
+          "height": "int"
+         },
+         "contentType": "image/jpeg",
+         "name": "t-0TSXSNQGHV8g_Un18Hl",
+         "height": 4824,
+         "width": 3618,
+         "blurHash": "e4R{ySxp0Exp0E~eRnRnRn%F0Ej?IbxWovocRnN2t3%F0Docj[aza{",
+         "contentWarningMetadata": {
+          "warningAdult": "NoneType",
+          "warningMedical": "NoneType",
+          "warningRacy": "NoneType",
+          "warningSpoof": "NoneType",
+          "warningViolence": "NoneType"
+         }
+        },
+        "displaySettings": {
+         "titleFont": "nokja",
+         "effect": "none",
+         "theme": "parchment",
+         "customThemeConfig": null
+        }
+       },
+       "tags": [
+        0
+       ]
+      }
+     ],
+     "activeCategoryFacets": [
+      30,
+      "NEW_YEARS_EVE"
+     ]
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "transcend-cdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 268,
+    "eventish": 171,
+    "eventish_sample": [
+     "https://partiful.com/e/0KOyQ7SVfHqcPSdY0aci?source=discover",
+     "https://partiful.com/e/0TGu8XTmBR0dykahjwQN?source=discover",
+     "https://partiful.com/e/0i2VHUH4FmU0AxZpFD0E?source=discover",
+     "https://partiful.com/e/1YHvaTN1uHS6qYF6u6J2?source=discover",
+     "https://partiful.com/e/1oET4fxZ9X4VyYfkfime?source=discover",
+     "https://partiful.com/e/1pxWd78Q0EXNfRXscmkx?source=discover",
+     "https://partiful.com/e/1shCGc9f2OuDuFulB3Qd?source=discover",
+     "https://partiful.com/e/28zhyHvUMFi2y0ZebFZc?source=discover",
+     "https://partiful.com/e/2Rc0p3jHEjEOq0GfRZlZ?source=discover",
+     "https://partiful.com/e/2nn07z0W3wNNOLRw9qZb?source=discover",
+     "https://partiful.com/e/3IeTBWtLXd3sp2ChRIJ0?source=discover",
+     "https://partiful.com/e/495ugAv4rlVs7V2TMBsM?source=discover"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 123326,
+   "dec_dates_in_text": 132,
+   "seconds": 2.13,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MXM9LZLS"
+   ],
+   "ticket_links": [
+    "https://help.partiful.com/hc/en-us",
+    "https://m.partiful.com/tWYe6pHVg3b",
+    "https://m.partiful.com/to/app",
+    "https://m.partiful.com/to/discoveritem",
+    "https://partiful.com/",
+    "https://partiful.com/about",
+    "https://partiful.com/create",
+    "https://partiful.com/createCard",
+    "https://partiful.com/e/0KOyQ7SVfHqcPSdY0aci?source=discover",
+    "https://partiful.com/e/0TGu8XTmBR0dykahjwQN?source=discover",
+    "https://partiful.com/e/0i2VHUH4FmU0AxZpFD0E?source=discover",
+    "https://partiful.com/e/1YHvaTN1uHS6qYF6u6J2?source=discover",
+    "https://partiful.com/e/1oET4fxZ9X4VyYfkfime?source=discover",
+    "https://partiful.com/e/1pxWd78Q0EXNfRXscmkx?source=discover",
+    "https://partiful.com/e/1shCGc9f2OuDuFulB3Qd?source=discover"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=ptf-4Fqot ptf-db4-N ptf-pTSWQ ptf-GYYsC _7Cc4Mq_root P7R5Aq_item id=discover-section-item-nyc-dynamic-trending-events-0]": [
+      {
+       "div[class=_7Cc4Mq_imageContainer]": [
+        {
+         "div[class=ptf-l-JdEsD _7Cc4Mq_image ptf-l-Y5b4L]": [
+          {
+           "div[class=ptf-l--FIe4]": [
+            "span[class=ptf--7nAv ptf-l-gj-Y4]",
+            {
+             "div[class=ptf-l-JgI2K]": [
+              "canvas"
+             ]
+            }
+           ]
+          },
+          "img[class=ptf-l-tLnXQ]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=_7Cc4Mq_content]": [
+        "div[class=_7Cc4Mq_decoratorContainer]",
+        {
+         "div[class=_7Cc4Mq_infoContainer]": [
+          {
+           "h4[class=ptf-qvvWZ ptf-Z1TR5 _7Cc4Mq_title]": [
+            "'How The Transplants Stole Christmas\ud83c\udf84\ud83c\udf81'"
+           ]
+          },
+          {
+           "div[class=_7Cc4Mq_locationAndDate]": [
+            {
+             "span[class=ptf-QE3Iy ptf-aJIzb]": [
+              "'Fri at 10pm'"
+             ]
+            },
+            {
+             "span[class=ptf-QE3Iy ptf-aJIzb]": [
+              "'\u00b7\u00a0Brooklyn'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=_7Cc4Mq_actions]": [
+          {
+           "div": [
+            {
+             "span[class=ptf-QE3Iy ptf-oOeLT]": [
+              "'568'",
+              "'Interested'"
+             ]
+            }
+           ]
+          },
+          {
+           "button[class=ptf-He5d7 ptf-PM45p ptf-UMN3W ptf-2k952 ptf-ka4is]": [
+            "span[class=ptf--7nAv]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "a[class=ptf-He5d7 ptf-h3Tf3 href=/e/pDVmNLEjGuwwo5Hqyhre?source=discover]"
+     ]
+    },
+    {
+     "div[class=ptf-4Fqot ptf-db4-N ptf-pTSWQ ptf-GYYsC _7Cc4Mq_root P7R5Aq_item id=discover-section-item-nyc-dynamic-trending-events-1]": [
+      {
+       "div[class=_7Cc4Mq_imageContainer]": [
+        {
+         "div[class=ptf-l-JdEsD _7Cc4Mq_image ptf-l-Y5b4L]": [
+          {
+           "div[class=ptf-l--FIe4]": [
+            "span[class=ptf--7nAv ptf-l-gj-Y4]",
+            {
+             "div[class=ptf-l-JgI2K]": [
+              "canvas"
+             ]
+            }
+           ]
+          },
+          "img[class=ptf-l-tLnXQ]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=_7Cc4Mq_content]": [
+        "div[class=_7Cc4Mq_decoratorContainer]",
+        {
+         "div[class=_7Cc4Mq_infoContainer]": [
+          {
+           "h4[class=ptf-qvvWZ ptf-Z1TR5 _7Cc4Mq_title]": [
+            "'How Dangerous is AI, Really? w/ Fortune '"
+           ]
+          },
+          {
+           "div[class=_7Cc4Mq_locationAndDate]": [
+            {
+             "span[class=ptf-QE3Iy ptf-aJIzb]": [
+              "'Tomorrow at 7pm'"
+             ]
+            },
+            {
+             "span[class=ptf-QE3Iy ptf-aJIzb]": [
+              "'\u00b7\u00a0Brooklyn'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=_7Cc4Mq_actions]": [
+          "div",
+          {
+           "button[class=ptf-He5d7 ptf-PM45p ptf-UMN3W ptf-2k952 ptf-ka4is]": [
+            "span[class=ptf--7nAv]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "a[class=ptf-He5d7 ptf-h3Tf3 href=/e/ii5PzIKClFNbR6IZrGlV?source=discover]"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 55,
+   "why": "linked from venue site ('Explore events')"
+  },
+  {
+   "url": "https://partiful.com/explore/l/nyc/events",
+   "final_url": "https://partiful.com/explore/l/nyc/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 433487,
+   "blocked": null,
+   "title": "Events and Things to Do in New York City \u00b7 December 2026 | Partiful",
+   "jsonld_types": {
+    "BreadcrumbList": 1,
+    "ListItem": 40,
+    "ItemList": 1,
+    "FAQPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/explore/l/[...slug]",
+    "pageProps_keys": [
+     "regionInfo",
+     "globalArea",
+     "facet",
+     "pageDateFacet",
+     "facetLabel",
+     "dateRangeLabel",
+     "monthLabel",
+     "timezone",
+     "items",
+     "suggestedItems",
+     "categoryFacets",
+     "otherCities"
+    ],
+    "buildId": "build-TfctsWXpff2fKS",
+    "eventish_dicts": 40,
+    "shape": {
+     "regionInfo": {
+      "label": "New York City",
+      "value": "NYC"
+     },
+     "globalArea": null,
+     "facet": "ANYTIME",
+     "pageDateFacet": "ANYTIME",
+     "facetLabel": null,
+     "dateRangeLabel": null,
+     "monthLabel": "December 2026",
+     "timezone": "America/New_York",
+     "items": [
+      40,
+      {
+       "item": {
+        "id": "event-pDVmNLEjGuwwo5Hqyhre",
+        "type": "event",
+        "approvalMethod": "curator",
+        "descriptionTags": null,
+        "event": {
+         "id": "pDVmNLEjGuwwo5Hqyhre",
+         "title": "How The Transplants Stole Christmas\ud83c\udf84\ud83c\udf81",
+         "description": "OFFICIAL CHRISTMAS SWEATER PARTY\ud83c\udf84\ud83c\udf81\n\nNew to The Big Apple and",
+         "locationInfo": {
+          "type": "str",
+          "hasPostCode": "bool",
+          "mapsInfo": "dict",
+          "displayName": "str",
+          "displayAddressLines": "list",
+          "neighborhood": "str"
+         },
+         "startDate": "2026-12-19T03:00:00.000Z",
+         "endDate": "2026-12-19T08:00:00.000Z",
+         "timezone": "America/New_York",
+         "ownerIds": [
+          3,
+          "str"
+         ],
+         "interestedGuestCount": 335,
+         "goingGuestCount": 233,
+         "approvedGuestCount": 0,
+         "maybeGuestCount": 0,
+         "waitlistGuestCount": 0,
+         "showGuestCount": true,
+         "isPublic": true,
+         "status": "PUBLISHED",
+         "image": {
+          "source": "str",
+          "type": "str",
+          "upload": "dict",
+          "url": "str",
+          "crop": "dict",
+          "contentType": "str",
+          "name": "str",
+          "height": "int",
+          "width": "int",
+          "blurHash": "str",
+          "contentWarningMetadata": "dict"
+         },
+         "displaySettings": {
+          "theme": "str",
+          "effect": "str",
+          "titleFont": "str"
+         }
+        },
+        "tags": [
+         0
+        ]
+       }
+      }
+     ],
+     "suggestedItems": [
+      0
+     ],
+     "categoryFacets": [
+      30,
+      "NEW_YEARS_EVE"
+     ],
+     "otherCities": [
+      8,
+      {
+       "label": "Los Angeles",
+       "value": "LA",
+       "webHeaderImageUrl": "https://assets.partiful.com/images/discover/location-headers",
+       "posterImage": {
+        "source": "upload",
+        "type": "image",
+        "upload": {
+         "path": "external/user/sYa5qaIiHZh7tYu1oQHOJyfQTgD3/scYo8y6JLCQOchoe-",
+         "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+         "contentType": "image/png"
+        },
+        "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+        "crop": {
+         "x": 0,
+         "y": 0,
+         "width": 1080,
+         "height": 1350
+        },
+        "contentType": "image/png",
+        "name": "scYo8y6JLCQOchoe-RPpR",
+        "height": 1350,
+        "width": 1080,
+        "blurHash": "e9LqLZ~p00Ri8^I9oz9GM{%100t7%gWB%NIVRjWBxtxa4nWB-:t7oz",
+        "contentWarningMetadata": {
+         "warningAdult": null,
+         "warningMedical": null,
+         "warningRacy": null,
+         "warningSpoof": null,
+         "warningViolence": null
+        }
+       }
+      }
+     ]
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "transcend-cdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 189,
+    "eventish": 40,
+    "eventish_sample": [
+     "https://partiful.com/e/0xIaJz0ZICGHDphcJWDC?source=discover",
+     "https://partiful.com/e/3IeTBWtLXd3sp2ChRIJ0?source=discover",
+     "https://partiful.com/e/55UUqHIX0wvTYR3q0gb5?source=discover",
+     "https://partiful.com/e/5cROlJycSiXibEhegAIW?source=discover",
+     "https://partiful.com/e/5gu78k3Nbkf63ACDSh6V?source=discover",
+     "https://partiful.com/e/FqcWBoUIrRgf0ORiErmS?source=discover",
+     "https://partiful.com/e/GSlMqDfqPYk12xvreLxO?source=discover",
+     "https://partiful.com/e/ICACRU8nOQhWPL8bJvhQ?source=discover",
+     "https://partiful.com/e/IqXcEKh1KRFMSGZRPPcT?source=discover",
+     "https://partiful.com/e/IwxeS9CZFSBQMoYBnwDp?source=discover",
+     "https://partiful.com/e/J916WSgKlCnuOvG3KhW8?source=discover",
+     "https://partiful.com/e/JhB8DEkG1ZF3F1zwGmxC?source=discover"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 34429,
+   "dec_dates_in_text": 33,
+   "seconds": 1.2,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MXM9LZLS"
+   ],
+   "ticket_links": [
+    "https://help.partiful.com/hc/en-us",
+    "https://m.partiful.com/tWYe6pHVg3b",
+    "https://m.partiful.com/to/app",
+    "https://partiful.com/",
+    "https://partiful.com/about",
+    "https://partiful.com/create",
+    "https://partiful.com/createCard",
+    "https://partiful.com/e/0xIaJz0ZICGHDphcJWDC?source=discover",
+    "https://partiful.com/e/3IeTBWtLXd3sp2ChRIJ0?source=discover",
+    "https://partiful.com/e/55UUqHIX0wvTYR3q0gb5?source=discover",
+    "https://partiful.com/e/5cROlJycSiXibEhegAIW?source=discover",
+    "https://partiful.com/e/5gu78k3Nbkf63ACDSh6V?source=discover",
+    "https://partiful.com/e/FqcWBoUIrRgf0ORiErmS?source=discover",
+    "https://partiful.com/e/GSlMqDfqPYk12xvreLxO?source=discover",
+    "https://partiful.com/e/ICACRU8nOQhWPL8bJvhQ?source=discover"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=LNqLiq_eventDetails]": [
+      {
+       "span[class=LNqLiq_number]": [
+        "'01'"
+       ]
+      },
+      {
+       "h2[class=LNqLiq_title]": [
+        {
+         "a[class=ptf-He5d7 ptf-ACnt4 ptf-hYckG ptf-KYJ29 ptf-5a8R- ptf-Rt9gC href=https://partiful.com/e/pDVmNLEjGuwwo5Hqyhre?source=discover]": [
+          "'How The Transplants Stole Christmas\ud83c\udf84\ud83c\udf81'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=LNqLiq_dateAndLocation]": [
+        {
+         "span[class=ptf-6n-N4 ptf-NNO7K]": [
+          "'Fri at 10pm'"
+         ]
+        },
+        "span[class=LNqLiq_dotSeparator]",
+        {
+         "span[class=ptf-6n-N4 ptf-NNO7K]": [
+          "'Brooklyn'"
+         ]
+        }
+       ]
+      },
+      {
+       "span[class=ptf-6n-N4 ptf-YG90P LNqLiq_description]": [
+        "'OFFICIAL CHRISTMAS SWEATER PARTY\ud83c\udf84\ud83c\udf81\nNew t'"
+       ]
+      },
+      {
+       "a[class=ptf-He5d7 ptf-PM45p ptf-sTQ-W ptf-0iALs LNqLiq_rsvpButton href=https://partiful.com/e/pDVmNLEjGuwwo5Hqyhre?source=discover]": [
+        {
+         "span": [
+          "'RSVP'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=ptf-4Fqot ptf-db4-N ptf-pTSWQ ptf-GYYsC LNqLiq_root]": [
+      {
+       "div[class=LNqLiq_image]": [
+        "div[class=ptf-l-jYbHR LNqLiq_eventImage]",
+        {
+         "div[class=ptf-l-JdEsD LNqLiq_eventImage ptf-l-Y5b4L]": [
+          {
+           "div[class=ptf-l--FIe4]": [
+            "span[class=ptf--7nAv ptf-l-gj-Y4]",
+            {
+             "div[class=ptf-l-JgI2K]": [
+              "canvas"
+             ]
+            }
+           ]
+          },
+          "img[class=ptf-l-tLnXQ]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=LNqLiq_eventDetails]": [
+        {
+         "span[class=LNqLiq_number]": [
+          "'01'"
+         ]
+        },
+        {
+         "h2[class=LNqLiq_title]": [
+          {
+           "a[class=ptf-He5d7 ptf-ACnt4 ptf-hYckG ptf-KYJ29 ptf-5a8R- ptf-Rt9gC href=https://partiful.com/e/pDVmNLEjGuwwo5Hqyhre?source=discover]": [
+            "'How The Transplants Stole Christmas\ud83c\udf84\ud83c\udf81'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=LNqLiq_dateAndLocation]": [
+          {
+           "span[class=ptf-6n-N4 ptf-NNO7K]": [
+            "'Fri at 10pm'"
+           ]
+          },
+          "span[class=LNqLiq_dotSeparator]",
+          {
+           "span[class=ptf-6n-N4 ptf-NNO7K]": [
+            "'Brooklyn'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=ptf-6n-N4 ptf-YG90P LNqLiq_description]": [
+          "'OFFICIAL CHRISTMAS SWEATER PARTY\ud83c\udf84\ud83c\udf81\nNew t'"
+         ]
+        },
+        {
+         "a[class=ptf-He5d7 ptf-PM45p ptf-sTQ-W ptf-0iALs LNqLiq_rsvpButton href=https://partiful.com/e/pDVmNLEjGuwwo5Hqyhre?source=discover]": [
+          {
+           "span": [
+            "'RSVP'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "a[class=ptf-He5d7 ptf-h3Tf3 href=https://partiful.com/e/pDVmNLEjGuwwo5Hqyhre?source=discover]"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 8,
+   "why": "linked from venue site ('Trending This Week')"
+  }
+ ]
+}

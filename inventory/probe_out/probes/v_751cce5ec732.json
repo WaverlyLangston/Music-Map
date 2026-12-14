@@ -1,0 +1,1041 @@
+{
+ "venue_id": "v_751cce5ec732",
+ "venue_name": "Mark Morris Dance Center",
+ "probed_at": "2026-12-14T15:17:46+00:00",
+ "group": "A",
+ "collector": "tribe",
+ "platforms": [
+  "tribe_events",
+  "wordpress",
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://markmorrisdancegroup.org/wp-content/plugins/the-events-calendar/build/js/views/ical-links.js?ver=0dadaa0667a03645aee4",
+   "final_url": "https://markmorrisdancegroup.org/wp-content/plugins/the-events-calendar/build/js/views/ical-links.js?ver=0dadaa0667a03645aee4",
+   "status": 200,
+   "content_type": "text/javascript",
+   "bytes": 2722,
+   "blocked": null,
+   "title": null,
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "tribe-events"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2722,
+   "dec_dates_in_text": 0,
+   "seconds": 0.19,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/",
+   "final_url": "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 136019,
+   "blocked": null,
+   "title": "Mark Morris Dance Group | Krannert Center for the Performing Arts 1-29-27",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Event": 1,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Krannert Center for the Performing Arts 1-29-27",
+    "description": "",
+    "image": {
+     "@id": "https://markmorrisdancegroup.org/event/krannert-center-for-t"
+    },
+    "url": "https://markmorrisdancegroup.org/event/krannert-center-for-t",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2027-01-29T19:30:00-05:00",
+    "endDate": "2027-01-30T21:00:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "Tryon Festival Theatre",
+     "description": "",
+     "url": "https://markmorrisdancegroup.org/venue/tryon-festival-theatr",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Urbana",
+      "addressRegion": "Illinois",
+      "addressCountry": "United States"
+     },
+     "telephone": "",
+     "sameAs": ""
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "Krannert Center for the Performing Arts",
+     "description": "",
+     "url": "http://www.krannertcenter.com",
+     "telephone": "",
+     "email": ""
+    },
+    "@id": "https://markmorrisdancegroup.org/event/krannert-center-for-t",
+    "mainEntityOfPage": {
+     "@id": "https://markmorrisdancegroup.org/event/krannert-center-for-t"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Krannert Center for the Performing Arts 1-29-27",
+     "startDate": "2027-01-29T19:30:00-05:00",
+     "doorTime": null,
+     "venue": "Tryon Festival Theatre",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "mainEntityOfPage",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "boards.greenhouse.io",
+    "connect.facebook.net",
+    "markmorrisdancegroup.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 100,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://krannertcenter.com/events/mark-morris-dance-group-and-music-ensemble-music-play",
+     "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/",
+     "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2898,
+   "dec_dates_in_text": 0,
+   "seconds": 2.05,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://markmorrisdancegroup.org/wp-json/",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fevent%2Fkrannert-center-for-the-performing-arts-1-29-27%2F",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fevent%2Fkrannert-center-for-the-performing-arts-1-29-27%2F&#038;format=xml",
+    "https://markmorrisdancegroup.org/wp-json/tribe/events/v1/events/40730",
+    "https://markmorrisdancegroup.org/wp-json/wp/v2/tribe_events/40730"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "figure[class=js-wrap image upcoming-performance__image image--cover]": [
+        "img[class=image__img]"
+       ]
+      },
+      {
+       "time[class=upcoming-performance__time small-p]": [
+        "'January 29 - 30, 2027'"
+       ]
+      },
+      {
+       "h3[class=label-s upcoming-performance__title]": [
+        "'Krannert Center for the Performing Arts'"
+       ]
+      },
+      {
+       "p[class=small-p upcoming-performance__location]": [
+        {
+         "span": [
+          "'Tryon Festival Theatre'"
+         ]
+        },
+        {
+         "span": [
+          "'Urbana, Illinois \u2014 United States'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=f fw jcb performance-overview__block-inner]": [
+      {
+       "div[class=w1 performance-overview__times]": [
+        {
+         "div[class=performance-overview__times-list]": [
+          {
+           "p[class=label-xs performance-overview__times-title]": [
+            "'Performances Times'"
+           ]
+          },
+          {
+           "div[class=performance-overview__item small-p]": [
+            {
+             "p[class=bold]": [
+              "'January 29, 2027'"
+             ]
+            },
+            {
+             "p": [
+              "'7:30 pm'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=performance-overview__item small-p]": [
+            {
+             "p[class=bold]": [
+              "'January 30, 2027'"
+             ]
+            },
+            {
+             "p": [
+              "'7:30 pm'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=w1 performance-overview__ticket]": [
+        {
+         "section[class=social-share social-share--performance social-share--empty-text]": [
+          {
+           "div[class=social-share__inner]": [
+            {
+             "div[class=social-share__list]": [
+              {
+               "a[class=social-share__item href=https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarkmorrisd]": [
+                "span[class=social-share__icon]"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=rel button button performance-overview__button href=https://krannertcenter.com/events/mark-morris-dance-group-and-music-en]": [
+          "'Buy Tickets'",
+          "span[class=rel inline-block button__arrow]"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-01-29T19:30:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://markmorrisdancegroup.org",
+   "final_url": "https://markmorrisdancegroup.org",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 151605,
+   "blocked": null,
+   "title": "Mark Morris Dance Group | Internationally Renowned Modern Dance Company & Music Ensemble",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "boards.greenhouse.io",
+    "markmorrisdancegroup.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 107,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2027/",
+     "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3544,
+   "dec_dates_in_text": 1,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://markmorrisdancegroup.org/wp-json/",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2F",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2F&#038;format=xml",
+    "https://markmorrisdancegroup.org/wp-json/tribe/events/v1/",
+    "https://markmorrisdancegroup.org/wp-json/wp/v2/pages/20145"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "figure[class=js-wrap image upcoming-performance__image image--cover]": [
+        "img[class=image__img]"
+       ]
+      },
+      {
+       "time[class=upcoming-performance__time small-p]": [
+        "'January 29 - 30, 2027'"
+       ]
+      },
+      {
+       "h3[class=label-s upcoming-performance__title]": [
+        "'Krannert Center for the Performing Arts'"
+       ]
+      },
+      {
+       "p[class=small-p upcoming-performance__location]": [
+        {
+         "span": [
+          "'Tryon Festival Theatre'"
+         ]
+        },
+        {
+         "span": [
+          "'Urbana, Illinois \u2014 United States'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=content-box__inner]": [
+      {
+       "h3[class=secondary-heading white content-box__title]": [
+        "'Dido and Aeneas at BAM February 4 - 7'"
+       ]
+      },
+      {
+       "div[class=p white content-box__description w1]": [
+        "'Join us on February 4, 2027 for the Dido'"
+       ]
+      },
+      {
+       "a[class=rel button content-box__button href=https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2]": [
+        "'Purchase Tickets'",
+        "span[class=rel inline-block button__arrow]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://markmorrisdancegroup.org/adult-class-schedule/",
+   "final_url": "https://markmorrisdancegroup.org/adult-class-schedule/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 105994,
+   "blocked": null,
+   "title": "Mark Morris Dance Group | Adult Class Schedule",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "boards.greenhouse.io",
+    "markmorrisdancegroup.org",
+    "widgets.mindbodyonline.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 90,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2486,
+   "dec_dates_in_text": 0,
+   "seconds": 2.34,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://markmorrisdancegroup.org/wp-json/",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fadult-class-schedule%2F",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fadult-class-schedule%2F&#038;format=xml",
+    "https://markmorrisdancegroup.org/wp-json/tribe/events/v1/",
+    "https://markmorrisdancegroup.org/wp-json/wp/v2/pages/20991"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "figure[class=js-wrap image upcoming-performance__image image--cover]": [
+        "img[class=image__img]"
+       ]
+      },
+      {
+       "time[class=upcoming-performance__time small-p]": [
+        "'January 29 - 30, 2027'"
+       ]
+      },
+      {
+       "h3[class=label-s upcoming-performance__title]": [
+        "'Krannert Center for the Performing Arts'"
+       ]
+      },
+      {
+       "p[class=small-p upcoming-performance__location]": [
+        {
+         "span": [
+          "'Tryon Festival Theatre'"
+         ]
+        },
+        {
+         "span": [
+          "'Urbana, Illinois \u2014 United States'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Drop-in Classes')"
+  },
+  {
+   "url": "https://markmorrisdancegroup.org/the-dance-group/performances",
+   "final_url": "https://markmorrisdancegroup.org/the-dance-group/performances",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 270654,
+   "blocked": null,
+   "title": "Mark Morris Dance Group | Performances",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "boards.greenhouse.io",
+    "markmorrisdancegroup.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 97,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2027/",
+     "https://markmorrisdancegroup.org/event/jacobs-pillow-dance-festival-6-26-27/",
+     "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/",
+     "https://markmorrisdancegroup.org/event/la-jolla-music-society-3-20-37/",
+     "https://markmorrisdancegroup.org/event/the-joyce-theater-2027-program-a/",
+     "https://markmorrisdancegroup.org/event/the-joyce-theater-2027-program-b/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 31534,
+   "dec_dates_in_text": 0,
+   "seconds": 1.53,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://markmorrisdancegroup.org/wp-json/",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fthe-dance-group%2Fperformances%2F",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fthe-dance-group%2Fperformances%2F&#038;format=xml",
+    "https://markmorrisdancegroup.org/wp-json/tribe/events/v1/",
+    "https://markmorrisdancegroup.org/wp-json/wp/v2/pages/20871"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "figure[class=js-wrap image upcoming-performance__image image--cover]": [
+        "img[class=image__img]"
+       ]
+      },
+      {
+       "time[class=upcoming-performance__time small-p]": [
+        "'January 29 - 30, 2027'"
+       ]
+      },
+      {
+       "h3[class=label-s upcoming-performance__title]": [
+        "'Krannert Center for the Performing Arts'"
+       ]
+      },
+      {
+       "p[class=small-p upcoming-performance__location]": [
+        {
+         "span": [
+          "'Tryon Festival Theatre'"
+         ]
+        },
+        {
+         "span": [
+          "'Urbana, Illinois \u2014 United States'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "div[class=content-listing-item]": [
+        {
+         "div[class=content-listing-item__inner f fw]": [
+          {
+           "div[class=content-listing-item__performance]": [
+            {
+             "div[class=content-listing-item__performance-inner grid]": [
+              {
+               "div[class=grid__item content-listing-item__image-wrap]": [
+                {
+                 "figure[class=js-wrap image content-listing-item__image image--cover]": [
+                  "img[class=image__img]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3[class=content-listing-item__title sub-heading grid__item]": [
+                "'Krannert Center for the Performing Arts '"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=content-listing-item__details]": [
+            {
+             "div[class=content-listing-item__details-inner grid]": [
+              {
+               "div[class=content-listing-item__premiere-date]": [
+                {
+                 "time[class=small-p content-listing-item__premiere-time]": [
+                  "'January 29 - 30, 2027'"
+                 ]
+                },
+                {
+                 "p[class=small-p content-listing-item__additional-info]": [
+                  "'My Party / Tamil Film Songs in Stereo Pa'"
+                 ]
+                }
+               ]
+              },
+              {
+               "h4[class=content-listing-item__presenter sub-heading]": [
+                "'Krannert Center for the Performing Arts'"
+               ]
+              },
+              {
+               "p[class=content-listing-item__location small-p]": [
+                {
+                 "span": [
+                  "'Tryon Festival Theatre'"
+                 ]
+                },
+                {
+                 "span": [
+                  "'Urbana, Illinois \u2014 United States'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('View Performance Calendar')"
+  },
+  {
+   "url": "https://markmorrisdancegroup.org/the-dance-group/performances/",
+   "final_url": "https://markmorrisdancegroup.org/the-dance-group/performances/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 270654,
+   "blocked": null,
+   "title": "Mark Morris Dance Group | Performances",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "boards.greenhouse.io",
+    "markmorrisdancegroup.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 97,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2027/",
+     "https://markmorrisdancegroup.org/event/jacobs-pillow-dance-festival-6-26-27/",
+     "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/",
+     "https://markmorrisdancegroup.org/event/la-jolla-music-society-3-20-37/",
+     "https://markmorrisdancegroup.org/event/the-joyce-theater-2027-program-a/",
+     "https://markmorrisdancegroup.org/event/the-joyce-theater-2027-program-b/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 31534,
+   "dec_dates_in_text": 0,
+   "seconds": 1.84,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://markmorrisdancegroup.org/wp-json/",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fthe-dance-group%2Fperformances%2F",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fthe-dance-group%2Fperformances%2F&#038;format=xml",
+    "https://markmorrisdancegroup.org/wp-json/tribe/events/v1/",
+    "https://markmorrisdancegroup.org/wp-json/wp/v2/pages/20871"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "figure[class=js-wrap image upcoming-performance__image image--cover]": [
+        "img[class=image__img]"
+       ]
+      },
+      {
+       "time[class=upcoming-performance__time small-p]": [
+        "'January 29 - 30, 2027'"
+       ]
+      },
+      {
+       "h3[class=label-s upcoming-performance__title]": [
+        "'Krannert Center for the Performing Arts'"
+       ]
+      },
+      {
+       "p[class=small-p upcoming-performance__location]": [
+        {
+         "span": [
+          "'Tryon Festival Theatre'"
+         ]
+        },
+        {
+         "span": [
+          "'Urbana, Illinois \u2014 United States'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "div[class=content-listing-item]": [
+        {
+         "div[class=content-listing-item__inner f fw]": [
+          {
+           "div[class=content-listing-item__performance]": [
+            {
+             "div[class=content-listing-item__performance-inner grid]": [
+              {
+               "div[class=grid__item content-listing-item__image-wrap]": [
+                {
+                 "figure[class=js-wrap image content-listing-item__image image--cover]": [
+                  "img[class=image__img]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h3[class=content-listing-item__title sub-heading grid__item]": [
+                "'Krannert Center for the Performing Arts '"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=content-listing-item__details]": [
+            {
+             "div[class=content-listing-item__details-inner grid]": [
+              {
+               "div[class=content-listing-item__premiere-date]": [
+                {
+                 "time[class=small-p content-listing-item__premiere-time]": [
+                  "'January 29 - 30, 2027'"
+                 ]
+                },
+                {
+                 "p[class=small-p content-listing-item__additional-info]": [
+                  "'My Party / Tamil Film Songs in Stereo Pa'"
+                 ]
+                }
+               ]
+              },
+              {
+               "h4[class=content-listing-item__presenter sub-heading]": [
+                "'Krannert Center for the Performing Arts'"
+               ]
+              },
+              {
+               "p[class=content-listing-item__location small-p]": [
+                {
+                 "span": [
+                  "'Tryon Festival Theatre'"
+                 ]
+                },
+                {
+                 "span": [
+                  "'Urbana, Illinois \u2014 United States'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Performances')"
+  },
+  {
+   "url": "https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2027/",
+   "final_url": "https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2027/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 127128,
+   "blocked": null,
+   "title": "Mark Morris Dance Group | Brooklyn Academy of Music 2-4-2027",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Event": 1,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "name": "Brooklyn Academy of Music 2-4-2027",
+    "description": "Join us on February 4, 2027 for the Dido and Aeneas Benefit,",
+    "image": {
+     "@id": "https://markmorrisdancegroup.org/event/brooklyn-academy-of-m"
+    },
+    "url": "https://markmorrisdancegroup.org/event/brooklyn-academy-of-m",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "startDate": "2027-02-04T20:00:00-05:00",
+    "endDate": "2027-02-07T21:00:00-05:00",
+    "location": {
+     "@type": "Place",
+     "name": "Howard Gilman Opera House",
+     "description": "",
+     "url": "https://markmorrisdancegroup.org/venue/howard-gilman-opera-h",
+     "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brooklyn",
+      "addressRegion": "New York",
+      "postalCode": "11217",
+      "addressCountry": "United States"
+     },
+     "telephone": "",
+     "sameAs": "www.BAM.org"
+    },
+    "organizer": {
+     "@type": "Person",
+     "name": "BAM (Brooklyn Academy of Music)",
+     "description": "",
+     "url": "http://www.bam.org",
+     "telephone": "",
+     "email": ""
+    },
+    "@id": "https://markmorrisdancegroup.org/event/brooklyn-academy-of-m",
+    "mainEntityOfPage": {
+     "@id": "https://markmorrisdancegroup.org/event/brooklyn-academy-of-m"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Brooklyn Academy of Music 2-4-2027",
+     "startDate": "2027-02-04T20:00:00-05:00",
+     "doorTime": null,
+     "venue": "Howard Gilman Opera House",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "mainEntityOfPage",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "tribe-events",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "boards.greenhouse.io",
+    "connect.facebook.net",
+    "markmorrisdancegroup.org"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 96,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://give.markmorrisdancegroup.org/event/dido-and-aeneas-benefit-february-2027/e852990",
+     "https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2027/",
+     "https://markmorrisdancegroup.org/event/brooklyn-academy-of-music-2-4-2027/#main-content",
+     "https://markmorrisdancegroup.org/event/krannert-center-for-the-performing-arts-1-29-27/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2980,
+   "dec_dates_in_text": 0,
+   "seconds": 2.52,
+   "robots_blocked": false,
+   "platforms": [
+    "tribe_events",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://markmorrisdancegroup.org/wp-json/",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fevent%2Fbrooklyn-academy-of-music-2-4-2027%2F",
+    "https://markmorrisdancegroup.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmarkmorrisdancegroup.org%2Fevent%2Fbrooklyn-academy-of-music-2-4-2027%2F&#038;format=xml",
+    "https://markmorrisdancegroup.org/wp-json/tribe/events/v1/events/41243",
+    "https://markmorrisdancegroup.org/wp-json/wp/v2/tribe_events/41243"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://markmorrisdancegroup.org/event/krannert-center-for-the-perform]": [
+      {
+       "figure[class=js-wrap image upcoming-performance__image image--cover]": [
+        "img[class=image__img]"
+       ]
+      },
+      {
+       "time[class=upcoming-performance__time small-p]": [
+        "'January 29 - 30, 2027'"
+       ]
+      },
+      {
+       "h3[class=label-s upcoming-performance__title]": [
+        "'Krannert Center for the Performing Arts'"
+       ]
+      },
+      {
+       "p[class=small-p upcoming-performance__location]": [
+        {
+         "span": [
+          "'Tryon Festival Theatre'"
+         ]
+        },
+        {
+         "span": [
+          "'Urbana, Illinois \u2014 United States'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=wysiwyg grid__item performance-detail__block]": [
+      {
+       "p": [
+        "'Join us on February 4, 2027 for the Dido'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://give.markmorrisdancegroup.org/event/dido-and-aeneas-benefit-fe]": [
+          {
+           "span[class=button js-button]": [
+            "'benefit tickets'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2027-02-04T20:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Purchase Tickets')"
+  }
+ ]
+}
