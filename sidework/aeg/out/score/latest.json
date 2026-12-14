@@ -3,8 +3,8 @@
   "collector": "v_2878a01838e8",
   "name": "Brooklyn Steel",
   "checked_at": "2026-12-14T18:33Z",
-  "run_id": "local-20261214T184031",
-  "fetched_at": "2026-12-14T18:40:31.309233+00:00",
+  "run_id": "local-20261214T184154",
+  "fetched_at": "2026-12-14T18:41:55.208861+00:00",
   "status": "ok",
   "warnings": [],
   "slots": [
@@ -221,8 +221,8 @@
   "collector": "v_34b63fdbb102",
   "name": "Webster Hall",
   "checked_at": "2026-12-14T18:25Z",
-  "run_id": "local-20261214T184031",
-  "fetched_at": "2026-12-14T18:40:34.715252+00:00",
+  "run_id": "local-20261214T184154",
+  "fetched_at": "2026-12-14T18:42:00.124361+00:00",
   "status": "ok",
   "warnings": [],
   "slots": [
@@ -470,11 +470,84 @@
   "collector": "v_39e6f4e3e6d2",
   "name": "Racket",
   "checked_at": "2026-12-14T18:30Z",
-  "run_id": "local-20261214T184031",
-  "fetched_at": "2026-12-14T18:40:35.340137+00:00",
+  "run_id": "local-20261214T184154",
+  "fetched_at": "2026-12-14T18:42:01.088304+00:00",
   "status": "ok",
   "warnings": [],
   "slots": [
+   {
+    "date": "2026-12-15",
+    "start": "19:30",
+    "room": null,
+    "event_name": "Political Gabfest Conundrums: Live in NYC",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "19:30",
+      "got": "19:30",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "Political Gabfest Conundrums: Live in NYC",
+      "got": "Political Gabfest Conundrums: Live in NYC",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "Political Gabfest Conundrums: Live in NYC",
+      "got": "Political Gabfest Conundrums: Live in NYC",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "match",
+      "truth": [],
+      "got": [],
+      "note": ""
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "match",
+      "truth": "https://www.axs.com/events/1716947/political-gabfest-conundrums-live-in-nyc-tickets?skin=racket",
+      "got": "https://www.axs.com/events/1716947/political-gabfest-conundrums-live-in-nyc-tickets?skin=racket",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://racketnyc.com/events/detail?event_id=1716947",
+      "got": "https://racketnyc.com/events/detail?event_id=1716947",
+      "note": ""
+     },
+     {
+      "field": "doors",
+      "outcome": "match",
+      "truth": "19:00",
+      "got": "19:00",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     }
+    ],
+    "scraper_title": "Political Gabfest Conundrums: Live in NYC"
+   },
    {
     "date": "2026-12-17",
     "start": "20:00",
@@ -522,9 +595,9 @@
      },
      {
       "field": "ticket_url",
-      "outcome": "mismatch",
+      "outcome": "match",
       "truth": "https://www.axs.com/events/1644694/holidelic-tickets?skin=racket",
-      "got": "https://www.axs.com/events/1644694/holidelic-tickets",
+      "got": "https://www.axs.com/events/1644694/holidelic-tickets?skin=racket",
       "note": ""
      },
      {
@@ -612,9 +685,9 @@
      },
      {
       "field": "ticket_url",
-      "outcome": "mismatch",
+      "outcome": "match",
       "truth": "https://www.axs.com/events/1644704/the-cropsey-records-christmas-rumble-tickets?skin=racket",
-      "got": "https://www.axs.com/events/1644704/the-cropsey-records-christmas-rumble-tickets",
+      "got": "https://www.axs.com/events/1644704/the-cropsey-records-christmas-rumble-tickets?skin=racket",
       "note": ""
      },
      {
@@ -687,9 +760,9 @@
      },
      {
       "field": "ticket_url",
-      "outcome": "mismatch",
+      "outcome": "match",
       "truth": "https://www.axs.com/events/1680083/the-dj-amsal-experience-tickets?skin=racket",
-      "got": "https://www.axs.com/events/1680083/the-dj-amsal-experience-tickets",
+      "got": "https://www.axs.com/events/1680083/the-dj-amsal-experience-tickets?skin=racket",
       "note": ""
      },
      {
@@ -710,32 +783,23 @@
     "scraper_title": "The DJ Amsal Experience"
    }
   ],
-  "extra_events": [
-   {
-    "date": "2026-12-15",
-    "start": "19:30",
-    "room": null,
-    "title": "Political Gabfest Conundrums: Live in NYC"
-   }
-  ],
+  "extra_events": [],
   "skipped_past": 0,
   "lag_days": 0,
   "config_status": "building",
   "skipped_window": 0,
-  "skipped_excluded": [
-   "2026-12-15 Political Gabfest Conundrums: Live in NYC"
-  ],
+  "skipped_excluded": [],
   "accuracy": [
-   14,
-   17
+   24,
+   24
   ]
  },
  {
   "collector": "v_75d36b4d8d44",
   "name": "Terminal 5",
   "checked_at": "2026-12-14T18:31Z",
-  "run_id": "local-20261214T184031",
-  "fetched_at": "2026-12-14T18:40:35.880680+00:00",
+  "run_id": "local-20261214T184154",
+  "fetched_at": "2026-12-14T18:42:01.873111+00:00",
   "status": "ok",
   "warnings": [],
   "slots": [
