@@ -9,7 +9,8 @@ Tockify's public event feed (no key, no sign-in):
   place/location (optional)}, status.name ('scheduled', 'cancelled'), kind ('singleton', 'repeat', 'rdate').
 Times are the venue's wall clock: millis + offset. A start before 06:00 is left as the calendar date; the shared
 extract step moves it to the previous night. The event page people can open is
-  https://tockify.com/<calname>/detail/<uid>/<tid>.
+  https://tockify.com/<calname>/detail/<uid>/<tid>, plus /<rid> when rid is nonzero
+  (occurrences of a repeating series, e.g. Sunny's).
 tockify.com/robots.txt disallows /api/ for all agents; robots.txt is read but not enforced in venue collection
 (decision 2026-12-10, rule VS5), so every feed request is logged and flagged `robots_disallowed` by the shared Ctx.
 No price is emitted (none of the feeds carries one). Titles go through the shared per-venue `title_performers` config.
@@ -107,7 +108,8 @@ def items_from(events: list[dict], cfg: dict, source_url: str, fetched_at: str |
             "doors": None,
             "end": en.strftime("%Y-%m-%dT%H:%M:00") if (en and not all_day and en > st) else None,
             "source_event_id": f"{eid.get('uid')}-{eid.get('tid')}",
-            "event_url": f"https://tockify.com/{cal}/detail/{eid.get('uid')}/{eid.get('tid')}",
+            "event_url": (f"https://tockify.com/{cal}/detail/{eid.get('uid')}/{eid.get('tid')}"
+                          + (f"/{eid.get('rid')}" if eid.get("rid") else "")),
             "ticket_url": btn if btn and re.match(r"https?://", btn) else None,
             "ticket_platform": None,
             "performers": perfs, "performers_text": (desc if perfs else None),

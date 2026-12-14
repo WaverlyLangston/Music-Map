@@ -52,3 +52,8 @@ def test_lineup_name_dash_instrument():
 def test_lineup_all_or_nothing():
     assert tockify.lineup("Back on Saturday nights! 8pm until 1am.") == []
     assert tockify.lineup("Charlotte Greve - Alto Sax and friends") == []
+
+
+def test_repeat_occurrence_url_keeps_rid():
+    i = items()["7031-1797314400000"]
+    assert i["event_url"] == "https://tockify.com/cal/detail/7031/1797314400000/32"

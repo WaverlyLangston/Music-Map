@@ -1,0 +1,85 @@
+collector: v_9108599545d3
+name: Seeds
+checked_at: 2026-12-14T20:50Z
+checked_by: claude-hand-check
+pages:
+- https://tockify.com/seeds.calendar/agenda
+notes: Tockify agenda embedded on seedsbrooklyn.org/calendar, read in a browser (New York times). After Dec 18 the agenda
+  says 'No More Events'. Each listing gives a 'Name - Instrument' lineup; no price or ticket link shown.
+nights:
+- '2026-12-15'
+- '2026-12-16'
+- '2026-12-17'
+- '2026-12-18'
+- '2026-12-19'
+- '2026-12-20'
+- '2026-12-21'
+- '2026-12-22'
+- '2026-12-23'
+- '2026-12-24'
+- '2026-12-25'
+- '2026-12-26'
+- '2026-12-27'
+- '2026-12-28'
+- '2026-12-29'
+- '2026-12-30'
+- '2026-12-31'
+events:
+- date: '2026-12-15'
+  starts:
+  - '20:00'
+  room: null
+  page: https://tockify.com/seeds.calendar/agenda
+  event_url: https://tockify.com/seeds.calendar/detail/213/1797382800000
+  title_raw: The Choir Invisible
+  event_name: The Choir Invisible
+  performers:
+  - Charlotte Greve
+  - Chris Tordini
+  - Vinny Sperrazza
+  performers_from: lineup
+  status: scheduled
+  unsure: []
+  note: 'Lineup: Charlotte Greve - Alto Sax, Chris Tordini - Bass, Vinny Sperrazza - Drums.'
+- date: '2026-12-16'
+  starts:
+  - '20:00'
+  room: null
+  page: https://tockify.com/seeds.calendar/agenda
+  event_url: https://tockify.com/seeds.calendar/detail/214/1797469200000
+  title_raw: Stephan Crump Otherlands Trio
+  event_name: Stephan Crump Otherlands Trio
+  performers: &id001
+  - Stephan Crump
+  - Darius Jones
+  - Eric McPherson
+  performers_from: lineup
+  status: scheduled
+  unsure: []
+  note: 'Lineup: Stephan Crump - Bass, Darius Jones - Alto Sax, Eric McPherson - Drums. No end time.'
+- date: '2026-12-17'
+  starts:
+  - '20:00'
+  room: null
+  page: https://tockify.com/seeds.calendar/agenda
+  event_url: https://tockify.com/seeds.calendar/detail/214/1797555600000
+  title_raw: Stephan Crump Otherlands Trio
+  event_name: Stephan Crump Otherlands Trio
+  performers: *id001
+  performers_from: lineup
+  status: scheduled
+  unsure: []
+  note: 'Lineup: Stephan Crump - Bass, Darius Jones - Alto Sax, Eric McPherson - Drums. No end time.'
+- date: '2026-12-18'
+  starts:
+  - '20:00'
+  room: null
+  page: https://tockify.com/seeds.calendar/agenda
+  event_url: https://tockify.com/seeds.calendar/detail/214/1797642000000
+  title_raw: Stephan Crump Otherlands Trio
+  event_name: Stephan Crump Otherlands Trio
+  performers: *id001
+  performers_from: lineup
+  status: scheduled
+  unsure: []
+  note: 'Lineup: Stephan Crump - Bass, Darius Jones - Alto Sax, Eric McPherson - Drums. No end time.'
