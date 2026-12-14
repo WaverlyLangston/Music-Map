@@ -1,0 +1,46 @@
+collector: v_2878a01838e8
+name: Brooklyn Steel
+checked_at: "2026-12-14T18:33Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.bowerypresents.com/events/detail/?event_id=1622811
+  - https://www.bowerypresents.com/events/detail/?event_id=1610753
+notes: "Event pages on bowerypresents.com, drawn by script; read in a browser. Each shows title, support line, venue, date, 'Doors', 'Show', age, Buy Tickets (AXS, skin=brooklynsteel) and an Artist Links block; no price. The venue's full December list was not opened, so no nights are claimed."
+nights: []
+events:
+  - date: "2026-12-18"
+    starts: ["22:00"]
+    room: null
+    page: https://www.bowerypresents.com/events/detail/?event_id=1622811
+    event_url: https://www.bowerypresents.com/events/detail?event_id=1622811
+    title_raw: "LYNY"
+    event_name: "LYNY"
+    performers: [LYNY, No Signal]
+    performers_from: lineup
+    price: null
+    ticket_url: https://www.axs.com/events/1622811/lyny-tickets?skin=brooklynsteel
+    doors: "21:00"
+    status: scheduled
+    age: "18+"
+    performer_links:
+      LYNY: {instagram: "https://www.instagram.com/lynyofficial/"}
+    unsure: []
+    note: "Support line 'No Signal (FROSTTOP x RemK)': the act is No Signal, its members in brackets. Doors 9:00 PM, Show 10:00 PM."
+  - date: "2026-12-31"
+    starts: ["22:00"]
+    room: null
+    page: https://www.bowerypresents.com/events/detail/?event_id=1610753
+    event_url: https://www.bowerypresents.com/events/detail?event_id=1610753
+    title_raw: "William Black New Year's Eve"
+    event_name: "William Black New Year's Eve"
+    performers: [William Black, SPORTMODE, echod]
+    performers_from: lineup
+    price: null
+    ticket_url: https://www.axs.com/events/1610753/william-black-new-years-eve-tickets?skin=brooklynsteel
+    doors: "22:00"
+    status: scheduled
+    age: "21+"
+    performer_links:
+      William Black: {website: "https://william.black/", instagram: "https://www.instagram.com/williamblack/"}
+    unsure: []
+    note: "Support line 'SPORTMODE, echod'. Doors 10:00 PM, Show 10:00 PM. Artist Links block is William Black's."

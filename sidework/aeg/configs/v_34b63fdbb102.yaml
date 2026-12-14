@@ -1,0 +1,15 @@
+# Webster Hall: side work (vet-venue-map-work), shared AEG Presents adapter. Kept out of config/venuesites until vetted.
+venue_id: v_34b63fdbb102
+name: Webster Hall
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: aeg
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://www.websterhall.com/shows/
+  data_url: https://aegwebprod.blob.core.windows.net/json/events/85/events.json
+  aeg_venue_ids: ['101385']
+  event_url: https://www.websterhall.com/events/detail?event_id={id}
+note: 'AEG widget on the venue shows page; the venue site own file (json/events/85). The /shows list prints the door time; the event page prints Doors and Show, and start is the Show time. No price on the site.'

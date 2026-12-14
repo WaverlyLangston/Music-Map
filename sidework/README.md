@@ -11,3 +11,10 @@ configs, data or workflows.
 - `claims.csv` lists the venues this side work has taken, so the Venue App project can skip them.
 - Bringing a vetted collector into the project (moving configs into `config/venuesites/`, samples into
   `scrapercheck/samples/`, accepting it) is left to Waverly and the Venue App project.
+
+## AEG Presents (`sidework/aeg/`)
+
+- Adapter: `musicmap/venuesite/plat/aeg.py` (shared by all four venues; per-venue settings in `sidework/aeg/configs/`).
+- `run.txt` first word: `probe` (find the data files), `schema` (read them in full), `collect` (tests, collect the four
+  configs in the runner, score against `sidework/aeg/samples/`).
+- Samples were read in a browser: the AEG pages are drawn by script, so a plain fetch shows no shows.

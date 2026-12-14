@@ -1,0 +1,15 @@
+# Brooklyn Steel: side work (vet-venue-map-work), shared AEG Presents adapter. Kept out of config/venuesites until vetted.
+venue_id: v_2878a01838e8
+name: Brooklyn Steel
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: aeg
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://www.bowerypresents.com/venues/Brooklyn-Steel
+  data_url: https://aegwebprod.blob.core.windows.net/json/resources/8/events/7301mbln09/events.json
+  aeg_venue_ids: ['126144']
+  event_url: https://www.bowerypresents.com/events/detail?event_id={id}
+note: 'The Bowery Presents all-regions file, filtered to AEG venue 126144. The file key (7301mbln09) is read from the page template script; if it changes the collector reports no JSON. Event pages on bowerypresents.com. No price on the site.'

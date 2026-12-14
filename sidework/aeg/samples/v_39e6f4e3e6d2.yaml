@@ -1,0 +1,74 @@
+collector: v_39e6f4e3e6d2
+name: Racket
+checked_at: "2026-12-14T18:30Z"
+checked_by: claude-hand-check
+pages:
+  - https://racketnyc.com/events/detail/?event_id=1644694
+  - https://www.bowerypresents.com/shows/terminal-5/calendar
+notes: "Pages are drawn by script (a plain fetch shows no shows); read in a browser. Holidelic's event page shows title, support line, 'Doors 7:00PM, Show 8:00PM', age and Buy Tickets (AXS with skin=racket); no price anywhere. Its 'more events' list shows the other December shows with the show time, and these are all of Racket's December shows from Dec 15 on. Gabfest doors read from the Bowery all-shows list ('Doors 7:00 PM')."
+nights:
+  - {date: "2026-12-15", room: null}
+  - {date: "2026-12-17", room: null}
+  - {date: "2026-12-18", room: null}
+  - {date: "2026-12-31", room: null}
+events:
+  - date: "2026-12-15"
+    starts: ["19:30"]
+    room: null
+    page: https://racketnyc.com/events/detail/?event_id=1644694
+    event_url: https://racketnyc.com/events/detail?event_id=1716947
+    title_raw: "Political Gabfest Conundrums: Live in NYC"
+    event_name: "Political Gabfest Conundrums: Live in NYC"
+    performers: []
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1716947/political-gabfest-conundrums-live-in-nyc-tickets?skin=racket
+    doors: "19:00"
+    status: scheduled
+    unsure: []
+    music: false
+    note: "Live podcast; no lineup line on the page."
+  - date: "2026-12-17"
+    starts: ["20:00"]
+    room: null
+    page: https://racketnyc.com/events/detail/?event_id=1644694
+    event_url: https://racketnyc.com/events/detail?event_id=1644694
+    title_raw: "Holidelic"
+    event_name: "Holidelic"
+    performers: [Holidelic, Vernon Reid]
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1644694/holidelic-tickets?skin=racket
+    doors: "19:00"
+    status: scheduled
+    age: "18+"
+    unsure: [performers]
+    note: "Support line reads 'With Very Special Guest - Vernon Reid from Living Colour'; headliner name is only the title, so performers left unscored."
+  - date: "2026-12-18"
+    starts: ["20:00"]
+    room: null
+    page: https://racketnyc.com/events/detail/?event_id=1644694
+    event_url: https://racketnyc.com/events/detail?event_id=1644704
+    title_raw: "The Cropsey Records Christmas Rumble"
+    event_name: "The Cropsey Records Christmas Rumble"
+    performers: [SBCW WRESTLING, Contract, SAMSARA, Uncle Skunk]
+    performers_from: lineup
+    price: null
+    ticket_url: https://www.axs.com/events/1644704/the-cropsey-records-christmas-rumble-tickets?skin=racket
+    status: scheduled
+    unsure: []
+    note: "Read from the list (title, support line 'SBCW WRESTLING, Contract, SAMSARA, Uncle Skunk', 'Fri, Dec 18, 2026 8:00 PM'); doors not seen."
+  - date: "2026-12-31"
+    starts: ["20:00"]
+    room: null
+    page: https://racketnyc.com/events/detail/?event_id=1644694
+    event_url: https://racketnyc.com/events/detail?event_id=1680083
+    title_raw: "The DJ Amsal Experience"
+    event_name: "The DJ Amsal Experience"
+    performers: [DJ Amsal, Dr. Srimix, DJ Anupya, Sidd Kel]
+    performers_from: lineup
+    price: null
+    ticket_url: https://www.axs.com/events/1680083/the-dj-amsal-experience-tickets?skin=racket
+    status: scheduled
+    unsure: [performers]
+    note: "Support line 'Dr. Srimix, DJ Anupya, and Sidd Kel'; the headliner is only in the title phrase 'The DJ Amsal Experience', so performers left unscored. Doors not seen."
