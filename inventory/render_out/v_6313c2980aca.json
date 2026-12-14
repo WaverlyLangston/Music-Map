@@ -1,0 +1,100 @@
+{
+ "venue_id": "v_6313c2980aca",
+ "probed_at": "2026-12-14T16:39:07+00:00",
+ "pages": [
+  {
+   "url": "https://retroclubnyc.com/events/?ical=1",
+   "error": "Error: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://retroclubnyc.com/events/?ical=1\", waiting until \"domcontentloaded\"\n",
+   "seconds": 0.1
+  },
+  {
+   "url": "https://retroclubnyc.com/events/",
+   "status": 200,
+   "final_url": "https://retroclubnyc.com/events/",
+   "title": "Events from December 19 \u2013 February 6, 2027 \u2013 RetroClubNYC",
+   "generator": "Elementor 4.4.3; features: additional_custom_breakpoints; settings: css_print_me",
+   "bot_wall": false,
+   "fp": [
+    "jsonld_event",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+   ],
+   "request_hints": [],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 14,
+   "eventish_sample": [
+    "https://retroclubnyc.com/event/retroclubnyc-2027-new-years-eve-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested/",
+    "https://retroclubnyc.com/event/retroclubnyc-saturday-night-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested-10/",
+    "https://retroclubnyc.com/event/retroclubnyc-saturday-night-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested-11/",
+    "https://retroclubnyc.com/event/retroclubnyc-saturday-night-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested-12/",
+    "https://retroclubnyc.com/event/retroclubnyc-saturday-night-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested-13/",
+    "https://retroclubnyc.com/event/retroclubnyc-saturday-night-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested-6/"
+   ],
+   "jsonld_events": 9,
+   "dec_dates_in_text": 3,
+   "calendar_candidates": [
+    "https://retroclubnyc.com/",
+    "https://retroclubnyc.com/events/list/",
+    "https://retroclubnyc.com/events/month/",
+    "https://retroclubnyc.com/events/list/?eventDisplay=past",
+    "https://retroclubnyc.com/event/retroclubnyc-saturday-night-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested-6/",
+    "https://retroclubnyc.com/event/retroclubnyc-saturday-night-70s-80s-90s-dance-party-doors-open-1000pm-reservations-suggested-7/"
+   ],
+   "seconds": 4.1
+  },
+  {
+   "url": "https://retroclubnyc.com/",
+   "status": 200,
+   "final_url": "https://retroclubnyc.com/",
+   "title": "Retroclubnyc \u2013 70s, 80s and 90s Dance Club and Nightclub, Times Square, NYC",
+   "generator": "Elementor 4.4.3; features: additional_custom_breakpoints; settings: css_print_me",
+   "bot_wall": false,
+   "fp": [
+    "timely",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "lx93e3wpyx.onrocket.site",
+    "maps.google.com",
+    "maps.googleapis.com",
+    "maps.gstatic.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube.com",
+    "yt3.ggpht.com"
+   ],
+   "request_hints": [],
+   "frames": [
+    "https://www.google.com/maps/embed?origin=mfe&pb=!1m4!2m1!1s9+E+45th+St,+New+York,+NY+10017!5e0!6i17",
+    "https://www.youtube.com/embed/lWprBAYv0OQ?controls=1&rel=0&playsinline=0&cc_load_policy=0&autoplay=0&enablejsapi=1&origin=https%3A%2F%2Fretroclubnyc.com&widgetid=1&forigin=https%3A%2F%2Fretroclubnyc.c"
+   ],
+   "seller_links": {},
+   "eventish_links": 0,
+   "eventish_sample": [],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://retroclubnyc.com/",
+    "https://retroclubnyc.com/events/"
+   ],
+   "seconds": 6.1
+  },
+  {
+   "url": "webcal://retroclubnyc.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "error": "Error: Page.goto: net::ERR_ABORTED at webcal://retroclubnyc.com/?post_type=tribe_events&ical=1&eventDisplay=list\nCall log:\n  - navigating to \"webcal://retroclubnyc.com/?post_type=tribe_events&ical=1&e",
+   "seconds": 0.0
+  }
+ ]
+}

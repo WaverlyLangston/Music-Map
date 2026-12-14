@@ -1,0 +1,35 @@
+{
+ "venue_id": "v_b2916a9b66bd",
+ "probed_at": "2026-12-14T16:38:35+00:00",
+ "pages": [
+  {
+   "url": "http://www.gershwin-theater.com/",
+   "status": 200,
+   "final_url": "https://www.gershwin-theater.com/",
+   "title": "Gershwin Theaters",
+   "generator": null,
+   "bot_wall": false,
+   "fp": [],
+   "request_hosts": [
+    "images.prismic.io",
+    "static.cdn.prismic.io",
+    "stats.g.doubleclick.net",
+    "venue-portals.cdn.prismic.io",
+    "www.google-analytics.com",
+    "www.googletagmanager.com"
+   ],
+   "request_hints": [
+    "https://venue-portals.cdn.prismic.io/graphql?query=%7B%0A%20%20%20%20allTheaters%20%7B%0A%20%20%20%20%20%20edges%20%7B%0A%20%20%20%20%20%20%20%20node%20%7B%0A%2",
+    "https://venue-portals.cdn.prismic.io/graphql?query=%7B%0A%20%20%20%20theater(uid%3A%20%22gershwin-theaters%22%2C%20lang%3A%20%22en-gb%22)%20%7B%0A%20%20%20%20%2"
+   ],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 0,
+   "eventish_sample": [],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [],
+   "seconds": 4.7
+  }
+ ]
+}
