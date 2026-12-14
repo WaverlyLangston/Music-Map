@@ -1,0 +1,200 @@
+{
+ "venue_id": "v_2fee4debbdd5",
+ "venue_name": "Playwright Irish Pub",
+ "probed_at": "2026-12-14T15:17:57+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://www.playwrightirishpubnyc.com/",
+   "final_url": "https://www.playwrightirishpubnyc.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 35643,
+   "blocked": null,
+   "title": "Playwright Irish Pub - Irish Sports Bar and Eatery - New York City, New York",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 1,
+    "WebPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 41,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2243,
+   "dec_dates_in_text": 0,
+   "seconds": 0.11,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.playwrightirishpubnyc.com/events",
+   "final_url": "https://www.playwrightirishpubnyc.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 31881,
+   "blocked": null,
+   "title": "Events | Playwright Irish Pub in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 1,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.playwrightirishpubnyc.com/event/happy-hour/#even",
+    "url": "https://www.playwrightirishpubnyc.com/event/happy-hour/"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.playwrightirishpubnyc.com/event/happy-hour/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1103,
+   "dec_dates_in_text": 0,
+   "seconds": 2.17,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "main[class=site-content__main page-id--603894]": [
+      {
+       "span[class=sr-only id=main-content]": [
+        "'Main content starts here, tab to start n'"
+       ]
+      },
+      {
+       "section[class=hero hero--no-media revealable id=hero]": [
+        {
+         "div[class=hero__content container]": [
+          {
+           "h1": [
+            "'Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=content container]": [
+        {
+         "ul[class=card-listing row]": [
+          {
+           "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+            {
+             "a[class=card__btn href=/event/happy-hour/]": [
+              {
+               "div[class=card__media]": [
+                {
+                 "div[class=card__image image-thumbnail]": [
+                  "img[class=sr-only]"
+                 ]
+                }
+               ]
+              },
+              {
+               "h2[class=card__heading]": [
+                "'Happy Hour'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=paginator]": [
+          {
+           "button[class=paginator__ajax btn btn-brand]": [
+            "'Load More'",
+            {
+             "span[class=sr-only]": [
+              "'Events'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Events')"
+  }
+ ]
+}

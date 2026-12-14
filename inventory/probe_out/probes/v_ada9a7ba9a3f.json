@@ -1,0 +1,71 @@
+{
+ "venue_id": "v_ada9a7ba9a3f",
+ "venue_name": "M225 Ella Baker School",
+ "probed_at": "2026-12-14T15:17:57+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [
+  "wordpress"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "http://ellabakerschool.net/",
+   "final_url": "http://ellabakerschool.net/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 61307,
+   "blocked": null,
+   "title": "Home \u2022 ellabakerschool.net",
+   "jsonld_types": {
+    "Person": 1,
+    "WebSite": 1,
+    "CollectionPage": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ellabakerschool.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 72,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": [
+     "https://ellabakerschool.net/page/2/",
+     "https://ellabakerschool.net/page/3/",
+     "https://ellabakerschool.net/page/4/",
+     "https://ellabakerschool.net/page/6/",
+     "https://ellabakerschool.net/page/2/"
+    ]
+   },
+   "text_len": 6123,
+   "dec_dates_in_text": 0,
+   "seconds": 0.8,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://ellabakerschool.net/comments/feed/",
+    "https://ellabakerschool.net/feed/",
+    "https://ellabakerschool.net/wp-json/"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ]
+}

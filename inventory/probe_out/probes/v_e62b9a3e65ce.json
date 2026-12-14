@@ -1,0 +1,125 @@
+{
+ "venue_id": "v_e62b9a3e65ce",
+ "venue_name": "Connect Astoria",
+ "probed_at": "2026-12-14T15:17:57+00:00",
+ "group": "A",
+ "collector": "turntable",
+ "platforms": [
+  "wordpress",
+  "turntable"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://connectastoriany.com/events/",
+   "final_url": "https://connectastoriany.com/events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 107844,
+   "blocked": null,
+   "title": "Events at Connect Astoria | Live Sports & DJ Nights, Astoria NY",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "connectastoriany.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 21,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3905,
+   "dec_dates_in_text": 5,
+   "seconds": 0.31,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://connectastoriany.com/comments/feed/",
+    "https://connectastoriany.com/feed/",
+    "https://connectastoriany.com/wp-json/",
+    "https://connectastoriany.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fconnectastoriany.com%2Fevents%2F",
+    "https://connectastoriany.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fconnectastoriany.com%2Fevents%2F&#038;format=xml",
+    "https://connectastoriany.com/wp-json/wp/v2/pages/508"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://connectastoriany.com",
+   "final_url": "https://connectastoriany.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 127438,
+   "blocked": null,
+   "title": "Connect Astoria | Sports Bar & Lounge on Steinway St, Queens",
+   "jsonld_types": {
+    "Place": 1,
+    "Restaurant": 2,
+    "Organization": 1,
+    "WebSite": 2,
+    "ImageObject": 1,
+    "WebPage": 2,
+    "None": 2,
+    "BarOrPub": 1,
+    "FAQPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "connectastoriany.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4827,
+   "dec_dates_in_text": 0,
+   "seconds": 1.94,
+   "robots_blocked": false,
+   "platforms": [
+    "turntable",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://connectastoriany.com/comments/feed/",
+    "https://connectastoriany.com/feed/",
+    "https://connectastoriany.com/wp-json/",
+    "https://connectastoriany.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fconnectastoriany.com%2F",
+    "https://connectastoriany.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fconnectastoriany.com%2F&#038;format=xml",
+    "https://connectastoriany.com/wp-json/wp/v2/pages/8"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ]
+}

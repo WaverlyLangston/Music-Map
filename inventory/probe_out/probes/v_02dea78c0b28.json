@@ -1,0 +1,1085 @@
+{
+ "venue_id": "v_02dea78c0b28",
+ "venue_name": "Brunch Popular",
+ "probed_at": "2026-12-14T15:17:57+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "wix_events",
+  "wix",
+  "nextjs",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "http://www.sketchieentgroup.com/",
+   "final_url": "http://www.sketchieentgroup.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1091437,
+   "blocked": null,
+   "title": "Sketchie Ent Group",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "eventbrite",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 11,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1508,
+   "dec_dates_in_text": 0,
+   "seconds": 0.31,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/o/sketchie-entertainment-group-50017809833"
+   ],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/o/sketchie-entertainment-group-50017809833",
+   "final_url": "https://www.eventbrite.com/o/sketchie-entertainment-group-50017809833",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 174374,
+   "blocked": null,
+   "title": "Sketchie Entertainment Group",
+   "jsonld_types": {
+    "ProfilePage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/organizer-profile/[organizerId]",
+    "pageProps_keys": [
+     "globalHeaderProps",
+     "footerProps",
+     "serverUrl",
+     "featureFlags",
+     "locale",
+     "messages",
+     "stage",
+     "organizer",
+     "upcomingEvents",
+     "featuredEvent",
+     "hasMoreUpcoming",
+     "upcomingEventsTotal",
+     "upcomingEventsFailed",
+     "collections",
+     "collectionsHasMore",
+     "collectionsTotal",
+     "qualitySignalsFailed"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 0,
+    "shape": {
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/organizer-profile/sketchie-entertainment-group-50017809833/"
+      },
+      "isHomePage": false
+     },
+     "footerProps": {
+      "serverUrl": "https://www.eventbrite.com",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      },
+      "isUserAuthenticated": false,
+      "globalFooterProps": {
+       "thirdFooterColumnName": "Find Events",
+       "thirdFooterColumn": [
+        10,
+        {
+         "pk": 642,
+         "link": "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+         "title": "New Orleans Food & Drink Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "popularSearches": [
+        10,
+        {
+         "pk": 564,
+         "link": "https://www.eventbrite.com/organizer/overview/",
+         "title": "Create Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "eventsToPlan": [
+        10,
+        {
+         "pk": 575,
+         "link": "https://www.eventbrite.com/organizer/features/sell-tickets/",
+         "title": "Sell Tickets Online",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "showMinimalLinks": false,
+       "impressumHelpLink": "https://www.eventbrite.com/support/articleredirect?anum=1098"
+      }
+     },
+     "serverUrl": "https://www.eventbrite.com",
+     "featureFlags": {
+      "featuredEvent": true
+     },
+     "locale": "en-US",
+     "messages": {
+      "About": "About",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Agnosticism": "Agnosticism",
+      "Air": "Air",
+      "Almost full": "Almost full",
+      "Alternative": "Alternative",
+      "Alumni": "Alumni",
+      "Americana": "Americana",
+      "Animal Welfare": "Animal Welfare",
+      "Anime": "Anime",
+      "Anime/Comics": "Anime/Comics",
+      "Answer a few quick questions to generate an event that's ready to publish almost instantly": "Answer a few quick questions to generate an event that's rea",
+      "Any category": "Any category",
+      "Any currency": "Any currency",
+      "Any date": "Any date",
+      "Any event type": "Any event type",
+      "Any experience": "Any experience",
+      "Any language": "Any language"
+     },
+     "stage": "Prod",
+     "organizer": {
+      "id": "50017809833",
+      "name": "Sketchie Entertainment Group",
+      "locations": [
+       0
+      ],
+      "verified": false,
+      "avatarUrl": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+      "bio": "<p>Joel \"Nae Sketchie\" Molina Founder of Sketchie Entertainm",
+      "metrics": {
+       "followers": "40",
+       "hostingYears": "4 years",
+       "totalEvents": 6,
+       "attendeesHosted": "546"
+      },
+      "hasQualitySignalsRecord": true,
+      "socials": {
+       "website": "https://www.SketchieEntGroup.Com",
+       "x": "https://x.com/naesketchie",
+       "facebook": "https://www.facebook.com/SketchieEntGroup"
+      },
+      "profilePageUrl": "https://www.eventbrite.com/o/sketchie-entertainment-group-50",
+      "medias": [
+       0
+      ],
+      "hideAttendeeCount": false,
+      "hideTotalEvents": false
+     },
+     "upcomingEvents": [
+      0
+     ],
+     "featuredEvent": null,
+     "hasMoreUpcoming": false,
+     "upcomingEventsTotal": 0,
+     "upcomingEventsFailed": false,
+     "collections": [
+      0
+     ],
+     "collectionsHasMore": false,
+     "collectionsTotal": 0,
+     "qualitySignalsFailed": false
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 127,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3645,
+   "dec_dates_in_text": 0,
+   "seconds": 2.51,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/about/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/b/ca--san-francisco/holiday/",
+    "https://www.eventbrite.com/b/co--denver/hobbies/",
+    "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
+    "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+    "https://www.eventbrite.com/b/mexico--tulum/music/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/blog/press/",
+    "https://www.eventbrite.com/corporate/accessibility/"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.sketchieentgroup.com",
+   "final_url": "https://www.sketchieentgroup.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 1091437,
+   "blocked": null,
+   "title": "Sketchie Ent Group",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "eventbrite",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 11,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1508,
+   "dec_dates_in_text": 0,
+   "seconds": 0.11,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/o/sketchie-entertainment-group-50017809833"
+   ],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('EVENTS')"
+  },
+  {
+   "url": "https://www.eventbrite.com/",
+   "final_url": "https://www.eventbrite.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 238917,
+   "blocked": null,
+   "title": "Eventbrite - Discover the Best Local Events & Things to Do",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/home",
+    "pageProps_keys": [
+     "stage",
+     "env",
+     "globalHeaderProps",
+     "footerProps",
+     "i18nProps",
+     "isHomepageRoute",
+     "splitValues",
+     "initialState",
+     "homepageArm",
+     "homepageArmSource",
+     "homepageLoggedInVariant",
+     "homepageIsLoggedIn",
+     "location"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 0,
+    "shape": {
+     "stage": "Prod",
+     "env": {
+      "serverUrl": "https://www.eventbrite.com/",
+      "tld": ".com",
+      "ebDomain": "eventbrite.com",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      }
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/"
+      },
+      "isHomePage": true
+     },
+     "footerProps": {
+      "serverUrl": "https://www.eventbrite.com/",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true,
+       "contact_us_path": "",
+       "contact_us_url": "",
+       "sales_contact_landing_page": "",
+       "sales_contact_link_text": "",
+       "twitter_page": "",
+       "facebook_page": "",
+       "linked_in_page": "",
+       "instagram_page": "",
+       "blog_url": ""
+      },
+      "isUserAuthenticated": false,
+      "globalFooterProps": {
+       "thirdFooterColumnName": "Find Events",
+       "thirdFooterColumn": [
+        10,
+        {
+         "pk": 642,
+         "link": "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+         "title": "New Orleans Food & Drink Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "popularSearches": [
+        10,
+        {
+         "pk": 564,
+         "link": "https://www.eventbrite.com/organizer/overview/",
+         "title": "Create Events",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "eventsToPlan": [
+        10,
+        {
+         "pk": 575,
+         "link": "https://www.eventbrite.com/organizer/features/sell-tickets/",
+         "title": "Sell Tickets Online",
+         "locale": "en_US",
+         "position": 1
+        }
+       ],
+       "showMinimalLinks": false,
+       "impressumHelpLink": "https://www.eventbrite.com/support/articleredirect?anum=1098"
+      }
+     },
+     "i18nProps": {
+      "locale": "en-US",
+      "messages": {
+       "About": "About",
+       "Accessibility": "Accessibility",
+       "Accessories": "Accessories",
+       "Account settings": "Account settings",
+       "Acoustic": "Acoustic",
+       "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+       "Admin": "Admin",
+       "Adult": "Adult",
+       "After School Care": "After School Care",
+       "Agnosticism": "Agnosticism",
+       "Air": "Air",
+       "All": "All",
+       "Almost full": "Almost full",
+       "Alternative": "Alternative",
+       "Alumni": "Alumni",
+       "Americana": "Americana",
+       "An image of {displayName} super imposed with the text \"{displayName}\"": "An image of {displayName} super imposed with the text \"{disp",
+       "Animal Welfare": "Animal Welfare",
+       "Anime": "Anime",
+       "Anime/Comics": "Anime/Comics",
+       "Answer a few quick questions to generate an event that's ready to publish almost instantly": "Answer a few quick questions to generate an event that's rea",
+       "Any category": "Any category",
+       "Any currency": "Any currency",
+       "Any date": "Any date",
+       "Any event type": "Any event type"
+      }
+     },
+     "isHomepageRoute": true,
+     "splitValues": {
+      "showGuides": false,
+      "showHelpCenterMenu": true,
+      "showZendeskMenu": false,
+      "littleVeniceSpotlightEnabled": false,
+      "geoSeoLinksEnabled": true,
+      "homepageCreatorExperimentEnabled": false
+     },
+     "initialState": {
+      "app": {
+       "domain": "eventbrite.com",
+       "tld": ".com",
+       "locale": "en_US",
+       "experiments": {},
+       "featureFlags": {},
+       "isMobile": false,
+       "loadingState": {
+        "isFeLoading": true,
+        "isSearchLoading": false,
+        "isCityBrowseLoading": false,
+        "isProfilesLoading": false,
+        "isOrganizerArticlesLoading": false
+       },
+       "isBotRequest": false,
+       "uses_language_subdirectory": false,
+       "country_popular_cities": {},
+       "top_destinations_for_tld": {}
+      },
+      "env": {
+       "serverUrl": "https://www.eventbrite.com/",
+       "tld": ".com",
+       "ebDomain": "eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true,
+        "contact_us_path": "",
+        "contact_us_url": "",
+        "sales_contact_landing_page": "",
+        "sales_contact_link_text": "",
+        "twitter_page": "",
+        "facebook_page": "",
+        "linked_in_page": "",
+        "instagram_page": "",
+        "blog_url": ""
+       }
+      },
+      "location": {
+       "slug": null,
+       "placeId": null,
+       "latitude": null,
+       "longitude": null,
+       "currentPlace": null,
+       "currentPlaceParent": null,
+       "placeType": null,
+       "topSuggestions": [
+        0
+       ],
+       "isOnline": null
+      }
+     },
+     "homepageArm": "control",
+     "homepageArmSource": "disabled",
+     "homepageLoggedInVariant": false,
+     "homepageIsLoggedIn": false,
+     "location": {
+      "slug": null,
+      "placeId": null,
+      "latitude": null,
+      "longitude": null,
+      "currentPlace": null,
+      "currentPlaceParent": null,
+      "placeType": null,
+      "isOnline": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 226,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3775,
+   "dec_dates_in_text": 0,
+   "seconds": 0.17,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/about/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/b/ca--san-francisco/holiday/",
+    "https://www.eventbrite.com/b/co--denver/hobbies/",
+    "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
+    "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+    "https://www.eventbrite.com/b/local/arts",
+    "https://www.eventbrite.com/b/local/business",
+    "https://www.eventbrite.com/b/local/food-and-drink",
+    "https://www.eventbrite.com/b/local/hobbies",
+    "https://www.eventbrite.com/b/local/holiday",
+    "https://www.eventbrite.com/b/local/home-and-lifestyle/dating",
+    "https://www.eventbrite.com/b/local/music",
+    "https://www.eventbrite.com/b/local/nightlife"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Eventbrite')"
+  },
+  {
+   "url": "https://www.eventbrite.com/apps/",
+   "final_url": "https://www.eventbrite.com/apps/",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 96541,
+   "blocked": null,
+   "title": "Eventbrite App Marketplace",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "eventbrite"
+   ],
+   "script_hosts": [
+    "cdn.evbstatic.com",
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 61,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1526,
+   "dec_dates_in_text": 0,
+   "seconds": 2.29,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-5P8FXJ"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/about/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/apps/#skip-heading",
+    "https://www.eventbrite.com/b/ca--san-francisco/holiday/",
+    "https://www.eventbrite.com/b/co--denver/hobbies/",
+    "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
+    "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
+    "https://www.eventbrite.com/b/mexico--tulum/music/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/press/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/corporate/legal/legalterms/",
+    "https://www.eventbrite.com/d/ca--los-angeles/events/",
+    "https://www.eventbrite.com/d/dc--washington/events/",
+    "https://www.eventbrite.com/d/il--chicago/events/"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Eventbrite App Marketplace')"
+  },
+  {
+   "url": "https://www.eventbrite.com/l/music/",
+   "final_url": "https://www.eventbrite.com/l/music/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 162082,
+   "blocked": null,
+   "title": "Sell Music Tickets Online & Reach More Fans | Eventbrite",
+   "jsonld_types": {
+    "Article": 1,
+    "BreadcrumbList": 1,
+    "FAQPage": 1,
+    "Product": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/creator-mlps/organizer/[...slug]",
+    "pageProps_keys": [
+     "env",
+     "user",
+     "isUserAuthenticated",
+     "cmsResponse",
+     "locale",
+     "messages"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 0,
+    "shape": {
+     "env": {
+      "ebHost": "www.eventbrite.com",
+      "stage": "Prod",
+      "pagePath": "/organizer/event-industry/music",
+      "tld": ".com",
+      "locale": "en_US",
+      "ebLocale": "en_US",
+      "localeInfo": {
+       "locale": "en_US",
+       "tld": ".com",
+       "country_code": "US",
+       "default_timezone": "America/Los_Angeles",
+       "locale_name": "United States",
+       "uses_language_subdirectory": false,
+       "localized_language_name": "English (US)",
+       "default_language": "en-us",
+       "help_center_language": "en-us",
+       "press_blog_url": "/blog/press/",
+       "country_place_id": "85633793",
+       "is_default_for_tld": true
+      },
+      "serverUrl": "https://www.eventbrite.com/organizer/event-industry/music",
+      "slug": "event-industry/music"
+     },
+     "user": {
+      "userId": ""
+     },
+     "isUserAuthenticated": false,
+     "cmsResponse": {
+      "data": {
+       "pageType": "organizer",
+       "requestedPage": "https://www.eventbrite.com/organizer/event-industry/music",
+       "theme": "Core",
+       "locale": "en-US",
+       "url_slug": "event-industry/music",
+       "include_navbar": true,
+       "include_footer": true,
+       "seo": {
+        "title": "Sell Music Tickets Online & Reach More Fans",
+        "description": "Looking for the best way to sell music tickets online? Event",
+        "shouldIndex": true,
+        "shouldFollow": true,
+        "canonicalUrl": "https://www.eventbrite.com/organizer/event-industry/music/",
+        "hrefLangAlternates": [
+         15,
+         {
+          "hrefLang": "str",
+          "href": "str"
+         }
+        ],
+        "imageUrl": "https://images.ctfassets.net/cocwkk0wzcrd/HjCshTjn6sNRvgwZJf",
+        "metaTags": [
+         7,
+         {
+          "key": "str",
+          "value": "str"
+         }
+        ],
+        "schemas": [
+         4,
+         {
+          "@context": "str",
+          "@type": "str",
+          "headline": "str",
+          "author": "dict",
+          "dateModified": "str",
+          "image": "list"
+         }
+        ]
+       },
+       "breadcrumbs": {
+        "items": [
+         3,
+         {
+          "label": "str",
+          "link": "str",
+          "dataHeapId": "str"
+         }
+        ],
+        "density": "default",
+        "alignment": "left",
+        "position": "page-top"
+       },
+       "navigation": {
+        "title": "https://images.ctfassets.net/cocwkk0wzcrd/4WEjQC1LFgmryo6Esw",
+        "titleLink": "https://www.eventbrite.com/organizer/overview/",
+        "navItems": [
+         4,
+         {
+          "title": "str",
+          "type": "str",
+          "expansionItems": "list"
+         }
+        ],
+        "ctas": [
+         2,
+         {
+          "label": "str",
+          "link": "str",
+          "type": "str",
+          "dataHeapId": "str"
+         }
+        ]
+       },
+       "modules": [
+        11,
+        {
+         "type": "HeroCtaModuleV2",
+         "value": {
+          "container": "str",
+          "fillType": "str",
+          "gradientFillToken": "str",
+          "layout": "str",
+          "title": "str",
+          "titleType": "str",
+          "titleSize": "str",
+          "alignment": "str",
+          "bodyRichTextAsHTML": "str",
+          "ctas": "list",
+          "publishedAt": "str",
+          "image": "dict",
+          "breadcrumbs": "dict"
+         }
+        }
+       ],
+       "marketingFooter": {
+        "sections": [
+         10,
+         {
+          "sectionName": "str",
+          "marketingLinks": "list"
+         }
+        ],
+        "socialMediaIconLinks": [
+         5,
+         {
+          "icon": "str",
+          "link": "str"
+         }
+        ],
+        "ctas": [
+         2,
+         {
+          "label": "str",
+          "link": "str",
+          "type": "str"
+         }
+        ]
+       }
+      },
+      "isError": false
+     },
+     "locale": "en-US",
+     "messages": {
+      "Accessibility": "Accessibility",
+      "Back": "Back",
+      "Cookies": "Cookies",
+      "Create An Event": "Create An Event",
+      "DON'T MISS A THING": "DON'T MISS A THING",
+      "Do Not Sell or Share My Personal Information": "Do Not Sell or Share My Personal Information",
+      "Find An Event": "Find An Event",
+      "Find Events": "Find Events",
+      "Find my tickets": "Find my tickets",
+      "Follow us": "Follow us",
+      "From feature drops to product updates\u2014catch it first on our Instagram.": "From feature drops to product updates\u2014catch it first on our ",
+      "Help Center": "Help Center",
+      "Load more": "Load more",
+      "Loading...": "Loading...",
+      "Log In": "Log In",
+      "Menu": "Menu",
+      "Oops! Something went wrong, please try again later": "Oops! Something went wrong, please try again later",
+      "Privacy": "Privacy",
+      "Privacy Preferences": "Privacy Preferences",
+      "Product updates": "Product updates",
+      "Sign Up": "Sign Up",
+      "Status": "Status",
+      "Terms": "Terms",
+      "Whoops, the page you are looking for was not found.": "Whoops, the page you are looking for was not found.",
+      "productRoadmap.biggerChanges.para1": "Eventbrite supports more than 4 million events every year. I"
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 103,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 8105,
+   "dec_dates_in_text": 0,
+   "seconds": 1.44,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/apps/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/blog/press/newsroom/eventbrite-named-to-steering-committee-of-the-fix-the-tix-coalition-founded-by-niva/",
+    "https://www.eventbrite.com/blog/press/press-releases/eventbrite-and-bandsintown-partner-to-connect-concert-creators-to-music-fans/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/corporate/legal/legalterms/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/help/en-us/",
+    "https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tickets/",
+    "https://www.eventbrite.com/help/en-us/articles/460838/eventbrite-privacy-policy/"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Music')"
+  },
+  {
+   "url": "https://www.eventbrite.com/signin/signup?referrer=%2Fmytickets",
+   "final_url": "https://www.eventbrite.com/signin/signup?referrer=%2Fmytickets",
+   "status": 405,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 2543,
+   "blocked": "http_405",
+   "title": "Human Verification",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "0af0bdf40465.bdeb2789.us-west-2.captcha.awswaf.com",
+    "0af0bdf40465.bdeb2789.us-west-2.token.awswaf.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 228,
+   "dec_dates_in_text": 0,
+   "seconds": 1.84,
+   "robots_blocked": false,
+   "why": "linked from venue site ('Find my tickets')"
+  }
+ ]
+}
