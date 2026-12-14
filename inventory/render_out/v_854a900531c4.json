@@ -1,0 +1,114 @@
+{
+ "venue_id": "v_854a900531c4",
+ "probed_at": "2026-12-14T16:43:59+00:00",
+ "pages": [
+  {
+   "url": "http://mvhm.org/events/",
+   "status": 200,
+   "final_url": "https://mvhm.org/events/",
+   "title": "Events from January 20, 2027 \u2013 February 17, 2027 \u2013 Mount  Vernon Hotel Museum &amp; Garden",
+   "generator": "WordPress 7.1.5",
+   "bot_wall": false,
+   "fp": [
+    "jsonld_event",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "c.statcounter.com",
+    "cdn.ywxi.net",
+    "csp.secureserver.net",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "img1.wsimg.com",
+    "s3-us-west-2.amazonaws.com",
+    "www.google-analytics.com",
+    "www.googletagmanager.com",
+    "www.statcounter.com"
+   ],
+   "request_hints": [],
+   "frames": [],
+   "seller_links": {},
+   "eventish_links": 8,
+   "eventish_sample": [
+    "https://mvhm.org/event/getting-to-the-mount-vernon-hotel-leisure-travel-in-19th-century-nyc/",
+    "https://mvhm.org/event/the-written-word-reading-and-writing-at-the-mount-vernon-hotel/",
+    "https://mvhm.org/event/winter-drawing-workshop-at-the-mount-vernon-hotel-museum/",
+    "https://mvhm.org/events/list/",
+    "https://mvhm.org/events/list/?eventDisplay=past",
+    "https://mvhm.org/events/list/?ical=1"
+   ],
+   "jsonld_events": 3,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://mvhm.org/events/",
+    "https://mvhm.org/get-tickets/",
+    "https://mvhm.org/step-back-in-time/",
+    "https://mvhm.org/events/list/",
+    "https://mvhm.org/events/month/",
+    "https://mvhm.org/events/list/?eventDisplay=past"
+   ],
+   "seconds": 16.2
+  },
+  {
+   "url": "https://mvhm.org/events/?ical=1",
+   "error": "Error: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://mvhm.org/events/?ical=1\", waiting until \"domcontentloaded\"\n",
+   "seconds": 0.6
+  },
+  {
+   "url": "https://mvhm.org",
+   "status": 200,
+   "final_url": "https://mvhm.org/",
+   "title": "Mount  Vernon Hotel Museum &amp; Garden",
+   "generator": "WordPress 7.1.5",
+   "bot_wall": false,
+   "fp": [
+    "eventbrite_widget",
+    "tribe_events",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "app.glueup.com",
+    "c.statcounter.com",
+    "cdn.ywxi.net",
+    "csp.secureserver.net",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "img1.wsimg.com",
+    "s3-us-west-2.amazonaws.com",
+    "www.google-analytics.com",
+    "www.googletagmanager.com",
+    "www.statcounter.com"
+   ],
+   "request_hints": [
+    "https://mvhm.org/wp-json/tribe/events/v1/events?per_page=10&start_date=now"
+   ],
+   "frames": [
+    "chrome-error://chromewebdata/"
+   ],
+   "seller_links": {
+    "eventbrite": [
+     "https://www.eventbrite.com/e/getting-to-the-mount-vernon-hotel-leisure-travel-in-19th-century-nyc-tickets-2002459859344",
+     "https://www.eventbrite.com/e/open-house-at-the-mount-vernon-hotel-museum-garden-tues-nov-3rd-tickets-2003830449817",
+     "https://www.eventbrite.com/e/the-written-word-reading-and-writing-at-the-mount-vernon-hotel-tickets-2005477035800",
+     "https://www.eventbrite.com/e/winter-drawing-workshop-at-the-mount-vernon-hotel-museum-tickets-2003930553229",
+     "n=4"
+    ]
+   },
+   "eventish_links": 0,
+   "eventish_sample": [],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://mvhm.org/get-tickets/",
+    "https://mvhm.org/events/"
+   ],
+   "seconds": 14.9
+  },
+  {
+   "url": "webcal://mvhm.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "error": "Error: Page.goto: net::ERR_ABORTED at webcal://mvhm.org/?post_type=tribe_events&ical=1&eventDisplay=list\nCall log:\n  - navigating to \"webcal://mvhm.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "seconds": 0.0
+  }
+ ]
+}
