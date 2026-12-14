@@ -1,0 +1,58 @@
+{
+ "run_id": "48807374284",
+ "venue_id": "v_e4dbe1c630bb",
+ "offline": false,
+ "finished_at": "2026-12-11T14:55:45.084488+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 25,
+  "pages_with_act_links": 9,
+  "act_link_kinds": {
+   "spotify.com": 12,
+   "instagram.com": 6,
+   "youtube.com": 2
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 46,
+ "in_window": 25,
+ "per_source": [
+  {
+   "adapter": "eventbrite_org",
+   "items": 46,
+   "obs": 46,
+   "in_window": 25,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.72,
+  "performers": 0.84,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 26,
+ "bytes": 5252014,
+ "seconds": 51.8,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 26
+ },
+ "errors": [],
+ "health_flags": []
+}

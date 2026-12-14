@@ -1,0 +1,53 @@
+{
+ "run_id": "48962396568",
+ "venue_id": "v_164b03eb6189",
+ "offline": false,
+ "finished_at": "2026-12-12T10:19:06.016969+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 1,
+  "pages_with_act_links": 1,
+  "act_link_kinds": {
+   "twitter.com": 1,
+   "tiktok.com": 1,
+   "facebook.com": 1,
+   "instagram.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": [
+  "dice venue events: 0",
+  "dice venue page: {\"profile\": {\"venue\": {\"attributes\": \"list\", \"id\": \"str\", \"links\": \"dict\", \"name\": \"str\", \"address\": \"str\", \"description\": \"NoneType\", \"location\": \"dict\", \"image\": \"dict\", \"capacity\": \"NoneType\", \"city\": \"dict\", \"contacts\": \"dict\", \"followers_count\": \"int\", \"branch_url\": \"NoneType\", \"slug\": \"str\", \"cover_image\": \"dict\", \"impression_id\": \"NoneType\", \"following_info\": \"dict\", \"first_event_image\": \"NoneType\", \"image_gallery\": \"list\"}, \"sections\": [0], \"profile_has_events\": \"bool\"}, \"statusCode\": \"int\", \"_nextI18Next\": {\"initialI18nStore\": {\"en-US\": \"dict\", \"en\": \"dict\"}, \"initialLocale\": \"str\", \"ns\": [3, \"str\"], \"userConfig\": \"NoneType\"}}"
+ ],
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "dice_venue",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "dice_widget",
+  "nextjs"
+ ],
+ "requests": 1,
+ "bytes": 279050,
+ "seconds": 0.2,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [],
+ "health_flags": [
+  "no_in_window_events"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "run_id": "48726835219",
+ "venue_id": "v_71616b486c4f",
+ "offline": false,
+ "finished_at": "2026-12-11T06:21:05.669110+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 31,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 1,
+  "flyer_examples": [
+   "ps://mercuryeastpresents.com/wp-content/uploads/2026/10/eliot-thompson-flyer.png"
+  ]
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 29,
+ "in_window": 29,
+ "per_source": [
+  {
+   "adapter": "tw_list",
+   "items": 29,
+   "obs": 29,
+   "in_window": 29,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 0.0,
+  "doors_local": 1.0,
+  "price_min": 0.966,
+  "performers": 0.897,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.966,
+  "age_restriction": 0.966
+ },
+ "fingerprint": [
+  "tribe_events",
+  "wordpress",
+  "wp_tw_ticketing"
+ ],
+ "requests": 32,
+ "bytes": 4707879,
+ "seconds": 310.5,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 31,
+  "404": 1
+ },
+ "errors": [
+  "404 https://mercuryeastpresents.com/tm-event/antonia-mila/"
+ ],
+ "health_flags": [
+  "http_non200 1"
+ ]
+}

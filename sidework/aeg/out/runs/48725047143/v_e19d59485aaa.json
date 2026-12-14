@@ -1,0 +1,54 @@
+{
+ "run_id": "48725047143",
+ "venue_id": "v_e19d59485aaa",
+ "offline": false,
+ "finished_at": "2026-12-11T06:02:59.934580+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 1,
+  "pages_with_act_links": 1,
+  "act_link_kinds": {
+   "twitter.com": 1,
+   "facebook.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 20,
+ "in_window": 20,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 20,
+   "obs": 20,
+   "in_window": 20,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 0.1,
+  "doors_local": 0.0,
+  "price_min": 0.0,
+  "performers": 1.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "wordpress"
+ ],
+ "requests": 1,
+ "bytes": 64529,
+ "seconds": 1.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [],
+ "health_flags": []
+}

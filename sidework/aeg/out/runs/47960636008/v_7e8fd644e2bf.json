@@ -1,0 +1,38 @@
+{
+ "run_id": "47960636008",
+ "venue_id": "v_7e8fd644e2bf",
+ "offline": false,
+ "finished_at": "2026-12-08T01:13:47.120552+00:00",
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "tw_wp",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "wordpress",
+  "wp_tw_ticketing"
+ ],
+ "requests": 2,
+ "bytes": 167823,
+ "seconds": 4.8,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1,
+  "500": 1
+ },
+ "errors": [
+  "500 POST https://berlin.nyc/wp-admin/admin-ajax.php"
+ ],
+ "health_flags": [
+  "no_in_window_events",
+  "http_non200 1"
+ ]
+}

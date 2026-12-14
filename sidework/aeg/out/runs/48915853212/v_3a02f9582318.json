@@ -1,0 +1,46 @@
+{
+ "run_id": "48915853212",
+ "venue_id": "v_3a02f9582318",
+ "offline": false,
+ "finished_at": "2026-12-12T01:55:31.677354+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 1,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "venuepilot",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "venuepilot_widget"
+ ],
+ "requests": 1,
+ "bytes": 47072,
+ "seconds": 0.4,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [
+  "venuepilot: no accountIds on the page"
+ ],
+ "health_flags": [
+  "no_in_window_events"
+ ]
+}

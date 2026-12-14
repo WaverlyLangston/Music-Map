@@ -1,0 +1,849 @@
+[
+ {
+  "collector": "v_2878a01838e8",
+  "name": "Brooklyn Steel",
+  "checked_at": "2026-12-14T18:33Z",
+  "run_id": "local-20261214T184031",
+  "fetched_at": "2026-12-14T18:40:31.309233+00:00",
+  "status": "ok",
+  "warnings": [],
+  "slots": [
+   {
+    "date": "2026-12-18",
+    "start": "22:00",
+    "room": null,
+    "event_name": "LYNY",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "22:00",
+      "got": "22:00",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "LYNY",
+      "got": "LYNY",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "LYNY",
+      "got": "LYNY",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "match",
+      "truth": [
+       "LYNY",
+       "No Signal"
+      ],
+      "got": [
+       "LYNY",
+       "No Signal"
+      ],
+      "note": ""
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "match",
+      "truth": "https://www.axs.com/events/1622811/lyny-tickets?skin=brooklynsteel",
+      "got": "https://www.axs.com/events/1622811/lyny-tickets?skin=brooklynsteel",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://www.bowerypresents.com/events/detail?event_id=1622811",
+      "got": "https://www.bowerypresents.com/events/detail?event_id=1622811",
+      "note": ""
+     },
+     {
+      "field": "doors",
+      "outcome": "match",
+      "truth": "21:00",
+      "got": "21:00",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     },
+     {
+      "field": "age",
+      "outcome": "match",
+      "truth": "18+",
+      "got": "18+",
+      "note": ""
+     },
+     {
+      "field": "performer_links",
+      "outcome": "match",
+      "truth": {
+       "LYNY": {
+        "instagram": "https://www.instagram.com/lynyofficial/"
+       }
+      },
+      "got": null,
+      "note": ""
+     }
+    ],
+    "scraper_title": "LYNY"
+   },
+   {
+    "date": "2026-12-31",
+    "start": "22:00",
+    "room": null,
+    "event_name": "William Black New Year's Eve",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "22:00",
+      "got": "22:00",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "William Black New Year's Eve",
+      "got": "William Black New Year's Eve",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "William Black New Year's Eve",
+      "got": "William Black New Year's Eve",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "match",
+      "truth": [
+       "William Black",
+       "SPORTMODE",
+       "echod"
+      ],
+      "got": [
+       "William Black",
+       "SPORTMODE",
+       "echod"
+      ],
+      "note": ""
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "match",
+      "truth": "https://www.axs.com/events/1610753/william-black-new-years-eve-tickets?skin=brooklynsteel",
+      "got": "https://www.axs.com/events/1610753/william-black-new-years-eve-tickets?skin=brooklynsteel",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://www.bowerypresents.com/events/detail?event_id=1610753",
+      "got": "https://www.bowerypresents.com/events/detail?event_id=1610753",
+      "note": ""
+     },
+     {
+      "field": "doors",
+      "outcome": "match",
+      "truth": "22:00",
+      "got": "22:00",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     },
+     {
+      "field": "age",
+      "outcome": "match",
+      "truth": "21+",
+      "got": "21+",
+      "note": ""
+     },
+     {
+      "field": "performer_links",
+      "outcome": "match",
+      "truth": {
+       "William Black": {
+        "website": "https://william.black/",
+        "instagram": "https://www.instagram.com/williamblack/"
+       }
+      },
+      "got": null,
+      "note": ""
+     }
+    ],
+    "scraper_title": "William Black New Year's Eve"
+   }
+  ],
+  "extra_events": [],
+  "skipped_past": 0,
+  "lag_days": 0,
+  "config_status": "building",
+  "skipped_window": 0,
+  "skipped_excluded": [],
+  "accuracy": [
+   14,
+   14
+  ]
+ },
+ {
+  "collector": "v_34b63fdbb102",
+  "name": "Webster Hall",
+  "checked_at": "2026-12-14T18:25Z",
+  "run_id": "local-20261214T184031",
+  "fetched_at": "2026-12-14T18:40:34.715252+00:00",
+  "status": "ok",
+  "warnings": [],
+  "slots": [
+   {
+    "date": "2026-12-18",
+    "start": "20:00",
+    "room": null,
+    "event_name": "Club 1BD ft. Durand Bernarr",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "20:00",
+      "got": "20:00",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "Club 1BD ft. Durand Bernarr",
+      "got": "Club 1BD ft. Durand Bernarr",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "Club 1BD ft. Durand Bernarr",
+      "got": "Club 1BD ft. Durand Bernarr",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "by_design",
+      "truth": [
+       "Durand Bernarr"
+      ],
+      "got": [],
+      "note": "names only in the title; the contract leaves performers empty without a title pattern"
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "match",
+      "truth": "https://www.axs.com/events/1695029/club-1bd-ft-durand-bernarr-tickets?skin=websterhall",
+      "got": "https://www.axs.com/events/1695029/club-1bd-ft-durand-bernarr-tickets?skin=websterhall",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://www.websterhall.com/events/detail?event_id=1695029",
+      "got": "https://www.websterhall.com/events/detail?event_id=1695029",
+      "note": ""
+     },
+     {
+      "field": "doors",
+      "outcome": "match",
+      "truth": "20:00",
+      "got": "20:00",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     },
+     {
+      "field": "age",
+      "outcome": "match",
+      "truth": "21+",
+      "got": "21+",
+      "note": ""
+     }
+    ],
+    "scraper_title": "Club 1BD ft. Durand Bernarr"
+   },
+   {
+    "date": "2026-12-19",
+    "start": "19:30",
+    "room": null,
+    "event_name": "Club 90s: GLEE NIGHT",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "19:30",
+      "got": "19:30",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "Club 90s: GLEE NIGHT",
+      "got": "Club 90s: GLEE NIGHT",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "Club 90s: GLEE NIGHT",
+      "got": "Club 90s: GLEE NIGHT",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "match",
+      "truth": [],
+      "got": [],
+      "note": ""
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "match",
+      "truth": "https://www.axs.com/events/1662606/club-90s-glee-night-tickets?skin=websterhall",
+      "got": "https://www.axs.com/events/1662606/club-90s-glee-night-tickets?skin=websterhall",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://www.websterhall.com/events/detail?event_id=1662606",
+      "got": "https://www.websterhall.com/events/detail?event_id=1662606",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     }
+    ],
+    "scraper_title": "Club 90s: GLEE NIGHT"
+   },
+   {
+    "date": "2026-12-31",
+    "start": "22:30",
+    "room": null,
+    "event_name": "Heated Rivalry Night New Year's Eve",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "22:30",
+      "got": "22:30",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "Heated Rivalry Night New Year's Eve",
+      "got": "Heated Rivalry Night New Year's Eve",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "Heated Rivalry Night New Year's Eve",
+      "got": "Heated Rivalry Night New Year's Eve",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "match",
+      "truth": [],
+      "got": [],
+      "note": ""
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "match",
+      "truth": "https://www.axs.com/events/1704391/heated-rivalry-night-new-year-s-eve-tickets?skin=websterhall",
+      "got": "https://www.axs.com/events/1704391/heated-rivalry-night-new-year-s-eve-tickets?skin=websterhall",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://www.websterhall.com/events/detail?event_id=1704391",
+      "got": "https://www.websterhall.com/events/detail?event_id=1704391",
+      "note": ""
+     },
+     {
+      "field": "doors",
+      "outcome": "match",
+      "truth": "21:30",
+      "got": "21:30",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     },
+     {
+      "field": "age",
+      "outcome": "match",
+      "truth": "21+",
+      "got": "21+",
+      "note": ""
+     }
+    ],
+    "scraper_title": "Heated Rivalry Night New Year's Eve"
+   }
+  ],
+  "extra_events": [],
+  "skipped_past": 0,
+  "lag_days": 0,
+  "config_status": "building",
+  "skipped_window": 0,
+  "skipped_excluded": [],
+  "accuracy": [
+   19,
+   19
+  ]
+ },
+ {
+  "collector": "v_39e6f4e3e6d2",
+  "name": "Racket",
+  "checked_at": "2026-12-14T18:30Z",
+  "run_id": "local-20261214T184031",
+  "fetched_at": "2026-12-14T18:40:35.340137+00:00",
+  "status": "ok",
+  "warnings": [],
+  "slots": [
+   {
+    "date": "2026-12-17",
+    "start": "20:00",
+    "room": null,
+    "event_name": "Holidelic",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "20:00",
+      "got": "20:00",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "Holidelic",
+      "got": "Holidelic",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "Holidelic",
+      "got": "Holidelic",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "unsure",
+      "truth": [
+       "Holidelic",
+       "Vernon Reid"
+      ],
+      "got": [],
+      "note": "names only in the title; the contract leaves performers empty without a title pattern; sample unsure (by_design)"
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "mismatch",
+      "truth": "https://www.axs.com/events/1644694/holidelic-tickets?skin=racket",
+      "got": "https://www.axs.com/events/1644694/holidelic-tickets",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://racketnyc.com/events/detail?event_id=1644694",
+      "got": "https://racketnyc.com/events/detail?event_id=1644694",
+      "note": ""
+     },
+     {
+      "field": "doors",
+      "outcome": "match",
+      "truth": "19:00",
+      "got": "19:00",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     },
+     {
+      "field": "age",
+      "outcome": "match",
+      "truth": "18+",
+      "got": "18+",
+      "note": ""
+     }
+    ],
+    "scraper_title": "Holidelic"
+   },
+   {
+    "date": "2026-12-18",
+    "start": "20:00",
+    "room": null,
+    "event_name": "The Cropsey Records Christmas Rumble",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "20:00",
+      "got": "20:00",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "The Cropsey Records Christmas Rumble",
+      "got": "The Cropsey Records Christmas Rumble",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "The Cropsey Records Christmas Rumble",
+      "got": "The Cropsey Records Christmas Rumble",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "match",
+      "truth": [
+       "SBCW WRESTLING",
+       "Contract",
+       "SAMSARA",
+       "Uncle Skunk"
+      ],
+      "got": [
+       "SBCW WRESTLING",
+       "Contract",
+       "SAMSARA",
+       "Uncle Skunk"
+      ],
+      "note": ""
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "mismatch",
+      "truth": "https://www.axs.com/events/1644704/the-cropsey-records-christmas-rumble-tickets?skin=racket",
+      "got": "https://www.axs.com/events/1644704/the-cropsey-records-christmas-rumble-tickets",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://racketnyc.com/events/detail?event_id=1644704",
+      "got": "https://racketnyc.com/events/detail?event_id=1644704",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     }
+    ],
+    "scraper_title": "The Cropsey Records Christmas Rumble"
+   },
+   {
+    "date": "2026-12-31",
+    "start": "20:00",
+    "room": null,
+    "event_name": "The DJ Amsal Experience",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "20:00",
+      "got": "20:00",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "The DJ Amsal Experience",
+      "got": "The DJ Amsal Experience",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "The DJ Amsal Experience",
+      "got": "The DJ Amsal Experience",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "unsure",
+      "truth": [
+       "DJ Amsal",
+       "Dr. Srimix",
+       "DJ Anupya",
+       "Sidd Kel"
+      ],
+      "got": [
+       "Dr. Srimix",
+       "DJ Anupya",
+       "Sidd Kel"
+      ],
+      "note": "not captured: dj amsal; sample unsure (mismatch)"
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "mismatch",
+      "truth": "https://www.axs.com/events/1680083/the-dj-amsal-experience-tickets?skin=racket",
+      "got": "https://www.axs.com/events/1680083/the-dj-amsal-experience-tickets",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://racketnyc.com/events/detail?event_id=1680083",
+      "got": "https://racketnyc.com/events/detail?event_id=1680083",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     }
+    ],
+    "scraper_title": "The DJ Amsal Experience"
+   }
+  ],
+  "extra_events": [
+   {
+    "date": "2026-12-15",
+    "start": "19:30",
+    "room": null,
+    "title": "Political Gabfest Conundrums: Live in NYC"
+   }
+  ],
+  "skipped_past": 0,
+  "lag_days": 0,
+  "config_status": "building",
+  "skipped_window": 0,
+  "skipped_excluded": [
+   "2026-12-15 Political Gabfest Conundrums: Live in NYC"
+  ],
+  "accuracy": [
+   14,
+   17
+  ]
+ },
+ {
+  "collector": "v_75d36b4d8d44",
+  "name": "Terminal 5",
+  "checked_at": "2026-12-14T18:31Z",
+  "run_id": "local-20261214T184031",
+  "fetched_at": "2026-12-14T18:40:35.880680+00:00",
+  "status": "ok",
+  "warnings": [],
+  "slots": [
+   {
+    "date": "2026-12-31",
+    "start": "22:00",
+    "room": null,
+    "event_name": "Ian Asher",
+    "found": true,
+    "results": [
+     {
+      "field": "start",
+      "outcome": "match",
+      "truth": "22:00",
+      "got": "22:00",
+      "note": ""
+     },
+     {
+      "field": "event_name",
+      "outcome": "match",
+      "truth": "Ian Asher",
+      "got": "Ian Asher",
+      "note": ""
+     },
+     {
+      "field": "title_raw",
+      "outcome": "match",
+      "truth": "Ian Asher",
+      "got": "Ian Asher",
+      "note": ""
+     },
+     {
+      "field": "performers",
+      "outcome": "match",
+      "truth": [
+       "Ian Asher"
+      ],
+      "got": [
+       "Ian Asher"
+      ],
+      "note": ""
+     },
+     {
+      "field": "price",
+      "outcome": "match",
+      "truth": null,
+      "got": null,
+      "note": ""
+     },
+     {
+      "field": "ticket_url",
+      "outcome": "match",
+      "truth": "https://www.axs.com/events/1645177/ian-asher-tickets?skin=terminal5",
+      "got": "https://www.axs.com/events/1645177/ian-asher-tickets?skin=terminal5",
+      "note": ""
+     },
+     {
+      "field": "event_url",
+      "outcome": "match",
+      "truth": "https://www.bowerypresents.com/events/detail?event_id=1645177",
+      "got": "https://www.bowerypresents.com/events/detail?event_id=1645177",
+      "note": ""
+     },
+     {
+      "field": "doors",
+      "outcome": "match",
+      "truth": "21:00",
+      "got": "21:00",
+      "note": ""
+     },
+     {
+      "field": "status",
+      "outcome": "match",
+      "truth": "scheduled",
+      "got": "scheduled",
+      "note": ""
+     },
+     {
+      "field": "age",
+      "outcome": "match",
+      "truth": "21+",
+      "got": "21+",
+      "note": ""
+     },
+     {
+      "field": "performer_links",
+      "outcome": "match",
+      "truth": {
+       "Ian Asher": {
+        "instagram": "https://instagram.com/ianasher/"
+       }
+      },
+      "got": null,
+      "note": ""
+     }
+    ],
+    "scraper_title": "Ian Asher"
+   }
+  ],
+  "extra_events": [],
+  "skipped_past": 0,
+  "lag_days": 0,
+  "config_status": "building",
+  "skipped_window": 0,
+  "skipped_excluded": [],
+  "accuracy": [
+   7,
+   7
+  ]
+ }
+]
