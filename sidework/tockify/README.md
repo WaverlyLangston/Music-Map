@@ -25,10 +25,28 @@ workflow collect them. Waverly will tell the venue project when to pick this up.
 | The Red Lion | v_def0d2f5a0e7 | redlionnyc | the title, when it is a plain act name (one act per set) |
 | Sunny's | v_e22744a95884 | sunnysmusic | the title, when it is a plain act name |
 
+## What was checked here (2026-12-14)
+
+- Collect run in Actions (branch only): Seeds 12 December shows, The Red Lion 98 sets, Sunny's 24 shows; no errors.
+- Hand check in a browser of the Tockify calendars as each venue's page shows them, scored with scrapercheck
+  (`sidework/tockify/samples/`): 27/27 sampled shows found, 105/105 core fields right, no extra shows on the nights
+  read in full (Red Lion Dec 17, 22, 27, 31; Sunny's and Seeds Dec 15–31). Ten performer values were marked unsure
+  or left by design (joined titles, jams, karaoke) and are not counted.
+- The whole December list was compared with the calendar for all three venues: every set the calendar shows was
+  collected, and "Closed 4 Christmas" was dropped.
+
+Gaps against the acceptance process:
+- Built and checked by the same agent; acceptance needs a separate checker.
+- 27 shows in total (Seeds only 4 future shows), below the ~30 per venue that `accept.py sample` draws.
+- No `accept.py stability` comparison between two clean runs.
+- Nothing recorded in `data/venuesites/acceptance.csv` or `docs/venuesites/acceptance/`.
+
 ## Known gaps
 
 - tockify.com/robots.txt disallows `/api/` for all agents. Venue collection reads robots.txt but does not enforce it
-  (decision 2026-12-10, VS5), so every feed request and the events it feeds are flagged `robots_disallowed`.
+  (decision 2026-12-10, VS5). Each run's stats count the feed request as robots-disallowed (one per venue per run);
+  the events themselves carry no flag, because the venue's own calendar page is allowed. The acceptance check
+  should decide whether that is acceptable for this platform.
 - The feed gives only the first ~400 characters of each description, so long bios are cut (flagged
   `description_truncated`).
 - No prices: none of the three feeds carries one (The Red Lion's page states a weekend cover only).
