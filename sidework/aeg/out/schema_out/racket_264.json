@@ -1,0 +1,539 @@
+{
+ "url": "https://aegwebprod.blob.core.windows.net/json/events/264/events.json",
+ "status": 200,
+ "bytes": 282081,
+ "meta": {
+  "total": 29,
+  "locale": "en-US",
+  "page": 1,
+  "rows": 100
+ },
+ "n_events": 29,
+ "venues": [
+  [
+   "128735|Racket",
+   29
+  ]
+ ],
+ "event_keys": [
+  [
+   "eventId",
+   29
+  ],
+  [
+   "active",
+   29
+  ],
+  [
+   "createdUTC",
+   29
+  ],
+  [
+   "modifiedUTC",
+   29
+  ],
+  [
+   "locale",
+   29
+  ],
+  [
+   "localeAvailable",
+   29
+  ],
+  [
+   "title",
+   29
+  ],
+  [
+   "age",
+   29
+  ],
+  [
+   "publishStatus",
+   29
+  ],
+  [
+   "private",
+   29
+  ],
+  [
+   "currency",
+   29
+  ],
+  [
+   "currencySymbol",
+   29
+  ],
+  [
+   "eventDateTime",
+   29
+  ],
+  [
+   "eventDateTimeZone",
+   29
+  ],
+  [
+   "eventDateTimeZoneAbbr",
+   29
+  ],
+  [
+   "eventDateTimeUTC",
+   29
+  ],
+  [
+   "eventDateTimeISO",
+   29
+  ],
+  [
+   "additionalDates",
+   29
+  ],
+  [
+   "expirationDateTime",
+   29
+  ],
+  [
+   "expirationDateTimeUTC",
+   29
+  ],
+  [
+   "doorDateTime",
+   29
+  ],
+  [
+   "doorDateTimeUTC",
+   29
+  ],
+  [
+   "announceDateTime",
+   29
+  ],
+  [
+   "announceDateTimeTimeZone",
+   29
+  ],
+  [
+   "announceDateTimeUTC",
+   29
+  ],
+  [
+   "presaleDateTime",
+   29
+  ],
+  [
+   "presaleDateTimeTimeZone",
+   29
+  ],
+  [
+   "presaleDateTimeUTC",
+   29
+  ],
+  [
+   "presaleEndDateTime",
+   29
+  ],
+  [
+   "presaleEndDateTimeTimeZone",
+   29
+  ],
+  [
+   "presaleEndDateTimeUTC",
+   29
+  ],
+  [
+   "onsaleDateTime",
+   29
+  ],
+  [
+   "onsaleDateTimeTimeZone",
+   29
+  ],
+  [
+   "onsaleDateTimeZoneAbbr",
+   29
+  ],
+  [
+   "onsaleDateTimeUTC",
+   29
+  ],
+  [
+   "ticketing",
+   29
+  ],
+  [
+   "ticketPrice",
+   29
+  ],
+  [
+   "ticketPriceLow",
+   29
+  ],
+  [
+   "ticketPriceHigh",
+   29
+  ],
+  [
+   "doorPrice",
+   29
+  ],
+  [
+   "doorPriceLow",
+   29
+  ],
+  [
+   "doorPriceHigh",
+   29
+  ],
+  [
+   "bio",
+   29
+  ],
+  [
+   "description",
+   29
+  ],
+  [
+   "venue",
+   29
+  ],
+  [
+   "associations",
+   29
+  ],
+  [
+   "media",
+   29
+  ],
+  [
+   "relatedMedia",
+   29
+  ],
+  [
+   "links",
+   29
+  ],
+  [
+   "olympics",
+   29
+  ],
+  [
+   "keywords",
+   29
+  ]
+ ],
+ "status_values": [
+  [
+   "Buy Tickets",
+   27
+  ],
+  [
+   "Get Tickets",
+   2
+  ]
+ ],
+ "age_values": [
+  [
+   "18 & Over",
+   15
+  ],
+  [
+   "16 & Over",
+   8
+  ],
+  [
+   "All Ages (under 16 with adult)",
+   5
+  ],
+  [
+   "21 & Over",
+   1
+  ]
+ ],
+ "example": {
+  "eventId": "1716947",
+  "active": true,
+  "createdUTC": "2026-11-20T17:31:55",
+  "modifiedUTC": "2026-11-23T15:43:47",
+  "locale": "en-US",
+  "localeAvailable": {
+   "1": "en-US"
+  },
+  "title": {
+   "presentedBy": null,
+   "presentedByText": null,
+   "headliners": "Political Gabfest Conundrums: Live in NYC",
+   "headlinersText": "Political Gabfest Conundrums: Live in NYC",
+   "supporting": null,
+   "supportingText": null,
+   "tour": null,
+   "eventTitle": "Political Gabfest Conundrums: Live in NYC",
+   "eventTitleText": "Political Gabfest Conundrums: Live in NYC"
+  },
+  "age": "All Ages (under 16 with adult)",
+  "publishStatus": 1,
+  "private": false,
+  "currency": "USD",
+  "currencySymbol": "$",
+  "eventDateTime": "2026-12-15T19:30:00",
+  "eventDateTimeZone": "America/New_York",
+  "eventDateTimeZoneAbbr": "EST",
+  "eventDateTimeUTC": "2026-12-16T00:30:00",
+  "eventDateTimeISO": "2026-12-15T19:30:00-05:00",
+  "additionalDates": [],
+  "expirationDateTime": null,
+  "expirationDateTimeUTC": null,
+  "doorDateTime": "2026-12-15T19:00:00",
+  "doorDateTimeUTC": "2026-12-16T00:00:00",
+  "announceDateTime": "2026-11-20T10:00:00",
+  "announceDateTimeTimeZone": "America/New_York",
+  "announceDateTimeUTC": "2026-11-20T15:00:00",
+  "presaleDateTime": null,
+  "presaleDateTimeTimeZone": "America/New_York",
+  "presaleDateTimeUTC": null,
+  "presaleEndDateTime": null,
+  "presaleEndDateTimeTimeZone": "America/New_York",
+  "presaleEndDateTimeUTC": null,
+  "onsaleDateTime": "2026-11-20T10:00:00",
+  "onsaleDateTimeTimeZone": "America/New_York",
+  "onsaleDateTimeZoneAbbr": "EST",
+  "onsaleDateTimeUTC": "2026-11-20T15:00:00",
+  "ticketing": {
+   "statusId": 1,
+   "status": "Buy Tickets",
+   "url": "https://www.axs.com/events/1716947/political-gabfest-conundrums-live-in-nyc-tickets",
+   "eventUrl": "https://www.axs.com/events/1716947/political-gabfest-conundrums-live-in-nyc-tickets",
+   "ticketLinkExists": true
+  },
+  "ticketPrice": null,
+  "ticketPriceLow": "$0",
+  "ticketPriceHigh": "$0",
+  "doorPrice": null,
+  "doorPriceLow": "$0",
+  "doorPriceHigh": "$0",
+  "bio": null,
+  "description": "<p>Emily, John, and David are coming back to town to take on your thorniest questions! The Gabfest&rsquo;s most beloved tradition returns for another year. Which historical figure would make the worst roommate? Is it ever OK to recline your seat on a plane? If you could cancel one holiday, which wou",
+  "venue": {
+   "venueId": "128735",
+   "active": true,
+   "locale": "en-US",
+   "localeAvailable": {
+    "1": "en-US"
+   },
+   "title": "Racket",
+   "address_line": "431 West 16th Street, New York, NY 10011",
+   "address": "431 West 16th Street",
+   "city": "New York",
+   "state": "NY",
+   "postalCode": "10011",
+   "country": "United States",
+   "countryCode": "US",
+   "timezone": "America/New_York",
+   "ada": null,
+   "keywords": [],
+   "skinCode": null,
+   "currency": "USD",
+   "links": [
+    {
+     "link_id": 1120758,
+     "link_title": "Facebook Page",
+     "link_type_id": "24",
+     "link_href": "https://www.facebook.com/racketnewyork",
+     "link_target": "_none"
+    }
+   ]
+  },
+  "associations": {
+   "performerIds": [],
+   "headliners": [],
+   "supportingActs": [],
+   "additionalPerformers": []
+  },
+  "relatedMedia": {
+   "1": {
+    "media_id": "5520694",
+    "width": 318,
+    "height": 187,
+    "file_name": "https://images.discovery-prod.axs.com/2026/11/uploadedimage-jpg_6b00eb3cb6b65.jpg"
+   },
+   "2": {
+    "media_id": "5520695",
+    "width": 238,
+    "height": 140,
+    "file_name": "https://images.discovery-prod.axs.com/2026/11/uploadedimage-jpg_6b00eb3cf2c91.jpg"
+   },
+   "3": {
+    "media_id": "5520698",
+    "width": 220,
+    "height": 220,
+    "file_name": "https://images.discovery-prod.axs.com/2026/11/uploadedimage-jpg_6b00eb3db5dec.jpg"
+   },
+   "4": {
+    "media_id": "5520696",
+    "width": 134,
+    "height": 79,
+    "file_name": "https://images.discovery-prod.axs.com/2026/11/uploadedimage-jpg_6b00eb3d3afe3.jpg"
+   },
+   "23": {
+    "media_id": "5520699",
+    "width": 322,
+    "height": 322,
+    "file_name": "https://images.discovery-prod.axs.com/2026/11/uploadedimage-jpg_6b00eb3e01312.jpg"
+   },
+   "17": {
+    "media_id": "5520693",
+    "width": 678,
+    "height": 399,
+    "file_name": "https://images.discovery-prod.axs.com/2026/11/uploadedimage_6b00eb3c663f3.jpg"
+   },
+   "18": {
+    "media_id": "5520697",
+    "width": 564,
+    "height": 564,
+    "file_name": "https://images.discovery-prod.axs.com/2026/11/uploadedimage_6b00eb3d748ef.jpg"
+   },
+   "86": {
+    "media_id": "4602196",
+    "width": 1200,
+    "height": 628,
+    "file_name": "https://images.discovery-prod.axs.com/2022/11/racket_new-york_11-07-22_89_636931cb32c8a.jpg"
+   },
+   "81": {
+    "media_id": 0,
+    "width": "1770",
+    "height": "580",
+    "file_name": "https://s.axs.com/axs/bundles/aegaxs/images/defaults/1/1_1770_580.png"
+   },
+   "102": {
+    "media_id": 0,
+    "width": "860",
+    "height": "400",
+    "file_name": "https://s.axs.com/axs/bundles/aegaxs/images/defaults/1/1_860_400.png"
+   }
+  },
+  "links": [],
+  "olympics": null,
+  "keywords": []
+ },
+ "december": [
+  {
+   "eventId": "1716947",
+   "when": "2026-12-15T19:30:00",
+   "doors": "2026-12-15T19:00:00",
+   "dateOnly": null,
+   "hideEventTime": null,
+   "headliners": "Political Gabfest Conundrums: Live in NYC",
+   "supporting": null,
+   "tour": null,
+   "presentedBy": null,
+   "eventTitle": "Political Gabfest Conundrums: Live in NYC",
+   "age": "All Ages (under 16 with adult)",
+   "status": "Buy Tickets",
+   "statusId": 1,
+   "ticketURL": null,
+   "url": "https://www.axs.com/events/1716947/political-gabfest-conundrums-live-in-nyc-tickets",
+   "low": "$0",
+   "high": "$0",
+   "price": null,
+   "doorLow": "$0",
+   "doorHigh": "$0",
+   "venue": "Racket",
+   "venueId": "128735",
+   "room": null,
+   "active": true,
+   "publishStatus": 1,
+   "assoc_headliners": [],
+   "assoc_support": []
+  },
+  {
+   "eventId": "1644694",
+   "when": "2026-12-17T20:00:00",
+   "doors": "2026-12-17T19:00:00",
+   "dateOnly": null,
+   "hideEventTime": null,
+   "headliners": "Holidelic",
+   "supporting": "With Very Special Guest - Vernon Reid from Living Colour",
+   "tour": null,
+   "presentedBy": null,
+   "eventTitle": "Holidelic",
+   "age": "18 & Over",
+   "status": "Buy Tickets",
+   "statusId": 1,
+   "ticketURL": null,
+   "url": "https://www.axs.com/events/1644694/holidelic-tickets",
+   "low": "$0",
+   "high": "$0",
+   "price": null,
+   "doorLow": "$0",
+   "doorHigh": "$0",
+   "venue": "Racket",
+   "venueId": "128735",
+   "room": null,
+   "active": true,
+   "publishStatus": 1,
+   "assoc_headliners": [],
+   "assoc_support": []
+  },
+  {
+   "eventId": "1644704",
+   "when": "2026-12-18T20:00:00",
+   "doors": "2026-12-18T19:00:00",
+   "dateOnly": null,
+   "hideEventTime": null,
+   "headliners": "The Cropsey Records Christmas Rumble",
+   "supporting": "SBCW WRESTLING, Contract, SAMSARA, Uncle Skunk",
+   "tour": null,
+   "presentedBy": null,
+   "eventTitle": "The Cropsey Records Christmas Rumble",
+   "age": "18 & Over",
+   "status": "Buy Tickets",
+   "statusId": 1,
+   "ticketURL": null,
+   "url": "https://www.axs.com/events/1644704/the-cropsey-records-christmas-rumble-tickets",
+   "low": "$0",
+   "high": "$0",
+   "price": null,
+   "doorLow": "$0",
+   "doorHigh": "$0",
+   "venue": "Racket",
+   "venueId": "128735",
+   "room": null,
+   "active": true,
+   "publishStatus": 1,
+   "assoc_headliners": [],
+   "assoc_support": []
+  },
+  {
+   "eventId": "1680083",
+   "when": "2026-12-31T20:00:00",
+   "doors": "2026-12-31T20:00:00",
+   "dateOnly": null,
+   "hideEventTime": null,
+   "headliners": "The DJ Amsal Experience",
+   "supporting": "Dr. Srimix, DJ Anupya, and Sidd Kel",
+   "tour": null,
+   "presentedBy": null,
+   "eventTitle": "The DJ Amsal Experience",
+   "age": "21 & Over",
+   "status": "Buy Tickets",
+   "statusId": 1,
+   "ticketURL": null,
+   "url": "https://www.axs.com/events/1680083/the-dj-amsal-experience-tickets",
+   "low": "$0",
+   "high": "$0",
+   "price": null,
+   "doorLow": "$0",
+   "doorHigh": "$0",
+   "venue": "Racket",
+   "venueId": "128735",
+   "room": null,
+   "active": true,
+   "publishStatus": 1,
+   "assoc_headliners": [],
+   "assoc_support": []
+  }
+ ],
+ "dates_range": [
+  "2026-12-15T19:30:00",
+  "2027-05-15T20:00:00"
+ ]
+}
