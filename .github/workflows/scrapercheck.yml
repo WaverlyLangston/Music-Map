@@ -2,7 +2,7 @@ name: scrapercheck
 # Scores the committed venue-site scraper output against hand-checked samples (scrapercheck/samples) and reports
 # per-venue accuracy. No fetching, no Claude: it only reads the repo. Nothing is committed; the report is the job
 # summary plus a 30-day artifact.
-# Runs after each venuesites workflow run, daily, or from the Actions tab (optionally for some collectors only).
+# Runs only when started by hand from the Actions tab (optionally for some collectors only).
 on:
   workflow_dispatch:
     inputs:
@@ -14,11 +14,6 @@ on:
         description: "Fail if any venue's core-field accuracy is below this share, e.g. 0.95 (empty = never fail)"
         required: false
         default: ""
-  workflow_run:
-    workflows: [venuesites]
-    types: [completed]
-  schedule:
-    - cron: "30 11 * * *"     # 06:30 New York (EST)
 
 permissions:
   contents: read
