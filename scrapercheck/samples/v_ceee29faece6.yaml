@@ -1,0 +1,64 @@
+collector: v_ceee29faece6
+name: The Delancey
+checked_at: "2026-12-14T00:28Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/the-delancey-dvd6?lng=en-US
+  - https://dice.fm/event/8v35o7-cabbage-live-17th-dec-the-delancey-new-york-tickets?lng=en-US
+  - https://dice.fm/event/dlk58v-reggaeton-fridays-25th-dec-the-delancey-new-york-tickets?lng=en-US
+  - https://dice.fm/event/aav67d-reggaeton-fridays-1st-jan-the-delancey-new-york-tickets?lng=en-US
+notes: "DICE venue page for The Delancey (three-level club per venue text, but no room/stage is shown on any listing, so room is null). List shows title, date and one price; times, doors, age and category read on event pages, which show times in EST (venue local, no conversion). List links /event/<id> redirect to slug URLs (recorded). Buy now is on the event page itself (ticket_url = event page). Nothing listed Dec 14-16; night 1 is Thu Dec 17 with a single listing (CABBAGE LiVE). Nothing listed Dec 20-24, so the first date on/after Dec 21 is Fri Dec 25. Nothing listed Dec 27-31, so the first date on/after Dec 27 is Fri Jan 1, 2027. Weekly recurring 'Reggaeton Fridays' and 'Safaera' (Saturdays) listings run into late January."
+nights:
+  - date: "2026-12-17"
+    room: null
+events:
+  - date: "2026-12-17"
+    starts: ["22:00"]
+    room: null
+    page: https://dice.fm/event/8v35o7-cabbage-live-17th-dec-the-delancey-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/8v35o7-cabbage-live-17th-dec-the-delancey-new-york-tickets
+    title_raw: "CABBAGE LiVE"
+    event_name: "CABBAGE LiVE"
+    performers: [CABBAGE]
+    performers_from: lineup
+    price: {free: false, min: 11.32, max: 11.32, text: "$11.32"}
+    ticket_url: https://dice.fm/event/8v35o7-cabbage-live-17th-dec-the-delancey-new-york-tickets
+    doors: "22:00"
+    status: scheduled
+    age: "21+"
+    performer_links:
+      CABBAGE: {dice: "https://dice.fm/artist/cabbage-6r263"}
+    unsure: []
+    note: "'Thu, Dec 17, 10:00 PM EST'; doors 10:00 PM EST. Category: Gigs. Lineup section lists CABBAGE (linked DICE artist page). About: album release live show for 'LiTE2'."
+  - date: "2026-12-25"
+    starts: ["23:00"]
+    room: null
+    page: https://dice.fm/event/dlk58v-reggaeton-fridays-25th-dec-the-delancey-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/dlk58v-reggaeton-fridays-25th-dec-the-delancey-new-york-tickets
+    title_raw: "Reggaeton Fridays"
+    event_name: "Reggaeton Fridays"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/dlk58v-reggaeton-fridays-25th-dec-the-delancey-new-york-tickets
+    doors: "23:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Fri, Dec 25, 11:00 PM EST'; doors 11:00 PM EST. Category: Party. Free RSVP ticket; About says the ticket guarantees entry before midnight and 'We do not charge cover'. Presented by reggaetonLABS (promoter, not a performer). No lineup or performer names."
+  - date: "2027-01-01"
+    starts: ["23:00"]
+    room: null
+    page: https://dice.fm/event/aav67d-reggaeton-fridays-1st-jan-the-delancey-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/aav67d-reggaeton-fridays-1st-jan-the-delancey-new-york-tickets
+    title_raw: "Reggaeton Fridays"
+    event_name: "Reggaeton Fridays"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/aav67d-reggaeton-fridays-1st-jan-the-delancey-new-york-tickets
+    doors: "23:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Fri, Jan 1, 2027, 11:00 PM EST'; doors 11:00 PM EST. Category: Party. Same recurring free RSVP party as Dec 25 (presented by reggaetonLABS). No lineup or performer names. First listing on/after Dec 27 (nothing Dec 27-31)."

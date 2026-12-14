@@ -1,0 +1,62 @@
+collector: v_61b7b0024a4a
+name: Alphaville
+checked_at: "2026-12-14T00:40Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/alphaville-a6kq?lng=en-US
+  - https://dice.fm/event/g7obn6-alphaville-holiday-cocktail-party-16th-dec-alphaville-new-york-tickets?lng=en-US
+  - https://dice.fm/event/kx6pbq-yard-sale-comedy-open-mic-21st-dec-alphaville-new-york-tickets?lng=en-US
+  - https://dice.fm/event/x9evb3-karaoke-mondays-28th-dec-alphaville-new-york-tickets?lng=en-US
+notes: "DICE venue page (ALPHAVILLE): list shows title, date and one price; times, doors, age and category on event pages, which show times in EST (venue local). List links /event/<id> redirect to slug URLs (recorded). Buy now is on the event page itself (ticket_url = event page). Dec 16 has a single listing. Dec 21 has two listings (Yard Sale Comedy Open Mic, Karaoke Mondays); the comedy one was recorded. Dec 27 has none; first date on/after Dec 27 is Mon Dec 28 (Yard Sale Comedy Open Mic and Karaoke Mondays); Karaoke Mondays recorded."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/g7obn6-alphaville-holiday-cocktail-party-16th-dec-alphaville-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/g7obn6-alphaville-holiday-cocktail-party-16th-dec-alphaville-new-york-tickets
+    title_raw: "Alphaville Holiday Cocktail Party"
+    event_name: "Alphaville Holiday Cocktail Party"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/g7obn6-alphaville-holiday-cocktail-party-16th-dec-alphaville-new-york-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: [performers]
+    note: "'Wed, Dec 16, 7:00 PM EST'; doors 7:00 PM EST. Category: Party. No lineup section; About text mentions 'Jazz, DJ's' and photographer Kate Black but names no acts in page text (poster image shows Spenser Naess Quartet, DJ Johnny Dolphins, DJ Chase Coppins), so performers left empty and marked unsure."
+  - date: "2026-12-21"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/kx6pbq-yard-sale-comedy-open-mic-21st-dec-alphaville-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/kx6pbq-yard-sale-comedy-open-mic-21st-dec-alphaville-new-york-tickets
+    title_raw: "Yard Sale Comedy Open Mic"
+    event_name: "Yard Sale Comedy Open Mic"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/kx6pbq-yard-sale-comedy-open-mic-21st-dec-alphaville-new-york-tickets
+    doors: "18:30"
+    status: scheduled
+    age: "21+"
+    unsure: [starts]
+    note: "Header 'Mon, Dec 21, 6:30 PM EST' and 'Doors open 6:30 PM EST'; the Lineup section has only timetable rows 'Sign Up in Person 6:45 PM EST' and 'Mic Starts 7:00 PM EST'. starts recorded as 19:00 (Mic Starts); header start 18:30 = doors, so starts is unsure. Category: Comedy. Hosts named in About text (Yard Sale Girls), not a lineup."
+  - date: "2026-12-28"
+    starts: ["20:30"]
+    room: null
+    page: https://dice.fm/event/x9evb3-karaoke-mondays-28th-dec-alphaville-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/x9evb3-karaoke-mondays-28th-dec-alphaville-new-york-tickets
+    title_raw: "Karaoke Mondays"
+    event_name: "Karaoke Mondays"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/x9evb3-karaoke-mondays-28th-dec-alphaville-new-york-tickets
+    doors: "20:30"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Mon, Dec 28, 8:30 PM EST'; doors 8:30 PM EST. About: 'FREE KARAOKE EVERY MONDAY IN THE VENUE! 8:30 PM - LATE'. Category: Party. (Poster image says 8pm-2am.)"

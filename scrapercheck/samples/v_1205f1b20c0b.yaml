@@ -1,0 +1,44 @@
+collector: v_1205f1b20c0b
+name: Bar Bayeux
+checked_at: "2026-12-14T00:20Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.barbayeux.com/jazz
+  - https://www.barbayeux.com/jazz/79nfpj9l9e24mza-k6heb-3h78w-ss9kd-kmb8s-6h6k5-2cyhn-plhmn-zc27k-rgbnm-6335n-5nfat-c6494-n4jkz-nz7h2
+notes: "Squarespace event list; upcoming events run only through Wed Dec 23, so no event on/after Dec 27 is listed yet. Page header: 'No cover. No tickets. No reservations.' Each event shows 'No cover. One Drink minimum...' Set times come from the title (e.g. '8 & 9:30'); the detail page shows 8:00 PM - 11:00 PM local (Google Calendar link 01:00Z-04:00Z = 20:00-23:00 New York). Dec 16 has a single listing."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["20:00", "21:30"]
+    room: null
+    page: https://www.barbayeux.com/jazz/79nfpj9l9e24mza-k6heb-3h78w-ss9kd-kmb8s-6h6k5-2cyhn-plhmn-zc27k-rgbnm-6335n-5nfat-c6494-n4jkz-nz7h2
+    event_url: https://www.barbayeux.com/jazz/79nfpj9l9e24mza-k6heb-3h78w-ss9kd-kmb8s-6h6k5-2cyhn-plhmn-zc27k-rgbnm-6335n-5nfat-c6494-n4jkz-nz7h2
+    title_raw: "WED 8 & 9:30 Victor Solano Sextet w/Jonathan Paik, Justin Henery, Steve Williams, Alfredo Colon, Carter Ysutake:"
+    event_name: "Victor Solano Sextet w/Jonathan Paik, Justin Henery, Steve Williams, Alfredo Colon, Carter Ysutake:"
+    performers: [Victor Solano Sextet, Jonathan Paik, Justin Henery, Steve Williams, Alfredo Colon, Carter Ysutake]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "No cover. One Drink minimum. Tips for musicians encouraged."}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Title ends with a stray colon on the page. Detail page shows 8:00 PM - 11:00 PM; title gives sets at 8 and 9:30. Leader may be scored as 'Victor Solano' or 'Victor Solano Sextet'."
+  - date: "2026-12-21"
+    starts: ["20:00", "21:30"]
+    room: null
+    page: https://www.barbayeux.com/jazz
+    event_url: https://www.barbayeux.com/jazz/ddgdt9jhczp92g6-xgmms-pysle-xblyn-zwweg-wj87p-74a5n-sjtmd-66sx6-lrwsl
+    title_raw: "MONDAY 8 & 9:30 - A Steel Pan Christmas with Garvin Blake"
+    event_name: "A Steel Pan Christmas with Garvin Blake"
+    performers: [Garvin Blake]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "No cover. One Drink minimum. Tips for musicians encouraged."}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Google Calendar link 20261222T010000Z/040000Z = 20:00-23:00 New York on Dec 21."

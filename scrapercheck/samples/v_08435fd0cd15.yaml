@@ -1,0 +1,80 @@
+collector: v_08435fd0cd15
+name: Five Spot Jazz
+checked_at: "2026-12-14T00:20Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.fivespotjazz.com/upcomingshows
+notes: >-
+  Single list page, one show per night, each with date line "DEC 16 (WED.) [TITLE]", a lineup with
+  instruments and per-musician Web/IG links, a time line "8PM-10PM (Doors Open: 5:30PM)" and a RESV. button
+  to Resy for that date. No per-event pages. A popup shows prices only for the week DEC 08-13
+  (TUE-THUR $20 per guest, FRI-SUN $30 per guest); no price is shown for later weeks, so price is unsure.
+  A recurring "EVERY MONDAY [JIHEE HEO] w/ Jam Session 7PM-10PM (Doors Open 5:30PM)" block with
+  "Monday Special: No Music Charge!" sits at the top with no date; Monday Dec 21 is therefore not sampled
+  as a dated night and Dec 22 (first dated show on/after Dec 21) is used. No dated shows Dec 24 - Jan 4;
+  the next listed date on/after Dec 27 is Jan 05. Only one show per listed night.
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["20:00"]
+    room: null
+    page: https://www.fivespotjazz.com/upcomingshows
+    event_url: null
+    title_raw: 'DEC 16 (WED.) [MARCUS GOLDHABER "Look For The Silver Lining" The Music of Chet Baker]'
+    event_name: 'MARCUS GOLDHABER "Look For The Silver Lining" The Music of Chet Baker'
+    performers: [Marcus Goldhaber, Janice Friedman, Michael O'brien, Summer Camargo]
+    performers_from: lineup
+    price: {free: null, min: null, max: null, text: null}
+    ticket_url: null                # contract v1.1: reservation links are never ticket_url (page links https://resy.com/cities/new-york-ny/venues/five-spot-jazz?date=2026-12-16&seats=2)
+    doors: "17:30"
+    status: scheduled
+    age: null
+    performer_links:
+      Marcus Goldhaber: {website: "https://www.marcusgoldhaber.com/"}
+      Janice Friedman: {instagram: "https://www.instagram.com/janicefriedmanmusic/?hl=en"}
+      Michael O'brien: {instagram: "https://www.instagram.com/mikebassobrien/"}
+      Summer Camargo: {website: "https://www.summercamargo.com/"}
+    unsure: [price, event_name, event_url]
+    note: "Time line reads 8PM-10PM (end 22:00). Lineup: Vocals, Piano, Bass, Trumpet. event_name = bracket text without the brackets. No price shown for this week (popup prices cover Dec 08-13 only)."
+  - date: "2026-12-22"
+    starts: ["20:00"]
+    room: null
+    page: https://www.fivespotjazz.com/upcomingshows
+    event_url: null
+    title_raw: "DEC 22 (TUE.) [BENJAMIN SUTIN QUARTET]"
+    event_name: "BENJAMIN SUTIN QUARTET"
+    performers: [Benjamin Sutin, Gabriel Schillinger-Hyman, Luca Soul Rosenfeld, Colin Hinton]
+    performers_from: lineup
+    price: {free: null, min: null, max: null, text: null}
+    ticket_url: null                # contract v1.1: reservation links are never ticket_url (page links https://resy.com/cities/new-york-ny/venues/five-spot-jazz?date=2026-12-22&seats=2)
+    doors: "17:30"
+    status: scheduled
+    age: null
+    performer_links:
+      Benjamin Sutin: {website: "https://www.bensutinmusic.com/", instagram: "https://www.instagram.com/bensutinmusic/"}
+      Gabriel Schillinger-Hyman: {website: "https://www.gabrielschillinger-hymanmusic.com/", instagram: "https://www.instagram.com/gabe.real_music/"}
+      Luca Soul Rosenfeld: {website: "https://lucasoulrosenfeld.tumblr.com/", instagram: "https://www.instagram.com/luca_soul_bass/"}
+      Colin Hinton: {website: "https://www.colinhinton.com/", instagram: "https://www.instagram.com/colinhintonmusic/"}
+    unsure: [price, event_url]
+    note: "8PM-10PM. Dec 21 (Monday) is covered only by the undated EVERY MONDAY jam block, so it was skipped."
+  - date: "2027-01-05"
+    starts: ["20:00"]
+    room: null
+    page: https://www.fivespotjazz.com/upcomingshows
+    event_url: null
+    title_raw: "JAN 05 (TUE.) [TAMUZ NISSIM DUET]"
+    event_name: "TAMUZ NISSIM DUET"
+    performers: [Tamuz Nissim, George Nazos]
+    performers_from: lineup
+    price: {free: null, min: null, max: null, text: null}
+    ticket_url: null                # contract v1.1: reservation links are never ticket_url (page links https://resy.com/cities/new-york-ny/venues/five-spot-jazz?date=2027-01-05&seats=2)
+    doors: "17:30"
+    status: scheduled
+    age: null
+    performer_links:
+      Tamuz Nissim: {website: "https://www.tamuzmusic.com/"}
+      George Nazos: {instagram: "https://www.instagram.com/georgeguitarnazos/"}
+    unsure: [price, event_url]
+    note: "8PM-10PM. No dated shows between Dec 23 and Jan 05 on the page; this is the first date on/after Dec 27."

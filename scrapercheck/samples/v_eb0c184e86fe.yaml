@@ -1,0 +1,62 @@
+collector: v_eb0c184e86fe
+name: Elsewhere
+checked_at: "2026-12-14T00:45Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.eventbrite.com/o/elsewhere-105655500371
+  - https://www.eventbrite.com/e/reverend-baron-john-andrews-and-the-yawns-tickets-2004310948000
+  - https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620
+  - https://www.eventbrite.com/e/dylan-brady-nick-leon-tickets-2004655022135
+notes: "Eventbrite organizer page for Elsewhere (599 Johnson Ave, Bushwick; multi-room). The page's date picker was used: it shows no events Dec 15, 16, 21-25, 27-29; enabled dates in December are 17, 18, 19, 20, 26, 30, 31. Filtering to Dec 17 lists one event only. Picker labels are UTC-based but listed dates/times are New York local and match detail pages. Batch rooms are empty, so room is null; the room shown on the page is given in each note. Detail-page ticket price boxes often did not load, so prices are the list's 'From' values (fees included). Overview blurbs on detail pages sometimes contain stale price/date/time text (noted per event). ticket_url = event_url; URLs recorded without ?aff=."
+nights:
+  - date: "2026-12-17"
+    room: null
+events:
+  - date: "2026-12-17"
+    starts: ["19:00"]
+    room: null
+    page: https://www.eventbrite.com/e/reverend-baron-john-andrews-and-the-yawns-tickets-2004310948000
+    event_url: https://www.eventbrite.com/e/reverend-baron-john-andrews-and-the-yawns-tickets-2004310948000
+    title_raw: "Reverend Baron, John Andrews and the Yawns"
+    event_name: "Reverend Baron, John Andrews and the Yawns"
+    performers: [Reverend Baron, John Andrews & The Yawns]
+    performers_from: lineup
+    price: {free: false, min: 25.24, max: null, text: "From $25.24"}
+    ticket_url: https://www.eventbrite.com/e/reverend-baron-john-andrews-and-the-yawns-tickets-2004310948000
+    doors: null
+    status: scheduled
+    age: "16+"
+    unsure: [price]
+    note: "Room: Elsewhere - Zone One. List: 'Thursday - 7:00 PM', 'From $25.24', 'Sales end soon'. Detail: 'Thursday, December 17 - 7 PM - 10 PM', Highlights 'ages 16+'; Lineup: Reverend Baron (Headliner), John Andrews & The Yawns. Overview blurb says 'on 2.09! Tickets start at $18 - 7:00pm - 16+' (date and price in blurb disagree with listing; detail price box did not load)."
+  - date: "2026-12-26"
+    starts: ["22:30"]
+    room: null
+    page: https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620
+    event_url: https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620
+    title_raw: "Disco Tehran - End of Year Party"
+    event_name: "Disco Tehran - End of Year Party"
+    performers: [Matias Aguayo, MIRZA, Myyuh, Arjun ShahInés]
+    performers_from: lineup
+    price: {free: false, min: 30.44, max: null, text: "From $30.44"}
+    ticket_url: https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [price, performers]
+    note: "Room: Elsewhere (Hall + Loft per description). First date on/after Dec 21 with events. List: 'Sat, Dec 26 - 10:30 PM', 'From $30.44'. Detail: 'Saturday, December 26 - 10:30 PM - 4 AM', 'ages 21+'. Description: 'Hall - Matias Aguayo (LIVE), Mirza, Myyuh'; 'Loft - Arjun ShahInés'. Lineup section has the same four names, but the poster shows 'ARJUN SHAH' and 'INESS' on separate lines, so the last may be two acts. Overview blurb says 'Tickets start at $22 - 4pm - 21+' (disagrees with listing)."
+  - date: "2026-12-30"
+    starts: ["22:30"]
+    room: null
+    page: https://www.eventbrite.com/e/dylan-brady-nick-leon-tickets-2004655022135
+    event_url: https://www.eventbrite.com/e/dylan-brady-nick-leon-tickets-2004655022135
+    title_raw: "Dylan Brady, Nick León"
+    event_name: "Dylan Brady, Nick León"
+    performers: [Dylan Brady, Nick León]
+    performers_from: lineup
+    price: {free: false, min: 33.59, max: null, text: "From $33.59"}
+    ticket_url: https://www.eventbrite.com/e/dylan-brady-nick-leon-tickets-2004655022135
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "Room: Elsewhere (Hall + Zone One per description). First date on/after Dec 27 with events (picker shows none Dec 27-29). Detail: 'Wednesday, December 30 - 10:30 PM - 4 AM', price box 'From $33.59', 'ages 21+'. Description: 'HALL - Dylan Brady (DJ Set)', 'ZONE ONE - Nick León'; overview blurb 'Tickets start at $35 - 10:30pm - 21+' (pre-fee figure)."

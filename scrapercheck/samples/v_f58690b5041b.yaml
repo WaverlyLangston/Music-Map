@@ -1,0 +1,92 @@
+collector: v_f58690b5041b
+name: "Jazz at Lincoln Center (+ Dizzy's Club)"
+checked_at: "2026-12-14T00:32Z"
+checked_by: claude-hand-check
+pages:
+  - https://jazz.org/concerts-events/calendar/
+  - https://ticketing.jazz.org/21940/21943
+  - https://ticketing.jazz.org/21940/21944
+  - https://ticketing.jazz.org/21954/21955
+  - https://ticketing.jazz.org/21967/21970
+notes: >-
+  Calendar is a month grid; clicking a day shows "Events on <date>" with local times (e.g. 7:00 pm) and a color
+  for room (red = Dizzy's, blue = Main Stage). Clicking an entry opens a ticketing.jazz.org page per set with the
+  date/time, description, PERFORMANCE LINEUP and seating prices (or "Sold Out!"). Times are New York local as shown.
+  Night 1 restricted to room Dizzy's: on Dec 16 the calendar shows Big Band Holidays (JLCO with Catherine Russell and
+  Georgia Heers) 7:00 pm on Main Stage and The Pan-American Nutcracker Suite at Dizzy's at 7:00 pm and 9:00 pm; the
+  two Dizzy's sets are recorded as two events because each has its own ticketing page and prices. Dec 21 and Dec 27
+  samples are Dizzy's shows (only Dizzy's entries listed those days); both pages say "Sold Out!" and show no prices.
+  Dizzy's pages also state a $25 food/beverage minimum per person. No doors time or age policy seen on the pages
+  read. Cookie banner and a newsletter popup were closed without consenting.
+nights:
+  - date: "2026-12-16"
+    room: "Dizzy's"
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: "Dizzy's"
+    page: https://jazz.org/concerts-events/calendar/
+    event_url: https://ticketing.jazz.org/21940/21943
+    title_raw: "The Pan-American Nutcracker Suite: Joe McCarthy's NY Afro Bop Alliance Big Band"
+    event_name: "The Pan-American Nutcracker Suite"
+    performers: [Joe McCarthy, John Walsh, John Chudoba, Jason Prover, Diego Urcola, Joe Fiedler, John Yao, Sam Blakeslee, James Borowski, Dave Pietro, Andrew Gould, Steve Kenyon, Luis Hernandez, Frank Basile, Alex Brown, Boris Kozlov, Vinny Valentino, Victor Rendon]
+    performers_from: lineup
+    price: {free: false, min: 30.0, max: 60.0, text: "Table Seating $30.00 - $60.00; Bar Seating $30.00 - $60.00"}
+    ticket_url: https://ticketing.jazz.org/21940/21943
+    doors: null
+    status: scheduled
+    age: null
+    performer_links: {}
+    unsure: [performers]
+    note: "Page date 'Wednesday, Dec 16, 2026 7:00PM'. Lineup lists Nick Marchione marked '12/15 only', excluded here; lineup is for the run, not confirmed per set. $25 food/beverage minimum per person at Dizzy's not included in price."
+  - date: "2026-12-16"
+    starts: ["21:00"]
+    room: "Dizzy's"
+    page: https://jazz.org/concerts-events/calendar/
+    event_url: https://ticketing.jazz.org/21940/21944
+    title_raw: "The Pan-American Nutcracker Suite: Joe McCarthy's NY Afro Bop Alliance Big Band"
+    event_name: "The Pan-American Nutcracker Suite"
+    performers: [Joe McCarthy, John Walsh, John Chudoba, Jason Prover, Diego Urcola, Joe Fiedler, John Yao, Sam Blakeslee, James Borowski, Dave Pietro, Andrew Gould, Steve Kenyon, Luis Hernandez, Frank Basile, Alex Brown, Boris Kozlov, Vinny Valentino, Victor Rendon]
+    performers_from: lineup
+    price: {free: false, min: 30.0, max: 55.0, text: "Table and Bar Seating $30.00 - $55.00"}
+    ticket_url: https://ticketing.jazz.org/21940/21944
+    doors: null
+    status: scheduled
+    age: null
+    performer_links: {}
+    unsure: [performers]
+    note: "Same lineup caveat as the 7:00 PM set (Nick Marchione '12/15 only' excluded)."
+  - date: "2026-12-21"
+    starts: ["19:00"]
+    room: "Dizzy's"
+    page: https://jazz.org/concerts-events/calendar/
+    event_url: https://ticketing.jazz.org/21954/21955
+    title_raw: "Matt Wilson’s Christmas Tree-O"
+    event_name: "Matt Wilson’s Christmas Tree-O"
+    performers: [Jeff Lederer, Paul Sikivie, Matt Wilson]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ticketing.jazz.org/21954/21955
+    doors: null
+    status: sold_out
+    age: null
+    performer_links: {}
+    unsure: []
+    note: "Page date 'Monday, Dec 21, 2026 7:00PM', shows 'Sold Out!' and no prices. Also a 9:00 PM set the same night. Lineup order as on page: Jeff Lederer (saxophone), Paul Sikivie (bass), Matt Wilson (drums)."
+  - date: "2026-12-27"
+    starts: ["17:00"]
+    room: "Dizzy's"
+    page: https://jazz.org/concerts-events/calendar/
+    event_url: https://ticketing.jazz.org/21967/21970
+    title_raw: "Carlos Henriquez Nonet"
+    event_name: "Carlos Henriquez Nonet"
+    performers: [Carlos Henriquez, Marshall Gilkes, Melissa Aldana, Mike Rodriguez, Terell Stafford, Anthony Almonte, Jeremy Bosch, Robert Rodriguez, Obed Calvaire]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ticketing.jazz.org/21967/21970
+    doors: null
+    status: sold_out
+    age: null
+    performer_links: {}
+    unsure: []
+    note: "Page date 'Sunday, Dec 27, 2026 5:00PM', shows 'Sold Out!' and no prices. Also a 7:30 PM set the same night."

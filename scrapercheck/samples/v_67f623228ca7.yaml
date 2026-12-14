@@ -1,0 +1,63 @@
+collector: v_67f623228ca7
+name: Friends and Lovers
+checked_at: "2026-12-14T01:10Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.fnlbk.com/upcoming
+  - https://www.fnlbk.com/upcoming/2026/12/16/1ablvs75ruijusy12z4eqdnyxedhgu
+  - https://www.fnlbk.com/upcoming/2026/12/23/open-jams
+  - https://www.fnlbk.com/upcoming/2026/12/30/salsa-nama
+notes: "Squarespace event list; the list shows dates and titles but not times, so start times come from each detail page (venue local time). Dec 16 has a single listing. The next dated event after Dec 21 is Dec 23 (Open Jams); the next on or after Dec 27 is Dec 30 (Salsa Na'Ma)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://www.fnlbk.com/upcoming/2026/12/16/1ablvs75ruijusy12z4eqdnyxedhgu
+    event_url: https://www.fnlbk.com/upcoming/2026/12/16/1ablvs75ruijusy12z4eqdnyxedhgu
+    title_raw: "South Brooklyn Sanctuary's Date an Advocate fundraiser"
+    music: false        # dating fundraiser
+    event_name: "South Brooklyn Sanctuary's Date an Advocate fundraiser"
+    performers: []
+    performers_from: title
+    price: {free: false, min: 25, max: 25, text: "Tickets are $25. All proceeds benefit South Brooklyn Sanctuary"}
+    ticket_url: https://givebutter.com/dateanadvocateholidays
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Detail page: Wednesday, December 16, 2026, 7:00 PM - Thursday, December 17, 2026, 12:00 AM. Benefit event, no performers named. Tickets button goes to givebutter.com."
+  - date: "2026-12-23"
+    starts: ["20:00"]
+    room: null
+    page: https://www.fnlbk.com/upcoming/2026/12/23/open-jams
+    event_url: https://www.fnlbk.com/upcoming/2026/12/23/open-jams
+    title_raw: "Open Jams"
+    event_name: "Open Jams"
+    performers: []
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "8PM • Free entry • One drink minimum to play"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Detail page: 8:00 PM - 12:00 AM, tagged Live Music. 'Hosted by @thunderouscaption + @ianwexx' (Instagram handles of the hosts); open jam, so no fixed lineup. Hosts not recorded as performers."
+  - date: "2026-12-30"
+    starts: ["19:00"]
+    room: null
+    page: https://www.fnlbk.com/upcoming/2026/12/30/salsa-nama
+    event_url: https://www.fnlbk.com/upcoming/2026/12/30/salsa-nama
+    title_raw: "Salsa Na'Ma"
+    event_name: "Salsa Na'Ma"
+    performers: [DJ Woof]
+    performers_from: lineup
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "Detail page: Wednesday, December 30, 2026, 7:00 PM - Thursday, December 31, 2026, 12:00 AM. Text: 'an all-vinyl salsa night led by resident DJ Woof!' and '21+'. Tagged DJ. No price or ticket link shown."

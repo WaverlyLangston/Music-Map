@@ -1,0 +1,61 @@
+collector: v_6b0524b532a0
+name: Starr Bar
+checked_at: "2026-12-14T01:20Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.starrbar.com/events
+  - https://www.starrbar.com/events/punjabiyan-di-shana
+notes: "Squarespace event list (venue local time). Upcoming section: Dec 13, Dec 15 (2), Dec 16 (1), Dec 17 (2), Dec 21 (1), Dec 29 (1); past events listed below a separator. Dec 16 has a single event; the detail page's Previous/Next links (Dec 15 / Dec 17) confirm no other Dec 16 listing. No event dated Dec 27 or 28; next is Dec 29. Many listings are non-music (film, comedy, drag)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["18:00"]
+    room: null
+    page: https://www.starrbar.com/events/punjabiyan-di-shana
+    event_url: https://www.starrbar.com/events/punjabiyan-di-shana
+    title_raw: "Dirty Dancing"
+    event_name: "Dirty Dancing"
+    performers: [dj.pinkting]
+    performers_from: lineup
+    performer_links: {dj.pinkting: "https://www.instagram.com/dj.pinkting/"}
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "6:00 PM - 9:00 PM. Fundraiser for BK ROT's Blackgold season (composting); 'music by @dj.pinkting' (Instagram handle only, no proper name). Text says 'Get your tickets asap!' but shows no price and no ticket link. URL slug (punjabiyan-di-shana) does not match the title. List and detail page agree."
+  - date: "2026-12-21"
+    starts: ["20:00"]
+    room: null
+    page: https://www.starrbar.com/events
+    event_url: https://www.starrbar.com/events/artvslife
+    title_raw: "Art vs Life Open Mic"
+    event_name: "Art vs Life Open Mic"
+    performers: []
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: "17:00"
+    status: scheduled
+    age: null
+    unsure: [doors, starts]
+    note: "Listed 8:00 PM - 11:55 PM, but text says 'Doors at 5pm. Sign ups at 7pm.' and 'There is always a featured performer' (not named). Hosted by @ArtvsLifenyc; ends with karaoke. Detail page not opened."
+  - date: "2026-12-29"
+    starts: ["18:00"]
+    room: null
+    page: https://www.starrbar.com/events
+    event_url: https://www.starrbar.com/events/ksmain
+    title_raw: "HRTuesday!"
+    event_name: "HRTuesday!"
+    performers: []
+    performers_from: title
+    price: {free: false, min: 15, max: null, text: "Suggested donation is $15+"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price]
+    note: "Tue Dec 29 6:00 PM - Wed Dec 30 2:00 AM. Monthly trans community fundraiser (drag, burlesque, comedy, musicians); no performers named. Price is a suggested donation. Detail page not opened."

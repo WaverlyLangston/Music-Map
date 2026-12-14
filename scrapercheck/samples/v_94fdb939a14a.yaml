@@ -1,0 +1,62 @@
+collector: v_94fdb939a14a
+name: Pianos
+checked_at: "2026-12-14T00:44Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/pianos-showroom-bpxm?lng=en-US
+  - https://dice.fm/event/k67gb9-delicate-steve-holiday-show-16th-dec-pianos-showroom-new-york-tickets?lng=en-US
+  - https://dice.fm/event/992oro-karaoke-night-holiday-edition-hosted-by-nino-22nd-dec-pianos-showroom-new-york-tickets?lng=en-US
+  - https://dice.fm/event/5w3dr8-theywantnick-live-at-pianos-27th-dec-pianos-showroom-new-york-tickets?lng=en-US
+notes: "DICE venue page 'Pianos: Showroom': list shows title, date and one price; times, doors, age and category on event pages, which show times in EST (venue local). List links /event/<id> redirect to slug URLs (recorded). Buy now is on the event page itself (ticket_url = event page). Dec 16 has a single listing (Delicate Steve Holiday Show; a second Delicate Steve Holiday Show is listed Thu Dec 17). Dec 21 has no listing; first date on/after Dec 21 is Tue Dec 22. Dec 27 has one listing."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/k67gb9-delicate-steve-holiday-show-16th-dec-pianos-showroom-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/k67gb9-delicate-steve-holiday-show-16th-dec-pianos-showroom-new-york-tickets
+    title_raw: "Delicate Steve Holiday Show"
+    event_name: "Delicate Steve Holiday Show"
+    performers: [Delicate Steve]
+    performers_from: title
+    price: {free: false, min: 28.33, max: 28.33, text: "$28.33"}
+    ticket_url: https://dice.fm/event/k67gb9-delicate-steve-holiday-show-16th-dec-pianos-showroom-new-york-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Wed, Dec 16, 7:00 PM EST'; doors 7:00 PM EST. Category: Gigs. No lineup section; name from title/About ('Delicate Steve is back at Pianos for his Holiday Show!')."
+  - date: "2026-12-22"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/992oro-karaoke-night-holiday-edition-hosted-by-nino-22nd-dec-pianos-showroom-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/992oro-karaoke-night-holiday-edition-hosted-by-nino-22nd-dec-pianos-showroom-new-york-tickets
+    title_raw: "KARAOKE NIGHT • Holiday Edition • hosted by Nino!"
+    event_name: "KARAOKE NIGHT • Holiday Edition • hosted by Nino!"
+    performers: [Oh Lordy, Tállia, Biker Jake]
+    performers_from: title
+    price: {free: false, min: 10, max: 10, text: "$10"}
+    ticket_url: https://dice.fm/event/992oro-karaoke-night-holiday-edition-hosted-by-nino-22nd-dec-pianos-showroom-new-york-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: [performers]
+    note: "'Tue, Dec 22, 7:00 PM EST'; doors 7:00 PM EST. Category: Gigs. No lineup section; About text: 'Featuring sets by Oh Lordy, Tállia; Holiday vinyl set by Biker Jake; $10 DOS; 21+'. Host Nino named in title. Performers taken from the About text (not a lineup field and not the title), so unsure."
+  - date: "2026-12-27"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/5w3dr8-theywantnick-live-at-pianos-27th-dec-pianos-showroom-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/5w3dr8-theywantnick-live-at-pianos-27th-dec-pianos-showroom-new-york-tickets
+    title_raw: "TheyWantNick • Live at Pianos"
+    event_name: "TheyWantNick • Live at Pianos"
+    performers: [TheyWantNick]
+    performers_from: title
+    price: {free: false, min: 17, max: 17, text: "$17"}
+    ticket_url: https://dice.fm/event/5w3dr8-theywantnick-live-at-pianos-27th-dec-pianos-showroom-new-york-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: [price]
+    note: "'Sun, Dec 27, 7:00 PM EST'; doors 7:00 PM EST. Category: Gigs. Price box shows $17 (list also $17) but About text says '$15 ADV / $20 DOS', so price unsure."

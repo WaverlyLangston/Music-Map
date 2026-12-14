@@ -1,0 +1,46 @@
+collector: v_5def65d87e62
+name: Soho Live
+checked_at: "2026-12-14T01:05Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.soholivenyc.com/
+  - https://www.soholivenyc.com/tickets/
+  - https://www.soholivenyc.com/tickets/#/events/204743
+  - https://www.soholivenyc.com/tickets/#/events/208913
+notes: "Home page shows only an image carousel; the event list is on /tickets/ (linked from the home page 'Book Now'), script-rendered with hash detail dialogs (#/events/<id>) giving Show time, Doors open, Minimum age, Lineup. Only ONE December event is listed (Dec 18); next is Jan 9, 2027, which is both the first date on/after Dec 21 and on/after Dec 27, so only 2 events recorded. Tickets button exposes no URL in markup and was not clicked (ticket_url not recorded). No prices or performer links shown. Times are fixed venue times."
+nights:
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["21:30"]
+    room: null
+    page: https://www.soholivenyc.com/tickets/#/events/204743
+    event_url: https://www.soholivenyc.com/tickets/#/events/204743
+    title_raw: "A Very Lemon Christmas Featuring - Phantom Lemon + Skylar Regan + Narrow's End"
+    event_name: "A Very Lemon Christmas Featuring - Phantom Lemon + Skylar Regan + Narrow's End"
+    performers: [Phantom Lemon, Skylar Regan, Narrow's End]
+    performers_from: title
+    price: {free: null, min: null, max: null, text: null}
+    doors: "21:30"
+    status: scheduled
+    age: "21+"
+    performer_links: {}
+    unsure: [title_raw, performers]
+    note: "Headline 'A Very Lemon Christmas', subtitle 'Featuring - Phantom Lemon + Skylar Regan + Narrow's End'. Friday December 18, Show time 9:30 PM, Doors open 9:30 PM, Minimum age 21 and over. The structured Lineup section lists only Skylar Regan and Narrow's End (Phantom Lemon only in subtitle/flyer)."
+  - date: "2027-01-09"
+    starts: ["19:30"]
+    room: null
+    page: https://www.soholivenyc.com/tickets/#/events/208913
+    event_url: https://www.soholivenyc.com/tickets/#/events/208913
+    title_raw: "Copper Cross + Friends Featuring - Bad Timing"
+    event_name: "Copper Cross + Friends Featuring - Bad Timing"
+    performers: [Copper Cross, Bad Timing]
+    performers_from: title
+    price: {free: null, min: null, max: null, text: null}
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    performer_links: {}
+    unsure: [title_raw, performers]
+    note: "Saturday January 9, Show time 7:30 PM, Doors open 7:00 PM, 21 and over (description: 'This event is 21+'). Lineup section lists only Bad Timing; Copper Cross is the headline in the title."

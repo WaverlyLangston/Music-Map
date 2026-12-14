@@ -1,0 +1,62 @@
+collector: v_2e45df7926f4
+name: Bar Milagro
+checked_at: "2026-12-14T00:40Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.eventbrite.com/o/bar-milagro-120652893358
+  - https://www.eventbrite.com/e/smurfoudirty-x-rae-sada-tickets-2006229025020
+  - https://www.eventbrite.com/e/the-entrfied-band-tickets-2005802621636
+  - https://www.eventbrite.com/e/en-la-nota-new-years-tickets-2005309848739
+notes: "Eventbrite organizer page lists only 3 upcoming events (Dec 18, Dec 22, Dec 31). Times shown in event-local time (detail page time matches poster '10 PM'). Ticket purchase is on the Eventbrite event page, so ticket_url = event_url. Event URLs recorded without the ?aff= query."
+nights:
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["22:00"]
+    room: null
+    page: https://www.eventbrite.com/e/smurfoudirty-x-rae-sada-tickets-2006229025020
+    event_url: https://www.eventbrite.com/e/smurfoudirty-x-rae-sada-tickets-2006229025020
+    title_raw: "SMURFOUDIRTY x Rae Sada"
+    event_name: "SMURFOUDIRTY x Rae Sada"
+    performers: [SMURFOUDIRTY, Rae Sada]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://www.eventbrite.com/e/smurfoudirty-x-rae-sada-tickets-2006229025020
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Detail: 'Friday, December 18 • 10 PM - 4 AM'; button 'Reserve a spot'; poster says 'FREE WITH RSVP'. Description mentions Rae's show MENACE.FM (link http://menace.fm/)."
+  - date: "2026-12-22"
+    starts: ["20:00"]
+    room: null
+    page: https://www.eventbrite.com/e/the-entrfied-band-tickets-2005802621636
+    event_url: https://www.eventbrite.com/e/the-entrfied-band-tickets-2005802621636
+    title_raw: "The Entrfied Band"
+    event_name: "The Entrfied Band"
+    performers: [The Entrfied Band, Entrfied McCloud, Satish Robertson, Chris De Carmine]
+    performers_from: lineup
+    price: {free: false, min: 12.04, max: null, text: "From $12.04"}
+    ticket_url: https://www.eventbrite.com/e/the-entrfied-band-tickets-2005802621636
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Detail: 'Tuesday, December 22 • 8 PM - 12 AM'. Description lineup: Entrfied McCloud (keys), Satish Robertson (trumpet), Chris De Carmine (drums), plus surprise guests. Band name is the title; individual names only in description text."
+  - date: "2026-12-31"
+    starts: ["20:00"]
+    room: null
+    page: https://www.eventbrite.com/e/en-la-nota-new-years-tickets-2005309848739
+    event_url: https://www.eventbrite.com/e/en-la-nota-new-years-tickets-2005309848739
+    title_raw: "En La Nota New Years"
+    event_name: "En La Nota New Years"
+    performers: [xyb3rsex, Malo2k, Aaron Space Program, Jayda Abello]
+    performers_from: lineup
+    price: {free: false, min: 42.91, max: null, text: "From $42.91"}
+    ticket_url: https://www.eventbrite.com/e/en-la-nota-new-years-tickets-2005309848739
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Detail: 'Thursday, December 31 • 8 PM - 2 AM'. DJs named only in description text (xyb3rsex and Malo2k downstairs, Aaron Space Program and Jayda Abello upstairs). Poster shows $40 general / $200 VIP; price box 'From $42.91'."

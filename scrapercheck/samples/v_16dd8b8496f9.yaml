@@ -1,0 +1,70 @@
+collector: v_16dd8b8496f9
+name: The Pocket Jazz Club
+checked_at: "2026-12-14T00:25Z"
+checked_by: claude-hand-check
+pages:
+  - https://thepocketnyc.com/calendar/
+  - https://thepocketnyc.com/calendar/?query-0-page=2
+  - https://thepocketnyc.com/event/etienne-charles-creole-christmas/
+  - https://thepocketnyc.com/event/mingus-big-band-30/
+  - https://thepocketnyc.com/event/sun-ra-arkestra-holiday-for-soul-dance/
+notes: >-
+  List page shows date (or date range like "Dec 16-17") and title only, paginated ("There's more").
+  Each event page lists each date with set times (7:00pm and 9:00pm) and a ticket-tier dropdown with prices
+  (tickets are bought on the event page itself; ticket_url recorded as the event page, unsure).
+  A boilerplate Seating box on every event page says: "Unless noted above, doors for 7pm are at 6pm, and
+  doors for 9pm are at 8:30pm. There is a two item minimum per person per set." Doors recorded as the
+  first set's doors (18:00), unsure because each set has its own doors. Only one event listed on Dec 16.
+  Some tiers show "Sold Out" for one set only; the event as a whole is not sold out.
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00", "21:00"]
+    room: null
+    page: https://thepocketnyc.com/event/etienne-charles-creole-christmas/
+    event_url: https://thepocketnyc.com/event/etienne-charles-creole-christmas/
+    title_raw: "Etienne Charles: Creole Christmas with endea owens and shenel johns"
+    event_name: "Etienne Charles: Creole Christmas with endea owens and shenel johns"
+    performers: [Etienne Charles, Axel Tosca, Alden Helmuth, Shenel Johns, Alex Wintz, Endea Owens, Harvel Nakundi]
+    performers_from: lineup
+    price: {free: false, min: 40, max: 60, text: "VIP – $60.00; Table Seat – $50.00; Rail – $40.00"}
+    ticket_url: https://thepocketnyc.com/event/etienne-charles-creole-christmas/
+    doors: "18:00"
+    status: scheduled
+    age: null
+    unsure: [doors, ticket_url]
+    note: "Runs Dec 16-17 (list shows 'Dec 16-17'); this is the Dec 16 night. 9:00pm set: VIP $60 Sold Out. Doors from boilerplate: 6pm for 7pm set, 8:30pm for 9pm set. Two item minimum per person per set. Lineup on detail page with instruments (Trumpet/Percussion, Piano, Saxophone, Vocals, Guitar, Bass, Drums). A Spotify embed for Etienne Charles appears but shows no link URL."
+  - date: "2026-12-21"
+    starts: ["19:00", "21:00"]
+    room: null
+    page: https://thepocketnyc.com/event/mingus-big-band-30/
+    event_url: https://thepocketnyc.com/event/mingus-big-band-30/
+    title_raw: "Mingus Big Band"
+    event_name: "Mingus Big Band"
+    performers: [Mingus Big Band]
+    performers_from: title
+    price: {free: false, min: 25, max: 35, text: "Table Seat – $30.00; Rail – $25.00; VIP – $35.00"}
+    ticket_url: https://thepocketnyc.com/event/mingus-big-band-30/
+    doors: "18:00"
+    status: scheduled
+    age: null
+    unsure: [doors, ticket_url]
+    note: "7:00pm set: VIP $35 Sold Out. Two item minimum per person per set. Doors from boilerplate (6pm / 8:30pm)."
+  - date: "2026-12-27"
+    starts: ["19:00", "21:00"]
+    room: null
+    page: https://thepocketnyc.com/event/sun-ra-arkestra-holiday-for-soul-dance/
+    event_url: https://thepocketnyc.com/event/sun-ra-arkestra-holiday-for-soul-dance/
+    title_raw: "Sun Ra Arkestra: Holiday for Soul Dance"
+    event_name: "Sun Ra Arkestra: Holiday for Soul Dance"
+    performers: [Sun Ra Arkestra]
+    performers_from: title
+    price: {free: false, min: 35, max: 60, text: "Table Seat – $45.00; Rail – $35.00; VIP – $60.00"}
+    ticket_url: https://thepocketnyc.com/event/sun-ra-arkestra-holiday-for-soul-dance/
+    doors: "18:00"
+    status: scheduled
+    age: null
+    unsure: [doors, ticket_url]
+    note: "Two item minimum per person per set. Doors from boilerplate (6pm / 8:30pm)."

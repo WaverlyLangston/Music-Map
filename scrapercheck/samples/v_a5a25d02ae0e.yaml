@@ -1,0 +1,62 @@
+collector: v_a5a25d02ae0e
+name: Superior Ingredients
+checked_at: "2026-12-14T17:55Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.si-bk.com/shows
+  - https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-a5mj5-ezy6j-kw9ah
+  - https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-3glh6-hncpe-2mzmh-dx98f-zjbaf
+  - https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-3glh6-hncpe-2mzmh-dx98f-zjbaf-wn6yz
+notes: "Squarespace 'UPCOMING SHOWS' list (followed by past events). Upcoming after Dec 16: Trinity Dec 18 10PM-4AM, Markus Schulz Dec 19 2-10PM, two Joonbug NYE listings Dec 31 9PM-4AM (The Roof / The Room), then Twin Diplomacy Jan 17. Nothing on Dec 16-17, so night 1 = Dec 18 (Trinity only). First dates on/after Dec 21 and Dec 27 are both Dec 31; one NYE listing used for each. Times shown in venue local (browser UTC shows 10:00 PM, not converted). No prices on site; tickets via DICE. Detail pages say 'This is a 21+ event | Valid ID must be shown at door'. Venue has two rooms (The Roof, The Room/main room) shown as categories; batch lists no rooms so room left null. Several TICKETS buttons point at a different event's DICE page."
+nights:
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["22:00"]
+    room: null
+    page: https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-a5mj5-ezy6j-kw9ah
+    event_url: https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-a5mj5-ezy6j-kw9ah
+    title_raw: "Trinity"
+    event_name: "Trinity"
+    performers: [Trinity]
+    performers_from: title
+    price: null
+    ticket_url: https://dice.fm/event/2ola8m-trinity-18th-dec-superior-ingredients-main-room-new-york-tickets?lng=en-US
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [ticket_url]
+    note: "Fri Dec 18 10:00 PM - Sat 4:00 AM. Flyer image links to the Trinity DICE page (recorded, says 'main room'); the TICKETS button instead links to the Jan 17 Twin Diplomacy DICE page (site error). Posted in category 'The Roof' while DICE says main room. Flyer reads 'Control presents TRINITTY'."
+  - date: "2026-12-31"
+    starts: ["21:00"]
+    room: null
+    page: https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-3glh6-hncpe-2mzmh-dx98f-zjbaf
+    event_url: https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-3glh6-hncpe-2mzmh-dx98f-zjbaf
+    title_raw: "Joonbug NYE 2027 (The Roof)"
+    event_name: "Joonbug NYE 2027"
+    performers: []
+    performers_from: null
+    price: null
+    ticket_url: https://dice.fm/event/7d96nv-superior-ingredients-roof-31st-dec-the-roof-at-superior-ingredients-new-york-tickets
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "First event on/after Dec 21. Thu Dec 31 9:00 PM - Fri Jan 1 4:00 AM, The Roof (per title and DICE). No performers named. Posted in both The Roof and The Room categories."
+  - date: "2026-12-31"
+    starts: ["21:00"]
+    room: null
+    page: https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-3glh6-hncpe-2mzmh-dx98f-zjbaf-wn6yz
+    event_url: https://www.si-bk.com/shows/nfybjkgnm9ehzyj-ac7le-dm89r-xbjhs-722rw-bab9r-far5g-5tsep-knaj6-pt9hl-3glh6-hncpe-2mzmh-dx98f-zjbaf-wn6yz
+    title_raw: "Joonbug NYE 2027 (The Room)"
+    event_name: "Joonbug NYE 2027"
+    performers: []
+    performers_from: null
+    price: null
+    ticket_url: https://dice.fm/event/av862x-superior-ingredients-room-31st-dec-superior-ingredients-main-room-new-york-tickets
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [ticket_url]
+    note: "Used for the on/after-Dec-27 sample (first such date is Dec 31). Main room listing, 9:00 PM - 4:00 AM. Flyer image and TABLE SERVICES link to the Room DICE page (recorded); the TICKETS button points to the Roof DICE page."

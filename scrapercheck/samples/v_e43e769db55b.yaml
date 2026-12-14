@@ -1,0 +1,79 @@
+collector: v_e43e769db55b
+name: One Flight Up
+checked_at: "2026-12-14T17:15Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.oneflightupjazz.com/live-music-calendar
+  - https://www.oneflightupjazz.com/live-music-calendar/ctgd53hbsys7cd4-xw9a8-ypszf-h6kcy-al5dl
+  - https://www.oneflightupjazz.com/live-music-calendar/asaf-yuria
+  - https://www.oneflightupjazz.com/live-music-calendar/the-anas-reno-quartet-lk9jp
+  - https://www.oneflightupjazz.com/live-music-calendar/vocal-jam-session-2decn-zgy94-b5rad-mesll-7amh3-7k7dw-fkhbj-lcbsl
+notes: "Squarespace event list; list items show no times (time element empty) but an excerpt with lineup ('Name - instrument' lines), 'No cover' text or host, and a Resy 'Book Now' link. Detail pages show date and time range (venue local; browser UTC shows 7:00 PM so not converted). No prices shown for headline sets. Dec 16 lists 2 events (Keyed Up 4-6p, Asaf Yuria). Dec 21 has none; Dec 22 is first date on/after Dec 21 (3 events; Anaïs Reno sampled). Dec 27-28 have none; Dec 29 first on/after Dec 27 (2 events; Vocal Jam sampled)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["16:00"]
+    room: null
+    page: https://www.oneflightupjazz.com/live-music-calendar/ctgd53hbsys7cd4-xw9a8-ypszf-h6kcy-al5dl
+    event_url: https://www.oneflightupjazz.com/live-music-calendar/ctgd53hbsys7cd4-xw9a8-ypszf-h6kcy-al5dl
+    title_raw: "Live Jazz with KEYED UP!"
+    event_name: "Live Jazz with KEYED UP!"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "No cover!"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "4:00 PM - 6:00 PM. Detail: 'Early bird special! Enjoy FREE live jazz sponsored in part by KEYED UP! - a program of www.jazzgeneration.org. No cover! Tuesday-Friday, 4-6p.' No musicians named; 'KEYED UP!' is a program, not an act."
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://www.oneflightupjazz.com/live-music-calendar/asaf-yuria
+    event_url: https://www.oneflightupjazz.com/live-music-calendar/asaf-yuria
+    title_raw: "Asaf Yuria"
+    event_name: "Asaf Yuria"
+    performers: [Asaf Yuria, Saul Rubin, Will Gorman, Aaron Seeber]
+    performers_from: lineup
+    price: null
+    ticket_url: https://resy.com/cities/new-york-ny/venues/one-flight-up?date=2026-12-16&seats=2
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "7:00 PM - 9:30 PM on detail page. Lineup from list excerpt: Asaf Yuria - saxophone, Saul Rubin - guitar, Will Gorman - organ, Aaron Seeber - drums (detail page shows no lineup). Link is a Resy table reservation ('Book Now' / 'Reserve on Resy'), not a ticket."
+  - date: "2026-12-22"
+    starts: ["19:00"]
+    room: null
+    page: https://www.oneflightupjazz.com/live-music-calendar/the-anas-reno-quartet-lk9jp
+    event_url: https://www.oneflightupjazz.com/live-music-calendar/the-anas-reno-quartet-lk9jp
+    title_raw: "The Anaïs Reno Quartet"
+    event_name: "The Anaïs Reno Quartet"
+    performers: [Anaïs Reno]
+    performers_from: lineup
+    price: null
+    ticket_url: https://resy.com/cities/new-york-ny/venues/one-flight-up?date=2026-12-22&seats=2
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "7:00 PM - 9:30 PM. List excerpt lineup: 'Anaïs Reno - vocals' only; detail page is a long bio. Resy reservation link."
+  - date: "2026-12-29"
+    starts: ["22:00"]
+    room: null
+    page: https://www.oneflightupjazz.com/live-music-calendar/vocal-jam-session-2decn-zgy94-b5rad-mesll-7amh3-7k7dw-fkhbj-lcbsl
+    event_url: https://www.oneflightupjazz.com/live-music-calendar/vocal-jam-session-2decn-zgy94-b5rad-mesll-7amh3-7k7dw-fkhbj-lcbsl
+    title_raw: "Vocal Jam Session"
+    event_name: "Vocal Jam Session"
+    performers: [Matt Baker]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "No cover/1 drink minimum."}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Detail page time 10:00 PM - 11:30 PM; text '10:00p-close. No cover/1 drink minimum.' Purchase minimum: 1 drink. Host only on list excerpt: 'Guest hosted by Matt Baker.' (not on detail page)."

@@ -1,0 +1,67 @@
+collector: v_ad00b3f6578d
+name: Brooklyn Art Haus
+checked_at: "2026-12-14T00:50Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.eventbrite.com/o/brooklyn-art-haus-65148790433
+notes: "Eventbrite organizer page. The default Upcoming list shows each recurring series once (at its next date); the page's date picker lists every occurrence with occurrence-specific URLs, so dates were read via the picker (Dec 16 and Dec 23). The picker filters by UTC day but listed dates/times are New York local (Eventbrite shows event-local time). Picker marks Dec 21, 22, 24-29 as having no events. Mostly theatre/comedy/workshops; one listing (Vinyl Night) is at 'The MOUTH'. Values read from the list only (detail pages not opened). Ticket purchase is on the Eventbrite event page (ticket_url = event_url). URLs recorded without ?aff=."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:15"]
+    room: null
+    page: https://www.eventbrite.com/o/brooklyn-art-haus-65148790433
+    event_url: https://www.eventbrite.com/e/shut-up-and-write-at-brooklyn-art-haus-tickets-2005946641403
+    title_raw: "Shut Up and Write at Brooklyn Art Haus"
+    event_name: "Shut Up and Write at Brooklyn Art Haus"
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://www.eventbrite.com/e/shut-up-and-write-at-brooklyn-art-haus-tickets-2005946641403
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Recurring writing meetup; 'Sales end soon' badge."
+  - date: "2026-12-16"
+    starts: ["19:30"]
+    room: null
+    page: https://www.eventbrite.com/o/brooklyn-art-haus-65148790433
+    event_url: https://www.eventbrite.com/e/cirkus-moxie-lab-tickets-2005418201826
+    title_raw: "Cirkus Moxie Lab"
+    event_name: "Cirkus Moxie Lab"
+    price: {free: false, min: 23.25, max: null, text: "From $23.25"}
+    ticket_url: https://www.eventbrite.com/e/cirkus-moxie-lab-tickets-2005418201826
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'Sales end soon' badge. Default list showed a different occurrence URL (tickets-2005418124595) for the same series at the same date before the date filter was applied."
+  - date: "2026-12-23"
+    starts: ["19:00"]
+    room: null
+    page: https://www.eventbrite.com/o/brooklyn-art-haus-65148790433
+    event_url: https://www.eventbrite.com/e/the-idiots-hour-tickets-2005725272282
+    title_raw: "The Idiot's Hour"
+    event_name: "The Idiot's Hour"
+    price: {free: false, min: 12.63, max: null, text: "From $12.63"}
+    ticket_url: https://www.eventbrite.com/e/the-idiots-hour-tickets-2005725272282
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "First date on/after Dec 21 with events is Dec 23 (also Shut Up and Write 7:15 PM)."
+  - date: "2026-12-30"
+    starts: ["19:15"]
+    room: null
+    page: https://www.eventbrite.com/o/brooklyn-art-haus-65148790433
+    event_url: https://www.eventbrite.com/e/shut-up-and-write-at-brooklyn-art-haus-tickets-2005946643409
+    title_raw: "Shut Up and Write at Brooklyn Art Haus"
+    event_name: "Shut Up and Write at Brooklyn Art Haus"
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://www.eventbrite.com/e/shut-up-and-write-at-brooklyn-art-haus-tickets-2005946643409
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Only listing on Dec 30, the first date on/after Dec 27 with events (next: Dec 31 'Yalla! NYE Bash' 9:00 PM From $23.25)."

@@ -1,0 +1,47 @@
+collector: v_e13234d876be
+name: Saint Vitus
+checked_at: "2026-12-14T00:28Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/saint-vitus-rgrv?lng=en-US
+  - https://dice.fm/event/2wn6po-eyehategod-melissa-sunrot-16th-dec-saint-vitus-new-york-city-tickets?lng=en-US
+  - https://dice.fm/event/vv3ryv-new-years-eve-time-travel-31st-dec-saint-vitus-new-york-city-tickets?lng=en-US
+notes: "DICE venue page for Saint Vitus. List shows title, date and one price; times, doors, age and category read on event pages, which show times in EST (venue local, no conversion). List links /event/<id> redirect to slug URLs (recorded). Buy now / wait list is on the event page itself (ticket_url = event page). Night 1 is Wed Dec 16 with a single listing (Eyehategod, Melissa, Sunrot). Nothing listed Dec 21-30; the first listing on/after Dec 21 and on/after Dec 27 is the same event, Thu Dec 31 'New Year's Eve: Time Travel', recorded once."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["18:00"]
+    room: null
+    page: https://dice.fm/event/2wn6po-eyehategod-melissa-sunrot-16th-dec-saint-vitus-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/2wn6po-eyehategod-melissa-sunrot-16th-dec-saint-vitus-new-york-city-tickets
+    title_raw: "Eyehategod, Melissa, Sunrot"
+    event_name: "Eyehategod, Melissa, Sunrot"
+    performers: [Sunrot, Melissa, Eyehategod]
+    performers_from: lineup
+    price: {free: false, min: 47.28, max: 47.28, text: "$47.28"}
+    ticket_url: https://dice.fm/event/2wn6po-eyehategod-melissa-sunrot-16th-dec-saint-vitus-new-york-city-tickets
+    doors: "18:00"
+    status: sold_out
+    age: "21+"
+    unsure: []
+    note: "'Wed, Dec 16, 6:00 PM EST'; doors 6:00 PM EST. Category: Gigs. Price box shows $47.28 with 'Join the wait list for tickets' / 'Join now' instead of Buy now, recorded as sold_out. Lineup section reads 'Sunrot, Melissa, Eyehategod' (reverse of title order; no artist links). About: 'A SAINT VITUS CLASSIC ... in collaboration with ... Rocks Off NYC'."
+  - date: "2026-12-31"
+    starts: ["21:00"]
+    room: null
+    page: https://dice.fm/event/vv3ryv-new-years-eve-time-travel-31st-dec-saint-vitus-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/vv3ryv-new-years-eve-time-travel-31st-dec-saint-vitus-new-york-city-tickets
+    title_raw: "New Year's Eve: Time Travel"
+    event_name: "New Year's Eve: Time Travel"
+    performers: [Alex English, Andi, 80's Baby, Ohaileigh, Boiled Angel, Anarchy 99 (DJs), Hatechild]
+    performers_from: lineup
+    price: {free: false, min: 26.27, max: null, text: "From $26.27"}
+    ticket_url: https://dice.fm/event/vv3ryv-new-years-eve-time-travel-31st-dec-saint-vitus-new-york-city-tickets
+    doors: "21:00"
+    status: scheduled
+    age: "21+"
+    performer_links:
+      Andi: {dice: "https://dice.fm/artist/andi-q523a"}
+    unsure: [performers, price]
+    note: "'Thu, Dec 31, 2026, 9:00 PM EST'; doors 9:00 PM EST. Category: DJ. Price box 'From $26.27' (tiered; max not shown). Lineup section lists, in order: Alex English, Andi, 80's Baby, Andi (again), Ohaileigh, Boiled Angel, Special Guest, Anarchy 99 (DJs), Hatechild; duplicate Andi and the 'Special Guest' placeholder left out, so performers unsure. Presented with Synthicide + Melting Point per About."

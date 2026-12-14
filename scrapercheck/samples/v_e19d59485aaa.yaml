@@ -1,0 +1,71 @@
+collector: v_e19d59485aaa
+name: Village Vanguard
+checked_at: "2026-12-14T00:29Z"
+checked_by: claude-hand-check
+pages:
+  - https://villagevanguard.com/
+  - https://villagevanguard.com/faq
+  - https://vv.squadup.com/artists
+  - https://vv.squadup.com/artists/kenny-barron-sextet
+  - https://vv.squadup.com/artists/vanguard-jazz-orchestra-december
+  - https://vv.squadup.com/artists/kenny-barron-quartet
+notes: >-
+  Homepage lists weekly engagements by date range with lineup (Kenny Barron Sextet December 15 - December 20;
+  Vanguard Jazz Orchestra "Every Monday Night"; Kenny Barron Quartet December 22 - December 27) and a TICKETS button
+  that goes to the SquadUp ticket page (vv.squadup.com). No per-event page, set times or prices on the venue site.
+  Set times and doors come from the FAQ only ("8:00 p.m. and 10:00 p.m."; seating 7:00 p.m. / 9:30 p.m.; minimum
+  age 15), so starts/doors/age are marked unsure. SquadUp pages showed no prices: Kenny Barron Sextet "all tickets for
+  this artist are sold out"; VJO date list shows Monday, December 21 (Sold Out); Kenny Barron Quartet shows Sunday,
+  December 27 (Sold Out). Price recorded null. One drink minimum per person (FAQ). Only one show per night.
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["20:00", "22:00"]
+    room: null
+    page: https://villagevanguard.com/
+    event_url: null
+    title_raw: "KENNY BARRON SEXTET"
+    event_name: "KENNY BARRON SEXTET"
+    performers: [Kenny Barron, Immanuel Wilkins, Elena Pinderhughes, Gregoire Maret, Kenoa Mendenhall, Johnathan Blake]
+    performers_from: lineup
+    price: null
+    ticket_url: https://vv.squadup.com/artists/kenny-barron-sextet
+    doors: "19:00"
+    status: sold_out
+    age: "15+"
+    unsure: [starts, doors, age]
+    note: "Run December 15 - December 20. Lineup: Kenny Barron - Piano; Immanuel Wilkins - Saxophone; Elena Pinderhughes - Flute; Gregoire Maret - Harmonica; Kenoa Mendenhall - Bass; Johnathan Blake - Drums. Sold out per SquadUp page (whole run). Times/doors/age from FAQ, not the listing."
+  - date: "2026-12-21"
+    starts: ["20:00", "22:00"]
+    room: null
+    page: https://villagevanguard.com/
+    event_url: null
+    title_raw: "VANGUARD JAZZ ORCHESTRA"
+    event_name: "VANGUARD JAZZ ORCHESTRA"
+    performers: [Ted Nash, Billy Drewes, Rich Perry, Ralph Lalama, Gary Smulyan, Brian Pareschi, Jon Shaw, Terell Stafford, Scott Wendholt, Dion Tucker, Jason Jackson, Robert Edwards, Max Seigel, Adam Birnbaum, David Wong, John Riley]
+    performers_from: lineup
+    price: null
+    ticket_url: https://vv.squadup.com/artists/vanguard-jazz-orchestra-december
+    doors: "19:00"
+    status: sold_out
+    age: "15+"
+    unsure: [starts, doors, age, performers]
+    note: "Homepage block 'Every Monday Night' (no specific dates); SquadUp lists Monday, December 21 (Sold Out). Lineup by section (saxophones, trumpets, trombones, rhythm section) as on homepage; performers list may be scored as the band name instead."
+  - date: "2026-12-27"
+    starts: ["20:00", "22:00"]
+    room: null
+    page: https://villagevanguard.com/
+    event_url: null
+    title_raw: "KENNY BARRON QUARTET"
+    event_name: "KENNY BARRON QUARTET"
+    performers: [Riko Sasaki, Kenny Barron, Dezron Douglas, Johnathan Blake]
+    performers_from: lineup
+    price: null
+    ticket_url: https://vv.squadup.com/artists/kenny-barron-quartet
+    doors: "19:00"
+    status: sold_out
+    age: "15+"
+    unsure: [starts, doors, age]
+    note: "Run December 22 - December 27. Lineup order as shown: Riko Sasaki - Saxophone; Kenny Barron - Piano; Dezron Douglas - Bass; Johnathan Blake - Drums. SquadUp: Sunday, December 27 (Sold Out); Dec 23-26 available, Dec 22 sold out."

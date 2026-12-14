@@ -1,0 +1,55 @@
+collector: v_527868e19f14
+name: B Scene
+checked_at: "2026-12-14T00:26Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.bscenenyc.com/events
+notes: "Squarespace list; times in venue local time. Upcoming: Dec 13 (market), Dec 18, Dec 19-20, Dec 23 (two near-duplicate Warrior Women listings, both 6-9 PM), then Jan 22 2027. Many entries show only a flyer image, so doors/lineup are not readable from the list; detail pages not opened, so doors is left unchecked for the December events. Nothing listed Dec 24-Jan 21, so the Dec 27 pick is Jan 22, 2027."
+nights:
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["19:00"]
+    room: null
+    page: https://www.bscenenyc.com/events
+    event_url: https://www.bscenenyc.com/events/bluesy-holiday-bash
+    title_raw: "Bluesy Holiday Bash"
+    event_name: "Bluesy Holiday Bash"
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Listed 7:00 PM - 11:30 PM; body is only a flyer image."
+  - date: "2026-12-23"
+    starts: ["18:00"]
+    room: null
+    page: https://www.bscenenyc.com/events
+    event_url: https://www.bscenenyc.com/events/warrior-women-holiday-concert
+    title_raw: "Warrior Women Holiday Concert"
+    event_name: "Warrior Women Holiday Concert"
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Listed 6:00 PM - 9:00 PM. A second listing the same night, 'Warrior Women Entertainment Collective Holiday Concert' (/events/warrior-women-entertainment-collective-holiday-concert), has the same times and appears to be a duplicate. Dec 21-22 have no events."
+  - date: "2027-01-22"
+    starts: ["20:00", "21:00", "22:00", "23:00"]
+    room: null
+    page: https://www.bscenenyc.com/events
+    event_url: https://www.bscenenyc.com/events/surf-rock-show
+    title_raw: "Surf Rock Show!"
+    event_name: "Surf Rock Show!"
+    performers: [Band of Others, Tarantinos NYC, The Coffin Daggers, Bakersfield Breakers]
+    performers_from: lineup
+    ticket_url: null
+    doors: "19:00"
+    status: scheduled
+    age: null
+    performer_links:
+      Band of Others: {website: https://bandofothersbk.wixsite.com/band-of-others-bk}
+      Tarantinos NYC: {website: https://www.tarantinosnyc.com}
+      The Coffin Daggers: {website: https://coffindaggers.com}
+      Bakersfield Breakers: {website: https://www.bakersfieldbreakers.com}
+    unsure: []
+    note: "Listed 7:00 PM - 11:59 PM. Body: 'Doors at 7!', then 8pm Band of Others, 9pm Tarantinos NYC, 10pm The Coffin Daggers, 11pm Bakersfield Breakers. starts are the set times; the listed event start is 19:00 (= doors)."

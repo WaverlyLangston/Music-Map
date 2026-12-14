@@ -1,0 +1,28 @@
+collector: v_06877e8e18b6
+name: Madame X
+checked_at: "2026-12-14T00:28Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/madame-x-nyc-bb57m?lng=en-US
+  - https://dice.fm/event/bvbeyk-a-noche-buena-spectacular-18th-dec-madame-x-nyc-new-york-city-tickets?lng=en-US
+notes: "DICE venue page (Madame X NYC) lists only ONE event: A Noche Buena Spectacular, Fri Dec 18, $13.60. The calendar has no other active dates in December and Next month is disabled, so there is nothing on/after Dec 21 or Dec 27. Event page times are in EST (venue local). Buy now is on the event page itself (ticket_url = event page)."
+nights:
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["18:00"]
+    room: null
+    page: https://dice.fm/event/bvbeyk-a-noche-buena-spectacular-18th-dec-madame-x-nyc-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/bvbeyk-a-noche-buena-spectacular-18th-dec-madame-x-nyc-new-york-city-tickets
+    title_raw: "A Noche Buena Spectacular"
+    event_name: "A Noche Buena Spectacular"
+    performers: []
+    performers_from: null
+    price: {free: false, min: 13.6, max: 13.6, text: "$13.60"}
+    ticket_url: https://dice.fm/event/bvbeyk-a-noche-buena-spectacular-18th-dec-madame-x-nyc-new-york-city-tickets
+    doors: "18:00"
+    status: scheduled
+    age: "21+"
+    unsure: [starts]
+    note: "Header 'Fri, Dec 18, 6:00 PM EST' and 'Doors open 6:00 PM EST'; the Lineup section has no names, only 'Show Begins 7:00 PM EST'. starts recorded as the header time 18:00; show start 19:00 is also shown, so starts is unsure. Description: hosted by Santiago Suerte y Juan Pepo (drag show); hosts not in a lineup, so performers left empty. Category: Gigs. Promoter: Fat Opulence."

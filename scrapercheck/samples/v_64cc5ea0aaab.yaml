@@ -1,0 +1,71 @@
+collector: v_64cc5ea0aaab
+name: Blue Note
+checked_at: "2026-12-14T00:26Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.bluenotejazz.com/nyc/
+  - https://www.bluenotejazz.com/nyc/shows/?list_view=true
+  - https://www.bluenotejazz.com/nyc/tm-event/chris-botti-63/
+  - https://www.bluenotejazz.com/nyc/tm-event/the-world-famous-harlem-gospel-choir-64/
+notes: >-
+  Shows list (list view) groups runs by event; each run shows every date with set time and "(Doors ...)"
+  and a TicketWeb "Buy Tickets" link per set. Times read as New York local (Chris Botti 5:00 PM & 7:30 PM
+  "Appearing tonight" on Dec 13). Only two runs cover Dec 13 - Jan 3: The World Famous Harlem Gospel Choir
+  brunch (not on Dec 16) and Chris Botti's holiday residency (Dec 13 - Jan 3), so Dec 16 has only the two
+  Botti sets. No ticket prices on the Blue Note pages (sold on TicketWeb, not opened) - price key omitted.
+  Event pages say "$20 Minimum per Person" and "Table Seating is All-Ages, 21+ at the Bar" (age unsure).
+  Botti lineup varies by date ranges given in the text; performers listed per the date's ranges.
+  Room: all shows say "Blue Note Jazz Club".
+nights:
+  - date: "2026-12-16"
+    room: Blue Note Jazz Club
+events:
+  - date: "2026-12-16"
+    starts: ["19:00", "21:30"]
+    room: Blue Note Jazz Club
+    page: https://www.bluenotejazz.com/nyc/tm-event/chris-botti-63/
+    event_url: https://www.bluenotejazz.com/nyc/tm-event/chris-botti-63/
+    title_raw: "Chris Botti"
+    event_name: "Chris Botti"
+    performers: [Chris Botti, Lee Pearson, Phil Norris, Gilad Hekselman, Andy Ezrin, Anastasiia Mazurok, John Splithoff, Fernando Varela]
+    performers_from: lineup
+    ticket_url: https://www.ticketweb.com/event/chris-botti-blue-note-jazz-club-tickets/14237984?pl=bluenoteny
+    doors: "17:00"
+    status: scheduled
+    age: null
+    performer_links:
+      Chris Botti: {website: "https://www.chrisbotti.com/#/", facebook: "https://www.facebook.com/chrisbotti", x: "https://x.com/chrisbotti", youtube: "https://www.youtube.com/channel/UC8tVmmdyUtkiBvgk30XHtlw", spotify: "https://open.spotify.com/artist/3eFo5fMv53RYZBYlvT5Z6a"}
+    unsure: [performers, doors, ticket_url, age]
+    note: "Supertitle '22nd Annual Holiday Residency'. Sets 7:00 PM (Doors 5:00 PM) and 9:30 PM (Doors 9:00 PM); 9:30 ticket https://www.ticketweb.com/event/chris-botti-blue-note-jazz-club-tickets/14237974?pl=bluenoteny. Lineup text: Trumpet/Bandleader Chris Botti; Drums Lee Pearson; Bass Phil Norris (Dec 10-27); Guitar Gilad Hekselman (Dec 10-20, Dec 28-Jan 3); Piano Andy Ezrin (Dec 10-20); Violin Anastasiia Mazurok; Vocals John Splithoff; Vocals Fernando Varela (Dec 10-18). $20 minimum per person. Age: table all ages, bar 21+."
+  - date: "2026-12-21"
+    starts: ["19:00", "21:30"]
+    room: Blue Note Jazz Club
+    page: https://www.bluenotejazz.com/nyc/tm-event/chris-botti-63/
+    event_url: https://www.bluenotejazz.com/nyc/tm-event/chris-botti-63/
+    title_raw: "Chris Botti"
+    event_name: "Chris Botti"
+    performers: [Chris Botti, Lee Pearson, Phil Norris, Mark Whitfield, Taylor Eigsti, Anastasiia Mazurok, Veronica Swift, John Splithoff]
+    performers_from: lineup
+    ticket_url: https://www.ticketweb.com/event/chris-botti-blue-note-jazz-club-tickets/14238014?pl=bluenoteny
+    doors: "17:00"
+    status: scheduled
+    age: null
+    unsure: [performers, doors, ticket_url, age]
+    note: "Sets 7:00 PM (Doors 5:00 PM), 9:30 PM (Doors 9:00 PM; ticket .../14237964?pl=bluenoteny). Lineup for Dec 21 from date ranges: Guitar Mark Whitfield (Dec 21-27), Piano Taylor Eigsti (Dec 21-Jan 3), Vocals Veronica Swift (Dec 20-Jan 3). Harlem Gospel Choir brunch 1:30 PM is also on Dec 21 (not sampled)."
+  - date: "2026-12-27"
+    starts: ["13:00"]
+    room: Blue Note Jazz Club
+    page: https://www.bluenotejazz.com/nyc/tm-event/the-world-famous-harlem-gospel-choir-64/
+    event_url: https://www.bluenotejazz.com/nyc/tm-event/the-world-famous-harlem-gospel-choir-64/
+    title_raw: "The World Famous Harlem Gospel Choir"
+    event_name: "The World Famous Harlem Gospel Choir"
+    performers: [Harlem Gospel Choir]
+    performers_from: lineup
+    ticket_url: https://www.ticketweb.com/event/the-world-famous-harlem-gospel-blue-note-jazz-club-tickets/15030373?pl=bluenoteny
+    doors: "12:00"
+    status: scheduled
+    age: null
+    performer_links:
+      Harlem Gospel Choir: {website: "https://www.harlemgospelchoir.com/", facebook: "https://www.facebook.com/harlemgospelchoir.ny/", x: "https://x.com/harlemgospel", instagram: "https://www.instagram.com/harlemgospelchoir/?hl=en"}
+    unsure: [performers, age]
+    note: "Supertitle 'WBGO Presents Brunch'. Sun, Dec 27 1:00 PM (Doors 12:00 PM). $20 Minimum Per Person. Artist block heading reads 'Harlem Gospel Choir'. Table seating all ages, Bar Area 21+. Chris Botti also plays Dec 27 at 5:00 PM and 7:30 PM (not sampled)."

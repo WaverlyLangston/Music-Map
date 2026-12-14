@@ -1,0 +1,69 @@
+collector: v_336dea59627b
+name: Union Pool
+checked_at: "2026-12-14T00:31Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/union-pool-nbvl?lng=en-US
+  - https://dice.fm/event/eo9a2w-the-fiery-furnaces-16th-dec-union-pool-new-york-tickets?lng=en-US
+  - https://dice.fm/event/v35oag-the-fiery-furnaces-15th-dec-union-pool-new-york-tickets?lng=en-US
+  - https://dice.fm/event/avxy82-rev-vince-anderson-the-love-choir-xmas-supertacular-21st-dec-union-pool-new-york-tickets?lng=en-US
+  - https://dice.fm/event/g7oa8p-rev-vince-anderson-the-love-choir-28th-dec-union-pool-new-york-tickets?lng=en-US
+notes: "DICE venue page: list shows title, date and one price; times, doors, age and lineup on event pages, which show times in EST (venue local). List links /event/<id> redirect to slug URLs (recorded). Buy now / Join now is on the event page itself (ticket_url = event page). The list has two 'The Fiery Furnaces' entries: one dated 'Dec 15 - Dec 16' (its page also shows only 'Dec 15 - Dec 16', doors 7:00 PM EST, slug says 15th-dec) which I treat as the Dec 15 night and did not record, and one 'Wed, Dec 16' recorded as the only Dec 16 event. Nothing listed Dec 22-27; first date on/after Dec 27 is Mon Dec 28."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/eo9a2w-the-fiery-furnaces-16th-dec-union-pool-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/eo9a2w-the-fiery-furnaces-16th-dec-union-pool-new-york-tickets
+    title_raw: "The Fiery Furnaces"
+    event_name: "The Fiery Furnaces"
+    performers: [The Fiery Furnaces]
+    performers_from: lineup
+    price: {free: false, min: 39.43, max: 39.43, text: "$39.43"}
+    ticket_url: https://dice.fm/event/eo9a2w-the-fiery-furnaces-16th-dec-union-pool-new-york-tickets
+    doors: "19:00"
+    status: sold_out
+    age: "21+"
+    performer_links:
+      The Fiery Furnaces: {dice: "https://dice.fm/artist/the-fiery-furnaces-mqdbv"}
+    unsure: []
+    note: "'Wed, Dec 16, 7:00 PM EST'; doors 7:00 PM EST. Price box says 'Join the wait list for tickets' with a 'Join now' button instead of Buy now, recorded as sold_out (list page shows no sold-out label). About: 'This is a 21+ event (Physical ID required...)'."
+  - date: "2026-12-21"
+    starts: ["20:30"]
+    room: null
+    page: https://dice.fm/event/avxy82-rev-vince-anderson-the-love-choir-xmas-supertacular-21st-dec-union-pool-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/avxy82-rev-vince-anderson-the-love-choir-xmas-supertacular-21st-dec-union-pool-new-york-tickets
+    title_raw: "Rev. Vince Anderson & The Love Choir XMas Supertacular!"
+    event_name: "Rev. Vince Anderson & The Love Choir XMas Supertacular!"
+    performers: [Rev. Vince Anderson]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/avxy82-rev-vince-anderson-the-love-choir-xmas-supertacular-21st-dec-union-pool-new-york-tickets
+    doors: "20:30"
+    status: scheduled
+    age: "21+"
+    performer_links:
+      Rev. Vince Anderson: {dice: "https://dice.fm/artist/rev-vince-anderson-yy7gx"}
+    unsure: []
+    note: "'Mon, Dec 21, 8:30 PM EST'; doors 8:30 PM EST. Lineup lists only Rev. Vince Anderson (The Love Choir appears only in the title)."
+  - date: "2026-12-28"
+    starts: ["20:30"]
+    room: null
+    page: https://dice.fm/event/g7oa8p-rev-vince-anderson-the-love-choir-28th-dec-union-pool-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/g7oa8p-rev-vince-anderson-the-love-choir-28th-dec-union-pool-new-york-tickets
+    title_raw: "Rev. Vince Anderson & The Love Choir!"
+    event_name: "Rev. Vince Anderson & The Love Choir!"
+    performers: [Rev. Vince Anderson]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/g7oa8p-rev-vince-anderson-the-love-choir-28th-dec-union-pool-new-york-tickets
+    doors: "20:30"
+    status: scheduled
+    age: "21+"
+    performer_links:
+      Rev. Vince Anderson: {dice: "https://dice.fm/artist/rev-vince-anderson-yy7gx"}
+    unsure: []
+    note: "'Mon, Dec 28, 8:30 PM EST'; doors 8:30 PM EST. Weekly free Monday show."

@@ -1,0 +1,45 @@
+collector: v_ad64c161fb14
+name: Bowery Ballroom
+checked_at: "2026-12-14T01:01Z"
+checked_by: claude-hand-check
+pages:
+  - https://mercuryeastpresents.com/boweryballroom/
+  - https://mercuryeastpresents.com/tm-event/lenny-kaye-special-guest/
+  - https://mercuryeastpresents.com/tm-event/marc-rebillet/
+notes: "Same Mercury East list/detail layout as Mercury Lounge: list shows title, optional 'with ...' line, date, 'Doors: h:mm pm', room 'Bowery Ballroom', Ticketmaster Buy Tickets link; detail page shows one unlabelled time plus an ABOUT THIS EVENT bracket line (ages, doors, advance/day-of price) and an Artists section linking only to the site's own /tm-attraction/ pages (no performer_links recorded). No separate show time anywhere: starts = the one time shown (= doors), marked unsure. Times are venue-local text. Cookie banner rejected. Dec 16 has one event (recorded). Nothing listed Dec 20-28, so the first date >= Dec 21 and the first date >= Dec 27 are both Dec 29 (Marc Rebillet, first of three nights Dec 29/30/31): one event recorded for both slots."
+nights:
+  - date: "2026-12-16"
+    room: "Bowery Ballroom"
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: "Bowery Ballroom"
+    page: https://mercuryeastpresents.com/tm-event/lenny-kaye-special-guest/
+    event_url: https://mercuryeastpresents.com/tm-event/lenny-kaye-special-guest/
+    title_raw: "Goin’ Local 80: Lenny Kaye, Friends and Family"
+    event_name: "Goin’ Local 80: Lenny Kaye, Friends and Family"
+    performers: [Lenny Kaye]
+    performers_from: lineup
+    price: {free: false, min: 50, max: 50, text: "$50 Advance, $50 Day of Show"}
+    ticket_url: "https://www.ticketmaster.com/goin-local-80-lenny-kaye-friends-new-york-new-york-12-16-2026/event/00006570D78AC275"
+    doors: "19:00"
+    status: scheduled
+    age: "18+"
+    unsure: [starts]
+    note: "List title uses a curly apostrophe (Goin’); detail heading uses a straight one (Goin'). Detail: [Ages 18+, Doors Open 7:00pm, $50 Advance, $50 Day of Show]. Artists section lists only Lenny Kaye ('Friends and Family' unnamed)."
+  - date: "2026-12-29"
+    starts: ["19:00"]
+    room: "Bowery Ballroom"
+    page: https://mercuryeastpresents.com/tm-event/marc-rebillet/
+    event_url: https://mercuryeastpresents.com/tm-event/marc-rebillet/
+    title_raw: "Marc Rebillet"
+    event_name: "Marc Rebillet"
+    performers: [Marc Rebillet]
+    performers_from: lineup
+    price: {free: false, min: 65, max: 70, text: "$65 Advance, $70 Day of Show"}
+    ticket_url: "https://www.ticketmaster.com/marc-rebillet-new-york-new-york-12-29-2026/event/00006529E7A9B554"
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: [starts]
+    note: "Covers both the >= Dec 21 and >= Dec 27 slots. Detail: 'Marc Rebillet [Ages 21+, Doors Open 7pm, $65 Advance, $70 Day of Show]'."
