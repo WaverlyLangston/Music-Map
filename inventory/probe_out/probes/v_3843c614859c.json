@@ -1,0 +1,1118 @@
+{
+ "venue_id": "v_3843c614859c",
+ "venue_name": "The Stephen Talkhouse",
+ "probed_at": "2026-12-14T15:17:47+00:00",
+ "group": "B",
+ "collector": "tixr_widget",
+ "platforms": [
+  "tixr_widget",
+  "nextjs",
+  "tixr"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "http://www.stephentalkhouse.com/calendar",
+   "final_url": "http://www.stephentalkhouse.com/calendar",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 78045,
+   "blocked": null,
+   "title": "Talkhouse | Calendar",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/calendar",
+    "pageProps_keys": [
+     "eventsV2"
+    ],
+    "buildId": "3F2Zhs8BUxz3CpapnbfHj",
+    "eventish_dicts": 0,
+    "shape": {
+     "eventsV2": [
+      50,
+      {
+       "title": "The Max- Ultimate 90's Party!",
+       "start": "2027-05-21T22:00:00.000Z",
+       "img_url": "https://static.tixr.com/static/images/external/img/f04594dd-",
+       "url": "/events/214201",
+       "event_id": 214201,
+       "hour": "10:00 PM",
+       "buy_url": "https://www.tixr.com/groups/stephentalkhouse/events/the-max-",
+       "day": "21",
+       "month": "May",
+       "weekday": "Friday",
+       "prices": {
+        "minPrice": 20,
+        "maxPrice": 20
+       },
+       "fullDate": "5/21/2027"
+      }
+     ]
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 26,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 451,
+   "dec_dates_in_text": 0,
+   "seconds": 0.09,
+   "robots_blocked": false,
+   "platforms": [
+    "tixr_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.stephentalkhouse.com/",
+   "final_url": "http://www.stephentalkhouse.com/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 77042,
+   "blocked": null,
+   "title": "Talkhouse | Home",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/",
+    "pageProps_keys": [
+     "events"
+    ],
+    "buildId": "3F2Zhs8BUxz3CpapnbfHj",
+    "eventish_dicts": 0,
+    "shape": {
+     "events": [
+      7,
+      {
+       "id": 215456,
+       "name": "The Stephen Talkhouse at Guild Hall!",
+       "image": "https://static.tixr.com/static/images/external/img/4f61a490-",
+       "hour": "07:00 PM",
+       "url": "/events/215456",
+       "day": "17",
+       "month": "Dec",
+       "weekday": "Thursday",
+       "prices": [
+        2,
+        -1
+       ],
+       "eventDate": 1797552000000
+      }
+     ]
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 60,
+    "eventish": 7,
+    "eventish_sample": [
+     "http://www.stephentalkhouse.com/events/201832",
+     "http://www.stephentalkhouse.com/events/203936",
+     "http://www.stephentalkhouse.com/events/204163",
+     "http://www.stephentalkhouse.com/events/204164",
+     "http://www.stephentalkhouse.com/events/210693",
+     "http://www.stephentalkhouse.com/events/215456",
+     "http://www.stephentalkhouse.com/events/217251"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2796,
+   "dec_dates_in_text": 0,
+   "seconds": 1.99,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://player.vimeo.com/video/229312734?h=ab42e1f771"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "li": [
+      {
+       "div[class=mvs7ba_desktop-list__first-column]": [
+        {
+         "div[class=mvs7ba_desktop-list__date]": [
+          {
+           "span": [
+            "'17'"
+           ]
+          },
+          "br",
+          {
+           "span": [
+            "'Dec'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=mvs7ba_desktop-list__weekday]": [
+          "'Thursday'",
+          {
+           "span[class=mobile]": [
+            "'Dec'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=mvs7ba_desktop-list__second-column aspect-video]": [
+        {
+         "a[href=/events/215456]": [
+          {
+           "div[class=asGOza_grain-container]": [
+            "img[class=asGOza_grain-image]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=mvs7ba_desktop-list__third-column]": [
+        {
+         "p[class=mr-2 md:mr-0 mt-2 md:mt-0]": [
+          {
+           "a[href=/events/215456]": [
+            "'The Stephen Talkhouse at Guild Hall!'"
+           ]
+          },
+          "br",
+          {
+           "span[class=mt-3 block]": [
+            "'Thursday'",
+            "','",
+            "'07:00 PM'"
+           ]
+          }
+         ]
+        },
+        {
+         "p": [
+          {
+           "span": [
+            "'$'",
+            "'-1'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=global-link mt-3 block href=/events/215456]": [
+          "'+ more info'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=mvs7ba_desktop-list__fourth-column]": [
+        {
+         "a[class=global-button block my-5 href=/events/215456]": [
+          "'buy now'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=mvs7ba_desktop-list__third-column]": [
+      {
+       "p[class=mr-2 md:mr-0 mt-2 md:mt-0]": [
+        {
+         "a[href=/events/215456]": [
+          "'The Stephen Talkhouse at Guild Hall!'"
+         ]
+        },
+        "br",
+        {
+         "span[class=mt-3 block]": [
+          "'Thursday'",
+          "','",
+          "'07:00 PM'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        {
+         "span": [
+          "'$'",
+          "'-1'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=global-link mt-3 block href=/events/215456]": [
+        "'+ more info'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.tixr.com/groups/stephentalkhouse/events/the-holiday-howl-206244",
+   "final_url": "https://www.tixr.com/groups/stephentalkhouse/events/the-holiday-howl-206244",
+   "status": 403,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 768,
+   "blocked": "http_403",
+   "title": "tixr.com",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [],
+   "script_hosts": [
+    "ct.captcha-delivery.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 52,
+   "dec_dates_in_text": 0,
+   "seconds": 0.3,
+   "robots_blocked": false,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.stephentalkhouse.com/events/215456",
+   "final_url": "http://www.stephentalkhouse.com/events/215456",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 63874,
+   "blocked": null,
+   "title": "Talkhouse | The Stephen Talkhouse at Guild Hall!",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events/[slug]",
+    "pageProps_keys": [
+     "event"
+    ],
+    "buildId": "3F2Zhs8BUxz3CpapnbfHj",
+    "eventish_dicts": 1,
+    "shape": {
+     "event": {
+      "id": 215456,
+      "group": {
+       "id": 614,
+       "name": "Talkhouse",
+       "subdomain": "stephentalkhouse",
+       "external_url": "https://tixr.com/groups/stephentalkhouse",
+       "logo_image_url": "https://static.tixr.com/static/images/external/img/83182d57-",
+       "mobile_image_url": "https://static.tixr.com/static/images/external/group/flyer_m",
+       "hero_image_url": null,
+       "hero_url": null,
+       "marketing_opt_in_configuration": "SHOW"
+      },
+      "name": "The Stephen Talkhouse at Guild Hall!",
+      "description": "<p><strong>[GET YOUR TICKETS]</strong></p><p><a href=\"https:",
+      "keywords": "Feature",
+      "age_restriction": 21,
+      "status": "PUBLISHED",
+      "category": "Music Event",
+      "start_date": 1797552000000,
+      "end_date": 1797557400000,
+      "flyer_url": "https://static.tixr.com/static/images/external/img/4f61a490-",
+      "mobile_image_url": "https://static.tixr.com/static/images/external/img/1e398c15-",
+      "mobile_background_image_url": "https://static.tixr.com/static/images/external/group/flyer_d",
+      "short_url": "https://tixr.com/e/215456",
+      "url": "https://www.tixr.com/groups/stephentalkhouse/events/the-step",
+      "sales": [
+       0
+      ],
+      "venue": {
+       "name": "The Stephen Talkhouse",
+       "timezone": "America/New_York",
+       "address": {
+        "city": null,
+        "state": null
+       },
+       "short_name": "Stephen Talkhouse",
+       "seating_type": "OPEN",
+       "venue_type": "OTHER"
+      },
+      "lineups": [
+       1,
+       {
+        "id": 252434
+       }
+      ],
+      "media": [
+       2,
+       {
+        "id": 249461,
+        "type": "IMAGE",
+        "url": "https://static.tixr.com/static/images/external/img/48e5bad4-",
+        "ordinal": 0,
+        "target": "GALLERY"
+       }
+      ],
+      "create_date": 1795026892000,
+      "last_modified_date": 1795027135000,
+      "background_contrast": 80,
+      "collection_configuration": [
+       0
+      ],
+      "carousel_configuration": [
+       0
+      ]
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.guildhall.org/events/bar-told-by-many-celebrating-the-stephen-talkhouse/",
+     "https://www.tixr.com/groups/stephentalkhouse/events/the-stephen-talkhouse-at-guild-hall--215456"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1851,
+   "dec_dates_in_text": 4,
+   "seconds": 1.65,
+   "robots_blocked": false,
+   "platforms": [
+    "tixr_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.tixr.com/groups/stephentalkhouse/events/the-stephen-talkhouse-at-guild-hall--215456"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=grid-col--1-span-3]": [
+      {
+       "button[class=global-button-2 flex items-center]": [
+        "'All Events'"
+       ]
+      },
+      {
+       "h1": [
+        "'The Stephen Talkhouse at Guild Hall!'"
+       ]
+      },
+      {
+       "h2": [
+        "'Thursday'",
+        "','",
+        "'17'",
+        "'Dec'",
+        "br",
+        "'07:00 PM'"
+       ]
+      },
+      {
+       "h3": [
+        {
+         "span": [
+          "'$'",
+          "'0'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=ZeaeWa_buy-button]": [
+        {
+         "a[class=global-button href=https://www.tixr.com/groups/stephentalkhouse/events/the-stephen-talkho]": [
+          "'buy now'"
+         ]
+        },
+        {
+         "a[class=global-button href=https://www.facebook.com/sharer/sharer.php?u=]": [
+          "'Share'"
+         ]
+        }
+       ]
+      },
+      {
+       "div": [
+        {
+         "div": [
+          {
+           "div[class=ZeaeWa_event-description]": [
+            {
+             "p": [
+              {
+               "strong": [
+                "'[GET YOUR TICKETS]'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "a[href=https://www.guildhall.org/events/bar-told-by-many-celebrating-the-step]": [
+                "'https://www.guildhall.org/events/bar-tol'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "strong": [
+                "'BAR: TOLD BY MANY'"
+               ]
+              },
+              "br",
+              {
+               "strong": [
+                "'A Night Celebrating The Stephen Talkhous'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "strong": [
+                "'Thursday, December 17 | 7\u20138:30 PM'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              "'The Talkhouse is heading to Guild Hall, '"
+             ]
+            },
+            {
+             "p": [
+              "'On Thursday, December 17, we're bringing'",
+              {
+               "em": [
+                "'Bar: The Story of The Stephen Talkhouse,'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              "'Join'",
+              {
+               "strong": [
+                "'Peter Honerkamp, Ruby Honerkamp, Ted Del'"
+               ]
+              },
+              "'as we share stories from behind the bar,'",
+              {
+               "strong": [
+                "'Nancy Atlas'"
+               ]
+              },
+              "'will lead a house band to keep the spiri'"
+             ]
+            },
+            {
+             "p": [
+              "'Whether you've been coming to the Talkho'"
+             ]
+            },
+            {
+             "p": [
+              "'The evening will be followed by a book s'"
+             ]
+            },
+            {
+             "p": [
+              {
+               "strong": [
+                "'Thursday, December 17, 2026'"
+               ]
+              },
+              "br",
+              {
+               "strong": [
+                "'7:00\u20138:30 PM'"
+               ]
+              },
+              "br",
+              {
+               "strong": [
+                "'Guild Hall | East Hampton, NY'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "strong": [
+                "'[GET YOUR TICKETS]'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              {
+               "a[href=https://www.guildhall.org/events/bar-told-by-many-celebrating-the-step]": [
+                "'https://www.guildhall.org/events/bar-tol'"
+               ]
+              }
+             ]
+            },
+            {
+             "p": [
+              "'See you at Guild Hall!'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'...'",
+        {
+         "span[class=ZeaeWa_read-more]": [
+          {
+           "i": [
+            "'read more'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[href=https://www.guildhall.org/events/bar-told-by-many-celebrating-the-step]": [
+      "'https://www.guildhall.org/events/bar-tol'"
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "http://www.stephentalkhouse.com/events/204164",
+   "final_url": "http://www.stephentalkhouse.com/events/204164",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 60511,
+   "blocked": null,
+   "title": "Talkhouse | Hopefully Forgiven",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events/[slug]",
+    "pageProps_keys": [
+     "event"
+    ],
+    "buildId": "3F2Zhs8BUxz3CpapnbfHj",
+    "eventish_dicts": 2,
+    "shape": {
+     "event": {
+      "id": 204164,
+      "group": {
+       "id": 614,
+       "name": "Talkhouse",
+       "subdomain": "stephentalkhouse",
+       "external_url": "https://tixr.com/groups/stephentalkhouse",
+       "logo_image_url": "https://static.tixr.com/static/images/external/img/83182d57-",
+       "mobile_image_url": "https://static.tixr.com/static/images/external/group/flyer_m",
+       "hero_image_url": null,
+       "hero_url": null,
+       "marketing_opt_in_configuration": "SHOW"
+      },
+      "name": "Hopefully Forgiven",
+      "description": "<p>Full band performing an eclectic genre-jumping mix of tim",
+      "keywords": "Feature",
+      "age_restriction": 21,
+      "status": "PUBLISHED",
+      "category": "Music Event",
+      "start_date": 1797642000000,
+      "end_date": 1797649200000,
+      "flyer_url": "https://static.tixr.com/static/images/external/img/12712ce2-",
+      "mobile_image_url": "https://static.tixr.com/static/images/external/img/761efec3-",
+      "mobile_background_image_url": "https://static.tixr.com/static/images/external/img/2e645be1-",
+      "short_url": "https://tixr.com/e/204164",
+      "url": "https://www.tixr.com/groups/stephentalkhouse/events/hopefull",
+      "sales": [
+       1,
+       {
+        "id": 2390650,
+        "name": "GA",
+        "description": "",
+        "inventory": 150,
+        "status": "PUBLISHED",
+        "max_tickets_allowed": 8,
+        "tiers": [
+         1,
+         {
+          "id": "int",
+          "name": "str",
+          "info": "str",
+          "price": "int",
+          "status": "str",
+          "active": "bool",
+          "price_levels": "list"
+         }
+        ],
+        "category": "GA",
+        "type": "FIXED",
+        "start_date": 1787497200000,
+        "end_date": 1797649200000,
+        "ordinal": 1,
+        "seating_type": "OPEN",
+        "gallery": [
+         0
+        ],
+        "state_override": "AVAIL_AT_DOOR",
+        "metadata_collection": [
+         0
+        ]
+       }
+      ],
+      "venue": {
+       "name": "The Stephen Talkhouse",
+       "timezone": "America/New_York",
+       "address": {
+        "city": null,
+        "state": null
+       },
+       "short_name": "Stephen Talkhouse",
+       "seating_type": "OPEN",
+       "venue_type": "OTHER"
+      },
+      "lineups": [
+       1,
+       {
+        "id": 241154
+       }
+      ],
+      "media": [
+       2,
+       {
+        "id": 252644,
+        "type": "IMAGE",
+        "url": "https://static.tixr.com/static/images/external/img/e8ade89f-",
+        "ordinal": 0,
+        "target": "GALLERY"
+       }
+      ],
+      "create_date": 1787499063000,
+      "last_modified_date": 1797106581000,
+      "background_contrast": 80,
+      "collection_configuration": [
+       0
+      ],
+      "carousel_configuration": [
+       0
+      ]
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 28,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.tixr.com/groups/stephentalkhouse/events/hopefully-forgiven-204164"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 766,
+   "dec_dates_in_text": 1,
+   "seconds": 1.99,
+   "robots_blocked": false,
+   "platforms": [
+    "tixr_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.tixr.com/groups/stephentalkhouse/events/hopefully-forgiven-204164"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=grid-col--1-span-3]": [
+      {
+       "button[class=global-button-2 flex items-center]": [
+        "'All Events'"
+       ]
+      },
+      {
+       "h1": [
+        "'Hopefully Forgiven'"
+       ]
+      },
+      {
+       "h2": [
+        "'Friday'",
+        "','",
+        "'18'",
+        "'Dec'",
+        "br",
+        "'08:00 PM'"
+       ]
+      },
+      {
+       "h3": [
+        {
+         "span": [
+          "'$'",
+          "'20'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=ZeaeWa_buy-button]": [
+        {
+         "a[class=global-button href=https://www.tixr.com/groups/stephentalkhouse/events/hopefully-forgiven]": [
+          "'buy now'"
+         ]
+        },
+        {
+         "a[class=global-button href=https://www.facebook.com/sharer/sharer.php?u=]": [
+          "'Share'"
+         ]
+        }
+       ]
+      },
+      {
+       "div": [
+        {
+         "div": [
+          {
+           "div[class=ZeaeWa_event-description]": [
+            {
+             "p": [
+              "'Full band performing an eclectic genre-j'"
+             ]
+            },
+            {
+             "p": [
+              "'Tellyjams.com'"
+             ]
+            },
+            {
+             "p": [
+              "'Hopefullyforgiven.com'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'...'",
+        {
+         "span[class=ZeaeWa_read-more]": [
+          {
+           "i": [
+            "'read more'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "http://www.stephentalkhouse.com/events/203936",
+   "final_url": "http://www.stephentalkhouse.com/events/203936",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 60045,
+   "blocked": null,
+   "title": "Talkhouse | Karaoke!! w/ JBM",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events/[slug]",
+    "pageProps_keys": [
+     "event"
+    ],
+    "buildId": "3F2Zhs8BUxz3CpapnbfHj",
+    "eventish_dicts": 2,
+    "shape": {
+     "event": {
+      "id": 203936,
+      "group": {
+       "id": 614,
+       "name": "Talkhouse",
+       "subdomain": "stephentalkhouse",
+       "external_url": "https://tixr.com/groups/stephentalkhouse",
+       "logo_image_url": "https://static.tixr.com/static/images/external/img/83182d57-",
+       "mobile_image_url": "https://static.tixr.com/static/images/external/group/flyer_m",
+       "hero_image_url": null,
+       "hero_url": null,
+       "marketing_opt_in_configuration": "SHOW"
+      },
+      "name": "Karaoke!! w/ JBM",
+      "description": "<p>Karaoke Night!</p>",
+      "keywords": "Feature",
+      "age_restriction": 21,
+      "status": "PUBLISHED",
+      "category": "Music Event",
+      "start_date": 1797649200000,
+      "end_date": 1797663600000,
+      "flyer_url": "https://static.tixr.com/static/images/external/img/c46b8d3d-",
+      "mobile_image_url": "https://static.tixr.com/static/images/external/img/8c6bb0bb-",
+      "mobile_background_image_url": "https://static.tixr.com/static/images/external/img/4155a6ff-",
+      "short_url": "https://tixr.com/e/203936",
+      "url": "https://www.tixr.com/groups/stephentalkhouse/events/karaoke-",
+      "sales": [
+       1,
+       {
+        "id": 2387682,
+        "name": "GA",
+        "description": "",
+        "inventory": 150,
+        "status": "PUBLISHED",
+        "max_tickets_allowed": 4,
+        "tiers": [
+         1,
+         {
+          "id": "int",
+          "name": "str",
+          "info": "str",
+          "price": "int",
+          "status": "str",
+          "active": "bool",
+          "price_levels": "list"
+         }
+        ],
+        "category": "GA",
+        "type": "FIXED",
+        "start_date": 1787227200000,
+        "end_date": 1797663600000,
+        "ordinal": 1,
+        "seating_type": "OPEN",
+        "gallery": [
+         0
+        ],
+        "state_override": "AVAIL_AT_DOOR_WHEN_SOLD_OUT_OR_SALE_OVER",
+        "metadata_collection": [
+         0
+        ]
+       }
+      ],
+      "venue": {
+       "name": "The Stephen Talkhouse",
+       "timezone": "America/New_York",
+       "address": {
+        "city": null,
+        "state": null
+       },
+       "short_name": "Stephen Talkhouse",
+       "seating_type": "OPEN",
+       "venue_type": "OTHER"
+      },
+      "lineups": [
+       1,
+       {
+        "id": 240926
+       }
+      ],
+      "media": [
+       2,
+       {
+        "id": 234906,
+        "type": "IMAGE",
+        "url": "https://static.tixr.com/static/images/external/img/0bca184b-",
+        "ordinal": 0,
+        "target": "GALLERY"
+       }
+      ],
+      "create_date": 1787228151000,
+      "last_modified_date": 1789501856000,
+      "background_contrast": 80,
+      "collection_configuration": [
+       0
+      ],
+      "carousel_configuration": [
+       0
+      ]
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 28,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.tixr.com/groups/stephentalkhouse/events/karaoke-w-jbm-203936"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 560,
+   "dec_dates_in_text": 1,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "tixr_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.tixr.com/groups/stephentalkhouse/events/karaoke-w-jbm-203936"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=grid-col--1-span-3]": [
+      {
+       "button[class=global-button-2 flex items-center]": [
+        "'All Events'"
+       ]
+      },
+      {
+       "h1": [
+        "'Karaoke!! w/ JBM'"
+       ]
+      },
+      {
+       "h2": [
+        "'Friday'",
+        "','",
+        "'18'",
+        "'Dec'",
+        "br",
+        "'10:00 PM'"
+       ]
+      },
+      {
+       "h3": [
+        {
+         "span": [
+          "'$'",
+          "'10'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=ZeaeWa_buy-button]": [
+        {
+         "a[class=global-button href=https://www.tixr.com/groups/stephentalkhouse/events/karaoke-w-jbm-2039]": [
+          "'buy now'"
+         ]
+        },
+        {
+         "a[class=global-button href=https://www.facebook.com/sharer/sharer.php?u=]": [
+          "'Share'"
+         ]
+        }
+       ]
+      },
+      {
+       "div": [
+        {
+         "div": [
+          {
+           "div[class=ZeaeWa_event-description]": [
+            {
+             "p": [
+              "'Karaoke Night!'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'...'",
+        {
+         "span[class=ZeaeWa_read-more]": [
+          {
+           "i": [
+            "'read more'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('')"
+  }
+ ]
+}

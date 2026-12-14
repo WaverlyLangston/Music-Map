@@ -1,0 +1,2567 @@
+{
+ "venue_id": "v_7335e17a0d1d",
+ "venue_name": "The Ainsworth Midtown",
+ "probed_at": "2026-12-14T15:17:47+00:00",
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "dice_widget",
+  "nextjs",
+  "jsonld_event",
+  "dice"
+ ],
+ "blocked": false,
+ "own_dec_events": 14,
+ "pages": [
+  {
+   "url": "http://theainsworth.com/calendar",
+   "final_url": "http://theainsworth.com/calendar",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 261522,
+   "blocked": null,
+   "title": "Calendar \u2014 The Ainsworth",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 147,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "http://theainsworth.com/calendar/nye-party?format=ical",
+     "http://theainsworth.com/calendar/dancing-with-the-stars-finale-watch-party?format=ical",
+     "http://theainsworth.com/calendar/traitors-watch-party-with-a-special-surprise?format=ical",
+     "http://theainsworth.com/calendar/friendsgivings-dinner?format=ical",
+     "http://theainsworth.com/calendar/alabama-vs-vanderbilt-college-football?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 6347,
+   "dec_dates_in_text": 2,
+   "seconds": 0.43,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/calendar/nye-party]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'31'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-enddate]": [
+              "'to Jan 1'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/calendar/nye-party]": [
+            "'NYE PARTY!'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-31]": [
+              "'Thu, Dec 31, 2026'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2026-12-31]": [
+                "'9:00\u202fPM'"
+               ]
+              }
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-date datetime=2027-01-01]": [
+              "'Fri, Jan 1, 2027'"
+             ]
+            },
+            {
+             "span[class=eventlist-meta-time]": [
+              {
+               "time[class=event-time-localized datetime=2027-01-01]": [
+                "'4:00\u202fAM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+            "'The Ainsworth NYC'",
+            {
+             "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=45 East 33rd Street New York, NY, 10016 Unite]": [
+              "'(map)'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=NYE%20PARTY%]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/calendar/nye-party?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-excerpt]": [
+          {
+           "p": [
+            "'RING IN 2027 AT AINSWORTH MIDTOWN!'"
+           ]
+          },
+          {
+           "p": [
+            "'Celebrate New Year's Eve at one of Midto'"
+           ]
+          },
+          {
+           "p": [
+            "'Enjoy five hours of premium open bar, li'"
+           ]
+          },
+          {
+           "p": [
+            "'early-evening lite fare, and a champagne'"
+           ]
+          },
+          {
+           "p": [
+            "'\u27285-Hour Premium Open Bar'"
+           ]
+          },
+          {
+           "p": [
+            "'\u2728 Live DJ | Top 40, Pop, Dance & Hip-Hop'"
+           ]
+          },
+          {
+           "p": [
+            "'\u2728Complimentary Midnight Champagne Toast'"
+           ]
+          },
+          {
+           "p": [
+            "'\u2728 Complimentary Early-Evening Lite Fare'"
+           ]
+          },
+          {
+           "p": [
+            "'\u2728 DJ-Led Midnight Countdown'"
+           ]
+          },
+          {
+           "p": [
+            "'\u2728 VIP Experiences Available'"
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/nye-party]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/calendar/nye-party]": [
+          "'NYE PARTY!'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-31]": [
+            "'Thu, Dec 31, 2026'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-31]": [
+              "'9:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-date datetime=2027-01-01]": [
+            "'Fri, Jan 1, 2027'"
+           ]
+          },
+          {
+           "span[class=eventlist-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2027-01-01]": [
+              "'4:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+          "'The Ainsworth NYC'",
+          {
+           "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=45 East 33rd Street New York, NY, 10016 Unite]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=NYE%20PARTY%]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/calendar/nye-party?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-excerpt]": [
+        {
+         "p": [
+          "'RING IN 2027 AT AINSWORTH MIDTOWN!'"
+         ]
+        },
+        {
+         "p": [
+          "'Celebrate New Year's Eve at one of Midto'"
+         ]
+        },
+        {
+         "p": [
+          "'Enjoy five hours of premium open bar, li'"
+         ]
+        },
+        {
+         "p": [
+          "'early-evening lite fare, and a champagne'"
+         ]
+        },
+        {
+         "p": [
+          "'\u27285-Hour Premium Open Bar'"
+         ]
+        },
+        {
+         "p": [
+          "'\u2728 Live DJ | Top 40, Pop, Dance & Hip-Hop'"
+         ]
+        },
+        {
+         "p": [
+          "'\u2728Complimentary Midnight Champagne Toast'"
+         ]
+        },
+        {
+         "p": [
+          "'\u2728 Complimentary Early-Evening Lite Fare'"
+         ]
+        },
+        {
+         "p": [
+          "'\u2728 DJ-Led Midnight Countdown'"
+         ]
+        },
+        {
+         "p": [
+          "'\u2728 VIP Experiences Available'"
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/calendar/nye-party]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://theainsworth.com/midtown",
+   "final_url": "http://theainsworth.com/midtown",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 212119,
+   "blocked": null,
+   "title": "Ainsworth Midtown NYC Menu \u2014 The Ainsworth",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 52,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 965,
+   "dec_dates_in_text": 0,
+   "seconds": 1.66,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://dice.fm/venue/ainsworth-midtown-v3wd7",
+   "final_url": "https://dice.fm/venue/ainsworth-midtown-v3wd7",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 303246,
+   "blocked": null,
+   "title": "Ainsworth Midtown tickets and events - New York, United States of America",
+   "jsonld_types": {
+    "Place": 1,
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/venue/[idOrSlug]",
+    "pageProps_keys": [
+     "profile",
+     "statusCode",
+     "_nextI18Next"
+    ],
+    "buildId": "ARQiZXqsSKLP5QTh6Pp7O",
+    "eventish_dicts": 6,
+    "shape": {
+     "profile": {
+      "venue": {
+       "attributes": null,
+       "id": "17146",
+       "links": {
+        "facebook": null,
+        "instagram": null,
+        "soundcloud": null,
+        "tiktok": null,
+        "twitter": null,
+        "website": null,
+        "youtube": null
+       },
+       "name": "Ainsworth Midtown",
+       "address": "45 East 33rd Street, New York City, New York 10016, United S",
+       "description": null,
+       "location": {
+        "lat": 40.746796,
+        "lng": -73.982311
+       },
+       "image": null,
+       "capacity": 500,
+       "city": {
+        "code": "NY",
+        "id": "5bbf4db0f06331478e9b2c59",
+        "name": "New York",
+        "location": {
+         "lat": 40.7127281,
+         "lng": -74.0060152,
+         "place": "America/New_York"
+        },
+        "country_code": "US",
+        "perm_name": "new_york",
+        "state_code": "NY",
+        "country_id": "US",
+        "country_name": "United States of America",
+        "country_perm_name": "united-states-of-america",
+        "viewport": {
+         "northeast": {
+          "lat": "float",
+          "lng": "float"
+         },
+         "southwest": {
+          "lat": "float",
+          "lng": "float"
+         }
+        }
+       },
+       "contacts": {
+        "phone": null,
+        "email": null
+       },
+       "followers_count": 8,
+       "branch_url": null,
+       "slug": "ainsworth-midtown-v3wd7",
+       "cover_image": null,
+       "impression_id": null,
+       "following_info": null,
+       "first_event_image": null,
+       "image_gallery": [
+        0
+       ]
+      },
+      "sections": [
+       1,
+       {
+        "title": "Upcoming events",
+        "items": [
+         3,
+         {
+          "type": "str",
+          "event": "dict"
+         }
+        ],
+        "image": null,
+        "key": "upcoming",
+        "action": null,
+        "subtitle": null,
+        "section_type": "polymorphic_vertical",
+        "suggestion_type": null,
+        "suggestion_name": null,
+        "load_more": false,
+        "section_hash": null,
+        "events": [
+         3,
+         {
+          "id": "str",
+          "name": "str",
+          "status": "str",
+          "images": "dict",
+          "dates": "dict",
+          "venues": "list",
+          "price": "dict",
+          "impression_id": "str",
+          "reasoning": "NoneType",
+          "acquisition_type": "str",
+          "event_tag": "NoneType"
+         }
+        ]
+       }
+      ],
+      "profile_has_events": true
+     },
+     "statusCode": 200,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     }
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 47,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://dice.fm/event/6a6cd4bd7f53ef0001ef773b?lng=en-US",
+     "https://dice.fm/event/6a6cef8e7f53ef00014b5271?lng=en-US",
+     "https://dice.fm/event/6b1b46b1ac7157000159bab5?lng=en-US"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1035,
+   "dec_dates_in_text": 3,
+   "seconds": 0.27,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/download_the_app?lng=en-US",
+    "https://dice.fm/event/6a6cd4bd7f53ef0001ef773b?lng=en-US",
+    "https://dice.fm/event/6a6cef8e7f53ef00014b5271?lng=en-US",
+    "https://dice.fm/event/6b1b46b1ac7157000159bab5?lng=en-US",
+    "https://dice.fm/help/event_refund?lng=en-US",
+    "https://dice.fm/help?lng=en-US",
+    "https://dice.fm/jobs?lng=en-US",
+    "https://dice.fm/login?lng=en-US",
+    "https://dice.fm/partners/contact?lng=en-US"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div": [
+      {
+       "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+        {
+         "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6a6cd4bd7f53ef0001ef773b?lng=en-US]": [
+          "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+        {
+         "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6a6cd4bd7f53ef0001ef773b?lng=en-US]": [
+          "'All Access Party Pass'"
+         ]
+        },
+        {
+         "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+          "'Thu, Dec 31, 2026'"
+         ]
+        },
+        {
+         "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+          {
+           "div": [
+            {
+             "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+              "'5th&Mad'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+              "'New York'"
+             ]
+            }
+           ]
+          },
+          {
+           "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+            "'From $112.17'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6a6cd4bd7f53ef0001ef773b?lng=en-US]"
+     ]
+    },
+    {
+     "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+      {
+       "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6a6cd4bd7f53ef0001ef773b?lng=en-US]": [
+        "'All Access Party Pass'"
+       ]
+      },
+      {
+       "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+        "'Thu, Dec 31, 2026'"
+       ]
+      },
+      {
+       "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+        {
+         "div": [
+          {
+           "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+            "'5th&Mad'"
+           ]
+          },
+          {
+           "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+            "'New York'"
+           ]
+          }
+         ]
+        },
+        {
+         "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+          "'From $112.17'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 3,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://theainsworth.com/calendar/nye-party",
+   "final_url": "http://theainsworth.com/calendar/nye-party",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 209024,
+   "blocked": null,
+   "title": "NYC 2027 NYE PARTY \u2014 The Ainsworth 2023",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "NYC 2027 NYE PARTY \u2014 The Ainsworth 2023",
+    "startDate": "2026-12-31T21:00:00-0500",
+    "endDate": "2027-01-01T04:00:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/648a2655d8fd104e5785f8"
+    ],
+    "location": {
+     "name": "The Ainsworth NYC",
+     "address": "45 East 33rd Street\nNew York, NY, 10016\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "NYC 2027 NYE PARTY \u2014 The Ainsworth 2023",
+     "startDate": "2026-12-31T21:00:00-0500",
+     "doorTime": null,
+     "venue": "The Ainsworth NYC",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 46,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "http://theainsworth.com/calendar/nye-party?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1059,
+   "dec_dates_in_text": 1,
+   "seconds": 1.6,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'NYE PARTY!'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-31]": [
+            "'Thursday, December 31, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-12-31]": [
+              "'9:00\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          "br",
+          {
+           "time[class=event-date datetime=2027-01-01]": [
+            "'Friday, January 1, 2027'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2027-01-01]": [
+              "'4:00\u202fAM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'The Ainsworth NYC'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'45 East 33rd Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'New York, NY, 10016'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=45 East 33rd Street New York, NY, 10016 Unite]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=NYE%20PARTY%]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/calendar/nye-party?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=item-pagination-link item-pagination-link--prev href=/calendar/dancing-with-the-stars-finale-watch-party]": [
+      "div[class=item-pagination-icon icon icon--stroke]",
+      {
+       "span[class=pagination-title-wrapper]": [
+        {
+         "div[class=visually-hidden]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=item-pagination-prev-next]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=events-item-pagination-date]": [
+          "'November 24'"
+         ]
+        },
+        {
+         "h2[class=item-pagination-title]": [
+          "'Dancing With The Stars Finale Watch Part'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-31T21:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 2,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "http://theainsworth.com/calendar/nye-party?format=ical",
+   "final_url": "http://theainsworth.com/calendar/nye-party?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 381,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 1.92,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": true,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  },
+  {
+   "url": "http://theainsworth.com/calendar/world-cup",
+   "final_url": "http://theainsworth.com/calendar/world-cup",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 140359,
+   "blocked": null,
+   "title": "WORLD CUP \u2014 The Ainsworth 2023",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "WORLD CUP \u2014 The Ainsworth 2023",
+    "startDate": "2026-06-11T17:30:00-0400",
+    "endDate": "2026-07-19T18:30:00-0400",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/648a2655d8fd104e5785f8"
+    ],
+    "location": {
+     "name": "The Ainsworth NYC",
+     "address": "45 East 33rd Street\nNew York, NY, 10016\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "WORLD CUP \u2014 The Ainsworth 2023",
+     "startDate": "2026-06-11T17:30:00-0400",
+     "doorTime": null,
+     "venue": "The Ainsworth NYC",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 46,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "http://theainsworth.com/calendar/world-cup?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 1445,
+   "dec_dates_in_text": 0,
+   "seconds": 2.14,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'WORLD CUP'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-06-11]": [
+            "'Thursday, June 11, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-06-11]": [
+              "'5:30\u202fPM'"
+             ]
+            }
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          "br",
+          {
+           "time[class=event-date datetime=2026-07-19]": [
+            "'Sunday, July 19, 2026'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-time]": [
+            {
+             "time[class=event-time-localized datetime=2026-07-19]": [
+              "'6:30\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'The Ainsworth NYC'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'45 East 33rd Street'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'New York, NY, 10016'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=45 East 33rd Street New York, NY, 10016 Unite]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=WORLD%20CUP&]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/calendar/world-cup?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=item-pagination-link item-pagination-link--prev href=/calendar/duo-watch-party-summer-house-x-love-island-xk23r]": [
+      "div[class=item-pagination-icon icon icon--stroke]",
+      {
+       "span[class=pagination-title-wrapper]": [
+        {
+         "div[class=visually-hidden]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=item-pagination-prev-next]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=events-item-pagination-date]": [
+          "'June 9'"
+         ]
+        },
+        {
+         "h2[class=item-pagination-title]": [
+          "'Duo Watch Party! Summer House x Love Isl'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-06-11T17:30:00-0400"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://dice.fm/browse?lng=en-US",
+   "final_url": "https://dice.fm/browse?lng=en-US",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 434427,
+   "blocked": null,
+   "title": "Popular Events in Washington D.C. | DICE",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 2
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/browse/[...slug]",
+    "pageProps_keys": [
+     "currency",
+     "city",
+     "events",
+     "primaryFilters",
+     "secondaryFilters",
+     "primaryFilterSlug",
+     "secondaryFilterSlug",
+     "nextCursor",
+     "_nextI18Next",
+     "initialState"
+    ],
+    "buildId": "ARQiZXqsSKLP5QTh6Pp7O",
+    "eventish_dicts": 30,
+    "shape": {
+     "currency": "USD",
+     "city": {
+      "code": "WDC",
+      "id": "5e3c290f136e51081e406ed6",
+      "name": "Washington D.C.",
+      "location": {
+       "lat": 38.896782,
+       "lng": -77.03655,
+       "place": "America/New_York"
+      },
+      "country_code": "US",
+      "perm_name": "WashingtonDC",
+      "state_code": null,
+      "country_id": "US",
+      "country_name": "United States of America",
+      "country_perm_name": "united-states-of-america",
+      "viewport": {
+       "northeast": {
+        "lat": null,
+        "lng": null
+       },
+       "southwest": {
+        "lat": null,
+        "lng": null
+       }
+      }
+     },
+     "events": [
+      30,
+      {
+       "id": "6ae8cad48254ef0001b02022",
+       "name": "ZHU PRESENTS BLACKLIZT.DC",
+       "status": "on-sale",
+       "images": {
+        "square": "https://dice-media.imgix.net/attachments/2026-12-08/011a3597"
+       },
+       "dates": {
+        "timezone": "America/New_York",
+        "announcement_date": "2026-11-03T10:00:00-05:00",
+        "sale_end_date": "2026-12-20T01:00:00-05:00",
+        "sale_start_date": "2026-11-04T10:00:00-05:00",
+        "event_start_date": "2026-12-18T21:00:00-05:00",
+        "event_end_date": "2026-12-20T04:00:00-05:00",
+        "pre_sale_start_date": null,
+        "is_multi_days_event": true
+       },
+       "venues": [
+        1,
+        {
+         "id": "16410",
+         "name": "BERHTA",
+         "address": "1237 W Street Northeast, Washington, District of Columbia 20",
+         "city": {
+          "id": "str",
+          "name": "str",
+          "location": "dict",
+          "country_code": "str",
+          "country_id": "str",
+          "country_name": "str"
+         },
+         "space_name": null
+        }
+       ],
+       "price": {
+        "currency": "USD",
+        "amount": null,
+        "amount_from": 4780
+       },
+       "impression_id": "aa92744a63cc8c70:0",
+       "reasoning": null,
+       "acquisition_type": "purchase",
+       "event_tag": null
+      }
+     ],
+     "primaryFilters": [
+      6,
+      {
+       "id": "music:gig",
+       "name": "Gigs",
+       "activateLink": "/browse/washingtondc-5e3c290f136e51081e406ed6/music/gig",
+       "clearLink": "/browse/washingtondc-5e3c290f136e51081e406ed6",
+       "active": false
+      }
+     ],
+     "secondaryFilters": null,
+     "primaryFilterSlug": null,
+     "secondaryFilterSlug": null,
+     "nextCursor": null,
+     "_nextI18Next": {
+      "initialI18nStore": {
+       "en-US": {
+        "bowie": {
+         "about": {
+          "sections": "dict"
+         },
+         "artists": {
+          "profile_meta_description": "str",
+          "profile_meta_title": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "brand_partnerships": {
+          "testimonials": "list"
+         },
+         "browse": {
+          "seo_description_newyork_gigs": "str",
+          "seo_description_new_york": "str",
+          "seo_description_washingtondc_gigs": "str",
+          "seo_title_newyork_gigs": "str",
+          "seo_title_washingtondc_gigs": "str"
+         },
+         "common": {
+          "apply": "str",
+          "enter": "str",
+          "form": "dict",
+          "read_less": "str"
+         },
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_days_zero": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_hours_zero": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_minutes_zero": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_months_zero": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "countdown_sale_seconds_zero": "On sale in %d seconds",
+         "countdown_sale_weeks_one": "On sale in %d week",
+         "countdown_sale_weeks_other": "On sale in %d weeks",
+         "countdown_sale_weeks_zero": "On sale in %d weeks",
+         "discover": {
+          "cta": "str",
+          "title": "str"
+         }
+        },
+        "common": {
+         "a11y_decrease_items": "Decrease number of items.",
+         "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_extra_options_label": "This extra has different options",
+         "a11y_image_gallery_counter_label": "Image %d of %d",
+         "a11y_image_gallery_single_subject_label": "%s image",
+         "a11y_image_gallery_subject_label": "%s image gallery",
+         "a11y_increase_items": "Increase number of items.",
+         "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_promoter_profiles": {
+          "next_month": "str",
+          "previous_month": "str"
+         },
+         "a11y_purchase_flow_step_title": "Step %d of %d",
+         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
+         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
+         "addon_selection_action_button_title_add": "Add",
+         "addon_selection_action_button_title_update": "Update",
+         "addon_selection_alert_sold_out_description": "This item is now sold out",
+         "addon_selection_date_title": "When:",
+         "addon_selection_location_title": "Where:",
+         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
+         "addon_selection_single_variant_tooltip_title": "Max amount added",
+         "addon_selection_variant_cart_quantity": "(%d in cart)",
+         "address_collection_prompt": "Add your address",
+         "address_collection_title": "Your address",
+         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
+         "artists_hub_page_description": "Follow your favourites and never miss a show.",
+         "artist_bio_posted_by_dice": "Posted by DICE"
+        },
+        "tags": {
+         "tags_hierarchy": {
+          "culture_art": "str",
+          "culture_comedy": "str",
+          "culture_film": "str",
+          "culture_podcast": "str",
+          "culture_social": "str",
+          "culture_sport": "str",
+          "culture_talks": "str",
+          "culture_theatre": "str",
+          "culture_wellbeing": "str",
+          "culture_workshop": "str",
+          "music_artistsigning": "str",
+          "music_dj": "str",
+          "music_gig": "str",
+          "music_party": "str",
+          "music_playback": "str"
+         }
+        }
+       },
+       "en": {
+        "bowie": {
+         "about": {
+          "addresses": "dict",
+          "contacts": "dict",
+          "get_in_touch_heading": "str",
+          "header": "str",
+          "inside_dice_heading": "str",
+          "inside_dice_links": "dict",
+          "page_title": "str",
+          "sections": "dict"
+         },
+         "all_cities": "all cities",
+         "app_store_badges": {
+          "apple": "str",
+          "google": "str"
+         },
+         "app_store_rating": "App Store Rating",
+         "artist": "Artist",
+         "artists": {
+          "follow": "dict",
+          "top_track": "str"
+         },
+         "auth": {
+          "login": "dict"
+         },
+         "b2b": {
+          "header": "dict",
+          "sso_form": "dict"
+         },
+         "before_search": "Your next amazing live experience is here. All you need to d",
+         "brand_partnerships": {
+          "brands_copy": "str",
+          "brand_stats": "dict",
+          "copy": "str",
+          "download_case_studies": "str",
+          "email_body": "str",
+          "email_placeholder": "str",
+          "email_title": "str",
+          "get_in_touch": "str",
+          "get_in_touch_ending": "dict",
+          "graph_body": "str",
+          "graph_link": "str",
+          "graph_title": "str",
+          "header": "str",
+          "page_title": "str",
+          "testimonials_copy": "str",
+          "testimonials_header": "str",
+          "testimonials_link": "str",
+          "title": "str",
+          "video_section": "dict"
+         },
+         "browse": {
+          "scan_library": "dict",
+          "seo_description_barcelona": "str",
+          "seo_description_birmingham_gigs": "str",
+          "seo_description_bristol": "str",
+          "seo_description_bristol_gigs": "str",
+          "seo_description_london": "str",
+          "seo_description_london_gigs": "str",
+          "seo_description_london_standup_comedy": "str",
+          "seo_description_manchester_gigs": "str",
+          "seo_description_milan": "str",
+          "seo_description_nottingham_gigs": "str",
+          "seo_description_paris": "str",
+          "seo_title_birmingham_gigs": "str",
+          "seo_title_bristol_gigs": "str",
+          "seo_title_london_gigs": "str",
+          "seo_title_london_standup_comedy": "str",
+          "seo_title_manchester_gigs": "str",
+          "seo_title_nottingham_gigs": "str"
+         },
+         "common": {
+          "address_line_other": "str",
+          "address_line_1": "str",
+          "address_line_2": "str",
+          "and_more": "str",
+          "close": "str",
+          "continue": "str",
+          "copy_to_clipboard": "str",
+          "country": "str",
+          "county_state": "str",
+          "days": "str",
+          "error_generic": "str",
+          "expires_in": "str",
+          "follow": "str",
+          "following": "str",
+          "form": "dict",
+          "hours": "str",
+          "load_more": "str",
+          "minutes": "str",
+          "months": "str",
+          "need_help": "str",
+          "next": "str",
+          "ok": "str",
+          "postcode_zipcode": "str",
+          "read_more": "str",
+          "remove": "str"
+         },
+         "continue": "Continue",
+         "cookie": {
+          "link_text": "str",
+          "message": "str"
+         },
+         "cookie_consent_settings": "Cookie Settings",
+         "corona": {
+          "back": "str",
+          "cancelled": "str",
+          "default_note": "str",
+          "going_ahead": "str",
+          "intro": "str",
+          "note_other": "str",
+          "note_1": "str",
+          "note_2": "str",
+          "postponed": "str",
+          "rescheduled": "str"
+         },
+         "covid": {
+          "alert": "dict",
+          "header": "str",
+          "more_info": "str",
+          "placeholder": "str"
+         },
+         "discover": {
+          "poster": "str",
+          "text": "str",
+          "video": "str"
+         },
+         "download_the_app": {
+          "button": "str",
+          "button_sending": "str",
+          "button_sent": "str",
+          "copy": "str",
+          "header": "str"
+         },
+         "empty_list_result": "Oops. Nothing to see here...",
+         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
+         "ending": {
+          "alt": "str",
+          "lockup": "str"
+         },
+         "event": {
+          "cost": "dict",
+          "cta": "dict",
+          "date": "str",
+          "details": "dict",
+          "lineup": "str",
+          "purchase": "dict",
+          "status": "dict"
+         },
+         "events": "Events",
+         "flow": {
+          "success": "dict"
+         }
+        },
+        "common": {
+         "calendar_clear_filter": "Clear filter",
+         "countdown_sale_days_one": "On sale in %d day",
+         "countdown_sale_days_other": "On sale in %d days",
+         "countdown_sale_hours_one": "On sale in %d hour",
+         "countdown_sale_hours_other": "On sale in %d hours",
+         "countdown_sale_minutes_one": "On sale in %d minute",
+         "countdown_sale_minutes_other": "On sale in %d minutes",
+         "countdown_sale_months_one": "On sale in %d month\n",
+         "countdown_sale_months_other": "On sale in %d months",
+         "countdown_sale_seconds_one": "On sale in %d second",
+         "countdown_sale_seconds_other": "On sale in %d seconds",
+         "navigation_sign_in_to_mio": "Sign in to MIO",
+         "promoter_profiles": {
+          "followers_one": "str",
+          "followers_other": "str",
+          "followers_zero": "str"
+         },
+         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
+         "purchase_merch_delivery": "Item ships directly to you",
+         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
+         "sign_in_button": "Log in / Sign up"
+        },
+        "tags": {}
+       }
+      },
+      "initialLocale": "en-US",
+      "ns": [
+       3,
+       "bowie"
+      ],
+      "userConfig": null
+     },
+     "initialState": "{\"auth\":{\"isValidating\":true,\"isRestored\":false,\"isNewUser\":"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "dice.fm",
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 74,
+    "eventish": 30,
+    "eventish_sample": [
+     "https://dice.fm/event/6a4567ddcfd2a800010a2dd6?lng=en-US",
+     "https://dice.fm/event/6ab7e7e934e57f00016d5804?lng=en-US",
+     "https://dice.fm/event/6acd65b2d5c4bd00018968d3?lng=en-US",
+     "https://dice.fm/event/6ad04b71e12f1c0001232697?lng=en-US",
+     "https://dice.fm/event/6ad6b5226386d30001689c24?lng=en-US",
+     "https://dice.fm/event/6ad909d93691bc0001cbf0ad?lng=en-US",
+     "https://dice.fm/event/6ae8cad48254ef0001b02022?lng=en-US",
+     "https://dice.fm/event/6aeb71428dda16000158c066?lng=en-US",
+     "https://dice.fm/event/6aee12ca5c60720001d173c5?lng=en-US",
+     "https://dice.fm/event/6af107d00c17cd0001285474?lng=en-US",
+     "https://dice.fm/event/6af245777b906b0001cdb9a5?lng=en-US",
+     "https://dice.fm/event/6af3f0df9b05790001b400b3?lng=en-US"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2364,
+   "dec_dates_in_text": 16,
+   "seconds": 0.38,
+   "robots_blocked": false,
+   "platforms": [
+    "dice_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://dice.fm/?lng=en-US",
+    "https://dice.fm/about?lng=en-US",
+    "https://dice.fm/artists?lng=en-US",
+    "https://dice.fm/blog?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/culture/film?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/culture/social?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/culture/talks?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/music/dj?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/music/gig?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6/music/party?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=ca",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=de",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=en-US",
+    "https://dice.fm/browse/washingtondc-5e3c290f136e51081e406ed6?lng=es"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=styles__Grid-sc-8bbf38d2-0 cgkREY]": [
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ae8cad48254ef0001b02022?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'ZHU PRESENTS BLACKLIZT.DC'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Dec 18 - Dec 20'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'BERHTA'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'From $47.80'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0d0a48a5c4db00015084d7?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Adobo + 9AM Banger'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Sat, Dec 19'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'A.i Warehouse'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$29'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6afcae6c8ffc1a0001ac60f9?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'SWERVEDRIVER'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Fri, Mar 12, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Metro Baltimore'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$36.05'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af3f0df9b05790001b400b3?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Tiffany Day'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Fri, Mar 12, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'BERHTA'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'From $53.78'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b12e174bc7c930001dd68a8?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'nomi. \u2013 this wolf may cry Tour'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Thu, Mar 11, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'DC9'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$25.75'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b17425638a32700011873d4?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Gatta Morta'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Sat, Apr 24, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Songbyrd'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$32.19'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ad909d93691bc0001cbf0ad?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Polo & Pan'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Sat, Jan 2, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'BERHTA'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$59.74'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af9ff9743605700014208d8?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Astronomy on Tap'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Thu, Dec 17'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'DC9'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'Free'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b0c78166163490001748f33?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'NYE : DISCO CANDY  : 2027'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Thu, Dec 31, 2026'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'DC9'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'From $69.01'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6aeb71428dda16000158c066?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'GRAVEDGR'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Sat, Dec 26'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'BERHTA'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$35.85'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b1c08d8d8697c00019b0245?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'LOOSE LEASH 'YEAR ONE' Release Show'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Fri, Feb 19, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Metro Baltimore'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$10'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6af245777b906b0001cdb9a5?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Ke Detty Dezemba: All Black NYE'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Thu, Dec 31, 2026'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'BERHTA'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'From $29.89'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b19f2df8ab33e0001ac9691?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'Bay Ledges'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Fri, Apr 23, 2027'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Songbyrd'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$32.19'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6ab7e7e934e57f00016d5804?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            {
+             "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+              "'DECEASED'"
+             ]
+            },
+            {
+             "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+              "'Fri, Dec 18'"
+             ]
+            },
+            {
+             "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+              "'Songbyrd'"
+             ]
+            },
+            {
+             "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+              "'$25.75'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=styles__Actions-sc-3896cb2-1 hBIcPo]": [
+          "button[class=ButtonBase-sc-2d3bc5db-0 Button-sc-ad124a2f-0 EventAddToInterests__Con]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventCard__Event-sc-583c2147-1 flSCYU]": [
+        {
+         "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b119c329622a40001fc8b83?lng=en-US]": [
+          {
+           "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+            "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+           ]
+          },
+          {
+           "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+            "div[class=styles__Title-sc-3896cb2-6 Ebrko]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b1c08d8d8697c00019b0245?lng=en-US]": [
+      {
+       "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
+        "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
+       ]
+      },
+      {
+       "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
+        {
+         "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
+          "'LOOSE LEASH 'YEAR ONE' Release Show'"
+         ]
+        },
+        {
+         "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
+          "'Fri, Feb 19, 2027'"
+         ]
+        },
+        {
+         "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
+          "'Metro Baltimore'"
+         ]
+        },
+        {
+         "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
+          "'$10'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 14,
+   "why": "linked from venue site ('Browse events')"
+  }
+ ]
+}

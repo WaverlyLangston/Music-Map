@@ -1,0 +1,929 @@
+{
+ "venue_id": "v_e5bc36817009",
+ "venue_name": "Outer Heaven",
+ "probed_at": "2026-12-14T15:17:47+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [
+  "squarespace"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "http://outerheaven.nyc/private-events-1",
+   "final_url": "http://outerheaven.nyc/private-events-1",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 122233,
+   "blocked": null,
+   "title": "PRIVATE EVENTS \u2014 Outer Heaven",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app.teamdexter.com",
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "widgets.resy.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.sevenrooms.com/events/outerheavennyc"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 530,
+   "dec_dates_in_text": 0,
+   "seconds": 0.42,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [
+    "https://app.teamdexter.com/embed-applications/689c956ed6a411957bc43427"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=header-display-desktop]": [
+      "'Social'",
+      "'Title and nav wrapper'",
+      {
+       "div[class=header-title-nav-wrapper]": [
+        "'Title'",
+        {
+         "div[class=header-title header-title--use-mobile-logo]": [
+          {
+           "div[class=header-title-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-mobile-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'Nav'",
+        {
+         "div[class=header-nav]": [
+          {
+           "div[class=header-nav-wrapper]": [
+            {
+             "nav[class=header-nav-list]": [
+              {
+               "div[class=header-nav-item header-nav-item--collection header-nav-item--homepage]": [
+                {
+                 "a[href=/]": [
+                  "'HOME'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/about]": [
+                  "'ABOUT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection header-nav-item--active]": [
+                {
+                 "a[href=/private-events-1]": [
+                  "'PRIVATE EVENTS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://speakeasygo.com/outer-heaven?vid=VN-o42g]": [
+                  "'TABLE RESERVATIONS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/store]": [
+                  "'SHOP'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/contact-us]": [
+                  "'CONTACT US'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://ra.co/clubs/209094]": [
+                  "'TICKETS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/subscribe]": [
+                  "'SUBSCRIBE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Actions'",
+      {
+       "div[class=header-actions header-actions--right]": [
+        {
+         "div[class=user-accounts-link header-nav-item header-nav-item--collection custome]": [
+          {
+           "a[class=user-accounts-text-link header-nav-item href=#]": [
+            {
+             "span[class=unauth]": [
+              "'Login'"
+             ]
+            },
+            {
+             "span[class=auth]": [
+              "'Account'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-actions-action header-actions-action--social]": [
+          "a[class=icon icon--fill header-icon header-icon-border-shape-none header-icon- href=https://www.instagram.com/outerheaven.nyc]"
+         ]
+        },
+        "div[class=showOnMobile]",
+        "div[class=showOnDesktop]",
+        {
+         "div[class=header-actions-action header-actions-action--cta]": [
+          {
+           "a[class=btn btn--border theme-btn--primary-inverse sqs-button-element--primary href=https://www.sevenrooms.com/events/outerheavennyc]": [
+            "'RESERVATIONS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Burger'",
+      {
+       "div[class=header-burger menu-overlay-has-visible-non-navigation-items]": [
+        {
+         "button[class=header-burger-btn burger]": [
+          {
+           "span[class=js-header-burger-open-title visually-hidden]": [
+            "'Open Menu'"
+           ]
+          },
+          {
+           "span[class=js-header-burger-close-title visually-hidden]": [
+            "'Close Menu'"
+           ]
+          },
+          {
+           "div[class=burger-box]": [
+            {
+             "div[class=burger-inner header-menu-icon-tripleLineHamburger]": [
+              "div[class=top-bun]",
+              "div[class=patty]",
+              "div[class=bottom-bun]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=header-display-mobile]": [
+      "'Social'",
+      "'Actions'",
+      {
+       "div[class=header-actions header-actions--right]": [
+        {
+         "div[class=user-accounts-link header-nav-item header-nav-item--collection custome]": [
+          {
+           "a[class=user-accounts-text-link header-nav-item href=#]": [
+            {
+             "span[class=unauth]": [
+              "'Login'"
+             ]
+            },
+            {
+             "span[class=auth]": [
+              "'Account'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-actions-action header-actions-action--social]": [
+          "a[class=icon icon--fill header-icon header-icon-border-shape-none header-icon- href=https://www.instagram.com/outerheaven.nyc]"
+         ]
+        },
+        "div[class=showOnMobile]",
+        "div[class=showOnDesktop]",
+        {
+         "div[class=header-actions-action header-actions-action--cta]": [
+          {
+           "a[class=btn btn--border theme-btn--primary-inverse sqs-button-element--primary href=https://www.sevenrooms.com/events/outerheavennyc]": [
+            "'RESERVATIONS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Title and nav wrapper'",
+      {
+       "div[class=header-title-nav-wrapper]": [
+        "'Title'",
+        {
+         "div[class=header-title header-title--use-mobile-logo]": [
+          {
+           "div[class=header-title-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-mobile-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'Nav'",
+        {
+         "div[class=header-nav]": [
+          {
+           "div[class=header-nav-wrapper]": [
+            {
+             "nav[class=header-nav-list]": [
+              {
+               "div[class=header-nav-item header-nav-item--collection header-nav-item--homepage]": [
+                {
+                 "a[href=/]": [
+                  "'HOME'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/about]": [
+                  "'ABOUT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection header-nav-item--active]": [
+                {
+                 "a[href=/private-events-1]": [
+                  "'PRIVATE EVENTS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://speakeasygo.com/outer-heaven?vid=VN-o42g]": [
+                  "'TABLE RESERVATIONS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/store]": [
+                  "'SHOP'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/contact-us]": [
+                  "'CONTACT US'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://ra.co/clubs/209094]": [
+                  "'TICKETS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/subscribe]": [
+                  "'SUBSCRIBE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Burger'",
+      {
+       "div[class=header-burger menu-overlay-has-visible-non-navigation-items]": [
+        {
+         "button[class=header-burger-btn burger]": [
+          {
+           "span[class=js-header-burger-open-title visually-hidden]": [
+            "'Open Menu'"
+           ]
+          },
+          {
+           "span[class=js-header-burger-close-title visually-hidden]": [
+            "'Close Menu'"
+           ]
+          },
+          {
+           "div[class=burger-box]": [
+            {
+             "div[class=burger-inner header-menu-icon-tripleLineHamburger]": [
+              "div[class=top-bun]",
+              "div[class=patty]",
+              "div[class=bottom-bun]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://outerheaven.nyc/",
+   "final_url": "http://outerheaven.nyc/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 135055,
+   "blocked": null,
+   "title": "Outer Heaven",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "widgets.resy.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 40,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.sevenrooms.com/events/outerheavennyc"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 861,
+   "dec_dates_in_text": 0,
+   "seconds": 1.88,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=header-display-desktop]": [
+      "'Social'",
+      "'Title and nav wrapper'",
+      {
+       "div[class=header-title-nav-wrapper]": [
+        "'Title'",
+        {
+         "div[class=header-title header-title--use-mobile-logo]": [
+          {
+           "div[class=header-title-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-mobile-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'Nav'",
+        {
+         "div[class=header-nav]": [
+          {
+           "div[class=header-nav-wrapper]": [
+            {
+             "nav[class=header-nav-list]": [
+              {
+               "div[class=header-nav-item header-nav-item--collection header-nav-item--active he]": [
+                {
+                 "a[href=/]": [
+                  "'HOME'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/about]": [
+                  "'ABOUT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/private-events-1]": [
+                  "'PRIVATE EVENTS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://speakeasygo.com/outer-heaven?vid=VN-o42g]": [
+                  "'TABLE RESERVATIONS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/store]": [
+                  "'SHOP'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/contact-us]": [
+                  "'CONTACT US'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://ra.co/clubs/209094]": [
+                  "'TICKETS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/subscribe]": [
+                  "'SUBSCRIBE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Actions'",
+      {
+       "div[class=header-actions header-actions--right]": [
+        {
+         "div[class=user-accounts-link header-nav-item header-nav-item--collection custome]": [
+          {
+           "a[class=user-accounts-text-link header-nav-item href=#]": [
+            {
+             "span[class=unauth]": [
+              "'Login'"
+             ]
+            },
+            {
+             "span[class=auth]": [
+              "'Account'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-actions-action header-actions-action--social]": [
+          "a[class=icon icon--fill header-icon header-icon-border-shape-none header-icon- href=https://www.instagram.com/outerheaven.nyc]"
+         ]
+        },
+        "div[class=showOnMobile]",
+        "div[class=showOnDesktop]",
+        {
+         "div[class=header-actions-action header-actions-action--cta]": [
+          {
+           "a[class=btn btn--border theme-btn--primary-inverse sqs-button-element--primary href=https://www.sevenrooms.com/events/outerheavennyc]": [
+            "'RESERVATIONS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Burger'",
+      {
+       "div[class=header-burger menu-overlay-has-visible-non-navigation-items]": [
+        {
+         "button[class=header-burger-btn burger]": [
+          {
+           "span[class=js-header-burger-open-title visually-hidden]": [
+            "'Open Menu'"
+           ]
+          },
+          {
+           "span[class=js-header-burger-close-title visually-hidden]": [
+            "'Close Menu'"
+           ]
+          },
+          {
+           "div[class=burger-box]": [
+            {
+             "div[class=burger-inner header-menu-icon-tripleLineHamburger]": [
+              "div[class=top-bun]",
+              "div[class=patty]",
+              "div[class=bottom-bun]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=header-display-mobile]": [
+      "'Social'",
+      "'Actions'",
+      {
+       "div[class=header-actions header-actions--right]": [
+        {
+         "div[class=user-accounts-link header-nav-item header-nav-item--collection custome]": [
+          {
+           "a[class=user-accounts-text-link header-nav-item href=#]": [
+            {
+             "span[class=unauth]": [
+              "'Login'"
+             ]
+            },
+            {
+             "span[class=auth]": [
+              "'Account'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=header-actions-action header-actions-action--social]": [
+          "a[class=icon icon--fill header-icon header-icon-border-shape-none header-icon- href=https://www.instagram.com/outerheaven.nyc]"
+         ]
+        },
+        "div[class=showOnMobile]",
+        "div[class=showOnDesktop]",
+        {
+         "div[class=header-actions-action header-actions-action--cta]": [
+          {
+           "a[class=btn btn--border theme-btn--primary-inverse sqs-button-element--primary href=https://www.sevenrooms.com/events/outerheavennyc]": [
+            "'RESERVATIONS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Title and nav wrapper'",
+      {
+       "div[class=header-title-nav-wrapper]": [
+        "'Title'",
+        {
+         "div[class=header-title header-title--use-mobile-logo]": [
+          {
+           "div[class=header-title-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-mobile-logo]": [
+            {
+             "a[href=/]": [
+              {
+               "picture": [
+                {
+                 "source": [
+                  "source"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "'Nav'",
+        {
+         "div[class=header-nav]": [
+          {
+           "div[class=header-nav-wrapper]": [
+            {
+             "nav[class=header-nav-list]": [
+              {
+               "div[class=header-nav-item header-nav-item--collection header-nav-item--active he]": [
+                {
+                 "a[href=/]": [
+                  "'HOME'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/about]": [
+                  "'ABOUT'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/private-events-1]": [
+                  "'PRIVATE EVENTS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://speakeasygo.com/outer-heaven?vid=VN-o42g]": [
+                  "'TABLE RESERVATIONS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/store]": [
+                  "'SHOP'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/contact-us]": [
+                  "'CONTACT US'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--external]": [
+                {
+                 "a[href=https://ra.co/clubs/209094]": [
+                  "'TICKETS'"
+                 ]
+                }
+               ]
+              },
+              {
+               "div[class=header-nav-item header-nav-item--collection]": [
+                {
+                 "a[href=/subscribe]": [
+                  "'SUBSCRIBE'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'Burger'",
+      {
+       "div[class=header-burger menu-overlay-has-visible-non-navigation-items]": [
+        {
+         "button[class=header-burger-btn burger]": [
+          {
+           "span[class=js-header-burger-open-title visually-hidden]": [
+            "'Open Menu'"
+           ]
+          },
+          {
+           "span[class=js-header-burger-close-title visually-hidden]": [
+            "'Close Menu'"
+           ]
+          },
+          {
+           "div[class=burger-box]": [
+            {
+             "div[class=burger-inner header-menu-icon-tripleLineHamburger]": [
+              "div[class=top-bun]",
+              "div[class=patty]",
+              "div[class=bottom-bun]"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ]
+}

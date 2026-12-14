@@ -1,0 +1,95 @@
+{
+ "venue_id": "v_2006a6768472",
+ "venue_name": "Ballet Arts Center for Dance",
+ "probed_at": "2026-12-14T15:17:47+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://balart.com",
+   "final_url": "https://balart.com",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 39193,
+   "blocked": null,
+   "title": "HOME",
+   "jsonld_types": {
+    "LocalBusiness": 1,
+    "EducationalOrganization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 22,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2338,
+   "dec_dates_in_text": 0,
+   "seconds": 0.25,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://balart.com/SCHEDULE_files/schedule.html",
+   "final_url": "https://balart.com/SCHEDULE_files/schedule.html",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 19459,
+   "blocked": null,
+   "title": "Schedule",
+   "jsonld_types": {
+    "LocalBusiness": 1,
+    "EducationalOrganization": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "brandedweb.mindbodyonline.com",
+    "seal.securetrust.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 23,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 764,
+   "dec_dates_in_text": 0,
+   "seconds": 1.94,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Schedule')"
+  }
+ ]
+}

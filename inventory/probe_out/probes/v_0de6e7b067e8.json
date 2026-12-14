@@ -1,0 +1,581 @@
+{
+ "venue_id": "v_0de6e7b067e8",
+ "venue_name": "Private Picasso",
+ "probed_at": "2026-12-14T15:17:47+00:00",
+ "group": "A",
+ "collector": "ical",
+ "platforms": [
+  "google_calendar",
+  "squarespace",
+  "jsonld_event",
+  "humanitix"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "https://www.privatepicassos.com/upcoming-classes-events",
+   "final_url": "https://www.privatepicassos.com/upcoming-classes-events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 182390,
+   "blocked": null,
+   "title": "Calendar | Join Creative Adventures Today \u2014 Private Picassos",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 111,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2815,
+   "dec_dates_in_text": 4,
+   "seconds": 0.2,
+   "robots_blocked": false,
+   "platforms": [
+    "google_calendar",
+    "squarespace"
+   ],
+   "iframes": [
+    "https://calendar.google.com/calendar/embed?src=c_aea6fb3ef00182eb11ba52bebc1b95ede51e5af097004ac21636e176a374bea7%40group.calendar.google.com&ctz=America%2FNew_York"
+   ],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.privatepicassos.com/",
+   "final_url": "https://www.privatepicassos.com/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 221087,
+   "blocked": null,
+   "title": "Private Picassos",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 111,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3538,
+   "dec_dates_in_text": 0,
+   "seconds": 1.89,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://events.humanitix.com/press-start-private-picassos",
+   "final_url": "https://events.humanitix.com/press-start-private-picassos",
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 187723,
+   "blocked": null,
+   "title": "Press Start at Private Picassos!",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Press Start at Private Picassos!",
+    "url": "https://events.humanitix.com/press-start-private-picassos",
+    "startDate": "2026-12-12T16:00:00-0500",
+    "endDate": "2026-12-12T17:30:00-0500",
+    "location": {
+     "@type": "Place",
+     "name": "293 Grand Ave",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "293 Grand Ave, Brooklyn, NY 11238, USA",
+      "postalCode": "11238",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+     }
+    },
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "description": "Members of the Press Start Orchestra bring an educational co",
+    "image": "https://images.humanitix.com/i/1878ad5b-5115-4d50-9cd3-11315",
+    "offers": [
+     1,
+     {
+      "@type": "AggregateOffer",
+      "offerCount": 0,
+      "priceCurrency": "USD",
+      "availabilityStarts": "2026-10-21T16:44:36.807Z",
+      "availability": "InStock",
+      "availabilityEnds": "2026-12-12T22:30:00.600Z"
+     }
+    ]
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Press Start at Private Picassos!",
+     "startDate": "2026-12-12T16:00:00-0500",
+     "doorTime": null,
+     "venue": "293 Grand Ave",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 50,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://humanitix.com/au/events/us--brooklyn--11238/nextweek",
+     "https://humanitix.com/au/events/us--brooklyn--11238/thisweekend",
+     "https://humanitix.com/events/united-states",
+     "https://humanitix.com/events/us--brooklyn--11238",
+     "https://humanitix.com/events/us--new-york"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4066,
+   "dec_dates_in_text": 2,
+   "seconds": 2.16,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [
+    "https://www.google.com/maps/embed/v1/place?key=AIzaSyB072FWRNAb57JV1skCJC57u_mjCAxVChk&q=87G8M2QQ%2B236&zoom=17&center=40.6875446%2C-73.9623639"
+   ],
+   "ticket_links": [
+    "https://console.humanitix.com/",
+    "https://events.humanitix.com/host/press-start-orchestra",
+    "https://events.humanitix.com/press-start-private-picassos",
+    "https://events.humanitix.com/press-start-private-picassos#footer",
+    "https://events.humanitix.com/press-start-private-picassos#main",
+    "https://events.humanitix.com/press-start-private-picassos#s8-after-map",
+    "https://events.humanitix.com/press-start-private-picassos#tickets",
+    "https://events.humanitix.com/press-start-private-picassos/contact",
+    "https://go.humanitix.com/request-a-demo",
+    "https://humanitix.com",
+    "https://humanitix.com/au/contact-us",
+    "https://humanitix.com/au/events/us--brooklyn--11238/nextweek",
+    "https://humanitix.com/au/events/us--brooklyn--11238/thisweekend",
+    "https://humanitix.com/au/faqs",
+    "https://humanitix.com/au/features"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ol": [
+      "'[0'",
+      "'['",
+      {
+       "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+        {
+         "a[class=svelte-1i30dt8 href=https://humanitix.com/events/united-states itemprop=item]": [
+          {
+           "span[itemprop=name]": [
+            "'United States'"
+           ]
+          }
+         ]
+        },
+        "meta[itemprop=position]",
+        {
+         "span[class=chevron svelte-1i30dt8]": [
+          "'\u203a'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+        {
+         "a[class=svelte-1i30dt8 href=https://humanitix.com/events/us--new-york itemprop=item]": [
+          {
+           "span[itemprop=name]": [
+            "'New York'"
+           ]
+          }
+         ]
+        },
+        "meta[itemprop=position]",
+        {
+         "span[class=chevron svelte-1i30dt8]": [
+          "'\u203a'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+        {
+         "a[class=svelte-1i30dt8 href=https://humanitix.com/events/us--brooklyn--11238 itemprop=item]": [
+          {
+           "span[itemprop=name]": [
+            "'Brooklyn'"
+           ]
+          }
+         ]
+        },
+        "meta[itemprop=position]",
+        {
+         "span[class=chevron svelte-1i30dt8]": [
+          "'\u203a'"
+         ]
+        }
+       ]
+      },
+      "']'",
+      {
+       "li[class=svelte-1i30dt8 itemprop=itemListElement]": [
+        {
+         "a[class=current-item svelte-1i30dt8 href=/press-start-private-picassos itemprop=item]": [
+          {
+           "span[itemprop=name]": [
+            "'Press Start at Private Picassos!'"
+           ]
+          }
+         ]
+        },
+        "meta[itemprop=position]"
+       ]
+      },
+      "']'"
+     ]
+    },
+    {
+     "div[class=search svelte-1vox1h9]": [
+      {
+       "h3[class=f-label-2 svelte-1vox1h9]": [
+        "'Find events'"
+       ]
+      },
+      {
+       "ul[class=svelte-1vox1h9]": [
+        {
+         "li[class=svelte-1vox1h9]": [
+          {
+           "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/search/us--brooklyn--11238/]": [
+            "'[-1'",
+            "']'",
+            {
+             "div[class=content-container svelte-17nnmqu]": [
+              "'[-1'",
+              "'Search events'",
+              "']'"
+             ]
+            },
+            "'[-1'",
+            "']'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=svelte-1vox1h9]": [
+          {
+           "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/events/us--brooklyn--11238/thisweekend]": [
+            "'[-1'",
+            "']'",
+            {
+             "div[class=content-container svelte-17nnmqu]": [
+              "'[-1'",
+              "'Events on this weekend'",
+              "']'"
+             ]
+            },
+            "'[-1'",
+            "']'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=svelte-1vox1h9]": [
+          {
+           "a[class=Btn svelte-17nnmqu f-label-3 href=https://humanitix.com/au/events/us--brooklyn--11238/nextweek]": [
+            "'[-1'",
+            "']'",
+            {
+             "div[class=content-container svelte-17nnmqu]": [
+              "'[-1'",
+              "'Events on next week'",
+              "']'"
+             ]
+            },
+            "'[-1'",
+            "']'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-12T16:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.privatepicassos.com/families",
+   "final_url": "https://www.privatepicassos.com/families",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 522437,
+   "blocked": null,
+   "title": "Families & Events | Explore NYC Art Kids - Join Now \u2014 Private Picassos",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 110,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4004,
+   "dec_dates_in_text": 1,
+   "seconds": 0.16,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://events.humanitix.com/press-start-private-picassos"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Families & Events')"
+  },
+  {
+   "url": "https://www.privatepicassos.com/events-by-pp",
+   "final_url": "https://www.privatepicassos.com/events-by-pp",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 302846,
+   "blocked": null,
+   "title": "Events by Private Picassos | Join Creative Events Today \u2014 Private Picassos",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 112,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4194,
+   "dec_dates_in_text": 0,
+   "seconds": 1.75,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Events by Private Picassos')"
+  },
+  {
+   "url": "https://www.privatepicassos.com/kids-studio-1",
+   "final_url": "https://www.privatepicassos.com/kids-studio-1",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 211591,
+   "blocked": null,
+   "title": "Art, Dance & Music Classes at our Studio | Enroll Now - Inspire Creativity \u2014 Private Picassos",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "hisawyer.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 119,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5360,
+   "dec_dates_in_text": 0,
+   "seconds": 1.77,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Art, Dance & Music Classes at our Studio')"
+  },
+  {
+   "url": "https://www.privatepicassos.com/parties-events",
+   "final_url": "https://www.privatepicassos.com/parties-events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 365932,
+   "blocked": null,
+   "title": "Birthday Parties @ Our Studio | Engage & Create Today \u2014 Private Picassos",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 116,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 8079,
+   "dec_dates_in_text": 0,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Folder: Parties & Events')"
+  }
+ ]
+}
