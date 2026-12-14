@@ -1,0 +1,43 @@
+collector: v_363d6773faec
+name: IBeam Brooklyn
+checked_at: "2026-12-14T00:24Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.ibeambrooklyn.com/home
+notes: "Squarespace event list (start page redirects to www.ibeambrooklyn.com/home). Times shown in venue local time. Upcoming list is sparse: Dec 18, then Jan 2, Jan 8, Feb 12, Jun 8 2027. Nothing listed Dec 19-Jan 1, so the Dec 21 and Dec 27 picks both fall on Jan 2, 2027; only two events recorded. List entries carry the full lineup and price text, so detail pages were not opened."
+nights:
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["20:00"]
+    room: null
+    page: https://www.ibeambrooklyn.com/home
+    event_url: https://www.ibeambrooklyn.com/home/2026/12/18/michel-gentile-flow
+    title_raw: "Michel Gentile FLOW"
+    event_name: "Michel Gentile FLOW"
+    performers: [Michel Gentile, Mike McGinnis, Jacob Garchik, Chris Lightcap, Rob Garcia]
+    performers_from: lineup
+    price: {free: false, min: 20, max: 20, text: "$20"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Listed 8:00 PM - 10:00 PM. Lineup lines give instruments (e.g. 'Michel Gentile - flute, alto flute, bass flute, piccolo'). Flyer image spells 'Michael McGinnis'; text says 'Mike McGinnis'."
+  - date: "2027-01-02"
+    starts: ["19:30", "20:30"]
+    room: null
+    page: https://www.ibeambrooklyn.com/home
+    event_url: https://www.ibeambrooklyn.com/home/2027/1/2/jake-hart-solo-piano-john-hart-amp-ben-monder-duo
+    title_raw: "Jake Hart (Solo Piano) + John Hart & Ben Monder Duo"
+    event_name: "Jake Hart (Solo Piano) + John Hart & Ben Monder Duo"
+    performers: [Jake Hart, John Hart, Ben Monder]
+    performers_from: lineup
+    price: {free: false, min: null, max: null, text: null}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price]
+    note: "Listed 7:30 PM - 10:30 PM; body says 'Jake Hart (Solo Piano) - 7:30 pm' and 'John Hart & Ben Monder Duo - 8:30 pm'. No price shown in the list entry (other events show $20); detail page not opened."

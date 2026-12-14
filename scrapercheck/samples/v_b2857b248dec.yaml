@@ -1,0 +1,79 @@
+collector: v_b2857b248dec
+name: Public Records
+checked_at: "2026-12-14T00:27Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/public-records-w2qg?lng=en-US
+  - https://dice.fm/event/g5v62b-trace-mountains-mallory-hawk-the-big-net-17th-dec-public-records-new-york-tickets?lng=en-US
+  - https://dice.fm/event/w837eg-echo-chamber-s1e05-sam-binga-17th-dec-public-records-new-york-tickets?lng=en-US
+  - https://dice.fm/event/5w35yy-10k-holiday-party-21st-dec-public-records-new-york-tickets?lng=en-US
+  - https://dice.fm/event/dlgwno-the-atrium-eli-escobar-open-to-close-27th-dec-public-records-new-york-tickets?lng=en-US
+notes: "DICE venue page for Public Records (multi-space venue; some titles carry a room prefix such as 'The Atrium:'). List shows title, date and one price; times, doors, age and category read on event pages, which show times in EST (venue local, no conversion). List links /event/<id> redirect to slug URLs (recorded). Buy now is on the event page itself (ticket_url = event page). Nothing listed on Wed Dec 16, so night 1 is Thu Dec 17 with two listings. Dec 21 has one listing. Dec 27 picked event: The Atrium: Eli Escobar Open To Close. Rooms are not shown for events without a room prefix, so room is null there."
+nights:
+  - date: "2026-12-17"
+    room: null
+events:
+  - date: "2026-12-17"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/g5v62b-trace-mountains-mallory-hawk-the-big-net-17th-dec-public-records-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/g5v62b-trace-mountains-mallory-hawk-the-big-net-17th-dec-public-records-new-york-tickets
+    title_raw: "Trace Mountains, Mallory Hawk, The Big Net"
+    event_name: "Trace Mountains, Mallory Hawk, The Big Net"
+    performers: [Trace Mountains, Mallory Hawk, The Big Net]
+    performers_from: title
+    price: {free: false, min: 26.78, max: 26.78, text: "$26.78"}
+    ticket_url: https://dice.fm/event/g5v62b-trace-mountains-mallory-hawk-the-big-net-17th-dec-public-records-new-york-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Thu, Dec 17, 7:00 PM EST'; doors 7:00 PM EST. Category: Gigs. No lineup section; names from the title."
+  - date: "2026-12-17"
+    starts: ["22:30"]
+    room: null
+    page: https://dice.fm/event/w837eg-echo-chamber-s1e05-sam-binga-17th-dec-public-records-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/w837eg-echo-chamber-s1e05-sam-binga-17th-dec-public-records-new-york-tickets
+    title_raw: "Echo Chamber S1.E05: Sam Binga"
+    event_name: "Echo Chamber S1.E05: Sam Binga"
+    performers: [Sam Binga]
+    performers_from: title
+    price: {free: false, min: 26.78, max: 26.78, text: "$26.78"}
+    ticket_url: https://dice.fm/event/w837eg-echo-chamber-s1e05-sam-binga-17th-dec-public-records-new-york-tickets
+    doors: "22:30"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Thu, Dec 17, 10:30 PM EST'; doors 10:30 PM EST. Category: DJ. No lineup section; 'Echo Chamber S1.E05' is the series name, Sam Binga from the title."
+  - date: "2026-12-21"
+    starts: ["19:30"]
+    room: null
+    page: https://dice.fm/event/5w35yy-10k-holiday-party-21st-dec-public-records-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/5w35yy-10k-holiday-party-21st-dec-public-records-new-york-tickets
+    title_raw: "10k Holiday Party"
+    event_name: "10k Holiday Party"
+    performers: [Anysia Kym, duendita, IFE Radio, MKYFM, Niontay, Sideshow, TAKA, 12k Gotti]
+    performers_from: title
+    price: {free: false, min: 25, max: 25, text: "$25"}
+    ticket_url: https://dice.fm/event/5w35yy-10k-holiday-party-21st-dec-public-records-new-york-tickets
+    doors: "19:30"
+    status: scheduled
+    age: "21+"
+    unsure: [performers]
+    note: "'Mon, Dec 21, 7:30 PM EST'; doors 7:30 PM EST. Category: Gigs. No lineup section and no names in the title; performers taken from the About text 'Anysia Kym, duendita, IFE Radio, MKYFM, Niontay, Sideshow, TAKA, 12k Gotti, + special guests', so unsure."
+  - date: "2026-12-27"
+    starts: ["16:00"]
+    room: "The Atrium"
+    page: https://dice.fm/event/dlgwno-the-atrium-eli-escobar-open-to-close-27th-dec-public-records-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/dlgwno-the-atrium-eli-escobar-open-to-close-27th-dec-public-records-new-york-tickets
+    title_raw: "The Atrium: Eli Escobar Open To Close"
+    event_name: "The Atrium: Eli Escobar Open To Close"
+    performers: [Eli Escobar]
+    performers_from: title
+    price: {free: false, min: 21.63, max: null, text: "From $21.63"}
+    ticket_url: https://dice.fm/event/dlgwno-the-atrium-eli-escobar-open-to-close-27th-dec-public-records-new-york-tickets
+    doors: "16:00"
+    status: scheduled
+    age: "21+"
+    unsure: [price]
+    note: "'Sun, Dec 27, 4:00 PM EST'; doors 4:00 PM EST. Category: DJ. Price box 'From $21.63' (tiered; max not shown). Room from the title prefix; About says he 'returns to The Atrium for 6 hours of house and disco under the skylight'. event_name kept as the full title since the format only strips day/date/time."

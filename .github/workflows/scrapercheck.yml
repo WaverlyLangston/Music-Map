@@ -1,0 +1,56 @@
+name: scrapercheck
+# Scores the committed venue-site scraper output against hand-checked samples (scrapercheck/samples) and reports
+# per-venue accuracy. No fetching, no Claude: it only reads the repo. Nothing is committed; the report is the job
+# summary plus a 30-day artifact.
+# Runs after each venuesites workflow run, daily, or from the Actions tab (optionally for some collectors only).
+on:
+  workflow_dispatch:
+    inputs:
+      collectors:
+        description: "Space-separated collector ids (empty = every sample)"
+        required: false
+        default: ""
+      fail_below:
+        description: "Fail if any venue's core-field accuracy is below this share, e.g. 0.95 (empty = never fail)"
+        required: false
+        default: ""
+  workflow_run:
+    workflows: [venuesites]
+    types: [completed]
+  schedule:
+    - cron: "30 11 * * *"     # 06:30 New York (EST)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scrapercheck
+  cancel-in-progress: true
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas pyarrow pyyaml
+      - name: Score scrapers against samples
+        env:
+          COLLECTORS: ${{ github.event.inputs.collectors }}
+          FAIL_BELOW: ${{ github.event.inputs.fail_below }}
+        run: |
+          set -o pipefail
+          ARGS=""
+          if [ -n "$FAIL_BELOW" ]; then ARGS="--fail-below $FAIL_BELOW"; fi
+          # shellcheck disable=SC2086
+          python -m scrapercheck.score $COLLECTORS $ARGS --out scrapercheck-report > /dev/null || STATUS=$?
+          cat scrapercheck-report/latest.md >> "$GITHUB_STEP_SUMMARY"
+          exit ${STATUS:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scrapercheck-report
+          path: scrapercheck-report/
+          retention-days: 30

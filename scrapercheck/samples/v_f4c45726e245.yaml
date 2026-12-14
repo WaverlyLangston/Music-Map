@@ -1,0 +1,61 @@
+collector: v_f4c45726e245
+name: Wonderville
+checked_at: "2026-12-14T17:35Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.wonderville.nyc/events
+  - https://www.wonderville.nyc/events/kq-open-hive-night-12-16-26
+notes: "Squarespace list view; each list item shows the full description, time range (venue local; browser UTC still shows 8:00 PM so not converted) and an RSVP/Buy Tickets link (mostly pools.events). Detail page checked for Dec 16 repeats the list content exactly. Many non-music events (arcade game nights, film, talks). Dec 16 has a single listing. Dec 21 has 2 (FORT90 TV broadcast 8 PM-5 AM, Headfooter 8-11 PM); the music show was sampled. Dec 27 has a single listing. Prices/age appear only in description text when given (none for the sampled events)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["20:00"]
+    room: null
+    page: https://www.wonderville.nyc/events/kq-open-hive-night-12-16-26
+    event_url: https://www.wonderville.nyc/events/kq-open-hive-night-12-16-26
+    title_raw: "Killer Queen Open Hive Night"
+    music: false        # arcade game night
+    event_name: "Killer Queen Open Hive Night"
+    performers: []
+    performers_from: null
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "8:00 PM - Thu 12:30 AM. Arcade-game tournament, not music: 'tournament commences at 8:30pm ... sign ups end at 8pm sharp.' No RSVP/ticket link on this one."
+  - date: "2026-12-21"
+    starts: ["20:00"]
+    room: null
+    page: https://www.wonderville.nyc/events
+    event_url: https://www.wonderville.nyc/events/headfooter-w/-analog-monsters-benjamin-rosfeld-12-21-26
+    title_raw: "Headfooter w/ Analog Monsters & Benjamin Rosfeld"
+    event_name: "Headfooter w/ Analog Monsters & Benjamin Rosfeld"
+    performers: [Headfooter, Analog Monsters, Benjamin Rosfeld]
+    performers_from: title
+    price: null
+    ticket_url: https://pools.events/event/CxBEyabA/headfooter-w-analog-monsters-benjamin-rosfeld
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "8:00 PM - 11:00 PM. Link button labeled 'RSVP' (pools.events). Description lists handles @headfooter.nyc, @theamshow.nyc, @brosfeld as plain text (not links), so no performer_links recorded."
+  - date: "2026-12-27"
+    starts: ["20:00"]
+    room: null
+    page: https://www.wonderville.nyc/events
+    event_url: https://www.wonderville.nyc/events/up-to-something-12-27-26
+    title_raw: "Up To Something"
+    event_name: "Up To Something"
+    performers: [Ody]
+    performers_from: lineup
+    price: null
+    ticket_url: https://pools.events/event/he4NCzh1/up-to-something
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "8:00 PM - 11:00 PM. Description: 'An Intimate Night with Ody & Friends; All music performed will be released next year.' Link labeled 'RSVP'. Only event Dec 27."

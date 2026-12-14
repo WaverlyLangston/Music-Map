@@ -1,0 +1,76 @@
+collector: v_e6e617700a49
+name: Cafe Wha?
+checked_at: "2026-12-14T01:00Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.eventbrite.com/o/cafe-wha-35169766023
+  - https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-1-900-pm-tickets-2003480188175
+  - https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-2-1030-pm-tickets-2003480307532
+  - https://www.eventbrite.com/e/the-music-of-fleetwood-mac-feat-sam-brown-tickets-2003677423110
+notes: "Eventbrite organizer page for Cafe Wha? (115 MacDougal St). Each house-band set is its own listing with its own URL, so each set is recorded as a separate event. The date picker (UTC-based day filter) was used to confirm Dec 16 holds only the two house-band sets and that Dec 21 and 22 have no events; listed dates/times are New York local and match detail pages. House-band pages say the Eventbrite ticket is a reservation: '$15 music charge per person applied to your bill ... along with a 2 item minimum per person'; ticket box shows a range '$0 - $251.81' (premier tables). Age: FAQ 'AGE POLICY: 21+' but description says under-21 guests allowed with an adult on weekdays with a $25 prix-fixe purchase. Ticket/reservation is on the Eventbrite event page (ticket_url = event_url). URLs recorded without ?aff=."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["21:00"]
+    room: null
+    page: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-1-900-pm-tickets-2003480188175
+    event_url: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-1-900-pm-tickets-2003480188175
+    title_raw: "The Cafe Wha? House Band | Wednesday Set 1 | 9:00 pm"
+    event_name: "The Cafe Wha? House Band"
+    performers: ["The Cafe Wha? House Band"]
+    performers_from: title
+    price: {free: false, min: 0, max: 251.81, text: "$0 - $251.81; $15 Music Charge + 2 Item Minimum"}
+    ticket_url: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-1-900-pm-tickets-2003480188175
+    doors: "20:00"
+    status: scheduled
+    age: "21+"
+    unsure: [price, age]
+    note: "Detail: 'Wednesday, December 16 - 9 PM - 10:30 PM'; overview 'Doors @ 8PM, Show @ 9PM | $15 Music Charge + 2 Item Minimum'. List shows 'From $0.00'. Price unsure: $0 reservation plus $15 music charge billed at the venue; $251.81 top is a premier table. Age unsure: FAQ says 21+, description allows under-21 with adult on weekdays."
+  - date: "2026-12-16"
+    starts: ["22:30"]
+    room: null
+    page: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-2-1030-pm-tickets-2003480307532
+    event_url: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-2-1030-pm-tickets-2003480307532
+    title_raw: "The Cafe Wha? House Band | Wednesday Set 2 | 10:30 pm"
+    event_name: "The Cafe Wha? House Band"
+    performers: ["The Cafe Wha? House Band"]
+    performers_from: title
+    price: {free: false, min: 0, max: 251.81, text: "$0 - $251.81; $15 Music Charge + 2 Item Minimum"}
+    ticket_url: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-2-1030-pm-tickets-2003480307532
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [price, age]
+    note: "Detail: 'Wednesday, December 16 - 10:30 PM - 12:30 AM'; 'This serves as a RESERVATION SYSTEM ONLY. There will be a $15 music charge per person applied to your bill ... along with a 2 item minimum per person.' For guests joining for the second set only. No doors time given for set 2. List shows 'From $0.00'."
+  - date: "2026-12-23"
+    starts: ["21:00"]
+    room: null
+    page: https://www.eventbrite.com/o/cafe-wha-35169766023
+    event_url: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-1-900-pm-tickets-2003483942404
+    title_raw: "The Cafe Wha? House Band | Wednesday Set 1 | 9:00 pm"
+    event_name: "The Cafe Wha? House Band"
+    performers: ["The Cafe Wha? House Band"]
+    performers_from: title
+    price: {free: false, min: 0, max: null, text: "From $0.00"}
+    ticket_url: https://www.eventbrite.com/e/the-cafe-wha-house-band-wednesday-set-1-900-pm-tickets-2003483942404
+    status: scheduled
+    unsure: [price]
+    note: "First event on/after Dec 21 (picker shows no events Dec 21-22). Read from the list only ('Wed, Dec 23 - 9:00 PM', 'From $0.00'); detail not opened. Same night: Set 2 10:30 PM (…2003484006596)."
+  - date: "2026-12-27"
+    starts: ["18:00"]
+    room: null
+    page: https://www.eventbrite.com/e/the-music-of-fleetwood-mac-feat-sam-brown-tickets-2003677423110
+    event_url: https://www.eventbrite.com/e/the-music-of-fleetwood-mac-feat-sam-brown-tickets-2003677423110
+    title_raw: "The Music of Fleetwood Mac feat. Sam Brown"
+    event_name: "The Music of Fleetwood Mac feat. Sam Brown"
+    performers: [Sam Brown]
+    performers_from: title
+    price: {free: false, min: 28.46, max: null, text: "From $28.46"}
+    ticket_url: https://www.eventbrite.com/e/the-music-of-fleetwood-mac-feat-sam-brown-tickets-2003677423110
+    doors: "17:00"
+    status: scheduled
+    age: "16+"
+    unsure: []
+    note: "Detail: 'Sunday, December 27 - Starts at 6 PM'; overview '5:00 PM Doors, 6:00 PM Show'; agenda Doors 05:00 PM, SHOW 06:00 PM. 'Age policy: 16+ with adult accompaniment, $25 pre fixe menu for attendees under 21'; highlight 'ages 16+'. 'Two item minimum per person, all sales final'. Price from list ('From $28.46'); the detail price box had not loaded. Same night: House Band Sunday Set 1 9:00 PM and Set 2 10:30 PM."

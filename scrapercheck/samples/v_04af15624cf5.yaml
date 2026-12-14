@@ -1,0 +1,83 @@
+collector: v_04af15624cf5
+name: Cassette
+checked_at: "2026-12-14T00:25Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/cassette-922xo?lng=en-US
+  - https://dice.fm/event/g7opw5-matsuzaka-ramen-pop-up-16th-dec-cassette-new-york-city-tickets?lng=en-US
+  - https://dice.fm/event/bvldok-dave-burtons-60th-birthday-party-16th-dec-cassette-new-york-city-tickets?lng=en-US
+  - https://dice.fm/event/3kq2pg-boubouki-greek-pop-up-21st-dec-cassette-new-york-city-tickets?lng=en-US
+  - https://dice.fm/event/dlgrvq-karaoke-night-27th-dec-cassette-new-york-city-tickets?lng=en-US
+notes: "DICE venue page: list shows title, date and one price ('Free' or '$18.04'); times, doors, age, category and lineup only on event pages, which show times in EST (venue local). Event pages show only a start time and a 'Doors open' time (same value); no end time except in description text. List links use /event/<id> and redirect to the slug URL recorded as event_url. Buy now button is on the event page itself (ticket_url = event page), shown even for free events. Dec 16 has 2 listings (ramen pop-up, birthday show). Dec 21 and Dec 27 have only non-music listings (Greek food pop-up, karaoke), which were the only events on those dates. DICE category per event recorded in each note (event_type)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/g7opw5-matsuzaka-ramen-pop-up-16th-dec-cassette-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/g7opw5-matsuzaka-ramen-pop-up-16th-dec-cassette-new-york-city-tickets
+    title_raw: "MATSUZAKA RAMEN POP-UP"
+    music: false        # food pop-up; DICE tags drop food/social/theatre on purpose
+    event_name: "MATSUZAKA RAMEN POP-UP"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/g7opw5-matsuzaka-ramen-pop-up-16th-dec-cassette-new-york-city-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Wed, Dec 16, 7:00 PM EST'; doors 7:00 PM EST. Description 'EVERY WEDNESDAY 7PM-10PM' (end 22:00 only in description). Category: Food & drink. No lineup section."
+  - date: "2026-12-16"
+    starts: ["19:30"]
+    room: null
+    page: https://dice.fm/event/bvldok-dave-burtons-60th-birthday-party-16th-dec-cassette-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/bvldok-dave-burtons-60th-birthday-party-16th-dec-cassette-new-york-city-tickets
+    title_raw: "DAVE BURTON'S 60TH BIRTHDAY PARTY"
+    event_name: "DAVE BURTON'S 60TH BIRTHDAY PARTY"
+    performers: [James Simmons, Maddie Ritter, Kenneth Paul Griffin, Diceholes]
+    performers_from: lineup
+    price: {free: false, min: 18.04, max: 18.04, text: "$18.04"}
+    ticket_url: https://dice.fm/event/bvldok-dave-burtons-60th-birthday-party-16th-dec-cassette-new-york-city-tickets
+    doors: "19:30"
+    status: scheduled
+    age: "21+"
+    performer_links:
+      James Simmons: {dice: "https://dice.fm/artist/james-simmons-gedd6"}
+    unsure: []
+    note: "'Wed, Dec 16, 7:30 PM EST'; doors 7:30 PM EST. Lineup section order: James Simmons, Maddie Ritter, Kenneth Paul Griffin, Diceholes. The About text lists them in reverse (DICEHOLES, KENNETH PAUL GRIFFIN, MADDIE RITTER, JAMES SIMMONS). Category: Gigs."
+  - date: "2026-12-21"
+    starts: ["17:00"]
+    room: null
+    page: https://dice.fm/event/3kq2pg-boubouki-greek-pop-up-21st-dec-cassette-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/3kq2pg-boubouki-greek-pop-up-21st-dec-cassette-new-york-city-tickets
+    title_raw: "BOUBOUKI GREEK POP-UP"
+    music: false        # food pop-up; DICE tags drop food/social/theatre on purpose
+    event_name: "BOUBOUKI GREEK POP-UP"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/3kq2pg-boubouki-greek-pop-up-21st-dec-cassette-new-york-city-tickets
+    doors: "17:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Mon, Dec 21, 5:00 PM EST'; doors 5:00 PM EST. Description says 'EVERY WEDNESDAY 5PM-9PM' although the date is a Monday. Category: Food & drink."
+  - date: "2026-12-27"
+    starts: ["22:00"]
+    room: null
+    page: https://dice.fm/event/dlgrvq-karaoke-night-27th-dec-cassette-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/dlgrvq-karaoke-night-27th-dec-cassette-new-york-city-tickets
+    title_raw: "KARAOKE NIGHT"
+    event_name: "KARAOKE NIGHT"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/dlgrvq-karaoke-night-27th-dec-cassette-new-york-city-tickets
+    doors: "22:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Sun, Dec 27, 10:00 PM EST'; doors 10:00 PM EST. Description '10PM-2AM // FREE'. Category: Party."

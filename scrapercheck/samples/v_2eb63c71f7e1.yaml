@@ -1,0 +1,79 @@
+collector: v_2eb63c71f7e1
+name: The Bitter End
+checked_at: "2026-12-14T00:20Z"
+checked_by: claude-hand-check
+pages:
+  - https://bitterend.com/#/events
+  - https://bitterend.com/#/events/198946
+  - https://bitterend.com/#/events/200106
+  - https://bitterend.com/#/events/208901
+  - https://bitterend.com/#/events/206237
+notes: "Script-rendered list (hash routes #/events/<id> open a detail dialog with Show time, Doors open, Minimum age, Tickets button, description). Each card shows a presenter line ('The Bitter End' / 'The Bitter End Presents...'), a headline and sometimes a subtitle line; title_raw below = headline + subtitle. Tickets button exposes no URL in markup and was not clicked, so ticket_url is not recorded. No prices shown. No structured lineup or performer links on these events. Times are venue local (fixed text, not browser-converted). Dec 16 had two events (both recorded)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://bitterend.com/#/events/198946
+    event_url: https://bitterend.com/#/events/198946
+    title_raw: "Wally Nichols"
+    event_name: "Wally Nichols"
+    performers: [Wally Nichols]
+    performers_from: title
+    price: {free: null, min: null, max: null, text: null}
+    doors: "18:30"
+    status: scheduled
+    age: "all ages"
+    performer_links: {}
+    unsure: []
+    note: "Presenter line 'The Bitter End'. Show time 7:00 PM, Doors open 6:30 PM, Minimum age All ages."
+  - date: "2026-12-16"
+    starts: ["20:30"]
+    room: null
+    page: https://bitterend.com/#/events/200106
+    event_url: https://bitterend.com/#/events/200106
+    title_raw: "Davide Pannozzo Power Trio W Shawn Pelton & Etienne Stadwijk"
+    event_name: "Davide Pannozzo Power Trio W Shawn Pelton & Etienne Stadwijk"
+    performers: [Davide Pannozzo Power Trio, Shawn Pelton, Etienne Stadwijk]
+    performers_from: title
+    price: {free: null, min: null, max: null, text: null}
+    doors: "20:00"
+    status: scheduled
+    age: "all ages"
+    performer_links: {}
+    unsure: [title_raw]
+    note: "Headline 'Davide Pannozzo Power Trio', subtitle 'W Shawn Pelton & Etienne Stadwijk'. Show time 8:30 PM, Doors open 8:00 PM, Minimum age All ages (house note: under 18 with guardian; 21 to buy a bar stool)."
+  - date: "2026-12-21"
+    starts: ["20:30"]
+    room: null
+    page: https://bitterend.com/#/events/208901
+    event_url: https://bitterend.com/#/events/208901
+    title_raw: "Will Bernard And The Freelance Subversives W/ Henry Hey,Jeff Hanley,Eric Kalb,Moses Patrou"
+    event_name: "Will Bernard And The Freelance Subversives W/ Henry Hey,Jeff Hanley,Eric Kalb,Moses Patrou"
+    performers: [Will Bernard And The Freelance Subversives, Henry Hey, Jeff Hanley, Eric Kalb, Moses Patrou]
+    performers_from: title
+    price: {free: null, min: null, max: null, text: null}
+    doors: "20:00"
+    status: scheduled
+    age: "all ages"
+    performer_links: {}
+    unsure: [title_raw]
+    note: "Headline + subtitle 'W/ Henry Hey,Jeff Hanley,Eric Kalb,Moses Patrou'. Show time 8:30 PM, Doors open 8:00 PM, All ages. Other Dec 21 events: Rennie & Friends 6:30 PM, Richie Cannata's Monday Night Jam 10:00 PM."
+  - date: "2026-12-27"
+    starts: ["21:30"]
+    room: null
+    page: https://bitterend.com/#/events/206237
+    event_url: https://bitterend.com/#/events/206237
+    title_raw: "Autumn Jones Holiday Show"
+    event_name: "Autumn Jones Holiday Show"
+    performers: [Autumn Jones]
+    performers_from: title
+    price: {free: null, min: null, max: null, text: null}
+    doors: "21:00"
+    status: scheduled
+    age: "all ages"
+    performer_links: {}
+    unsure: [title_raw]
+    note: "Presenter line 'The Bitter End Presents...', headline 'Autumn Jones', subtitle 'Holiday Show'. Show time 9:30 PM, Doors open 9:00 PM, All ages. Only event on Dec 27."

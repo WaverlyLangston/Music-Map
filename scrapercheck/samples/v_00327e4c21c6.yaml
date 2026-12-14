@@ -1,0 +1,48 @@
+collector: v_00327e4c21c6
+name: Gold Sounds
+checked_at: "2026-12-14T00:20Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/gold-sounds-y3qr?lng=en-US
+  - https://dice.fm/event/lqa7qw-little-slugger-cousin-oven-anna-sun-16th-dec-gold-sounds-new-york-tickets?lng=en-US
+  - https://dice.fm/event/5woo3w-gursday-meserve-soft-spot-flatliner-27th-dec-gold-sounds-new-york-tickets?lng=en-US
+notes: "DICE venue page: list shows title, date, venue and a single price; times, doors, age and lineup only on event pages, which show times in EST (venue local, no conversion needed). List links use /event/<id>; they redirect to the slug URL recorded as event_url. Ticket purchase is the Buy now button on the event page itself (ticket_url = event page). After Dec 16 the next listed dates are Dec 17, 18, 19, then nothing until Dec 27, so the Dec 21+ and Dec 27+ picks are the same event (Gursday, Dec 27): only 2 events recorded."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["18:30"]
+    room: null
+    page: https://dice.fm/event/lqa7qw-little-slugger-cousin-oven-anna-sun-16th-dec-gold-sounds-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/lqa7qw-little-slugger-cousin-oven-anna-sun-16th-dec-gold-sounds-new-york-tickets
+    title_raw: "Little Slugger // Cousin Oven // Anna Sun"
+    event_name: "Little Slugger // Cousin Oven // Anna Sun"
+    performers: [Little Slugger, Cousin Oven, Anna Sun]
+    performers_from: lineup
+    price: {free: false, min: 13, max: 13, text: "$13"}
+    ticket_url: https://dice.fm/event/lqa7qw-little-slugger-cousin-oven-anna-sun-16th-dec-gold-sounds-new-york-tickets
+    doors: "18:30"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "Event page: 'Wed, Dec 16, 6:30 PM EST', 'Doors open 6:30 PM EST'. Lineup text 'Little Slugger, Cousin Oven, Anna Sun'. Poster image (not page text) says $10 advance / $15 day of show; page price is $13."
+  - date: "2026-12-27"
+    starts: ["19:30"]
+    room: null
+    page: https://dice.fm/event/5woo3w-gursday-meserve-soft-spot-flatliner-27th-dec-gold-sounds-new-york-tickets?lng=en-US
+    event_url: https://dice.fm/event/5woo3w-gursday-meserve-soft-spot-flatliner-27th-dec-gold-sounds-new-york-tickets
+    title_raw: "Gursday // Meserve // Soft Spot // Flatliner"
+    event_name: "Gursday // Meserve // Soft Spot // Flatliner"
+    performers: [Gursday, Meserve, Soft Spot, Flatliner]
+    performers_from: title
+    price: {free: false, min: 15, max: 15, text: "$15"}
+    ticket_url: https://dice.fm/event/5woo3w-gursday-meserve-soft-spot-flatliner-27th-dec-gold-sounds-new-york-tickets
+    doors: "19:30"
+    status: scheduled
+    age: "21+"
+    performer_links:
+      Gursday: {dice: "https://dice.fm/artist/gursday-8bxm2"}
+      Soft Spot: {dice: "https://dice.fm/artist/soft-spot-pkpep"}
+    unsure: [performers]
+    note: "Start 'Sun, Dec 27, 7:30 PM EST', doors 7:30 PM EST. The page's Lineup section lists only two linked artists (Gursday, soft spot); all four names appear only in the title, so performers recorded from the title and marked unsure."

@@ -1,0 +1,48 @@
+collector: v_06c461fce24c
+name: Market Hotel
+checked_at: "2026-12-14T00:00Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.markethotel.org/calendar#/events
+  - https://www.markethotel.org/calendar#/events/206795
+  - https://www.markethotel.org/calendar#/events/208566
+notes: "Calendar list loads by script (hash routes #/events/<id> open a detail dialog). Times shown are fixed venue times (not browser-converted). The Tickets button exposes no link in the page markup and was not clicked, so ticket_url is not recorded. No price is shown on list or detail. Dec 16 is the only event that night. The first date on/after Dec 21 and on/after Dec 27 is the same night (Dec 31 NYE), so only 2 events recorded; Dec 18-20 events exist but were not sampled."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://www.markethotel.org/calendar#/events/206795
+    event_url: https://www.markethotel.org/calendar#/events/206795
+    title_raw: "BMB Live x Market Hotel MODEL / NAILGUN w/ Sterling Cupid"
+    event_name: "MODEL / NAILGUN w/ Sterling Cupid"
+    performers: [Model/Actriz, YHWH Nailgun, Sterling Cupid]
+    performers_from: lineup
+    price: {free: null, min: null, max: null, text: null}
+    doors: "19:00"
+    status: scheduled
+    age: "all ages"
+    performer_links:
+      Model/Actriz: {website: "https://modelactriz.bandcamp.com", instagram: "https://instagram.com/modelactriz", youtube: "https://www.youtube.com/channel/UCbTTX3bhnwyv0TQwCNiZYQQ", spotify: "https://open.spotify.com/artist/7gdb1IQFHFQqCc5KoLTYNC", bandcamp: "https://modelactriz.bandcamp.com", facebook: "https://facebook.com/modelactriz", twitter: "https://twitter.com/modelactriz"}
+      YHWH Nailgun: {website: "https://yhwhnailgun.bandcamp.com", instagram: "https://instagram.com/yhwhnailgun", youtube: "https://www.youtube.com/channel/UCX1FXmbb88wSO2rhRRCgKng", spotify: "https://open.spotify.com/artist/2StXQyMrlYk1wWVX72InuJ", bandcamp: "https://yhwhnailgun.bandcamp.com"}
+      Sterling Cupid: {website: "https://open.spotify.com/artist/5KJkkVnNOffPDnPfHrunki", youtube: "https://www.youtube.com/channel/UCyDVD3WCsHs3qpfYd0DWv5A", spotify: "https://open.spotify.com/artist/5KJkkVnNOffPDnPfHrunki"}
+    unsure: [title_raw]
+    note: "Title shown in three lines: presenter 'BMB Live x Market Hotel', headline 'MODEL / NAILGUN', support 'w/ Sterling Cupid'. Lineup section names Model/Actriz, YHWH Nailgun, Sterling Cupid. Show time 7:00 PM, Doors open 7:00 PM, Minimum age All ages. No price shown anywhere."
+  - date: "2026-12-31"
+    starts: ["22:00"]
+    room: null
+    page: https://www.markethotel.org/calendar#/events/208566
+    event_url: https://www.markethotel.org/calendar#/events/208566
+    title_raw: "Market Hotel Presents: NEW YEARS EVE 2027"
+    event_name: "Market Hotel Presents: NEW YEARS EVE 2027"
+    performers: [BAYLI (LIVE), NEXTDIMESIONAL, SEVYN 0000, GUPI, CAIN LIMA, COMPUTERWIFE, BLAIZE, ZANDER ZEL, CLUB ECOLOGY (DJ SET)]
+    performers_from: lineup
+    price: {free: null, min: null, max: null, text: null}
+    doors: "22:00"
+    status: scheduled
+    age: "21+"
+    performer_links: {}
+    unsure: [age, performers]
+    note: "Show time 10:00 PM, Doors open 10:00 PM. Age disagrees within the detail dialog: the 'Minimum age' field reads All ages but the description text and flyer say 21+. Lineup is only in the description text under 'LINEUP' (not a structured lineup); spelled NEXTDIMESIONAL there (flyer: NEXTDIMENSIONAL). No price shown."

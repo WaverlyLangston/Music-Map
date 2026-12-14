@@ -1,0 +1,101 @@
+collector: v_1e5d1aaec4a2
+name: SmallsLIVE (Smalls, Mezzrow, Jazzcultural)
+checked_at: "2026-12-14T00:26Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.smallslive.com/
+  - https://www.smallslive.com/events/calendar/
+  - https://www.smallslive.com/events/34613-tom-dempseytim-ferguson-quartet/
+  - https://www.smallslive.com/events/34612-alex-weitz-quartet/
+  - https://www.smallslive.com/events/34515-jam-session-hosted-by-carlos-abadie/
+  - https://www.smallslive.com/events/34622-rob-garcia-quintet/
+  - https://www.smallslive.com/events/34630-lew-tabackin-quartet/
+notes: >-
+  Calendar page groups each day by room (Jazzcultural, Smalls, Mezzrow) with "6:00 PM & 7:30 PM" style set
+  times and titles; sample restricted to the Smalls room. Times are local NYC (shows at 6:00/7:30 PM were
+  marked "Live Now" at 19:2x New York time), not browser-UTC. Event pages show set times, "DOORS OPEN AT
+  5:30PM" on early shows only, a lineup "Name / Instrument" (each name links to a site search, no external
+  performer links), and one TicketWeb button per set. No price appears on the SmallsLIVE pages; TicketWeb
+  pages were not opened, so price is not recorded (key omitted) for ticketed shows. ticket_url records the
+  first set's TicketWeb link; the second set's link is in note. Late jam (11:55 PM - 4:00 AM) is listed under
+  Wed Dec 16 and is counted on that night.
+nights:
+  - date: "2026-12-16"
+    room: Smalls
+events:
+  - date: "2026-12-16"
+    starts: ["18:00", "19:30"]
+    room: Smalls
+    page: https://www.smallslive.com/events/34613-tom-dempseytim-ferguson-quartet/
+    event_url: https://www.smallslive.com/events/34613-tom-dempseytim-ferguson-quartet/
+    title_raw: "Tom Dempsey/Tim Ferguson Quartet"
+    event_name: "Tom Dempsey/Tim Ferguson Quartet"
+    performers: [Tom Dempsey, Chris Byars, Tim Ferguson, Eliot Zigmund]
+    performers_from: lineup
+    ticket_url: https://www.ticketweb.com/event/tom-dempsey-quartet-smalls-jazz-club-tickets/14389744
+    doors: "17:30"
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "7:30 PM set ticket: https://www.ticketweb.com/event/tom-dempsey-quartet-smalls-jazz-club-tickets/14389654. Lineup: Guitar, Tenor Sax, Bass, Drums."
+  - date: "2026-12-16"
+    starts: ["21:00", "22:30"]
+    room: Smalls
+    page: https://www.smallslive.com/events/34612-alex-weitz-quartet/
+    event_url: https://www.smallslive.com/events/34612-alex-weitz-quartet/
+    title_raw: "Alex Weitz Quartet"
+    event_name: "Alex Weitz Quartet"
+    performers: [Alex Weitz, Tom Oren, Ben Tiberio, Michael Piolet]
+    performers_from: lineup
+    ticket_url: https://www.ticketweb.com/event/alex-weitz-quartet-smalls-jazz-club-tickets/14388964
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "10:30 PM set ticket: https://www.ticketweb.com/event/alex-weitz-quartet-smalls-jazz-club-tickets/14388904. No doors line on this page."
+  - date: "2026-12-16"
+    starts: ["23:55"]
+    room: Smalls
+    page: https://www.smallslive.com/events/34515-jam-session-hosted-by-carlos-abadie/
+    event_url: https://www.smallslive.com/events/34515-jam-session-hosted-by-carlos-abadie/
+    title_raw: "Jam Session Hosted By Carlos Abadie"
+    event_name: "Jam Session Hosted By Carlos Abadie"
+    performers: [Carlos Abadie, Matt Knoegel, Maki Nientao, Ahmed McLemore, Jacob Smith]
+    performers_from: lineup
+    price: {free: null, min: null, max: null, text: "NO COVER CHARGE FOR MUSICIANS."}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price]
+    note: "Time shown 'From 11:55 PM - 4:00 AM' (ends 04:00 next morning). No ticket buttons. Price text applies to musicians only, so free is unsure."
+  - date: "2026-12-21"
+    starts: ["18:00", "19:30"]
+    room: Smalls
+    page: https://www.smallslive.com/events/34622-rob-garcia-quintet/
+    event_url: https://www.smallslive.com/events/34622-rob-garcia-quintet/
+    title_raw: "Rob Garcia Quintet"
+    event_name: "Rob Garcia Quintet"
+    performers: [Rob Garcia, Josh Deutsch, Noah Preminger, Gary Versace, Kim Cass]
+    performers_from: lineup
+    ticket_url: https://www.ticketweb.com/event/rob-garcia-quartet-smalls-jazz-club-tickets/14389264
+    doors: "17:30"
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "7:30 PM set ticket: https://www.ticketweb.com/event/rob-garcia-quartet-smalls-jazz-club-tickets/14389464 (TicketWeb slug says quartet; page title says Quintet)."
+  - date: "2026-12-27"
+    starts: ["18:00", "19:30"]
+    room: Smalls
+    page: https://www.smallslive.com/events/34630-lew-tabackin-quartet/
+    event_url: https://www.smallslive.com/events/34630-lew-tabackin-quartet/
+    title_raw: "Lew Tabackin Quartet"
+    event_name: "Lew Tabackin Quartet"
+    performers: [Lew Tabackin, Joe Magnarelli, Boris Kozlov, Jason Tiemann]
+    performers_from: lineup
+    ticket_url: https://www.ticketweb.com/event/lew-tabackin-quartet-smalls-jazz-club-tickets/14389414
+    doors: "17:30"
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "7:30PM set ticket: https://www.ticketweb.com/event/lew-tabackin-quartet-smalls-jazz-club-tickets/14389424. An afternoon jam (2:00 PM - 5:15 PM) also is listed at Smalls on Dec 27; the first evening show was sampled."

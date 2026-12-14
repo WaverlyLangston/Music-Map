@@ -1,0 +1,79 @@
+collector: v_243bc57fa4f4
+name: Bowery Palace
+checked_at: "2026-12-14T00:10Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.bowerypalace.com/calendar/
+  - https://www.bowerypalace.com/tm-event/nicole-yuengling-cloe-givelin-maddie/
+  - https://www.bowerypalace.com/tm-event/illustrator-the-meeks-jamie-frey/
+  - https://www.bowerypalace.com/tm-event/stoop-east/
+  - https://www.bowerypalace.com/tm-event/ny-grim-outernational-olive-john/
+notes: "TicketWeb month-grid calendar; clicking an event opens a dialog (date, doors, price, Buy Tickets, More Info); show time and age only on the /tm-event/ detail page. Cookie banner rejected. Times are venue local (Google Calendar link uses ctz=EST, not browser-converted). Every listing shows room 'Bowery Palace,' (with trailing comma in the dialog). Prices shown are single figures (look like advance + fees); flyers sometimes show different adv/door prices - recorded the page text only. Dec 16 had two events (both recorded)."
+nights:
+  - date: "2026-12-16"
+    room: "Bowery Palace,"
+events:
+  - date: "2026-12-16"
+    starts: ["18:30"]
+    room: "Bowery Palace,"
+    page: https://www.bowerypalace.com/tm-event/nicole-yuengling-cloe-givelin-maddie/
+    event_url: https://www.bowerypalace.com/tm-event/nicole-yuengling-cloe-givelin-maddie/
+    title_raw: "Nicole Yuengling | Cloe Givelin | Maddie"
+    event_name: "Nicole Yuengling | Cloe Givelin | Maddie"
+    performers: [Nicole Yuengling, Cloe Givelin, Maddie]
+    performers_from: title
+    price: {free: false, min: 12.44, max: 12.44, text: "$12.44"}
+    ticket_url: "https://www.ticketweb.com/event/nicole-yuengling-cloe-givelin-bowery-palace-tickets/15095623?pl=boweryelectric&REFID=clientsitewp"
+    doors: "18:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "Detail page: Wed December 16 @ 6:30 PM (Doors: 6:00 PM), 21 and up, $12.44. No 'with' support line. Flyer image says $10/$15 and 6-9PM (image only, not recorded)."
+  - date: "2026-12-16"
+    starts: ["21:30"]
+    room: "Bowery Palace,"
+    page: https://www.bowerypalace.com/tm-event/illustrator-the-meeks-jamie-frey/
+    event_url: https://www.bowerypalace.com/tm-event/illustrator-the-meeks-jamie-frey/
+    title_raw: "Illustrator | The Meeks | Jamie Frey"
+    event_name: "Illustrator | The Meeks | Jamie Frey"
+    performers: [Illustrator, The Meeks, Jamie Frey]
+    performers_from: lineup
+    price: {free: false, min: 18.78, max: 18.78, text: "$18.78"}
+    ticket_url: "https://www.ticketweb.com/event/illustrator-the-meeks-bowery-palace-tickets/14436704?pl=boweryelectric&REFID=clientsitewp"
+    doors: "21:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "Detail page: @ 9:30 PM (Doors: 9:00 PM), 21 and up, $18.78; support line 'with The Meeks, Jamie Frey' (headliner Illustrator from title)."
+  - date: "2026-12-22"
+    starts: ["20:00"]
+    room: "Bowery Palace,"
+    page: https://www.bowerypalace.com/tm-event/stoop-east/
+    event_url: https://www.bowerypalace.com/tm-event/stoop-east/
+    title_raw: "Stoop East"
+    event_name: "Stoop East"
+    performers: [Mark Saunders, Javi Darko, Rhakim Ali, Jireh, Nory]
+    performers_from: lineup
+    price: {free: false, min: 14.68, max: 14.68, text: "$14.68"}
+    ticket_url: "https://www.ticketweb.com/event/stoop-east-bowery-palace-tickets/15084533?pl=boweryelectric&REFID=clientsitewp"
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: [performers, starts]
+    note: "Detail page: @ 8:00 PM (Doors: 7:00 PM), 21 and up, $14.68; support line 'with Mark Saunders, Javi Darko, Rhakim Ali, Jireh, Nory'. Flyer image also lists Moses The Marauder first and says 7PM (image only). Description: 'NAVYEAST X STOOP WORLD: STOOP EAST', hip-hop showcase."
+  - date: "2026-12-29"
+    starts: ["20:00"]
+    room: "Bowery Palace,"
+    page: https://www.bowerypalace.com/tm-event/ny-grim-outernational-olive-john/
+    event_url: https://www.bowerypalace.com/tm-event/ny-grim-outernational-olive-john/
+    title_raw: "NY Grim | Outernational | Olive & John"
+    event_name: "NY Grim | Outernational | Olive & John"
+    performers: [NY Grim, Outernational!, Olive & John]
+    performers_from: lineup
+    price: {free: false, min: 12.44, max: 12.44, text: "$12.44"}
+    ticket_url: "https://www.ticketweb.com/event/ny-grim-outernational-bowery-palace-tickets/15092163?pl=boweryelectric&REFID=clientsitewp"
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "Detail page: @ 8:00 PM (Doors: 7:00 PM), 21 and up, $12.44; support line 'with Outernational!, Olive & John' (title spells Outernational without '!')."

@@ -1,0 +1,62 @@
+collector: v_cab2b1ef19c6
+name: Kato Sake Works
+checked_at: "2026-12-14T17:05Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.katosakeworks.com/events
+  - https://www.katosakeworks.com/events/gotham-go-dec26
+  - https://www.katosakeworks.com/events/shimekazari-dec26
+  - https://www.katosakeworks.com/events/basik-jam-dec-8grte-cz99z-zwrzx
+notes: "Squarespace month calendar plus list (December 2026). An age-gate overlay ('confirm you are above the legal drinking age') covers the page; it was not clicked, content read from the page underneath. Times shown as venue local (7:00 PM etc. while browser is UTC). Mix of music and non-music events (Go night, workshops, food pop-ups). Dec 16 has a single listing (Play Go, not music). No event on Dec 21; Dec 22 is the first date on/after Dec 21 with events (two: Shimekazari Workshop and Craft Circle; first one sampled). Detail pages show no price except the jam's description text; no ticket/price fields on list."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://www.katosakeworks.com/events/gotham-go-dec26
+    event_url: https://www.katosakeworks.com/events/gotham-go-dec26
+    title_raw: "Play Go w/ Gotham Go Group"
+    event_name: "Play Go w/ Gotham Go Group"
+    performers: []
+    performers_from: null
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "7:00 PM - 9:00 PM. Board-game (Go) night, not music; description says 'No sign-up required.' A scraper may treat 'Gotham Go Group' as the act."
+  - date: "2026-12-22"
+    starts: ["19:00"]
+    room: null
+    page: https://www.katosakeworks.com/events/shimekazari-dec26
+    event_url: https://www.katosakeworks.com/events/shimekazari-dec26
+    title_raw: "New Year Wreath “Shimekazari” Workshop"
+    event_name: "New Year Wreath “Shimekazari” Workshop"
+    performers: []
+    performers_from: null
+    price: null
+    ticket_url: https://www.eventbrite.com/e/new-year-wreath-shimekazari-workshop-tickets-2004780345982?aff=ebdsoporgprofile
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers, ticket_url]
+    note: "7:00 PM - 8:30 PM. Workshop, not music; 'Hosted by ... Floral Artist EunYoung Sebazco'. Description link 'Click here for more info & RSVP on Eventbrite!' (Eventbrite page not opened, so no price read)."
+  - date: "2026-12-27"
+    starts: ["19:00"]
+    room: null
+    page: https://www.katosakeworks.com/events/basik-jam-dec-8grte-cz99z-zwrzx
+    event_url: https://www.katosakeworks.com/events/basik-jam-dec-8grte-cz99z-zwrzx
+    title_raw: "Ba’sik Jazz Jam Session"
+    event_name: "Ba’sik Jazz Jam Session"
+    performers: []
+    performers_from: null
+    price: {free: null, min: null, max: null, text: "*1 drink minimum for live music events, $10 suggested donation for performers encouraged"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers, price]
+    note: "7:00 PM - 10:00 PM, only event Dec 27. Description: 'curated by Matt La Von & powered by Keyed Up Jazz' (no lineup). Purchase minimum: 1 drink. $10 is a suggested donation, not a cover."

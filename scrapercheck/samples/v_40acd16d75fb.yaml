@@ -1,0 +1,79 @@
+collector: v_40acd16d75fb
+name: Sleepwalk
+checked_at: "2026-12-14T00:36Z"
+checked_by: claude-hand-check
+pages:
+  - https://dice.fm/venue/sleepwalk-dqgv?lng=en-US
+  - https://dice.fm/event/l8mxob-date-nite-vinyl-happy-hour-16th-dec-sleepwalk-new-york-city-tickets?lng=en-US
+  - https://dice.fm/event/2owo7a--pretty-polly-presents-freak-show-holiday-spectacular-16th-dec-sleepwalk-new-york-city-tickets?lng=en-US
+  - https://dice.fm/event/lqadql-yhno-ss-jada-amani-21st-dec-sleepwalk-new-york-city-tickets?lng=en-US
+  - https://dice.fm/event/qn2klx-mamajoevramajoe-4th-annual-holiday-party-w-ben-hosie-steve-la-rosa-28th-dec-sleepwalk-new-york-city-tickets?lng=en-US
+notes: "DICE venue page: list shows title, date and one price; times, doors, age and category on event pages, which show times in EST (venue local). None of the four event pages checked has a Lineup section, so performers come from titles only. List links /event/<id> redirect to slug URLs (recorded). Buy now is on the event page itself (ticket_url = event page). Dec 16 has 2 listings. Nothing listed Dec 23-27; first date on/after Dec 27 is Mon Dec 28."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["18:00"]
+    room: null
+    page: https://dice.fm/event/l8mxob-date-nite-vinyl-happy-hour-16th-dec-sleepwalk-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/l8mxob-date-nite-vinyl-happy-hour-16th-dec-sleepwalk-new-york-city-tickets
+    title_raw: "Date Nite: Vinyl Happy Hour"
+    event_name: "Date Nite: Vinyl Happy Hour"
+    performers: []
+    performers_from: null
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://dice.fm/event/l8mxob-date-nite-vinyl-happy-hour-16th-dec-sleepwalk-new-york-city-tickets
+    doors: "18:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Wed, Dec 16, 6:00 PM EST'; doors 6:00 PM EST. Category: DJ. Description: 'Hotel Kismet presents: VINYL DATE NITE!!! ... All before 10 PM!!' (truncated, no DJ names shown). No lineup."
+  - date: "2026-12-16"
+    starts: ["19:30"]
+    room: null
+    page: https://dice.fm/event/2owo7a--pretty-polly-presents-freak-show-holiday-spectacular-16th-dec-sleepwalk-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/2owo7a--pretty-polly-presents-freak-show-holiday-spectacular-16th-dec-sleepwalk-new-york-city-tickets
+    title_raw: "Pretty Polly presents : FREAK SHOW Holiday Spectacular"
+    event_name: "Pretty Polly presents : FREAK SHOW Holiday Spectacular"
+    performers: [Pretty Polly]
+    performers_from: title
+    price: {free: false, min: 20.4, max: 20.4, text: "$20.40"}
+    ticket_url: https://dice.fm/event/2owo7a--pretty-polly-presents-freak-show-holiday-spectacular-16th-dec-sleepwalk-new-york-city-tickets
+    doors: "19:30"
+    status: scheduled
+    age: "21+"
+    unsure: [performers]
+    note: "'Wed, Dec 16, 7:30 PM EST'; doors 7:30 PM EST. Category: Theatre. Variety show; 'Pretty Polly' is the presenter named in the title, no lineup on the page, so performers unsure."
+  - date: "2026-12-21"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/lqadql-yhno-ss-jada-amani-21st-dec-sleepwalk-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/lqadql-yhno-ss-jada-amani-21st-dec-sleepwalk-new-york-city-tickets
+    title_raw: "Yáhno / Éss / Jada Amani"
+    event_name: "Yáhno / Éss / Jada Amani"
+    performers: [Yáhno, Éss, Jada Amani]
+    performers_from: title
+    price: {free: false, min: 14.73, max: 14.73, text: "$14.73"}
+    ticket_url: https://dice.fm/event/lqadql-yhno-ss-jada-amani-21st-dec-sleepwalk-new-york-city-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Mon, Dec 21, 7:00 PM EST'; doors 7:00 PM EST. Category: Gigs. No lineup section. (Poster image says 'jada johnson', page text says Jada Amani.)"
+  - date: "2026-12-28"
+    starts: ["19:00"]
+    room: null
+    page: https://dice.fm/event/qn2klx-mamajoevramajoe-4th-annual-holiday-party-w-ben-hosie-steve-la-rosa-28th-dec-sleepwalk-new-york-city-tickets?lng=en-US
+    event_url: https://dice.fm/event/qn2klx-mamajoevramajoe-4th-annual-holiday-party-w-ben-hosie-steve-la-rosa-28th-dec-sleepwalk-new-york-city-tickets
+    title_raw: "MamajoeVramajoe 4th Annual Holiday Party w/ Ben Hosie & Steve La Rosa"
+    event_name: "MamajoeVramajoe 4th Annual Holiday Party w/ Ben Hosie & Steve La Rosa"
+    performers: [MamajoeVramajoe, Ben Hosie, Steve La Rosa]
+    performers_from: title
+    price: {free: false, min: 14.73, max: 14.73, text: "$14.73"}
+    ticket_url: https://dice.fm/event/qn2klx-mamajoevramajoe-4th-annual-holiday-party-w-ben-hosie-steve-la-rosa-28th-dec-sleepwalk-new-york-city-tickets
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'Mon, Dec 28, 7:00 PM EST'; doors 7:00 PM EST. Category: Gigs. About text: 'MamajoeVramajoe 4th Annual HOLIDAY PARTY! with BEN HOSIE & STEVE LA ROSA'. No lineup section."

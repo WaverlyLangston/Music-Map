@@ -1,0 +1,72 @@
+collector: v_92be1e4af299
+name: Smoke
+checked_at: "2026-12-14T00:33Z"
+checked_by: claude-hand-check
+pages:
+  - https://tickets.smokejazz.com/
+  - https://tickets.smokejazz.com/shows/13819/2026-12-16
+  - https://tickets.smokejazz.com/calendar
+notes: >-
+  Shows list and calendar (tickets.smokejazz.com) list one show per date with set-time booking buttons
+  ("6:00PM DINNER SHOW", "8:00PM DINNER SHOW", "10:00 PM SHOW"); each date is recorded as one event with all its set
+  times as starts. Times are New York local as shown. Prices are printed as a tier list per weekday; min/max taken from
+  the line matching that date's weekday. Calendar shows no performances on Mon Dec 21, so the second sample is Tue Dec 22.
+  The calendar day view for Dec 22 and Dec 27 shows no link to a show detail page, and booking buttons carry no URL, so
+  event_url/ticket_url are null for those (ticket_url null for all). Booking buttons were not pressed, so per-set
+  sold-out status was not checked; status recorded as scheduled because nothing on the pages says otherwise. No doors
+  or age info seen. No cookie banner.
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["18:00", "20:00"]
+    room: null
+    page: https://tickets.smokejazz.com/calendar
+    event_url: https://tickets.smokejazz.com/shows/13819/2026-12-16
+    title_raw: "COUNTDOWN 2027 COLTRANE FESTIVAL: Ravi Coltrane Quartet"
+    event_name: "Ravi Coltrane Quartet"
+    performers: [Ravi Coltrane, Jonathan Finlayson, Gadi Lehavi, Elé Howell]
+    performers_from: lineup
+    price: {free: false, min: 25.0, max: 75.0, text: "$25.00 | $60.00 | $70.00 | $75.00 – Wed, Thu & Sun"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    performer_links: {}
+    unsure: [status, ticket_url, event_name]   # booking show page may count as ticket_url; festival prefix kept or not is a contract call
+    note: "Calendar: '1 show loaded for December 16, 2026'; buttons 6:00PM DINNER SHOW and 8:00PM DINNER SHOW. Page also lists '$25.00 | $70.00 | $80.00 | $85.00 – Fri & Sat'. Residency link /r/countdown-2027-coltrane-festival-ravi-coltrane-quartet; run Dec 16-20."
+  - date: "2026-12-22"
+    starts: ["18:00", "20:00"]
+    room: null
+    page: https://tickets.smokejazz.com/calendar
+    event_url: null
+    title_raw: "COUNTDOWN 2027 COLTRANE FESTIVAL: “The John Coltrane and Johnny Hartman Songbook” with special guest Nicolas Bearde & the Countdown Festival Quartet featuring Vincent Herring & Eric Scott Reed"
+    event_name: "The John Coltrane and Johnny Hartman Songbook"
+    performers: [Nicolas Bearde, Vincent Herring, Eric Scott Reed, Gerald Cannon, Willie Jones III]
+    performers_from: lineup
+    price: {free: false, min: 25.0, max: 55.0, text: "$25.00 / $40.00 / $50.00 / $55.00 – Tue"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    performer_links: {}
+    unsure: [status, event_url, ticket_url, event_name]
+    note: "No show on Dec 21 (calendar day has no performances). Calendar: '1 show loaded for December 22, 2026'."
+  - date: "2026-12-27"
+    starts: ["18:00", "20:00", "22:00"]
+    room: null
+    page: https://tickets.smokejazz.com/calendar
+    event_url: null
+    title_raw: "COUNTDOWN 2027 COLTRANE FESTIVAL: Randy Brecker with the Countdown Festival Quartet featuring Vincent Herring & Eric Scott Reed"
+    event_name: "Randy Brecker with the Countdown Festival Quartet"
+    performers: [Randy Brecker, Vincent Herring, Eric Scott Reed, Gerald Cannon, Willie Jones III]
+    performers_from: lineup
+    price: {free: false, min: 25.0, max: 75.0, text: "$25.00 / $60.00 / $70.00 / $75.00 – Sun"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    performer_links: {}
+    unsure: [status, event_url, ticket_url, event_name]
+    note: "Calendar: '1 show loaded for December 27, 2026'; buttons 6:00PM DINNER SHOW, 8:00PM DINNER SHOW, 10:00 PM SHOW."

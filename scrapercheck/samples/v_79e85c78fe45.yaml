@@ -1,0 +1,79 @@
+collector: v_79e85c78fe45
+name: The DL
+checked_at: "2026-12-14T01:02Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.thedl-nyc.com/upcomingevents
+  - https://www.thedl-nyc.com/upcomingevents/friday-nights-2026-12-18-22-00
+  - https://www.thedl-nyc.com/upcomingevents/reggaeton-fridays-2026-12-18-22-00
+  - https://www.thedl-nyc.com/upcomingevents/friday-nights-2026-12-25-22-00
+  - https://www.thedl-nyc.com/upcomingevents/behind-the-mask-nye-masquerade-at-the-dl-2026-12-31
+notes: "Nightclub calendar (poster cards grouped by week) with per-night detail pages. Each card/detail shows date, a time range ('10 PM – 4 AM') and a floor ('All floors', 'The Lounge'); room recorded as the floor text the page shows (the page never shows the room name 'The DL' for an event). End times (not in the format): Dec 18 and Dec 25 events end 4 AM next day; NYE runs 8 PM – 8 AM. Weekly parties say 'Free RSVP' with a posh.vip RSVP link (recorded as ticket_url); they also sell skip-the-line tickets with no price shown, so price is marked unsure. Lineups are DJ names per floor on the detail page. A 'KOMPA Tuesdays (Every Tuesday 8 PM - 2 AM, Rooftop)' weekly card exists but no dated Tuesday instance is listed in the calendar, so none recorded. Calendar shows nothing Dec 16-17; first date >= Dec 16 with events is Fri Dec 18 (2 events, both recorded). First date >= Dec 21 is Dec 25 (two events; Friday Nights: Christmas Night recorded). First date >= Dec 27 is Dec 31. Pop-ups (NYE promo, '$10' email offer) were left untouched. Times are venue-local text; event URLs also encode 22-00 local."
+nights:
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["22:00"]
+    room: "All floors"
+    page: https://www.thedl-nyc.com/upcomingevents/friday-nights-2026-12-18-22-00
+    event_url: https://www.thedl-nyc.com/upcomingevents/friday-nights-2026-12-18-22-00
+    title_raw: "Friday Nights"
+    event_name: "Friday Nights"
+    performers: [TM Select, DJ Exxtra]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Free RSVP"}
+    ticket_url: "https://posh.vip/e/friday-nights-69"
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [price]
+    note: "10 PM – 4 AM. Lineup: 03 · The Rooftop: TM Select; 02 · The Lounge: DJ Exxtra (first floor DJ not named). Also links an Eventbrite page. Skip-the-line tickets mentioned without price."
+  - date: "2026-12-18"
+    starts: ["22:00"]
+    room: "The Lounge"
+    page: https://www.thedl-nyc.com/upcomingevents/reggaeton-fridays-2026-12-18-22-00
+    event_url: https://www.thedl-nyc.com/upcomingevents/reggaeton-fridays-2026-12-18-22-00
+    title_raw: "Reggaeton Fridays"
+    event_name: "Reggaeton Fridays"
+    performers: [DJ Exxtra]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Free RSVP"}
+    ticket_url: "https://posh.vip/e/reggaeton-friday-72"
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [price]
+    note: "10 PM – 4 AM · The Lounge. Lineup: 02 · The Lounge: DJ Exxtra (same DJ as the Lounge slot of Friday Nights; this looks like the Lounge part of the same night, but the site lists it as its own event)."
+  - date: "2026-12-25"
+    starts: ["22:00"]
+    room: "All floors"
+    page: https://www.thedl-nyc.com/upcomingevents/friday-nights-2026-12-25-22-00
+    event_url: https://www.thedl-nyc.com/upcomingevents/friday-nights-2026-12-25-22-00
+    title_raw: "Friday Nights: Christmas Night"
+    event_name: "Friday Nights: Christmas Night"
+    performers: [Anthony Vera, DJ Pepe]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Free RSVP"}
+    ticket_url: "https://posh.vip/e/friday-nights-christmas-night"
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [price]
+    note: "10 PM – 4 AM. Lineup: Rooftop Anthony Vera; The Lounge DJ Pepe. First of two Dec 25 listings (other: Reggaeton Fridays: Christmas Night, not recorded)."
+  - date: "2026-12-31"
+    starts: ["20:00"]
+    room: "All floors"
+    page: https://www.thedl-nyc.com/upcomingevents/behind-the-mask-nye-masquerade-at-the-dl-2026-12-31
+    event_url: https://www.thedl-nyc.com/upcomingevents/behind-the-mask-nye-masquerade-at-the-dl-2026-12-31
+    title_raw: "Behind the Mask: NYE Masquerade at The DL"
+    event_name: "Behind the Mask: NYE Masquerade at The DL"
+    performers: [Anthony Vera, DJ EA, Tiny Tim]
+    performers_from: lineup
+    price: {free: false, min: null, max: null, text: null}
+    ticket_url: "https://posh.vip/e/behind-the-mask-nye-masquerade-at-the-dl"
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [price]
+    note: "8 PM – 8 AM. Paid tickets on Posh but no ticket price shown on the page (only tables at $200 per person; 'prices go up as each tier sells out'). Lineup: Rooftop Anthony Vera; The Lounge DJ EA; First Floor Tiny Tim."

@@ -1,0 +1,64 @@
+collector: v_f6c17b25d381
+name: The Jazz Gallery
+checked_at: "2026-12-14T17:45Z"
+checked_by: claude-hand-check
+pages:
+  - https://jazzgallery.org/calendar
+  - https://jazzgallery.org/calendar/tyshaw-sorey-dec-16-19-2026
+  - https://jazzgallery.org/calendar/jcs-dec-21-2026
+  - https://jazzgallery.org/calendar/rhbb-jan-2027
+notes: "Squarespace events list; list items show lineup and 'Sets at 7pm + 9pm ET'. Detail pages carry the ovationtix ticket links (separate in-person and livestream links) but show no prices. Dec 16 has only the Tyshawn Sorey run (one multi-day listing Dec 16-19). Nothing listed Dec 24 - Jan 6; first date on/after Dec 27 with events is 2027-01-07. Google Calendar links are UTC (e.g. 20261222T000000Z = 19:00 ET)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00", "21:00"]
+    room: null
+    page: https://jazzgallery.org/calendar/tyshaw-sorey-dec-16-19-2026
+    event_url: https://jazzgallery.org/calendar/tyshaw-sorey-dec-16-19-2026
+    title_raw: "TJG Signature Series presents TYSHAWN SOREY"
+    event_name: "Tyshawn Sorey"
+    performers: [Tyshawn Sorey, Mark Shim, Emmanuel Michael, Harish Raghavan]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ci.ovationtix.com/36369/production/1220979?performanceId=11887260
+    doors: null
+    status: scheduled
+    age: null
+    performer_links:
+      Tyshawn Sorey: {website: https://www.tyshawnsorey.com}
+    unsure: [starts, ticket_url]
+    note: "One listing covering Wed Dec 16 - Sat Dec 19. List says 'Sets at 7pm + 9pm ET'; detail page gives no set times, and its Google Calendar link starts 20261217T003000Z (= 19:30 ET), hence starts unsure. Detail page has one 'Tickets' link (performance id not dated on page) plus SAT livestream links. Categories: Live Show, Livestream."
+  - date: "2026-12-21"
+    starts: ["19:00", "21:00"]
+    room: null
+    page: https://jazzgallery.org/calendar/jcs-dec-21-2026
+    event_url: https://jazzgallery.org/calendar/jcs-dec-21-2026
+    title_raw: "Jazz Composers' Showcase Vol. 23"
+    event_name: "Jazz Composers' Showcase Vol. 23"
+    performers: [Wajdi Cherif, Zhengtao Pan, Samyog Regmi, Nathan Reising, Tess Overmyer, Jason Rigby, John Lowery, Jay Rattman, Sam Hoyt, Chloe Rowlands, Dave Adewumi, Brandon Choi, Jasim Perales, Andrew Danforth, Bruno Tzinas, Declan Wilcox, Chris McCarthy, Olli Hirvonen, Evan Gregor, John Sturino, Andrew Gould, Chen Wang]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ci.ovationtix.com/36369/production/1236431?performanceId=11889152
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "List: 'Sets at 7pm + 9pm ET'. Detail has separate '7pm tickets' (recorded) and '9pm tickets' (performanceId=11889153) links. Lineup order: Composers, Reeds, Trumpet, Trombone, Rhythm Section, Special guests. Series curated by Miho Hazama (linked, not in lineup)."
+  - date: "2027-01-07"
+    starts: ["19:00", "21:00"]
+    room: null
+    page: https://jazzgallery.org/calendar/rhbb-jan-2027
+    event_url: https://jazzgallery.org/calendar/rhbb-jan-2027
+    title_raw: "Roy Hargrove Big Band Monthly Residency"
+    event_name: "Roy Hargrove Big Band Monthly Residency"
+    performers: [Roy Hargrove Big Band]
+    performers_from: title
+    price: null
+    ticket_url: https://ci.ovationtix.com/36369/production/1187284?performanceId=11895606
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "First event on/after Dec 27 (none Dec 24 - Jan 6). List: 'Sets at 7pm + 9pm ET'. Detail has '7pm Set' (recorded) and '9pm Set' links; lineup section has instrument headings but no names."

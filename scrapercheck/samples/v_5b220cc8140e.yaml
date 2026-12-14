@@ -1,0 +1,61 @@
+collector: v_5b220cc8140e
+name: St. Mazie
+checked_at: "2026-12-14T00:45Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.eventbrite.com/o/st-mazie-5803675324
+  - https://www.eventbrite.com/e/gypsy-jazz-with-alex-simon-tickets-2005647512701
+  - https://www.eventbrite.com/e/jazz-with-kings-county-swing-tickets-2005635649217
+notes: "Eventbrite organizer page (St Mazie Bar and Supper Club, 345 Grand St). Times shown are event-local (detail page titles e.g. '8 PM - 10:30 PM'); the page's date picker filters by UTC day (picking Dec 21 also showed the Sun Dec 20 8 PM event) and its 'Today/Yesterday' labels are UTC-based, but listed dates/times are New York local. Descriptions state 'Additionally to the ticket price there is a minimum order of $35 spend per person on the night.' No doors times shown. Ticket purchase is on the Eventbrite event page (ticket_url = event_url). URLs recorded without ?aff=."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["20:00"]
+    room: null
+    page: https://www.eventbrite.com/e/gypsy-jazz-with-alex-simon-tickets-2005647512701
+    event_url: https://www.eventbrite.com/e/gypsy-jazz-with-alex-simon-tickets-2005647512701
+    title_raw: "Gypsy Jazz with Alex Simon"
+    event_name: "Gypsy Jazz with Alex Simon"
+    performers: [Alex Simon]
+    performers_from: title
+    price: {free: false, min: 17.85, max: null, text: "$17.85"}
+    ticket_url: https://www.eventbrite.com/e/gypsy-jazz-with-alex-simon-tickets-2005647512701
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Only event listed on Dec 16. Detail: 'Wednesday, December 16 • 8 PM - 10:30 PM'; list 'From $17.85', detail price box '$17.85'; 'Sales end soon' badge. Purchase minimum $35 per person (description)."
+  - date: "2026-12-21"
+    starts: ["20:00"]
+    room: null
+    page: https://www.eventbrite.com/e/jazz-with-kings-county-swing-tickets-2005635649217
+    event_url: https://www.eventbrite.com/e/jazz-with-kings-county-swing-tickets-2005635649217
+    title_raw: "Jazz with King’s County Swing"
+    event_name: "Jazz with King’s County Swing"
+    performers: ["King’s County Swing"]
+    performers_from: title
+    price: {free: false, min: 12.51, max: null, text: "$12.51"}
+    ticket_url: https://www.eventbrite.com/e/jazz-with-kings-county-swing-tickets-2005635649217
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Only event listed on Dec 21. Detail: 'Monday, December 21 • 8 PM - 10:30 PM'; list 'From $12.51'. Purchase minimum $35 per person (description). Title uses a curly apostrophe."
+  - date: "2026-12-27"
+    starts: ["20:00"]
+    room: null
+    page: https://www.eventbrite.com/o/st-mazie-5803675324
+    event_url: https://www.eventbrite.com/e/konstantin-and-the-konstellations-tickets-2005646455539
+    title_raw: "Konstantin and the Konstellations"
+    event_name: "Konstantin and the Konstellations"
+    performers: [Konstantin and the Konstellations]
+    performers_from: title
+    price: {free: false, min: 15.00, max: null, text: "From $15.00"}
+    ticket_url: https://www.eventbrite.com/e/konstantin-and-the-konstellations-tickets-2005646455539
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "One of two Dec 27 listings (the other: Sunday afternoon Jazz with Asher Ben-Or, 2:00 PM, From $9.85). Read from list only; detail page not opened. Also seen: Dec 18 'Jazz with the Koran Agan Trio' 7:30 PM marked 'Sold Out' on the list."

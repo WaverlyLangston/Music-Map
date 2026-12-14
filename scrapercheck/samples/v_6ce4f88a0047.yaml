@@ -1,0 +1,97 @@
+collector: v_6ce4f88a0047
+name: Birdland (Jazz Club + Theater)
+checked_at: "2026-12-14T00:27Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.birdlandjazz.com/
+  - https://www.birdlandjazz.com/calendar/
+  - https://www.birdlandjazz.com/tm-event/stacey-kent-3/
+  - https://www.birdlandjazz.com/tm-event/stacey-kent-4/
+  - https://www.birdlandjazz.com/tm-event/frank-vignolas-guitar-night-4/
+  - https://www.birdlandjazz.com/tm-event/vince-giordano-and-the-nighthawks-43/
+  - https://www.birdlandjazz.com/tm-event/emma-smith-quartet-13/
+notes: >-
+  Calendar grid lists each set as its own entry with its own tm-event page; event pages list every set of the run with
+  room, "Day, Mon DD @ time (Doors: time)", "Ages 10+", a price range and a TicketWeb link per set. Times are New York
+  local (Google Calendar links use local times with ctz=EST, no Z). Night 1 restricted to room Birdland Jazz Club:
+  on Dec 16 the calendar shows David Ostwald's Louis Armstrong Eternity Band 5:30 PM (Birdland Theater), Stacey Kent
+  7:00 PM and 9:30 PM (Birdland Jazz Club) and Frank Vignola's Guitar Night with Ed Cherry 8:30 PM (Birdland Theater),
+  so the Jazz Club night is the two Stacey Kent sets, recorded as two events because each set has its own calendar
+  entry, event page, doors time, price and ticket. Dec 21 and Dec 27 samples are Birdland Theater shows. Homepage says
+  "$20 FOOD OR BEVERAGE MINIMUM PER PERSON, PER SET" and "Birdland is for ages 10+". Cookie banner rejected.
+nights:
+  - date: "2026-12-16"
+    room: Birdland Jazz Club
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: Birdland Jazz Club
+    page: https://www.birdlandjazz.com/tm-event/stacey-kent-3/
+    event_url: https://www.birdlandjazz.com/tm-event/stacey-kent-3/
+    title_raw: "Stacey Kent"
+    event_name: "Stacey Kent"
+    performers: [Stacey Kent]
+    performers_from: lineup
+    price: {free: false, min: 45.76, max: 45.76, text: "$45.76"}
+    ticket_url: https://www.ticketweb.com/event/stacey-kent-birdland-jazz-club-tickets/15005803?REFID=clientsitewp
+    doors: "17:30"
+    status: scheduled
+    age: "10+"
+    performer_links:
+      Stacey Kent: {birdland: "https://www.birdlandjazz.com/tm-attraction/stacey-kent/", facebook: "https://www.facebook.com/StaceyKent/"}
+    unsure: []
+    note: "Wed, Dec 16 @ 7:00 PM (Doors: 5:30 PM), Ages 10+, $45.76, Buy Tickets. Subtitle 'with Stacey Kent'. Run Dec 15-19; Dec 15 7:00 and Dec 18/19 early sets show Sold Out. Age shown as 'Ages 10+' (not one of the standard values)."
+  - date: "2026-12-16"
+    starts: ["21:30"]
+    room: Birdland Jazz Club
+    page: https://www.birdlandjazz.com/tm-event/stacey-kent-4/
+    event_url: https://www.birdlandjazz.com/tm-event/stacey-kent-4/
+    title_raw: "Stacey Kent"
+    event_name: "Stacey Kent"
+    performers: [Stacey Kent]
+    performers_from: lineup
+    price: {free: false, min: 45.76, max: 56.06, text: "$45.76 - $56.06"}
+    ticket_url: https://www.ticketweb.com/event/stacey-kent-birdland-jazz-club-tickets/15005783?REFID=clientsitewp
+    doors: "21:00"
+    status: scheduled
+    age: "10+"
+    performer_links:
+      Stacey Kent: {birdland: "https://www.birdlandjazz.com/tm-attraction/stacey-kent/", facebook: "https://www.facebook.com/StaceyKent/"}
+    unsure: []
+    note: "Wed, Dec 16 @ 9:30 PM (Doors: 9:00 PM), Ages 10+, $45.76 - $56.06, Buy Tickets. Its Google Calendar link is 20261216T213000. Same set list as stacey-kent-3 page."
+  - date: "2026-12-21"
+    starts: ["19:00"]
+    room: Birdland Theater
+    page: https://www.birdlandjazz.com/tm-event/vince-giordano-and-the-nighthawks-43/
+    event_url: https://www.birdlandjazz.com/tm-event/vince-giordano-and-the-nighthawks-43/
+    title_raw: "Vince Giordano and the Nighthawks"
+    event_name: "Vince Giordano and the Nighthawks"
+    performers: [Vince Giordano and the Nighthawks]
+    performers_from: lineup
+    price: {free: false, min: 24.91, max: 56.06, text: "$24.91 - $56.06"}
+    ticket_url: https://www.ticketweb.com/event/vince-giordano-and-the-nighthawks-birdland-theater-tickets/15006573?REFID=clientsitewp
+    doors: "17:30"
+    status: scheduled
+    age: "10+"
+    performer_links:
+      Vince Giordano and the Nighthawks: {birdland: "https://www.birdlandjazz.com/tm-attraction/vince-giordano-and-the-nighthawks/"}
+    unsure: []
+    note: "Mon, Dec 21 @ 7:00 PM (Doors: 5:30 PM); second set 9:30 PM (Doors 9:00 PM) is a separate calendar entry (-44). Other Dec 21 shows: A Swinging Birdland Christmas 5:30/8:30/10:30 (not sampled)."
+  - date: "2026-12-27"
+    starts: ["19:00"]
+    room: Birdland Theater
+    page: https://www.birdlandjazz.com/tm-event/emma-smith-quartet-13/
+    event_url: https://www.birdlandjazz.com/tm-event/emma-smith-quartet-13/
+    title_raw: "Emma Smith Quartet"
+    event_name: "Emma Smith Quartet"
+    performers: [Emma Smith]
+    performers_from: lineup
+    price: {free: false, min: 45.76, max: 56.06, text: "$45.76 - $56.06"}
+    ticket_url: https://www.ticketweb.com/event/emma-smith-quartet-birdland-theater-tickets/15006943?REFID=clientsitewp
+    doors: "17:30"
+    status: scheduled
+    age: "10+"
+    performer_links:
+      Emma Smith: {birdland: "https://www.birdlandjazz.com/tm-attraction/emma-smith/"}
+    unsure: []
+    note: "Sun, Dec 27 @ 7:00 PM (Doors: 5:30 PM); 9:30 PM set (Doors 9:00 PM) is a separate entry (-14). Subtitle 'with Emma Smith'. Other Dec 27 shows: The Birdland Latin Jazz Orchestra 5:30/8:30/10:30 (not sampled)."

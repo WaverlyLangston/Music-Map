@@ -1,0 +1,60 @@
+collector: v_f2e9032588bb
+name: Bar LunAtico
+checked_at: "2026-12-14T17:25Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.barlunatico.com/music
+  - https://www.barlunatico.com/calendar/2025/1/15/shai-maestro-guesthouse-quartet-cerwf-kc5kp
+notes: "Squarespace page with a 'Coming up' strip plus a December month grid whose cells carry the full event description (sets, price text, lineup 'Name ~ instrument'). Event URLs use odd old date paths (e.g. /calendar/2024/9/16/...) even for December 2026 shows. Usual shows: event time 9:00 PM - 11:30 PM, text '***TWO SETS: 9PM & 10:15PM***' and '***$10 (CASH) SUGGESTED DONATION***'. One event per night. Dec 24-25 listed as 'CLOSED FOR THE HOLIDAY'. Times are venue local (gCal 02:00Z = 9 PM)."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["21:00", "22:15"]
+    room: null
+    page: https://www.barlunatico.com/music
+    event_url: https://www.barlunatico.com/calendar/2024/9/16/malaya-sol-amp-the-soleros-84m9x-xpbk3-yfcjh-8n87t-yf78p
+    title_raw: "Malaya Sol & The Soleros"
+    event_name: "Malaya Sol & The Soleros"
+    performers: [Malaya Sol, Itai Kriss, Tal Yahalom, Eduardo Belo, Samvel Sarkisyan]
+    performers_from: lineup
+    price: {free: false, min: 10, max: 10, text: "***$10 (CASH) SUGGESTED DONATION***"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price]
+    note: "Event time 9:00 PM - 11:30 PM; text 'TWO SETS: 9PM & 10:15PM'. Lineup: Malaya Sol - Vocals, Itai Kriss - Flute, Tal Yahalom - Guitar, Eduardo Belo - Bass, Samvel Sarkisyan ~ Drums. $10 is a suggested cash donation, not a ticket price."
+  - date: "2026-12-21"
+    starts: ["20:00", "22:00"]
+    room: null
+    page: https://www.barlunatico.com/calendar/2025/1/15/shai-maestro-guesthouse-quartet-cerwf-kc5kp
+    event_url: https://www.barlunatico.com/calendar/2025/1/15/shai-maestro-guesthouse-quartet-cerwf-kc5kp
+    title_raw: "Shai Maestro | Guesthouse Quartet"
+    event_name: "Shai Maestro | Guesthouse Quartet"
+    performers: [Shai Maestro, Jorge Roeder, Gadi Lehavi, Ofri Nehemya]
+    performers_from: lineup
+    price: {free: false, min: null, max: null, text: "$20 FOOD & DRINK MINIMUM"}
+    ticket_url: https://events.ticketleap.com/tickets/bar-lunatico/shai-maestro-guesthouse-quartet-8pm-early-show
+    doors: "18:30"
+    status: scheduled
+    age: null
+    unsure: [starts, doors, price]
+    note: "Ticketed show: 'Tickets for 8PM (EARLY SHOW) here ... 6:30PM DOORS * $20 FOOD & DRINK MINIMUM' and 'Tickets for 10PM (LATE SHOW) here ... 9:15PM DOORS'. Late-show ticket link: https://events.ticketleap.com/tickets/bar-lunatico/shai-maestro-guesthouse-quartet-10pm-late-show. But the event's own time field says 9:00pm - 11:30pm (gCal 20261222T020000Z). No ticket price shown on the venue page (ticketleap not opened). Purchase minimum $20 food & drink."
+  - date: "2026-12-27"
+    starts: ["21:00", "22:15"]
+    room: null
+    page: https://www.barlunatico.com/music
+    event_url: https://www.barlunatico.com/calendar/2023/10/23/no-socha-amp-tony-scherr-duo-c7mnm-fckx3-pcgx5
+    title_raw: "Noé Socha & Tony Scherr (duo)"
+    event_name: "Noé Socha & Tony Scherr (duo)"
+    performers: [Noé Socha, Tony Scherr]
+    performers_from: lineup
+    price: {free: false, min: 10, max: 10, text: "***$10 (CASH) SUGGESTED DONATION***"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price]
+    note: "Event time 9:00 PM - 11:30 PM; 'TWO SETS: 9PM & 10:15PM'. Lineup: Noé Socha ~ Guitar, Harmonica; Tony Scherr ~ Guitar. Read from the month-grid cell (detail page not opened)."

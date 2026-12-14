@@ -1,0 +1,79 @@
+collector: v_e4dbe1c630bb
+name: Groove
+checked_at: "2026-12-14T00:50Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.eventbrite.com/o/37068192633
+  - https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
+  - https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
+  - https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
+  - https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
+notes: "Eventbrite organizer page for Groove (125 MacDougal St). The default 'Upcoming' list shows each recurring series once; the page's date picker lists every occurrence with its own URL, so the picker was used. Picker day filter and 'Today/Yesterday' labels are UTC-based, but listed dates/times are New York local (detail pages agree, e.g. Prince tribute 'Sunday, December 27 - Starts at 7 PM', agenda Doors 06:00 PM / SHOW 07:00 PM). Late sets of the same act are separate listings with separate URLs (e.g. Dec 18 The Knockouts 9:30 PM and 11:30 PM). Descriptions state a two item minimum per attendee. Picker shows no events Dec 21, 22, 24. Ticket/RSVP is on the Eventbrite event page (ticket_url = event_url). URLs recorded without ?aff=."
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00"]
+    room: null
+    page: https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
+    event_url: https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
+    title_raw: "Wayne Tucker & The Bad Motha's"
+    event_name: "Wayne Tucker & The Bad Motha's"
+    performers: [Wayne Tucker]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "List: 'Wednesday - 7:00 PM', 'Free', 'Sales end soon'. Detail overview: 'Wayne Tucker & The Bad Motha's Live at Groove | No Cover'; Lineup section lists Wayne Tucker only (description also names band members Miles Tucker, Diego Joaquin Ramirez, Tamir Shmerling, Willerm Delisfort). 'Two item minimum per attendee'."
+  - date: "2026-12-16"
+    starts: ["21:00"]
+    room: null
+    page: https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
+    event_url: https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
+    title_raw: "The Bello Bash"
+    event_name: "The Bello Bash"
+    performers: [Augie Bello]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Free with RSVP"}
+    ticket_url: https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
+    doors: "20:00"
+    status: scheduled
+    age: null
+    unsure: []
+    note: "List shows 'From $0.00'; detail price box 'Free' and overview 'The Bello Bash Live at Groove | 8PM Doors, 9PM - 12:30AM Show | Free with RSVP'. Lineup: Augie Bello. 'All sales final, two item minimum per attendee'."
+  - date: "2026-12-23"
+    starts: ["19:00"]
+    room: null
+    page: https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
+    event_url: https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
+    title_raw: "1 Hit Summer"
+    event_name: "1 Hit Summer"
+    performers: [1 Hit Summer]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "Free"}
+    ticket_url: https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "First event on/after Dec 21 (no events Dec 21-22). List: 'Wed, Dec 23 - 7:00 PM', 'Free'. Detail overview '1 Hit Summer Live at Groove | No Cover'; no lineup section. Same night: The Bello Bash 9:00 PM From $0.00."
+  - date: "2026-12-27"
+    starts: ["19:00"]
+    room: null
+    page: https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
+    event_url: https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
+    title_raw: "The Music of Prince ft. The Black Soul Experience"
+    event_name: "The Music of Prince ft. The Black Soul Experience"
+    performers: [The Black Soul Experience]
+    performers_from: title
+    price: {free: false, min: 25.95, max: null, text: "From $25.95"}
+    ticket_url: https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
+    doors: "18:00"
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Detail: 'Sunday, December 27 - Starts at 7 PM'; overview '6PM Doors, 7PM Show'; agenda Doors 06:00 PM, SHOW 07:00 PM. 'All sales final, two item minimum per attendee'. No lineup section. Same night also listed: The Black Soul Experience 9:00 PM and 11:00 PM (separate listings, Free)."

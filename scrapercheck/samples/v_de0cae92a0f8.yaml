@@ -1,0 +1,84 @@
+collector: v_de0cae92a0f8
+name: The Django
+checked_at: "2026-12-14T00:28Z"
+checked_by: claude-hand-check
+pages:
+  - https://www.thedjangonyc.com/events/
+  - https://www.thedjangonyc.com/events/brent-canter-4/?selected_date=2026-12-16
+  - https://www.thedjangonyc.com/events/ace-6/?selected_date=2026-12-16
+  - https://www.thedjangonyc.com/events/veronica-leahy-2/?selected_date=2026-12-21
+  - https://www.thedjangonyc.com/events/jed-levy-30/?selected_date=2026-12-27
+notes: >-
+  Events list groups by day (heading "Wednesday, December 16"); each card shows title, date, set times "7:00PM|8:45PM",
+  a Details link and a Resy "Reserve" link. Times are New York local (list starts at Sunday, December 13 while the
+  browser clock was already Dec 14 UTC; detail Add-to-Calendar links use ctz=America/New_York). No prices, doors or
+  age shown on list or detail pages; price recorded as null. ticket_url is the Resy table reservation link (not a
+  ticket sale). Dec 16 has two shows. Cookie banner: Reject All Cookies.
+nights:
+  - date: "2026-12-16"
+    room: null
+events:
+  - date: "2026-12-16"
+    starts: ["19:00", "20:45"]
+    room: null
+    page: https://www.thedjangonyc.com/events/brent-canter-4/?selected_date=2026-12-16
+    event_url: https://www.thedjangonyc.com/events/brent-canter-4/?selected_date=2026-12-16
+    title_raw: "Brent Canter Quartet"
+    event_name: "Brent Canter Quartet"
+    performers: [Brent Canter, Christian Li, Noah Garabedian, Ross Pederson]
+    performers_from: lineup
+    price: null
+    ticket_url: https://resy.com/cities/ny/the-django?date=2026-12-16&seats=2
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "Lineup: Brent Canter - Guitar; Christian Li - Keyboards; Noah Garabedian - Bass; Ross Pederson - Drums. ticket_url is a Resy reservation link."
+  - date: "2026-12-16"
+    starts: ["22:15", "23:30"]
+    room: null
+    page: https://www.thedjangonyc.com/events/ace-6/?selected_date=2026-12-16
+    event_url: https://www.thedjangonyc.com/events/ace-6/?selected_date=2026-12-16
+    title_raw: "A.C.E."
+    event_name: "A.C.E."
+    performers: [A.C.E.]
+    performers_from: title
+    price: null
+    ticket_url: https://resy.com/cities/ny/the-django?date=2026-12-16&seats=2
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [ticket_url, performers]
+    note: "No lineup block; description says A.C.E. (aka Alex Claffy Elektric) is bassist Alexander Claffy's ensemble."
+  - date: "2026-12-21"
+    starts: ["19:00", "20:45"]
+    room: null
+    page: https://www.thedjangonyc.com/events/veronica-leahy-2/?selected_date=2026-12-21
+    event_url: https://www.thedjangonyc.com/events/veronica-leahy-2/?selected_date=2026-12-21
+    title_raw: "Veronica Leahy Quartet"
+    event_name: "Veronica Leahy Quartet"
+    performers: [Veronica Leahy, Julian Miltenberger, Devon Gates, Emmanuel Michael]
+    performers_from: lineup
+    price: null
+    ticket_url: https://resy.com/cities/ny/the-django?date=2026-12-21&seats=2
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "Lineup: Veronica Leahy - Alto and Soprano Saxophones; Julian Miltenberger - Drums; Devon Gates - Bass; Emmanuel Michael - Guitar. Also Dec 21: Adam Stein Quartet 10:15PM|11:30PM (not sampled)."
+  - date: "2026-12-27"
+    starts: ["18:30", "20:00"]
+    room: null
+    page: https://www.thedjangonyc.com/events/jed-levy-30/?selected_date=2026-12-27
+    event_url: https://www.thedjangonyc.com/events/jed-levy-30/?selected_date=2026-12-27
+    title_raw: "Jed Levy Quartet"
+    event_name: "Jed Levy Quartet"
+    performers: [Jed Levy, Luis Perdomo, Peter Slavov, Alvester Garnett]
+    performers_from: lineup
+    price: null
+    ticket_url: https://resy.com/cities/ny/the-django?date=2026-12-27&seats=2
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [ticket_url]
+    note: "Lineup: Jed Levy - Saxophone; Luis Perdomo - Piano; Peter Slavov - Bass; Alvester Garnett - Drums. Also Dec 27: Michael Kanan Trio 9:30PM|11:00PM (not sampled)."
