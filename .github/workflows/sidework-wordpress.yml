@@ -39,15 +39,20 @@ jobs:
           elif [ "$MODE" = "feeds" ]; then
             python -m sidework.wordpress.feeds $ARGS 2>&1 | tee sidework_out/log.txt
             cp -r sidework/wordpress/feeds_out sidework_out/ || true
+          elif [ "$MODE" = "fetch" ]; then
+            python -m sidework.wordpress.fetch $ARGS 2>&1 | tee sidework_out/log.txt
+            cp -r sidework/wordpress/fetch_out sidework_out/ || true
           elif [ "$MODE" = "collect" ]; then
             python -m pytest -q tests/test_sidework_wordpress.py 2>&1 | tee sidework_out/tests.txt
             IDS=""
-            for f in sidework/wordpress/configs/v_*.yaml; do cp "$f" config/venuesites/; IDS="$IDS $(basename "$f" .yaml)"; done
+            if [ -n "$ARGS" ]; then CFGS=""; for a in $ARGS; do CFGS="$CFGS sidework/wordpress/configs/$a.yaml"; done; else CFGS=$(ls sidework/wordpress/configs/v_*.yaml); fi
+            for f in $CFGS; do cp "$f" config/venuesites/; IDS="$IDS $(basename "$f" .yaml)"; done
             python -m musicmap.venuesite collect $IDS 2>&1 | tee sidework_out/log.txt
             for i in $IDS; do
               cp "data/venuesites/observations/$i.parquet" sidework_out/ 2>/dev/null || true
               for r in data/venuesites/runs/*/"$i".*; do [ -f "$r" ] && mkdir -p "sidework_out/runs/$(basename "$(dirname "$r")")" && cp "$r" "sidework_out/runs/$(basename "$(dirname "$r")")/"; done
             done
+            for i in $IDS; do d="$MUSICMAP_PRIVATE/venuesites/raw/$i"; [ -d "$d" ] && mkdir -p sidework_out/raw && cp -r "$d" "sidework_out/raw/$i"; done
             python -m sidework.wordpress.dump $IDS > sidework_out/shows.txt 2>&1 || true
             SAMPLES=""
             for i in $IDS; do [ -f "sidework/wordpress/samples/$i.yaml" ] && cp "sidework/wordpress/samples/$i.yaml" scrapercheck/samples/ && SAMPLES="$SAMPLES $i"; done
