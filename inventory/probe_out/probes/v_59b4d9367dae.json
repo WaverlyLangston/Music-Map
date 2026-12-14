@@ -1,0 +1,1059 @@
+{
+ "venue_id": "v_59b4d9367dae",
+ "venue_name": "The Mean Fiddler",
+ "probed_at": "2026-12-14T15:17:55+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://www.themeanfiddlernyc.com/whats-on/",
+   "final_url": "https://www.themeanfiddlernyc.com/whats-on/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 46983,
+   "blocked": null,
+   "title": "What's On | The Mean Fiddler in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 4,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails",
+    "url": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails"
+   },
+   "jsonld_events": 4,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 42,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://www.themeanfiddlernyc.com/event/bottomless-cocktails/",
+     "https://www.themeanfiddlernyc.com/event/happy-hour/",
+     "https://www.themeanfiddlernyc.com/event/late-night-party-package/",
+     "https://www.themeanfiddlernyc.com/event/live-music/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1833,
+   "dec_dates_in_text": 0,
+   "seconds": 0.16,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/bottomless-cocktails/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Bottomless Cocktails Brunch & Dinner'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/happy-hour/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Happy Hour'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/late-night-party-package/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Late Night Open Bar Party Package'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/live-music/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Live Music'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://themeanfiddlernyc.com",
+   "final_url": "https://themeanfiddlernyc.com",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 44178,
+   "blocked": null,
+   "title": "The Mean Fiddler | Irish Pub in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "WebSite": 1,
+    "WebPage": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 42,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://themeanfiddlernyc.com/event/late-night-party-package/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2020,
+   "dec_dates_in_text": 0,
+   "seconds": 0.5,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "main[class=site-content__main page-id--1038891]": [
+      {
+       "h1[class=sr-only]": [
+        "'Home'"
+       ]
+      },
+      {
+       "span[class=sr-only id=main-content]": [
+        "'Main content starts here, tab to start n'"
+       ]
+      },
+      {
+       "section[class=hero hero--fullheight revealable id=hero]": [
+        {
+         "div[class=hero__content container]": [
+          {
+           "h1": [
+            "'Irish Heart,'",
+            "br",
+            "'New York Energy'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=hero__video]": [
+          "div[class=hero__video-inner]"
+         ]
+        },
+        {
+         "div[id=motion-elements-control-section]": [
+          {
+           "button[class=btn fa fa-play play-motion ada-motion-toggle-btns hide-motion]": [
+            {
+             "span[class=sr-only]": [
+              "'hero video paused, press to play video'"
+             ]
+            }
+           ]
+          },
+          {
+           "button[class=btn fa fa-pause pause-motion ada-motion-toggle-btns]": [
+            {
+             "span[class=sr-only]": [
+              "'Playing hero video, press to pause video'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=c-one-col--text content container revealable]": [
+        {
+         "h2": [
+          "'Open 7 Days A Week'"
+         ]
+        },
+        {
+         "h3": [
+          "'That's the Fiddler Way.'"
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=c-split c-split--vcenter c-split--alternate revealable]": [
+        {
+         "div[class=c-split__col c-split__col--empty]": [
+          {
+           "div[class=c-split__col-inner]": [
+            "div[class=c-split__image]"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=c-split__col]": [
+          {
+           "div[class=c-split__col-inner]": [
+            {
+             "div[class=c-split__content content]": [
+              {
+               "h2[class=h2 c-split__heading]": [
+                "'Food + Drinks'"
+               ]
+              },
+              {
+               "p": [
+                "'Check out what we've got cooking up.'"
+               ]
+              },
+              {
+               "a[class=btn btn-brand href=/menus]": [
+                "'View Menus'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=c-tout-overlay c-tout-overlay--dimmed revealable]": [
+        {
+         "div[class=container]": [
+          {
+           "h2[class=h1]": [
+            "'Join Us Late Night'"
+           ]
+          },
+          {
+           "h3": [
+            "'DJ on every night!'"
+           ]
+          },
+          {
+           "a[class=btn btn-brand href=/event/late-night-party-package/]": [
+            "'View Party Package'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=c-split c-split--vcenter c-split--alternate revealable]": [
+        {
+         "div[class=c-split__col]": [
+          {
+           "div[class=c-split__col-inner]": [
+            {
+             "div[class=c-split__content content]": [
+              {
+               "h2[class=h2 c-split__heading]": [
+                "'Let's go Bottomless!'"
+               ]
+              },
+              {
+               "p": [
+                "'Check out our unlimited drink brunch & d'"
+               ]
+              },
+              {
+               "a[class=btn btn-brand href=https://www.themeanfiddlernyc.com/whats-on/]": [
+                "'Learn More'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=c-split__col c-split__col--empty]": [
+          {
+           "div[class=c-split__col-inner]": [
+            "div[class=c-split__image]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "section[class=c-one-col--text content container revealable]": [
+        {
+         "h2": [
+          "'Follow Us'"
+         ]
+        },
+        {
+         "h3": [
+          {
+           "a[href=http://instagram.com/themeanfiddler]": [
+            "'@themeanfiddler'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.themeanfiddlernyc.com/event/happy-hour/",
+   "final_url": "https://www.themeanfiddlernyc.com/event/happy-hour/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 43637,
+   "blocked": null,
+   "title": "Happy Hour | The Mean Fiddler | Irish Pub in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.themeanfiddlernyc.com/event/happy-hour//#event",
+    "url": "https://www.themeanfiddlernyc.com/event/happy-hour/",
+    "name": "Happy Hour",
+    "description": "Monday to Friday 12pm to 7pm$5 tecate$5 dos equis&nbsp;$5 he",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/7855064cf48c010eca5c679",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Happy Hour",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.themeanfiddlernyc.com/event/happy-hour/",
+     "https://www.themeanfiddlernyc.com/event/happy-hour/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1928,
+   "dec_dates_in_text": 0,
+   "seconds": 1.37,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Happy Hour')"
+  },
+  {
+   "url": "https://www.themeanfiddlernyc.com/event/live-music/",
+   "final_url": "https://www.themeanfiddlernyc.com/event/live-music/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 42806,
+   "blocked": null,
+   "title": "Live Music | The Mean Fiddler | Irish Pub in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.themeanfiddlernyc.com/event/live-music//#event",
+    "url": "https://www.themeanfiddlernyc.com/event/live-music/",
+    "name": "Live Music",
+    "description": "Sundays 10pm to 12am",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/7855064cf48c010eca5c679",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Live Music",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.themeanfiddlernyc.com/event/live-music/",
+     "https://www.themeanfiddlernyc.com/event/live-music/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1675,
+   "dec_dates_in_text": 0,
+   "seconds": 2.05,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Live Music')"
+  },
+  {
+   "url": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails/",
+   "final_url": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 44472,
+   "blocked": null,
+   "title": "Bottomless Cocktails Brunch & Dinner | The Mean Fiddler | Irish Pub in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails",
+    "url": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails",
+    "name": "Bottomless Cocktails Brunch & Dinner",
+    "description": "Available Everyday, 12pm to 10pm | $30 for Unlimited drinks ",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/7855064cf48c010eca5c679",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Bottomless Cocktails Brunch & Dinner",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.themeanfiddlernyc.com/event/bottomless-cocktails/",
+     "https://www.themeanfiddlernyc.com/event/bottomless-cocktails/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2408,
+   "dec_dates_in_text": 0,
+   "seconds": 1.86,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Bottomless Cocktails Brunch & Dinner')"
+  },
+  {
+   "url": "https://themeanfiddlernyc.com/whats-on/",
+   "final_url": "https://themeanfiddlernyc.com/whats-on/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 46983,
+   "blocked": null,
+   "title": "What's On | The Mean Fiddler in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 4,
+    "None": 1
+   },
+   "jsonld_first_shape": {
+    "@type": "Event",
+    "@id": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails",
+    "url": "https://www.themeanfiddlernyc.com/event/bottomless-cocktails"
+   },
+   "jsonld_events": 4,
+   "jsonld_sample": [
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    },
+    {
+     "name": "None",
+     "startDate": null,
+     "doorTime": null,
+     "venue": null,
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@id",
+      "@type",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 42,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://themeanfiddlernyc.com/event/bottomless-cocktails/",
+     "https://themeanfiddlernyc.com/event/happy-hour/",
+     "https://themeanfiddlernyc.com/event/late-night-party-package/",
+     "https://themeanfiddlernyc.com/event/live-music/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1833,
+   "dec_dates_in_text": 0,
+   "seconds": 0.18,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=card-listing row]": [
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/bottomless-cocktails/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Bottomless Cocktails Brunch & Dinner'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/happy-hour/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Happy Hour'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/late-night-party-package/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Late Night Open Bar Party Package'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=card col-md-6 col-lg-4 card--cols-three revealable]": [
+        {
+         "a[class=card__btn href=/event/live-music/]": [
+          {
+           "div[class=card__media]": [
+            {
+             "div[class=card__image image-thumbnail]": [
+              "img[class=sr-only]"
+             ]
+            }
+           ]
+          },
+          {
+           "h2[class=card__heading]": [
+            "'Live Music'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    null,
+    null,
+    null
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('What's On')"
+  },
+  {
+   "url": "https://themeanfiddlernyc.com/event/late-night-party-package/",
+   "final_url": "https://themeanfiddlernyc.com/event/late-night-party-package/",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 45882,
+   "blocked": null,
+   "title": "Late Night Open Bar Party Package | The Mean Fiddler | Irish Pub in New York, NY",
+   "jsonld_types": {
+    "Organization": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://www.themeanfiddlernyc.com/event/late-night-party-pac",
+    "url": "https://www.themeanfiddlernyc.com/event/late-night-party-pac",
+    "name": "Late Night Open Bar Party Package",
+    "description": "Late Night Open Bar Party Package2 Hour Open Bar for groups ",
+    "startDate": "",
+    "endDate": "",
+    "sameAs": "",
+    "organizer": {
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    },
+    "image": {
+     "url": "https://images.getbento.com/accounts/7855064cf48c010eca5c679",
+     "alt_text": ""
+    },
+    "location": {
+     "@type": "Place",
+     "@id": "https://www.themeanfiddlernyc.com/#organization"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Late Night Open Bar Party Package",
+     "startDate": "",
+     "doorTime": null,
+     "venue": "None",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "sameAs",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "app-assets.getbento.com",
+    "app.termly.io",
+    "theme-assets.getbento.com",
+    "wsv3cdn.audioeye.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 39,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://themeanfiddlernyc.com/event/late-night-party-package/",
+     "https://themeanfiddlernyc.com/event/late-night-party-package/#main-content"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1989,
+   "dec_dates_in_text": 0,
+   "seconds": 2.05,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [
+    ""
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('View Party Package')"
+  }
+ ]
+}

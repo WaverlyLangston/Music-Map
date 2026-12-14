@@ -1,0 +1,1867 @@
+{
+ "venue_id": "v_78b01e1bb073",
+ "venue_name": "Fl\u00fbte",
+ "probed_at": "2026-12-14T15:17:55+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "wordpress",
+  "nextjs",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "https://www.flutebar.com/news-events/",
+   "final_url": "https://www.flutebar.com/news-events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 41846,
+   "blocked": null,
+   "title": "News & Events \u2022 Fl\u00fbte Bar, NYC's Premier Champagne Lounge",
+   "jsonld_types": {
+    "WebPage": 1,
+    "CollectionPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "kit.fontawesome.com",
+    "w.sharethis.com",
+    "www.flutebar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 62,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873"
+    ],
+    "ical": [],
+    "pagination": [
+     "https://www.flutebar.com/news-events/page/2/",
+     "https://www.flutebar.com/news-events/page/3/",
+     "https://www.flutebar.com/news-events/page/4/",
+     "https://www.flutebar.com/news-events/page/2"
+    ]
+   },
+   "text_len": 2064,
+   "dec_dates_in_text": 1,
+   "seconds": 11.78,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "http://flutebar.eventbrite.com",
+    "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873"
+   ],
+   "api_hints": [
+    "https://www.flutebar.com/wp-json/",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fnews-events%2F&#038;format=xml&#038;lang=en",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fnews-events%2F&#038;lang=en",
+    "https://www.flutebar.com/wp-json/wp/v2/pages/70"
+   ],
+   "skeleton": [
+    {
+     "p": [
+      {
+       "a[href=https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tick]": [
+        "'TICKETS'"
+       ]
+      },
+      "'Celebrate all night long at NYC\u2019s premie'"
+     ]
+    },
+    {
+     "div[class=news-tape]": [
+      {
+       "h2": [
+        {
+         "a[href=https://www.flutebar.com/new-years-eve-at-flute/]": [
+          {
+           "p": [
+            "'New Year\u2019s Eve at Fl\u00fbte Midtown'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=category-name]": [
+        "'Category:'",
+        {
+         "span": [
+          {
+           "a[href=https://www.flutebar.com/category/parties-and-promotions/]": [
+            "'Parties and Promotions'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=news-image]": [
+        "img"
+       ]
+      },
+      "p",
+      {
+       "p": [
+        {
+         "a[href=https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tick]": [
+          "'TICKETS'"
+         ]
+        },
+        "'Celebrate all night long at NYC\u2019s premie'"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tick]": [
+          "'CLICK HERE FOR TICKETS'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'New Year\u2019s Eve\u2026'"
+       ]
+      },
+      {
+       "a[href=https://www.flutebar.com/new-years-eve-at-flute/]": [
+        "'Keep  Reading \u2192'"
+       ]
+      },
+      {
+       "div[class=social-butt]": [
+        "span[class=st_facebook_hcount]",
+        "span[class=st_twitter_hcount]",
+        "span[class=st_plusone_hcount]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.flutebar.com/",
+   "final_url": "https://www.flutebar.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 41607,
+   "blocked": null,
+   "title": "Fl\u00fbte Bar \u2022 NYC's Premier Champagne Lounge",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "kit.fontawesome.com",
+    "www.flutebar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 55,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1557,
+   "dec_dates_in_text": 0,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.flutebar.com/wp-json/"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873",
+   "final_url": "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 180809,
+   "blocked": null,
+   "title": "New Year's Eve at Flute Champagne Bar Tickets, Monday, December 31, 2018 \u00a0\u2022\u00a0 Starts at 6:30 PM | Eventbrite",
+   "jsonld_types": {
+    "WebPage": 1,
+    "SocialEvent": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "New Year's Eve at Flute Champagne Bar",
+     "startDate": "2018-12-31T18:30:00-05:00",
+     "doorTime": null,
+     "venue": "Flute Champagne Bar",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "inLanguage",
+      "location",
+      "name",
+      "organizer",
+      "startDate",
+      "url"
+     ]
+    }
+   ],
+   "next_data": {
+    "page": "/listings/[slug]",
+    "pageProps_keys": [
+     "context",
+     "messages",
+     "locale",
+     "googleMapsApiKey",
+     "error",
+     "canonicalUrl",
+     "ebHost",
+     "query",
+     "globalHeaderProps",
+     "initialMoreOrganizerEvents",
+     "endedSoldOutVariantOverride",
+     "debug",
+     "stage",
+     "serverUrl"
+    ],
+    "buildId": "3eb3d0657b98c84c8b762be5b73990b96507a844",
+    "eventish_dicts": 1,
+    "shape": {
+     "context": {
+      "basicInfo": {
+       "id": "51327813873",
+       "name": "New Year's Eve at Flute Champagne Bar",
+       "summary": "<P><SPAN>Celebrate all night long at New York City's premier",
+       "startDate": {
+        "timezone": "America/New_York",
+        "local": "2018-12-31T18:30:00",
+        "utc": "2018-12-31T23:30:00Z"
+       },
+       "endDate": {
+        "timezone": "America/New_York",
+        "local": "2019-01-01T00:30:00",
+        "utc": "2019-01-01T05:30:00Z"
+       },
+       "organizationId": "37553044",
+       "isProtected": false,
+       "isListed": true,
+       "isFree": false,
+       "locale": "en",
+       "currency": "USD",
+       "isParentEvent": false,
+       "ticketsBy": "Eventbrite",
+       "url": "https://www.eventbrite.com/e/new-years-eve-at-flute-champagn",
+       "status": "completed",
+       "organizer": {
+        "id": "37027390",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+        "name": "Flute Champagne Bar",
+        "description": "Fl\u00fbte Bar & Lounge is New York City's premier champagne loun",
+        "url": "https://www.eventbrite.com/o/flute-champagne-bar-37027390",
+        "verified": false,
+        "verifiedBadgeType": "",
+        "superOrganizer": false,
+        "premiumOrganizer": false,
+        "ultimateOrganizer": false,
+        "numEvents": 394,
+        "hostingSince": 11,
+        "totalAttendees": 1454
+       },
+       "hideStartDate": false,
+       "hideEndDate": true,
+       "formatId": "11",
+       "created": "2018-10-12T12:17:26Z",
+       "isOnline": false,
+       "isSeries": false,
+       "seriesId": null,
+       "vertical": "ticket",
+       "isShareable": true
+      },
+      "gallery": {
+       "images": [
+        1,
+        {
+         "url": "",
+         "croppedLogoUrl480": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl600": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl940": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
+         "croppedLogoUrl1880": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2"
+        }
+       ],
+       "featuredVideo": null,
+       "nativeVideo": null
+      },
+      "tags": [
+       5,
+       {
+        "link": "/d/united-states/events",
+        "text": {
+         "text": "{location_text} Events",
+         "isLocalized": true,
+         "placeholders": {
+          "location_text": "str"
+         }
+        },
+        "trackingAction": "BreadcrumbCountry",
+        "trackingCategory": "listing"
+       }
+      ],
+      "performers": {
+       "headliners": [
+        0
+       ],
+       "supporters": [
+        0
+       ]
+      },
+      "taxonomies": {
+       "category": "Food & Drink",
+       "subcategory": "Wine",
+       "format": "Party"
+      },
+      "artistInfo": null,
+      "presenterInfo": {
+       "presenter": null
+      },
+      "structuredContent": {
+       "modules": [
+        0
+       ],
+       "widgets": {
+        "faqs": [
+         0
+        ],
+        "nativeVideo": null,
+        "parking": null,
+        "agenda": null,
+        "lineup": null
+       }
+      },
+      "collections": [
+       0
+      ],
+      "salesStatus": {
+       "salesStatus": "sales_ended",
+       "startSalesDate": null,
+       "messageCode": "tickets_with_sales_ended",
+       "messageType": "default",
+       "message": "Sales Ended"
+      },
+      "salesEndedMessageData": null,
+      "goodToKnow": {
+       "highlights": {
+        "ageRestriction": null,
+        "parking": null,
+        "doorTime": null,
+        "locationType": "in_person",
+        "durationInMinutes": 360,
+        "nextAvailableSession": null
+       },
+       "refundPolicy": {
+        "policyType": "not_defined",
+        "isRefundAllowed": true,
+        "validDays": 0,
+        "refundRequestOrganizer": true
+       }
+      },
+      "seo": {
+       "isIndexable": false,
+       "offersSchema": [
+        0
+       ]
+      }
+     },
+     "messages": {
+      "$0 due today": "$0 due today",
+      "& <chip>{count}</chip> more": "& <chip>{count}</chip> more",
+      "+{count} more": "+{count} more",
+      "/month": "/month",
+      "2 FOR 1 DEAL": "2 FOR 1 DEAL",
+      "<locked>{count}</locked> people are going": "<locked>{count}</locked> people are going",
+      "A personalized weekly digest and top events picked for you.": "A personalized weekly digest and top events picked for you.",
+      "Access event page": "Access event page",
+      "Access link": "Access link",
+      "Accessibility": "Accessibility",
+      "Accessories": "Accessories",
+      "Account settings": "Account settings",
+      "Acoustic": "Acoustic",
+      "Add all your event details, create new tickets, and set up recurring events": "Add all your event details, create new tickets, and set up r",
+      "Admin": "Admin",
+      "Adult": "Adult",
+      "After School Care": "After School Care",
+      "Age range": "Age range",
+      "Agenda": "Agenda",
+      "Ages 12+": "Ages 12+",
+      "Ages 13+": "Ages 13+",
+      "Ages 14+": "Ages 14+",
+      "Ages 15+": "Ages 15+",
+      "Ages 16+": "Ages 16+",
+      "Ages 17+": "Ages 17+"
+     },
+     "locale": "en-US",
+     "googleMapsApiKey": "AIzaSyC9t74vd_yIpxzuJzpZVI9sJ4Fh52njEQw",
+     "error": null,
+     "canonicalUrl": "https://www.eventbrite.com/e/new-years-eve-at-flute-champagn",
+     "ebHost": "www.eventbrite.com",
+     "query": {
+      "slug": "new-years-eve-at-flute-champagne-bar-tickets-51327813873"
+     },
+     "globalHeaderProps": {
+      "env": {
+       "serverUrl": "https://www.eventbrite.com",
+       "localeInfo": {
+        "locale": "en_US",
+        "tld": ".com",
+        "country_code": "US",
+        "default_timezone": "America/Los_Angeles",
+        "locale_name": "United States",
+        "uses_language_subdirectory": false,
+        "localized_language_name": "English (US)",
+        "default_language": "en-us",
+        "help_center_language": "en-us",
+        "press_blog_url": "/blog/press/",
+        "country_place_id": "85633793",
+        "is_default_for_tld": true
+       },
+       "logoutUrl": "https://www.eventbrite.com/logout/",
+       "organizeUrls": {
+        "home": {
+         "url": "/how-it-works/",
+         "gaLabel": "HowItWorks",
+         "label": "How it works"
+        },
+        "suggested": [
+         4,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str",
+          "accentLink": "bool"
+         }
+        ]
+       },
+       "helpUrls": {
+        "impressum": "https://www.eventbrite.com/support/articleredirect?anum=1098",
+        "home": "https://www.eventbrite.com/support",
+        "suggested": [
+         3,
+         {
+          "url": "str",
+          "label": "str",
+          "gaLabel": "str"
+         }
+        ]
+       }
+      },
+      "request": {
+       "path": "/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873"
+      },
+      "isHomePage": false
+     },
+     "initialMoreOrganizerEvents": null,
+     "endedSoldOutVariantOverride": null,
+     "debug": false,
+     "stage": "Prod",
+     "serverUrl": "https://www.eventbrite.com"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdntranscend.eventbrite.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 101,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873",
+     "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873#location",
+     "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873#organizer-card"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2690,
+   "dec_dates_in_text": 3,
+   "seconds": 1.56,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/",
+    "https://www.eventbrite.com/blog/",
+    "https://www.eventbrite.com/blog/category/community/",
+    "https://www.eventbrite.com/blog/category/news-and-trends/",
+    "https://www.eventbrite.com/blog/category/tips-and-guides/",
+    "https://www.eventbrite.com/blog/category/tools-and-features/",
+    "https://www.eventbrite.com/corporate/accessibility/",
+    "https://www.eventbrite.com/d/local/events/",
+    "https://www.eventbrite.com/d/ny--new-york/food-and-drink--party",
+    "https://www.eventbrite.com/d/ny--new-york/party",
+    "https://www.eventbrite.com/d/online/events/",
+    "https://www.eventbrite.com/d/united-states--new-york/events",
+    "https://www.eventbrite.com/d/united-states/events",
+    "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873",
+    "https://www.eventbrite.com/e/new-years-eve-at-flute-champagne-bar-tickets-51327813873#location"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
+          {
+           "span": [
+            {
+             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Find Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Solutions'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Industry'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Event Types'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
+            {
+             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
+                "'Blog'"
+               ]
+              },
+              {
+               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
+                {
+                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
+                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
+                {
+                 "button": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
+                  "span"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
+                {
+                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
+                  "span"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
+          {
+           "span": [
+            "'Organizer Resource Hub'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
+          {
+           "span": [
+            "'Create Events'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
+          {
+           "span": [
+            "'Contact Sales'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
+        {
+         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
+          {
+           "span": [
+            "'Get Started'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
+        {
+         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
+            {
+             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
+              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
+             ]
+            }
+           ]
+          },
+          {
+           "span": [
+            "'Help Center'"
+           ]
+          },
+          {
+           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
+            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
+              {
+               "span": [
+                "'Help Center'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
+              {
+               "span": [
+                "'Find your tickets'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
+            {
+             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
+              "span"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2018-12-31T18:30:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.flutebar.com/category/music/",
+   "final_url": "https://www.flutebar.com/category/music/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 35525,
+   "blocked": null,
+   "title": "Fl\u00fbte Bar -",
+   "jsonld_types": {
+    "CollectionPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "kit.fontawesome.com",
+    "w.sharethis.com",
+    "www.flutebar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 44,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 980,
+   "dec_dates_in_text": 0,
+   "seconds": 0.74,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.flutebar.com/category/music/feed/",
+    "https://www.flutebar.com/wp-json/",
+    "https://www.flutebar.com/wp-json/wp/v2/categories/13"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Music')"
+  },
+  {
+   "url": "https://www.flutebar.com/news-events/page/2",
+   "final_url": "https://www.flutebar.com/news-events/page/2",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 41777,
+   "blocked": null,
+   "title": "News & Events \u2022 Fl\u00fbte Bar, NYC's Premier Champagne Lounge",
+   "jsonld_types": {
+    "WebPage": 1,
+    "CollectionPage": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "kit.fontawesome.com",
+    "w.sharethis.com",
+    "www.flutebar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 65,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": [
+     "https://www.flutebar.com/news-events/page/3/",
+     "https://www.flutebar.com/news-events/page/4/",
+     "https://www.flutebar.com/news-events/page/3"
+    ]
+   },
+   "text_len": 2031,
+   "dec_dates_in_text": 0,
+   "seconds": 15.03,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.flutebar.com/wp-json/",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fnews-events%2F&#038;format=xml&#038;lang=en",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fnews-events%2F&#038;lang=en",
+    "https://www.flutebar.com/wp-json/wp/v2/pages/70"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Next \u00bb')"
+  },
+  {
+   "url": "https://www.flutebar.com/news-events/page/2/",
+   "final_url": "https://www.flutebar.com/news-events/page/2/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 41777,
+   "blocked": null,
+   "title": "News & Events \u2022 Fl\u00fbte Bar, NYC's Premier Champagne Lounge",
+   "jsonld_types": {
+    "WebPage": 1,
+    "CollectionPage": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "kit.fontawesome.com",
+    "w.sharethis.com",
+    "www.flutebar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 65,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": [
+     "https://www.flutebar.com/news-events/page/3/",
+     "https://www.flutebar.com/news-events/page/4/",
+     "https://www.flutebar.com/news-events/page/3"
+    ]
+   },
+   "text_len": 2031,
+   "dec_dates_in_text": 0,
+   "seconds": 0.76,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.flutebar.com/wp-json/",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fnews-events%2F&#038;format=xml&#038;lang=en",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fnews-events%2F&#038;lang=en",
+    "https://www.flutebar.com/wp-json/wp/v2/pages/70"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('2')"
+  },
+  {
+   "url": "https://www.flutebar.com/private_events/champagne-happy-hour-nyc-flute-bar/",
+   "final_url": "https://www.flutebar.com/private_events/champagne-happy-hour-nyc-flute-bar/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 38051,
+   "blocked": null,
+   "title": "Champagne Happy Hour in NYC: 4 to 7PM Every Day at Flute \u2022 Fl\u00fbte Bar",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "Organization": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "kit.fontawesome.com",
+    "www.flutebar.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 31,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1484,
+   "dec_dates_in_text": 0,
+   "seconds": 15.19,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://www.flutebar.com/wp-json/",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fprivate_events%2Fchampagne-happy-hour-nyc-flute-bar%2F&#038;format=xml&#038;lang=en",
+    "https://www.flutebar.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.flutebar.com%2Fprivate_events%2Fchampagne-happy-hour-nyc-flute-bar%2F&#038;lang=en",
+    "https://www.flutebar.com/wp-json/wp/v2/private_events/38359"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ]
+}

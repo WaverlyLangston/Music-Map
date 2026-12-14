@@ -1,0 +1,3407 @@
+{
+ "venue_id": "v_312421830eeb",
+ "venue_name": "Beulah Church of the Nazarene",
+ "probed_at": "2026-12-14T15:17:55+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 5,
+ "pages": [
+  {
+   "url": "https://cms-production-backend.monkcms.com/Clients/export.ics.php?bid=24520352",
+   "final_url": "https://cms-production-backend.monkcms.com/Clients/export.ics.php?bid=24520352",
+   "status": 200,
+   "content_type": "text/calendar; charset=utf-8",
+   "bytes": 1277,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 0.48,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": true,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.beulahnazarene.org/events/upcoming-events/",
+   "final_url": "http://www.beulahnazarene.org/events/upcoming-events/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 25129,
+   "blocked": null,
+   "title": "Events | Beulah Church of the Nazarene",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "maps.googleapis.com",
+    "www.googletagmanager.com",
+    "www.shelbynextweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 95,
+    "eventish": 10,
+    "eventish_sample": [
+     "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+     "http://www.beulahnazarene.org/event/1826908-2026-12-20-sunday-service",
+     "http://www.beulahnazarene.org/event/1876816-2026-12-16-power-wednesday",
+     "http://www.beulahnazarene.org/event/1901873-2026-12-14-monday-night-prayer-room",
+     "http://www.beulahnazarene.org/event/24520352-2026-12-18-christmas-in-crown-heights",
+     "http://www.beulahnazarene.org/events/upcoming-events",
+     "http://www.beulahnazarene.org/events/upcoming-events/",
+     "http://www.beulahnazarene.org/events/upcoming-events//calendar",
+     "http://www.beulahnazarene.org/events/upcoming-events//featured",
+     "http://www.beulahnazarene.org/events/upcoming-events//list"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2237,
+   "dec_dates_in_text": 5,
+   "seconds": 0.45,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyABBbVxCrjWdQ_7tSDxN_KIPmdJT6de0W0"
+   ],
+   "skeleton": [
+    {
+     "ul[id=nav]": [
+      {
+       "li[id=nav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=nav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=nav_ministries_children-and-youth_nyi-nazarene-youth-international]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=mobile]": [
+        {
+         "a[class=mobile-toggle href=#]": [
+          "i[class=icon icon-menu3]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=search]": [
+        {
+         "a[class=search-toggle href=#]": [
+          "i[class=icon icon-search]"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[id=mobilenav]": [
+      {
+       "li[id=mobilenav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=mobilenav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=mobilenav_ministries_children-and-youth_nyi-nazarene-youth-internation]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.beulahnazarene.org/",
+   "final_url": "http://www.beulahnazarene.org/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 29200,
+   "blocked": null,
+   "title": "Beulah Church of the Nazarene",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "maps.googleapis.com",
+    "www.googletagmanager.com",
+    "www.shelbynextweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 105,
+    "eventish": 10,
+    "eventish_sample": [
+     "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+     "http://www.beulahnazarene.org/event/1826908-2026-12-20-sunday-service",
+     "http://www.beulahnazarene.org/event/1876816-2026-12-16-power-wednesday",
+     "http://www.beulahnazarene.org/event/1901873-2026-12-14-monday-night-prayer-room",
+     "http://www.beulahnazarene.org/event/24520352-2026-12-18-christmas-in-crown-heights",
+     "http://www.beulahnazarene.org/events/upcoming-events",
+     "http://www.beulahnazarene.org/events/upcoming-events/",
+     "https://beulahnazarene.org/event/1826908-2026-02-01-sunday-service/",
+     "https://beulahnazarene.org/event/1876816-2025-11-12-power-wednesday/",
+     "https://beulahnazarene.org/event/24520352-2026-12-18-christmas-in-crown-heights/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1996,
+   "dec_dates_in_text": 2,
+   "seconds": 1.95,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyABBbVxCrjWdQ_7tSDxN_KIPmdJT6de0W0"
+   ],
+   "skeleton": [
+    {
+     "ul[id=nav]": [
+      {
+       "li[id=nav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=nav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=nav_ministries_children-and-youth_nyi-nazarene-youth-international]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=mobile]": [
+        {
+         "a[class=mobile-toggle href=#]": [
+          "i[class=icon icon-menu3]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=search]": [
+        {
+         "a[class=search-toggle href=#]": [
+          "i[class=icon icon-search]"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[id=mobilenav]": [
+      {
+       "li[id=mobilenav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=mobilenav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=mobilenav_ministries_children-and-youth_nyi-nazarene-youth-internation]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "registry/hint"
+  },
+  {
+   "url": "http://www.beulahnazarene.org/events/upcoming-events",
+   "final_url": "http://www.beulahnazarene.org/events/upcoming-events",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 25129,
+   "blocked": null,
+   "title": "Events | Beulah Church of the Nazarene",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "maps.googleapis.com",
+    "www.googletagmanager.com",
+    "www.shelbynextweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 95,
+    "eventish": 10,
+    "eventish_sample": [
+     "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+     "http://www.beulahnazarene.org/event/1826908-2026-12-20-sunday-service",
+     "http://www.beulahnazarene.org/event/1876816-2026-12-16-power-wednesday",
+     "http://www.beulahnazarene.org/event/1901873-2026-12-14-monday-night-prayer-room",
+     "http://www.beulahnazarene.org/event/24520352-2026-12-18-christmas-in-crown-heights",
+     "http://www.beulahnazarene.org/events/upcoming-events",
+     "http://www.beulahnazarene.org/events/upcoming-events/",
+     "http://www.beulahnazarene.org/events/upcoming-events//calendar",
+     "http://www.beulahnazarene.org/events/upcoming-events//featured",
+     "http://www.beulahnazarene.org/events/upcoming-events//list"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2237,
+   "dec_dates_in_text": 5,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyABBbVxCrjWdQ_7tSDxN_KIPmdJT6de0W0"
+   ],
+   "skeleton": [
+    {
+     "ul[id=nav]": [
+      {
+       "li[id=nav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=nav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=nav_ministries_children-and-youth_nyi-nazarene-youth-international]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=mobile]": [
+        {
+         "a[class=mobile-toggle href=#]": [
+          "i[class=icon icon-menu3]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=search]": [
+        {
+         "a[class=search-toggle href=#]": [
+          "i[class=icon icon-search]"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[id=mobilenav]": [
+      {
+       "li[id=mobilenav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=mobilenav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=mobilenav_ministries_children-and-youth_nyi-nazarene-youth-internation]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "http://www.beulahnazarene.org/events/upcoming-events//list",
+   "final_url": "http://www.beulahnazarene.org/events/upcoming-events//list",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 25570,
+   "blocked": null,
+   "title": "Events | Beulah Church of the Nazarene",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "maps.googleapis.com",
+    "www.googletagmanager.com",
+    "www.shelbynextweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 91,
+    "eventish": 11,
+    "eventish_sample": [
+     "http://www.beulahnazarene.org/event/1826896-2026-12-19-youth-group",
+     "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+     "http://www.beulahnazarene.org/event/1826908-2026-12-20-sunday-service",
+     "http://www.beulahnazarene.org/event/1876816-2026-12-16-power-wednesday",
+     "http://www.beulahnazarene.org/event/1901873-2026-12-14-monday-night-prayer-room",
+     "http://www.beulahnazarene.org/event/24520352-2026-12-18-christmas-in-crown-heights",
+     "http://www.beulahnazarene.org/events/upcoming-events",
+     "http://www.beulahnazarene.org/events/upcoming-events/",
+     "http://www.beulahnazarene.org/events/upcoming-events//calendar",
+     "http://www.beulahnazarene.org/events/upcoming-events//featured",
+     "http://www.beulahnazarene.org/events/upcoming-events//list"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1842,
+   "dec_dates_in_text": 1,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyABBbVxCrjWdQ_7tSDxN_KIPmdJT6de0W0"
+   ],
+   "skeleton": [
+    {
+     "ul[id=nav]": [
+      {
+       "li[id=nav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=nav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=nav_ministries_children-and-youth_nyi-nazarene-youth-international]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=mobile]": [
+        {
+         "a[class=mobile-toggle href=#]": [
+          "i[class=icon icon-menu3]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=search]": [
+        {
+         "a[class=search-toggle href=#]": [
+          "i[class=icon icon-search]"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[id=mobilenav]": [
+      {
+       "li[id=mobilenav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=mobilenav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=mobilenav_ministries_children-and-youth_nyi-nazarene-youth-internation]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('Events List')"
+  },
+  {
+   "url": "http://www.beulahnazarene.org/events/upcoming-events//featured",
+   "final_url": "http://www.beulahnazarene.org/events/upcoming-events//featured",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 25165,
+   "blocked": null,
+   "title": "Events | Beulah Church of the Nazarene",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "maps.googleapis.com",
+    "www.googletagmanager.com",
+    "www.shelbynextweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 95,
+    "eventish": 10,
+    "eventish_sample": [
+     "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+     "http://www.beulahnazarene.org/event/1826908-2026-12-20-sunday-service",
+     "http://www.beulahnazarene.org/event/1876816-2026-12-16-power-wednesday",
+     "http://www.beulahnazarene.org/event/1901873-2026-12-14-monday-night-prayer-room",
+     "http://www.beulahnazarene.org/event/24520352-2026-12-18-christmas-in-crown-heights",
+     "http://www.beulahnazarene.org/events/upcoming-events",
+     "http://www.beulahnazarene.org/events/upcoming-events/",
+     "http://www.beulahnazarene.org/events/upcoming-events//calendar",
+     "http://www.beulahnazarene.org/events/upcoming-events//featured",
+     "http://www.beulahnazarene.org/events/upcoming-events//list"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2237,
+   "dec_dates_in_text": 5,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyABBbVxCrjWdQ_7tSDxN_KIPmdJT6de0W0"
+   ],
+   "skeleton": [
+    {
+     "ul[id=nav]": [
+      {
+       "li[id=nav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=nav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=nav_ministries_children-and-youth_nyi-nazarene-youth-international]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=mobile]": [
+        {
+         "a[class=mobile-toggle href=#]": [
+          "i[class=icon icon-menu3]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=search]": [
+        {
+         "a[class=search-toggle href=#]": [
+          "i[class=icon icon-search]"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[id=mobilenav]": [
+      {
+       "li[id=mobilenav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=mobilenav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=mobilenav_ministries_children-and-youth_nyi-nazarene-youth-internation]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 5,
+   "why": "linked from venue site ('Featured Events')"
+  },
+  {
+   "url": "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+   "final_url": "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 20246,
+   "blocked": null,
+   "title": "BKOP KIDS | Beulah Church of the Nazarene",
+   "jsonld_types": {
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "maps.googleapis.com",
+    "www.googletagmanager.com",
+    "www.shelbynextweb.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 82,
+    "eventish": 3,
+    "eventish_sample": [
+     "http://www.beulahnazarene.org/event/1826901-2026-12-20-bkop-kids",
+     "http://www.beulahnazarene.org/events/upcoming-events",
+     "http://www.beulahnazarene.org/events/upcoming-events/"
+    ],
+    "ical": [
+     "https://cms-production-backend.monkcms.com/Clients/export.ics.php?bid=1826901"
+    ],
+    "pagination": []
+   },
+   "text_len": 1973,
+   "dec_dates_in_text": 1,
+   "seconds": 1.96,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://cms-production-backend.monkcms.com/Clients/export.ics.php?bid=1826901",
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyABBbVxCrjWdQ_7tSDxN_KIPmdJT6de0W0"
+   ],
+   "skeleton": [
+    {
+     "ul[id=nav]": [
+      {
+       "li[id=nav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=nav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=nav_ministries_children-and-youth_nyi-nazarene-youth-international]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=nav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=nav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=nav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=mobile]": [
+        {
+         "a[class=mobile-toggle href=#]": [
+          "i[class=icon icon-menu3]"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=search]": [
+        {
+         "a[class=search-toggle href=#]": [
+          "i[class=icon icon-search]"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[id=mobilenav]": [
+      {
+       "li[id=mobilenav_events]": [
+        {
+         "a[href=#]": [
+          "'Events'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_events_monthly-bulletin]": [
+            {
+             "a[href=https://s3.amazonaws.com/account-media/22658/uploaded/b/0e21615162_179]": [
+              "'Monthly Bulletin'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_events_upcoming-events]": [
+            {
+             "a[href=/events/upcoming-events/]": [
+              "'Upcoming Events'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_our-blog]": [
+            {
+             "a[href=/our-blog/]": [
+              "'Pastor's Blog'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_ministries]": [
+        {
+         "a[href=#]": [
+          "'Ministries'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_ministries_children-and-youth]": [
+            {
+             "a[href=/ministries/children-and-youth/]": [
+              "'Children and Youth'"
+             ]
+            },
+            {
+             "ul": [
+              {
+               "li[id=mobilenav_ministries_children-and-youth_bkop-beulah-kids-of-praise]": [
+                {
+                 "a[href=/ministries/children-and-youth/bkop-beulah-kids-of-praise/]": [
+                  "'BKOP - Beulah Kids of Praise'"
+                 ]
+                }
+               ]
+              },
+              {
+               "li[id=mobilenav_ministries_children-and-youth_nyi-nazarene-youth-internation]": [
+                {
+                 "a[href=/ministries/children-and-youth/nyi-nazarene-youth-international/]": [
+                  "'NYI - Nazarene Youth International'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_family-life-ministries]": [
+            {
+             "a[href=/ministries/family-life-ministries/]": [
+              "'Family Life Ministries'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_mens-ministry]": [
+            {
+             "a[href=/ministries/mens-ministry/]": [
+              "'Men's Ministry'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_small-groups]": [
+            {
+             "a[href=/ministries/small-groups/]": [
+              "'Small Groups'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_ministries_womens-ministry]": [
+            {
+             "a[href=/ministries/womens-ministry/]": [
+              "'Women\u2019s Ministry'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_watch-online]": [
+        {
+         "a[href=#]": [
+          "'Watch Online'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-facebook]": [
+            {
+             "a[href=https://www.facebook.com/beulahnaz/?eid=ARDIet5Uw_yy1uB_ibBAnj3phFC6ne]": [
+              "'Watch us on Facebook'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_watch-online_watch-us-on-youtube]": [
+            {
+             "a[href=https://www.youtube.com/channel/UCA6E9fSUtUGYc7CL-_851GA]": [
+              "'Watch us on YouTube'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_give]": [
+        {
+         "a[href=/give/]": [
+          "'Give'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_new-here-get-connected]": [
+        {
+         "a[href=/new-here-get-connected/]": [
+          "'First Time'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_new-here-get-connected_im-new]": [
+            {
+             "a[href=/new-here-get-connected/im-new/]": [
+              "'I'm New'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_new-here-get-connected_next-steps]": [
+            {
+             "a[href=/new-here-get-connected/next-steps/]": [
+              "'Next Steps'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_becc]": [
+        {
+         "a[href=/becc/]": [
+          "'B.E.C.C.'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[id=mobilenav_about-us]": [
+        {
+         "a[href=#]": [
+          "'About Us'"
+         ]
+        },
+        {
+         "ul": [
+          {
+           "li[id=mobilenav_about-us_beliefs]": [
+            {
+             "a[href=/about-us/beliefs/]": [
+              "'Beliefs'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_our-staff]": [
+            {
+             "a[href=/about-us/our-staff/]": [
+              "'Our Staff'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[id=mobilenav_about-us_contact]": [
+            {
+             "a[href=/about-us/contact/]": [
+              "'Contact'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('BKOP KIDS')"
+  }
+ ]
+}

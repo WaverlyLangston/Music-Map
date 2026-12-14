@@ -1,0 +1,1170 @@
+{
+ "venue_id": "v_1eeccaf76f8e",
+ "venue_name": "One Two One Cafe",
+ "probed_at": "2026-12-14T15:17:55+00:00",
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace",
+  "nextjs",
+  "jsonld_event",
+  "partiful"
+ ],
+ "blocked": false,
+ "own_dec_events": 16,
+ "pages": [
+  {
+   "url": "https://onetwoonecafe.com/events",
+   "final_url": "https://onetwoonecafe.com/events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 347372,
+   "blocked": null,
+   "title": "One Two One Cafe",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 155,
+    "eventish": 49,
+    "eventish_sample": [
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l-7r6s6",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l-7r6s6-fm249",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l-7r6s6-fm249?format=ical",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l-7r6s6?format=ical",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l?format=ical",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night?format=ical",
+     "https://onetwoonecafe.com/events/a-jamaican-movie-night",
+     "https://onetwoonecafe.com/events/a-jamaican-movie-night?format=ical",
+     "https://onetwoonecafe.com/events/artist-in-residence-live-music",
+     "https://onetwoonecafe.com/events/artist-in-residence-live-music-9bls7"
+    ],
+    "ical": [
+     "https://onetwoonecafe.com/events/a-jamaican-movie-night?format=ical",
+     "https://onetwoonecafe.com/events/artist-talk-bue-robin?format=ical",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l-7r6s6-fm249?format=ical",
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l-7r6s6?format=ical",
+     "https://onetwoonecafe.com/events/open-mic-night?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 9640,
+   "dec_dates_in_text": 16,
+   "seconds": 0.9,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://partiful.com/e/qFdhTONbCuAW7yamzNjv?c=71BmGF4Z"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "article[class=eventlist-event eventlist-event--upcoming eventlist-event--hasimg even]": [
+      {
+       "a[class=eventlist-column-thumbnail content-fill href=/events/a-jamaican-movie-night]": [
+        "img[class=eventlist-thumbnail]"
+       ]
+      },
+      {
+       "div[class=eventlist-column-date]": [
+        {
+         "div[class=eventlist-datetag]": [
+          {
+           "div[class=eventlist-datetag-inner]": [
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--month]": [
+              "'Dec'"
+             ]
+            },
+            {
+             "div[class=eventlist-datetag-startdate eventlist-datetag-startdate--day]": [
+              "'16'"
+             ]
+            },
+            "div[class=eventlist-datetag-status]"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-column-info]": [
+        {
+         "h1[class=eventlist-title]": [
+          {
+           "a[class=eventlist-title-link href=/events/a-jamaican-movie-night]": [
+            "'A VERY JAMAICAN MOVIE NIGHT'"
+           ]
+          }
+         ]
+        },
+        {
+         "ul[class=eventlist-meta event-meta]": [
+          {
+           "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+            {
+             "time[class=event-date datetime=2026-12-16]": [
+              "'Wednesday, December 16, 2026'"
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+            {
+             "span[class=event-time-localized]": [
+              {
+               "time[class=event-time-localized-start datetime=2026-12-16]": [
+                "'6:30\u202fPM'"
+               ]
+              },
+              "span[class=event-datetime-divider]",
+              {
+               "time[class=event-time-localized-end datetime=2026-12-16]": [
+                "'10:30\u202fPM'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+            {
+             "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=A%20VERY%20J]": [
+              "'Google Calendar'"
+             ]
+            },
+            "span[class=eventlist-meta-export-divider]",
+            {
+             "a[class=eventlist-meta-export-ical href=/events/a-jamaican-movie-night?format=ical]": [
+              "'ICS'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=eventlist-description]": [
+          {
+           "div[class=sqs-layout sqs-grid-12 columns-12 id=item-6b12d0f21057363e2b644735]": [
+            {
+             "div[class=row sqs-row]": [
+              {
+               "div[class=col sqs-col-12 span-12]": [
+                {
+                 "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-af4b768d87028f81e9ed]": [
+                  "div[class=sqs-block-content]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/a-jamaican-movie-night]": [
+          "'View Event \u2192'"
+         ]
+        }
+       ]
+      },
+      "div[class=clear]"
+     ]
+    },
+    {
+     "div[class=eventlist-column-info]": [
+      {
+       "h1[class=eventlist-title]": [
+        {
+         "a[class=eventlist-title-link href=/events/a-jamaican-movie-night]": [
+          "'A VERY JAMAICAN MOVIE NIGHT'"
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventlist-meta event-meta]": [
+        {
+         "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-16]": [
+            "'Wednesday, December 16, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-16]": [
+              "'6:30\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-16]": [
+              "'10:30\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+          {
+           "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=A%20VERY%20J]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventlist-meta-export-divider]",
+          {
+           "a[class=eventlist-meta-export-ical href=/events/a-jamaican-movie-night?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=eventlist-description]": [
+        {
+         "div[class=sqs-layout sqs-grid-12 columns-12 id=item-6b12d0f21057363e2b644735]": [
+          {
+           "div[class=row sqs-row]": [
+            {
+             "div[class=col sqs-col-12 span-12]": [
+              {
+               "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-af4b768d87028f81e9ed]": [
+                {
+                 "div[class=sqs-block-content]": [
+                  "div[class=sqs-text-block-container]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=eventlist-button sqs-editable-button sqs-button-element--primary href=/events/a-jamaican-movie-night]": [
+        "'View Event \u2192'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 16,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://onetwoonecafe.com",
+   "final_url": "https://onetwoonecafe.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 206323,
+   "blocked": null,
+   "title": "One Two One Cafe",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 30,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://partiful.com/e/Ho4I1uuEXo0jko5C24Wy?c=Nq3Bwuaq",
+     "https://partiful.com/e/fGFMcFroW4vNkTHS8NjR?c=Qbp2MsTs"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1059,
+   "dec_dates_in_text": 0,
+   "seconds": 1.26,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://partiful.com/e/Ho4I1uuEXo0jko5C24Wy?c=Nq3Bwuaq",
+    "https://partiful.com/e/fGFMcFroW4vNkTHS8NjR?c=Qbp2MsTs"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div": [
+      {
+       "div[class=fluid-engine fe-6b1a1e5aaea3d4740c9ef612]": [
+        {
+         "div[class=fe-block fe-block-6c35ceb6b4814070e2a9]": [
+          {
+           "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-6c35ceb6b4814070e2a9]": [
+            {
+             "div[class=sqs-block-content]": [
+              {
+               "div[class=fluid-image-component-root image-block-outer-wrapper design-layout-flu]": [
+                {
+                 "div[class=fluid-image-animation-wrapper sqs-image sqs-block-alignment-wrapper]": [
+                  "div[class=fluid-image-container sqs-image-content js-image-container visitor-mod]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=fe-block fe-block-yui_3_17_2_1_1796873567251_4681]": [
+          {
+           "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-yui_3_17_2_1_1796873567251_4681]": [
+            {
+             "div[class=sqs-block-content]": [
+              {
+               "div[class=sqs-block-button-container sqs-button-block-container-system_desktop s]": [
+                {
+                 "a[class=sqs-block-button-element--medium sqs-button-element--primary sqs-block href=https://partiful.com/e/Ho4I1uuEXo0jko5C24Wy?c=Nq3Bwuaq]": [
+                  "'JOIN THE CELEBRATION!'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=fe-block fe-block-c719a58db564bbcea0cc]": [
+          {
+           "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-c719a58db564bbcea0cc]": [
+            {
+             "div[class=sqs-block-content]": [
+              {
+               "div[class=fluid-image-component-root image-block-outer-wrapper design-layout-flu]": [
+                {
+                 "div[class=fluid-image-animation-wrapper sqs-image sqs-block-alignment-wrapper]": [
+                  "div[class=fluid-image-container sqs-image-content js-image-container visitor-mod]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=fe-block fe-block-yui_3_17_2_1_1796873567251_5128]": [
+          {
+           "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-yui_3_17_2_1_1796873567251_5128]": [
+            {
+             "div[class=sqs-block-content]": [
+              {
+               "div[class=sqs-block-button-container sqs-button-block-container-system_desktop s]": [
+                {
+                 "a[class=sqs-block-button-element--medium sqs-button-element--primary sqs-block href=https://partiful.com/e/fGFMcFroW4vNkTHS8NjR?c=Qbp2MsTs]": [
+                  "'JOIN THE CELEBRATION!'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://partiful.com/e/qFdhTONbCuAW7yamzNjv?c=71BmGF4Z",
+   "final_url": "https://partiful.com/e/qFdhTONbCuAW7yamzNjv?c=71BmGF4Z",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 57648,
+   "blocked": null,
+   "title": "Soul House | Partiful",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/e/[event]",
+    "pageProps_keys": [
+     "event",
+     "guest",
+     "hosts",
+     "similarEvents",
+     "similarEventsRegion",
+     "similarEventsExploreArea",
+     "offersJsonLd",
+     "structuredEventLocationJsonLd",
+     "browseMoreFacet",
+     "passwordRequired",
+     "optimizeForFB",
+     "hostname",
+     "isAppClipEnabled"
+    ],
+    "buildId": "build-TfctsWXpff2fKS",
+    "eventish_dicts": 1,
+    "shape": {
+     "event": {
+      "title": "Soul House",
+      "timezone": "America/New_York",
+      "showHostList": true,
+      "showGuestCount": true,
+      "showGuestList": true,
+      "showActivityTimestamps": true,
+      "displayInviteButton": true,
+      "visibility": "public",
+      "allowGuestPhotoUpload": true,
+      "enableGuestReminders": true,
+      "rsvpsEnabled": true,
+      "allowGuestsToInviteMutuals": true,
+      "rsvpButtonGlyphType": "emojis",
+      "status": "PUBLISHED",
+      "locationInfo": {
+       "type": "structured",
+       "mapsInfo": {
+        "approximateLocation": "Brooklyn, NY",
+        "addressLines": [
+         0
+        ]
+       },
+       "neighborhood": "Bedford-Stuyvesant",
+       "hasPostCode": false
+      },
+      "customFields": [
+       1,
+       {
+        "icon": "music-note",
+        "value": "https://open.spotify.com/playlist/2SkP8DQDdCUhlilwk1jD1x?si=",
+        "url": "https://open.spotify.com/playlist/2SkP8DQDdCUhlilwk1jD1x?si="
+       }
+      ],
+      "publishedAt": "2026-08-16T18:00:19.133Z",
+      "createdAt": "2026-08-16T18:00:19.133Z",
+      "createdBy": {
+       "id": "p9HHlvmcEARshyKiRfZhUlJZzfm1",
+       "path": "users/p9HHlvmcEARshyKiRfZhUlJZzfm1"
+      },
+      "publicShortUrl": "https://go.partiful.com/Xh9Qf5bi",
+      "owners": [
+       3,
+       {
+        "id": "p9HHlvmcEARshyKiRfZhUlJZzfm1",
+        "path": "users/p9HHlvmcEARshyKiRfZhUlJZzfm1"
+       }
+      ],
+      "displaySettings": {
+       "effect": "none",
+       "titleFont": null,
+       "theme": "customColor",
+       "customThemeConfig": {
+        "pattern": "static_horizontal_gradient",
+        "config": {
+         "primaryHue": 359.7609561752988
+        }
+       }
+      },
+      "endDate": "2026-10-05T01:00:00.000Z",
+      "startDate": "2026-10-04T22:00:00.000Z",
+      "image": {
+       "height": 1350,
+       "type": "image",
+       "source": "upload",
+       "contentType": "image/png",
+       "name": "vi6_q2txGrTs4ipxWjyyx",
+       "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+       "crop": null,
+       "width": 1080,
+       "upload": {
+        "path": "external/user/p9HHlvmcEARshyKiRfZhUlJZzfm1/vi6_q2txGrTs4ipxW",
+        "url": "https://firebasestorage.googleapis.com/v0/b/getpartiful.apps",
+        "fileCreatedAt": "2026-09-08T21:04:07.034Z",
+        "height": 1350,
+        "width": 1080,
+        "type": "image",
+        "uploadedAt": "2026-09-08T21:04:07.034Z",
+        "contentType": "image/png",
+        "storageUri": "gs://getpartiful.appspot.com/external/user/p9HHlvmcEARshyKiR",
+        "size": 3406328,
+        "name": "vi6_q2txGrTs4ipxWjyyx"
+       },
+       "blurHash": "eBI4w~Y6014TrB:~EfMxW?Sj00IUSO-WXT0j}@%g?bxV0zv|%Mxt%M",
+       "contentWarningMetadata": {
+        "warningAdult": null,
+        "warningMedical": null,
+        "warningRacy": null,
+        "warningSpoof": null,
+        "warningViolence": null
+       }
+      }
+     },
+     "guest": null,
+     "hosts": null,
+     "similarEvents": null,
+     "similarEventsRegion": null,
+     "similarEventsExploreArea": null,
+     "offersJsonLd": null,
+     "structuredEventLocationJsonLd": null,
+     "browseMoreFacet": null,
+     "passwordRequired": false,
+     "optimizeForFB": false,
+     "hostname": "partiful.com",
+     "isAppClipEnabled": true
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "transcend-cdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 25,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 820,
+   "dec_dates_in_text": 0,
+   "seconds": 0.41,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MXM9LZLS"
+   ],
+   "ticket_links": [
+    "https://help.partiful.com/hc/en-us",
+    "https://m.partiful.com/tWYe6pHVg3b",
+    "https://m.partiful.com/to/app",
+    "https://partiful.com/",
+    "https://partiful.com/about",
+    "https://partiful.com/create",
+    "https://partiful.com/createCard",
+    "https://partiful.com/events",
+    "https://partiful.com/explore",
+    "https://partiful.com/explore/local",
+    "https://partiful.com/login?redirect=%2Fe%2FqFdhTONbCuAW7yamzNjv%3Fc%3D71BmGF4Z",
+    "https://partiful.com/login?redirect=/e/qFdhTONbCuAW7yamzNjv?c=71BmGF4Z"
+   ],
+   "api_hints": [
+    "https://storage.googleapis.com/download/storage/v1/b/getpartiful.appspot.com/o/public%2Fevents%2FqFdhTONbCuAW7yamzNjv%2Fevent.ics?generation=1789325087879939\\u0026alt=media"
+   ],
+   "skeleton": [
+    {
+     "div[class=ptf-rldrE uQX0jG_accessPrompt]": [
+      {
+       "div[class=ptf-z2ho0]": [
+        "span[class=ptf--7nAv ptf-KNadq]",
+        {
+         "h3[class=ptf-qvvWZ ptf-OTTsG]": [
+          "'Restricted Access'"
+         ]
+        },
+        {
+         "span[class=ptf-6n-N4 ptf-YG90P ptf-YFEkt]": [
+          "'Verify your phone number to view event d'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=ptf-iyn7m]": [
+        {
+         "a[class=ptf-He5d7 ptf-PM45p ptf-PgTG- ptf-0iALs href=/login?redirect=/e/qFdhTONbCuAW7yamzNjv?c=71BmGF4Z]": [
+          {
+           "span": [
+            "'Sign in'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://onetwoonecafe.com/events/open-mic",
+   "final_url": "https://onetwoonecafe.com/events/open-mic",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 124933,
+   "blocked": null,
+   "title": "One Two One Cafe",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "One Two One Cafe",
+    "startDate": "2026-02-12T19:00:00-0500",
+    "endDate": "2026-02-12T22:00:00-0500",
+    "location": {
+     "name": "",
+     "address": "",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "One Two One Cafe",
+     "startDate": "2026-02-12T19:00:00-0500",
+     "doorTime": null,
+     "venue": "",
+     "has_address": false,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 32,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://onetwoonecafe.com/events/artist-in-residence-live-music",
+     "https://onetwoonecafe.com/events/gathered-listening-barry-white",
+     "https://onetwoonecafe.com/events/open-mic#page",
+     "https://onetwoonecafe.com/events/open-mic?format=ical"
+    ],
+    "ical": [
+     "https://onetwoonecafe.com/events/open-mic?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 586,
+   "dec_dates_in_text": 0,
+   "seconds": 1.35,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'OPEN MIC'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-02-12]": [
+            "'Thursday, February 12, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-02-12]": [
+              "'7:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-02-12]": [
+              "'10:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=OPEN%20MIC&d]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/events/open-mic?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "section[class=item-pagination item-pagination--prev-next id=itemPagination]": [
+      {
+       "a[class=item-pagination-link item-pagination-link--prev href=/events/artist-in-residence-live-music]": [
+        "div[class=item-pagination-icon icon icon--stroke]",
+        {
+         "span[class=pagination-title-wrapper]": [
+          {
+           "div[class=visually-hidden]": [
+            "'Previous'"
+           ]
+          },
+          {
+           "div[class=item-pagination-prev-next]": [
+            "'Previous'"
+           ]
+          },
+          {
+           "div[class=events-item-pagination-date]": [
+            "'February 7'"
+           ]
+          },
+          {
+           "h2[class=item-pagination-title]": [
+            "'ARTIST IN RESIDENCE - MELI SUL'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "a[class=item-pagination-link item-pagination-link--next href=/events/gathered-listening-barry-white]": [
+        {
+         "div[class=pagination-title-wrapper]": [
+          {
+           "div[class=visually-hidden]": [
+            "'Next'"
+           ]
+          },
+          {
+           "div[class=item-pagination-prev-next]": [
+            "'Next'"
+           ]
+          },
+          {
+           "div[class=events-item-pagination-date]": [
+            "'February 13'"
+           ]
+          },
+          {
+           "h2[class=item-pagination-title]": [
+            "'GATHERED LISTENING: BARRY WHITE'"
+           ]
+          }
+         ]
+        },
+        "div[class=item-pagination-icon icon icon--stroke]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-02-12T19:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://onetwoonecafe.com/events/open-mic?format=ical",
+   "final_url": "https://onetwoonecafe.com/events/open-mic?format=ical",
+   "status": 200,
+   "content_type": "text/calendar",
+   "bytes": 260,
+   "blocked": null,
+   "ical_events": 1,
+   "seconds": 2.02,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": true,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('ICS')"
+  },
+  {
+   "url": "https://onetwoonecafe.com/events/soul-huose",
+   "final_url": "https://onetwoonecafe.com/events/soul-huose",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 129170,
+   "blocked": null,
+   "title": "One Two One Cafe",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1,
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "name": "One Two One Cafe",
+    "startDate": "2026-12-06T18:00:00-0500",
+    "endDate": "2026-12-06T21:00:00-0500",
+    "image": [
+     1,
+     "http://static1.squarespace.com/static/66437a309059625a88de3e"
+    ],
+    "location": {
+     "name": "OneTwoOne Caf\u00e9",
+     "address": "112 Ralph Avenue\nBrooklyn\nUnited States",
+     "@context": "http://schema.org",
+     "@type": "Place"
+    },
+    "@context": "http://schema.org",
+    "@type": "Event"
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "One Two One Cafe",
+     "startDate": "2026-12-06T18:00:00-0500",
+     "doorTime": null,
+     "venue": "OneTwoOne Caf\u00e9",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": false,
+     "has_description": false,
+     "keys": [
+      "@context",
+      "@type",
+      "endDate",
+      "image",
+      "location",
+      "name",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 33,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://onetwoonecafe.com/events/2026-year-end-celebration-opening-night-3872l",
+     "https://onetwoonecafe.com/events/open-mic-night",
+     "https://onetwoonecafe.com/events/soul-huose#page",
+     "https://onetwoonecafe.com/events/soul-huose?format=ical"
+    ],
+    "ical": [
+     "https://onetwoonecafe.com/events/soul-huose?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 935,
+   "dec_dates_in_text": 3,
+   "seconds": 1.89,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "div[class=eventitem-column-meta]": [
+      {
+       "h1[class=eventitem-title]": [
+        "'SOUL HOUSE'"
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-date-time-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-date event-meta-item]": [
+          {
+           "time[class=event-date datetime=2026-12-06]": [
+            "'Sunday, December 6, 2026'"
+           ]
+          }
+         ]
+        },
+        {
+         "li[class=eventitem-meta-item eventitem-meta-time event-meta-item]": [
+          {
+           "span[class=event-time-localized]": [
+            {
+             "time[class=event-time-localized-start datetime=2026-12-06]": [
+              "'6:00\u202fPM'"
+             ]
+            },
+            "span[class=event-datetime-divider]",
+            {
+             "time[class=event-time-localized-end datetime=2026-12-06]": [
+              "'9:00\u202fPM'"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-address-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-address]": [
+          {
+           "span[class=eventitem-meta-address-line eventitem-meta-address-line--title]": [
+            "'OneTwoOne Caf\u00e9'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'112 Ralph Avenue'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'Brooklyn'"
+           ]
+          },
+          {
+           "span[class=eventitem-meta-address-line]": [
+            "'United States'"
+           ]
+          },
+          {
+           "a[class=eventitem-meta-address-maplink href=http://maps.google.com?q=112 Ralph Avenue Brooklyn United States]": [
+            "'(map)'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "ul[class=eventitem-meta event-meta event-meta-addtocalendar-container]": [
+        {
+         "li[class=eventitem-meta-item eventitem-meta-export event-meta-item]": [
+          {
+           "a[class=eventitem-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=SOUL%20HOUSE]": [
+            "'Google Calendar'"
+           ]
+          },
+          "span[class=eventitem-meta-export-divider]",
+          {
+           "a[class=eventitem-meta-export-ical href=/events/soul-huose?format=ical]": [
+            "'ICS'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=item-pagination-link item-pagination-link--prev href=/events/2026-year-end-celebration-opening-night-3872l]": [
+      "div[class=item-pagination-icon icon icon--stroke]",
+      {
+       "span[class=pagination-title-wrapper]": [
+        {
+         "div[class=visually-hidden]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=item-pagination-prev-next]": [
+          "'Previous'"
+         ]
+        },
+        {
+         "div[class=events-item-pagination-date]": [
+          "'December 5'"
+         ]
+        },
+        {
+         "h2[class=item-pagination-title]": [
+          "'2026 YEAR-END CELEBRATION - night two'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-06T18:00:00-0500"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://partiful.com/events",
+   "final_url": "https://partiful.com/events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 33172,
+   "blocked": null,
+   "title": "Home | Partiful",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events",
+    "pageProps_keys": [],
+    "buildId": "build-TfctsWXpff2fKS",
+    "eventish_dicts": 0,
+    "shape": {}
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json"
+   ],
+   "script_hosts": [
+    "cdnjs.cloudflare.com",
+    "transcend-cdn.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 13,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 72,
+   "dec_dates_in_text": 0,
+   "seconds": 0.05,
+   "robots_blocked": false,
+   "platforms": [
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-MXM9LZLS"
+   ],
+   "ticket_links": [
+    "https://m.partiful.com/tWYe6pHVg3b",
+    "https://partiful.com/",
+    "https://partiful.com/create",
+    "https://partiful.com/createCard",
+    "https://partiful.com/events",
+    "https://partiful.com/explore/local",
+    "https://partiful.com/login?redirect=%2Fevents"
+   ],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  }
+ ]
+}

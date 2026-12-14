@@ -1,0 +1,306 @@
+{
+ "venue_id": "v_df4b0fc3dc7a",
+ "venue_name": "Urban Bear Street Fair",
+ "probed_at": "2026-12-14T15:17:55+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "squarespace",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://www.theurbanbear.com/",
+   "final_url": "https://www.theurbanbear.com/",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 443504,
+   "blocked": null,
+   "title": "THE URBAN BEAR",
+   "jsonld_types": {
+    "WebSite": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 58,
+    "eventish": 2,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/bears-in-onesies-3-urban-bear-annual-holiday-party-brass-monkey-tickets-2004834294343?aff=oddtdtcreator",
+     "https://www.hyatt.com/events/en-US/group-booking/LGAZC/G-UB26"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4265,
+   "dec_dates_in_text": 0,
+   "seconds": 0.53,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/bears-in-onesies-3-urban-bear-annual-holiday-party-brass-monkey-tickets-2004834294343?aff=oddtdtcreator"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "header[class=light-bold header theme-col--primary id=header]": [
+      {
+       "div[class=sqs-announcement-bar-dropzone]": [
+        {
+         "div[class=sqs-announcement-bar]": [
+          {
+           "div[class=sqs-announcement-bar-content]": [
+            "a[class=sqs-announcement-bar-url href=https://www.eventbrite.com/e/bears-in-onesies-3-urban-bear-annual-holi]",
+            {
+             "div[class=sqs-announcement-bar-text]": [
+              "span[class=sqs-announcement-bar-close]",
+              {
+               "div[class=sqs-announcement-bar-text-inner id=announcement-bar-text-inner-id]": [
+                {
+                 "p": [
+                  "'*** GET BEARS IN ONESIES HOLIDAY PARTY T'"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=header-announcement-bar-wrapper]": [
+        {
+         "a[class=header-skip-link sqs-button-element--primary href=#page]": [
+          "'Skip to Content'"
+         ]
+        },
+        "div[class=header-border]",
+        "div[class=header-dropshadow]",
+        {
+         "div": [
+          "div[class=header-background-solid]"
+         ]
+        },
+        {
+         "div[class=header-inner container--fluid header-mobile-layout-logo-center-nav-rig]": [
+          "'Background'",
+          "div[class=header-background theme-bg--primary]",
+          {
+           "div[class=header-display-desktop]": [
+            "'Social'",
+            "'Title and nav wrapper'",
+            {
+             "div[class=header-title-nav-wrapper]": [
+              "'Title'",
+              {
+               "div[class=header-title]": [
+                {
+                 "div[class=header-title-text]": [
+                  "a[id=site-title href=/]"
+                 ]
+                }
+               ]
+              },
+              "'Nav'",
+              {
+               "div[class=header-nav]": [
+                {
+                 "div[class=header-nav-wrapper]": [
+                  "nav[class=header-nav-list]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            "'Actions'",
+            {
+             "div[class=header-actions header-actions--right]": [
+              "div[class=showOnMobile]",
+              "div[class=showOnDesktop]"
+             ]
+            },
+            "'Burger'",
+            {
+             "div[class=header-burger menu-overlay-does-not-have-visible-non-navigation-items ]": [
+              {
+               "button[class=header-burger-btn burger]": [
+                {
+                 "span[class=js-header-burger-open-title visually-hidden]": [
+                  "'Open Menu'"
+                 ]
+                },
+                {
+                 "span[class=js-header-burger-close-title visually-hidden]": [
+                  "'Close Menu'"
+                 ]
+                },
+                {
+                 "div[class=burger-box]": [
+                  "div[class=burger-inner header-menu-icon-tripleLineHamburger]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=header-display-mobile]": [
+            "'Social'",
+            "'Actions'",
+            {
+             "div[class=header-actions header-actions--right]": [
+              "div[class=showOnMobile]",
+              "div[class=showOnDesktop]"
+             ]
+            },
+            "'Title and nav wrapper'",
+            {
+             "div[class=header-title-nav-wrapper]": [
+              "'Title'",
+              {
+               "div[class=header-title]": [
+                {
+                 "div[class=header-title-text]": [
+                  "a[id=site-title href=/]"
+                 ]
+                }
+               ]
+              },
+              "'Nav'",
+              {
+               "div[class=header-nav]": [
+                {
+                 "div[class=header-nav-wrapper]": [
+                  "nav[class=header-nav-list]"
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            "'Burger'",
+            {
+             "div[class=header-burger menu-overlay-does-not-have-visible-non-navigation-items ]": [
+              {
+               "button[class=header-burger-btn burger]": [
+                {
+                 "span[class=js-header-burger-open-title visually-hidden]": [
+                  "'Open Menu'"
+                 ]
+                },
+                {
+                 "span[class=js-header-burger-close-title visually-hidden]": [
+                  "'Close Menu'"
+                 ]
+                },
+                {
+                 "div[class=burger-box]": [
+                  "div[class=burger-inner header-menu-icon-tripleLineHamburger]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "'(Mobile) Menu Navigation'",
+      {
+       "div[class=header-menu header-menu--folder-list]": [
+        "div[class=header-menu-bg theme-bg--primary]",
+        {
+         "div[class=header-menu-nav]": [
+          {
+           "nav[class=header-menu-nav-list]": [
+            {
+             "div[class=header-menu-nav-folder]": [
+              {
+               "div[class=header-menu-nav-folder-content]": [
+                "'Menu Navigation'",
+                {
+                 "div[class=header-menu-nav-wrapper]": [
+                  "div[class=container header-menu-nav-item header-menu-nav-item--collection header]",
+                  "div[class=container header-menu-nav-item header-menu-nav-item--collection]",
+                  "div[class=container header-menu-nav-item header-menu-nav-item--collection]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=sqs-block website-component-block sqs-block-website-component sqs-bloc id=block-yui_3_17_2_1_1794719014960_16858]": [
+      {
+       "div[class=sqs-block-content]": [
+        {
+         "div[class=fluid-image-component-root image-block-outer-wrapper design-layout-flu]": [
+          {
+           "div[class=fluid-image-animation-wrapper sqs-image sqs-block-alignment-wrapper]": [
+            {
+             "div[class=fluid-image-container sqs-image-content js-image-container visitor-mod]": [
+              {
+               "div[class=js-content-mode-element-wrapper js-content-mode-element-system_desktop]": [
+                {
+                 "a[class=sqs-block-image-link js-content-mode-element content-fit href=https://www.eventbrite.com/e/bears-in-onesies-3-urban-bear-annual-holi]": [
+                  "img",
+                  "div[class=fluidImageOverlay]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  }
+ ]
+}

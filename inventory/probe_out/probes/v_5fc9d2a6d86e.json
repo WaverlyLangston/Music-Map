@@ -1,0 +1,711 @@
+{
+ "venue_id": "v_5fc9d2a6d86e",
+ "venue_name": "The Red Room at KGB",
+ "probed_at": "2026-12-14T15:17:55+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "wordpress",
+  "jsonld_event",
+  "eventbrite_widget",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 1,
+ "pages": [
+  {
+   "url": "http://redroomnyc.com/",
+   "final_url": "http://redroomnyc.com/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 64047,
+   "blocked": null,
+   "title": "Red Room \u2013 New York's Best-Kept Secret",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "redroomnyc.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 43,
+    "eventish": 16,
+    "eventish_sample": [
+     "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-36/",
+     "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-37/",
+     "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-38/",
+     "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-39/",
+     "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-40/",
+     "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-41/",
+     "https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-42/",
+     "https://redroomnyc.com/event/juan-munguia-trio-77/",
+     "https://redroomnyc.com/event/saturnalia-game-of-thieves-launch/",
+     "https://redroomnyc.com/event/tuesdays-at-the-red-room-178/",
+     "https://redroomnyc.com/event/tuesdays-at-the-red-room-179/",
+     "https://redroomnyc.com/event/tuesdays-at-the-red-room-180/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2888,
+   "dec_dates_in_text": 0,
+   "seconds": 0.95,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://abc7ny.com/video/embed/?pid=11630116"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://redroomnyc.com/wp-json/",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2F",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2F&#038;format=xml",
+    "https://redroomnyc.com/wp-json/wp/v2/pages/6"
+   ],
+   "skeleton": [
+    {
+     "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-36]": [
+      {
+       "p": [
+        "'December 14th | 7:00 PM'"
+       ]
+      },
+      "img[class=fpRedRoom__events--item--image]",
+      {
+       "h4": [
+        "'Easy Paradise Open Mic @ Private Curtain'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=fpRedRoom__events--slider mx-3]": [
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-36]": [
+          {
+           "p": [
+            "'December 14th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Easy Paradise Open Mic @ Private Curtain'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/tuesdays-at-the-red-room-178/]": [
+          {
+           "p": [
+            "'December 15th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Tuesdays at the Red Room'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/juan-munguia-trio-77/]": [
+          {
+           "p": [
+            "'December 19th | 10:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Juan Munguia Trio'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/saturnalia-game-of-thieves-launch/]": [
+          {
+           "p": [
+            "'December 20th | 7:30 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Saturnalia + Game of Thieves Launch'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-37]": [
+          {
+           "p": [
+            "'December 21st | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Easy Paradise Open Mic @ Private Curtain'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/tuesdays-at-the-red-room-179/]": [
+          {
+           "p": [
+            "'December 22nd | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Tuesdays at the Red Room'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-38]": [
+          {
+           "p": [
+            "'December 28th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Easy Paradise Open Mic @ Private Curtain'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/tuesdays-at-the-red-room-180/]": [
+          {
+           "p": [
+            "'December 29th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Tuesdays at the Red Room'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-39]": [
+          {
+           "p": [
+            "'January 4th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Easy Paradise Open Mic @ Private Curtain'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/tuesdays-at-the-red-room-181/]": [
+          {
+           "p": [
+            "'January 5th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Tuesdays at the Red Room'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-40]": [
+          {
+           "p": [
+            "'January 11th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Easy Paradise Open Mic @ Private Curtain'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/tuesdays-at-the-red-room-182/]": [
+          {
+           "p": [
+            "'January 12th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Tuesdays at the Red Room'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-41]": [
+          {
+           "p": [
+            "'January 18th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Easy Paradise Open Mic @ Private Curtain'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/tuesdays-at-the-red-room-183/]": [
+          {
+           "p": [
+            "'January 19th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Tuesdays at the Red Room'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/easy-paradise-open-mic-private-curtain-42]": [
+          {
+           "p": [
+            "'January 25th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Easy Paradise Open Mic @ Private Curtain'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fpRedRoom__events--item d-flex flex-column]": [
+        {
+         "a[href=https://redroomnyc.com/event/tuesdays-at-the-red-room-184/]": [
+          {
+           "p": [
+            "'January 26th | 7:00 PM'"
+           ]
+          },
+          "img[class=fpRedRoom__events--item--image]",
+          {
+           "h4": [
+            "'Tuesdays at the Red Room'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://redroomnyc.com/events-1/",
+   "final_url": "https://redroomnyc.com/events-1/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 423244,
+   "blocked": null,
+   "title": "Events \u2013 Red Room",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.polyfill.io",
+    "redroomnyc.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 12,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 187,
+   "dec_dates_in_text": 0,
+   "seconds": 4.21,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://redroomnyc.com/wp-json/",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevents-1%2F",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevents-1%2F&#038;format=xml",
+    "https://redroomnyc.com/wp-json/wp/v2/pages/258"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Events')"
+  },
+  {
+   "url": "http://redroomnyc.com/events-1/",
+   "final_url": "http://redroomnyc.com/events-1/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 423244,
+   "blocked": null,
+   "title": "Events \u2013 Red Room",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.polyfill.io",
+    "redroomnyc.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 12,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 187,
+   "dec_dates_in_text": 0,
+   "seconds": 1.35,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://redroomnyc.com/wp-json/",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevents-1%2F",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevents-1%2F&#038;format=xml",
+    "https://redroomnyc.com/wp-json/wp/v2/pages/258"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('All Events')"
+  },
+  {
+   "url": "https://redroomnyc.com/event/juan-munguia-trio-77/",
+   "final_url": "https://redroomnyc.com/event/juan-munguia-trio-77/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 28471,
+   "blocked": null,
+   "title": "Juan Munguia Trio \u2013 Red Room",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Juan Munguia Trio",
+    "startDate": "2026-12-19T22:00:00-05:00",
+    "endDate": "2026-12-19T22:00:00-05:00",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+     "@type": "Place",
+     "name": "Red Room",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "85 East 4th Street",
+      "addressLocality": "New York",
+      "postalCode": "10003",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+     }
+    },
+    "image": [
+     1,
+     "https://redroomnyc.com/wp-content/uploads/media/sites/2/imag"
+    ],
+    "description": "<p>Join the Juan Munguia Trio for three sets of live jazz in",
+    "performer": {
+     "@type": "PerformingGroup",
+     "name": "Juan Munguia Trio"
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "KGB Bar",
+     "url": "https://kgbbar.com/"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Juan Munguia Trio",
+     "startDate": "2026-12-19T22:00:00-05:00",
+     "doorTime": null,
+     "venue": "Red Room",
+     "has_address": true,
+     "performers": 1,
+     "has_offers": false,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "organizer",
+      "performer",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "redroomnyc.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 13,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 325,
+   "dec_dates_in_text": 0,
+   "seconds": 0.81,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://redroomnyc.com/wp-json/",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevent%2Fjuan-munguia-trio-77%2F",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevent%2Fjuan-munguia-trio-77%2F&#038;format=xml",
+    "https://redroomnyc.com/wp-json/wp/v2/event/5691"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [
+    "2026-12-19T22:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('December 19th | 10:00 PM Juan Munguia Tr')"
+  },
+  {
+   "url": "https://redroomnyc.com/event/tuesdays-at-the-red-room-178/",
+   "final_url": "https://redroomnyc.com/event/tuesdays-at-the-red-room-178/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 29342,
+   "blocked": null,
+   "title": "Tuesdays at the Red Room \u2013 Red Room",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "redroomnyc.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 14,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.eventbrite.com/e/tuesdays-at-the-red-room-tickets-423695774467"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 379,
+   "dec_dates_in_text": 0,
+   "seconds": 1.95,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/tuesdays-at-the-red-room-tickets-423695774467"
+   ],
+   "api_hints": [
+    "https://redroomnyc.com/wp-json/",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevent%2Ftuesdays-at-the-red-room-178%2F",
+    "https://redroomnyc.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fredroomnyc.com%2Fevent%2Ftuesdays-at-the-red-room-178%2F&#038;format=xml",
+    "https://redroomnyc.com/wp-json/wp/v2/event/5654"
+   ],
+   "skeleton": [
+    {
+     "div[class=col-11 py-5]": [
+      {
+       "h1": [
+        "'Tuesdays at the Red Room'"
+       ]
+      },
+      {
+       "p[class=venue]": [
+        "'Red Room'"
+       ]
+      },
+      {
+       "p": [
+        "'December 15th, 2026 - 7:00 PM'"
+       ]
+      },
+      {
+       "a[class=img-float href=https://redroomnyc.com/wp-content/uploads/media/sites/2/Tuesdays-at-th]": [
+        "img[class=attachment-full size-full wp-post-image]"
+       ]
+      },
+      {
+       "p": [
+        {
+         "a[href=https://www.eventbrite.com/e/tuesdays-at-the-red-room-tickets-42369577]": [
+          "'Buy tickets here'"
+         ]
+        }
+       ]
+      },
+      {
+       "p": [
+        "'A weekly comedy show in the heart of the'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('December 15th | 7:00 PM Tuesdays at the ')"
+  }
+ ]
+}
