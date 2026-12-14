@@ -5,6 +5,7 @@ the hosts the page loads from (widgets, APIs), iframes, links to ticket sellers,
 DOM, JSON-LD event counts, event-like links and the generator tag. 403/429 and bot walls are recorded, never evaded.
 
   python inventory/render_probe.py <chunk> <n_chunks>    (reads inventory/render_ids.txt)
+  python inventory/render_probe.py one <venue_id>
 """
 from __future__ import annotations
 
@@ -91,7 +92,8 @@ def probe_page(page, url: str, reqs: list) -> dict:
         r"\.ics|wp-json/(?:tribe|eventon|events-manager|mec)|graphql|venuepilot|seetickets|etix|tixr|"
         r"prekindle|opendate|ticketweb|axs\.com|ticketmaster|spektrix|tnew|bandsintown|songkick", u, re.I)})[:30]
     out["frames"] = [f.url[:200] for f in page.frames[1:12]]
-    hrefs = page.eval_on_selector_all("a[href]", "els => els.map(e => [e.href, (e.innerText||'').trim().slice(0,40)])")
+    hrefs = page.eval_on_selector_all("a[href]", "els => els.map(e => { let h = ''; try { h = new URL(e.getAttribute('href'), document.baseURI).href } catch (x) {} return [h, (e.innerText || e.textContent || '').trim().slice(0, 40)] })")
+    hrefs = [(h, t) for h, t in hrefs if isinstance(h, str) and h.startswith("http")]
     tl = {}
     for h, _ in hrefs:
         p = PF.platform_of_url(h)
@@ -120,8 +122,22 @@ def main(k: int, n: int) -> None:
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         for vid in ids:
+            if (OUT / f"{vid}.json").exists():
+                continue
+            try:
+                one(br, vid, R)
+            except Exception as e:  # noqa: BLE001
+                print(vid, "error", e, flush=True)
+        br.close()
+
+
+def one(br, vid: str, R: pd.DataFrame) -> None:
+    if True:
+        if True:
             ctx = br.new_context(user_agent=config.USER_AGENT, viewport={"width": 1280, "height": 1600})
             page = ctx.new_page()
+            page.set_default_timeout(20000)
+            page.set_default_navigation_timeout(30000)
             reqs: list[str] = []
             page.on("request", lambda r: reqs.append(r.url))
             queue = own_urls(vid, R)[:4]
@@ -144,8 +160,15 @@ def main(k: int, n: int) -> None:
             ctx.close()
             (OUT / f"{vid}.json").write_text(json.dumps(dig, indent=1)[:150000])
             print(vid, [(p.get("url"), p.get("status"), p.get("fp")) for p in dig["pages"]], flush=True)
-        br.close()
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    if sys.argv[1] == "one":                   # one venue per process; the workflow kills it if it hangs
+        R = pd.read_parquet(ROOT / "data/venuesites/registry.parquet")
+        OUT.mkdir(parents=True, exist_ok=True)
+        with sync_playwright() as pw:
+            br = pw.chromium.launch()
+            one(br, sys.argv[2], R)
+            br.close()
+    else:
+        main(int(sys.argv[1]), int(sys.argv[2]))
