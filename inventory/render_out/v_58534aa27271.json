@@ -1,0 +1,109 @@
+{
+ "venue_id": "v_58534aa27271",
+ "probed_at": "2026-12-14T16:34:47+00:00",
+ "pages": [
+  {
+   "url": "https://cowgirlseahorse.com/events/?ical=1",
+   "error": "Error: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://cowgirlseahorse.com/events/?ical=1\", waiting until \"domcontentloaded\"\n",
+   "seconds": 2.3
+  },
+  {
+   "url": "https://cowgirlseahorse.com/events/",
+   "status": 200,
+   "final_url": "https://cowgirlseahorse.com/events/",
+   "title": "Events from December 14 \u2013 January 19, 2027 \u2013 Cowgirl SeaHorse",
+   "generator": "WordPress 7.2",
+   "bot_wall": false,
+   "fp": [
+    "jsonld_event",
+    "tribe_events",
+    "wix_events",
+    "wix_events_app",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "code.jquery.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "static.callnowbutton.com",
+    "user.callnowbutton.com",
+    "www.google.com",
+    "www.gstatic.com"
+   ],
+   "request_hints": [],
+   "frames": [
+    "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LdPLlMpAAAAANa4KeuWICXkgYuxBVsn9OX94YF-&co=aHR0cHM6Ly9jb3dnaXJsc2VhaG9yc2UuY29tOjQ0Mw..&hl=en&v=iIMlVqyIGPIhVKfa-y7tyNNN&size=invisible&anchor-ms=2",
+    "about:blank",
+    "about:blank"
+   ],
+   "seller_links": {},
+   "eventish_links": 19,
+   "eventish_sample": [
+    "https://cowgirlseahorse.com/event/alan-lee-backer-9/",
+    "https://cowgirlseahorse.com/event/br-leroy-and-a-lefaive-9/",
+    "https://cowgirlseahorse.com/event/jim-knable-and-the-randy-bandits-6/",
+    "https://cowgirlseahorse.com/event/lonesome-fausto-bozza/",
+    "https://cowgirlseahorse.com/event/louette-on-the-weekend-presents-the-music-of-james-bond/",
+    "https://cowgirlseahorse.com/event/seahorse-holiday-extravaganza-3/"
+   ],
+   "jsonld_events": 12,
+   "dec_dates_in_text": 6,
+   "calendar_candidates": [
+    "https://cowgirlseahorse.com/events/list/",
+    "https://cowgirlseahorse.com/events/month/",
+    "https://cowgirlseahorse.com/events/today/",
+    "https://cowgirlseahorse.com/events/list/?eventDisplay=past",
+    "https://cowgirlseahorse.com/events/list/page/2/",
+    "https://cowgirlseahorse.com/event/seahorse-holiday-extravaganza-3/"
+   ],
+   "seconds": 7.3
+  },
+  {
+   "url": "https://cowgirlseahorse.com",
+   "status": 200,
+   "final_url": "https://cowgirlseahorse.com/",
+   "title": "Home - Cowgirl SeaHorse",
+   "generator": "WordPress 7.2",
+   "bot_wall": false,
+   "fp": [
+    "tribe_events",
+    "wix_events",
+    "wix_events_app",
+    "wordpress"
+   ],
+   "request_hosts": [
+    "code.jquery.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "static.callnowbutton.com",
+    "user.callnowbutton.com",
+    "www.google.com",
+    "www.gstatic.com"
+   ],
+   "request_hints": [
+    "https://cowgirlseahorse.com/wp-json/tribe/events/v1/events?start_date=2026-11-01&per_page=100&status=publish"
+   ],
+   "frames": [
+    "https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LdPLlMpAAAAANa4KeuWICXkgYuxBVsn9OX94YF-&co=aHR0cHM6Ly9jb3dnaXJsc2VhaG9yc2UuY29tOjQ0Mw..&hl=en&v=iIMlVqyIGPIhVKfa-y7tyNNN&size=invisible&anchor-ms=2",
+    "about:blank",
+    "about:blank"
+   ],
+   "seller_links": {},
+   "eventish_links": 0,
+   "eventish_sample": [],
+   "jsonld_events": 0,
+   "dec_dates_in_text": 0,
+   "calendar_candidates": [
+    "https://cowgirlseahorse.com/events/",
+    "https://cowgirlseahorse.com/events-calendar/",
+    "https://cowgirlseahorse.com/parties/"
+   ],
+   "seconds": 7.3
+  },
+  {
+   "url": "webcal://cowgirlseahorse.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "error": "Error: Page.goto: net::ERR_ABORTED at webcal://cowgirlseahorse.com/?post_type=tribe_events&ical=1&eventDisplay=list\nCall log:\n  - navigating to \"webcal://cowgirlseahorse.com/?post_type=tribe_events&ic",
+   "seconds": 0.0
+  }
+ ]
+}
