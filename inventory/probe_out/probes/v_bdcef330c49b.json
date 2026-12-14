@@ -1,0 +1,113 @@
+{
+ "venue_id": "v_bdcef330c49b",
+ "venue_name": "The Chelsea Bell",
+ "probed_at": "2026-12-14T15:18:05+00:00",
+ "group": "B",
+ "collector": "wix_events",
+ "platforms": [
+  "wix_events",
+  "wix"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://thechelseabell.com",
+   "final_url": "https://thechelseabell.com",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 634678,
+   "blocked": null,
+   "title": "The Chelsea Bell | NYC | Craft Beer, Cocktails & Pub Fare",
+   "jsonld_types": {
+    "Restaurant": 1,
+    "WebSite": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 17,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1783,
+   "dec_dates_in_text": 0,
+   "seconds": 0.43,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.thechelseabell.com/specials",
+   "final_url": "https://www.thechelseabell.com/specials",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 979067,
+   "blocked": null,
+   "title": "The Chelsea Bell | NYC Bar | Specials & Events",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "api/v1",
+    "api/v2"
+   ],
+   "script_hosts": [
+    "browser.sentry-cdn.com",
+    "static.parastorage.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 11,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1173,
+   "dec_dates_in_text": 0,
+   "seconds": 0.13,
+   "robots_blocked": false,
+   "platforms": [
+    "wix_events",
+    "wix"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('SPECIALS & EVENTS')"
+  }
+ ]
+}
