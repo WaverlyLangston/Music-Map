@@ -11,8 +11,8 @@ a Claude session. It only reads the repo: no fetching, no edits to collectors, c
   sample, field by field: `match`, `mismatch`, `missing` (page has it, scraper empty), `extra` (page shows nothing,
   scraper filled it). Fields the checker marked `unsure` are shown but not counted.
 - `reports/latest.md`: the last local report (the Action writes its own to the job summary and an artifact).
-- `.github/workflows/scrapercheck.yml`: runs the scorer after every `venuesites` run, or by
-  hand from the Actions tab (optionally for some collectors, optionally failing below an accuracy share).
+- `.github/workflows/scrapercheck.yml`: runs the scorer only when started by hand
+  from the Actions tab (optionally for some collectors, optionally failing below an accuracy share).
 
 ## Reading the report
 "Core fields" are start, event_name, performers, price, ticket_url, doors and status; the headline accuracy per venue
