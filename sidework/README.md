@@ -38,3 +38,14 @@ Gaps against the acceptance process:
 - No `accept.py stability` comparison: the two runs were about an hour apart, with a code change between them.
 - Two Racket shows (Holidelic, DJ Amsal) had performers left unscored because the headliner is only in the title.
 - Nothing recorded in `data/venuesites/acceptance.csv` or `docs/venuesites/acceptance/`.
+
+## Tockify (`sidework/tockify/`)
+
+- Adapter: `musicmap/venuesite/plat/tockify.py`, shared by Seeds, The Red Lion and Sunny's (settings in
+  `sidework/tockify/configs/`). Details, results and gaps: `sidework/tockify/README.md`.
+
+### Status: not vetted — do not add to the venuesites workflow yet
+
+Same as AEG: these three collectors need the Venue App project's acceptance process, by a checker who did not build
+them, before anyone copies the settings into `config/venuesites`, sets `status: accepted`, or adds them to the
+venuesites workflow. Waverly will tell the venue project when to pick this up.
