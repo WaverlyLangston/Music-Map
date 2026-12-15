@@ -1,0 +1,20 @@
+# Zürcher Gallery: side work (vet-venue-map-work), custom site (Squarespace page typed as text, not a Squarespace
+# events collection). Rough draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_f5238798bc2f
+name: Zürcher Gallery
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: text_lines
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - http://www.galeriezurcher.com/concerts-1
+  date_line: ^(?P<date>[A-Z][a-z]{2,8}\.? \d{1,2},? \d{4}):?\s*(?P<rest>.*)$
+  title_performers:
+    patterns: ['^(?P<headliner>[^:]+)$']
+    sep: \s*(?:,\s*(?:and\s+)?|\s&\s|\sand\s)\s*
+note: 'Concerts page is plain text, one line per concert ("December 10, 2026 Bahar Badiei & Niloufar Shiri"), upcoming
+  above past; the year is on each line, so past years drop out by date. No times or prices on the page. Each title is the
+  list of players.'

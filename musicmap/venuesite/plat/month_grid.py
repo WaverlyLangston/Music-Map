@@ -1,0 +1,59 @@
+"""Month-grid calendars whose day cells show only the day number ("4") — tier 2 helper for custom venue sites,
+written for the side-work custom-site drafts (sidework/custom, NOT VETTED).
+
+config: urls with {year} {mm} {month_name} {month_abbr}, expanded for each window month; the month a page was opened
+        for gives the year and month of its day numbers.
+  html: the built-in `html` selectors (item, title, time_text, event_url, ...), plus
+  html.day_cell: CSS of the element that holds a day's cards and its day number
+  html.day_number: CSS, inside that cell, of the day number
+  html.skip_cell: optional CSS; cells matching it are another month's days shown in grey (skipped)
+A card with no day number found is skipped (a blank beats a wrong date).
+"""
+from __future__ import annotations
+
+import calendar
+import re
+
+from bs4 import BeautifulSoup
+
+from .. import adapters as AD
+
+VERSION = 1
+
+
+def _urls(cfg: dict) -> list[tuple[str, int, int]]:
+    out = []
+    for u in cfg.get("urls") or []:
+        for y, m in AD.months_in_window():
+            v = u.format(month_name=calendar.month_name[m], month_abbr=calendar.month_abbr[m], year=y, mm=f"{m:02d}",
+                         m=m)
+            if v not in [x[0] for x in out]:
+                out.append((v, y, m))
+    return out
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    h = cfg["html"]
+    items = []
+    for url, y, m in _urls(cfg):
+        p = ctx.get(url)
+        if not p.ok:
+            continue
+        soup = BeautifulSoup(p.body, "lxml")
+        skip = {id(x) for x in soup.select(h["skip_cell"])} if h.get("skip_cell") else set()
+        for cell in soup.select(h["day_cell"]):
+            if id(cell) in skip:
+                continue
+            dn = cell.select_one(h["day_number"])
+            mt = re.search(r"\d{1,2}", dn.get_text(" ", strip=True)) if dn is not None else None
+            if not mt or not 1 <= int(mt.group(0)) <= calendar.monthrange(y, m)[1]:
+                continue
+            day = f"{y}-{m:02d}-{int(mt.group(0)):02d}"
+            for c in cell.select(h["item"]):
+                it = AD._item_from(c, p.url, h)
+                if not (it.get("title") or it.get("performers")):
+                    continue
+                it["date"] = day
+                it.update(source_url=p.url, fetched_at=p.fetched_at)
+                items.append(it)
+    return AD.detail_pass(ctx, cfg, items)
