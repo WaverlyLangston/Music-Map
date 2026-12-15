@@ -38,3 +38,17 @@ Gaps against the acceptance process:
 - No `accept.py stability` comparison: the two runs were about an hour apart, with a code change between them.
 - Two Racket shows (Holidelic, DJ Amsal) had performers left unscored because the headliner is only in the title.
 - Nothing recorded in `data/venuesites/acceptance.csv` or `docs/venuesites/acceptance/`.
+
+## WordPress venues (`sidework/wordpress/`)
+
+- One rough draft per venue (10 so far), most on existing readers; new readers `wp_cards.py`, `text_lines.py` and
+  `wp_rest.py` in `musicmap/venuesite/plat/`. Plugin sort, drafts table and status in `sidework/wordpress/README.md`;
+  per-site time and notes in `sidework/wordpress/SITES.md`.
+- `run.txt` first word: `probe`, `feeds`, `fetch URL...` or `collect [venue ids]`. Output goes to the `wordpress-out`
+  branch, not to this folder.
+
+### Status: not vetted — do not add to the venuesites workflow yet
+
+Quick checks only (2026-12-15). These drafts need the Venue App project's acceptance process, by a checker who did not
+build them, before anyone copies a config into `config/venuesites`. Three venues sometimes get a bot-check page from
+GitHub's runners; see `sidework/wordpress/README.md`.
