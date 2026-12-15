@@ -1,0 +1,12 @@
+venue_id: v_d2ecd9e6a7d9
+name: Brooklyn Society for Ethical Culture
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: jsonld
+  tier: 1
+  url_role: venue_calendar
+  urls:
+  - https://bsec.org/events/
+note: 'Modern Events Calendar prints schema.org Event JSON-LD on the events page'

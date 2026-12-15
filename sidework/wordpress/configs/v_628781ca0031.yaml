@@ -1,0 +1,13 @@
+venue_id: v_628781ca0031
+name: First Unitarian Congregational Society
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: ical
+  tier: 1
+  url_role: venue_calendar
+  urls:
+  - https://firstubrooklyn.org/events.ics
+  include_title: \bconcert\b|\brecital\b|\bchoir\b|\bchorus\b|\bchoral\b|\bmusic\b|\bjazz\b|\bsing\b|\bcarol|\bsongs?\b|\borchestra\b|\bquartet\b|\bmessiah\b
+note: 'Events Manager iCal; the church calendar is mostly meetings, classes and services, so only titles naming music are kept. Same site as v_d74dda96ac9b (First Unitarian Church), which is the same venue listed twice in the inventory'

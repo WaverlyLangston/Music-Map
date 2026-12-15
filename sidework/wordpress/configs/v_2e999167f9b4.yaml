@@ -1,0 +1,13 @@
+venue_id: v_2e999167f9b4
+name: Ace Hotel Brooklyn
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: tribe
+  tier: 1
+  url_role: venue_calendar
+  base: https://acehotel.com
+  params:
+    venue: 140169,90277,97334,101515,163825
+note: 'The Events Calendar REST on acehotel.com covers every Ace hotel; venue ids 140169 (Ace Hotel Brooklyn), 90277 (Garden), 97334 (As You Are), 101515 (Bond Street Retail Space), 163825 (A!R) are the Brooklyn rooms. robots.txt disallows /wp-json/ (requests logged and flagged)'

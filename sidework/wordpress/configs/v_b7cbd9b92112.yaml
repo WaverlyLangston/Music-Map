@@ -1,0 +1,13 @@
+venue_id: v_b7cbd9b92112
+name: Kvartira Books
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: ical
+  tier: 1
+  url_role: venue_calendar
+  urls:
+  - https://kvartirabooks.org/?etn_ical_feed=1
+  include_title: \bconcert|\bmusic|\bjazz\b|\bsongs?\b|\bband\b|\bguitar|\bpiano|концерт|музык|песн|джаз
+note: 'Eventin iCal; a Russian-language bookstore whose calendar is mostly talks, kids events and readings, so only titles naming music are kept'

@@ -34,7 +34,8 @@ rec = C.run_one(cfg["venue_id"])
 import pandas as pd
 df = pd.DataFrame(store["obs"])
 if df is not None:
-    w = df[(df.in_window == True) & (df.run_id == C.RUN_ID)].sort_values("start_local")
+    w = df[(df.in_window == True) & (df.run_id == C.RUN_ID)].sort_values(["date", "start_local"])
     for _, o in w.iterrows():
-        print(o.start_local, "|", o.title, "|", o.performers, "|", o.event_url)
+        perf = ", ".join(x["name"] for x in json.loads(o.performers)) if isinstance(o.performers, str) else ""
+        print(o.date, o.start_local, "|", o.title, "|", perf, "|", o.price_raw if isinstance(o.price_raw, str) else "", "|", o.event_url)
 print("missing pages:", miss)
