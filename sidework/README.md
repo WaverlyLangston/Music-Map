@@ -63,3 +63,17 @@ venuesites workflow. Waverly will tell the venue project when to pick this up.
 Quick checks only (2026-12-15). These drafts need the Venue App project's acceptance process, by a checker who did not
 build them, before anyone copies a config into `config/venuesites`. Three venues sometimes get a bot-check page from
 GitHub's runners; see `sidework/wordpress/README.md`.
+
+## Custom venue sites (`sidework/custom/`)
+
+- One rough draft per venue (23 so far) for venues with no collector and no platform progress, mostly hand-built
+  sites plus a few shared platforms nobody had started (Spektrix, Live Nation, Wix, EventON). New readers
+  `month_grid.py`, `date_lines.py`, `spektrix.py` and `wix_warmup.py` in `musicmap/venuesite/plat/`. Configs in
+  `sidework/custom/configs/`; per-site time and notes in `sidework/custom/SITES.md`; overview in
+  `sidework/custom/README.md`.
+- `run.txt` first word: `fetch URL...` or `collect [venue ids]`. Output goes to the `custom-out` branch.
+
+### Status: not vetted — do not add to the venuesites workflow yet
+
+Quick checks only (2026-12-15). These drafts need the Venue App project's acceptance process, by a checker who did not
+build them, before anyone copies a config into `config/venuesites`.

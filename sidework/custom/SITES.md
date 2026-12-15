@@ -5,6 +5,18 @@ time, a quick check, then the next site. A deeper check comes later. Each entry:
 quick-check result. Pages were fetched from GitHub's runners (`run.txt`: `fetch`) and the configs run offline against
 them with `sidework/wordpress/local.py`, then live in one `collect` run.
 
+## Summary (2026-12-15)
+- 23 drafts in about 1 hour 15 minutes of work, including fetch runs (pages fetched from GitHub's runners, since
+  this side work can't reach venue sites directly). Four new readers: `month_grid`, `date_lines`, `spektrix`,
+  `wix_warmup`; the rest reuse the repo's readers or the side-work ones from `sidework/wordpress`.
+- Quick checks: every draft found all the December shows its page listed when checked (one partial: Young Ethel's
+  read one afternoon show's time as its end time). Live `collect` run (GitHub Actions, 2026-12-15 18:16 UTC):
+  159 shows across 22 venues. Black Spectrum had 0 live because its only December concert (Dec 12) has left the
+  page; the reader still matches the page.
+- Known gaps for the vetting pass: no prices or performer splits on most sites; times missing at Moondog HiFi,
+  St. Monica, St. Mary the Virgin and Zürcher; music filter missing at The RAT NYC, The Urbane Arts Club,
+  Gramercy Theatre, Bronx Music Hall and Lincoln Center Presents; one-night-only reads for Iridium multi-night runs.
+
 ## 1. Kaufman Music Center (v_918e3aa1bee8), kaufmanmusiccenter.org
 - Time: about 10 minutes, including a small new reader, `musicmap/venuesite/plat/month_grid.py` (new file): month-grid
   calendars whose day cells show only the day number; the month comes from the URL the page was opened for.
@@ -154,3 +166,25 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
 - Hard parts: the page's JSON-LD has broken dates ("2026-12-18T19-19-00-00"); the `jsonld` reader turned them into
   times 5 hours early, so the microdata is used instead. Same selectors should fit other EventON sites.
 - Quick check: 6 of 6 December shows, day, time and title match the visible list.
+
+## Looked at and skipped (2026-12-15)
+- Did not load from GitHub's runners (no response, 403 or 521): The Living Gallery, Tea Bar Brooklyn (tbabrooklyn),
+  Red Room and KGB Bar (Trumba calendars), 92NY, DTUT, Downtown Music Gallery, Otto's Shrunken Head, Sisters,
+  National Jazz Museum in Harlem, Sid Gold's, Tarrytown Music Hall, Future Space, City Vineyard, Baryshnikov Arts
+  Center, The Wellmont Theater, The Folly, Superfine, Electric Room. Signal (ssiiggnnaall.com) gave no response.
+  Carnegie Hall's calendar sits behind a queue page. None of these were retried around a block.
+- Listing drawn in the browser only, nothing in the page: Light & Sound Design, Café Carlyle, Book Club Bar, Irish
+  Arts Center, Queens Theatre (Spektrix, not checked further), Church of St Luke & St Matthew and Redeemer Downtown
+  (Church Center needs its own API work).
+- No public show list, or not music: Cobra Club (weekly blog posts), Ergot Records (label blog), Lucky Tiger, Capitale
+  (one DJ party), Holy Trinity and Saint Ignatius (services), Exit 9, Mehanata ("updating our events"), The Laurels
+  (two holiday parties), Dia (gallery programs), Cork Wine Bar, Wild Goose, Lot45 (flyers only), The Garret,
+  Printers Alley, Spiga, Threes Brewing, Pisticci, Laissez Faire, Bar Bedford, Metropolitan (weekly DJ nights in
+  prose), Lovejoys, Filthy Diamond, Unlisted, Honey's, The Ditty (movie nights), The Rabbit Books & Bar (readings),
+  Common Country (watch parties), Lehman Center (one party), Gabriela and Outer Heaven (Resident Advisor links),
+  Jupiter Disco and Silence Please (Resident Advisor widgets), Daddy Rabbit, King Killer Studios, The Windjammer,
+  Row House, HK Hall, Church of the Incarnation, Casa CeCe (no events in the page).
+- Left alone on purpose: venues ranked under 50 (Rubulad, Main Drag, Baby's All Right, National Sawdust, Hotel
+  Chantelle, Arlene's Grocery, ShapeShifter Lab), so this stays out of the Venue App project's way.
+- Readers that would cover more venues later: `spektrix` (Irish Repertory Theatre, a theatre), the EventON selectors
+  in entry 23 (Hammerstein Ballroom's events page returned 404 today).
