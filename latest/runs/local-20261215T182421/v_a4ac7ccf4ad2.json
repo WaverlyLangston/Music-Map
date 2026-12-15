@@ -1,0 +1,57 @@
+{
+ "run_id": "local-20261215T182421",
+ "venue_id": "v_a4ac7ccf4ad2",
+ "offline": false,
+ "finished_at": "2026-12-15T18:25:00.419251+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 1,
+  "pages_with_act_links": 1,
+  "act_link_kinds": {
+   "twitter.com": 1,
+   "facebook.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 5,
+ "in_window": 5,
+ "per_source": [
+  {
+   "adapter": "wix_warmup",
+   "items": 5,
+   "obs": 5,
+   "in_window": 5,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.0,
+  "performers": 0.0,
+  "ticket_url": 0.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.2
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "wix",
+  "wix_events"
+ ],
+ "requests": 1,
+ "bytes": 1389803,
+ "seconds": 0.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [],
+ "health_flags": []
+}
