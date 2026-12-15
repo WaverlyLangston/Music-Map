@@ -10,4 +10,5 @@ sources:
   urls:
   - https://firstubrooklyn.org/events.ics
   include_title: \bconcert\b|\brecital\b|\bchoir\b|\bchorus\b|\bchoral\b|\bmusic\b|\bjazz\b|\bsing\b|\bcarol|\bsongs?\b|\borchestra\b|\bquartet\b|\bmessiah\b
+  exclude_title_all: \bpractice\b|\brehearsal\b
 note: 'Events Manager iCal; the church calendar is mostly meetings, classes and services, so only titles naming music are kept. Same site as v_d74dda96ac9b (First Unitarian Church), which is the same venue listed twice in the inventory'

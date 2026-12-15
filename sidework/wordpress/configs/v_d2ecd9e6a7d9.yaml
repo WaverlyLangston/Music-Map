@@ -4,9 +4,21 @@ config_version: 1
 status: building
 min_interval: 2
 sources:
-- adapter: jsonld
-  tier: 1
+- adapter: html
+  tier: 2
   url_role: venue_calendar
   urls:
   - https://bsec.org/events/
-note: 'Modern Events Calendar prints schema.org Event JSON-LD on the events page'
+  html:
+    item: article.mec-event-article
+    title: h3.mec-event-title
+    date: .mec-start-date-label
+    time_text: .mec-time-details
+    event_url: h3.mec-event-title a
+    room: .mec-venue-details > span
+    description: .mec-event-description
+  include_title: \bconcert\b|\bmusic|\bsongs?\b|\bsongwriter|\bsinging\b|\bchorus\b|\bchoir\b|\bjazz\b|\brecital\b
+  exclude_title_all: \brehearsal\b|\bpractice\b
+note: 'Modern Events Calendar list page. Its JSON-LD start times are 5 hours early (11:00 am shows as 06:00-05:00), so the
+  page text is read instead. The page lists about 12 upcoming events at a time. Most events are classes and talks, so
+  only titles naming music are kept'

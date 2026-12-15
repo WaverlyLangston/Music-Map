@@ -1,0 +1,21 @@
+venue_id: v_b71fc643f8dd
+name: Flairmaison Bar and Lounge
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: html
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://flairmaison.com/events/
+  html:
+    item: .sisf-blog-item
+    title: h2.sisf-e-title
+    date: .sisf-e-info-date
+    time_text: .sisf-e-info-category
+    event_url: a.sisf-e-title-link
+  exclude_title_all: \bcomedy\b|\btech social\b
+note: 'theme event cards on /events/ (page 1 holds the upcoming ones). Weekly nights say "Every Monday" and get no date, so
+  they are dropped (a blank beats a guessed date). JSON-LD on the event pages labels local times as UTC (7:00 pm
+  shows as 19:00+00:00), so it is not used. Comedy and the tech social are left out; the rest are DJ and party nights'
