@@ -189,6 +189,14 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   Curtain" may be held in another room or place; left for the vetting pass.
 - Quick check: 7 of 7 December listings (Dec 15 to Dec 29), day, time and title right.
 
+## 27. The Klein Memorial Auditorium (v_542a8f4e97c9), theklein.org (Bridgeport, CT)
+- Time: about 6 minutes. `date_lines` on the home page's list of headings (title, then "SATURDAY, DECEMBER 19,
+  2026", then "7:30PM"), with a small addition to `date_lines`: `time_offset`, for a time typed on its own line.
+- Hard parts: some titles run over two headings and only the second is read; two-show days read the first time;
+  weekend runs typed on one line ("SATURDAY, MARCH 13 & SUNDAY, MARCH 14, 2027") are not read. Tickets via Fever and
+  others, not read.
+- Quick check: 1 of 1 December show (Dec 19, Greater Bridgeport Symphony, 7:30 PM).
+
 ## Looked at and skipped (2026-12-15)
 - Did not load from GitHub's runners (no response, 403 or 521): The Living Gallery, Tea Bar Brooklyn (tbabrooklyn),
   KGB Bar (Trumba calendar), 92NY, DTUT, Downtown Music Gallery, Otto's Shrunken Head, Sisters,
@@ -214,6 +222,10 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   page (semensemble.org). The Stephen Talkhouse calendar is drawn by Tixr in the browser (no reader yet). The
   inventory gives queenstheatre.org (Queens Theatre, a Spektrix site) for The Corona Plaza Theatre, which looks like
   a different venue, so it was left out.
+- Third batch (~18:30 UTC) with no December list: Bar 13 (cachelifeny), Pier 81, Trinity House (music page is a
+  widget), Shorefront Y, Up One, St. Barnabas, Iron Bar, Blend Williamsburg, The Puffin Foundation, Premiere
+  Performing Arts, True Story Records. Nexus Lounge and Aaron Davis Hall gave no page; American Whiskey answered 403
+  (not retried). The Paley Center lists talks and workshops, not music.
 - Left alone on purpose: venues ranked under 50 (Rubulad, Main Drag, Baby's All Right, National Sawdust, Hotel
   Chantelle, Arlene's Grocery, ShapeShifter Lab), so this stays out of the Venue App project's way.
 - Readers that would cover more venues later: `spektrix` (Irish Repertory Theatre, a theatre; its instances API answered on 2026-12-15), the EventON selectors

@@ -66,7 +66,7 @@ GitHub's runners; see `sidework/wordpress/README.md`.
 
 ## Custom venue sites (`sidework/custom/`)
 
-- One rough draft per venue (26 so far) for venues with no collector and no platform progress, mostly hand-built
+- One rough draft per venue (27 so far) for venues with no collector and no platform progress, mostly hand-built
   sites plus a few shared platforms nobody had started (Spektrix, Live Nation, Wix, EventON). New readers
   `month_grid.py`, `date_lines.py`, `spektrix.py`, `wix_warmup.py` and `card_dates.py` in `musicmap/venuesite/plat/`. Configs in
   `sidework/custom/configs/`; per-site time and notes in `sidework/custom/SITES.md`; overview in
