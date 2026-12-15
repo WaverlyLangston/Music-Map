@@ -1,0 +1,23 @@
+venue_id: v_53d7d10bdd6a
+name: The Gallery at Dream Downtown
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: wp_rest
+  tier: 1
+  url_role: venue_calendar
+  base: https://taogroup.com
+  type: events
+  params:
+    event_venue: 308
+  fields:
+    title: acf.event_title.display_title
+    start: acf.event_start_date
+    end: acf.event_end_date
+    ticket_url: acf.links.0.link.url
+    description: acf.event_description
+  title_performers:
+    patterns: ['\bwith\s+(?P<headliner>[^:]+)$']
+note: 'Tao Group site: events are a theme post type whose dates sit in ACF fields (event_start_date "12/31/2026 8:00
+  pm"); venue term 308 is The Gallery at Dream Downtown (3 events in all). Detail pages carry JSON-LD too, not used'
