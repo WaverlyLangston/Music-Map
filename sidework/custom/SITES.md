@@ -118,3 +118,32 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
 - Hard parts: the page shows the current month only; no URL for later months was found yet. Some cards are talks or
   family shows; no genre filter yet.
 - Quick check: 21 of 21 Lincoln Center Presents cards for December, right day, time and title.
+
+## 16. Irving Plaza (v_ce9c59505972), livenation.com venue page (Live Nation)
+- Time: about 3 minutes. Same as Gramercy, but the venue's own page (venue.irvingplaza.com) draws its list in the
+  browser, so the config reads Live Nation's venue page for it, which has the JSON-LD.
+- Quick check: 4 of 4 upcoming December shows (Dec 16 to 20), all with location Irving Plaza.
+
+## 17–20. Wix sites: The RAT NYC (v_fd27180353af), The Iridium (v_7b73dadffc5e), The Urbane Arts Club (v_a4ac7ccf4ad2), Common Ground Bar (v_6a42bf3b431b)
+- Time: about 20 minutes for the four, including a new reader, `musicmap/venuesite/plat/wix_warmup.py` (new file).
+  A Wix page carries its app data in a `wix-warmup-data` JSON block, so one plain fetch is enough. Two shapes:
+  the Wix Events app (RAT, Urbane, Common Ground) and a Wix CMS collection behind a repeater (Iridium).
+- Hard parts: the earlier inventory's "Wix Events" tag was loose; of 10 Wix sites fetched, only these four had
+  readable event data (Moondog HiFi and St. Monica use plain text blocks, entries 21 and 22). The Iridium's records
+  carry one start time even for two-night runs, so only the first night is read. Some RAT events hide their event
+  page, so they link to the list. Urbane's December events are readings and book fairs, and the RAT's are mostly
+  comedy and theatre; no music filter yet.
+- Quick check (pages fetched 2026-12-15): RAT 18 of 18 events in the page data for Dec 16–31; Iridium 1 of 1 December
+  show (Dec 15; the site lists nothing else until Jan 7); Urbane 5 of 5; Common Ground 1 of 1 (NYE; undated bar
+  specials skipped).
+
+## 21. Moondog HiFi (v_628ed7ce8d0e), moondoghifi.com
+- Time: about 4 minutes. `date_lines`: "Tuesday, December 15, 2026", then the title.
+- Hard parts: the times on the page don't match the blurbs (a 5 pm night shows "2:00 PM"), so only dates are read.
+  The page lists the next six nights only.
+- Quick check: 6 of 6 listed December nights, date and title right.
+
+## 22. St. Monica-St. Elizabeth of Hungary (v_389ac8c7e7e8), stelmo79.org
+- Time: about 5 minutes. `text_lines` on the concert series page: one line per concert.
+- Hard parts: the time sits before the dash in the line and is not read yet (date only).
+- Quick check: 1 of 1 December concert (Dec 11, The Annual Christmas Concert).
