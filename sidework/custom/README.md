@@ -7,7 +7,7 @@ the Venue App project or the earlier side work (WordPress, AEG and Tockify were 
 - Configs: `configs/<venue_id>.yaml`, all `status: building`. They are not in `config/venuesites`; the test workflow
   copies them in only inside its own runner.
 - New readers (new files, nothing existing was changed): `musicmap/venuesite/plat/month_grid.py`, `date_lines.py`,
-  `spektrix.py`, `wix_warmup.py`, `card_dates.py`.
+  `spektrix.py`, `wix_warmup.py`, `card_dates.py`, `next_data.py`.
 - Test workflow: `.github/workflows/sidework-custom.yml`, runs only on pushes to `custom-collector` that change
   `sidework/custom/run.txt`. `fetch URL...` saves pages; `collect [ids]` runs the drafts. Output goes to the
   `custom-out` branch and a run artifact, never to `main`.

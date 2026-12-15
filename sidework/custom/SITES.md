@@ -197,6 +197,14 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   others, not read.
 - Quick check: 1 of 1 December show (Dec 19, Greater Bridgeport Symphony, 7:30 PM).
 
+## 28. The Stephen Talkhouse (v_3843c614859c), stephentalkhouse.com (Tixr)
+- Time: about 8 minutes, including a small new reader, `musicmap/venuesite/plat/next_data.py` (new file): event
+  lists inside a Next.js page's `__NEXT_DATA__` data. The calendar looked browser-drawn, but the page data holds the
+  whole Tixr list with title, date, hour, buy link and prices. Should fit other Next.js venue sites.
+- Hard parts: the list's "start" field is marked UTC but holds the local time, so the date and hour fields are used
+  instead. Off-site and non-music nights (Guild Hall, karaoke, parties) are kept for the vetting pass.
+- Quick check: 9 of 9 December shows, day, time and title right.
+
 ## Looked at and skipped (2026-12-15)
 - Did not load from GitHub's runners (no response, 403 or 521): The Living Gallery, Tea Bar Brooklyn (tbabrooklyn),
   KGB Bar (Trumba calendar), 92NY, DTUT, Downtown Music Gallery, Otto's Shrunken Head, Sisters,
@@ -219,13 +227,17 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   pages had no show list either.
 - Second batch (2026-12-15 ~18:40 UTC) with no December list in the page: Albert's Bar and The Gem Saloon
   (BentoBox restaurant sites), Joyface, Secret Room, All Saints Episcopal, CODE Astoria, the Willow Place concert
-  page (semensemble.org). The Stephen Talkhouse calendar is drawn by Tixr in the browser (no reader yet). The
+  page (semensemble.org). The
   inventory gives queenstheatre.org (Queens Theatre, a Spektrix site) for The Corona Plaza Theatre, which looks like
   a different venue, so it was left out.
 - Third batch (~18:30 UTC) with no December list: Bar 13 (cachelifeny), Pier 81, Trinity House (music page is a
   widget), Shorefront Y, Up One, St. Barnabas, Iron Bar, Blend Williamsburg, The Puffin Foundation, Premiere
   Performing Arts, True Story Records. Nexus Lounge and Aaron Davis Hall gave no page; American Whiskey answered 403
   (not retried). The Paley Center lists talks and workshops, not music.
+- New York Philharmonic: the calendar is drawn in the browser and the ticketing data sits behind a waiting-room page,
+  so it was left alone. Andrew Freedman Home, Shillelagh Tavern, Good Shepherd and Queens Palace did not load
+  (526, 404, 403, no answer). Time Out Market, Brooklyn Recording, Pacific BK, Gospël, Tavern 29, Bar Bonobo,
+  Perseus Gallery and Miracle Event Venue had no December list.
 - Left alone on purpose: venues ranked under 50 (Rubulad, Main Drag, Baby's All Right, National Sawdust, Hotel
   Chantelle, Arlene's Grocery, ShapeShifter Lab), so this stays out of the Venue App project's way.
 - Readers that would cover more venues later: `spektrix` (Irish Repertory Theatre, a theatre; its instances API answered on 2026-12-15), the EventON selectors

@@ -1,0 +1,29 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_3843c614859c
+name: The Stephen Talkhouse
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: next_data
+    tier: 1
+    url_role: venue_calendar
+    urls:
+      - https://www.stephentalkhouse.com/calendar
+    list_path: props.pageProps.eventsV2
+    fields:
+      title: title
+      date: fullDate
+      time: hour
+      event_url: url
+      ticket_url: buy_url
+      id: event_id
+      price_min: prices.minPrice
+      price_max: prices.maxPrice
+    ticket_platform: tixr
+    note: >-
+      Amagansett. The calendar page is a Next.js page whose data holds the whole Tixr list (title, "12/19/2026",
+      "08:00 PM", buy link, lowest and highest price). The "start" field says UTC but is the local time, so it is not
+      used. Off-site shows (The Stephen Talkhouse at Guild Hall) are kept; karaoke and parties too. Prices are Tixr's
+      listed prices.
