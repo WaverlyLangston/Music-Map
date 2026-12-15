@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html id="scoped-css" class="not-logged-in no-js locale-en commerce" lang="en" data-controller="" data-action="">
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="utf-8">
+<script type="text/javascript">
+  (function (win, html) {
+    var ua = navigator.userAgent;
+    var touch = 'ontouchstart' in win;
+    var tests = {
+      touchevents: touch,
+      ios: /iPod|iPhone|iPad/i.test(ua),
+      safari: /Safari/i.test(ua) && !/Chrome/i.test(ua),
+      android: /Android/i.test(ua),
+      iframed: win.self !== win.top
+    };
+    var classes = [];
+    for (var name in tests) classes.push((tests[name] ? '' : 'no-') + name);
+    html.className = html.className.replace(/(^|\s)no-js(\s|$)/, '$1js$2') + ' ' + classes.join(' ');
+    win.Modernizr = tests;
+  })(window, document.documentElement);
+</script>
+
+<script src="//assets-openresty-kamal-production.bndzgl.com/assets/usersite/application-336654328c207056bb910df12005e4b254bf112e98fef5541374363cd96eb3a0.js" data-turbo-track="reload"></script>
+<script src="//assets-openresty-kamal-production.bndzgl.com/assets/usersite-e185a5b37e1002b87ce43b8c8a22ca08c3b42cb806800d18b2607608b0d70988.js" defer="defer" type="module" data-turbo-track="reload"></script>
+<link rel="stylesheet" href="//assets-openresty-kamal-production.bndzgl.com/assets/usersite-37be1706f49b9ecbcbaaf5adc377c233be4ef3713f90afa6f831fb997b53d606.css" media="screen" data-turbo-track="reload" />
+<meta name="turbo-prefetch" content="false">
+<meta name="turbo-refresh-method" content="morph">
+<title>The Makers&#39; Ensemble</title>
+
+<meta name="google-site-verification" content="R4viZb9ahvVm-mUHiG0eoyi97fHsh23szyYMJGuDTfU" />
+<link rel="icon" type="image/png" href="//images.zoogletools.com/s:bzglfiles/u/440826/24c78b756a346024b2b270d3184b7875197e4ea4/original/makers-logo.jpg/!!/meta%3AeyJzcmNCdWNrZXQiOiJiemdsZmlsZXMifQ%3D%3D.png" sizes="any" />
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="//assets-openresty-kamal-production.bndzgl.com/assets/usersite/application-e2043025e3bced6f9770a8d8e9daab2393dbfacdf3e54687bb4047c8af7f9fdd.css" media="screen" data-turbo-track="reload" />
+<script src="//assets-openresty-kamal-production.bndzgl.com/assets/usersite/themes/receiver-27b431ea64eb05230f53120e18dc5fb5eb8eedee2ac021db8546f7c849b88663.js" type="module" async="async" data-turbo-track="reload"></script>
+<link rel="stylesheet" href="//assets-openresty-kamal-production.bndzgl.com/assets/usersite/themes/receiver-3e8573de2514d28ae44cc7f4032905ea18a88d662149fb5e5873d29276dd4ab1.css" media="screen" data-turbo-track="reload" />
+<link rel="stylesheet" href="//assets-openresty-kamal-production.bndzgl.com/assets/fonts/2742844638/40820/Lot-Regular/stylesheet.css#Lot-Regular-regular">
+<style class="theme-config-properties" type="text/css">@font-face { font-display: swap; font-family: "Work Sans"; src: url('//assets-openresty-kamal-production.bndzgl.com/assets/bfa77ad2-f70a-4b32-a41f-9756c80e2249/worksans-light.woff2') format('woff2'), url('//assets-openresty-kamal-production.bndzgl.com/assets/bfa77ad2-f70a-4b32-a41f-9756c80e2249/worksans-light.woff') format('woff'), url('//assets-openresty-kamal-production.bndzgl.com/assets/bfa77ad2-f70a-4b32-a41f-9756c80e2249/worksans-light.ttf') format('truetype'); font-style: normal; font-weight: 300; }
+@font-face { font-display: swap; font-family: "Work Sans"; src: url('//assets-openresty-kamal-production.bndzgl.com/assets/b699b3db-4882-4d5b-81a2-8db444654879/worksans-regular.woff2') format('woff2'), url('//assets-openresty-kamal-production.bndzgl.com/assets/b699b3db-4882-4d5b-81a2-8db444654879/worksans-regular.woff') format('woff'), url('//assets-openresty-kamal-production.bndzgl.com/assets/b699b3db-4882-4d5b-81a2-8db444654879/worksans-regular.ttf') format('truetype'); font-style: normal; font-weight: 400; }
+@font-face { font-display: swap; font-family: "Work Sans"; src: url('//assets-openresty-kamal-production.bndzgl.com/assets/3e3716dd-28ed-4be9-b232-da81f1127911/worksans-medium.woff2') format('woff2'), url('//assets-openresty-kamal-production.bndzgl.com/assets/3e3716dd-28ed-4be9-b232-da81f1127911/worksans-medium.woff') format('woff'), url('//assets-openresty-kamal-production.bndzgl.com/assets/3e3716dd-28ed-4be9-b232-da81f1127911/worksans-medium.ttf') format('truetype'); font-style: normal; font-weight: 500; }
+:root {
+  --theme-config-version: "theme_configs/5609262-20261009162209000000";
+  --text-color: hsl(0, 0%, 100%);
+--text-color-hsl: 0, 0%, 100%;
+--text-color-h: 0;
+--text-color-s: 0;
+--text-color-l: 100;
+--text-color-a: 1.0;
+--link-color: hsl(0, 0%, 0%);
+--link-color-hsl: 0, 0%, 0%;
+--link-color-h: 0;
+--link-color-s: 0;
+--link-color-l: 0;
+--link-color-a: 1.0;
+--feature-title-color: hsl(0, 0%, 100%);
+--feature-title-color-hsl: 0, 0%, 100%;
+--feature-title-color-h: 0;
+--feature-title-color-s: 0;
+--feature-title-color-l: 100;
+--feature-title-color-a: 1.0;
+--nav-link-color: hsl(0, 0%, 100%);
+--nav-link-color-hsl: 0, 0%, 100%;
+--nav-link-color-h: 0;
+--nav-link-color-s: 0;
+--nav-link-color-l: 100;
+--nav-link-color-a: 1.0;
+--nav-link-rollover-color: hsl(0, 100%, 50%);
+--nav-link-rollover-color-hsl: 0, 100%, 50%;
+--nav-link-rollover-color-h: 0;
+--nav-link-rollover-color-s: 100;
+--nav-link-rollover-color-l: 50;
+--nav-link-rollover-color-a: 1.0;
+--sub-menu-background-color: hsl(0, 0%, 0%);
+--sub-menu-background-color-hsl: 0, 0%, 0%;
+--sub-menu-background-color-h: 0;
+--sub-menu-background-color-s: 0;
+--sub-menu-background-color-l: 0;
+--sub-menu-background-color-a: 1.0;
+--sub-menu-link-color: hsl(0, 0%, 100%);
+--sub-menu-link-color-hsl: 0, 0%, 100%;
+--sub-menu-link-color-h: 0;
+--sub-menu-link-color-s: 0;
+--sub-menu-link-color-l: 100;
+--sub-menu-link-color-a: 1.0;
+--page-title-color: hsl(0, 0%, 0%);
+--page-title-color-hsl: 0, 0%, 0%;
+--page-title-color-h: 0;
+--page-title-color-s: 0;
+--page-title-color-l: 0;
+--page-title-color-a: 1.0;
+--swmp-use-custom-colors-boolean: true;
+--swmp-background-color: hsl(0, 0%, 100%);
+--swmp-background-color-hsl: 0, 0%, 100%;
+--swmp-background-color-h: 0;
+--swmp-background-color-s: 0;
+--swmp-background-color-l: 100;
+--swmp-background-color-a: 1.0;
+--swmp-text-color-enum: black;
+--page-title-type-enum: none;
+--page-title-logo-background-image: url("//images.zoogletools.com/s:bzglfiles/u/440826/2ce637abfb238741609ab6d2b1ff62a105567626/original/makers-logo-3.png/!!/meta%3AeyJzcmNCdWNrZXQiOiJiemdsZmlsZXMifQ%3D%3D.png");
+--page-title-string: "M";
+--page-title-logo-size-number: 50%;
+--page-title-logo-size-number-unitless: 50;
+--site-wide-my-sites-size-number: 1.0625rem;
+--site-wide-my-sites-size-number-unitless: 1.0625;
+--site-wide-my-sites-rgba: hsl(0, 0%, 100%);
+--site-wide-my-sites-color: hsl(0, 0%, 100%);
+--site-wide-my-sites-rgba-hsl: 0, 0%, 100%;
+--site-wide-my-sites-rgba-h: 0;
+--site-wide-my-sites-rgba-s: 0;
+--site-wide-my-sites-rgba-l: 100;
+--site-wide-my-sites-rgba-a: 1.0;
+--site-wide-my-sites-hover-rgba: hsl(0, 0%, 0%);
+--site-wide-my-sites-hover-color: hsl(0, 0%, 0%);
+--site-wide-my-sites-hover-rgba-hsl: 0, 0%, 0%;
+--site-wide-my-sites-hover-rgba-h: 0;
+--site-wide-my-sites-hover-rgba-s: 0;
+--site-wide-my-sites-hover-rgba-l: 0;
+--site-wide-my-sites-hover-rgba-a: 1.0;
+--page-background-color: hsl(0, 0%, 0%);
+--page-background-color-hsl: 0, 0%, 0%;
+--page-background-color-h: 0;
+--page-background-color-s: 0;
+--page-background-color-l: 0;
+--page-background-color-a: 1.0;
+--mobile-nav-link-color: hsl(0, 0%, 100%);
+--mobile-nav-link-color-hsl: 0, 0%, 100%;
+--mobile-nav-link-color-h: 0;
+--mobile-nav-link-color-s: 0;
+--mobile-nav-link-color-l: 100;
+--mobile-nav-link-color-a: 1.0;
+--mobile-nav-background-color: hsl(0, 0%, 0%);
+--mobile-nav-background-color-hsl: 0, 0%, 0%;
+--mobile-nav-background-color-h: 0;
+--mobile-nav-background-color-s: 0;
+--mobile-nav-background-color-l: 0;
+--mobile-nav-background-color-a: 1.0;
+--button-color: hsl(0, 0%, 100%);
+--button-color-hsl: 0, 0%, 100%;
+--button-color-h: 0;
+--button-color-s: 0;
+--button-color-l: 100;
+--button-color-a: 1.0;
+--button-hover-color: hsl(0, 98%, 50%);
+--button-hover-color-hsl: 0, 98%, 50%;
+--button-hover-color-h: 0;
+--button-hover-color-s: 98;
+--button-hover-color-l: 50;
+--button-hover-color-a: 1.0;
+--button-shape-enum: square;
+--button-style-enum: solid;
+--heading-color: hsl(0, 0%, 100%);
+--heading-color-hsl: 0, 0%, 100%;
+--heading-color-h: 0;
+--heading-color-s: 0;
+--heading-color-l: 100;
+--heading-color-a: 1.0;
+--page-title-typeface-style: "regular";
+--page-title-typeface-style-stylesheet: "//assets-openresty-kamal-production.bndzgl.com/assets/fonts/2742844638/40820/Lot-Regular/stylesheet.css#Lot-Regular-regular";
+--page-title-typeface-style-stack: 'Lot-Regular';
+--page-title-typeface-style-font-weight: 400;
+--page-title-typeface-style-font-style: normal;
+--page-title-typeface-size-number: 250px;
+--page-title-typeface-size-number-unitless: 250;
+--page-title-uppercase-boolean: false;
+--page-title-align-enum: center;
+--page-title-lineheight-number: 0.9;
+--page-title-lineheight-number-unitless: 0.9;
+--heading-typeface-style: "light";
+--heading-typeface-style-stylesheet: "//assets-openresty-kamal-production.bndzgl.com/assets/bfa77ad2-f70a-4b32-a41f-9756c80e2249/stylesheet.css#Work Sans-light";
+--heading-typeface-style-stack: 'Work Sans',sans-serif;
+--heading-typeface-style-font-weight: 300;
+--heading-typeface-style-font-style: normal;
+--heading-typeface-size-number: 42px;
+--heading-typeface-size-number-unitless: 42;
+--heading-uppercase-boolean: false;
+--content-typeface-style: "regular";
+--content-typeface-style-stylesheet: "//assets-openresty-kamal-production.bndzgl.com/assets/b699b3db-4882-4d5b-81a2-8db444654879/stylesheet.css#Work Sans-regular";
+--content-typeface-style-stack: 'Work Sans',sans-serif;
+--content-typeface-style-font-weight: 400;
+--content-typeface-style-font-style: normal;
+--content-typeface-size-number: 19px;
+--content-typeface-size-number-unitless: 19;
+--content-lineheight-number: 1.5;
+--content-lineheight-number-unitless: 1.5;
+--content-uppercase-boolean: false;
+--feature-title-typeface-style: "light";
+--feature-title-typeface-style-stylesheet: "//assets-openresty-kamal-production.bndzgl.com/assets/bfa77ad2-f70a-4b32-a41f-9756c80e2249/stylesheet.css#Work Sans-light";
+--feature-title-typeface-style-stack: 'Work Sans',sans-serif;
+--feature-title-typeface-style-font-weight: 300;
+--feature-title-typeface-style-font-style: normal;
+--feature-title-typeface-size-number: 72px;
+--feature-title-typeface-size-number-unitless: 72;
+--feature-title-uppercase-boolean: false;
+--menu-item-typeface-style: "medium";
+--menu-item-typeface-style-stylesheet: "//assets-openresty-kamal-production.bndzgl.com/assets/3e3716dd-28ed-4be9-b232-da81f1127911/stylesheet.css#Work Sans-medium";
+--menu-item-typeface-style-stack: 'Work Sans',sans-serif;
+--menu-item-typeface-style-font-weight: 500;
+--menu-item-typeface-style-font-style: normal;
+--menu-item-typeface-size-number: 17px;
+--menu-item-typeface-size-number-unitless: 17;
+--menu-item-uppercase-boolean: false;
+--feature-title-letterspacing-number: 0em;
+--feature-title-letterspacing-number-unitless: 0;
+--page-title-letterspacing-number: 0em;
+--page-title-letterspacing-number-unitless: 0;
+--secondary-heading-typeface-style: "regular";
+--secondary-heading-typeface-style-stylesheet: "//assets-openresty-kamal-production.bndzgl.com/assets/b699b3db-4882-4d5b-81a2-8db444654879/stylesheet.css#Work Sans-regular";
+--secondary-heading-typeface-style-stack: 'Work Sans',sans-serif;
+--secondary-heading-typeface-style-font-weight: 400;
+--secondary-heading-typeface-style-font-style: normal;
+--secondary-heading-typeface-size-number: 23px;
+--secondary-heading-typeface-size-number-unitless: 23;
+--secondary-heading-uppercase-boolean: false;
+--secondary-heading-color: hsl(0, 0%, 100%);
+--secondary-heading-color-hsl: 0, 0%, 100%;
+--secondary-heading-color-h: 0;
+--secondary-heading-color-s: 0;
+--secondary-heading-color-l: 100;
+--secondary-heading-color-a: 1.0;
+--heading-lineheight-number: 1.3;
+--heading-lineheight-number-unitless: 1.3;
+--secondary-heading-lineheight-number: 1.3;
+--secondary-heading-lineheight-number-unitless: 1.3;
+--feature-title-lineheight-number: 1.2;
+--feature-title-lineheight-number-unitless: 1.2;
+--content-link-style-enum: underline;
+--header-background-rgba: hsl(0, 0%, 0%);
+--header-background-color: hsl(0, 0%, 0%);
+--header-background-rgba-hsl: 0, 0%, 0%;
+--header-background-rgba-h: 0;
+--header-background-rgba-s: 0;
+--header-background-rgba-l: 0;
+--header-background-rgba-a: 1.0;
+--content-width-number: 80%;
+--content-width-number-unitless: 80;
+--content-position-enum: center;
+--theme-header-fixed-boolean: true;
+--background-color-opacity-number: 0%;
+--background-color-opacity-number-unitless: 0;
+--background-image-opacity-number: 100%;
+--background-image-opacity-number-unitless: 100;
+--theme-page-background-rgba: hsl(0, 0%, 0%);
+--theme-page-background-color: hsl(0, 0%, 0%);
+--theme-page-background-rgba-hsl: 0, 0%, 0%;
+--theme-page-background-rgba-h: 0;
+--theme-page-background-rgba-s: 0;
+--theme-page-background-rgba-l: 0;
+--theme-page-background-rgba-a: 1.0;
+--page-background-image: none;
+--use-device-dependent-logo-sizes-boolean: false;
+--tablet-logo-size-number: 50%;
+--tablet-logo-size-number-unitless: 50;
+--mobile-logo-size-number: 50%;
+--mobile-logo-size-number-unitless: 50;
+--use-device-dependent-title-sizes-boolean: false;
+--tablet-page-title-typeface-size-number: 64px;
+--tablet-page-title-typeface-size-number-unitless: 64;
+--mobile-page-title-typeface-size-number: 36px;
+--mobile-page-title-typeface-size-number-unitless: 36;
+--page-title-letterspacing-mobile-boolean: false;
+--section-background-color: hsl(0, 0%, 0%);
+--_section-background-color: hsl(0, 0%, 0%);
+--section-background-color-hsl: 0, 0%, 0%;
+--_section-background-color-hsl: 0, 0%, 0%;
+--section-background-color-h: 0;
+--_section-background-color-h: 0;
+--section-background-color-s: 0;
+--_section-background-color-s: 0;
+--section-background-color-l: 0;
+--_section-background-color-l: 0;
+--section-background-color-a: 1.0;
+--_section-background-color-a: 1.0;
+}
+
+.style-section-style-1,.style-section-style-2 .complementary-section-style {
+  --background-color-hsl: 0, 100%, 58%;
+--background-color-h: 0;
+--background-color-s: 100;
+--background-color-l: 58;
+--background-color-a: 1.0;
+--text-color: hsl(0, 0%, 100%);
+--text-color-hsl: 0, 0%, 100%;
+--text-color-h: 0;
+--text-color-s: 0;
+--text-color-l: 100;
+--text-color-a: 1.0;
+--link-color: hsl(0, 0%, 100%);
+--link-color-hsl: 0, 0%, 100%;
+--link-color-h: 0;
+--link-color-s: 0;
+--link-color-l: 100;
+--link-color-a: 1.0;
+--feature-title-color: hsl(0, 0%, 100%);
+--feature-title-color-hsl: 0, 0%, 100%;
+--feature-title-color-h: 0;
+--feature-title-color-s: 0;
+--feature-title-color-l: 100;
+--feature-title-color-a: 1.0;
+--heading-color: hsl(0, 0%, 100%);
+--heading-color-hsl: 0, 0%, 100%;
+--heading-color-h: 0;
+--heading-color-s: 0;
+--heading-color-l: 100;
+--heading-color-a: 1.0;
+--button-color: hsl(0, 0%, 100%);
+--button-color-hsl: 0, 0%, 100%;
+--button-color-h: 0;
+--button-color-s: 0;
+--button-color-l: 100;
+--button-color-a: 1.0;
+--button-hover-color: hsl(0, 100%, 50%);
+--button-hover-color-hsl: 0, 100%, 50%;
+--button-hover-color-h: 0;
+--button-hover-color-s: 100;
+--button-hover-color-l: 50;
+--button-hover-color-a: 1.0;
+--secondary-heading-color: hsl(0, 0%, 100%);
+--secondary-heading-color-hsl: 0, 0%, 100%;
+--secondary-heading-color-h: 0;
+--secondary-heading-color-s: 0;
+--secondary-heading-color-l: 100;
+--secondary-heading-color-a: 1.0;
+--background-color-opacity-number: 0%;
+--background-color-opacity-number-unitless: 0;
+--section-background-color: hsl(0, 100%, 58%);
+--_section-background-color: hsl(0, 100%, 58%);
+--section-background-color-hsl: 0, 100%, 58%;
+--_section-background-color-hsl: 0, 100%, 58%;
+--section-background-color-h: 0;
+--_section-background-color-h: 0;
+--section-background-color-s: 100;
+--_section-background-color-s: 100;
+--section-background-color-l: 58;
+--_section-background-color-l: 58;
+--section-background-color-a: 1.0;
+--_section-background-color-a: 1.0;
+  --_background-color: hsl(0, 100%, 58%);
+--_background-color-hsl: 0, 100%, 58%;
+--_background-color-h: 0;
+--_background-color-s: 100;
+--_background-color-l: 58;
+--_background-color-a: 1.0;
+}
+
+
+.style-section-style-2,.style-section-style-1 .complementary-section-style,.default-section-style .complementary-section-style {
+  --background-color-hsl: 0, 100%, 10%;
+--background-color-h: 0;
+--background-color-s: 100;
+--background-color-l: 10;
+--background-color-a: 1.0;
+--text-color: hsl(0, 0%, 100%);
+--text-color-hsl: 0, 0%, 100%;
+--text-color-h: 0;
+--text-color-s: 0;
+--text-color-l: 100;
+--text-color-a: 1.0;
+--link-color: hsl(0, 0%, 100%);
+--link-color-hsl: 0, 0%, 100%;
+--link-color-h: 0;
+--link-color-s: 0;
+--link-color-l: 100;
+--link-color-a: 1.0;
+--feature-title-color: hsl(0, 0%, 100%);
+--feature-title-color-hsl: 0, 0%, 100%;
+--feature-title-color-h: 0;
+--feature-title-color-s: 0;
+--feature-title-color-l: 100;
+--feature-title-color-a: 1.0;
+--heading-color: hsl(0, 0%, 100%);
+--heading-color-hsl: 0, 0%, 100%;
+--heading-color-h: 0;
+--heading-color-s: 0;
+--heading-color-l: 100;
+--heading-color-a: 1.0;
+--button-color: hsl(0, 0%, 0%);
+--button-color-hsl: 0, 0%, 0%;
+--button-color-h: 0;
+--button-color-s: 0;
+--button-color-l: 0;
+--button-color-a: 1.0;
+--button-hover-color: hsl(0, 0%, 100%);
+--button-hover-color-hsl: 0, 0%, 100%;
+--button-hover-color-h: 0;
+--button-hover-color-s: 0;
+--button-hover-color-l: 100;
+--button-hover-color-a: 1.0;
+--secondary-heading-color: hsl(0, 0%, 100%);
+--secondary-heading-color-hsl: 0, 0%, 100%;
+--secondary-heading-color-h: 0;
+--secondary-heading-color-s: 0;
+--secondary-heading-color-l: 100;
+--secondary-heading-color-a: 1.0;
+--background-color-opacity-number: 0%;
+--background-color-opacity-number-unitless: 0;
+--section-background-color: hsl(0, 100%, 10%);
+--_section-background-color: hsl(0, 100%, 10%);
+--section-background-color-hsl: 0, 100%, 10%;
+--_section-background-color-hsl: 0, 100%, 10%;
+--section-background-color-h: 0;
+--_section-background-color-h: 0;
+--section-background-color-s: 100;
+--_section-background-color-s: 100;
+--section-background-color-l: 10;
+--_section-background-color-l: 10;
+--section-background-color-a: 1.0;
+--_section-background-color-a: 1.0;
+  --_background-color: hsl(0, 100%, 10%);
+--_background-color-hsl: 0, 100%, 10%;
+--_background-color-h: 0;
+--_background-color-s: 100;
+--_background-color-l: 10;
+--_background-color-a: 1.0;
+}
+
+
+
+</style>
+
+  <script type="text/javascript">
+    themeJsManager.registerTheme(212, Object.assign(themeJsManager.blankJs(), {
+	setup: function () {
+	},
+
+	tearDown: function () {
+	},
+
+	plugins: {
+		scrolledClass: {}
+	}
+}
+));
+  </script>
+
+<link rel="stylesheet" href="//assets-openresty-kamal-production.bndzgl.com/assets/usersite_print-24638a945ae1b016ccbcf88e2053761f56183b78e8a02e4266eb8a11479fcc5d.css" media="print" data-turbo-track="reload" />
+<script type="application/ld+json">{"@context":"http:\/\/schema.org","@type":"WebSite","name":"The Makers' Ensemble","url":"https:\/\/makersensemble.org\/"}</script>
+
+
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="JplwjLSp-p5KkATkkAqSUB4Jo0zPdmGSPjevxk_u2Vh73IRyyvfUdfApKtzGDdysJx00L3JsCSys7Xz3-Fvx3w" />
+<link rel="canonical" href="https://makersensemble.org/home">
+<meta name="turbo-cache-control" content="no-preview">
+<meta name="remix-stylesheet" content="//assets-openresty-kamal-production.bndzgl.com/assets/remix-5ea3d53a74363cbcc05a17eea0cdd298ce538396155471ac571d743a9d3c15a1.css">
+<meta property="og:site_name" content="The Makers&#39; Ensemble">
+<meta name="title" content="The Makers&#39; Ensemble">
+<meta property="og:title" content="The Makers&#39; Ensemble">
+<meta name="twitter:title" content="The Makers&#39; Ensemble">
+<meta name="description" content="Home page of The Makers&#39; Ensemble. The Makers&#39; Ensemble is an evolving grassroots ensemble of emerging artists -predominantly queer people of color- showcasing new, original and classical works of theater, focused on telling stories that create bridges between the art and the audience and ignite engaging conversations among intersectional communities.">
+<meta property="og:description" content="Home page of The Makers&#39; Ensemble. The Makers&#39; Ensemble is an evolving grassroots ensemble of emerging artists -predominantly queer people of color- showcasing new, original and classical works of theater, focused on telling stories that create bridges between the art and the audience and ignite engaging conversations among intersectional communities.">
+<meta name="twitter:description" content="Home page of The Makers&#39; Ensemble. The Makers&#39; Ensemble is an evolving grassroots ensemble of emerging artists -predominantly queer people of color- showcasing new, original and classical works of theater, focused on telling stories that create bridges between the art and the audience and ignite engaging conversations among intersectional communities.">
+<meta name="url" content="https://makersensemble.org/home">
+<meta property="og:url" content="https://makersensemble.org/home">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+
+
+
+
+
+</head>
+  <body class="theme-receiver theme-receiver-b m-style-theme-config-5609262 bz not-intro-page" data-slug="home" data-turbo="true" data-controller="live-chat no-pjax" data-editor--editor-state-target="usersite" data-variant="b">
+    
+    
+    
+
+
+    
+
+      
+<div class="usersite-container-wrap">
+  <div id="usersite-container-inner-wrap">
+    <div id="usersite-container" data-theme-swmp-use-custom-colors-boolean="1" data-theme-swmp-text-color-enum="black" data-theme-page-title-type-enum="none" data-theme-button-shape-enum="square" data-theme-button-style-enum="solid" data-theme-page-title-uppercase-boolean="0" data-theme-page-title-align-enum="center" data-theme-heading-uppercase-boolean="0" data-theme-content-uppercase-boolean="0" data-theme-feature-title-uppercase-boolean="0" data-theme-menu-item-uppercase-boolean="0" data-theme-secondary-heading-uppercase-boolean="0" data-theme-content-link-style-enum="underline" data-theme-content-position-enum="center" data-theme-theme-header-fixed-boolean="1" data-theme-use-device-dependent-logo-sizes-boolean="0" data-theme-use-device-dependent-title-sizes-boolean="0" data-theme-page-title-letterspacing-mobile-boolean="0" data-theme-variant-key="b" data-controller="content-width lightbox-trigger download-dialog" data-action="click-&gt;lightbox-trigger#open click-&gt;download-dialog#open">
+      		
+			<nav id="main-nav" class="mobile" data-action="turbo:load@document-&gt;selected-page#mark click-&gt;nolink-menu#ignore" data-controller="selected-page nolink-menu"><ul class="mobile list balance_4 top menu-length-8"><li class="top selected"><div><a class="top" href="/home">home</a></div></li><li class="has-submenu top"><div><a class="top" target="_external" href="/about">about</a></div><ul><li class="subpage"><div><a class="" href="/who-are-we">who are we?</a></div></li><li class="subpage"><div><a class="" href="/how-did-we-get-here">how did we get here?</a></div></li><li class="subpage"><div><a class="" href="/production-history">production history</a></div></li></ul></li><li class="has-submenu top"><div><a class="top" target="_external" href="/what-s-happening">what&#39;s happening</a></div><ul><li class="subpage"><div><a class="" href="/the-makers-space">the makers&#39; space</a></div></li><li class="subpage"><div><a class="" href="/the-gallery">the gallery</a></div></li><li class="subpage"><div><a class="" href="/prism">prism</a></div></li><li class="subpage"><div><a class="" href="/short-play-fest">short play fest</a></div></li></ul></li><li class="top"><div><a class="top" href="/rentals">rentals</a></div></li><li class="top"><div><a class="top" href="/contact-us">contact us</a></div></li><li class="top"><div><a class="top" href="/donate">donate</a></div></li><li class="top"><div><a class="top" href="/merch">merch</a></div></li><li class="top"><div><a class="top" href="/links">links</a></div></li></ul></nav>
+
+		
+		<div data-pjax-container>
+			
+        
+  <div id="page-root" class="landing-page display-type-none website-page-home has-section-styles" data-page-id="3018030" data-slug="home" data-chromeless="false">
+    <div id="page-background"></div>
+
+  <div class="title-nav-container" data-editor--fixed-elements-to-clip-path-target="element">
+    <div class="top-bar">
+      <div class="nav-bar">
+            <span id="toggle-mobile-menu" class="toggle-mobile-menu"><a href="javascript:"><i class="menu-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 512" fill="currentColor" aria-hidden="true" focusable="false" class="svg-icon icon-hamburger"><path transform="matrix(1 0 0 -1 0 480)" d="M438.857 91.429v-36.572q0-7.428-5.428-12.857t-12.857-5.428h-402.286q-7.428 0-12.857 5.428t-5.428 12.857v36.572q0 7.428 5.428 12.857t12.857 5.428h402.286q7.428 0 12.857-5.428t5.428-12.857zM438.857 237.714v-36.572q0-7.428-5.428-12.857t-12.857-5.428h-402.286q-7.428 0-12.857 5.428t-5.428 12.857v36.572q0 7.428 5.428 12.857t12.857 5.429h402.286q7.428 0 12.857-5.428t5.428-12.857zM438.857 384v-36.572q0-7.428-5.428-12.857t-12.857-5.428h-402.286q-7.428 0-12.857 5.428t-5.428 12.857v36.572q0 7.428 5.428 12.857t12.857 5.428h402.286q7.428 0 12.857-5.428t5.428-12.857z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false" class="svg-icon icon-close"><path transform="matrix(1 0 0 -1 0 480)" d="M37.595 486.4l218.405-218.892 218.429 218.892 37.571-36.571-219.429-218.966 219.429-219.892-35.547-36.571-220.453 219.965-220.453-219.965-35.547 36.571 219.916 219.429-219.916 219.429z"></path></svg></i></a></span><nav id="main-nav" class="non-mobile" data-action="turbo:load@document-&gt;selected-page#mark click-&gt;nolink-menu#ignore click-&gt;submenu#open mouseover-&gt;submenu#position resize@window-&gt;submenu#reset click@document-&gt;submenu#closeOutside touchstart@document-&gt;submenu#closeOutside:passive" data-controller="selected-page nolink-menu submenu"><ul class="horizontal list balance_4 top menu-length-8"><li class="top selected"><div><a class="top" href="/home">home</a></div></li><li class="has-submenu top"><div><a class="top" target="_external" href="/about">about</a></div><ul><li class="subpage"><div><a class="" href="/who-are-we">who are we?</a></div></li><li class="subpage"><div><a class="" href="/how-did-we-get-here">how did we get here?</a></div></li><li class="subpage"><div><a class="" href="/production-history">production history</a></div></li></ul></li><li class="has-submenu top"><div><a class="top" target="_external" href="/what-s-happening">what&#39;s happening</a></div><ul><li class="subpage"><div><a class="" href="/the-makers-space">the makers&#39; space</a></div></li><li class="subpage"><div><a class="" href="/the-gallery">the gallery</a></div></li><li class="subpage"><div><a class="" href="/prism">prism</a></div></li><li class="subpage"><div><a class="" href="/short-play-fest">short play fest</a></div></li></ul></li><li class="top"><div><a class="top" href="/rentals">rentals</a></div></li><li class="top"><div><a class="top" href="/contact-us">contact us</a></div></li><li class="top"><div><a class="top" href="/donate">donate</a></div></li><li class="top"><div><a class="top" href="/merch">merch</a></div></li><li class="top"><div><a class="top" href="/links">links</a></div></li></ul></nav>
+
+      </div>
+      
+<div id="site-wide-header" class="site-wide-feature-area"><moda-sections class="zoogle-content" data-arrangement-id="3626559" data-controller="content-width"><moda-section class="moda m-section m-shape m-masked m-style-feature-row-10482764 zoogle-columns zoogle-columns-1 zoogle-columns-100 default-section-style padding-none title-alignment-left block block-row layout_full" data-row-id="10482764" id="feature_row_10482764" variant="1">
+  
+  
+
+  
+
+  <div class="zoogle-columns-inner site-wrap">
+    
+
+
+    
+      <div class="zoogle-column zoogle-column-1-of-1 col_1_of_1 layout_full" data-column-id="12443348" id="feature_column_12443348">
+</div>
+</div>
+</moda-section></moda-sections></div>
+
+
+    </div>
+  </div>
+
+  <div id="title-wrap" class="title-wrap" data-apply-textfit="false">
+    <h1 id="page-title" class="page-title display-type-none text-fit"><a href="/home"><span class="outer" data-controller="text-fit" data-text-fit-max-value="250"><span class="inner">M</span></span></a></h1>
+  </div>
+
+
+<div id="container-wrapper">
+  <div id="container">
+    <div id="content-wrap" class="content-wrap">
+      <div class="zoogle_flash">
+</div>
+
+<div id="cart-badge" class="cart-badge style-section-style-1 -empty-on-load" data-controller="cart--badge-loader cart--badge" data-action="cart--badge-loader:load-&gt;cart--badge-loader#injectBadge cart--cart:updated@window-&gt;cart--badge#onCartUpdate cart--cart:display@window-&gt;cart--badge#displayCart" data-cart--badge-loader-url-value="/api/cart/badge" data-turbo-permanent=""></div>
+
+<div id="page-content-wrap"><moda-sections class="zoogle-content" data-arrangement-id="3626706" data-controller="content-width"><moda-section class="moda m-section m-shape m-masked m-style-feature-row-15279645 zoogle-columns zoogle-columns-1 zoogle-columns-100 default-section-style padding-xsmall title-alignment-center block block-row layout_full zoogle-columns-first" data-row-id="15279645" id="feature_row_15279645" variant="1">
+  
+  
+
+  
+
+  <div class="zoogle-columns-inner site-wrap">
+    
+
+
+    
+      <div class="zoogle-column zoogle-column-1-of-1 col_1_of_1 layout_full" data-column-id="18041492" id="feature_column_18041492">
+  
+    <div class="zoogle-feature block layout_full" data-block-id="27974130" id="feature_block_27974130"><section class="feature image_feature" data-feature-id="3669857" data-controller="content-width" data-content-width-name="feature" id="image_feature_3669857">
+
+<figure class="image custom center m-style-image-feature-3669857" style="width: 25%;">
+    <span class="image-filter-container filter-none-container moda m-media m-bordered m-cut-corner m-clipped m-shape m-masked m-ratio" data-filter="none">
+    <img alt="" srcset="//images.zoogletools.com/s:bzglfiles/u/440826/a61967f39bf9c37bb76acbf8b2a5a8f98fdad94b/original/m-3.png/!!/b%3AW1siZXh0cmFjdCIseyJsZWZ0Ijo3OTYsInRvcCI6Nzk2LCJ3aWR0aCI6MTc4MywiaGVpZ2h0IjoxNzgzfV0sWyJyZXNpemUiLDEwMDBdLFsibWF4Il0sWyJ3ZSJdXQ%3D%3D/meta%3AeyJzcmNCdWNrZXQiOiJiemdsZmlsZXMifQ%3D%3D.png 1000w, //images.zoogletools.com/s:bzglfiles/u/440826/a61967f39bf9c37bb76acbf8b2a5a8f98fdad94b/original/m-3.png/!!/b%3AW1siZXh0cmFjdCIseyJsZWZ0Ijo3OTYsInRvcCI6Nzk2LCJ3aWR0aCI6MTc4MywiaGVpZ2h0IjoxNzgzfV0sWyJyZXNpemUiLDIwMDBdLFsibWF4Il0sWyJ3ZSJdXQ%3D%3D/meta%3AeyJzcmNCdWNrZXQiOiJiemdsZmlsZXMifQ%3D%3D.png 2000w" sizes="100vw" src="//images.zoogletools.com/s:bzglfiles/u/440826/a61967f39bf9c37bb76acbf8b2a5a8f98fdad94b/original/m-3.png/!!/b%3AW1siZXh0cmFjdCIseyJsZWZ0Ijo3OTYsInRvcCI6Nzk2LCJ3aWR0aCI6MTc4MywiaGVpZ2h0IjoxNzgzfV0sWyJyZXNpemUiLDEwMDBdLFsibWF4Il0sWyJ3ZSJdXQ%3D%3D/meta%3AeyJzcmNCdWNrZXQiOiJiemdsZmlsZXMifQ%3D%3D.png" />
+</span>
+
+</figure></section></div><div class="zoogle-feature block layout_full" data-block-id="14821421" id="feature_block_14821421"><section class="feature text_feature" data-feature-id="3343926" data-controller="content-width" data-content-width-name="feature" id="text_feature_3343926"><div data-controller="zoogle-video" data-action="message@window->zoogle-video#handleVimeoPostMessage"><h3 style="text-align:center;"><strong>we are the makers</strong></h3><p style="text-align:justify;"><span class="text-big">A resident ensemble of multi-hyphenates. We create and cultivate <i>Live Arts</i>. We celebrate and value the differences in our cultural, educational, social, and identity backgrounds. We provide programming and support for emerging artists to realize their creative dreams in collaboration with the resident ensemble. It’s important to us that the rooms we create are diverse, the work that we make excites us, and the collaboration we build is reciprocal. We use communal live arts to inspire the next generation of artists and audiences, ignite new passions, foster new relationships, and reimagine the future of Ensemble Practice.</span></p></div></section></div>
+</div>
+</div>
+</moda-section></moda-sections></div>
+    </div>
+
+    
+      <div id="footer-wrap">
+        
+
+  <footer id="site-wide-footer" class="site-wide-footer"><moda-sections class="zoogle-content" data-arrangement-id="3626557" data-controller="content-width"><moda-section class="moda m-section m-shape m-masked m-style-feature-row-10482762 zoogle-columns zoogle-columns-2 zoogle-columns-50-50 default-section-style padding-none title-alignment-left block block-row layout_full" data-row-id="10482762" id="feature_row_10482762" variant="1">
+  
+  
+
+  
+
+  <div class="zoogle-columns-inner site-wrap">
+    
+
+
+    
+      <div class="zoogle-column zoogle-column-1-of-2 col_1_of_2 layout_half" data-column-id="12443346" id="feature_column_12443346">
+</div><div class="zoogle-column zoogle-column-2-of-2 col_2_of_2 layout_half" data-column-id="29684965" id="feature_column_29684965">
+</div>
+</div>
+    <div class="zoogle-columns-inner site-wrap">  <div class="injected-footer">
+  <footer id="page-footer" data-controller="session" data-session-url-value="/go/member/profile">
+
+    <div class="zoogle-feature block layout_full" data-block-id="597092" id="sitewide_block_597092"><section class="feature text_feature" data-feature-id="2815312" data-controller="content-width" data-content-width-name="feature" id="text_feature_2815312"><div data-controller="zoogle-video" data-action="message@window->zoogle-video#handleVimeoPostMessage"><p>The Makers' Ensemble, 281 N. 7th St. Brooklyn, NY 11211</p></div></section></div>
+
+
+    <p class="hide" data-controller="attributions">
+  Some images &copy; <span data-attributions-target="list"></span>
+</p>
+
+    <nav>
+  <ul>
+      <li class="if-logged-in"><a class="no-pjax link" data-turbo="false" rel="nofollow" data-method="delete" href="/user_sessions/logout">Log out</a></li>
+  </ul>
+</nav>
+
+    
+  </footer>
+</div>
+
+
+</div>
+</moda-section></moda-sections></footer>
+
+      </div>
+    
+  </div>
+</div>
+
+</div>
+
+		</div>
+		<script type="text/javascript">
+var _zaq = _zaq || [];
+var dntStatus = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+var dontTrack = dntStatus === true || dntStatus === "1";
+var inEditor = document.querySelector('.fieri') !== null;
+
+if (!dontTrack && !inEditor) {
+  _zaq.push(['_setWebsite', '423111']);
+  _zaq.push(['_setZone', 'Eastern Time (US &amp; Canada)']);
+  _zaq.push(['_setHash', '7c5dda8434721cd0ece6c7ea3bbf92e2']);
+  _zaq.push(['_trackPage', '3018030']);
+
+  (function() {
+    var zs = document.createElement('script'); zs.type = 'text/javascript'; zs.async = true;
+    zs.src = "https://stats.zoogletools.net/stats.js?v=1";
+    zs.id = "zstats";
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(zs, s);
+  })();
+}
+</script>
+
+		
+			
+		
+
+</div>  </div>
+</div></body></html>

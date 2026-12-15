@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="p:domain_verify" content="d590e955e90321ab9b9df4b10406d01f"/>
+        <link rel="icon" type="image/png" href="/favicon.png">
+        <link rel="home" href="https://irishartscenter.org/" />
+        <link rel="canonical" href="https://irishartscenter.org/" />
+        <title>What's On - Irish Arts Center</title>
+			
+        <!-- Analytics -->
+        
+            
+                <!-- Facebook Pixel Code -->
+          	  <script>
+          	  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          	  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+          	  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+          	  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+          	  document,'script','//connect.facebook.net/en_US/fbevents.js');
+          	  // Insert Your Facebook Pixel ID below.
+          	  fbq('init', '2027986843936108');
+          	  fbq('track', 'PageView');
+          	  </script>
+          	  <!-- Insert Your Facebook Pixel ID below. -->
+          	  <noscript><img height="1" width="1" style="display:none"
+          	  src="https://www.facebook.com/tr?id=2027986843936108&amp;ev=PageView&amp;noscript=1"
+          	  /></noscript>
+          	  <!-- End Facebook Pixel Code -->
+            
+        
+            
+                <!-- Google Tag Manager -->
+          	  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          	  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          	  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          	  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          	  })(window,document,'script','dataLayer','GTM-N5VTDG');</script>
+
+          	  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          	  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          	  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          	  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          	  })(window,document,'script','dataLayer','GTM-TZLQ3W');</script>
+          	  <!-- End Google Tag Manager -->
+            
+        
+            
+                <!-- Leadacity -->
+          	  <script type="text/javascript">
+          		var _lac = { "clientID" : 74 };
+          		(function(){
+          		var lcJS = document.createElement("script");
+          		lcJS.type = "text/javascript"; lcJS.async = true;
+          		lcJS.src = "//www.leadacity.net/load/app/js/" + Math.random().toString().slice(2,11);
+          		document.getElementsByTagName("head")[0].appendChild(lcJS);
+          		})();
+          	  </script>
+          	  <!-- End Leadacity -->
+            
+        
+            
+        
+    
+        <link rel="preload" as="style" href="https://irishartscenter.org/build/assets/app-Cr-SybC6.css" /><link rel="stylesheet" href="https://irishartscenter.org/build/assets/app-Cr-SybC6.css" />
+    </head>
+    <body class="font-sans leading-normal text-gray-950">
+
+	    <!-- Analytics -->
+        
+            
+        
+            
+        
+            
+        
+            
+                <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-N5VTDG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-TZLQ3W"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+            
+        
+
+        <!-- Header -->
+	    <style>
+  /* Hide the default browser "X" clear button in search inputs */
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    display: none;
+  }
+  input[type="search"] {
+    -moz-appearance: textfield; /* Firefox */
+  }
+</style>
+<div 
+    id="sticky-header"
+    x-data="{ isSearchOpen: false, hideHeader: false }"
+    x-init="
+        const hideAfter = 380;
+        window.addEventListener('scroll', () => {
+            hideHeader = window.scrollY > hideAfter;
+        });
+    "
+    :class="hideHeader ? '-translate-y-full' : 'translate-y-0'"
+    class="sticky top-0 relative transition-transform duration-300 z-50"
+>
+    <!-- ========== HEADER ========== -->
+    <header 
+        class="flex flex-wrap lg:justify-start lg:flex-nowrap w-full bg-white border-b border-gray-200 text-sm"
+    >
+        <nav class="max-w-[85rem] w-full mx-auto px-4 lg:flex lg:items-start lg:justify-between lg:px-8">
+            <div class="flex items-center justify-between pt-5 pb-4 lg:pt-6 lg:pb-0 flex-row-reverse lg:flex-row">
+                <a class="flex-none font-semibold text-xl text-black focus:outline-none focus:opacity-80" href="/" aria-label="Brand">
+                    <img src="https://irishartscenter.nyc3.digitaloceanspaces.com/images/global/irish-arts-center-logo.svg" alt="Irish Arts Center Logo" class="h-[15px] xl:h-5 w-auto">
+                </a>
+                <div class="lg:hidden">
+                    <button type="button" class="hs-collapse-toggle size-9 flex justify-center items-center text-sm font-semibold  text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none" id="hs-navbar-sticky-footer-collapse" 
+                    
+                        
+                        data-drawer-target="drawer-disabled-backdrop" data-drawer-toggle="drawer-disabled-backdrop" data-drawer-backdrop="false" aria-controls="drawer-disabled-backdrop"
+                    
+                    >
+                        <svg class="hs-collapse-open:hidden shrink-0 size-7" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+                        <svg class="hs-collapse-open:block hidden shrink-0 size-7" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="hs-navbar-sticky-footer" class="hidden hs-collapse overflow-hidden transition-all duration-300 basis-full grow lg:flex justify-end space-x-8" aria-labelledby="hs-navbar-sticky-footer-collapse">
+
+                <div class="pt-5">
+                    <div class="flex flex-col gap-6 mt-5 lg:flex-row lg:items-center lg:justify-end text-[14.4px] xl:text-[16px] lg:mt-0 lg:ps-5">
+                        <a href="/whats-on" class="font-medium text-gray-950 hover:text-primary-600 focus:outline-none focus:text-gray-400">What&#039;s On</a>
+                        <a href="/classes" class="font-medium text-gray-950 hover:text-primary-600 focus:outline-none focus:text-gray-400">Classes</a>
+                        <a href="/about" class="font-medium text-gray-950 hover:text-primary-600 focus:outline-none focus:text-gray-400">About</a>
+                        <a href="/membership" class="font-medium text-gray-950 hover:text-primary-600 focus:outline-none focus:text-gray-40">Membership</a>
+                        <a href="/support" class="font-medium text-gray-950 hover:text-primary-600 focus:outline-none focus:text-gray-400">Support</a>
+                        <a href="/capital-campaign/the-campaign" class="font-medium text-gray-950 hover:text-primary-600 focus:outline-none focus:text-gray-400">Capital Campaign</a>
+                    </div>
+            
+                    <div class="flex flex-col gap-5 lg:mt-1 xl:mt-2 lg:flex-row lg:items-center lg:justify-end">
+                        <a href="/digital" id="" target="" class="font-light text-gray-950 hover:text-gray-800 focus:outline-none focus:text-gray-400">Watch &amp; Listen</a>
+                        <a href="#newsletter_sign_up" 
+                            id="sign_up_button" 
+                            @click.prevent="document.getElementById('newsletter_sign_up')?.scrollIntoView({ behavior: 'smooth' })"
+                            class="font-light text-gray-950 hover:text-gray-800 focus:outline-none focus:text-gray-400">Sign Up</a>
+                        <a href="https://tickets.irishartscenter.org/account/login?ReturnUrl=%2faccount%2fupcomingevents" id="" target="_blank" class="font-light text-gray-950 hover:text-gray-800 focus:outline-none focus:text-gray-400">My Account</a>
+                    </div>
+                </div>
+
+                <div class="flex flex-col xl:flex-row mt-5 lg:items-center lg:justify-center lg:mt-0 h-full">
+                    <a href="/whats-on" class="book-tickets-cta flex flex-col h-10 xl:h-24 text-gray-800 text-md bg-primary-600 hover:bg-opacity-75 hover:text-opacity-75 justify-center xl:space-y-2 px-2 xl:px-8 py-0 xl:py-3">
+                        <div class="hidden flex-col xl:flex justify-center">Book Tickets</div>
+                        <div class="w-full flex justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" class="w-8 xl:w-8 h-5 xl:h-6"><path d="M0 96L0 64l32 0 512 0 32 0 0 32 0 80 0 32c-26.5 0-48 21.5-48 48s21.5 48 48 48l0 32 0 80 0 32-32 0L32 448 0 448l0-32 0-80 0-32c26.5 0 48-21.5 48-48s-21.5-48-48-48l0-32L0 96zm32 86.7C60.3 195 80 223.2 80 256s-19.7 61-48 73.3L32 416l512 0 0-86.7c-28.3-12.3-48-40.5-48-73.3s19.7-61 48-73.3L544 96 32 96l0 86.7z"/></svg></div>
+                    </a>
+                    <div class="flex h-10 xl:h-24 bg-gray-100 hover:bg-primary-600 hover:text-white">
+                        <button 
+                            id="toggleSearchButton" 
+                            class="search-button w-12 xl:w-20 xl:px-5 h-full flex items-center justify-center"
+                            x-on:click="isSearchOpen = !isSearchOpen; if (isSearchOpen) { $nextTick(() => $refs.searchInput.focus()) }"
+                        >
+                            <svg id="searchIcon" x-show="!isSearchOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="w-5 xl:w-6 h-5 xl:h-6"><path d="M384 208A176 176 0 1 0 32 208a176 176 0 1 0 352 0zM343.3 366C307 397.2 259.7 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 51.7-18.8 99-50 135.3L507.3 484.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L343.3 366z"/></svg>
+                            <svg id="closeIcon" x-show="isSearchOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-6 h-6" style="display: none;" fill="currentColor"><path d="M420.7 36.7c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L246.6 256 443.3 452.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L224 278.6 27.3 475.3c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6L201.4 256 4.7 59.3c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L224 233.4 420.7 36.7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+
+
+
+        
+        <div id="drawer-disabled-backdrop" class="fixed top-[72px] left-0 z-40 h-screen py-4 overflow-y-auto transition-transform -translate-x-full bg-gray-100 w-64" tabindex="-1" aria-labelledby="drawer-disabled-backdrop-label">
+            <div class="overflow-y-auto">
+                <ul class="space-y-2 font-medium">
+
+                    
+
+                        
+                        
+                            <a href="/" class="block breadcrumb-item max-w-3xl text-base font-normal px-7 py-2.5 ">Home</a>
+
+                        
+                        
+                            <!-- <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-1000 group">
+                            </a> -->
+                        
+                    
+
+                        
+                            
+                            <div x-data="{ 
+                                activeAccordion: '', 
+                                setActiveAccordion(id) { 
+                                    this.activeAccordion = (this.activeAccordion == id) ? '' : id 
+                                } 
+                            }" class="relative w-full mx-auto text-sm font-normal">
+                                
+                                <div x-data="{ id: $id('accordion') }" :class="{ 'text-gray-950': activeAccordion==id, 'text-gray-950 hover:text-neutral-900': activeAccordion!=id }" class="cursor-pointer group">
+                                    <button @click="setActiveAccordion(id)" class="flex items-center justify-between w-full px-7 py-2.5 text-gray-800 text-base text-left select-none hover:text-white hover:bg-primary-600" :class="{'bg-white': activeAccordion==id}">
+                                        <a href="/whats-on" class="inline-block max-w-3xl">What's On</a>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="w-4 h-4 duration-300 ease-out" :class="{ 'rotate-[90deg]': activeAccordion==id }" fill="currentColor"><path d="M321.9 256l-17 17L113 465l-17 17L62.1 448l17-17 175-175L79 81l-17-17L96 30.1l17 17L305 239l17 17z"/></svg>
+                                    </button>
+                                    <div x-show="activeAccordion==id" x-collapse x-cloak class="pl-16 pt-2">
+                                        
+                                        
+                                            
+                                            <a href="/whats-on" class="block breadcrumb-item text-sm font-normal py-1.5 text-primary-600">All Events</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=music" class="block breadcrumb-item text-sm font-normal py-1.5 ">Music</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=theatre" class="block breadcrumb-item text-sm font-normal py-1.5 ">Theatre</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=literature" class="block breadcrumb-item text-sm font-normal py-1.5 ">Literature</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=film" class="block breadcrumb-item text-sm font-normal py-1.5 ">Film</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=visual-arts" class="block breadcrumb-item text-sm font-normal py-1.5 ">Visual Arts</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=language" class="block breadcrumb-item text-sm font-normal py-1.5 ">Language</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=kids-family" class="block breadcrumb-item text-sm font-normal py-1.5 ">Kids & Family</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=community" class="block breadcrumb-item text-sm font-normal py-1.5 ">Community</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=education" class="block breadcrumb-item text-sm font-normal py-1.5 ">Education</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=special-events" class="block breadcrumb-item text-sm font-normal py-1.5 ">Special Events</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=words-music" class="block breadcrumb-item text-sm font-normal py-1.5 ">Words & Music</a>
+
+                                        
+                                            
+                                            <a href="/whats-on?categories=residences-partnerships" class="block breadcrumb-item text-sm font-normal py-1.5 ">Residences & Partnerships</a>
+
+                                        
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        
+                        
+                            <!-- <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-1000 group">
+                            </a> -->
+                        
+                    
+
+                        
+                            
+                            <div x-data="{ 
+                                activeAccordion: '', 
+                                setActiveAccordion(id) { 
+                                    this.activeAccordion = (this.activeAccordion == id) ? '' : id 
+                                } 
+                            }" class="relative w-full mx-auto text-sm font-normal">
+                                
+                                <div x-data="{ id: $id('accordion') }" :class="{ 'text-gray-950': activeAccordion==id, 'text-gray-950 hover:text-neutral-900': activeAccordion!=id }" class="cursor-pointer group">
+                                    <button @click="setActiveAccordion(id)" class="flex items-center justify-between w-full px-7 py-2.5 text-gray-800 text-base text-left select-none hover:text-white hover:bg-primary-600" :class="{'bg-white': activeAccordion==id}">
+                                        <a href="/classes" class="inline-block max-w-3xl">Classes</a>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="w-4 h-4 duration-300 ease-out" :class="{ 'rotate-[90deg]': activeAccordion==id }" fill="currentColor"><path d="M321.9 256l-17 17L113 465l-17 17L62.1 448l17-17 175-175L79 81l-17-17L96 30.1l17 17L305 239l17 17z"/></svg>
+                                    </button>
+                                    <div x-show="activeAccordion==id" x-collapse x-cloak class="pl-16 pt-2">
+                                        
+                                        
+                                            
+                                            <a href="/whats-on-classes" class="block breadcrumb-item text-sm font-normal py-1.5 ">All Classes</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=fiddle" class="block breadcrumb-item text-sm font-normal py-1.5 ">Fiddle</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=concertina" class="block breadcrumb-item text-sm font-normal py-1.5 ">Concertina</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=celtic-harp" class="block breadcrumb-item text-sm font-normal py-1.5 ">Celtic Harp</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=bodhran" class="block breadcrumb-item text-sm font-normal py-1.5 ">Bodhran</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=tin-whistle" class="block breadcrumb-item text-sm font-normal py-1.5 ">Tin Whistle</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=mixed-instruments" class="block breadcrumb-item text-sm font-normal py-1.5 ">Mixed Instruments</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=language" class="block breadcrumb-item text-sm font-normal py-1.5 ">Language</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=dance" class="block breadcrumb-item text-sm font-normal py-1.5 ">Dance</a>
+
+                                        
+                                            
+                                            <a href="/whats-on-classes?categories=literary-arts" class="block breadcrumb-item text-sm font-normal py-1.5 ">Literary Arts</a>
+
+                                        
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        
+                        
+                            <!-- <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-1000 group">
+                            </a> -->
+                        
+                    
+
+                        
+                            
+                            <div x-data="{ 
+                                activeAccordion: '', 
+                                setActiveAccordion(id) { 
+                                    this.activeAccordion = (this.activeAccordion == id) ? '' : id 
+                                } 
+                            }" class="relative w-full mx-auto text-sm font-normal">
+                                
+                                <div x-data="{ id: $id('accordion') }" :class="{ 'text-gray-950': activeAccordion==id, 'text-gray-950 hover:text-neutral-900': activeAccordion!=id }" class="cursor-pointer group">
+                                    <button @click="setActiveAccordion(id)" class="flex items-center justify-between w-full px-7 py-2.5 text-gray-800 text-base text-left select-none hover:text-white hover:bg-primary-600" :class="{'bg-white': activeAccordion==id}">
+                                        <a href="/about" class="inline-block max-w-3xl">About</a>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="w-4 h-4 duration-300 ease-out" :class="{ 'rotate-[90deg]': activeAccordion==id }" fill="currentColor"><path d="M321.9 256l-17 17L113 465l-17 17L62.1 448l17-17 175-175L79 81l-17-17L96 30.1l17 17L305 239l17 17z"/></svg>
+                                    </button>
+                                    <div x-show="activeAccordion==id" x-collapse x-cloak class="pl-16 pt-2">
+                                        
+                                        
+                                            
+                                            <a href="/team" class="block breadcrumb-item text-sm font-normal py-1.5 ">Our Team</a>
+
+                                        
+                                            
+                                            <a href="/careers" class="block breadcrumb-item text-sm font-normal py-1.5 ">Careers / Internships</a>
+
+                                        
+                                            
+                                            <a href="/press" class="block breadcrumb-item text-sm font-normal py-1.5 ">Press</a>
+
+                                        
+                                            
+                                            <a href="/submissions" class="block breadcrumb-item text-sm font-normal py-1.5 ">Submissions</a>
+
+                                        
+                                            
+                                            <a href="/contact" class="block breadcrumb-item text-sm font-normal py-1.5 ">Contact Us</a>
+
+                                        
+                                            
+                                            <a href="/faq" class="block breadcrumb-item text-sm font-normal py-1.5 ">FAQ</a>
+
+                                        
+                                            
+                                            <a href="/event/gift-card" class="block breadcrumb-item text-sm font-normal py-1.5 ">Gift Cards</a>
+
+                                        
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        
+                        
+                            <!-- <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-1000 group">
+                            </a> -->
+                        
+                    
+
+                        
+                        
+                            <a href="/membership" class="block breadcrumb-item max-w-3xl text-base font-normal px-7 py-2.5 ">Membership</a>
+
+                        
+                        
+                            <!-- <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-1000 group">
+                            </a> -->
+                        
+                    
+
+                        
+                            
+                            <div x-data="{ 
+                                activeAccordion: '', 
+                                setActiveAccordion(id) { 
+                                    this.activeAccordion = (this.activeAccordion == id) ? '' : id 
+                                } 
+                            }" class="relative w-full mx-auto text-sm font-normal">
+                                
+                                <div x-data="{ id: $id('accordion') }" :class="{ 'text-gray-950': activeAccordion==id, 'text-gray-950 hover:text-neutral-900': activeAccordion!=id }" class="cursor-pointer group">
+                                    <button @click="setActiveAccordion(id)" class="flex items-center justify-between w-full px-7 py-2.5 text-gray-800 text-base text-left select-none hover:text-white hover:bg-primary-600" :class="{'bg-white': activeAccordion==id}">
+                                        <a href="/support" class="inline-block max-w-3xl">Support</a>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="w-4 h-4 duration-300 ease-out" :class="{ 'rotate-[90deg]': activeAccordion==id }" fill="currentColor"><path d="M321.9 256l-17 17L113 465l-17 17L62.1 448l17-17 175-175L79 81l-17-17L96 30.1l17 17L305 239l17 17z"/></svg>
+                                    </button>
+                                    <div x-show="activeAccordion==id" x-collapse x-cloak class="pl-16 pt-2">
+                                        
+                                        
+                                            
+                                            <a href="/special-events" class="block breadcrumb-item text-sm font-normal py-1.5 ">Special Events</a>
+
+                                        
+                                            
+                                            <a href="/claddagh-circle" class="block breadcrumb-item text-sm font-normal py-1.5 ">Claddagh Circle</a>
+
+                                        
+                                            
+                                            <a href="/capital-campaign/the-campaign" class="block breadcrumb-item text-sm font-normal py-1.5 ">Capital Campaign</a>
+
+                                        
+                                            
+                                            <a href="/membership" class="block breadcrumb-item text-sm font-normal py-1.5 ">Membership</a>
+
+                                        
+                                            
+                                            <a href="/education-fund" class="block breadcrumb-item text-sm font-normal py-1.5 ">Education Fund</a>
+
+                                        
+                                            
+                                            <a href="/corporate-sponsorship" class="block breadcrumb-item text-sm font-normal py-1.5 ">Corporate Sponsorship</a>
+
+                                        
+                                            
+                                            <a href="/institutional-support" class="block breadcrumb-item text-sm font-normal py-1.5 ">Institutional Support</a>
+
+                                        
+                                            
+                                            <a href="/planned-giving" class="block breadcrumb-item text-sm font-normal py-1.5 ">Planned Giving</a>
+
+                                        
+                                            
+                                            <a href="/support" class="block breadcrumb-item text-sm font-normal py-1.5 ">Support</a>
+
+                                        
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        
+                        
+                            <!-- <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-1000 group">
+                            </a> -->
+                        
+                    
+
+                        
+                            
+                            <div x-data="{ 
+                                activeAccordion: '', 
+                                setActiveAccordion(id) { 
+                                    this.activeAccordion = (this.activeAccordion == id) ? '' : id 
+                                } 
+                            }" class="relative w-full mx-auto text-sm font-normal">
+                                
+                                <div x-data="{ id: $id('accordion') }" :class="{ 'text-gray-950': activeAccordion==id, 'text-gray-950 hover:text-neutral-900': activeAccordion!=id }" class="cursor-pointer group">
+                                    <button @click="setActiveAccordion(id)" class="flex items-center justify-between w-full px-7 py-2.5 text-gray-800 text-base text-left select-none hover:text-white hover:bg-primary-600" :class="{'bg-white': activeAccordion==id}">
+                                        <a href="/capital-campaign/the-campaign" class="inline-block max-w-3xl">Capital Campaign</a>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="w-4 h-4 duration-300 ease-out" :class="{ 'rotate-[90deg]': activeAccordion==id }" fill="currentColor"><path d="M321.9 256l-17 17L113 465l-17 17L62.1 448l17-17 175-175L79 81l-17-17L96 30.1l17 17L305 239l17 17z"/></svg>
+                                    </button>
+                                    <div x-show="activeAccordion==id" x-collapse x-cloak class="pl-16 pt-2">
+                                        
+                                        
+                                            
+                                            <a href="/capital-campaign/the-campaign" class="block breadcrumb-item text-sm font-normal py-1.5 ">The Campaign</a>
+
+                                        
+                                            
+                                            <a href="/capital-campaign/the-building" class="block breadcrumb-item text-sm font-normal py-1.5 ">The Building</a>
+
+                                        
+                                            
+                                            <a href="/capital-campaign/the-impact" class="block breadcrumb-item text-sm font-normal py-1.5 ">The Impact</a>
+
+                                        
+                                            
+                                            <a href="/capital-campaign/who-we-are" class="block breadcrumb-item text-sm font-normal py-1.5 ">Who We Are</a>
+
+                                        
+                                            
+                                            <a href="/capital-campaign/learn-more" class="block breadcrumb-item text-sm font-normal py-1.5 ">Join the Campaign</a>
+
+                                        
+                                            
+                                            <a href="/capital-campaign/campaign-press" class="block breadcrumb-item text-sm font-normal py-1.5 ">Campaign Press</a>
+
+                                        
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        
+                        
+                            <!-- <a href="#" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-1000 group">
+                            </a> -->
+                        
+                    
+
+                    <a href="/whats-on" class="book-tickets-cta flex items-center justify-between w-full text-gray-800 text-base bg-primary-600 hover:bg-opacity-75 hover:text-opacity-75 px-7 py-2.5">
+                        <div class="inline-block max-w-3xl">Book Tickets</div>
+                        <div class="justify-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" class="w-6 h-4"><path d="M0 96L0 64l32 0 512 0 32 0 0 32 0 80 0 32c-26.5 0-48 21.5-48 48s21.5 48 48 48l0 32 0 80 0 32-32 0L32 448 0 448l0-32 0-80 0-32c26.5 0 48-21.5 48-48s-21.5-48-48-48l0-32L0 96zm32 86.7C60.3 195 80 223.2 80 256s-19.7 61-48 73.3L32 416l512 0 0-86.7c-28.3-12.3-48-40.5-48-73.3s19.7-61 48-73.3L544 96 32 96l0 86.7z"/></svg></div>
+                    </a>
+
+                    
+                        <a href="/digital" class="block breadcrumb-item max-w-3xl text-sm px-7 pt-2.5 font-normal">Watch & Listen</a>
+                    
+                        <a href="https://tickets.irishartscenter.org/account/login?ReturnUrl=%2faccount%2fupcomingevents" class="block breadcrumb-item max-w-3xl text-sm px-7 pt-2.5 font-normal">My Account</a>
+                    
+                    
+                </ul>
+            </div>
+        </div>
+
+
+
+
+
+
+
+    </header>
+    <!-- ========== END HEADER ========== -->
+
+    <!-- Search Form Container -->
+    <div 
+      id="searchFormContainer" 
+      x-cloak
+      x-show="isSearchOpen" 
+      x-transition:enter="transition-max-height ease-in-out duration-300 overflow-hidden"
+      x-transition:enter-start="max-h-0"
+      x-transition:enter-end="max-h-screen" 
+      x-transition:leave="transition-max-height ease-in-out duration-200 overflow-hidden"
+      x-transition:leave-start="max-h-screen" 
+      x-transition:leave-end="max-h-0"
+      class="absolute left-0 right-0 w-full bg-gray-100 py-4 border-b border-gray-200 z-40"
+    >
+      <form action="/search/results" method="GET" class="max-w-[85rem] w-full mx-auto px-8 flex items-center">
+        <input 
+          type="search" 
+          name="q" 
+          id="searchInput" 
+          x-ref="searchInput"
+          class="py-1.5 px-0 block w-full text-5xl text-gray-500 font-light bg-transparent border-0 focus:outline-none focus:ring-0 flex-grow" 
+          placeholder="Search"
+          placeholder-class="text-gray-800"
+        >
+        <button type="submit" class="ml-4 text-gray-500 hover:text-gray-900 focus:outline-none" aria-label="Submit search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="w-8 h-8">
+            <path d="M384 208A176 176 0 1 0 32 208a176 176 0 1 0 352 0zM343.3 366C307 397.2 259.7 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 51.7-18.8 99-50 135.3L507.3 484.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L343.3 366z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+</div> <!-- End of x-data wrapper -->
+      
+        <!-- ========== MAIN CONTENT ========== -->
+        <main id="content" class="shrink-0">
+            
+            <div class="min-h-[40rem] mx-auto">
+                <header class="h-[224px] sm:h-[352px] lg:h-[440px] bg-center bg-cover mb-12" style="background-image: url('https://irishartscenter-glide.nyc3.cdn.digitaloceanspaces.com/glide/production/containers/spaces_images/images/pages/whats-on/whats-on_banner.png/bd27d12b8ed6beaeeba85b0bd0bc883b/whats-on_banner.png');">
+    <div class="container max-w-[85rem] mx-auto h-full flex items-center pl-4 sm:pl-6 lg:pl-8 ">
+        <div class="image-header-text max-w-[70%] sm:max-w-1/2 w-3/4 sm:w-1/2 space-y-2 text-3.5xl lg:text-5.5xl leading-normal text-white">
+            <h1></h1>
+            <div class="small-header-text text-lg md:text-xl xl:text-2xl leading-tight lg:leading-normal"></div>
+        </div>
+    </div>
+</header>
+
+<div class="container max-w-[85rem] mx-auto px-6 sm:px-6 lg:px-8 my-16">
+    <!-- The entire events section (calendar, filters, list) will be handled by the Vue component -->
+    <div 
+        id="events-calendar"
+        
+            data-brochures="[{&quot;brochure&quot;:&quot;The Fall 2026 \/ Spring 2027 Brochure&quot;,&quot;pdf&quot;:{&quot;url&quot;:&quot;https:\/\/issuu.com\/irishartscenter\/docs\/irish_arts_center_2026_2027_brochure&quot;,&quot;text&quot;:null,&quot;target&quot;:&quot;_blank&quot;},&quot;id&quot;:&quot;mah3lq5w&quot;,&quot;type&quot;:&quot;brochure&quot;}]"
+        
+    >
+        <!-- EventCalendar.vue component is mounted here by app.js -->
+        <!-- It will contain the calendar, filters, AND the event list by month -->
+    </div>
+</div>
+
+            </div>
+            
+        </main>
+        <!-- ========== END MAIN CONTENT ========== -->
+
+        
+        
+            <section class="connect-with-us bg-neutral-100 py-8 mt-12" id="newsletter_sign_up">
+    <div class="container flex justify-start items-center max-w-[85rem] mx-auto space-x-8 px-6 sm:px-6 lg:px-8 py-2">
+      <h2 class="text-4xl font-light pb-2">Subscribe to Our Newsletter</h2>
+    
+      <div class="text-xl">
+        <div class="flex gap-6">
+          <a href="https://pages.wordfly.com/irishartscenter/pages/Subscribe/" target="_blank" class="bg-white text-primary-600 hover:text-white hover:bg-primary-600 px-4 py-3">Subscribe</a>
+        </div>
+      </div>
+  
+    </div>
+</section>
+        
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="mt-auto py-3">
+            <div class="max-w-[85rem] mx-auto px-6 sm:px-6 lg:px-8">
+                <!-- Footer -->
+
+<footer id="footer" class="mt-12 mb-16">
+  
+  <div class="container flex text-stone-900 font-light text-[10px] sm:text-sm md:text-base">
+  
+    <div class="footer-info w-1/2 md:w-2/5 lg:w-1/3">
+
+        <a class="text-sm md:text-base lg:text-lg font-normal">Irish Arts Center</a>
+        <div class="sub-links mt-1">
+          <a>726 11th Avenue<br>
+            (bet. 51st & 52nd)<br>
+            New York, NY 10019</a>
+        </div>
+  
+        <a class="block text-sm sm:text-base md:text-lg font-normal mt-8">Get in Touch</a>
+        <div class="sub-links">
+          <a class="sub-link" href="mailto:info@irishartscenter.org">info@irishartscenter.org</a>
+          <a class="block">212–757–3318</a>
+        </div>
+      
+    </div>
+  
+    <nav class="footer-navigation sm:flex w-1/2 md:w-3/5 lg:w-2/3 gap-8 lg:gap-16 justify-end md:mr-8 lg:mr-16 xl:mr-40">
+      
+      <div class="min-w-40">
+        <a href="/whats-on" class="block text-sm md:text-base lg:text-lg font-normal">What&#039;s On</a>
+  
+        <a href="/classes" class="block text-sm md:text-base lg:text-lg font-normal mt-3">Classes</a>
+  
+        <a href="/about" class="block text-sm md:text-base lg:text-lg font-normal mt-3">About</a>
+  
+        <div class="sub-links mt-1">
+          <a href="/team" class="block">Our Team</a>
+  
+          <a href="/careers" class="block">Careers / Internships</a>
+  
+          <a href="/access" class="block">ACCESS the New Irish Arts Center</a>
+  
+          <a href="/our-commitment-to-antiracism" class="block">Our Commitment to Antiracism and Equity</a>
+  
+          <a href="/press" class="block">Press</a>
+  
+          <a href="/submissions" class="block">Submissions</a>
+  
+          <a href="/keeping-you-safe-at-the-new-irish-arts-center" class="block">Keeping You Safe</a>
+        </div>
+      </div>
+      
+      <div class="min-w-40">
+        <a href="https://app.termly.io/policy-viewer/policy.html?policyUUID=0e2d36f1-18c4-4748-a904-be994d6541e0"  class="block">Privacy Policy</a>
+  
+        <a href="/contact" class="block">Contact Us</a>
+        
+        <a href="/capital-campaign/the-campaign" class="block text-sm md:text-base lg:text-lg font-normal mt-5">Capital Campaign</a>
+  
+        <a href="/support" class="block text-sm md:text-base lg:text-lg font-normal mt-3">Support IAC</a>
+  
+        <a href="/membership" class="block text-sm md:text-base lg:text-lg font-normal mt-3">Become a Member</a>
+  
+        <a href="/past-events" class="block text-sm md:text-base lg:text-lg font-normal mt-3">Past Events</a>
+  
+        <a href="/digital" class="block text-sm md:text-base lg:text-lg font-normal mt-3">Watch &amp; Listen</a>
+  
+        <a href="https://tickets.irishartscenter.org/account/login" class="block text-sm md:text-base lg:text-lg font-normal mt-3">Login</a>
+  
+        <a href="/faq" class="block text-sm md:text-base lg:text-lg font-normal mt-3">FAQ</a>
+      </div>
+
+    </nav>
+
+  </div>
+  
+  <span class="footer-copyright block text-stone-400 font-light text-sm md:text-base mt-10">© 2025 Irish Arts Center</span>
+
+</footer>
+            </div>
+        </footer>
+        <!-- ========== END FOOTER ========== -->
+
+        <link rel="preload" as="style" href="https://irishartscenter.org/build/assets/app-LlzATnxk.css" /><link rel="modulepreload" as="script" href="https://irishartscenter.org/build/assets/app-Xc_MC9IZ.js" /><link rel="stylesheet" href="https://irishartscenter.org/build/assets/app-LlzATnxk.css" /><script type="module" src="https://irishartscenter.org/build/assets/app-Xc_MC9IZ.js"></script>
+        <script src="/js/siema.min.js"></script>
+        <script src="/js/carousel.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+
+    </body>
+</html>

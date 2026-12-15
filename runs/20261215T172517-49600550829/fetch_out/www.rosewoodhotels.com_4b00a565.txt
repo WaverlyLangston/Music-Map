@@ -1,0 +1,4129 @@
+
+<!DOCTYPE HTML>
+<html lang="en" dir="ltr" data-cart-flow-enabled="false" data-add-on-enabled="false" data-add-on-page-available="false">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <head>
+    <meta charset="UTF-8"/>
+    <title>Events</title>
+    
+
+    <meta name="mode" content="publish"/>
+    <meta name="content-page-ref" content="x2u1Y2v8S86GMz2l0LiXPfzuGEvDC2mVl3PzNtxR08ngMSntkUC_3YYHeIdHMv9WwdwZPcW8KRkkkYbeG-h1qNMKpSUHSC29pU0w0gp7y6M"/>
+<script defer="defer" type="text/javascript" src="https://rum.hlx.page/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js" data-routing="program=139159,environment=1417131,tier=publish"></script>
+<link rel="canonical" href="https://www.rosewoodhotels.com/en/the-carlyle-new-york/events"/>
+    <link rel="icon" type="image/png" href="/content/dam/rosewoodhotels/icons/Favicon.png"/>
+	
+	<meta property="og:title" content="Events"/>
+    <meta property="og:type" content="website"/>
+    
+    <meta property="og:url" content="https://www.rosewoodhotels.com/en/the-carlyle-new-york/events"/>
+    
+    
+    
+	
+    <script src="https://assets.adobedtm.com/96a4e35549e7/32fbc8bc569f/launch-864e2cd1ad08.min.js" async></script>
+    
+    <script>
+        /* CBC2-5290: Safari, Back/Forward over the Elite B2C login history entry. While B2C still has a session the
+           entry redirects straight back to the post-login page, so in Safari Back seems to do nothing; with the login
+           on elite-login*.rosewoodhotels.com (same site as www) Safari even renders that page under the login URL with
+           every relative asset broken. Step over the login entry in the direction the user was travelling, as Chrome
+           does. www pages record the page shown last so the direction is known. */
+        (function () {
+            var host = location.hostname;
+            var lastPageCookie = 'rwEliteLastPage';
+            var normalise = function (path) { return path.replace(/\.html$/, '').replace(/\/+$/, ''); };
+            var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + lastPageCookie + '=([^;]*)'));
+            var lastPage = match ? decodeURIComponent(match[1]) : '';
+            if (/^www(-[a-z0-9]+)?\.rosewoodhotels\.com$/i.test(host)) {
+                // Only signed-in Elite users can be bounced by the B2C session; leave every other visit untouched.
+                if (!/(^|;\s*)eliteLoginInfo=/.test(document.cookie)) {
+                    return;
+                }
+                var navigation = window.performance && performance.getEntriesByType
+                    ? performance.getEntriesByType('navigation')[0] : null;
+                var state = history.state;
+                var referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
+                // Back from this page landed on the login entry and B2C signed the user straight back in: the load
+                // comes from the B2C host and the page shown last is this one. Entries tagged below on a normal visit
+                // are excluded, so returning to the post-login page from another site still stops here.
+                if (navigation && navigation.type === 'back_forward'
+                        && /^(login\.rosewoodelite\.com|elite-login(-[a-z0-9]+)?\.rosewoodhotels\.com|[a-z0-9-]+\.b2clogin\.com)$/i.test(referrerHost)
+                        && !(state && state.rwEliteVisited)
+                        && lastPage === normalise(location.pathname)
+                        && history.length > 2) {
+                    // A www page shown next overwrites this; a non-www page leaves it for the next Forward.
+                    document.cookie = lastPageCookie + '=login-back; domain=rosewoodhotels.com; path=/; secure; samesite=lax';
+                    document.documentElement.style.visibility = 'hidden';
+                    // Only reveals the page if nothing precedes the login entry; it never interrupts the traversal.
+                    var reveal = setTimeout(function () { document.documentElement.style.visibility = ''; }, 3000);
+                    window.addEventListener('pagehide', function () { clearTimeout(reveal); });
+                    history.back();
+                    return;
+                }
+                // Any entry shown here from now on is a normal visit, including a login entry reached by Forward.
+                if (state === null || typeof state === 'object') {
+                    history.replaceState(Object.assign({}, state, { rwEliteVisited: true }), '');
+                }
+                // Written while the head is parsed (pageshow waits for load) and again on a bfcache restore.
+                var remember = function () {
+                    document.cookie = lastPageCookie + '=' + encodeURIComponent(normalise(location.pathname))
+                        + '; domain=rosewoodhotels.com; path=/; secure; samesite=lax';
+                };
+                remember();
+                window.addEventListener('pageshow', function (event) {
+                    if (event.persisted) {
+                        remember();
+                    }
+                });
+                return;
+            }
+            if (!/^elite-login(-[a-z0-9]+)?\.rosewoodhotels\.com$/i.test(host)) {
+                return;
+            }
+            // From here on this page is being shown, broken, under the login URL.
+            var canonical = document.querySelector('link[rel="canonical"]');
+            var target = canonical && canonical.href ? canonical.href : 'https://www.rosewoodhotels.com/';
+            // This entry always has the post-login page after it, so a length of 2 means nothing precedes the login.
+            if (history.length <= 2) {
+                location.replace(target);
+                return;
+            }
+            // Coming from any page other than the post-login one (including a non-www page reached by an earlier
+            // Back over this entry) means the user pressed Forward.
+            var forward = lastPage !== '' && lastPage !== normalise(new URL(target).pathname);
+            document.documentElement.style.visibility = 'hidden';
+            // Safari only fires pagehide once the next page responds; a short fallback would race the traversal.
+            var fallback = setTimeout(function () { location.replace(target); }, 10000);
+            window.addEventListener('pagehide', function () { clearTimeout(fallback); });
+            if (forward) {
+                history.forward();
+            } else {
+                // A www page shown next overwrites this; a non-www page leaves it for the next Forward.
+                document.cookie = lastPageCookie + '=login-back; domain=rosewoodhotels.com; path=/; secure; samesite=lax';
+                history.back();
+            }
+        })();
+    </script>
+	
+	<meta name="template" content="generic-page"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.8, user-scalable=0, shrink-to-fit=no"/>
+    
+    <link rel="preconnect" href="https://picasso.rosewoodhotelgroup.com" crossorigin/>
+    
+    
+    
+        <meta id="rosewood-newrelic-config" data-account-id="6897140" data-trust-key="6897140" data-agent-id="653434742" data-application-id="653434742" data-browser-license-key="NRJS-751ce47251c40930233" data-allowed-hosts="www.rosewoodhotels.com" data-consent-platform="datagrail"/>
+        
+    <script src="/etc.clientlibs/rosewood-aem/clientlibs/clientlib-newrelic-head.lc-1988a31aa9586314098713c94f6f772c-lc.min.js"></script>
+
+
+    
+
+
+    
+    
+    
+
+
+    
+
+    
+    <link rel="stylesheet" href="/etc.clientlibs/rosewood-aem/clientlibs/clientlib-base.lc-58f2bd45fd4cd14275eb3f1c388aa7d4-lc.min.css" type="text/css">
+
+
+    
+    <link rel="stylesheet" href="/etc.clientlibs/rosewood-aem/clientlibs/clientlib-site.lc-e7030f5c8fd6dea136be786e2259102d-lc.min.css" type="text/css">
+
+
+    
+    <script defer src="/etc.clientlibs/rosewood-aem/clientlibs/clientlib-site.lc-b8c9a66b84f4e6544645a1793d6d5c53-lc.min.js"></script>
+
+
+
+
+
+    
+    
+    
+
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    <script id="usntA42start" src="https://a42cdn.usablenet.com/a42/rosewoodhotels/default/prod/cs-start?position=bottom-right&breakpoint=767&mobile-size=small&lang=en" async data-rapid="true"></script>
+
+<script>(window.BOOMR_mq=window.BOOMR_mq||[]).push(["addVar",{"rua.upush":"false","rua.cpush":"false","rua.upre":"false","rua.cpre":"false","rua.uprl":"false","rua.cprl":"false","rua.cprf":"false","rua.trans":"","rua.cook":"false","rua.ims":"false","rua.ufprl":"false","rua.cfprl":"false","rua.isuxp":"false","rua.texp":"norulematch","rua.ceh":"false","rua.ueh":"false","rua.ieh.st":"0"}]);</script>
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="MFGN5-K8ZE2-4AKQ7-AKTVH-LNBR3",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"MFGN5-K8ZE2-4AKQ7-AKTVH-LNBR3";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="p4aaaal7aaaac2zbo73a-f-a2a8a7d1c-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1873680","ak.ai":parseInt("1254844",10),"ak.ol":"0","ak.cr":0,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"426cf65e","ak.r":49626,"ak.a2":n,"ak.m":"b","ak.n":"essl","ak.cport":58016,"ak.gh":"23.52.98.197","ak.quicv":"","ak.tlsv":"tls1.2","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1797355510","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==c41U/Wz2OBh71ez8ee1y72D1vMDxT20GiMMACRNa58tSTV6gJ4qR+HTuvkcvSahNvFsY9e2U9ZdyFRhz2Y5exrA/XQEXKCLQMfIIXz19piIIO4stVV9rLdKAnYi8NNPh9BaF45eXKnPRsamRY/QLsqc0V9Qpj9zC2zPAnuDQUxE+4u9K8bjnZH58dIJCLpqYGcQCKLHy36HYF1Qo0MNIrQyYza4RY6mT4d+ZFf7WVTLG16NxEW4iRaesRORHMEkZBx7BYc40pbIKkhRrVjGHN5dCR5ZJiDr+T3wE5LYUTw0bXHBXNAullfBv1Fh5Wn6AExtDyOEO2Z8Pk5vfIFSII4x6xw29tqx986jj4rSuVD0wfTuR2gb2q3iPMej/5JGCRhIdS1RigUDXvky6vD/+5Ki69dmiraXNvsS+/SUx2gQ=","ak.pv":"242","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+    <body class="base-page page basicpage" id="base-page-8f1000cd9a" data-cmp-link-accessibility-enabled data-cmp-link-accessibility-text="opens in a new tab" data-cmp-data-layer-name="adobeDataLayer">
+		<div class="d-none" itemscope itemtype="http://schema.org/Hotel" style="display: none;">
+        
+        
+           
+        <div itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
+            
+            
+            
+            
+            
+        </div>
+        <div itemprop="geo" itemscope itemtype="http://schema.org/GeoCoordinates">
+            
+            
+            <input type="hidden" id="propertyCode" name="propertyCode"/>
+            <input type="hidden" id="hotelCode" name="hotelCode"/>
+        </div>
+    </div>
+        <div id="rw-page-datalayer" hidden data-site-type="property" data-site-name="The Carlyle New York" data-property-code="RWCAR" data-page-type="content-page" data-site-section="events" data-page-name="property|RWCAR|events"></div>
+        
+        
+        
+            
+            
+
+
+
+
+            <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-ee9212940f" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="alert-banner aem-GridColumn aem-GridColumn--default--12">
+    
+
+<div data-ssr="true" data-react="rosewood-aem/components/content/rosewoodhotels/alert-banner" data-path="/content/experience-fragments/rosewoodhotels/brand/en/alert-banner/master/jcr:content/root/alert_banner.model.json">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+            
+
+
+<div class="root container responsivegrid">
+
+    
+    <div id="container-da02eb1fe2" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <header class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-128a2ab6f0" class="cmp-experiencefragment cmp-experiencefragment--header">
+
+
+    
+    <div id="container-91a1f53dd7" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid header-topNav aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-eba66c2fa3" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-1ce2addd77" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="image nav-ham-icn aem-GridColumn aem-GridColumn--default--2">
+    
+
+<div>
+     
+          <a target="_self">
+               <img src="/content/dam/rosewoodhotels/icons/Left%20Icon.svg" alt="hamburger"/>
+          </a>
+          
+     
+</div>
+</div>
+<div class="button TopNav-RWG-BTN aem-GridColumn aem-GridColumn--default--2">
+
+<a id="button-5471de12e9" class="cmp-button" href="/en/default">
+    
+    
+
+    <span class="cmp-button__text">Rosewood Global</span>
+</a>
+
+
+
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-b1a554adb7" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--8 aem-Grid--default--8 ">
+    
+    <div class="image TopNav-logo aem-GridColumn aem-GridColumn--default--8">
+    
+
+<div>
+     
+          <a href="/en/the-carlyle-new-york/default" target="_self">
+               <img src="/content/dam/rosewoodhotels/svg-icons/heritage-logo/RWCAR%20Wordmark%20black%20FA_New%20(2).svg" alt="rosewood-logo"/>
+          </a>
+          
+     
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--1 aem-GridColumn--default--1">
+
+    
+    <div id="container-9ce3c180fa" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--1 aem-Grid--default--1 ">
+    
+    <div class="language-selector aem-GridColumn aem-GridColumn--default--1">
+    
+
+<div data-ssr="true" data-react="rosewood-aem/components/content/rosewoodhotels/language-selector" data-path="/content/experience-fragments/rosewoodhotels/the-carlyle-new-york/en/header/master/jcr:content/root/container/container_1875611132/language_selector.model.json">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="separator cmp-menu-separator aem-GridColumn aem-GridColumn--default--12">
+<div id="separator-f655916264" class="cmp-separator">
+    <hr class="cmp-separator__horizontal-rule"/>
+</div></div>
+<div class="container responsivegrid sticky-header aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-f7359ab485" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--1">
+
+    
+    <div id="container-9b2b0daeb6" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--1 aem-Grid--default--1 ">
+    
+    <div class="button Nav-Global aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--1">
+
+
+
+<button type="button" id="button-263cab52b9" class="cmp-button" data-open-modal="false">
+    
+    <span class="cmp-button__icon cmp-button__icon--dropdown" aria-hidden="true"></span>
+
+    <span class="cmp-button__text">The Carlyle New York</span>
+</button>
+
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-navmenu-container aem-GridColumn--default--none aem-GridColumn--default--9 aem-GridColumn aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-77a87f9f17" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--9 aem-Grid--default--9 ">
+    
+    <div class="menu menu-nav aem-GridColumn--default--none aem-GridColumn--default--9 aem-GridColumn aem-GridColumn--offset--default--0">
+    
+
+
+<div class="parent-mob-header">
+    <div class="mobile-nav-header">
+        <img src="/content/dam/rosewoodhotels/cross.svg" class="mobile-nav-close"/>
+        <div data-react="rosewood-aem/components/content/rosewoodhotels/menu-account-icon" data-show-account-icon="true" data-show-elite-account-icon="true"></div>
+    </div>
+    <div class="mobile-nav-header-bottom">
+        <button class="property-button">The Carlyle New York</button>
+        <button class="Change-button">Change</button>
+    </div>
+</div>
+<div class="cmp-menu-bar">
+    
+        
+            <span class="cmp-menu-item">
+                 <a target="_self">
+                    
+                </a>
+            </span>
+        
+    
+        
+            <span class="cmp-menu-item">
+                 <a target="_self">
+                    
+                </a>
+            </span>
+        
+    
+        
+            <span class="cmp-menu-item" data-menu-id="discover">
+                 <a target="_self">
+                    Discover
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item" data-menu-id="overview">
+                 <a href="/en/the-carlyle-new-york/overview/our-story" target="_self">
+                    Overview
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item" data-menu-id="offers">
+                 <a href="/en/the-carlyle-new-york/offers" target="_self">
+                    Offers
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item" data-menu-id="accommodation">
+                 <a href="/en/the-carlyle-new-york/accommodation" target="_self">
+                    Accommodation
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item" data-menu-id="dining">
+                 <a href="/en/the-carlyle-new-york/dining" target="_self">
+                    Dining
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item" data-menu-id="wellness">
+                 <a href="/en/the-carlyle-new-york/wellness" target="_self">
+                    Wellness
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item" data-menu-id="experiences">
+                 <a href="/en/the-carlyle-new-york/experiences" target="_self">
+                    Experiences
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item" data-menu-id="events">
+                 <a href="/en/the-carlyle-new-york/events" target="_self">
+                    Events
+                </a>
+            </span>
+        
+            <span class="cmp-menu-item">
+                 <a href="https://shop.rosewoodhotels.com/the-carlyle-new-york" target="_blank" rel="noopener">
+                    Shop
+                </a>
+            </span>
+        
+    
+</div>
+<div class="mobile-nav-bottom-button">
+    <span class="About-rw-btn">
+        <a target="_self">
+        
+        </a>
+    </span>
+    <br/>
+    
+    
+
+<div data-ssr="true" data-react="rosewood-aem/components/content/rosewoodhotels/language-selector" data-path="/content/experience-fragments/rosewoodhotels/the-carlyle-new-york/en/header/master/jcr:content/root/container_1025346463/container_805530812/menu/language.model.json">
+</div>
+
+    <div data-react="rosewood-aem/components/content/rosewoodhotels/menu-sign-out" data-show-account-icon="true" data-show-elite-account-icon="true"></div>
+</div>
+
+    
+        <div id="modal-">
+            <div class="modal-content">
+                
+            </div>
+        </div>
+    
+
+    
+        <div id="modal-">
+            <div class="modal-content">
+                
+            </div>
+        </div>
+    
+
+    
+        <div id="modal-discover">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-5c1ad9cde9" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--12 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-9e6ec24a8d" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-88ec65822d" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/experiences/calendar" target="_blank" rel="noopener">
+                            <span class="listing-list__item-title">What&#39;s On</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/offers" target="_blank" rel="noopener">
+                            <span class="listing-list__item-title">Offers</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/discover/holiday-at-rosewood" target="_blank" rel="noopener">
+                            <span class="listing-list__item-title">The Holidays at The Carlyle</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-884c0d9524" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0"><div id="teaser-43a1b0355f" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Café Carlyle Fall Season
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Reserve your favorite table now for the fall season. </p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-43a1b0355f-cta-3a2f1c0124" data-cmp-data-layer="{&#34;teaser-43a1b0355f-cta-3a2f1c0124&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/dining/cafe-carlyle&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/dining/cafe-carlyle">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/WebsiteImage4_3/232ba9ad-1c06-49d1-aa22-27ef580cd49d/RWCAR_3-0_Brand-com_Assets_Facilities_Restaurants-Bars_CafeCarlyle_1" class="cmp-image" alt="Cafe Carlyle in NYC"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--4 aem-GridColumn--offset--default--1">
+
+    
+    <div id="container-2773a2d1cc" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--4 aem-Grid--default--4 ">
+    
+    
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-overview">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-4ac5673b8c" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-095db882c1" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--6 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-03e977cabc" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--6 aem-Grid--default--6 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-b66eab0c4a" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/overview/our-story" target="_self">
+                            <span class="listing-list__item-title">Our New York Story</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/overview/gallery" target="_self">
+                            <span class="listing-list__item-title">Gallery</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/overview/services" target="_self">
+                            <span class="listing-list__item-title">Services and Amenities</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/overview/the-world-of-the-carlyle" target="_self">
+                            <span class="listing-list__item-title">The Carlyle World​</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-0df5f35c19" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/overview/location" target="_self">
+                            <span class="listing-list__item-title">Location​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/overview/awards" target="_self">
+                            <span class="listing-list__item-title">Awards​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="https://www.rosewoodhotels.com/en/global/media-hub/property-press-kits/the-carlyle/" target="_self">
+                            <span class="listing-list__item-title">Media Hub</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--4">
+
+    
+    <div id="container-5865e4dd8a" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--4 aem-Grid--default--4 ">
+    
+    <div class="teaser aem-GridColumn aem-GridColumn--default--4"><div id="teaser-6564e242d5" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        A New York Icon​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>A destination defined by the art of entertaining. One of creativity and performance that holds a special kind of magic, a legendary mystique​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-6564e242d5-cta-87eeca9893" data-cmp-data-layer="{&#34;teaser-6564e242d5-cta-87eeca9893&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/overview/our-story&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/overview/our-story">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/6aa66f36-c259-4a5b-831a-5e878c0caa1f/RWCAR_3-0_Brand-com_Assets_Hero_1" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-offers">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-a115b7bef4" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-0bde229b9c" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="list aem-GridColumn aem-GridColumn--default--2">
+<ul id="list-b9c05e1ae4" class="cmp-list">
+    <li class="cmp-list__item">
+    
+    <a class="cmp-list__item-link" href="/en/the-carlyle-new-york/offers">
+        <span class="cmp-list__item-title">View Offers​</span>
+        
+    </a>
+    
+</li>
+    
+</ul>
+
+    
+
+</div>
+<div class="title aem-GridColumn aem-GridColumn--default--2">
+<div id="title-0c92a76906" class="cmp-title">
+    <h6 class="cmp-title__text">ROOM OFFERS​</h6>
+</div>
+
+    
+
+</div>
+<div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/offers/more-rosewood-offer" target="_self">
+                            <span class="listing-list__item-title">More Rosewood​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/offers/suite-sojourn" target="_self">
+                            <span class="listing-list__item-title">Suite Sojourn​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/offers/rosewood-escapes" target="_self">
+                            <span class="listing-list__item-title">Rosewood Escapes</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-28f2c0f145" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn aem-GridColumn--default--3"><div id="teaser-b87c7a0b4b" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Rosewood Family Time​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Create cherished memories with family-friendly stays, Central Park picnics, and timeless NYC experiences at The Carlyle​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-b87c7a0b4b-cta-41141db047" data-cmp-data-layer="{&#34;teaser-b87c7a0b4b-cta-41141db047&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Details&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/offers/rosewood-family&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/offers/rosewood-family">Details</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/cd4f1d50-30ec-441e-821a-99cb57775d48/RWCAR_3-0_Brand-com_Assets_Accommodations_S-M_SuperiorRoom" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--3"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--4 aem-GridColumn--offset--default--1">
+
+    
+    <div id="container-b803fe923c" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--4 aem-Grid--default--4 ">
+    
+    <div class="teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--4"><div id="teaser-fe9c2d187d" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Rosewood Romance
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Romantic evening at The Carlyle with champagne and breakfast in bed.</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-fe9c2d187d-cta-9669ed7ff4" data-cmp-data-layer="{&#34;teaser-fe9c2d187d-cta-9669ed7ff4&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Details&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/offers/rosewood-romance&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/offers/rosewood-romance">Details</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/453e19e9-a0b8-4564-9146-a22358b3f46d/RWCAR_3-0_Brand-com_Assets_RWCAR-Alpha-Smoot-Bemelmans-Bar-7" class="cmp-image" alt="Rosewood Romance"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-accommodation">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-9f34dba51e" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-a5845fb2e9" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="list aem-GridColumn aem-GridColumn--default--2">
+<ul id="list-1db22fb8c3" class="cmp-list">
+    <li class="cmp-list__item">
+    
+    <a class="cmp-list__item-link" href="/en/the-carlyle-new-york/accommodation">
+        <span class="cmp-list__item-title">All Accommodations</span>
+        
+    </a>
+    
+</li>
+    
+</ul>
+
+    
+
+</div>
+<div class="title aem-GridColumn aem-GridColumn--default--2">
+<div id="title-7f5540f6e5" class="cmp-title">
+    <h6 class="cmp-title__text">BY TYPE​</h6>
+</div>
+
+    
+
+</div>
+<div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/accommodation?category=rooms" target="_self">
+                            <span class="listing-list__item-title">Rooms</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/accommodation?category=suites" target="_self">
+                            <span class="listing-list__item-title">Suites</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/accommodation?category=accessible-accommodation" target="_self">
+                            <span class="listing-list__item-title">Accessible Accommodation</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-def37d7c43" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn aem-GridColumn--default--3"><div id="teaser-dda843e02a" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Featured Accommodation: Presidential Suite​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>An exclusive 26th-floor sanctuary with 360-degree Manhattan views, where gold leaf murals, Venetian plaster, and private elevator create the ultimate Art Deco penthouse experience.​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-dda843e02a-cta-6a4cc9f617" data-cmp-data-layer="{&#34;teaser-dda843e02a-cta-6a4cc9f617&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/accommodation/suites/presidential-suite&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/accommodation/suites/presidential-suite">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/5ea21eb9-f397-42e1-a0d1-df22a756322d/RWCAR_3-0_Brand-com_Assets_Accommodations_S-M_PresidentialLivingRoom" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--3"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--4 aem-GridColumn--offset--default--1">
+
+    
+    <div id="container-e5adf50dee" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--4 aem-Grid--default--4 ">
+    
+    <div class="teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--4"><div id="teaser-ba2a6cbbd9" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Offers Highlight: Suite Sojourn​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Enjoy up to 25% off our best available rate for suite bookings including daily continental breakfast for two​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-ba2a6cbbd9-cta-699a6ca4eb" data-cmp-data-layer="{&#34;teaser-ba2a6cbbd9-cta-699a6ca4eb&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/offers/suite-sojourn&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/offers/suite-sojourn">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/89537824-a4dd-414b-8304-183540dc26a5/RWCAR_3-0_Brand-com_Assets_2209_Suite_Accomodation" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-dining">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-04d7cc6dbf" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-38c869ca4b" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="list aem-GridColumn aem-GridColumn--default--2">
+<ul id="list-00127167be" class="cmp-list">
+    <li class="cmp-list__item">
+    
+    <a class="cmp-list__item-link" href="/en/the-carlyle-new-york/dining">
+        <span class="cmp-list__item-title">Dining at Rosewood​</span>
+        
+    </a>
+    
+</li>
+    
+</ul>
+
+    
+
+</div>
+<div class="title aem-GridColumn aem-GridColumn--default--2">
+<div id="title-ea5ca96a71" class="cmp-title">
+    <h6 class="cmp-title__text">RESTAURANTS &amp; BARS</h6>
+</div>
+
+    
+
+</div>
+<div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/dining/dowlings-at-the-carlyle" target="_self">
+                            <span class="listing-list__item-title">Dowling’s At The Carlyle​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/dining/cafe-carlyle" target="_self">
+                            <span class="listing-list__item-title">Café Carlyle​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/dining/the-gallery" target="_self">
+                            <span class="listing-list__item-title">The Gallery​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/dining/bemelmans-bar" target="_self">
+                            <span class="listing-list__item-title">Bemelmans Bar​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/dining/in-room-dining" target="_self">
+                            <span class="listing-list__item-title">In-Room Dining​</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-c41e619f75" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn aem-GridColumn--default--3"><div id="teaser-45fc220d7f" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Upcoming Café Carlyle Performances​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Experience NYC&#39;s golden cabaret age nightly at Café Carlyle, featuring iconic talents and a classic Manhattan backdrop​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-45fc220d7f-cta-478193b1f2" data-cmp-data-layer="{&#34;teaser-45fc220d7f-cta-478193b1f2&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/dining/cafe-carlyle&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/dining/cafe-carlyle">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/d1f387e8-579b-4c68-a2fe-11eefef5970e/RWCAR_Facilities_FB_SupperClub_CafeCarlyle_6" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--3"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--4 aem-GridColumn--offset--default--1">
+
+    
+    <div id="container-fa380cfa78" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--4 aem-Grid--default--4 ">
+    
+    <div class="teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--4"><div id="teaser-f41c902083" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Bemelmans Bar Performers​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Adorned with Ludwig Bemelmans murals, it attracts elites with an extensive drink menu, live entertainment, and iconic ambiance​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-f41c902083-cta-9e6b80a1ce" data-cmp-data-layer="{&#34;teaser-f41c902083-cta-9e6b80a1ce&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/experiences/bemelmans-bar&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/experiences/bemelmans-bar">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/51649a04-7e99-49cd-97d2-856b5cb5b60c/RWCAR-Alpha-Smoot-Bemelmans-Bar-2" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-wellness">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-e9c108c280" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--6 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-3ccee1d79f" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--6 aem-Grid--default--6 ">
+    
+    <div class="list aem-GridColumn aem-GridColumn--default--6">
+<ul id="list-d6cea0149d" class="cmp-list">
+    <li class="cmp-list__item">
+    
+    <a class="cmp-list__item-link" href="/en/the-carlyle-new-york/wellness">
+        <span class="cmp-list__item-title">Wellness at The Carlyle</span>
+        
+    </a>
+    
+</li>
+    
+</ul>
+
+    
+
+</div>
+<div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-ac62d1cf64" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="title aem-GridColumn aem-GridColumn--default--2">
+<div id="title-cce1d31ec8" class="cmp-title">
+    <h6 class="cmp-title__text">BEAUTY &amp; SPA​</h6>
+</div>
+
+    
+
+</div>
+<div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/wellness/spa" target="_self">
+                            <span class="listing-list__item-title">Valmont Spa at the Carlyle</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/wellness/salon" target="_self">
+                            <span class="listing-list__item-title">Yves Durif Salon</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-a7e9e1f1dd" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="title aem-GridColumn aem-GridColumn--default--2">
+<div id="title-138c5f42ab" class="cmp-title">
+    <h6 class="cmp-title__text">ACTIVITIES &amp; SERVICES​</h6>
+</div>
+
+    
+
+</div>
+<div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/wellness/fitness" target="_self">
+                            <span class="listing-list__item-title">Fitness Center</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-dad8ce265b" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn aem-GridColumn--default--3"><div id="teaser-3366edd84c" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Your Ultimate Spa Escape​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Experience exclusive anti-aging treatments and Swiss skincare expertise at The Valmont Spa, your ultimate Upper East Side retreat​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-3366edd84c-cta-758cb14646" data-cmp-data-layer="{&#34;teaser-3366edd84c-cta-758cb14646&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Reserve Now​&#34;,&#34;xdm:linkURL&#34;:&#34;https://go.booker.com/location/TheCarlyleSpa/service-menu&#34;}}" data-cmp-clickable href="https://go.booker.com/location/TheCarlyleSpa/service-menu" target="_blank" rel="noopener">Reserve Now​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/9476a189-029d-4540-a804-199b1afbd617/RWCAR_Facilities_Wellness_Spa_S-M_2" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-experiences">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-78f2a4abdd" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-f89ca6cb23" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-b98a17accc" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="list aem-GridColumn aem-GridColumn--default--2">
+<ul id="list-b6498a306f" class="cmp-list">
+    <li class="cmp-list__item">
+    
+    <a class="cmp-list__item-link" href="/en/the-carlyle-new-york/experiences">
+        <span class="cmp-list__item-title">All Experiences​</span>
+        
+    </a>
+    
+</li>
+    
+</ul>
+
+    
+
+</div>
+<div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/experiences/calendar" target="_self">
+                            <span class="listing-list__item-title">What’s On</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="https://www.rosewoodhotels.com/en/the-carlyle-new-york/experiences/calendar?eventCategory=cafe-carlyle" target="_self">
+                            <span class="listing-list__item-title">Café Carlyle Lineup</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-c4e23e64e2" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn aem-GridColumn--default--3"><div id="teaser-fc3f629e37" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Holidays at The Carlyle
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Entertaining at it&#39;s Finest</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-fc3f629e37-cta-95efac8836" data-cmp-data-layer="{&#34;teaser-fc3f629e37-cta-95efac8836&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/discover/holiday-at-rosewood&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/discover/holiday-at-rosewood">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/WebsiteImage4_3/d7902eb7-8401-4a09-aa4a-9c72c9ffdf0e/RWCAR_HolidayDeor_Festive_MartinaMondadoriCollab_2026" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--3"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-929c025e52" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0"><div id="teaser-a257c90c09" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Bemelmans Bar Martini Master class​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Uncover the recipe for the favored drink order at Bemelmans Bar, a perfect classic martini​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-a257c90c09-cta-1eef0cb83f" data-cmp-data-layer="{&#34;teaser-a257c90c09-cta-1eef0cb83f&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/experiences/calendar/bemelmans-bar-martini-masterclass&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/experiences/calendar/bemelmans-bar-martini-masterclass">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/188c6659-d723-46ef-ba1b-056a8db613f5/RWCAR_Facilities_F-B_Bar_BemelmansBar_MadelinesVesper" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-events">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-e798271d9e" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-cba405acd4" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-e1da45d7ae" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="list aem-GridColumn aem-GridColumn--default--2">
+<ul id="list-66f2e83461" class="cmp-list">
+    <li class="cmp-list__item">
+    
+    <a class="cmp-list__item-link" href="/en/the-carlyle-new-york/events">
+        <span class="cmp-list__item-title">Events at Rosewood​</span>
+        
+    </a>
+    
+</li>
+    
+</ul>
+
+    
+
+</div>
+<div class="listing aem-GridColumn aem-GridColumn--default--2">
+    
+
+
+<div class="listing-parent">
+    <ul class="listing-list">
+        
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/events/event-space-listing" target="_self">
+                            <span class="listing-list__item-title">Event Spaces​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/events/meetings" target="_self">
+                            <span class="listing-list__item-title">Meetings​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/events/weddings" target="_self">
+                            <span class="listing-list__item-title">Weddings​</span>
+                        </a>
+                    </li>
+                
+            
+                
+                    <li class="listing-list__item">
+                        <a class="listing-list__item-link" href="/en/the-carlyle-new-york/events/buyouts" target="_self">
+                            <span class="listing-list__item-title">Buyouts</span>
+                        </a>
+                    </li>
+                
+            
+        
+    </ul>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-container-gap aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-e61d18eba4" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn aem-GridColumn--default--3"><div id="teaser-c5596826fa" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Featured Spaces: Trianon Suite​
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>An opulent space blending Parisian grandeur with modern elegance, perfect for dinners, dancing, and unforgettable private celebrations​</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-c5596826fa-cta-34ef0e8e2b" data-cmp-data-layer="{&#34;teaser-c5596826fa-cta-34ef0e8e2b&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover​&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/events/event-space-listing/trianon-suite&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/events/event-space-listing/trianon-suite">Discover​</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/a98e3fab-6d63-4595-b26c-f68c1299364e/RWCAR_3-0_Brand-com_Assets_Facilities_Meetings-Events_Entertainment_Celebration" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-f1550fcf5b" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0"><div id="teaser-01d132b9e3" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Group Offer: Gather More, Gain More
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Book your next group with us and receive exclusive concessions.</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-01d132b9e3-cta-20510f7b37" data-cmp-data-layer="{&#34;teaser-01d132b9e3-cta-20510f7b37&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/teaser/cta&#34;,&#34;dc:title&#34;:&#34;Discover&#34;,&#34;xdm:linkURL&#34;:&#34;/en/the-carlyle-new-york/offers/gather-more-gain-more&#34;}}" data-cmp-clickable href="/en/the-carlyle-new-york/offers/gather-more-gain-more">Discover</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        <div class="cmp-teaser__image">
+            
+				<a target="_self">
+					<img src="https://picasso.rosewoodhotelgroup.com/transform/e424ca9c-fd6d-4be3-af3c-cb920ff0d885/RWCAR_3-0_Brand-com_Assets_Accommodations_S-M_CentralParkSuiteBedroomDetail" class="cmp-image"/>
+				</a>
+				
+        </div>
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+        <div id="modal-">
+            <div class="modal-content">
+                
+                    <div class="xf-page xfpage page basicpage">
+
+
+    
+    <div id="container-c9d843b892" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--1">
+
+    
+    <div id="container-14cac779e1" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--3 aem-Grid--default--3 ">
+    
+    <div class="teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--3 aem-GridColumn--offset--default--0">
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+                
+            </div>
+        </div>
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+    
+    <div id="container-b6130af277" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--2 aem-Grid--default--2 ">
+    
+    <div class="button green-reserve resr-button aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--2">
+
+<a id="button-a1d8f3a2aa" class="cmp-button" href="/en/the-carlyle-new-york/reservations/select-a-service">
+    
+    
+
+    <span class="cmp-button__text">RESERVE</span>
+</a>
+
+
+
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="separator sticky-nav-separator aem-GridColumn aem-GridColumn--default--12">
+<div id="separator-acd4ca08af" class="cmp-separator">
+    <hr class="cmp-separator__horizontal-rule"/>
+</div></div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-cd71edee45" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="sub-nav aem-GridColumn aem-GridColumn--default--12">
+
+    
+
+<div data-ssr="true" data-react="rosewood-aem/components/content/rosewoodhotels/sub-nav" data-path="/content/experience-fragments/rosewoodhotels/the-carlyle-new-york/en/header/master/jcr:content/root/container_719093092/sub_nav.model.json">
+</div></div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="button cmp-sticky-button aem-GridColumn aem-GridColumn--default--12">
+
+<a id="button-6723c444db" class="cmp-button" href="/en/the-carlyle-new-york/reservations/select-a-service">
+    
+    
+
+    <span class="cmp-button__text">RESERVE</span>
+</a>
+
+
+
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</header>
+<main class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-b3cc2d3653" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-9a2c7f5ba5" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-a4c900d304" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid cmp-tertiary-hero-container-v3 aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-4e0a410f7f" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="tertiary-hero aem-GridColumn aem-GridColumn--default--12">
+
+    
+
+
+<div class="page basicpage">
+   <div class="cmp-tertiary-hero">
+       <h1 class="cmp-tertiary-hero-title">
+           <p>Only at The Carlyle </p>
+
+       </h1>
+       <div class="cmp-tertiary-hero-description">
+           <p>Where kindred spirits gather between iconic surroundings and sultry live music.</p>
+
+       </div>
+       
+       
+   </div>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-ca019f4f21" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="carousel panelcontainer cmp-fullwidth-carousel-v4 aem-GridColumn aem-GridColumn--default--12"><div id="carousel-d0d21b8d73" class="cmp-carousel" role="group" aria-live="polite" aria-roledescription="carousel" data-cmp-is="carousel" data-cmp-delay="5000" data-placeholder-text="false">
+    
+    <div class="cmp-carousel__content" aria-atomic="false" aria-live="polite">
+        <div id="carousel-d0d21b8d73-item-c1a3aa80fa-tabpanel" class="cmp-carousel__item cmp-carousel__item--active" role="tabpanel" aria-labelledby="carousel-d0d21b8d73-item-c1a3aa80fa-tab" aria-roledescription="slide" aria-label="Slide 1 of 1" data-cmp-data-layer="{&#34;carousel-d0d21b8d73-item-c1a3aa80fa&#34;:{&#34;@type&#34;:&#34;rosewood-aem/components/content/core/carousel/item&#34;,&#34;repo:modifyDate&#34;:&#34;2026-10-01T14:43:12Z&#34;}}" data-cmp-hook-carousel="item"><div class="cvent-flexible-display">
+
+    
+
+<div data-ssr="true" data-react="rosewood-aem/components/content/rosewoodhotels/cvent-flexible-display" data-path="/content/rosewoodhotels/the-carlyle-new-york/en/events/jcr:content/root/container/container/container_copy/container_234294184_/carousel/cvent_flexible_displ.model.json">
+</div></div>
+</div>
+
+        
+    <div class="cmp-carousel__actions">
+        <button class="cmp-carousel__action cmp-carousel__action--previous" type="button" aria-label="Previous" data-cmp-hook-carousel="previous">
+            <span class="cmp-carousel__action-icon"></span>
+            <span class="cmp-carousel__action-text">Previous</span>
+        </button>
+        <button class="cmp-carousel__action cmp-carousel__action--next" type="button" aria-label="NEXT" data-cmp-hook-carousel="next">
+            <span class="cmp-carousel__action-icon"></span>
+            <span class="cmp-carousel__action-text">NEXT</span>
+        </button>
+        
+        
+    </div>
+
+        <ol class="cmp-carousel__indicators" role="tablist" aria-label="Choose a slide to display" data-cmp-hook-carousel="indicators">
+            <li id="carousel-d0d21b8d73-item-c1a3aa80fa-tab" class="cmp-carousel__indicator cmp-carousel__indicator--active" role="tab" aria-controls="carousel-d0d21b8d73-item-c1a3aa80fa-tabpanel" aria-label="Slide 1" data-cmp-hook-carousel="indicator"></li>
+
+        </ol>
+    </div>
+    
+</div></div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-f9f579258e" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-6bce77c96b" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid mob-width-100 aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--6 aem-GridColumn--offset--default--3">
+
+    
+    <div id="container-4c36803c52" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--6 aem-Grid--default--6 ">
+    
+    <div class="text aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--6 aem-GridColumn--offset--default--0">
+<div id="text-f8575c9c65" class="cmp-text">
+    <p style="	text-align: center;
+"><span class="text-size48"><span class="austin">The Art of Entertaining</span></span></p>
+<p style="	text-align: center;
+"><span class="text-size22"><span class="austin">Where conversation becomes an art form and celebration feel effortless. From intimate private dinners to inspired affairs, The Carlyle is a place steeped in a rare kind of magic—home to legendary nights only imagineable within these walls. </span></span></p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="container responsivegrid cmp-room-details-container-btn-alignment btn-center-alignment aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-223e91bd85" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="cvent-flexible-display aem-GridColumn aem-GridColumn--default--12">
+
+    
+
+<div data-ssr="true" data-react="rosewood-aem/components/content/rosewoodhotels/cvent-flexible-display" data-path="/content/rosewoodhotels/the-carlyle-new-york/en/events/jcr:content/root/container/container/container_962197979_/container_832685307_/cvent_flexible_displ.model.json">
+</div></div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-ec44d957cf" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-9c2952c21a" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="separator aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--2">
+<div id="separator-8ddb836d27" class="cmp-separator">
+    <hr class="cmp-separator__horizontal-rule"/>
+</div></div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--2">
+
+    
+    <div id="container-639d53ba82" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--8 aem-Grid--default--8 ">
+    
+    <div class="columncontrol aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--0">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="cmp-layout-container cmp-left-content-top ">
+    <div class="row column-control container-layout-ratio-1-1-1">
+        <div class="column-1">
+            <div>
+
+
+
+
+    
+    
+    <div class="text">
+<div id="text-7ac322fa15" class="cmp-text">
+    <p><span class="text-size32"><span class="austin">The Carlyle Way</span></span></p>
+<p> </p>
+<p><span class="text-size32"><span class="austin"> </span></span></p>
+
+</div>
+
+    
+
+</div>
+
+
+</div>
+        </div>
+        <div class="column-2">
+            <div>
+
+
+
+
+    
+    
+    <div class="text">
+<div id="text-2bf9a2f820" class="cmp-text">
+    <p><span class="austin"><span class="text-size16"> • Dedicated event specialists</span></span></p>
+<p><span class="austin"><span class="text-size16">• Customized culinary menus </span></span></p>
+
+</div>
+
+    
+
+</div>
+
+
+</div>
+        </div>
+        <div class="column-3">
+            <div>
+
+
+
+
+    
+    
+    <div class="text">
+<div id="text-58d8a78c04" class="cmp-text">
+    <p><span class="austin"><span class="text-size16">• Floor plan diagramming</span></span></p>
+<p><span class="austin"><span class="text-size16">• Furniture and linens</span></span></p>
+
+</div>
+
+    
+
+</div>
+
+
+</div>
+        </div>
+    </div>
+</div></div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="separator aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--2">
+<div id="separator-ec766c7a89" class="cmp-separator">
+    <hr class="cmp-separator__horizontal-rule"/>
+</div></div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-0268192eb5" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="teaser cmp-product-card-teaser aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--12 aem-GridColumn--offset--default--0"><div id="teaser-d9413f07ad" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Signature Celebrations 
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>Each gathering is brought to life through The Carlyle charm. </p>
+</div>
+
+            
+    
+
+        </div>
+
+        
+        
+        
+        
+      
+    
+</div>
+
+    
+
+</div>
+<div class="product-card cmp-product-card-container aem-GridColumn aem-GridColumn--default--12">
+    
+
+
+
+
+<div class="cmp-carousel-container">
+    
+        
+            
+            
+            
+            
+                <div class="cmp-carousel-card" data-id="https://www.rosewoodhotels.com/en/mandarina/contact" data-openNewInTab="false">
+                        
+						    
+                            <div>
+                                
+                                <picture>
+                                    
+                                    <img src="https://picasso.rosewoodhotelgroup.com/transform/3b4d8435-87fd-41b3-9e64-a648080f70dc/RWCAR_3-0_Brand-com_Assets_RWCAR-Dowling-s-Artist-Dinner-4" class="cmp-product-card-img-top" alt="RWCAR Dowling s Artist Dinner 4"/>
+                                </picture>
+                                
+                            </div>
+							
+							
+                        
+                        
+                        <div class="cmp-product-card-content">
+                            
+                            <div class="cmp-product-card-content-info">
+                                <h5 class="cmp-product-card-title">Social Gatherings</h5>
+                                
+                                <div class="cmp-product-card-description"><p>From cocktail hours to milestone celebrations, every gathering is infused with The Carlyle’s signature warmth and refined style.</p>
+</div>
+                            </div>
+						</div>
+					<div class="cmp-product-card-cta">
+						
+							
+						
+						
+							<button class="cmp-product-card-moredetailCTA">
+								<a href="/en/the-carlyle-new-york/events/meetings" target="_self">
+									Discover
+								</a>
+							</button>
+						
+					</div>  
+                </div>
+            
+            
+        
+            
+            
+            
+            
+                <div class="cmp-carousel-card" data-openNewInTab="false">
+                        
+						    
+                            <div>
+                                
+                                <picture>
+                                    
+                                    <img src="https://picasso.rosewoodhotelgroup.com/transform/d718184e-eca7-4a3c-b0d5-c6a74e283e39/RWCAR_3-0_Brand-com_Assets_Generated-image" class="cmp-product-card-img-top"/>
+                                </picture>
+                                
+                            </div>
+							
+							
+                        
+                        
+                        <div class="cmp-product-card-content">
+                            
+                            <div class="cmp-product-card-content-info">
+                                <h5 class="cmp-product-card-title">Corporate Bookings</h5>
+                                
+                                <div class="cmp-product-card-description"><p>Professional, poised, and perfectly tailored. The Carlyle event venues offer discretion and distinction for every corporate need.</p>
+</div>
+                            </div>
+						</div>
+					<div class="cmp-product-card-cta">
+						
+							
+						
+						
+							<button class="cmp-product-card-moredetailCTA">
+								<a href="/en/the-carlyle-new-york/offers/gather-more-gain-more" target="_self">
+									Discover 
+								</a>
+							</button>
+						
+					</div>  
+                </div>
+            
+            
+        
+            
+            
+            
+            
+                <div class="cmp-carousel-card" data-openNewInTab="false">
+                        
+						    
+                            <div>
+                                
+                                <picture>
+                                    
+                                    <img src="https://picasso.rosewoodhotelgroup.com/transform/7d513206-a414-43a6-a329-ab497df14527/RWCAR_3-0_Brand-com_Assets_Accommodations_S-M_PresidentialBedroom" class="cmp-product-card-img-top" alt="Accommodations S M PresidentialBedroom"/>
+                                </picture>
+                                
+                            </div>
+							
+							
+                        
+                        
+                        <div class="cmp-product-card-content">
+                            
+                            <div class="cmp-product-card-content-info">
+                                <h5 class="cmp-product-card-title">Romantic Occasions </h5>
+                                
+                                <div class="cmp-product-card-description"><p>A storied backdrop for your next chapter. Let The Carlyle host the moments you’ll remember forever.</p>
+</div>
+                            </div>
+						</div>
+					<div class="cmp-product-card-cta">
+						
+							
+						
+						
+							<button class="cmp-product-card-moredetailCTA">
+								<a href="/en/the-carlyle-new-york/events/weddings" target="_self">
+									Discover 
+								</a>
+							</button>
+						
+					</div>  
+                </div>
+            
+            
+        
+    
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-2989d0ae11" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="columncontrol aem-GridColumn aem-GridColumn--default--12">
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="cmp-layout-container  ">
+    <div class="row column-control container-layout-ratio-2-1">
+        <div class="column-1">
+            <div>
+
+
+
+
+    
+    
+    <div class="image cmp-image-aspect-ratio-16-9">
+    
+
+<div>
+     
+          <a target="_self">
+               <img src="https://picasso.rosewoodhotelgroup.com/transform/e9078c84-030c-424b-9c0f-b5ff65dc3fbc/RWCAR_3-0_Brand-com_Assets_Hero_3" alt="The Carlyles elegant yet understated lobby entrance decorated with art deco finishes including shined marble floors, velvet Carlyle yellow Banquets, custom paintings. "/>
+          </a>
+          
+     
+</div>
+</div>
+
+
+</div>
+        </div>
+        <div class="column-2">
+            <div>
+
+
+
+
+    
+    
+    <div class="teaser cmp-text-align-top"><div id="teaser-3826f47b64" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    <p class="cmp-teaser__pretitle">The Carlyle Buyout</p>
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Exclusively Yours
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>For the discerning host a buyout The Carlyle’s storybook venues offer complete seclusion.</p>
+</div>
+
+            
+    <div class="cmp-teaser__action-container">
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-3826f47b64-cta-439e5341d1" href="https://wl-suppliers.app.cvent.com/?uid=L489G&accessKey=cce92a7f-0dcf-47ad-df87-ad6cc4f389be&rfp_type=all&isInWindow=true&display=window&locale=en-US" target="_blank" rel="noopener">Inquire</a>
+
+    
+        
+    
+    <a class="cmp-teaser__action-link" id="teaser-3826f47b64-cta-84c71e7c15" href="/en/the-carlyle-new-york/events/buyouts">Discover</a>
+
+    </div>
+
+        </div>
+
+        
+        
+        
+        
+      
+    
+</div>
+
+    
+
+</div>
+
+
+</div>
+        </div>
+        <div class="column-3">
+            <div>
+
+
+
+
+</div>
+        </div>
+    </div>
+</div></div>
+<div class="container responsivegrid aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-72fc1e9296" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid cmp-tertiary-hero-container-v3 aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-85471aff93" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="teaser cmp-mixed-carousel_headcontent cmp-product-card-teaser cmp-text-align-middle aem-GridColumn aem-GridColumn--default--12"><div id="teaser-4f3734bff0" class="cmp-teaser">
+
+    
+        <div class="cmp-teaser__content">
+            
+    
+
+            
+    <h3 class="cmp-teaser__title">
+        
+        Event spaces
+    </h3>
+
+            
+            
+    <div class="cmp-teaser__description"><p>The Art of Entertaining</p>
+</div>
+
+            
+    
+
+        </div>
+
+        
+        
+        
+        
+      
+    
+</div>
+
+    
+
+</div>
+<div class="container responsivegrid btn-center-alignment aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-9fd016fc55" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="button secondary-btn-large-beige aem-GridColumn aem-GridColumn--default--12">
+
+<a id="button-27b6a64e5a" class="cmp-button" href="/en/the-carlyle-new-york/events/event-space-listing">
+    
+    
+
+    <span class="cmp-button__text">VIEW ALL</span>
+</a>
+
+
+
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="large-card aem-GridColumn aem-GridColumn--default--12">
+    
+
+
+<div class="splide cmp-mixed-carousel">
+    <div class="splide__track">
+        <ul class="splide__list">
+            
+                
+                    
+                    
+                    
+                    
+                    <li class="splide__slide">
+                        <div class="splide_wrapper">
+                            <div class="card-content">
+                            
+                                <a class="cmp-mixed-carousel_card-link" target="_self">
+                                    <div class="media_wrapper">
+                                    
+                                        
+                                            <picture>
+                                                
+                                                <img src="https://picasso.rosewoodhotelgroup.com/transform/6cc84c3e-a0cc-44b2-b6ae-27d831e5a050/RWCAR_3-0_Brand-com_Assets_Facilities_Restaurants-Bars_Dowlings_2" alt="Event Space, American Restaurant, Art Deco, Upper East Side. "/>
+                                            </picture>
+                                        
+                                    
+                                    
+                                    </div>
+                                    <div class="text-content">
+                                        <h2>Dowling’s at The Carlyle</h2>
+                                        <p>A lively setting where classic New York cuisine meets artful storytelling. Ideal for seated events of up to 70 guests.</p>
+                                    </div>
+                                </a>
+                            
+                            </div>
+                            <div class="cta-content">
+                                
+                                    <a class="cmp-mixed-carousel_btn-link" href="/en/the-carlyle-new-york/dining/dowlings-at-the-carlyle" target="_self">Discover </a>
+                                
+
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                
+                    
+                    
+                    
+                    
+                    <li class="splide__slide">
+                        <div class="splide_wrapper">
+                            <div class="card-content">
+                            
+                                <a class="cmp-mixed-carousel_card-link" target="_self">
+                                    <div class="media_wrapper">
+                                    
+                                        
+                                            <picture>
+                                                
+                                                <img src="https://picasso.rosewoodhotelgroup.com/transform/96bed8ed-2b8d-4901-9499-bfd345a64daf/RWCAR_3-0_Brand-com_Assets_RWCAR-Dowling-s-Semi-Private-Room-External-Event-7" alt="Elegant dinners, private event space, upper east side, art deco glamour "/>
+                                            </picture>
+                                        
+                                    
+                                    
+                                    </div>
+                                    <div class="text-content">
+                                        <h2>Dowling’s Semi-Private Dining Room</h2>
+                                        <p>An elegant enclave within Dowling’s—perfect for intimate dinners and private celebrations. Accommodates up to 20 guests.</p>
+                                    </div>
+                                </a>
+                            
+                            </div>
+                            <div class="cta-content">
+                                
+                                    <a class="cmp-mixed-carousel_btn-link" href="/en/the-carlyle-new-york/dining/dowlings-at-the-carlyle" target="_self">Discover</a>
+                                
+
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                
+                    
+                    
+                    
+                    
+                    <li class="splide__slide">
+                        <div class="splide_wrapper">
+                            <div class="card-content">
+                            
+                                <a class="cmp-mixed-carousel_card-link" target="_self">
+                                    <div class="media_wrapper">
+                                    
+                                        
+                                            <picture>
+                                                
+                                                <img src="https://picasso.rosewoodhotelgroup.com/transform/c3a88da8-0d36-40f9-993e-bf305ab032c5/RWCAR_3-0_Brand-com_Assets_BEMELMANS_ANTOINE_BONIN_CORNER" alt="Bememans buyout. private event space in iconic jazz bar"/>
+                                            </picture>
+                                        
+                                    
+                                    
+                                    </div>
+                                    <div class="text-content">
+                                        <h2>Bemelmans Bar</h2>
+                                        <p>An Upper East Side institution, rich in character and history. Available for private gatherings of up to 78 guests.</p>
+                                    </div>
+                                </a>
+                            
+                            </div>
+                            <div class="cta-content">
+                                
+                                    <a class="cmp-mixed-carousel_btn-link" href="/en/the-carlyle-new-york/dining/bemelmans-bar" target="_self">Discover</a>
+                                
+
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                
+                    
+                    
+                    
+                    
+                    <li class="splide__slide">
+                        <div class="splide_wrapper">
+                            <div class="card-content">
+                            
+                                <a class="cmp-mixed-carousel_card-link" target="_self">
+                                    <div class="media_wrapper">
+                                    
+                                        
+                                            <picture>
+                                                
+                                                <img src="https://picasso.rosewoodhotelgroup.com/transform/55c4d86c-cdb1-48fa-8bc4-65bf32fdc645/RWCAR_3-0_Brand-com_Assets_CAFE_ANTOINE_BONIN_INTIMATE" alt="Cafe Caryle buyout. private event space in iconic jazz bar"/>
+                                            </picture>
+                                        
+                                    
+                                    
+                                    </div>
+                                    <div class="text-content">
+                                        <h2>Café Carlyle</h2>
+                                        <p>The last of its kind—a legendary supper club where Old New York lives on. Accommodates up to 100 guests.</p>
+                                    </div>
+                                </a>
+                            
+                            </div>
+                            <div class="cta-content">
+                                
+                                    <a class="cmp-mixed-carousel_btn-link" href="/en/the-carlyle-new-york/dining/cafe-carlyle" target="_self">Discover</a>
+                                
+
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                
+                    
+                    
+                    
+                    
+                    <li class="splide__slide">
+                        <div class="splide_wrapper">
+                            <div class="card-content">
+                            
+                                <a class="cmp-mixed-carousel_card-link" target="_self">
+                                    <div class="media_wrapper">
+                                    
+                                        
+                                            <picture>
+                                                
+                                                <img src="https://picasso.rosewoodhotelgroup.com/transform/a98e3fab-6d63-4595-b26c-f68c1299364e/RWCAR_3-0_Brand-com_Assets_Facilities_Meetings-Events_Entertainment_Celebration" alt="Elegant banquet space on the Upper East SIde, New York. "/>
+                                            </picture>
+                                        
+                                    
+                                    
+                                    </div>
+                                    <div class="text-content">
+                                        <h2>Trianon Suite</h2>
+                                        <p>Timeless and flexible, this grand salon accommodates up to 180 guests and can be divided for more intimate affairs. </p>
+                                    </div>
+                                </a>
+                            
+                            </div>
+                            <div class="cta-content">
+                                
+                                    <a class="cmp-mixed-carousel_btn-link" href="/en/the-carlyle-new-york/events/event-space-listing/trianon-suite" target="_self">Discover </a>
+                                
+
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                
+                    
+                    
+                    
+                    
+                    <li class="splide__slide">
+                        <div class="splide_wrapper">
+                            <div class="card-content">
+                            
+                                <a class="cmp-mixed-carousel_card-link" target="_self">
+                                    <div class="media_wrapper">
+                                    
+                                        
+                                            <picture>
+                                                
+                                                <img src="https://picasso.rosewoodhotelgroup.com/transform/1ed4e39d-930e-46e0-a134-c884ea82ea54/RWCAR_3-0_Brand-com_Assets_Facilities_Meetings-Events_VersaillesSuite_Celebration" alt="Elegant banquet space on the Upper East SIde, New York. "/>
+                                            </picture>
+                                        
+                                    
+                                    
+                                    </div>
+                                    <div class="text-content">
+                                        <h2>Versailles Suite</h2>
+                                        <p>A sunlit, classically appointed space with understated grandeur. Perfect for gatherings of up to 60 guests.</p>
+                                    </div>
+                                </a>
+                            
+                            </div>
+                            <div class="cta-content">
+                                
+                                    <a class="cmp-mixed-carousel_btn-link" href="/en/the-carlyle-new-york/events/event-space-listing/versailles-suite" target="_self">Discover </a>
+                                
+
+                                
+                            </div>
+                        </div>
+                    </li>
+                    
+                
+            
+        </ul>
+    </div>
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid card-default-style image-left aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-264cef16d8" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="image cmp-image-aspect-ratio-5-4 aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--6 aem-GridColumn--offset--default--0">
+    
+
+<div>
+     
+          <a target="_self">
+               <img src="https://picasso.rosewoodhotelgroup.com/transform/89537824-a4dd-414b-8304-183540dc26a5/RWCAR_3-0_Brand-com_Assets_2209_Suite_Accomodation" alt="Large Suite at The Carlyle hotel "/>
+          </a>
+          
+     
+</div>
+</div>
+<div class="container responsivegrid card-default-style aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--6 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-20dcec3dae" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--6 aem-Grid--default--6 ">
+    
+    <div class="text aem-GridColumn aem-GridColumn--default--6">
+<div id="text-1956757f99" class="cmp-text">
+    <p><span class="card-top-title"><span class="engravers"><span class="text-size18">Group offer</span></span></span></p>
+
+</div>
+
+    
+
+</div>
+<div class="text aem-GridColumn aem-GridColumn--default--6">
+<div id="text-133bad54ab" class="cmp-text">
+    <p><span class="card-bottom-title"><span class="text-size32"><span class="austin">Experience curated touches and bespoke amentities crafted to elevate your grou stay</span></span></span></p>
+
+</div>
+
+    
+
+</div>
+<div class="button aem-GridColumn aem-GridColumn--default--6">
+
+<a id="button-159cb83d43" class="cmp-button" href="/en/the-carlyle-new-york/offers/gather-more-gain-more">
+    
+    
+
+    <span class="cmp-button__text">Details</span>
+</a>
+
+
+
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="spacer aem-GridColumn aem-GridColumn--default--12"><div data-emptytext="RW Spacer" class="cq-placeholder cmp-spacer-placeholder">
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</main>
+<footer class="experiencefragment aem-GridColumn aem-GridColumn--default--12">
+<div id="experiencefragment-06b7ed0681" class="cmp-experiencefragment cmp-experiencefragment--footer">
+
+
+    
+    <div id="container-fb56551d18" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="separator aem-GridColumn aem-GridColumn--default--12">
+<div id="separator-eddb22f1f1" class="cmp-separator">
+    <hr class="cmp-separator__horizontal-rule"/>
+</div></div>
+<div class="container responsivegrid cmp-newsletter-footer aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-53451077c3" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--offset--default--0 aem-GridColumn--default--4">
+
+    
+    <div id="container-6e018214ce" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--4 aem-Grid--default--4 ">
+    
+    <div class="text aem-GridColumn aem-GridColumn--default--4">
+<div id="text-93d217dc90" class="cmp-text">
+    <p>Stay connected to the world of Rosewood</p>
+
+</div>
+
+    
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="container responsivegrid aem-GridColumn--default--none aem-GridColumn aem-GridColumn--default--8 aem-GridColumn--offset--default--0">
+
+    
+    <div id="container-e1b7a6c52e" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--8 aem-Grid--default--8 ">
+    
+    <div class="button aem-GridColumn aem-GridColumn--default--8">
+
+<a id="cmp-newsletter-button" class="cmp-button" href="https://subscription.rosewoodhotelgroup.com/?propertyCode=RWCAR&languageCode=en">
+    
+    
+
+    <span class="cmp-button__text">JOIN OUR MAILING LIST</span>
+</a>
+
+
+
+
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+<div class="separator no-spacing-separator aem-GridColumn aem-GridColumn--default--12">
+<div id="separator-4cd52d1112" class="cmp-separator">
+    <hr class="cmp-separator__horizontal-rule"/>
+</div></div>
+<div class="container responsivegrid cmp-newsletter-footer aem-GridColumn aem-GridColumn--default--12">
+
+    
+    <div id="container-5d317ffb7f" class="cmp-container">
+        
+
+
+<div class="aem-Grid aem-Grid--12 aem-Grid--default--12 ">
+    
+    <div class="footer aem-GridColumn aem-GridColumn--default--12">
+    
+
+
+<div class="cmp-footer">
+	<div class="cmp-footer_column-section">
+	
+	
+		<div class="cmp-footer_column-item">
+			<div class="cmp-column_header-content">
+				<h3 class="cmp-column_header">
+				CONTACT US
+				</h3>
+				<span class="cmp-footer_toggle-btn" aria-expanded="false" aria-label="Toggle section">
+					<div class="icon-collaps">
+					</div>
+					<div class="icon-expand">
+					</div>
+				</span>
+			</div>
+		
+			<div class="cmp-column_list">
+				<ul class="cmp-column_list-items">
+					
+					
+					<li class="cmp-column_list-text">
+						
+						<a class="cmp-address_details" target="_self">
+							35 East 76th St., New York, NY 10021, USA
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="tel:%2012127441600" class="cmp-address_details" target="_self">
+							+1 212 744 1600
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="mailto:thecarlyle@rosewoodhotels.com" class="cmp-address_details" target="_self">
+							thecarlyle@rosewoodhotels.com
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://www.rosewoodhotels.com/en/our-global-reservation-information" class="cmp-address_details" target="_self">
+							Global Reservation Information
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="/en/the-carlyle-new-york/contact" class="cmp-address_details" target="_self">
+							Make an Inquiry
+						</a>
+						
+					</li>
+					
+					
+				</ul>
+			</div>
+		</div>
+		
+	
+		<div class="cmp-footer_column-item">
+			<div class="cmp-column_header-content">
+				<h3 class="cmp-column_header">
+				WORLD OF ROSEWOOD 
+				</h3>
+				<span class="cmp-footer_toggle-btn" aria-expanded="false" aria-label="Toggle section">
+					<div class="icon-collaps">
+					</div>
+					<div class="icon-expand">
+					</div>
+				</span>
+			</div>
+		
+			<div class="cmp-column_list">
+				<ul class="cmp-column_list-items">
+					
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="/en/the-carlyle-new-york/overview/our-story" class="cmp-address_details" target="_self">
+							About Us
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://www.rosewoodhotelgroup.com/en-us/development" class="cmp-address_details" target="_self">
+							Developers
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://careers.rosewoodhotelgroup.com/en_US/rosewoodhotels" class="cmp-address_details" target="_blank" rel="noopener">
+							Careers
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://www.rosewoodhotels.com/en/global/media-hub/property-press-kits/the-carlyle/" class="cmp-address_details" target="_self">
+							Media
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="/en/the-carlyle-new-york/faq" class="cmp-address_details" target="_self">
+							FAQ
+						</a>
+						
+					</li>
+					
+					
+				</ul>
+			</div>
+		</div>
+		
+	
+		<div class="cmp-footer_column-item">
+			<div class="cmp-column_header-content">
+				<h3 class="cmp-column_header">
+				FOLLOW US
+				</h3>
+				<span class="cmp-footer_toggle-btn" aria-expanded="false" aria-label="Toggle section">
+					<div class="icon-collaps">
+					</div>
+					<div class="icon-expand">
+					</div>
+				</span>
+			</div>
+		
+			<div class="cmp-column_list">
+				<ul class="cmp-column_list-items">
+					
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://www.facebook.com/thecarlylehotel" class="cmp-address_details" target="_blank" rel="noopener">
+							Facebook
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://www.instagram.com/rosewoodthecarlyle/?hl=en" class="cmp-address_details" target="_blank" rel="noopener">
+							Instagram
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://www.rosewoodhotels.com/en/the-carlyle-new-york/wechat" class="cmp-address_details" target="_blank" rel="noopener">
+							WeChat
+						</a>
+						
+					</li>
+					
+					
+				</ul>
+			</div>
+		</div>
+		
+	
+		<div class="cmp-footer_column-item">
+			<div class="cmp-column_header-content">
+				<h3 class="cmp-column_header">
+				TERMS
+				</h3>
+				<span class="cmp-footer_toggle-btn" aria-expanded="false" aria-label="Toggle section">
+					<div class="icon-collaps">
+					</div>
+					<div class="icon-expand">
+					</div>
+				</span>
+			</div>
+		
+			<div class="cmp-column_list">
+				<ul class="cmp-column_list-items">
+					
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="/en/accessibility-statement" class="cmp-address_details" target="_self">
+							Accessibility Statement
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="https://www.rosewoodhotels.com/en/cookie-policy" class="cmp-address_details" target="_self">
+							Cookie Policy
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="/en/privacy-policy" class="cmp-address_details" target="_self">
+							Privacy Policy
+						</a>
+						
+					</li>
+					
+					<li class="cmp-column_list-text">
+						
+						<a href="/en/the-carlyle-new-york/hotel-policy" class="cmp-address_details" target="_self">
+							Hotel Policy
+						</a>
+						
+					</li>
+					
+					
+				</ul>
+			</div>
+		</div>
+		
+	
+	
+	</div>
+	<div class="cmp-footer_monogram-logo">
+		<span>
+			<img src="https://picasso.rosewoodhotelgroup.com/transform/20dfd47f-5ec4-4610-acab-0829632e445a/RHR-Monogram-svg"/>
+		</span>
+	</div>
+	
+	<div class="cmp-footer_bottom-content">
+		<div class="cmp-footer_legal-details">
+			<div class="cmp-footer_meta-row">
+				<p class="cmp-footer_icp">ICP Licence
+					
+					<a href="https://beian.miit.gov.cn/#/Integrated/index" class="cmp-address_details" target="_blank">
+						17035714
+					</a>
+					
+				
+				</p>
+				<span class="cmp-footer_meta-separator" aria-hidden="true"></span>
+				<p class="cmp-footer_gongan-beian">
+					
+					<span>GONGAN BEIAN:</span>
+					
+					
+						31010102004896
+					
+					
+				
+				</p>
+			</div>
+			<p class="cmp-footer_tm-text">ROSEWOOD HOTEL GROUP © 2026. ROSEWOOD HOTEL GROUP AND ITS AFFILIATES’ TRADEMARKS INCLUDE ROSEWOOD, RW, THE CARLYLE, CARLYLE &amp; CO., THE CARLYLE CREST, ASAYA, SENSE, AND A SENSE OF PLACE.</p>
+		</div>
+    </div>
+</div>
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+    
+</footer>
+
+    
+</div>
+
+    </div>
+
+    
+</div>
+
+
+            
+    
+    
+
+    
+
+    
+    
+    <script async src="/etc.clientlibs/core/wcm/components/commons/site/clientlibs/container.lc-0a6aff292f5cc42142779cde92054524-lc.min.js"></script>
+<script async src="/etc.clientlibs/rosewood-aem/clientlibs/clientlib-base.lc-01dd92e42aa4f22b2189137633a06ae1-lc.min.js"></script>
+
+
+
+
+    
+
+    
+
+    
+    
+
+        
+        <div id="a42AccessibilityStatement"></div>
+        
+    </body>
+</html>
+
+

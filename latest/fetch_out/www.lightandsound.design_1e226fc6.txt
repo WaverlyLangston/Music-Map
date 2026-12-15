@@ -1,0 +1,193 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>L&SD</title>
+    <script>
+      (() => {
+        // Post an alert to the backend
+        const seen = new Set();
+        const sendAlert = (message, url, line) => {
+          if (seen.has(message)) return;
+          seen.add(message);
+          fetch("/frontend/alert", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message, url, line}),
+          });
+        };
+
+        // Send alerts on any javascript errors or unhandled promise rejections
+        window.addEventListener("error", e => {
+          const isOurScript = e.filename.startsWith(location.origin);
+          const isFirefoxExtension = e.lineno <= 1;
+          if (!isOurScript || isFirefoxExtension) return;
+          sendAlert(e.message, e.filename, e.lineno);
+        });
+        window.addEventListener("unhandledrejection", e => {
+          if (!e.reason?.stack?.includes(location.origin)) return;
+          sendAlert(String(e.reason), location.href, 0);
+        });
+      })();
+    </script>
+    
+    
+    
+      <link rel="stylesheet" href="/static/main.css?version=107c3546b4ffd2baca741dfbafc11629" />
+    
+    <link rel="icon" href="/static/favicon.ico?version=bd32d772279b37b393cf1d99bde746c9" />
+    
+    
+  </head>
+  <body>
+    
+  <nav class="ext/layout/nav">
+    <a id="logo" href="https://lightandsound.design/">lightandsound.design</a>
+    <!--<a id="logo" href="https://lightandsound.design">lightandsound.design</a>-->
+    <div class="icons">
+      <a
+        class="icon"
+        href="http://instagram.com/lightandsounddesign"
+        target="_blank"
+        aria-label="Instagram"
+      >
+        <svg width="28px" height="28px" viewBox="0 0 32 32" fill="currentColor">
+          <path
+            d="M20.445 5h-8.891A6.559 6.559 0 0 0 5 11.554v8.891A6.559 6.559 0 0 0 11.554 27h8.891a6.56 6.56 0 0 0 6.554-6.555v-8.891A6.557 6.557 0 0 0 20.445 5zm4.342 15.445a4.343 4.343 0 0 1-4.342 4.342h-8.891a4.341 4.341 0 0 1-4.341-4.342v-8.891a4.34 4.34 0 0 1 4.341-4.341h8.891a4.342 4.342 0 0 1 4.341 4.341l.001 8.891z"
+          />
+          <path
+            d="M16 10.312c-3.138 0-5.688 2.551-5.688 5.688s2.551 5.688 5.688 5.688 5.688-2.551 5.688-5.688-2.55-5.688-5.688-5.688zm0 9.163a3.475 3.475 0 1 1-.001-6.95 3.475 3.475 0 0 1 .001 6.95zM21.7 8.991a1.363 1.363 0 1 1-1.364 1.364c0-.752.51-1.364 1.364-1.364z"
+          />
+        </svg>
+      </a>
+      <a class="contact" href="/contact" aria-label="Contact">?</a>
+      
+    </div>
+  </nav>
+
+    <main>
+  <section id="home">
+    <div class="links">
+      <a href="/">
+        <h2 class="heading active">EVENTS</h2>
+      </a>
+      <span class="divider"></span>
+      <a href="/past">
+        <h2 class="heading ">PAST</h2>
+      </a>
+      <span class="divider" aria-hidden="true"></span>
+      <a href="/gallery">
+        <h2 class="heading">GALLERY</h2>
+      </a>
+      <span class="divider" aria-hidden="true"></span>
+      <a
+        class="newsletter"
+        href="/newsletter"
+        aria-label="Subscribe to newsletter"
+      >
+        <span>N</span><span>E</span><span>W</span><span>S</span><span>L</span
+        ><span>E</span><span>T</span><span>T</span><span>E</span><span>R</span>
+      </a>
+    </div>
+
+    <ul class="events">
+      
+        <li>
+          <a class="event" href="/e/121626">
+            <time class="date" datetime="2026-12-17 00:00:00">
+              Wed 12.16.2026
+            </time>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="title">DANCE DANCE VII</span>
+          </a>
+        </li>
+      
+        <li>
+          <a class="event" href="/e/121726">
+            <time class="date" datetime="2026-12-18 00:00:00">
+              Thu 12.17.2026
+            </time>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="title">Soap Library + Peretsky will Present Sounds</span>
+          </a>
+        </li>
+      
+        <li>
+          <a class="event" href="/e/we-the-people">
+            <time class="date" datetime="2026-12-18 23:00:00">
+              Fri 12.18.2026
+            </time>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="title">We The People Fundraiser: [g], livwutang, Enayet, Cry (live)</span>
+          </a>
+        </li>
+      
+        <li>
+          <a class="event" href="/e/121926">
+            <time class="date" datetime="2026-12-19 21:30:00">
+              Sat 12.19.2026
+            </time>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="title">DSLeepover: Joy Guidry, HxH, A Space for Sound, Adrian Rew, fieldtalk, KG</span>
+          </a>
+        </li>
+      
+        <li>
+          <a class="event" href="/e/010627">
+            <time class="date" datetime="2027-01-07 00:30:00">
+              Wed 01.06.2027
+            </time>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="title">dance practice: Dornika + bounce kisses</span>
+          </a>
+        </li>
+      
+        <li>
+          <a class="event" href="/e/010726">
+            <time class="date" datetime="2027-01-08 00:00:00">
+              Thu 01.07.2027
+            </time>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="title">Sweet Tea will Present Sounds</span>
+          </a>
+        </li>
+      
+    </ul>
+  </section>
+</main>
+    
+    
+    
+  <script>
+    window.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        const el = document.querySelector(".newsletter span");
+        const t = Date.now();
+        const phase = t % 2000;
+        localStorage.setItem("newsletter", JSON.stringify({ t, phase }));
+      }
+    });
+
+    const state = localStorage.getItem("newsletter");
+    if (state) {
+      let { t, phase } = JSON.parse(state);
+      const dt = Date.now() - t;
+      phase = (phase + dt) % 2000;
+      document.querySelectorAll(".newsletter span").forEach((el, i) => {
+        el.style.animationDelay = `-${(phase + i * 100) % 2000}ms`;
+      });
+    }
+
+    const logo = document.getElementById("logo");
+    const logoHold = () =>
+      setTimeout(() => (window.location.href = "/dashboard"), 1500);
+    ["mousedown", "touchstart"].forEach((ev) =>
+      logo.addEventListener(ev, logoHold),
+    );
+  </script>
+
+    
+    
+    
+  </body>
+</html>

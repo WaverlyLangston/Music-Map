@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <title>Kaufman Music Center Calendar - New York City</title>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/ui/css/main.2026-09-01-12-33-39.css" type="text/css" media="screen, projection, print" />
+    <link rel="stylesheet" href="https://use.typekit.net/ghz6wjd.css">
+
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NBZXQW');</script>
+<!-- End Google Tag Manager -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+        integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+
+    <!-- jQuery Modal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
+
+    <!-- Custom -->
+    <script>
+        $(function () {
+            var body = $('body');
+            var slideTime = 250;
+
+            // Toggle main navigation open / closed
+            $('.nav-toggle, .nav-close').on('click', function (e) {
+                e.stopPropagation();
+                body.toggleClass('nav-open');
+            });
+
+            // Toggle main navigation sub-menu items open / closed
+            $('#main-nav li.nolink').children('ul').slideUp(0).end().on('click', function (e) {
+                e.stopPropagation();
+                var el = $(e.target);
+                if (el.hasClass('nolink')) {
+                    if (el.hasClass('open')) {
+                        el.children('ul').slideUp(slideTime, function () {el.removeClass('open');})
+                    } else {
+                        el.siblings('.open').children('ul').slideUp(slideTime, function () {el.siblings('.open').removeClass('open');});
+                        el.addClass('open').children('ul').slideDown(slideTime);
+                    }
+                    //$(e.target).toggleClass('open').siblings('.nolink').removeClass('open');
+                }
+            });
+
+            // Close main navigation on document click
+            $(document).on('click', function () {
+                body.removeClass('nav-open');
+                $('#main-nav li.nolink.open > ul').slideUp(slideTime, function () {$(this).parent().removeClass('open');});
+            });
+        });
+    </script>
+
+    <!-- BEGIN MTM CODE // DO NOT REMOVE -->
+    <script src="//nexus.ensighten.com/mogointeractive/2078/Bootstrap.js"></script>
+    <!-- END MTM CODE // DO NOT REMOVE -->
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2211130289111777');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" src="https://www.facebook.com/tr?id=2211130289111777&ev=PageView
+	&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+
+    
+<link rel="canonical" href="https://www.kaufmanmusiccenter.org/lms/calendar/"/>
+<script>
+    $(function () {
+        $('#calendar-months,#division-calendars').on('change', function (e) {
+            window.location = $(this).val();
+        });
+    });
+</script>
+
+</head>
+
+<body id="" class="kc">
+    <div id="wrapper">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NBZXQW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+    <form id="search-modal" method="post" action="https://www.kaufmanmusiccenter.org/"  >
+<div class='hiddenFields'>
+<input type="hidden" name="ACT" value="8" />
+<input type="hidden" name="RES" value="" />
+<input type="hidden" name="meta" value="R+deWZMErR9bLMfilLIgVI5w7wIa73EbYpApm14cakPElZatrXm0LrsZuTIwX9ARVk1FN999oKyYKd0hqKNLz7b7dEZR7zLNxLEleIW/7kmzq2mQ8iqlKX57qujPvWAtYE+bUXAUkhYPnyKPck9/bEEm/y3eVjIKJ0sjeEhMiI85V/VebsS6CzUFEaBvVM8AmuvLvOlqEVkFibe8RCfCwJ+efTqybRhIyNDSChyS7Youl3+qf4irodumaNUMD2WKVcRKDjOUES7kjqHFEH4fjG2Epi9T8Y/PxsKp/vwtAE8jcRxAOV1AINaoGWx5fohQ8Qk9EIi+R9Wx2YBhj41EOWa42/5YSPggibhWLeNuyOQ=" />
+<input type="hidden" name="site_id" value="1" />
+<input type="hidden" name="csrf_token" value="073767ed1d3a5ffe3eaf1b6d4121995b57c23903" />
+</div>
+
+
+    <input type="text" name="keywords" title="Search" placeholder="Search..." />
+    <button type="submit" name="submit" class="magnifier" value="Search">
+        <img src='/ui/images/icon-magnifier-white.svg' height='42'>
+    </button>
+    <a href="#search-modal" class="custom-close-modal" rel="modal:close">
+        <img src="/ui/images/icon-close-white.svg" width="24" height="24">
+    </a>
+    </form>
+
+    <header>
+
+        
+        
+        
+
+
+
+        <!-- <div id="top-bar">
+            <a class="kc-home-logo" href="https://www.kaufmanmusiccenter.org/">
+                <img src="/ui/images/kaufman-music-center-home-02.svg">
+            </a>
+            
+        <a class="button no-border support-bar" href="/kc/support">Support Us</a>
+        
+            <span class="donate-text">Support Us</span>
+            <div class="magnifier">
+            <a href="#search-modal" rel="modal:open">
+                <img src="/ui/images/icon-magnifier-grey.svg">
+            </a>
+        </div>
+            <a class="button black3 email-updates"
+                href="https://give.kaufmanmusiccenter.org/give/192540/#!/donation/checkout">SUPPORT US</a>
+            <a class="news-icon" href="https://tickets.kaufmanmusiccenter.org/account/create/brief"><img src="/ui/images/icon-newsletter-light-circle.svg" alt="email newsletter signup icon" /></a>
+            <div class="nav-toggle"></div>
+        </div> -->
+        <!-- <nav id="main-nav">
+            <div>
+                
+                <ul><li class="nolink">Concerts<ul><li><a href="/mch/">Merkin Hall</a></li><li><a href="https://www.kaufmanmusiccenter.org/2026-27/">2026-27 Season</a></li><li class="last"><a href="https://www.kaufmanmusiccenter.org/2026-27-artists-in-residence/">2026-27 Artists-in-Residence</a></li></ul></li><li class="nolink">Classes & Lessons<ul><li><a href="/lms/">Lucy Moses School</a></li><li><a href="https://www.kaufmanmusiccenter.org/kc/about/youth-piano-competition/">Kaufman Music Center International Youth Piano Competition</a></li><li class="last"><a href="https://www.kaufmanmusiccenter.org/pathways/">Pathways</a></li></ul></li><li class="nolink">K–12 Public School<ul><li><a href="/sms">Special Music School</a></li><li class="last"><a href="https://www.kaufmanmusiccenter.org/sms/open-house-dates/">Open Houses</a></li></ul></li><li class="nolink">About<ul><li><a href="/kc/about">About Kaufman Music Center</a></li><li><a href="https://www.kaufmanmusiccenter.org/pathways/">Pathways</a></li><li><a href="https://www.kaufmanmusiccenter.org/impact-reports/">Impact Report</a></li><li><a href="/kc/about/board">Leadership & Administration</a></li><li><a href="/kc/about/staff">Our People</a></li><li><a href="/kc/about/visit">Visit</a></li><li><a href="/alumni/">Alumni</a></li><li><a href="/kc/news-archive">News</a></li><li><a href="/jobs">Jobs</a></li><li class="last"><a href="/contact">Contact Us</a></li></ul></li><li class="selected"><a href="/kc/calendar/">Calendar</a></li><li><a href="/kc/rental-spaces">Rental Spaces</a></li><li class="last mobile-only"><a href="https://give.kaufmanmusiccenter.org/campaign/654903/donate">Support Us</a></li></ul>
+                
+            </div>
+        </nav> -->
+
+        <!--New top bar per client changes - EJB 6/30/23-->
+        <div class="header-inner">
+            <div id="top-bar">
+                <div>
+                    <a class="kc-home-logo" href="https://www.kaufmanmusiccenter.org/">
+                        <img src="/ui/images/kaufman-music-center-home-02.svg">
+                    </a>
+                </div>
+                <div class="subsite-title">
+                    
+                </div>
+                <div>
+                    <a class="button black3 email-updates"
+                        href="https://give.kaufmanmusiccenter.org/campaign/654903/donate"
+                        target="_blank">SUPPORT
+                        US</a>
+                </div>
+                <div class="nav-toggle"></div>
+            </div>
+
+            <nav id="main-nav">
+                <div>
+                    
+                    <ul><li class="nolink">Concerts<ul><li><a href="/mch/">Merkin Hall</a></li><li><a href="https://www.kaufmanmusiccenter.org/2026-27/">2026-27 Season</a></li><li class="last"><a href="https://www.kaufmanmusiccenter.org/2026-27-artists-in-residence/">2026-27 Artists-in-Residence</a></li></ul></li><li class="nolink">Classes & Lessons<ul><li><a href="/lms/">Lucy Moses School</a></li><li><a href="https://www.kaufmanmusiccenter.org/kc/about/youth-piano-competition/">Kaufman Music Center International Youth Piano Competition</a></li><li class="last"><a href="https://www.kaufmanmusiccenter.org/pathways/">Pathways</a></li></ul></li><li class="nolink">K–12 Public School<ul><li><a href="/sms">Special Music School</a></li><li class="last"><a href="https://www.kaufmanmusiccenter.org/sms/open-house-dates/">Open Houses</a></li></ul></li><li class="nolink">About<ul><li><a href="/kc/about">About Kaufman Music Center</a></li><li><a href="https://www.kaufmanmusiccenter.org/pathways/">Pathways</a></li><li><a href="https://www.kaufmanmusiccenter.org/impact-reports/">Impact Report</a></li><li><a href="/kc/about/board">Leadership & Administration</a></li><li><a href="/kc/about/staff">Our People</a></li><li><a href="/kc/about/visit">Visit</a></li><li><a href="/alumni/">Alumni</a></li><li><a href="/kc/news-archive">News</a></li><li><a href="/jobs">Jobs</a></li><li class="last"><a href="/contact">Contact Us</a></li></ul></li><li class="selected"><a href="/kc/calendar/">Calendar</a></li><li><a href="/kc/rental-spaces">Rental Spaces</a></li><li class="last mobile-only"><a href="https://give.kaufmanmusiccenter.org/campaign/654903/donate">Support Us</a></li></ul>
+                    
+                </div>
+            </nav>
+        </div>
+
+    </header>
+
+    <div id="bd">
+        <!-- <div class="container">
+            
+        </div> -->
+        
+
+        
+
+
+
+
+
+
+
+
+<div>
+    <div>
+        <h1>Kaufman Music Center Calendar</h1>
+
+        
+
+        
+<div id="calendar">
+	<div class="two-column">
+	    <div class="content">
+	        <h2 style="margin-top:0;">December 2026</h2>
+	            <div class="header">
+		        <div class="current-month">
+		            <select id="calendar-months" title="calendar-months">
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2026/10/" >
+        October 2026
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2026/11/" >
+        November 2026
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2026/12/" selected>
+        December 2026
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/01/" >
+        January 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/02/" >
+        February 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/03/" >
+        March 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/04/" >
+        April 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/05/" >
+        May 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/06/" >
+        June 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/07/" >
+        July 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/08/" >
+        August 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/09/" >
+        September 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/10/" >
+        October 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/11/" >
+        November 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2027/12/" >
+        December 2027
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2028/01/" >
+        January 2028
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2028/02/" >
+        February 2028
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2028/03/" >
+        March 2028
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2028/04/" >
+        April 2028
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2028/05/" >
+        May 2028
+    </option>
+    
+        <option value="https://www.kaufmanmusiccenter.org/kc/calendar/2028/06/" >
+        June 2028
+    </option>
+    
+</select>
+
+		        </div>
+		    </div>
+	    </div>
+	    <div class="bar calendar-list">
+		 	<h3 class="calendar">Kaufman Music <br>Center Calendars</h3>
+		 	<ul>
+	
+	
+		<li><a href="/mch/calendar/">Merkin Hall</a></li>
+	
+	
+		<li><a href="/lms/calendar/">Lucy Moses School</a></li>
+	
+	
+		<li><a href="/sms/calendar/">Special Music School</a></li>
+	
+</ul>
+
+<select id="division-calendars" title="division calendars">
+    
+    <option>
+    	Select Other Calendars
+    </option>
+    
+    
+    <option value="/mch/calendar/">
+        Merkin Hall
+    </option>
+    
+    
+    <option value="/lms/calendar/">
+        Lucy Moses School
+    </option>
+    
+    
+    <option value="/sms/calendar/">
+        Special Music School
+    </option>
+    
+</select>
+		</div>
+	</div>
+    <div class="row weekdays">
+        
+        <div class="weekday">Sunday</div>
+        
+        <div class="weekday">Monday</div>
+        
+        <div class="weekday">Tuesday</div>
+        
+        <div class="weekday">Wednesday</div>
+        
+        <div class="weekday">Thursday</div>
+        
+        <div class="weekday">Friday</div>
+        
+        <div class="weekday">Saturday</div>
+        
+    </div>
+
+
+    
+    <div class="row">
+
+        
+        <div class="day notentries">
+
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">1</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">2</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">3</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">4</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/parlando-cowboy-nations/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	7:30pm
+							
+						
+                    </strong>
+                    <span class="title">Parlando</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">5</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/very-young-peoples-concerts-make-believe/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	12:00pm
+							
+						
+                    </strong>
+                    <span class="title">Very Young People’s Concerts: “Make Believe”</span>
+                </a>
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/very-young-peoples-concerts-make-believe-2/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	3:00pm
+							
+						
+                    </strong>
+                    <span class="title">Very Young People’s Concerts: “Make Believe”</span>
+                </a>
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/voices-of-venezuela-celebrating-modesta-bor/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	8:00pm
+							
+						
+                    </strong>
+                    <span class="title">Voices of Venezuela: Celebrating Modesta Bor</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+
+    </div>
+    
+    <div class="row">
+
+        
+        <div class="day ">
+
+            
+            <div class="date">6</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/ny-phil-ensembles-at-merkin-hall-12-6-26/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	3:00pm
+							
+						
+                    </strong>
+                    <span class="title">NY Phil Ensembles at Merkin Hall</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">7</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/i-could-have-danced-all-night-broadway-in-the-50s/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	7:30pm
+							
+						
+                    </strong>
+                    <span class="title">Broadway Close Up: Broadway in the 50’s</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">8</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/william-suh-cello/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	2:00pm
+							
+						
+                    </strong>
+                    <span class="title">William Suh, cello</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">9</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/the-metropolitan-opera-lindemann-artist-recital-seriesdec26/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	5:30pm
+							
+						
+                    </strong>
+                    <span class="title">The Metropolitan Opera Lindemann Artist Recital Series</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">10</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/third-street-choirs-winter-concert26/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	6:00pm
+							
+						
+                    </strong>
+                    <span class="title">Third Street Choirs Winter Concert</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">11</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">12</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/david-ippolito-somethingth-annual-concert26/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	7:30pm
+							
+						
+                    </strong>
+                    <span class="title">David Ippolito Somethingth Annual Concert</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+
+    </div>
+    
+    <div class="row">
+
+        
+        <div class="day ">
+
+            
+            <div class="date">13</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/heartsongs/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	3:00pm
+							
+						
+                    </strong>
+                    <span class="title">Heartsongs</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">14</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/schuberts-death-and-the-maiden-quartet/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	7:30pm
+							
+						
+                    </strong>
+                    <span class="title">What Makes It Great? Schubert’s “Death and the Maiden” Quartet</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">15</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/marc-andre-hamelin/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	7:30pm
+							
+						
+                    </strong>
+                    <span class="title">Marc-André Hamelin, piano</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">16</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">17</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/zachary-wilder-rob-mounsey/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	7:30pm
+							
+						
+                    </strong>
+                    <span class="title">Zachary Wilder & Rob Mounsey</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">18</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">19</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+
+    </div>
+    
+    <div class="row">
+
+        
+        <div class="day ">
+
+            
+            <div class="date">20</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="https://www.kaufmanmusiccenter.org/mch/event/zamir-chorale-zamir-noded-celebrate-america-at-250/" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+                        	
+	                        	8:00pm
+							
+						
+                    </strong>
+                    <span class="title">Zamir Chorale / Zamir Noded Celebrate America at 250</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">21</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">22</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day notentries">
+
+            
+            <div class="date">23</div>
+            
+
+
+            <div class="entries">
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">24</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">25</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">26</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+
+    </div>
+    
+    <div class="row">
+
+        
+        <div class="day ">
+
+            
+            <div class="date">27</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">28</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">29</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">30</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+            <div class="date">31</div>
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+        <div class="day ">
+
+            
+
+
+            <div class="entries">
+                
+                <a href="" id="entry-{entry_id}" class="entry status-open">
+                    <strong class="cat-kc">
+                        
+							&nbsp;
+						
+                    </strong>
+                    <span class="title">Holiday Break - Kaufman Music Center Closed</span>
+                </a>
+                
+            </div>
+
+        </div>
+        
+
+    </div>
+    
+</div>
+
+
+
+        
+
+        
+
+    </div>
+</div>
+    </div>
+
+<!-- Timed switch between popup banners  -->
+
+    <!-- new popup layout - CDL 7/20/23 -->
+    <div id="kmc-popup" class="hide">
+        <div class="kmc-popup-content">
+            <div class="kmc-x-wrap">
+                <img src="/ui/images/icon-close-white.svg" width="15" height="15">
+            </div>
+            <div class="get-news-popup-content">
+                <h2>Get News from Us</h2>
+                <a href="https://pages.wordfly.com/kaufmancenter/pages/Subscribe/" class="button white2">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <nav id="footer-nav">
+            <div>
+                <div>
+                    
+                    <h4>Kaufman Music Center</h4>
+<p>Abraham Goodman House<br>
+129 West 67th Street<br>
+New York, NY 10023<br>
+T 212 501 3303<br></p>
+<!--
+<h4>HOURS</h4>
+<p>Sun-Thu, 8:30 am - 9 pm<br>
+Fri, 8:30 am - 7 pm<br>
+Sat, 10 am - 5 pm</p>
+-->
+                    
+                </div>
+                <div>
+                    
+                    <h4>Support Us</h4>
+<p>Your donation helps us make excellent music education accessible to all.</p>
+<p><a href="https://give.kaufmanmusiccenter.org/give/192540/#!/donation/checkout"
+class="button white" target="_blank">DONATE NOW</a></p>
+                    
+                    <!-- remove all footer navigations
+                        
+                        <ul><li><a href="/">Kaufman Music Center Home</a></li><li><a href="/kc/about">About</a></li><li class="selected"><a href="/kc/calendar">Calendar</a></li><li><a href="/kc/rental-spaces/">Rental Spaces</a></li><li><a href="/kc/support">Support Us / Donate</a></li><li class="last"><a href="/kc/about/staff/">Contact</a></li></ul>
+                        
+                    -->
+                </div>
+                <!-- Replaced with Support Us content - EJB 6/30/23 -->
+                <!-- <div>
+                    <h4>Stay in Touch</h4>
+                    <p>Keep up-to-date with the latest news and events.</p>
+                    <p><a href="https://tickets.kaufmanmusiccenter.org/account/shortreg.aspx" class="button black2">SIGN
+                            UP FOR EMAIL UPDATES</a></p>
+                    <br>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/KaufmanMusicCenter/" target="_blank">
+                            <img src="/ui/images/icon-facebook-grey.svg" alt="facebook" width="30">
+                        </a>
+                        <a href="https://twitter.com/KaufmanMusicNYC" target="_blank">
+                            <img src="/ui/images/icon-twitter-grey.svg" alt="twitter" width="30">
+                        </a>
+                        <a href="https://www.instagram.com/kaufmanmusiccenter/" target="_blank">
+                            <img src="/ui/images/icon-instagram-grey.svg" alt="instagram" width="30">
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCtXp-S-s88dAq7rlByaVyvA" target="_blank">
+                            <img src="/ui/images/icon-youtube-grey.svg" alt="youtube" width="30">
+                        </a>
+                    </div>
+                </div> -->
+                <div>
+                    
+                    <div class="social-icons">
+    <a href="/" class="footer-logo">
+        <img src="/ui/images/logo-kmc-footer-white-outline.svg" alt="Kaufman Music Center">
+    </a>
+    <a href="https://www.facebook.com/KaufmanMusicCenter/" target="_blank">
+        <img src="/ui/images/icon-facebook-white.svg" alt="facebook" width="30">
+    </a>
+    <!-- removed 8/31 per client request
+    <a href="https://twitter.com/KaufmanMusicNYC" target="_blank">
+        <img src="/ui/images/icon-twitter-grey.svg" alt="twitter" width="30">
+    </a>-->
+    <a href="https://www.instagram.com/kaufmanmusiccenter/" target="_blank">
+        <img src="/ui/images/icon-instagram-white.svg" alt="instagram" width="30">
+    </a>
+    <a href="https://www.youtube.com/channel/UCtXp-S-s88dAq7rlByaVyvA" target="_blank">
+        <img src="/ui/images/icon-youtube-white.svg" alt="youtube" width="30">
+    </a>
+    <a href="https://www.tiktok.com/@kaufmanmusiccenter" target="_blank">
+        <img src="/ui/images/icon-tiktok-white.svg" alt="tiktok" width="30">
+    </a>
+</div>
+                    
+                </div>
+            </div>
+        </nav>
+
+        <!-- Remove per client request - EJB 6/30/23 -->
+        <!-- <div id="bottom-bar">
+            <div>
+                <a class="red" href="https://www.kaufmanmusiccenter.org/"><span>Kaufman Music Center</span></a>
+                <a class="red" href="https://www.kaufmanmusiccenter.org/mch"><span>Merkin Hall</span></a>
+                <a class="green" href="https://www.kaufmanmusiccenter.org/lms"><span>Lucy Moses School</span></a>
+                <a class="blue" href="https://www.kaufmanmusiccenter.org/sms"><span>Special Music School</span></a>-->
+        <!--<a class="violet" href="https://www.kaufmanmusiccenter.org/ftm"><span>Face the Music</span></a>-->
+        <!--</div>
+        </div> -->
+
+        <div id="copyright">
+            <div>
+                <p>
+                    Kaufman Music Center is a 501(c)(3) nonprofit organization.<br>
+                    &copy; 2026 Kaufman Music Center<br>
+                    
+                    <a href="https://www.kaufmanmusiccenter.org/kaufman-music-center-privacy-policy">Privacy Policy</a> |
+                    <a href="https://www.kaufmanmusiccenter.org/terms-conditions">Terms & Conditions</a>
+                    
+                </p>
+                <a href="https://outlook.office.com/" target="_blank">
+                    <img src="/ui/images/login-forte-footer.svg" height="40" width="22" />
+                </a>
+            </div>
+    </footer>
+
+    <script>
+        var popup = jQuery("#kmc-popup");
+        var closePopup = jQuery("#kmc-popup .kmc-x-wrap, .kmc-popup-content a");
+
+        if (!sessionStorage.getItem('firstVisit')) {
+            setTimeout(function () {
+                popup.removeClass('hide');
+                sessionStorage.setItem('firstVisit', 1);
+            }, 800);
+        }
+        closePopup.on('click', function () {popup.addClass('hide');})
+    </script>
+
+    
+    
+</div><!--end wrapper-->
+</body>
+
+</html>

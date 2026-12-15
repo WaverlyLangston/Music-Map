@@ -1,0 +1,2517 @@
+<!-- createEvent.html -->
+<!DOCTYPE html>
+<html lang="en" class="booking-gate-pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event</title>
+    <!-- Hide the booking form until Parse confirms a session (prevents flashing private fields to signed-out visitors). -->
+    <style id="ssl-booking-gate">html.booking-gate-pending body{visibility:hidden!important}</style>
+    <script src="https://cdn.jsdelivr.net/npm/parse@6.1.1/dist/parse.min.js"></script>
+    <script>
+    (function sslCreateEventBookingGate() {
+        Parse.initialize('l3i1rGCwrIbQdrf4zacnceQQ3dNqmJyL5Rnw9NXt', 'lgO44dfOOQkcHejE6tkC75Kxzf0WLwzr557k5xv4');
+        Parse.serverURL = 'https://parseapi.back4app.com/';
+        if (!Parse.User.current()) {
+            var ret = encodeURIComponent('createEvent.html' + window.location.search);
+            window.location.replace('member.html?returnUrl=' + ret);
+            return;
+        }
+        document.documentElement.classList.remove('booking-gate-pending');
+    })();
+    </script>
+    <!-- Add theme script first -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+<script src="/ss-global-shell-loader.js?v=20260715-guest-perf-1"></script>
+    <!-- Add Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- booking-agent.css loaded with agent on first chat open -->
+    <!-- Add your custom CSS file -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"></noscript>
+    <!-- Add theme.js script -->
+    <script src="theme.js"></script>
+    <!-- Load cached roles before DOM so nav shows Admin when signed in as admin -->
+        <style>
+        html {
+            overflow-y: scroll;
+        }
+    </style>
+    <style>
+    /* Red highlighting for invalid fields */
+    .form-control.is-invalid,
+    .form-check-input.is-invalid {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
+    
+    .form-check-input.is-invalid ~ .form-check-label {
+        color: #dc3545;
+    }
+
+    /* Performing lineup: neutral required asterisk; red only after validation fails */
+    .create-event-lineup-required-mark {
+        color: var(--muted-text, #6c757d);
+        font-weight: 600;
+    }
+    #create-event-lineup-panel {
+        border: 1px solid var(--border-color, #dee2e6);
+        border-radius: 0.375rem;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    #create-event-lineup-panel.create-event-lineup-needs-attention {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.2);
+        background-color: rgba(220, 53, 69, 0.06);
+    }
+    [data-theme="dark"] #create-event-lineup-panel.create-event-lineup-needs-attention {
+        background-color: rgba(220, 53, 69, 0.1);
+    }
+    .create-event-step-banner {
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--muted-text, #6c757d);
+        margin: 1.25rem 0 0.75rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid var(--border-color, #dee2e6);
+    }
+    .create-event-section-header .booking-section-num {
+        font-weight: 700;
+        margin-right: 0.35rem;
+        color: var(--primary-color, #007bff);
+    }
+    [data-theme="dark"] .create-event-section-header .booking-section-num {
+        color: #6ea8fe;
+    }
+    .create-event-step2-ref .list-group-item {
+        background: transparent;
+        color: var(--text-color);
+        border-color: var(--border-color, #dee2e6);
+        font-size: 0.9rem;
+        padding: 0.45rem 0.75rem;
+    }
+    
+    @keyframes typing {
+        0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+        40% { transform: scale(1); opacity: 1; }
+    }
+    #ai-assistant-bubble:hover {
+        background: #0056b3;
+    }
+    #ai-assistant-chat .chat-messages {
+        background: var(--background, #222);
+        color: var(--text-color, #fff);
+        font-size: 0.98rem;
+        border-bottom: 1px solid #333;
+    }
+    #ai-assistant-chat .user-message .message-content {
+        background: #007bff;
+        color: #fff;
+        border-radius: 16px 16px 4px 16px;
+        margin-left: auto;
+        margin-bottom: 8px;
+        padding: 8px 12px;
+        max-width: 80%;
+    }
+    #ai-assistant-chat .bot-message .message-content {
+        background: #333;
+        color: #fff;
+        border-radius: 16px 16px 16px 4px;
+        margin-right: auto;
+        margin-bottom: 8px;
+        padding: 8px 12px;
+        max-width: 80%;
+    }
+    </style>
+    <div id="ai-assistant-bubble" style="position: fixed; bottom: 32px; right: 32px; z-index: 9999; cursor: pointer; background: var(--primary-color, #007bff); color: #fff; border-radius: 50%; width: 56px; height: 56px; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.18);">
+        <i class="fas fa-comment-dots fa-lg"></i>
+    </div>
+    <div id="ai-assistant-chat" style="display: none; position: fixed; bottom: 100px; right: 32px; z-index: 10000; width: 350px; max-width: 95vw; background: var(--card-bg, #fff); color: var(--text-color, #333); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
+        <div class="ai-assistant-chat-header">
+            <span><i class="fas fa-robot"></i> SS+ Booking Assistant</span>
+            <button id="ai-assistant-close" type="button" aria-label="Close booking assistant" title="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages" style="background: var(--card-bg, #fff); padding: 16px;"></div>
+        <div class="chat-input-container" style="background: var(--card-bg, #fff); padding: 12px 16px; border-top: 1px solid var(--border-color, #dee2e6);">
+            <div class="input-wrapper" style="display: flex; gap: 8px; align-items: flex-end;">
+                <textarea id="messageInput" class="form-control" rows="3" placeholder="Ask about booking, payments, policies..." maxlength="2000" aria-label="Message to booking assistant"></textarea>
+                <button id="sendButton" class="send-button flex-shrink-0" style="background: var(--primary-color, #007bff); color: #fff; border: none; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer;" aria-label="Send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="small text-muted mt-1">Enter to send · Shift+Enter for a new line</div>
+            <div class="typing-indicator" id="typingIndicator" style="display: none; gap: 4px; padding: 8px 0; justify-content: center;">
+                <span style="width: 8px; height: 8px; background: var(--primary-color, #007bff); border-radius: 50%; display: inline-block; animation: typing 1.4s infinite ease-in-out;"></span>
+                <span style="width: 8px; height: 8px; background: var(--primary-color, #007bff); border-radius: 50%; display: inline-block; animation: typing 1.4s infinite ease-in-out; animation-delay: -0.32s;"></span>
+                <span style="width: 8px; height: 8px; background: var(--primary-color, #007bff); border-radius: 50%; display: inline-block; animation: typing 1.4s infinite ease-in-out; animation-delay: -0.16s;"></span>
+            </div>
+        </div>
+    </div>
+    <script src="booking-agent-lazy.js?v=20260716-member-perf-1"></script>
+</head>
+
+<body>
+    <script>
+    (function () {
+        fetch('/api/open-call/v2/config', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+            if (d && d.enabled && d.applyUrl && !/\bbookingSmokeTest=1/.test(window.location.search)) {
+                window.location.replace(d.applyUrl);
+            }
+        }).catch(function () {});
+    })();
+    </script>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" style="position: relative;">
+        <div class="container" style="position: relative;">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/sspluslogo.png" alt="Your Logo" style="max-width: 180px; height: auto;">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav" style="position: absolute; left: 50%; transform: translateX(-50%);">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="donate.html">Donate</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="member.html">Member</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="aboutUs.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <a href="book.html" class="btn btn-outline-secondary btn-back mb-3">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back
+        </a>
+        <div class="alert alert-info border-0 shadow-sm mb-3" role="alert" style="background: var(--card-bg, #fff); color: var(--text-color, #333); border: 1px solid var(--border-color, #dee2e6) !important;">
+            <div class="d-flex flex-wrap align-items-start" style="gap: 0.75rem;">
+                <i class="fas fa-question-circle fa-lg mt-1" style="color: #17a2b8;" aria-hidden="true"></i>
+                <div>
+                    <strong>Booking questions?</strong> Read the <a href="faq.html?from=createEvent" class="font-weight-bold">SS+ Open Call Program FAQ</a> for ticketing, tech, payouts, promotion, and day-of policies—the same answers power the SS+ Booking Assistant chat.
+                </div>
+            </div>
+        </div>
+        <h1>Book A New Event — Open Call</h1>
+        <div class="alert alert-info border-0 shadow-sm mb-3" role="note">
+            <strong>Open Call only.</strong> This form is for ticketed <strong>public performances up to one hour</strong> (SS+ revenue share).
+            Choose a <strong>1-hour start</strong> from <strong>10:00 AM</strong> through <strong>9:00 PM</strong> Eastern when you pick dates.
+            For a <a href="createPerformanceRental.html" class="font-weight-bold">performance rental (more than one hour)</a> or a
+            <a href="createRental.html" class="font-weight-bold">private space rental</a> (parties, corporate, celebrations), use those forms instead —
+            <a href="book.html">see all booking options</a>.
+        </div>
+        <p class="text-muted mb-2">Section numbers match <strong>My Event Details</strong> (Booking Steps 1 &amp; 2) so you and staff can refer to the same place — e.g. &ldquo;Step 1 section 1.3&rdquo; or &ldquo;2.4 Finances.&rdquo;</p>
+        <div id="booking-smoke-test-banner" class="alert alert-warning border-0 shadow-sm mb-3" role="status" style="display: none;"></div>
+        <div id="open-call-slot-block-panel" class="alert alert-warning border-0 shadow-sm mb-3" role="alert" style="display: none;">
+            <p id="open-call-slot-status-text" class="mb-2"></p>
+            <div id="open-call-slot-pending-notice" class="mb-2" style="display: none;"></div>
+            <div id="open-call-slot-request-panel">
+                <p class="mb-2"><strong>Need another Open Call booking?</strong> Tell us about the next event you want to book. SS+ will review and unlock an extra slot for you if approved.</p>
+                <div id="open-call-slot-request-form">
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="slot-request-event-name">Proposed event name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="slot-request-event-name" maxlength="200" placeholder="e.g. The Return of Litha">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="slot-request-event-date">Proposed date (optional)</label>
+                            <input type="text" class="form-control" id="slot-request-event-date" maxlength="120" placeholder="e.g. September 24, 2026">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="slot-request-note">Why do you need a second booking now? (optional)</label>
+                        <textarea class="form-control" id="slot-request-note" rows="2" maxlength="2000" placeholder="Brief context for the SS+ team"></textarea>
+                    </div>
+                    <div id="slot-request-error" class="text-danger small mb-2" style="display: none;"></div>
+                    <button type="button" class="btn btn-primary" id="slot-request-submit"><i class="fas fa-paper-plane mr-1"></i> Request additional booking slot</button>
+                </div>
+            </div>
+            <p class="small text-muted mb-0 mt-2">The booking form below stays disabled until you have an available slot or your request is approved.</p>
+        </div>
+        <p class="text-muted mb-3"><small>* indicates required fields</small></p>
+        <form id="createEventForm">
+            <div data-booking-proceed-terms-notice="openCall"></div>
+            <p class="create-event-step-banner mb-2"><i class="fas fa-user mr-1" aria-hidden="true"></i> USER DETAILS AREA — BOOKING STEP 1: Event Request</p>
+            <div class="card mb-3" id="ce-section-1-1">
+                <div class="card-header create-event-section-header"><span class="booking-section-num">1.1</span> Contact &amp; event details</div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group col-md-3">
+                            <label for="userName">Name</label>
+                            <input type="text" class="form-control" id="userName" value="Matt" readonly>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="userEmail">Email</label>
+                            <input type="email" class="form-control" id="userEmail" value="" readonly>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="accountType">Account Type</label>
+                            <input type="text" class="form-control" id="accountType" value="Platinum" readonly>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="dateJoined">Date Joined</label>
+                            <input type="text" class="form-control" id="dateJoined" value="May 25, 2024" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="firstName">First Name (no alias) *</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="lastName">Last Name (no alias) *</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number *</label>
+                        <input type="tel" class="form-control" id="phoneNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventName">Artist Name or Band Name or Project Title *</label>
+                        <input type="text" class="form-control" id="eventName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventType">Project Type *</label>
+                        <select class="form-control" id="eventType" required>
+                            <option>Music Performance</option>
+                            <option>Recital</option>
+                            <option>Kids / Family Show</option>
+                            <option>Theatre Performance</option>
+                            <option>Seminar or Workshop</option>
+                            <option>Film Screening</option>
+                            <option>Video Shoot</option>
+                            <option>Recording Session</option>
+                            <option>Private Event</option>
+                            <option>Party</option>
+                            <option>Wedding</option>
+                            <option>Bar or Bat Mitzvah</option>
+                            <option>Memorial</option>
+                            <option>Donor Cultivation</option>
+                            <option>Fundraising Event</option>
+                        </select>
+                        <small class="form-text text-muted">Select <strong>Kids / Family Show</strong> if your event is for children or families; this allows a group ticket discount (4–10 tickets at 20% off) to be offered later in <strong>section 2.4 Finances</strong> on your event details page.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">Project Description *</label>
+                        <textarea class="form-control" id="eventDescription" rows="6" required placeholder="Describe the event. Use blank lines between paragraphs for public display."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="expectedAudience">Expected Audience *</label>
+                        <select class="form-control" id="expectedAudience" required>
+                            <option>25</option>
+                            <option>50</option>
+                            <option>75</option>
+                            <option>100</option>
+                            <option>125</option>
+                            <option>150</option>
+                            <option>175</option>
+                            <option value="196">196 (legal capacity max)</option>
+                        </select>
+                        <small class="form-text text-muted">Ground-floor legal capacity is <strong>196</strong> seated + standing.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3" id="ce-section-1-2">
+                <div class="card-header create-event-section-header"><span class="booking-section-num">1.2</span> Project goals &amp; lineup</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="d-block" id="create-event-lineup-label">Performing lineup <span class="create-event-lineup-required-mark" aria-hidden="true">*</span></label>
+                        <small id="create-event-lineup-hint" class="form-text text-muted mb-2">List everyone who will be on stage (section <strong>1.2</strong>). Each person needs a <strong>full name</strong> and <strong>instrument or role</strong>. <strong>Member ID is optional</strong> (guest musicians can leave it blank). Poster and program detail are in <strong>sections 2.2–2.3</strong> after approval.</small>
+                        <div id="create-event-lineup-panel" class="p-2 mb-2" role="group" aria-labelledby="create-event-lineup-label" aria-describedby="create-event-lineup-hint">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm booking-lineup-table" id="create-event-band-table">
+                                <thead class="booking-lineup-thead">
+                                    <tr>
+                                        <th scope="col">Full name</th>
+                                        <th scope="col">Instrument / role</th>
+                                        <th scope="col">Social handle <span class="lineup-col-hint font-weight-normal">(optional)</span></th>
+                                        <th scope="col">Member ID / Account ID <span class="lineup-col-hint font-weight-normal">(optional — skip if no SS+ account)</span></th>
+                                        <th scope="col" style="width:44px;" aria-label="Remove row"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="create-event-band-tbody"></tbody>
+                            </table>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm mb-0" id="create-event-band-add" aria-label="Add band member row"><i class="fas fa-plus" aria-hidden="true"></i> Add member</button>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label for="bandMembersNotes">Additional lineup / instrumentation notes <span class="text-muted font-weight-normal">(optional)</span></label>
+                            <textarea class="form-control" id="bandMembersNotes" rows="2" placeholder="Any extra details not covered in the table"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectAccomplish">What do you wish to accomplish through this project/performance/presentation? *</label>
+                        <textarea class="form-control" id="projectAccomplish" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="promotionalPlans">What are your promotional plans? *</label>
+                        <textarea class="form-control" id="promotionalPlans" rows="3" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3" id="ce-section-1-3">
+                <div class="card-header create-event-section-header"><span class="booking-section-num">1.3</span> Web, social &amp; music samples</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="soundcloud">SoundCloud</label>
+                        <input type="text" class="form-control" id="soundcloud" placeholder="e.g. soundcloud.com/username">
+                    </div>
+                    <div class="form-group">
+                        <label for="youtube">YouTube</label>
+                        <input type="text" class="form-control" id="youtube" placeholder="e.g. youtube.com/username">
+                    </div>
+                    <div class="form-group">
+                        <label for="applemusic">Apple Music</label>
+                        <input type="text" class="form-control" id="applemusic" placeholder="e.g. applemusic.com/artist/username">
+                    </div>
+                    <div class="form-group">
+                        <label for="instagramPage">Instagram Page</label>
+                        <input type="text" class="form-control" id="instagramPage" placeholder="instagram.com/username">
+                    </div>
+                    <div class="form-group">
+                        <label for="facebookPage">Facebook Page</label>
+                        <input type="text" class="form-control" id="facebookPage" placeholder="facebook.com/username">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectWebsite">Website or artist link *</label>
+                        <input type="text" class="form-control" id="projectWebsite" placeholder="e.g. yourwebsite.com or @band on Instagram below" aria-describedby="projectLinksHint">
+                        <small id="projectLinksHint" class="form-text text-muted">Provide <strong>at least one</strong> link in section <strong>1.3</strong> (this field <em>or</em> SoundCloud, YouTube, Apple Music, Instagram, or Facebook).</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3" id="ce-section-1-4">
+                <div class="card-header create-event-section-header"><span class="booking-section-num">1.4</span> Dates &amp; project status</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="eventDuration">Event duration * <span class="text-muted font-weight-normal">(Open Call maximum: 1 hour)</span></label>
+                        <select class="form-control" id="eventDuration" required>
+                            <option value="1 hour" selected>1 hour (Open Call maximum)</option>
+                            <option value="2 hours">2 hours (requires Performance Rental)</option>
+                        </select>
+                        <small class="form-text text-muted">Performances longer than one hour must use the <a href="createPerformanceRental.html">Performance Rental</a> application.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="referralSource">How did you hear about ShapeShifter Plus or ShapeShifter Lab? *</label>
+                        <input type="text" class="form-control" id="referralSource" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="isUrgent">Is your project urgent? (ie. within the current and the next month) *</label>
+                        <select class="form-control" id="isUrgent" required>
+                            <option value="">Choose</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="urgencyReasonGroup" style="display:none;">
+                        <label for="urgencyReason">Specify reason if it's urgent *</label>
+                        <textarea class="form-control" id="urgencyReason" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="wantsDoubleBill">Do you want to add another band for a DOUBLE BILL evening? *</label>
+                        <select class="form-control" id="wantsDoubleBill" required>
+                            <option value="">Choose</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="Maybe">Maybe</option>
+                        </select>
+                        <small id="doubleBillHelperText" class="form-text text-muted" style="display: none;">It will be one cover charge for both sets. You will be the main liaise for both bills.</small>
+                    </div>
+                    <div class="form-group" id="secondBandGroup" style="display:none;">
+                        <label for="secondBandDetails">2nd Band for Double Bill Event *</label>
+                        <textarea class="form-control" id="secondBandDetails" rows="3" placeholder="Please provide Band leader name, band name and weblink for music below:"></textarea>
+                    </div>
+                    <p class="small text-muted mb-3"><strong>Requested dates</strong> — at least one required (same as section <strong>1.4</strong> on My Event Details). Open Call starts: <strong>10:00 AM–9:00 PM</strong> (1 hour). Admins may use early/late crew slots when needed.</p>
+                    <div class="border rounded p-3 mb-3" style="border-color: var(--border-color, #dee2e6);">
+                        <p class="small font-weight-bold mb-2">Requested Date 1 *</p>
+                        <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="dateRequest1">Date</label>
+                            <input type="date" class="form-control" id="dateRequest1" min="">
+                            <small id="dateRequest1Warning" class="text-danger" style="display: none;"></small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="timeSlot1">Time Slot</label>
+                            <select class="form-control" id="timeSlot1">
+                                <optgroup label="Early rentals / crews">
+                                    <option>5:00 AM - 6:00 AM</option>
+                                    <option>6:00 AM - 7:00 AM</option>
+                                    <option>7:00 AM - 8:00 AM</option>
+                                    <option>8:00 AM - 9:00 AM</option>
+                                    <option>9:00 AM - 10:00 AM</option>
+                                </optgroup>
+                                <optgroup label="Open Call / daytime (from 10 AM)">
+                                    <option>10:00 AM - 11:00 AM</option>
+                                    <option>11:00 AM - 12:00 PM</option>
+                                    <option>12:00 PM - 1:00 PM</option>
+                                    <option>1:00 PM - 2:00 PM</option>
+                                    <option>2:00 PM - 3:00 PM</option>
+                                    <option>3:00 PM - 4:00 PM</option>
+                                    <option>3:00 PM - 12:00 AM</option>
+                                    <option>4:00 PM - 5:00 PM</option>
+                                    <option>5:00 PM - 6:00 PM</option>
+                                    <option>6:00 PM - 7:00 PM</option>
+                                </optgroup>
+                                <optgroup label="Open Call / evening (through 9 PM start)">
+                                    <option selected>7:00 PM - 8:00 PM</option>
+                                    <option>8:00 PM - 9:00 PM</option>
+                                    <option>9:00 PM - 10:00 PM</option>
+                                    <option>10:00 PM - 11:00 PM</option>
+                                    <option>11:00 PM - 12:00 AM</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="border rounded p-3 mb-3" style="border-color: var(--border-color, #dee2e6);">
+                        <p class="small font-weight-bold mb-2">Requested Date 2 (optional)</p>
+                        <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="dateRequest2">Date</label>
+                            <input type="date" class="form-control" id="dateRequest2" min="">
+                            <small id="dateRequest2Warning" class="text-danger" style="display: none;"></small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="timeSlot2">Time Slot</label>
+                            <select class="form-control" id="timeSlot2">
+                                <optgroup label="Early rentals / crews">
+                                    <option>5:00 AM - 6:00 AM</option>
+                                    <option>6:00 AM - 7:00 AM</option>
+                                    <option>7:00 AM - 8:00 AM</option>
+                                    <option>8:00 AM - 9:00 AM</option>
+                                    <option>9:00 AM - 10:00 AM</option>
+                                </optgroup>
+                                <optgroup label="Open Call / daytime (from 10 AM)">
+                                    <option>10:00 AM - 11:00 AM</option>
+                                    <option>11:00 AM - 12:00 PM</option>
+                                    <option>12:00 PM - 1:00 PM</option>
+                                    <option>1:00 PM - 2:00 PM</option>
+                                    <option>2:00 PM - 3:00 PM</option>
+                                    <option>3:00 PM - 4:00 PM</option>
+                                    <option>3:00 PM - 12:00 AM</option>
+                                    <option>4:00 PM - 5:00 PM</option>
+                                    <option>5:00 PM - 6:00 PM</option>
+                                    <option>6:00 PM - 7:00 PM</option>
+                                </optgroup>
+                                <optgroup label="Open Call / evening (through 9 PM start)">
+                                    <option>7:00 PM - 8:00 PM</option>
+                                    <option>8:00 PM - 9:00 PM</option>
+                                    <option selected>9:00 PM - 10:00 PM</option>
+                                    <option>10:00 PM - 11:00 PM</option>
+                                    <option>11:00 PM - 12:00 AM</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="border rounded p-3 mb-3" style="border-color: var(--border-color, #dee2e6);">
+                        <p class="small font-weight-bold mb-2">Requested Date 3 (optional)</p>
+                        <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="dateRequest3">Date</label>
+                            <input type="date" class="form-control" id="dateRequest3" min="">
+                            <small id="dateRequest3Warning" class="text-danger" style="display: none;"></small>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="timeSlot3">Time Slot</label>
+                            <select class="form-control" id="timeSlot3">
+                                <optgroup label="Early rentals / crews">
+                                    <option>5:00 AM - 6:00 AM</option>
+                                    <option>6:00 AM - 7:00 AM</option>
+                                    <option>7:00 AM - 8:00 AM</option>
+                                    <option>8:00 AM - 9:00 AM</option>
+                                    <option>9:00 AM - 10:00 AM</option>
+                                </optgroup>
+                                <optgroup label="Open Call / daytime (from 10 AM)">
+                                    <option>10:00 AM - 11:00 AM</option>
+                                    <option>11:00 AM - 12:00 PM</option>
+                                    <option>12:00 PM - 1:00 PM</option>
+                                    <option>1:00 PM - 2:00 PM</option>
+                                    <option>2:00 PM - 3:00 PM</option>
+                                    <option>3:00 PM - 4:00 PM</option>
+                                    <option>3:00 PM - 12:00 AM</option>
+                                    <option>4:00 PM - 5:00 PM</option>
+                                    <option>5:00 PM - 6:00 PM</option>
+                                    <option>6:00 PM - 7:00 PM</option>
+                                </optgroup>
+                                <optgroup label="Open Call / evening (through 9 PM start)">
+                                    <option>7:00 PM - 8:00 PM</option>
+                                    <option>8:00 PM - 9:00 PM</option>
+                                    <option>9:00 PM - 10:00 PM</option>
+                                    <option>10:00 PM - 11:00 PM</option>
+                                    <option selected>11:00 PM - 12:00 AM</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    </div>
+            <div id="duplicateDateWarning" class="alert alert-danger py-2 px-3 small mb-3" style="display: none;" role="alert"></div>
+                    <hr class="my-3" style="border-color: var(--border-color, #dee2e6);">
+                    <p class="small font-weight-bold mb-2">Additional request details</p>
+                    <div class="form-check mb-2 d-flex align-items-start flex-wrap">
+                        <input class="form-check-input" type="checkbox" id="is21" aria-describedby="ageAttestHint">
+                        <label class="form-check-label mb-0 flex-grow-1" for="is21">I am <strong>21 years of age or older</strong> *</label>
+                        <button type="button" class="btn btn-link btn-sm py-0 px-1 ml-1 text-info" id="under21InfoBtn" data-toggle="modal" data-target="#under21InfoModal" aria-label="Information for applicants under age 21" title="Information for applicants under age 21">
+                            <span class="fas fa-info-circle" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <p id="ageAttestHint" class="small text-muted mb-2">Check <strong>I am 21 years of age or older</strong> if that applies. If you are under 21, leave that box unchecked and you <strong>must</strong> confirm guardian authorization below — a parent or legal guardian must read the terms and authorize this booking.</p>
+                    <div id="guardianConfirmRow" class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="guardianAuthorization">
+                            <label class="form-check-label" for="guardianAuthorization">I confirm that my parent or legal guardian is a U.S. citizen or U.S. permanent resident, has read the Terms and Conditions above, and authorizes this booking request on my behalf. *</label>
+                        </div>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="userTermsAccepted" required>
+                        <label class="form-check-label" for="userTermsAccepted">I Accept The <a href="open-call-program-terms.html" target="_blank" rel="noopener noreferrer" id="termsLink">Open Call Program Terms and Conditions</a> *</label>
+                        <small id="userTermsAcceptedError" class="text-danger" style="display: none;">You must accept the terms and conditions to continue.</small>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="hasWorkPermit">
+                        <label class="form-check-label" for="hasWorkPermit">I Am Not a US Citizen. I Have a US Work Permit</label>
+                    </div>
+                    <div class="form-group" id="workPermitTypeGroup" style="display:none;">
+                        <label for="workPermitType">Work Permit Type</label>
+                        <select class="form-control" id="workPermitType">
+                            <option>O-1 Individuals with Extraordinary Ability or Achievement</option>
+                            <option>P-1A Internationally Recognized Athlete</option>
+                            <option>P-1B Member of Internationally Recognized Entertainment Group</option>
+                            <option>P-2 Performer or Group Performing under Reciprocal Exchange Program</option>
+                            <option>P-3 Artist or Entertainer Part of a Culturally Unique Program</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="usResidencyStatus">Are you and your band members United States residents? If not, please state your visa status. <span class="text-muted font-weight-normal" id="usResidencyLabelSuffix"></span></label>
+                        <textarea class="form-control" id="usResidencyStatus" rows="2" placeholder="e.g. US citizen / Green Card / visa type and status"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <p class="create-event-step-banner"><i class="fas fa-info-circle mr-1" aria-hidden="true"></i> Open Call apply <span class="text-muted font-weight-normal">(new members)</span></p>
+            <div class="card mb-3 create-event-step2-ref" id="ce-section-step2-ref">
+                <div class="card-header create-event-section-header">One-page application</div>
+                <div class="card-body py-3">
+                    <p class="small text-muted mb-2">New Open Call bookings use a <strong>single submit</strong> at <a href="openCallApply.html">openCallApply.html</a>: show details, dates, ticket price, poster, <strong>SS+ performance services (recordings)</strong>, stage plot notes, and terms — no separate post-approval Step 2 for members.</p>
+                    <p class="small text-muted mb-0">Numbered <strong>Booking Steps 1–4</strong> on My Event Details are for <strong>admins/staff</strong> (and legacy v1 organizers still completing Step 2).</p>
+                </div>
+            </div>
+
+            <p class="create-event-step-banner" id="ce-admin-step2-banner" style="display: none;"><i class="fas fa-user-shield mr-1" aria-hidden="true"></i> BOOKING STEP 2 — ADMIN <span class="text-muted font-weight-normal">(optional at submit)</span></p>
+            <div class="card mb-3 border-info" id="create-event-program-admin" style="display: none;">
+                <div class="card-header bg-light create-event-section-header"><span class="booking-section-num">2.1</span> Public performer listing · <span class="booking-section-num">2.3</span> Public program / segments <span class="badge badge-info align-middle">Admin</span></div>
+                <div class="card-body">
+                    <div class="border rounded p-3 mb-3" style="border-color: var(--border-color, #dee2e6); background: var(--card-bg);">
+                        <p class="small font-weight-bold mb-2 mb-md-3">Public event page — Band / Performers</p>
+                        <p class="small text-muted mb-2">Choose <strong>one</strong> listing for ticket buyers. The straight lineup uses the performing lineup table from section <strong>1.2</strong>; segments use the schedule below.</p>
+                        <div class="custom-control custom-radio mb-2">
+                            <input type="radio" id="ce-pdm-lineup" name="createEventPerformerDisplayMode" class="custom-control-input" value="lineup" checked>
+                            <label class="custom-control-label font-weight-normal" for="ce-pdm-lineup"><strong>Straight lineup</strong> — names &amp; instruments from section 1.2</label>
+                        </div>
+                        <div class="custom-control custom-radio mb-0">
+                            <input type="radio" id="ce-pdm-segments" name="createEventPerformerDisplayMode" class="custom-control-input" value="segments">
+                            <label class="custom-control-label font-weight-normal" for="ce-pdm-segments"><strong>Program segments</strong> — sets, times, and per-set details below</label>
+                        </div>
+                    </div>
+                    <p class="small text-muted mb-3">Optional. For evenings with multiple sets, add each segment&rsquo;s <strong>time range</strong> (US Eastern). Keep the main <strong>project description</strong> (section 1.1) short; put set-by-set detail here.</p>
+                    <p class="small mb-2"><strong>Overall show window:</strong> use <strong>Requested Date 1</strong> in section 1.4 and <strong>duration</strong> in section 1.4 for Open Call limits.</p>
+                    <div id="create-event-program-segments-list"></div>
+                    <button type="button" class="btn btn-outline-info btn-sm" id="create-event-program-segment-add"><i class="fas fa-plus"></i> Add segment</button>
+                </div>
+            </div>
+            <div class="card mb-3 border-primary" id="create-event-ticketing-admin" style="display: none;">
+                <div class="card-header bg-light create-event-section-header"><span class="booking-section-num">2.11</span> Stripe products &amp; generation <span class="badge badge-primary align-middle">Admin</span></div>
+                <div class="card-body">
+                    <p class="small text-muted mb-3">
+                        When this booking is <strong>approved and public</strong> on the website, choose where buyers complete purchase.
+                        <strong>Stripe</strong> uses this site&rsquo;s checkout on the event page. <strong>External ticketing</strong> sends guests to the organizer&rsquo;s own link — paste the full ticket or listing URL.
+                    </p>
+                    <div class="form-group mb-2">
+                        <div class="custom-control custom-radio mb-2">
+                            <input type="radio" id="createEventTicketingStripe" name="createEventTicketingMode" class="custom-control-input" value="stripe" checked>
+                            <label class="custom-control-label font-weight-normal" for="createEventTicketingStripe">Sell tickets on this site (Stripe)</label>
+                        </div>
+                        <div class="custom-control custom-radio">
+                            <input type="radio" id="createEventTicketingExternal" name="createEventTicketingMode" class="custom-control-input" value="external">
+                            <label class="custom-control-label font-weight-normal" for="createEventTicketingExternal">External ticketing (paste ticket page URL)</label>
+                        </div>
+                    </div>
+                    <div id="create-event-external-ticket-url-wrap" class="form-group mb-0" style="display: none;">
+                        <label for="createEventExternalTicketUrl">External ticket page URL <span class="text-danger">*</span></label>
+                        <input type="url" inputmode="url" class="form-control" id="createEventExternalTicketUrl" placeholder="https://… (your ticketing provider)" autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <small class="form-text text-muted">Must be an <code>http</code> or <code>https</code> link. The public event page will show a button that opens this URL in a new tab.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 border-success" id="create-event-admin-publish-now" style="display: none;">
+                <div class="card-header bg-light create-event-section-header"><span class="booking-section-num">2.13</span> Publishing <span class="badge badge-success align-middle">Admin</span></div>
+                <div class="card-body">
+                    <div class="custom-control custom-checkbox mb-2">
+                        <input type="checkbox" class="custom-control-input" id="adminPublishLiveNow">
+                        <label class="custom-control-label font-weight-normal" for="adminPublishLiveNow"><strong>Publish immediately</strong> — event is <strong>live</strong> on the calendar &amp; event page now (approvals &amp; organizer Steps 1–2 treated complete)</label>
+                    </div>
+                    <div id="adminPublishLiveExtra" class="pl-4 border-left border-success" style="display: none;">
+                        <p class="small text-muted mb-2">Requires Requested Date 1 in section <strong>1.4</strong> as the <strong>final</strong> show date/time. Set ticket price for Stripe, or use external ticketing above.</p>
+                        <div class="form-group mb-0">
+                            <div class="custom-control custom-checkbox mb-2">
+                            <input type="checkbox" class="custom-control-input" id="createEventRsvpRegistration">
+                            <label class="custom-control-label" for="createEventRsvpRegistration"><strong>Free RSVP on ShapeShifter+</strong> (no Stripe — public button shows RSVP)</label>
+                        </div>
+                        <label for="adminPublishTicketPrice">Ticket price (USD) — Stripe on this site</label>
+                            <input type="number" class="form-control" id="adminPublishTicketPrice" min="0" step="0.01" placeholder="e.g. 25">
+                            <small class="form-text text-muted">Leave at 0 when using <strong>external ticketing</strong> (URL above). Otherwise enter the list price buyers pay here.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-danger btn-block">Send Your Event to SS+ Booking Team</button>
+        </form>
+    </div>
+
+<!-- Under 21 / guardian information (opened from info button next to age field) -->
+<div class="modal fade" id="under21InfoModal" tabindex="-1" role="dialog" aria-labelledby="under21InfoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="under21InfoModalLabel">Applicants under 21 — guardian information</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body small">
+                <p class="mb-2 font-weight-bold">Under 21 — guardian required</p>
+                <p class="mb-2">If you are <strong>not</strong> 21 or older, a <strong>parent or legal guardian</strong> must sign and submit this request on your behalf.</p>
+                <ul class="mb-2 pl-3">
+                    <li>The guardian must be a <strong>U.S. citizen</strong> or <strong>U.S. permanent resident</strong>.</li>
+                    <li>The guardian <strong>must read the Terms and Conditions</strong> in full before this application is submitted on behalf of the underage applicant.</li>
+                </ul>
+                <p class="mb-0">The underage performer may still complete <strong>W-9</strong> tax information in <strong>section 2.4 Finances</strong> on My Event Details when prompted; the guardian’s authorization on this form is separate from that step.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms and Conditions Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" role="dialog" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="termsModalLabel">Terms and Conditions</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+                <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.9rem; line-height: 1.6;">SHAPESHIFTER PLUS
+BOOKING and PERFORMANCE CONDITIONS & POLICIES
+Live Performance at ShapeShifter Lab
+This Letter sets out the terms and conditions of performance at ShapeShifter Lab
+(herein referred to as the Lab.)
+Our Standard Offer:
+● ShapeShifter Plus offers a progressive Open Call ticket share (pairs are ShapeShifter Plus % / Artist %):
+● Tier 0 — tickets 1–10: 100% ShapeShifter Plus / 0% Artist
+● Tier 1 — tickets 11–20: 70% ShapeShifter Plus / 30% Artist
+● Tier 2 — tickets 21–40: 50% ShapeShifter Plus / 50% Artist
+● Tier 3 — tickets 41+: 30% ShapeShifter Plus / 70% Artist (highest band; also called “Tier 4” when counting four share bands — Artist always 70% on this band; never reverse)
+Artist payout is based on net ticket sales (base ticket revenue). It is up to the bandleader's discretion of how
+the funds are shared between the artists involved. The audience headcount does not
+include any used complimentary tickets.
+*If the event is live streamed, the video will be hosted on our video on demand platform
+for 1 week. Because of this, Artist Payout will occur 7-10 business days after the video
+on demand expiration. Please wait 7-10 business days after the show to inquire about
+the payout.
+The standard performance time is 60 minutes, unless otherwise agreed upon. Set time
+will be determined mutually.
+Note: You are offered one set for the performance. If you would like to have more than
+one set or the entire evening, you may rent our space for the duration you need. Please
+inquire about rates separately. Several options are available that may fit your needs.
+Tickets Prices:
+The standard suggested ticket prices for local and overseas acts start at $10 per online
+ticket for a live stream. For audience members attending the live performance, the
+ticket price starts at $20 per person. Tickets are available at the door and on our
+website: www.shapeshifterplus.org
+Our maximum audience capacity is 180 (110 seated plus 70 standing).
+You can choose a higher ticket price and different pricing tiers (eg. $10 for online
+tickets, $15 for online streaming with album download, etc.)
+Any additional ones on top will be charged full ticket price. Please help support our
+non-profit organization and encourage ticket sales.
+ShapeShifter Plus reserves the right to have 5 complimentary tickets to all shows,
+mainly for marketing purposes.
+Promotion:
+We do listings regularly, but we cannot guarantee a listing for all events. It is also your
+responsibility to submit materials to us in a timely manner for our promotional efforts to
+be effective.
+Below is a list of information we need from you. Please provide it promptly so we can
+announce your performance effectively:
+1. Title of your project
+2. Billing/ artist line up, set time
+3. Ticket cover charges (in-person suggested $20 min; live stream $10 min)
+- a free cover event is possible. Please inquire for further info.
+- our venue capacity is 180
+4. A short description of your project (no more than 250 words)
+- bios (band and or band members if you'd like to include)
+- Tagline and tag words, hashtags
+- Photo of the main artist/band
+- Instagram handle of the band + band members
+- FB page if available
+5. An image we can use to create a digital *poster (max 300 dpi, jpg - NO PDF)
+- Square image 1:1
+6. Weblink or band bio link
+7. Tech rider or Input list
+- our Equipment & Gear page: backline.html
+8. Stage plot
+- hand drawn is fine with labeling of stage and audience areas
+9. Set length (max 60 - 75 mins)
+10. Livestream is an optional service at $150 per set (you will receive the copy of the
+recording). Please let us know at least 2 weeks in advance.
+Please let us know if you'd like to use our audio and video services and inquire
+about rates. Samples of previous recordings here:
+www.shapeshifterlab.com/showcase
+Sorry, absolutely no recording by 3rd parties or performing musicians allowed.
+If no stage plot or tech info is provided to us 2 weeks prior to the performance, please
+abide by the standard set up of the venue on the day of the performance.
+Once the artist or traveling entourage arrives on site (family, tour manager, stage
+producer, personal manager, agent, friend, etc.), they may not ask that the stage be
+reconfigured. There will also be no re-micing or re-patching because a performer or
+their team does not like the house setup or mic-ing conventions used by ShapeShifter
+Plus and our engineering team. Insistence or rude behavior leads to the same
+consequences already in this agreement (removal and/or cancellation).</pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+    // Parse initialized in document head (booking gate). Show booking assistant FAB as soon as the DOM can access it.
+    (function showBookingAssistantBubbleWhenLoggedIn() {
+        try {
+            var bubble = document.getElementById('ai-assistant-bubble');
+            if (bubble && Parse.User.current()) {
+                bubble.style.display = 'flex';
+            }
+        } catch (e) {}
+    })();
+
+    /** Parse YYYY-MM-DD as local calendar date (avoid UTC parsing where "today" reads as yesterday evening). */
+    function parseLocalDateYMD(ymd) {
+        if (!ymd || typeof ymd !== 'string') return null;
+        var m = ymd.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return null;
+        return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+    }
+
+    function localTodayYMD() {
+        var t = new Date();
+        return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+    }
+
+    /** Matt/Fortuna or Parse Admin role — full date range + optional conflict bypass (set via window after role query). */
+    function createEventHasAdminDateBypass() {
+        try {
+            if (typeof window !== 'undefined' && window.__createEventAdminDateBypass === true) {
+                return true;
+            }
+            var u = typeof Parse !== 'undefined' && Parse.User ? Parse.User.current() : null;
+            if (!u) return false;
+            var un = u.get('username');
+            if (['Matt', 'Fortuna'].indexOf(un) !== -1) return true;
+        } catch (e) {}
+        return false;
+    }
+
+    /** Past dates + conflict bypass for admins (same intent as submit-time isTicketingAdmin). */
+    function createEventAllowsAdminDatesBypass() {
+        if (createEventHasAdminDateBypass()) return true;
+        try {
+            if (typeof window !== 'undefined' && window.__createEventIsTicketingAdmin === true) return true;
+        } catch (e2) {}
+        return false;
+    }
+
+    function syncAdminPublishLiveExtraVisibility() {
+        var cb = document.getElementById('adminPublishLiveNow');
+        var wrap = document.getElementById('adminPublishLiveExtra');
+        if (!wrap) return;
+        wrap.style.display = cb && cb.checked ? 'block' : 'none';
+    }
+
+    // Set minimum date to today for members; admins may choose any date (same-day, past, backfill).
+    function setMinDateToToday() {
+        if (createEventHasAdminDateBypass()) {
+            ['dateRequest1', 'dateRequest2', 'dateRequest3'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.removeAttribute('min');
+            });
+            return;
+        }
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const minDate = `${year}-${month}-${day}`;
+        
+        document.getElementById('dateRequest1').setAttribute('min', minDate);
+        document.getElementById('dateRequest2').setAttribute('min', minDate);
+        document.getElementById('dateRequest3').setAttribute('min', minDate);
+    }
+
+    /** Optional ?calendarDay=YYYY-MM-DD from Events calendar double-click — seeds requested dates (day, +1, +2). */
+    function addDaysYMD(ymd, days) {
+        var p = ymd.split('-').map(function(x) { return parseInt(x, 10); });
+        var d = new Date(p[0], p[1] - 1, p[2]);
+        d.setDate(d.getDate() + days);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    /** Manual + automated smoke test: open createEvent.html?bookingSmokeTest=1 while logged in as admin (e.g. Matt). */
+    function bookingSmokeTestQueryActive() {
+        try {
+            var v = new URLSearchParams(window.location.search).get('bookingSmokeTest');
+            return v === '1' || v === 'true' || v === 'yes';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function applyBookingSmokeTestPrefill() {
+        if (!bookingSmokeTestQueryActive()) return;
+        var runId = 'smoke-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+        var t0 = new Date().toISOString();
+        window.__SS_BOOKING_SMOKE__ = { runId: runId, t0: t0 };
+        window.__SS_BOOKING_SMOKE_LAST_REPORT__ = null;
+
+        function logSmoke(obj) {
+            var line = '[SSBookingSmoke] ' + JSON.stringify(Object.assign({ runId: runId }, obj));
+            console.log(line);
+        }
+        logSmoke({ phase: 'prefill_start', hint: 'Filter console by SSBookingSmoke or call SSBookingSmokeCopyReport()' });
+
+        var dr1 = document.getElementById('dateRequest1');
+        var min = dr1 && dr1.getAttribute('min');
+        if (!min) {
+            logSmoke({ phase: 'prefill_skip', reason: 'date min not set yet' });
+            return;
+        }
+        document.getElementById('dateRequest1').value = addDaysYMD(min, 21);
+        document.getElementById('dateRequest2').value = addDaysYMD(min, 22);
+        document.getElementById('dateRequest3').value = addDaysYMD(min, 23);
+
+        document.getElementById('firstName').value = 'Smoke';
+        document.getElementById('lastName').value = 'Test';
+        document.getElementById('phoneNumber').value = '+1 555 0100';
+
+        var evName = 'Smoke Test — ' + runId;
+        document.getElementById('eventName').value = evName;
+        var et = document.getElementById('eventType');
+        if (et && et.options.length) et.selectedIndex = 0;
+        document.getElementById('eventDescription').value = 'Automated smoke test submission (bookingSmokeTest=1). Safe to delete after review.';
+        document.getElementById('projectAccomplish').value = 'Verify submission email, push, and Cloud Code afterSave path.';
+        document.getElementById('promotionalPlans').value = 'N/A — smoke test';
+        document.getElementById('eventDuration').value = '1 hour';
+        document.getElementById('referralSource').value = 'Internal smoke test';
+        document.getElementById('isUrgent').value = 'no';
+        document.getElementById('wantsDoubleBill').value = 'No';
+        syncCreateEventConditionalFields();
+        document.getElementById('projectWebsite').value = 'https://example.com';
+
+        var tbody = document.getElementById('create-event-band-tbody');
+        if (tbody) {
+            tbody.innerHTML = '';
+            createEventAddBandRow(tbody, 'Smoke Test Leader', 'vocals', '@smoketest');
+        }
+
+        document.getElementById('is21').checked = true;
+        updateUnder21GuardianUI();
+        document.getElementById('userTermsAccepted').checked = true;
+        document.getElementById('hasWorkPermit').checked = false;
+
+        var banner = document.getElementById('booking-smoke-test-banner');
+        if (banner) {
+            banner.style.display = 'block';
+            banner.textContent = 'Smoke test prefill active (runId ' + runId + '). Submit once; then copy logs with SSBookingSmokeCopyReport() in the console.';
+        }
+
+        logSmoke({
+            phase: 'prefill_done',
+            eventName: evName,
+            dates: {
+                dateRequest1: document.getElementById('dateRequest1').value,
+                dateRequest2: document.getElementById('dateRequest2').value,
+                dateRequest3: document.getElementById('dateRequest3').value
+            },
+            expect: 'After submit: booking@ + submitter confirmation email; push to admins + submitter (if notifySubmissionConfirmation !== false)'
+        });
+    }
+
+    window.SSBookingSmokeCopyReport = function () {
+        var r = window.__SS_BOOKING_SMOKE_LAST_REPORT__;
+        if (!r) {
+            var msg = '[SSBookingSmoke] No report yet. Use createEvent.html?bookingSmokeTest=1, submit the form, or check __SS_BOOKING_SMOKE__.';
+            console.log(msg);
+            return msg;
+        }
+        var text = typeof r === 'string' ? r : JSON.stringify(r, null, 2);
+        console.log(text);
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+                console.log('[SSBookingSmoke] Copied report to clipboard.');
+            }
+        } catch (e) { /* ignore */ }
+        return text;
+    };
+
+    function applyCalendarDayFromQueryString() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var day = params.get('calendarDay');
+            if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+                return;
+            }
+            var dr1 = document.getElementById('dateRequest1');
+            var dr2 = document.getElementById('dateRequest2');
+            var dr3 = document.getElementById('dateRequest3');
+            if (!dr1 || !dr2 || !dr3) {
+                return;
+            }
+            var min1 = dr1.getAttribute('min') || '';
+            if (!createEventHasAdminDateBypass() && min1 && day < min1) {
+                return;
+            }
+            dr1.value = day;
+            var d2 = addDaysYMD(day, 1);
+            var d3 = addDaysYMD(day, 2);
+            dr2.value = (min1 && d2 < min1) ? min1 : d2;
+            dr3.value = (min1 && d3 < min1) ? min1 : d3;
+        } catch (e) {
+            console.warn('calendarDay query not applied', e);
+        }
+    }
+
+    // Normalize time slot for comparison (handle variations).
+    function normalizeTimeSlot(ts) {
+        const s = (ts === undefined || ts === null) ? '' : String(ts);
+        return s.toLowerCase()
+            .replace(/\s+/g, ' ')
+            .replace(/pm/g, 'pm')
+            .replace(/am/g, 'am');
+    }
+
+    function startHourFromTimeSlot(ts) {
+        const m = String(ts || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        if (!m) return 19;
+        let hour = parseInt(m[1], 10);
+        const meridiem = m[3].toUpperCase();
+        if (meridiem === 'AM') {
+            if (hour === 12) hour = 0;
+        } else if (hour !== 12) {
+            hour += 12;
+        }
+        return Math.max(0, Math.min(23, hour));
+    }
+
+    /** Completed shows and rejected applications do not hold the slot for new requests. */
+    function eventHoldsSlotForNewBooking(event) {
+        if (event.get('eventIsCompleted') === true) return false;
+        const rej = String(event.get('adminProjectRejectionComments') || '').trim();
+        if (rej.length > 0) return false;
+        return true;
+    }
+
+    // Check if a date/time slot conflicts with an event that still holds the slot (in-progress booking or public show).
+    async function checkDateConflict(date, timeSlot) {
+        if (!date || !timeSlot) return null;
+
+        try {
+            if (typeof SSVenueBlockedDates !== 'undefined' && SSVenueBlockedDates.fetchDateSet) {
+                await SSVenueBlockedDates.fetchDateSet();
+            }
+            if (typeof SSVenueBlockedDates !== 'undefined') {
+                let venueBlocked = false;
+                let blockReason = 'blocked';
+                let msg = 'This date is not available for booking.';
+                if (typeof SSVenueBlockedDates.isAllDayBlockedYmd === 'function' && SSVenueBlockedDates.isAllDayBlockedYmd(date)) {
+                    venueBlocked = true;
+                    blockReason = (SSVenueBlockedDates.isBookingFullYmd && SSVenueBlockedDates.isBookingFullYmd(date)) ? 'full' : 'blocked';
+                    msg = SSVenueBlockedDates.userFacingBlockedMessage
+                        ? SSVenueBlockedDates.userFacingBlockedMessage(date)
+                        : msg;
+                } else if (typeof SSVenueBlockedDates.hmRangeFromTimeSlotLabel === 'function' &&
+                    typeof SSVenueBlockedDates.isSlotBlocked === 'function') {
+                    const range = SSVenueBlockedDates.hmRangeFromTimeSlotLabel(timeSlot);
+                    if (range && SSVenueBlockedDates.isSlotBlocked(date, range.startHm, range.endHm)) {
+                        venueBlocked = true;
+                        msg = SSVenueBlockedDates.userFacingBlockedMessage
+                            ? SSVenueBlockedDates.userFacingBlockedMessage(date, null, range.startHm, range.endHm)
+                            : msg;
+                    }
+                }
+                // Do not fall back to isBlockedYmd — that would treat partial-day windows as full-day blocks.
+                if (venueBlocked) {
+                    return {
+                        conflict: true,
+                        blocking: true,
+                        reason: blockReason,
+                        eventName: msg
+                    };
+                }
+            }
+
+            const Event = Parse.Object.extend('SSEvent');
+            const query = new Parse.Query(Event);
+            query.limit(1000);
+            
+            const allEvents = await query.find();
+            
+            const dateTimeString = `${date} ${timeSlot}`;
+            const dateTimeStringLower = dateTimeString.toLowerCase();
+            const normalizedTimeSlot = normalizeTimeSlot(timeSlot);
+            const selectedHour = startHourFromTimeSlot(timeSlot);
+            const selectedHourToken = 't' + String(selectedHour).padStart(2, '0') + ':';
+            
+            const excludeId = (typeof window !== 'undefined' && window.__SS_EDITING_EVENT_ID__)
+                ? String(window.__SS_EDITING_EVENT_ID__)
+                : '';
+            const wantHour = selectedHour;
+
+            for (const event of allEvents) {
+                if (!eventHoldsSlotForNewBooking(event)) continue;
+                if (excludeId && event.id === excludeId) continue;
+
+                const datesToCheck = [
+                    event.get('finalDate'),
+                    event.get('requestedDate1'),
+                    event.get('requestedDate2'),
+                    event.get('requestedDate3')
+                ].filter(Boolean);
+
+                for (const eventDateStr of datesToCheck) {
+                    if (!eventDateStr) continue;
+                    const eventDateStrLower = String(eventDateStr).toLowerCase();
+                    // Exact "YYYY-MM-DD …slot…" string or same Eastern calendar day + same start hour only
+                    let dateMatches = false;
+                    if (eventDateStrLower === dateTimeStringLower) {
+                        dateMatches = true;
+                    } else if (eventDateStrLower.indexOf(date) === 0 || eventDateStrLower.indexOf(date + 't') === 0) {
+                        const eventHour = startHourFromTimeSlot(eventDateStr);
+                        if (wantHour != null && eventHour === wantHour) dateMatches = true;
+                        else if (normalizeTimeSlot(eventDateStr).includes(normalizedTimeSlot)) dateMatches = true;
+                    }
+
+                    if (dateMatches) {
+                        return {
+                            conflict: true,
+                            blocking: true,
+                            eventName: event.get('userEventName') || 'Unknown Event',
+                            eventId: event.id
+                        };
+                    }
+                }
+            }
+            
+            return { conflict: false, blocking: false };
+        } catch (error) {
+            console.error('Error checking date conflict:', error);
+            return {
+                conflict: true,
+                blocking: true,
+                eventName: 'Unable to verify availability — please try again'
+            };
+        }
+    }
+
+    /** Returns { ok: boolean, message?: string } */
+    function validateDuplicateRequestedSlots() {
+        const warnEl = document.getElementById('duplicateDateWarning');
+        const slots = [];
+        for (let i = 1; i <= 3; i++) {
+            const d = document.getElementById('dateRequest' + i) && document.getElementById('dateRequest' + i).value;
+            const t = document.getElementById('timeSlot' + i) && document.getElementById('timeSlot' + i).value;
+            if (d && t) {
+                slots.push({ i: i, key: d + '|' + normalizeTimeSlot(t) });
+            }
+        }
+        const keys = slots.map(function (s) { return s.key; });
+        const uniq = new Set(keys);
+        if (keys.length !== uniq.size) {
+            if (warnEl) {
+                warnEl.textContent = 'You cannot choose the same date and time slot twice. Each requested slot must be different.';
+                warnEl.style.display = 'block';
+            }
+            [1, 2, 3].forEach(function (n) {
+                const di = document.getElementById('dateRequest' + n);
+                const ti = document.getElementById('timeSlot' + n);
+                if (di) di.classList.add('is-invalid');
+                if (ti) ti.classList.add('is-invalid');
+            });
+            return { ok: false, message: 'Each requested date and time must be unique.' };
+        }
+        if (warnEl) {
+            warnEl.style.display = 'none';
+            warnEl.textContent = '';
+        }
+        [1, 2, 3].forEach(function (n) {
+            var di = document.getElementById('dateRequest' + n);
+            var ti = document.getElementById('timeSlot' + n);
+            if (di) di.classList.remove('is-invalid');
+            if (ti) ti.classList.remove('is-invalid');
+        });
+        return { ok: true };
+    }
+
+    // Validate date and check for conflicts
+    async function validateDateSelection(dateInputId, timeSlotSelectId, warningId) {
+        const dateInput = document.getElementById(dateInputId);
+        const timeSlotSelect = document.getElementById(timeSlotSelectId);
+        const warningElement = document.getElementById(warningId);
+        
+        const selectedDate = dateInput.value;
+        const selectedTimeSlot = timeSlotSelect.value;
+        
+        // Clear previous warning
+        warningElement.style.display = 'none';
+        warningElement.textContent = '';
+        dateInput.classList.remove('is-invalid');
+        timeSlotSelect.classList.remove('is-invalid');
+        
+        if (!selectedDate || !selectedTimeSlot) {
+            return true; // Allow empty selections
+        }
+
+        var adminDates = createEventAllowsAdminDatesBypass();
+        
+        // Members: no past dates (compare in local calendar, not UTC).
+        if (!adminDates) {
+            const selectedLocal = parseLocalDateYMD(selectedDate);
+            const todayStart = new Date();
+            todayStart.setHours(0, 0, 0, 0);
+            if (selectedLocal && selectedLocal < todayStart) {
+                warningElement.textContent = 'Cannot select a date in the past.';
+                warningElement.style.display = 'block';
+                dateInput.classList.add('is-invalid');
+                return false;
+            }
+        }
+        
+        // Admins may book same-day/past/backfill; skip slot-conflict guard so emergencies are not blocked.
+        if (!adminDates) {
+            const conflictCheck = await checkDateConflict(selectedDate, selectedTimeSlot);
+            if (conflictCheck && conflictCheck.conflict) {
+                warningElement.classList.remove('text-warning');
+                warningElement.classList.add('text-danger');
+                if (conflictCheck.reason === 'blocked' || conflictCheck.reason === 'full') {
+                    warningElement.textContent = conflictCheck.eventName || 'This date is not available for booking.';
+                } else {
+                    warningElement.textContent = `This date and time are not available — "${conflictCheck.eventName}" already has an active booking or public show in this slot. Choose a different date or time.`;
+                }
+                warningElement.style.display = 'block';
+                dateInput.classList.add('is-invalid');
+                timeSlotSelect.classList.add('is-invalid');
+                return false;
+            }
+        }
+        
+        const dup = validateDuplicateRequestedSlots();
+        return dup.ok !== false;
+    }
+
+    // Populate user details from logged-in user when page loads
+    document.addEventListener('DOMContentLoaded', async function() {
+        const currentUser = Parse.User.current();
+        if (currentUser) {
+            if (currentUser.get('emailVerified') !== true) {
+                var holdRet = 'createEvent.html' + (window.location.search || '');
+                if (typeof window.redirectToEmailVerificationHold === 'function') {
+                    window.redirectToEmailVerificationHold({ returnUrl: holdRet, storeCurrent: false });
+                } else {
+                    window.location.replace(
+                        'member.html?message=verify_email&returnUrl=' + encodeURIComponent(holdRet)
+                    );
+                }
+                return;
+            }
+            // Show chatbot bubble only when user is logged in and on booking page
+            const chatbotBubble = document.getElementById('ai-assistant-bubble');
+            if (chatbotBubble) {
+                chatbotBubble.style.display = 'flex';
+            }
+
+            // Initialize chatbot welcome message
+            const chatMessages = document.getElementById('chatMessages');
+            if (chatMessages && chatMessages.children.length === 0) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot-message';
+                const messageContent = document.createElement('div');
+                messageContent.className = 'message-content';
+                messageContent.innerHTML = "Hi! I'm your ShapeShifter Plus booking assistant. Ask about booking, payments, policies, and the venue — you don't need to start an event first. What would you like to know?";
+                messageDiv.appendChild(messageContent);
+                chatMessages.appendChild(messageDiv);
+            }
+            
+            // Get user's username and email
+            const username = currentUser.get('username') || 'User';
+            
+            // Helper function to get admin email based on username
+            function getAdminEmail(username) {
+                const adminEmails = {
+                    'Matt': 'matt@shapeshifterplus.org',
+                    'Fortuna': 'fortuna@shapeshifterplus.org'
+                };
+                return adminEmails[username] || null;
+            }
+            
+            // Get email with admin recognition
+            // Admin users: Use admin email, fallback to Parse User email, then booking@
+            // Regular users: MUST use their verified Parse User email (no fallback)
+            let email = currentUser.get('email');
+            const isAdmin = getAdminEmail(username) !== null;
+            
+            if (isAdmin) {
+                // Admin users: Prefer admin email, then Parse User email, then fallback
+                if (!email) {
+                    email = getAdminEmail(username);
+                }
+                if (!email) {
+                    email = currentUser.get('username') || 'booking@shapeshifterplus.org';
+                }
+                // Final fallback for admin
+                if (!email || email === username) {
+                    email = 'booking@shapeshifterplus.org';
+                }
+            } else {
+                // Regular users: MUST use verified Parse User email
+                if (!email) {
+                    // This is an error - regular users must have verified email
+                    console.error('ERROR: Regular user must have verified email. Username:', username);
+                    alert('Error: Your account must have a verified email address. Please contact support.');
+                    email = ''; // Force error
+                }
+                // No fallback for regular users - they must have email
+            }
+            
+            // Update form fields with logged-in user's info
+            document.getElementById('userName').value = username;
+            document.getElementById('userEmail').value = email;
+
+            var ceTicketingAdmins = ['Matt', 'Fortuna'];
+            var isAdminForDates = ceTicketingAdmins.indexOf(username) !== -1;
+            if (!isAdminForDates) {
+                try {
+                    var RoleTC = Parse.Object.extend('_Role');
+                    var rqTC = new Parse.Query(RoleTC);
+                    rqTC.equalTo('name', 'Admin');
+                    rqTC.equalTo('users', currentUser);
+                    var arTC = await rqTC.first({ useMasterKey: false });
+                    isAdminForDates = arTC != null;
+                } catch (eTC) { /* ignore */ }
+            }
+            window.__createEventAdminDateBypass = isAdminForDates;
+            window.__createEventIsTicketingAdmin = isAdminForDates;
+
+            setMinDateToToday();
+            applyCalendarDayFromQueryString();
+            if (bookingSmokeTestQueryActive()) {
+                applyBookingSmokeTestPrefill();
+            }
+
+            var tickCard = document.getElementById('create-event-ticketing-admin');
+            if (tickCard && isAdminForDates) {
+                tickCard.style.display = 'block';
+            }
+            var progCard = document.getElementById('create-event-program-admin');
+            if (progCard && isAdminForDates) {
+                progCard.style.display = 'block';
+                var sl = document.getElementById('create-event-program-segments-list');
+                if (sl && !sl.dataset.initialized) {
+                    sl.dataset.initialized = '1';
+                    createEventProgramSegmentAppend({});
+                }
+            }
+            var publishCard = document.getElementById('create-event-admin-publish-now');
+            if (publishCard && isAdminForDates) {
+                publishCard.style.display = 'block';
+            }
+            var adminStep2Banner = document.getElementById('ce-admin-step2-banner');
+            if (adminStep2Banner && isAdminForDates) {
+                adminStep2Banner.style.display = 'block';
+            }
+            var termsWrap = document.getElementById('userTermsAccepted');
+            if (termsWrap && isAdmin) {
+                termsWrap.required = false;
+                termsWrap.removeAttribute('required');
+                var termsGroup = termsWrap.closest('.form-check') || termsWrap.closest('.form-group');
+                if (termsGroup) {
+                    termsGroup.style.display = 'none';
+                }
+                var adminTermsNote = document.getElementById('ce-admin-terms-bypass-note');
+                if (!adminTermsNote && termsGroup && termsGroup.parentNode) {
+                    adminTermsNote = document.createElement('div');
+                    adminTermsNote.id = 'ce-admin-terms-bypass-note';
+                    adminTermsNote.className = 'alert alert-info py-2 small';
+                    adminTermsNote.setAttribute('role', 'status');
+                    adminTermsNote.innerHTML = '<strong>Admin:</strong> Organizer terms acceptance is not required for your submit/publish. A terms bypass is recorded if needed.';
+                    termsGroup.parentNode.insertBefore(adminTermsNote, termsGroup);
+                }
+            }
+            var adminPubCb = document.getElementById('adminPublishLiveNow');
+            if (adminPubCb) {
+                adminPubCb.addEventListener('change', syncAdminPublishLiveExtraVisibility);
+                syncAdminPublishLiveExtraVisibility();
+            }
+            function syncCreateEventTicketingEbUrlVisibility() {
+                var eb = document.getElementById('createEventTicketingExternal');
+                var wrap = document.getElementById('create-event-external-ticket-url-wrap');
+                var inp = document.getElementById('createEventExternalTicketUrl');
+                if (!wrap) return;
+                var show = eb && eb.checked;
+                wrap.style.display = show ? 'block' : 'none';
+                if (inp) {
+                    if (show) inp.setAttribute('required', 'required');
+                    else inp.removeAttribute('required');
+                }
+            }
+            syncCreateEventTicketingEbUrlVisibility();
+            ['createEventTicketingStripe', 'createEventTicketingExternal'].forEach(function (rid) {
+                var el = document.getElementById(rid);
+                if (el) el.addEventListener('change', syncCreateEventTicketingEbUrlVisibility);
+            });
+
+            // Add change listeners for date/time slot validation
+            ['1', '2', '3'].forEach(num => {
+                const dateInput = document.getElementById(`dateRequest${num}`);
+                const timeSlotSelect = document.getElementById(`timeSlot${num}`);
+                
+                dateInput.addEventListener('change', () => {
+                    validateDateSelection(`dateRequest${num}`, `timeSlot${num}`, `dateRequest${num}Warning`);
+                    dateInput.classList.remove('is-invalid');
+                    validateDuplicateRequestedSlots();
+                });
+                
+                timeSlotSelect.addEventListener('change', () => {
+                    validateDateSelection(`dateRequest${num}`, `timeSlot${num}`, `dateRequest${num}Warning`);
+                    timeSlotSelect.classList.remove('is-invalid');
+                    validateDuplicateRequestedSlots();
+                });
+            });
+            
+            // Clear field error styling as the user edits (delegated — covers dynamically toggled `required`)
+            var ceForm = document.getElementById('createEventForm');
+            if (ceForm) {
+                ceForm.addEventListener('input', function (ev) {
+                    var t = ev.target;
+                    if (t && t.classList && t.classList.contains('form-control')) t.classList.remove('is-invalid');
+                });
+                ceForm.addEventListener('change', function (ev) {
+                    var t = ev.target;
+                    if (!t || !t.classList) return;
+                    if (t.classList.contains('form-control') || t.classList.contains('form-check-input')) {
+                        t.classList.remove('is-invalid');
+                    }
+                });
+            }
+            
+            // Remove invalid class when terms checkbox is checked
+            document.getElementById('userTermsAccepted').addEventListener('change', function() {
+                if (this.checked) {
+                    this.classList.remove('is-invalid');
+                    document.getElementById('userTermsAcceptedError').style.display = 'none';
+                }
+            });
+        } else {
+            // Session disappeared after initial gate (rare): redirect without exposing the form or a blocking alert.
+            window.location.replace('member.html?returnUrl=' + encodeURIComponent('createEvent.html' + window.location.search));
+        }
+    });
+
+    function updateUnder21GuardianUI() {
+        const is21 = document.getElementById('is21');
+        const row = document.getElementById('guardianConfirmRow');
+        const guardianCb = document.getElementById('guardianAuthorization');
+        if (!is21 || !row || !guardianCb) return;
+        const adult = is21.checked;
+        row.style.display = adult ? 'none' : 'block';
+        guardianCb.required = !adult;
+        if (adult) {
+            guardianCb.checked = false;
+            guardianCb.classList.remove('is-invalid');
+            is21.classList.remove('is-invalid');
+        }
+        var hint = document.getElementById('ageAttestHint');
+        if (hint) {
+            hint.innerHTML = adult
+                ? 'You confirmed you are <strong>21 or older</strong>. Guardian authorization is not required.'
+                : 'You did not check 21+. You <strong>must</strong> confirm guardian authorization below — parent or legal guardian must read the terms and authorize this booking.';
+        }
+    }
+    document.getElementById('is21').addEventListener('change', updateUnder21GuardianUI);
+    var guardianAuthEl = document.getElementById('guardianAuthorization');
+    if (guardianAuthEl) {
+        guardianAuthEl.addEventListener('change', function () {
+            if (this.checked) {
+                this.classList.remove('is-invalid');
+                var i21 = document.getElementById('is21');
+                if (i21) i21.classList.remove('is-invalid');
+            }
+        });
+    }
+    updateUnder21GuardianUI();
+
+    // Band lineup table (name / instrument / social) — same structure as Booking Step 1 / member booking detail
+    function createEventEscapeAttr(s) {
+        return String(s || '').replace(/"/g, '&quot;');
+    }
+    function createEventAddBandRow(tbody, fullName, instrument, socialHandle, memberId) {
+        if (!tbody) tbody = document.getElementById('create-event-band-tbody');
+        if (!tbody) return;
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><input type="text" class="form-control form-control-sm ce-band-fullname" placeholder="Full name" value="' + createEventEscapeAttr(fullName) + '"></td>' +
+            '<td><input type="text" class="form-control form-control-sm ce-band-instrument" placeholder="e.g. drums, vocals" value="' + createEventEscapeAttr(instrument) + '"></td>' +
+            '<td><input type="text" class="form-control form-control-sm ce-band-social" placeholder="@handle" value="' + createEventEscapeAttr(socialHandle) + '"></td>' +
+            '<td><input type="text" class="form-control form-control-sm ce-band-member-id" placeholder="Member ID or Account ID" value="' + createEventEscapeAttr(memberId) + '"></td>' +
+            '<td><button type="button" class="btn btn-sm btn-lineup-remove-neutral ce-band-remove" title="Remove row"><i class="fas fa-times" aria-hidden="true"></i></button></td>';
+        tbody.appendChild(tr);
+        tr.querySelector('.ce-band-remove').addEventListener('click', function () {
+            if (tbody.querySelectorAll('tr').length > 1) tr.remove();
+        });
+    }
+    function createEventGetBandEntriesFromTable() {
+        var tbody = document.getElementById('create-event-band-tbody');
+        if (!tbody) return [];
+        var entries = [];
+        tbody.querySelectorAll('tr').forEach(function (tr) {
+            var fn = tr.querySelector('.ce-band-fullname');
+            var ins = tr.querySelector('.ce-band-instrument');
+            var soc = tr.querySelector('.ce-band-social');
+            var mid = tr.querySelector('.ce-band-member-id');
+            var fullName = (fn && fn.value) ? fn.value.trim() : '';
+            var instrument = (ins && ins.value) ? ins.value.trim() : '';
+            var socialHandle = (soc && soc.value) ? soc.value.trim() : '';
+            var memberId = (mid && mid.value) ? mid.value.trim() : '';
+            if (fullName || instrument || socialHandle || memberId) {
+                entries.push({ fullName: fullName, instrument: instrument, socialHandle: socialHandle, memberId: memberId, accountId: memberId });
+            }
+        });
+        return entries;
+    }
+    function createEventPerformerDisplayLine(entries) {
+        return entries.filter(function (e) { return e.fullName; }).map(function (e) {
+            var line = e.instrument ? e.fullName + ' (' + e.instrument + ')' : e.fullName;
+            if (e.socialHandle) line += ' — ' + e.socialHandle;
+            return line;
+        }).join('; ');
+    }
+    function createEventInitBandTable() {
+        var tbody = document.getElementById('create-event-band-tbody');
+        if (!tbody || tbody.querySelectorAll('tr').length > 0) return;
+        createEventAddBandRow(tbody, '', '', '', '');
+    }
+    var createEventBandAddBtn = document.getElementById('create-event-band-add');
+    if (createEventBandAddBtn) {
+        createEventBandAddBtn.addEventListener('click', function () {
+            createEventAddBandRow(document.getElementById('create-event-band-tbody'), '', '', '', '');
+        });
+    }
+    createEventInitBandTable();
+
+    function createEventEscapeProgHtml(s) {
+        return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+    function createEventFormatHmPreview(val) {
+        if (!val || typeof val !== 'string') return '';
+        var m = val.trim().match(/^(\d{1,2}):(\d{2})$/);
+        if (!m) return '';
+        var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+        if (h < 0 || h > 23 || mi < 0 || mi > 59) return '';
+        var d = new Date(2000, 0, 1, h, mi);
+        return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+    }
+    function createEventUpdateProgTimePreview(wrap) {
+        var prev = wrap.querySelector('.ce-prog-time-preview');
+        if (!prev) return;
+        var st = ((wrap.querySelector('.ce-prog-start') || {}).value || '').trim();
+        var en = ((wrap.querySelector('.ce-prog-end') || {}).value || '').trim();
+        var a = createEventFormatHmPreview(st);
+        var b = createEventFormatHmPreview(en);
+        if (a && b) prev.textContent = ' · ' + a + ' – ' + b + ' ET';
+        else if (a) prev.textContent = ' · ' + a + ' ET';
+        else if (b) prev.textContent = ' · ends ' + b + ' ET';
+        else prev.textContent = '';
+    }
+    function createEventProgramSegmentAppend(seg) {
+        var list = document.getElementById('create-event-program-segments-list');
+        if (!list) return;
+        seg = seg || {};
+        var performers = Array.isArray(seg.performers) && seg.performers.length ? seg.performers : [{}];
+        var perfRows = '';
+        performers.forEach(function (p) {
+            perfRows += '<tr><td><input type="text" class="form-control form-control-sm ce-prog-perf-fullname" placeholder="Full name" value="' + createEventEscapeAttr(p.fullName) + '"></td>' +
+                '<td><input type="text" class="form-control form-control-sm ce-prog-perf-inst" placeholder="Instrument / role" value="' + createEventEscapeAttr(p.instrument) + '"></td>' +
+                '<td><input type="text" class="form-control form-control-sm ce-prog-perf-social" placeholder="@handle" value="' + createEventEscapeAttr(p.socialHandle) + '"></td>' +
+                '<td><input type="text" class="form-control form-control-sm ce-prog-perf-mid" placeholder="Member ID" value="' + createEventEscapeAttr(p.memberId || p.accountId) + '"></td>' +
+                '<td><button type="button" class="btn btn-sm btn-outline-secondary ce-prog-perf-remove" title="Remove"><i class="fas fa-times" aria-hidden="true"></i></button></td></tr>';
+        });
+        var wrap = document.createElement('div');
+        wrap.className = 'border rounded p-3 mb-3 ce-program-segment';
+        wrap.innerHTML = '<div class="d-flex justify-content-between align-items-center mb-2"><strong class="small ss-prog-segment-kicker">Segment</strong><button type="button" class="btn btn-sm btn-outline-danger ce-program-segment-remove" title="Remove segment"><i class="fas fa-trash" aria-hidden="true"></i></button></div>' +
+            '<div class="form-row">' +
+            '<div class="form-group col-12 mb-2">' +
+            '<label class="small mb-0">Title <span class="text-muted">(optional)</span></label>' +
+            '<div class="d-flex flex-wrap align-items-center">' +
+            '<input type="text" class="form-control form-control-sm ce-prog-title flex-grow-1 mr-2" style="min-width:8rem;" placeholder="e.g. Set 1: Artist name" value="' + createEventEscapeAttr(seg.title) + '">' +
+            '<span class="small text-muted ce-prog-time-preview mb-0 py-1"></span>' +
+            '</div></div></div>' +
+            '<div class="form-row">' +
+            '<div class="form-group col-md-6 mb-2"><label class="small mb-0">Start <span class="text-muted">(ET)</span></label><input type="time" class="form-control form-control-sm ce-prog-start" value="' + createEventEscapeAttr(seg.startTime) + '"></div>' +
+            '<div class="form-group col-md-6 mb-2"><label class="small mb-0">End <span class="text-muted">(ET)</span></label><input type="time" class="form-control form-control-sm ce-prog-end" value="' + createEventEscapeAttr(seg.endTime) + '"></div>' +
+            '</div>' +
+            '<div class="form-group mb-2"><label class="small mb-0">About this segment</label><textarea class="form-control form-control-sm ce-prog-about" rows="3" placeholder="What happens in this slot">' + createEventEscapeProgHtml(seg.about) + '</textarea></div>' +
+            '<label class="small mb-1 ss-prog-segment-label">Performers in this segment</label><div class="table-responsive"><table class="table table-bordered table-sm mb-1 ss-prog-perf-table"><thead><tr><th>Full name</th><th>Instrument</th><th>Social</th><th>Member ID</th><th style="width:44px;"></th></tr></thead><tbody class="ce-program-segment-performers">' + perfRows + '</tbody></table></div>' +
+            '<button type="button" class="btn btn-outline-secondary btn-sm ce-prog-perf-add"><i class="fas fa-plus" aria-hidden="true"></i> Add performer</button>';
+        list.appendChild(wrap);
+        var syncCeProgPreview = function () { createEventUpdateProgTimePreview(wrap); };
+        ['ce-prog-start', 'ce-prog-end'].forEach(function (cls) {
+            var el = wrap.querySelector('.' + cls);
+            if (el) {
+                el.addEventListener('input', syncCeProgPreview);
+                el.addEventListener('change', syncCeProgPreview);
+            }
+        });
+        createEventUpdateProgTimePreview(wrap);
+        wrap.querySelector('.ce-program-segment-remove').addEventListener('click', function () {
+            if (list.querySelectorAll('.ce-program-segment').length > 1) wrap.remove();
+        });
+        wrap.querySelector('.ce-prog-perf-add').addEventListener('click', function () {
+            var tbody = wrap.querySelector('.ce-program-segment-performers');
+            if (!tbody) return;
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td><input type="text" class="form-control form-control-sm ce-prog-perf-fullname" placeholder="Full name"></td><td><input type="text" class="form-control form-control-sm ce-prog-perf-inst" placeholder="Instrument / role"></td><td><input type="text" class="form-control form-control-sm ce-prog-perf-social" placeholder="@handle"></td><td><input type="text" class="form-control form-control-sm ce-prog-perf-mid" placeholder="Member ID"></td><td><button type="button" class="btn btn-sm btn-outline-secondary ce-prog-perf-remove"><i class="fas fa-times" aria-hidden="true"></i></button></td>';
+            tbody.appendChild(tr);
+            tr.querySelector('.ce-prog-perf-remove').addEventListener('click', function () {
+                if (tbody.querySelectorAll('tr').length > 1) tr.remove();
+            });
+        });
+        wrap.querySelectorAll('.ce-prog-perf-remove').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var tr = btn.closest('tr');
+                var tbody = wrap.querySelector('.ce-program-segment-performers');
+                if (tbody && tbody.querySelectorAll('tr').length > 1 && tr) tr.remove();
+            });
+        });
+    }
+    function createEventCollectProgramSegments() {
+        var list = document.getElementById('create-event-program-segments-list');
+        if (!list) return [];
+        var out = [];
+        list.querySelectorAll('.ce-program-segment').forEach(function (block) {
+            var title = ((block.querySelector('.ce-prog-title') || {}).value || '').trim();
+            var startTime = ((block.querySelector('.ce-prog-start') || {}).value || '').trim();
+            var endTime = ((block.querySelector('.ce-prog-end') || {}).value || '').trim();
+            var about = ((block.querySelector('.ce-prog-about') || {}).value || '').trim();
+            var performers = [];
+            block.querySelectorAll('.ce-program-segment-performers tr').forEach(function (tr) {
+                var fn = tr.querySelector('.ce-prog-perf-fullname');
+                var ins = tr.querySelector('.ce-prog-perf-inst');
+                var soc = tr.querySelector('.ce-prog-perf-social');
+                var mid = tr.querySelector('.ce-prog-perf-mid');
+                var o = {
+                    fullName: fn && fn.value ? fn.value.trim() : '',
+                    instrument: ins && ins.value ? ins.value.trim() : '',
+                    socialHandle: soc && soc.value ? soc.value.trim() : '',
+                    memberId: mid && mid.value ? mid.value.trim() : '',
+                    accountId: mid && mid.value ? mid.value.trim() : ''
+                };
+                if (o.fullName || o.instrument || o.socialHandle || o.memberId) performers.push(o);
+            });
+            out.push({ title: title, startTime: startTime, endTime: endTime, about: about, performers: performers });
+        });
+        return out;
+    }
+    var createEventProgAddBtn = document.getElementById('create-event-program-segment-add');
+    if (createEventProgAddBtn) {
+        createEventProgAddBtn.addEventListener('click', function () {
+            createEventProgramSegmentAppend({});
+        });
+    }
+
+    (function createEventBindLineupPanelLiveClear() {
+        var panel = document.getElementById('create-event-lineup-panel');
+        if (!panel) return;
+        panel.addEventListener('input', createEventSyncLineupPanelHighlightIfOk);
+        panel.addEventListener('change', createEventSyncLineupPanelHighlightIfOk);
+    })();
+
+    function syncCreateEventWorkPermitUI() {
+        var chk = document.getElementById('hasWorkPermit');
+        var grp = document.getElementById('workPermitTypeGroup');
+        var ta = document.getElementById('usResidencyStatus');
+        var suffix = document.getElementById('usResidencyLabelSuffix');
+        var show = chk && chk.checked;
+        if (grp) grp.style.display = show ? 'block' : 'none';
+        if (ta) {
+            ta.required = !!show;
+            if (!show) ta.classList.remove('is-invalid');
+        }
+        if (suffix) suffix.textContent = show ? '(required when work permit is checked)' : '';
+    }
+    document.getElementById('hasWorkPermit').addEventListener('change', syncCreateEventWorkPermitUI);
+    syncCreateEventWorkPermitUI();
+    
+    /** Keeps urgency / double-bill sections, helper copy, and HTML required flags in sync (also call before submit). */
+    function syncCreateEventConditionalFields() {
+        var isUrgentEl = document.getElementById('isUrgent');
+        var urgencyReasonEl = document.getElementById('urgencyReason');
+        var urgencyGroup = document.getElementById('urgencyReasonGroup');
+        if (isUrgentEl && urgencyReasonEl && urgencyGroup) {
+            var urgentYes = isUrgentEl.value === 'yes';
+            urgencyGroup.style.display = urgentYes ? 'block' : 'none';
+            urgencyReasonEl.required = urgentYes;
+            if (!urgentYes) urgencyReasonEl.classList.remove('is-invalid');
+        }
+        var wantsDoubleEl = document.getElementById('wantsDoubleBill');
+        var secondDetailsEl = document.getElementById('secondBandDetails');
+        var secondGroup = document.getElementById('secondBandGroup');
+        var helperEl = document.getElementById('doubleBillHelperText');
+        if (wantsDoubleEl && secondDetailsEl && secondGroup) {
+            var showSecond = wantsDoubleEl.value === 'Yes' || wantsDoubleEl.value === 'Maybe';
+            secondGroup.style.display = showSecond ? 'block' : 'none';
+            secondDetailsEl.required = showSecond;
+            if (!showSecond) secondDetailsEl.classList.remove('is-invalid');
+            if (helperEl) helperEl.style.display = showSecond ? 'block' : 'none';
+        }
+    }
+    document.getElementById('isUrgent').addEventListener('change', syncCreateEventConditionalFields);
+    document.getElementById('wantsDoubleBill').addEventListener('change', syncCreateEventConditionalFields);
+    syncCreateEventConditionalFields();
+
+    function createEventAgeAttestationOk() {
+        var a = document.getElementById('is21');
+        var g = document.getElementById('guardianAuthorization');
+        if (!a || !g) return false;
+        if (a.checked) return true;
+        return g.checked;
+    }
+
+    /** At least one of website or streaming/social fields — booking staff need a way to hear or research the act. */
+    function createEventHasAnyProjectLink() {
+        var ids = ['projectWebsite', 'soundcloud', 'youtube', 'applemusic', 'instagramPage', 'facebookPage'];
+        for (var i = 0; i < ids.length; i++) {
+            var el = document.getElementById(ids[i]);
+            if (el && String(el.value || '').trim().length > 0) return true;
+        }
+        return false;
+    }
+
+    // Function to highlight incomplete fields in red
+    function highlightIncompleteFields() {
+        syncCreateEventConditionalFields();
+        syncCreateEventWorkPermitUI();
+        var formRoot = document.getElementById('createEventForm');
+        // Remove previous highlighting (scoped to this form only)
+        if (formRoot) {
+            formRoot.querySelectorAll('.form-control, .form-check-input').forEach(function (el) {
+                el.classList.remove('is-invalid');
+            });
+        }
+        
+        // Get all required fields
+        const requiredFields = document.querySelectorAll('#createEventForm [required]');
+        const incompleteFields = [];
+        
+        requiredFields.forEach(field => {
+            if (field.id === 'urgencyReason') {
+                var iu = document.getElementById('isUrgent');
+                if (!iu || iu.value !== 'yes') return;
+            }
+            if (field.id === 'secondBandDetails') {
+                var wb = document.getElementById('wantsDoubleBill');
+                if (!wb || (wb.value !== 'Yes' && wb.value !== 'Maybe')) return;
+            }
+            if (field.id === 'usResidencyStatus') {
+                var hw = document.getElementById('hasWorkPermit');
+                if (!hw || !hw.checked) return;
+            }
+            let isEmpty = false;
+            
+            if (field.type === 'checkbox') {
+                isEmpty = !field.checked;
+            } else if (field.tagName === 'SELECT') {
+                isEmpty = !field.value || field.value === '';
+            } else {
+                isEmpty = !field.value || field.value.trim() === '';
+            }
+            
+            if (isEmpty) {
+                field.classList.add('is-invalid');
+                incompleteFields.push(field.id || field.name || 'field');
+            }
+        });
+
+        if (!createEventAgeAttestationOk()) {
+            var is21el = document.getElementById('is21');
+            var gel = document.getElementById('guardianAuthorization');
+            if (is21el) is21el.classList.add('is-invalid');
+            if (gel && (!is21el || !is21el.checked)) gel.classList.add('is-invalid');
+            incompleteFields.push('age_attestation');
+        }
+
+        if (!createEventHasAnyProjectLink()) {
+            var pw = document.getElementById('projectWebsite');
+            if (pw) pw.classList.add('is-invalid');
+            incompleteFields.push('project_links');
+        }
+        
+        // Check for at least one date selected
+        const date1 = document.getElementById('dateRequest1').value;
+        const date2 = document.getElementById('dateRequest2').value;
+        const date3 = document.getElementById('dateRequest3').value;
+        const timeSlot1 = document.getElementById('timeSlot1').value;
+        const timeSlot2 = document.getElementById('timeSlot2').value;
+        const timeSlot3 = document.getElementById('timeSlot3').value;
+        
+        let noDateAtAll = (!date1 || !timeSlot1) && (!date2 || !timeSlot2) && (!date3 || !timeSlot3);
+        if (noDateAtAll) {
+            document.getElementById('dateRequest1').classList.add('is-invalid');
+            document.getElementById('timeSlot1').classList.add('is-invalid');
+            incompleteFields.push('date_request');
+        }
+
+        return incompleteFields.length === 0;
+    }
+
+    function createEventSetLineupPanelAttention(on) {
+        var panel = document.getElementById('create-event-lineup-panel');
+        if (!panel) return;
+        if (on) {
+            panel.classList.add('create-event-lineup-needs-attention');
+            panel.setAttribute('aria-invalid', 'true');
+        } else {
+            panel.classList.remove('create-event-lineup-needs-attention');
+            panel.removeAttribute('aria-invalid');
+        }
+    }
+
+    function createEventSyncLineupPanelHighlightIfOk() {
+        var entries = createEventGetBandEntriesFromTable();
+        var ok = entries.some(function (e) { return e.fullName && e.instrument; });
+        if (ok) createEventSetLineupPanelAttention(false);
+    }
+
+    /** At least one row with both full name and instrument. Member ID / social are optional. */
+    function validatePerformingLineupOrHighlight() {
+        var tbody = document.getElementById('create-event-band-tbody');
+        if (tbody) {
+            tbody.querySelectorAll('.ce-band-fullname, .ce-band-instrument, .ce-band-social, .ce-band-member-id').forEach(function (inp) {
+                inp.classList.remove('is-invalid');
+            });
+        }
+        var entries = createEventGetBandEntriesFromTable();
+        var ok = entries.some(function (e) { return e.fullName && e.instrument; });
+        if (ok) {
+            createEventSetLineupPanelAttention(false);
+            return true;
+        }
+        if (tbody) {
+            tbody.querySelectorAll('tr').forEach(function (tr) {
+                var fn = tr.querySelector('.ce-band-fullname');
+                var ins = tr.querySelector('.ce-band-instrument');
+                var fullName = (fn && fn.value) ? fn.value.trim() : '';
+                var instrument = (ins && ins.value) ? ins.value.trim() : '';
+                if (!fullName) { if (fn) fn.classList.add('is-invalid'); }
+                if (!instrument) { if (ins) ins.classList.add('is-invalid'); }
+            });
+        }
+        createEventSetLineupPanelAttention(true);
+        var bandTbl = document.getElementById('create-event-band-table');
+        if (bandTbl) bandTbl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        alert('Add at least one performer with both Full name and Instrument / role (see the highlighted table below). Member ID and social handle are optional — leave Member ID blank if someone does not have an account yet.');
+        return false;
+    }
+
+    // Handle form submission
+    document.getElementById('createEventForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const currentUser = Parse.User.current();
+        if (!currentUser) {
+            window.location.replace('member.html?returnUrl=' + encodeURIComponent('createEvent.html' + window.location.search));
+            return;
+        }
+        
+        // Check if user is admin (admins can create unlimited bookings)
+        const username = currentUser.get('username');
+        const allowedAdmins = ['Matt', 'Fortuna'];
+        let isAdmin = false;
+        
+        if (allowedAdmins.includes(username)) {
+            try {
+                const Role = Parse.Object.extend("_Role");
+                const roleQuery = new Parse.Query(Role);
+                roleQuery.equalTo("name", "Admin");
+                roleQuery.equalTo("users", currentUser);
+                const adminRole = await roleQuery.first({ useMasterKey: false });
+                isAdmin = adminRole != null || allowedAdmins.includes(username);
+            } catch (error) {
+                console.error('Error checking admin status:', error);
+                isAdmin = allowedAdmins.includes(username);
+            }
+        }
+
+        let isTicketingAdmin = isAdmin;
+        if (!isTicketingAdmin) {
+            try {
+                const RoleT = Parse.Object.extend("_Role");
+                const roleQueryT = new Parse.Query(RoleT);
+                roleQueryT.equalTo("name", "Admin");
+                roleQueryT.equalTo("users", currentUser);
+                const adminRoleT = await roleQueryT.first({ useMasterKey: false });
+                if (adminRoleT != null) isTicketingAdmin = true;
+            } catch (errT) {
+                console.error('Error checking ticketing admin role:', errT);
+            }
+        }
+        
+        // For non-admin users, enforce per-member Open Call slot limit (rentals excluded)
+        if (!isAdmin) {
+            try {
+                if (typeof window.SSOpenCallSlot !== 'undefined' && typeof window.SSOpenCallSlot.fetchOpenCallSlotStatus === 'function') {
+                    const slotStatus = await window.SSOpenCallSlot.fetchOpenCallSlotStatus();
+                    if (slotStatus && !slotStatus.canCreate) {
+                        const active = (slotStatus.activeBookings && slotStatus.activeBookings[0]) || null;
+                        const eventName = active ? active.userEventName : 'your current booking';
+                        if (slotStatus.pendingRequest && slotStatus.pendingRequest.status === 'pending') {
+                            alert(`Your request for an additional Open Call slot is pending review.\n\nActive booking: "${eventName}".\n\nThe SS+ team will notify you when approved.`);
+                        } else {
+                            alert(`You have reached your Open Call booking limit.\n\nActive booking: "${eventName}".\n\nUse "Request additional booking slot" at the top of this page to describe your next event, or finish your current booking first.`);
+                        }
+                        return;
+                    }
+                } else {
+                    const Event = Parse.Object.extend('SSEvent');
+                    const query = new Parse.Query(Event);
+                    query.equalTo('user', currentUser);
+                    query.notEqualTo('eventIsCompleted', true);
+                    const incompleteBookings = await query.find({ useMasterKey: false });
+                    const openCallIncompletes = incompleteBookings.filter(function (ev) {
+                        return ev.get('bookingProgramType') !== 'spaceRental';
+                    });
+                    if (openCallIncompletes.length > 0) {
+                        const incompleteBooking = openCallIncompletes[0];
+                        const eventName = incompleteBooking.get('userEventName') || 'your current booking';
+                        alert(`You already have an active Open Call booking: "${eventName}".\n\nComplete it or request an additional slot at the top of this page.`);
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking Open Call booking slots:', error);
+            }
+        }
+        
+        // Age: members must attest; admins submitting on behalf skip organizer age attestation.
+        if (!isAdmin && !createEventAgeAttestationOk()) {
+            var i21s = document.getElementById('is21');
+            var gas = document.getElementById('guardianAuthorization');
+            if (i21s) i21s.classList.add('is-invalid');
+            if (gas && (!i21s || !i21s.checked)) gas.classList.add('is-invalid');
+            alert('Please confirm your age: check "I am 21 years of age or older" if that applies. If you are under 21, leave that box unchecked and confirm guardian authorization below. Tap the (i) icon next to the age field for details.');
+            if (i21s) i21s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        // Organizer terms required for members only — admins submit/publish without accepting.
+        const termsEl = document.getElementById('userTermsAccepted');
+        const termsAccepted = !!(termsEl && termsEl.checked);
+        if (!isAdmin && !termsAccepted) {
+            if (termsEl) termsEl.classList.add('is-invalid');
+            var termsErr = document.getElementById('userTermsAcceptedError');
+            if (termsErr) termsErr.style.display = 'block';
+            alert('You must accept the Terms and Conditions to submit your event. Please read and accept the terms before continuing.');
+            highlightIncompleteFields();
+            return;
+        } else if (termsEl) {
+            termsEl.classList.remove('is-invalid');
+            var termsErrOk = document.getElementById('userTermsAcceptedError');
+            if (termsErrOk) termsErrOk.style.display = 'none';
+        }
+        
+        syncCreateEventConditionalFields();
+        syncCreateEventWorkPermitUI();
+        // Performing lineup (name + instrument required per row; Member ID optional)
+        if (!validatePerformingLineupOrHighlight()) {
+            return;
+        }
+
+        if (!highlightIncompleteFields()) {
+            alert('Please complete everything marked in red (scroll up if needed). Typical fixes: fill every field with * , add at least one website or social/streaming link, choose a preferred date and time in Date Request 1 (or 2 or 3), complete age confirmation or guardian consent, and fill any extra boxes that appeared because you chose urgent or double bill.');
+            var firstInv = document.querySelector('#createEventForm .form-control.is-invalid, #createEventForm .form-check-input.is-invalid');
+            if (firstInv) firstInv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        var dupSubmit = validateDuplicateRequestedSlots();
+        if (!dupSubmit.ok) {
+            alert(dupSubmit.message || 'Each requested date and time must be unique.');
+            var dupEl = document.getElementById('duplicateDateWarning');
+            if (dupEl) dupEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+        }
+        
+        // Validate all date selections before submission
+        const date1Valid = await validateDateSelection('dateRequest1', 'timeSlot1', 'dateRequest1Warning');
+        const date2Valid = await validateDateSelection('dateRequest2', 'timeSlot2', 'dateRequest2Warning');
+        const date3Valid = await validateDateSelection('dateRequest3', 'timeSlot3', 'dateRequest3Warning');
+        
+        if (!date1Valid || !date2Valid || !date3Valid) {
+            alert('Please fix the date and time slot issues shown in red. Slots cannot overlap another active booking or public show.');
+            return;
+        }
+        
+        // Check past dates for members only (admins: any date including today/past/backfill)
+        const date1 = document.getElementById('dateRequest1').value;
+        const date2 = document.getElementById('dateRequest2').value;
+        const date3 = document.getElementById('dateRequest3').value;
+        const timeSlot1 = document.getElementById('timeSlot1').value;
+        const timeSlot2 = document.getElementById('timeSlot2').value;
+        const timeSlot3 = document.getElementById('timeSlot3').value;
+        const todayLocal = localTodayYMD();
+
+        const adminDatesSubmitOk = createEventAllowsAdminDatesBypass() || isTicketingAdmin;
+
+        if (!adminDatesSubmitOk) {
+            if (date1 && date1 < todayLocal) {
+                alert('Date Request 1 cannot be in the past. Please select a future date.');
+                return;
+            }
+            if (date2 && date2 < todayLocal) {
+                alert('Date Request 2 cannot be in the past. Please select a future date.');
+                return;
+            }
+            if (date3 && date3 < todayLocal) {
+                alert('Date Request 3 cannot be in the past. Please select a future date.');
+                return;
+            }
+        }
+
+        // Final conflict pass for members (admins bypass — emergency / overlapping correction)
+        if (!adminDatesSubmitOk) {
+            const blockingConflicts = [];
+            if (date1 && timeSlot1) {
+                const check1 = await checkDateConflict(date1, timeSlot1);
+                if (check1 && check1.conflict && check1.blocking) {
+                    blockingConflicts.push(`Date Request 1: "${check1.eventName}"`);
+                }
+            }
+            if (date2 && timeSlot2) {
+                const check2 = await checkDateConflict(date2, timeSlot2);
+                if (check2 && check2.conflict && check2.blocking) {
+                    blockingConflicts.push(`Date Request 2: "${check2.eventName}"`);
+                }
+            }
+            if (date3 && timeSlot3) {
+                const check3 = await checkDateConflict(date3, timeSlot3);
+                if (check3 && check3.conflict && check3.blocking) {
+                    blockingConflicts.push(`Date Request 3: "${check3.eventName}"`);
+                }
+            }
+            
+            if (blockingConflicts.length > 0) {
+                alert('Cannot submit: The following date/time slots are not available (another active booking or public show is already using that slot):\n\n' + blockingConflicts.join('\n') + '\n\nPlease choose different dates or times.');
+                return;
+            }
+        }
+        
+        try {
+            // VALIDATION: Ensure user is logged in (double-check)
+            if (!currentUser || !currentUser.id) {
+                window.location.replace('member.html?returnUrl=' + encodeURIComponent('createEvent.html' + window.location.search));
+                return;
+            }
+            
+            // Create event using Parse SDK directly
+            const Event = Parse.Object.extend('SSEvent');
+            const event = new Event();
+            
+            // Set user pointer (REQUIRED - events must have a user)
+            event.set('user', currentUser);
+            event.set('bookingProgramType', 'openCall');
+            
+            // VALIDATION: Verify user pointer was set correctly
+            if (!event.get('user')) {
+                throw new Error('Failed to set user pointer. Event cannot be created without a user.');
+            }
+            
+            // Set all the form fields
+            const submitUsername = currentUser.get('username') || document.getElementById('userName').value;
+            function getAdminEmailForSubmit(username) {
+                const adminEmails = {
+                    'Matt': 'matt@shapeshifterplus.org',
+                    'Fortuna': 'fortuna@shapeshifterplus.org'
+                };
+                return adminEmails[username] || null;
+            }
+            function resolveCreateEventContactEmail(username) {
+                let contactEmail = currentUser.get('email') || document.getElementById('userEmail').value;
+                const isAdminUser = getAdminEmailForSubmit(username) !== null;
+                if (isAdminUser) {
+                    if (!contactEmail || contactEmail === 'booking@shapeshifterplus.org') {
+                        contactEmail = getAdminEmailForSubmit(username) || currentUser.get('username') || contactEmail;
+                    }
+                    if (!contactEmail || contactEmail === username) {
+                        contactEmail = 'booking@shapeshifterplus.org';
+                    }
+                } else if (!contactEmail || contactEmail === 'booking@shapeshifterplus.org') {
+                    throw new Error('Your account must have a verified email address to create events.');
+                }
+                return contactEmail;
+            }
+            let organizerContactEmail;
+            try {
+                organizerContactEmail = resolveCreateEventContactEmail(submitUsername);
+            } catch (contactErr) {
+                console.error('ERROR: Regular user must have verified email. Username:', submitUsername);
+                alert('Error: Your account must have a verified email address to create events. Please contact support.');
+                return;
+            }
+            event.set('userName', document.getElementById('userName').value);
+            event.set('userEmail', organizerContactEmail);
+            event.set('email', organizerContactEmail);
+            event.set('accountType', document.getElementById('accountType').value);
+            event.set('dateJoined', document.getElementById('dateJoined').value);
+            event.set('firstName', document.getElementById('firstName').value);
+            event.set('lastName', document.getElementById('lastName').value);
+            event.set('phoneContact', document.getElementById('phoneNumber').value);
+            event.set('userEventName', document.getElementById('eventName').value);
+            event.set('userEventType', document.getElementById('eventType').value);
+            event.set('eventDescription', document.getElementById('eventDescription').value);
+            event.set('userEventExpectedAudience', parseInt(document.getElementById('expectedAudience').value, 10));
+            event.set('projectSampleLink1', document.getElementById('soundcloud').value);
+            event.set('projectSampleLink2', document.getElementById('youtube').value);
+            event.set('projectSampleLink3', document.getElementById('applemusic').value);
+            event.set('projectWebsite', document.getElementById('projectWebsite').value);
+            event.set('instagramPage', document.getElementById('instagramPage').value);
+            event.set('faceBookPage', document.getElementById('facebookPage').value);
+            var bandEntries = createEventGetBandEntriesFromTable();
+            event.set('bandMemberEntries', bandEntries);
+            event.set('bandMembersAndInstrumentation', document.getElementById('bandMembersNotes').value);
+            event.set('performerListAndSocialHandles', createEventPerformerDisplayLine(bandEntries));
+            var pdmRadio = document.querySelector('input[name="createEventPerformerDisplayMode"]:checked');
+            event.set('eventPerformerDisplayMode', (pdmRadio && pdmRadio.value) ? pdmRadio.value : 'lineup');
+            var progSegsRaw = createEventCollectProgramSegments();
+            var progSegs = progSegsRaw.filter(function (s) {
+                return !!(s.title || s.startTime || s.endTime || (s.about && s.about.trim()) || (s.performers && s.performers.length));
+            });
+            if (progSegs.length > 0) {
+                event.set('eventProgramSegments', progSegs);
+            }
+            function createEvHmFromSegmentTime(v) {
+                if (!v || typeof v !== 'string') return '';
+                var m = v.trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+                if (!m) return '';
+                var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+                if (h < 0 || h > 23 || mi < 0 || mi > 59) return '';
+                return String(h).padStart(2, '0') + ':' + String(mi).padStart(2, '0');
+            }
+            if (progSegs.length > 0) {
+                var pubStartSeg = createEvHmFromSegmentTime(progSegs[0].startTime);
+                var pubEndSeg = createEvHmFromSegmentTime(progSegs[progSegs.length - 1].endTime);
+                if (pubStartSeg) event.set('eventPublicDisplayStartTimeET', pubStartSeg);
+                if (pubEndSeg) event.set('eventPublicDisplayEndTimeET', pubEndSeg);
+            }
+            event.set('projectAccomplishGoals', document.getElementById('projectAccomplish').value);
+            event.set('promotionalPlans', document.getElementById('promotionalPlans').value);
+            var durationVal = document.getElementById('eventDuration').value;
+            if (durationVal === '2 hours') {
+                alert('Open Call performances are limited to one hour. Choose Performance Rental for longer shows, or select 1 hour to continue.');
+                return;
+            }
+            event.set('eventDuration', durationVal || '1 hour');
+            event.set('referralSource', document.getElementById('referralSource').value);
+            event.set('isProjectUrgent', document.getElementById('isUrgent').value === 'yes');
+            event.set('urgencyReason', document.getElementById('urgencyReason').value);
+            event.set('wantsDoubleBill', document.getElementById('wantsDoubleBill').value);
+            event.set('secondBandDetails', document.getElementById('secondBandDetails').value);
+            const nextStepsVal = !document.getElementById('is21').checked && document.getElementById('guardianAuthorization').checked
+                ? '[Under 21 — Guardian (U.S. citizen or permanent resident) has read Terms and authorizes this booking. Performer may complete W-9 in Booking Step 2 when prompted.]'
+                : '';
+            event.set('nextStepsAndQuestions', nextStepsVal);
+            // Helper function to create date string in Eastern Time
+            // Always interprets date and time as Eastern Time, regardless of user's location
+            function createEasternDateTime(dateStr, timeSlotStr) {
+                if (!dateStr || !timeSlotStr) return '';
+                
+                // Extract hour from time slot string more reliably
+                // Time slots are formatted like: "7:00 PM - 8:00 PM", "9:00 PM - 10:00 PM", "11:00 PM - 12:00 AM"
+                // Parse the hour from the beginning of the string
+                let hour = 19; // Default to 7pm (Eastern Time)
+                
+                // Remove extra whitespace and normalize the string
+                const normalizedTimeSlot = timeSlotStr.trim();
+                
+                // Extract hour using regex: match hour at start (1-2 digits) followed by colon
+                const hourMatch = normalizedTimeSlot.match(/^(\d{1,2}):/);
+                if (hourMatch) {
+                    const parsedHour = parseInt(hourMatch[1], 10);
+                    
+                    // Check if it's PM (convert 12-hour to 24-hour format)
+                    if (normalizedTimeSlot.toUpperCase().includes('PM')) {
+                        if (parsedHour === 12) {
+                            hour = 12; // 12:00 PM = 12:00 (noon)
+                        } else if (parsedHour >= 1 && parsedHour <= 11) {
+                            hour = parsedHour + 12; // 1-11 PM = 13-23
+                        }
+                    } else if (normalizedTimeSlot.toUpperCase().includes('AM')) {
+                        if (parsedHour === 12) {
+                            hour = 0; // 12:00 AM = 00:00 (midnight)
+                        } else if (parsedHour >= 1 && parsedHour <= 11) {
+                            hour = parsedHour; // 1-11 AM = 1-11
+                        }
+                    }
+                    
+                    console.log(`[createEasternDateTime] Parsed time slot: "${timeSlotStr}" -> hour: ${hour} (parsedHour: ${parsedHour})`);
+                } else {
+                    console.warn(`[createEasternDateTime] Could not parse hour from time slot: "${timeSlotStr}", using default 7pm`);
+                }
+                
+                // Parse date string (YYYY-MM-DD format from date input)
+                const [year, month, day] = dateStr.split('-').map(Number);
+                
+                // Validate parsed values
+                if (isNaN(year) || isNaN(month) || isNaN(day) || isNaN(hour)) {
+                    console.error('Invalid date/time values:', { dateStr, timeSlotStr, year, month, day, hour });
+                    return '';
+                }
+                
+                // Create date string in Eastern Time format
+                const dateStrFormatted = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T${String(hour).padStart(2, '0')}:00:00`;
+                
+                // Determine DST: Try both offsets and see which gives correct hour in ET
+                // EST is UTC-5, EDT is UTC-4
+                const testEST = new Date(`${dateStrFormatted}-05:00`);
+                const testEDT = new Date(`${dateStrFormatted}-04:00`);
+                
+                // Get hour in Eastern Time for both
+                const hourEST = parseInt(testEST.toLocaleString('en-US', { 
+                    timeZone: 'America/New_York',
+                    hour: '2-digit',
+                    hour12: false
+                }));
+                const hourEDT = parseInt(testEDT.toLocaleString('en-US', { 
+                    timeZone: 'America/New_York',
+                    hour: '2-digit',
+                    hour12: false
+                }));
+                
+                // Use the offset that gives us the correct hour
+                const offset = hourEDT === hour ? '-04:00' : '-05:00';
+                
+                return `${dateStrFormatted}${offset}`;
+            }
+            
+            // Combine date and time slot for requested dates (always Eastern Time)
+            const date1 = document.getElementById('dateRequest1').value;
+            const timeSlot1 = document.getElementById('timeSlot1').value;
+            const requestedDate1 = createEasternDateTime(date1, timeSlot1);
+            console.log('Date Request 1:', { date1, timeSlot1, result: requestedDate1 });
+            event.set('requestedDate1', requestedDate1);
+            
+            const date2 = document.getElementById('dateRequest2').value;
+            const timeSlot2 = document.getElementById('timeSlot2').value;
+            const requestedDate2 = createEasternDateTime(date2, timeSlot2);
+            console.log('Date Request 2:', { date2, timeSlot2, result: requestedDate2 });
+            event.set('requestedDate2', requestedDate2);
+            
+            const date3 = document.getElementById('dateRequest3').value;
+            const timeSlot3 = document.getElementById('timeSlot3').value;
+            const requestedDate3 = createEasternDateTime(date3, timeSlot3);
+            console.log('Date Request 3:', { date3, timeSlot3, result: requestedDate3 });
+            event.set('requestedDate3', requestedDate3);
+            event.set('userConfirmedAge', document.getElementById('is21').checked);
+            var termsChecked = !!(document.getElementById('userTermsAccepted') && document.getElementById('userTermsAccepted').checked);
+            if (isAdmin && !termsChecked) {
+                event.set('adminBypassOrganizerTermsGate', true);
+                event.set('adminBypassOrganizerTermsGateAt', new Date().toISOString());
+                event.set('adminBypassOrganizerTermsGateBy', username || 'Admin');
+                event.set('userTermsAccepted', false);
+            } else {
+                event.set('userTermsAccepted', termsChecked);
+                if (termsChecked) {
+                    event.set('userTermsAcceptedAt', new Date().toISOString());
+                }
+            }
+            event.set('hasWorkPermit', document.getElementById('hasWorkPermit').checked);
+            event.set('workPermitType', document.getElementById('workPermitType').value);
+            event.set('usResidencyStatus', document.getElementById('usResidencyStatus').value);
+
+            if (isTicketingAdmin) {
+                var useExtEl = document.getElementById('createEventTicketingExternal');
+                var useExternal = useExtEl && useExtEl.checked;
+                var extUrlInput = document.getElementById('createEventExternalTicketUrl');
+                var extRaw = extUrlInput ? String(extUrlInput.value || '').trim() : '';
+                if (useExternal) {
+                    if (!extRaw) {
+                        alert('Paste the external ticket page URL, or choose “Sell tickets on this site (Stripe).”');
+                        if (extUrlInput) extUrlInput.focus();
+                        return;
+                    }
+                    var parsedExt;
+                    try {
+                        parsedExt = new URL(extRaw.indexOf('http') === 0 ? extRaw : 'https://' + extRaw);
+                    } catch (extErr) {
+                        alert('That doesn’t look like a valid URL. Paste the full https link from your ticketing provider.');
+                        if (extUrlInput) extUrlInput.focus();
+                        return;
+                    }
+                    if (!/^https?:$/i.test(parsedExt.protocol)) {
+                        alert('Use a normal web link starting with http:// or https://.');
+                        if (extUrlInput) extUrlInput.focus();
+                        return;
+                    }
+                    if (!parsedExt.hostname) {
+                        alert('That link is missing a hostname (e.g. tickets.example.com).');
+                        if (extUrlInput) extUrlInput.focus();
+                        return;
+                    }
+                    event.set('eventbriteUrl', parsedExt.href);
+                } else {
+                    event.unset('eventbriteUrl');
+                }
+            }
+
+            var adminLiveCb = document.getElementById('adminPublishLiveNow');
+            var liveNow = !!(adminLiveCb && adminLiveCb.checked && isTicketingAdmin);
+            var instantPublishOpenCall = false;
+
+            if (liveNow) {
+                instantPublishOpenCall = true;
+                if (!requestedDate1 || String(requestedDate1).trim() === '') {
+                    alert('Publish immediately requires Date Request 1 with a date and time slot.');
+                    return;
+                }
+                var useExtLiveEl = document.getElementById('createEventTicketingExternal');
+                var useExternalLive = useExtLiveEl && useExtLiveEl.checked;
+                if (useExternalLive) {
+                    var ebLive = event.get('eventbriteUrl');
+                    if (!ebLive || String(ebLive).trim() === '') {
+                        alert('Choose external ticketing and paste the ticket page URL, or use Stripe and set a ticket price below.');
+                        var extUrlEl = document.getElementById('createEventExternalTicketUrl');
+                        if (extUrlEl) extUrlEl.focus();
+                        return;
+                    }
+                    event.set('ticketPriceSelection', 0);
+                } else {
+                    var priceInputEl = document.getElementById('adminPublishTicketPrice');
+                    var priceRaw = priceInputEl ? String(priceInputEl.value || '').trim() : '';
+                    var priceNum = parseFloat(priceRaw.replace(',', '.'));
+                    var rsvpLive = document.getElementById('createEventRsvpRegistration') && document.getElementById('createEventRsvpRegistration').checked;
+                    if (rsvpLive) {
+                        event.set('eventRsvpRegistrationEnabled', true);
+                        event.set('ticketPriceSelection', 0);
+                    } else if (!(priceNum > 0)) {
+                        alert('Set a ticket price greater than zero for Stripe on this site, enable Free RSVP, or switch to External ticketing in the Ticketing section.');
+                        if (priceInputEl) priceInputEl.focus();
+                        return;
+                    }
+                    if (!rsvpLive) {
+                        event.set('eventRsvpRegistrationEnabled', false);
+                        event.set('ticketPriceSelection', Math.round(priceNum * 100) / 100);
+                    }
+                }
+
+                event.set('finalDate', requestedDate1);
+                event.set('eventIsPublic', true);
+                event.set('adminProjectApproval', true);
+                event.set('adminProjectApprovalAt', new Date());
+                event.set('isNewSubmission', false);
+                event.set('memberBookingStep1Completed', true);
+                event.set('memberBookingStep2Completed', true);
+                event.set('eventStatus', 'approved');
+                event.set('adminInstantPublish', true);
+            } else {
+                // Defaults: do not set eventIsPublic here — Cloud Code allows non-admins only when not true; leaving undefined means "not public".
+                event.set('adminProjectApproval', false); // Not approved until admin reviews
+                event.set('isNewSubmission', true); // Flag as new/unreviewed submission
+                event.set('eventStatus', 'pending'); // Status for approval workflow
+            }
+
+            // Save the event
+            const savedEvent = await event.save();
+            var smokeCtx = window.__SS_BOOKING_SMOKE__;
+            if (smokeCtx && smokeCtx.runId) {
+                console.log('[SSBookingSmoke] ' + JSON.stringify({
+                    runId: smokeCtx.runId,
+                    phase: 'parse_save_ok',
+                    eventObjectId: savedEvent.id,
+                    userEventName: document.getElementById('eventName').value,
+                    at: new Date().toISOString()
+                }));
+            }
+            
+            // Get user info for email
+            const username = currentUser.get('username') || document.getElementById('userName').value;
+            
+            // Helper function to get admin email based on username
+            function getAdminEmail(username) {
+                const adminEmails = {
+                    'Matt': 'matt@shapeshifterplus.org',
+                    'Fortuna': 'fortuna@shapeshifterplus.org'
+                };
+                return adminEmails[username] || null;
+            }
+            
+            // Get email with admin recognition
+            // Admin users: Use admin email, fallback to Parse User email, then booking@
+            // Regular users: MUST use their verified Parse User email (no fallback)
+            let userEmail = currentUser.get('email') || document.getElementById('userEmail').value;
+            const isAdmin = getAdminEmail(username) !== null;
+            
+            if (isAdmin) {
+                // Admin users: Prefer admin email, then Parse User email, then fallback
+                if (!userEmail || userEmail === 'booking@shapeshifterplus.org') {
+                    const adminEmail = getAdminEmail(username);
+                    if (adminEmail) {
+                        userEmail = adminEmail;
+                    } else {
+                        // Fallback for admin
+                        userEmail = currentUser.get('username') || document.getElementById('userEmail').value || 'booking@shapeshifterplus.org';
+                    }
+                }
+            } else {
+                // Regular users: MUST use verified Parse User email
+                if (!userEmail || userEmail === 'booking@shapeshifterplus.org') {
+                    // This is an error - regular users must have verified email
+                    console.error('ERROR: Regular user must have verified email. Username:', username);
+                    alert('Error: Your account must have a verified email address to create events. Please contact support.');
+                    return; // Stop form submission
+                }
+                // No fallback for regular users - they must have email
+            }
+            const userEventName = document.getElementById('eventName').value;
+            
+            // Submission email — skip when admin published immediately (not a pipeline submission).
+            if (!instantPublishOpenCall) {
+                try {
+                    const st = typeof Parse !== 'undefined' && Parse.User.current() ? Parse.User.current().getSessionToken() : null;
+                    const notifyUrl = (typeof window !== 'undefined' && window.location && window.location.origin)
+                        ? (window.location.origin + '/api/notify-new-submission-email')
+                        : '/api/notify-new-submission-email';
+                    console.log('[SSL messaging] notify-new-submission-email request', { eventId: savedEvent.id, url: notifyUrl });
+                    const resp = await fetch(notifyUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...(st ? { 'X-Parse-Session-Token': st } : {})
+                        },
+                        body: JSON.stringify({ eventId: savedEvent.id })
+                    });
+                    const emailResult = await resp.json().catch(function () { return { raw: true }; });
+                    console.log('[SSL messaging] notify-new-submission-email HTTP', resp.status, emailResult);
+                    if (smokeCtx && smokeCtx.runId) {
+                        var report = {
+                            runId: smokeCtx.runId,
+                            phase: 'client_sendEventSubmissionEmail_ok',
+                            eventObjectId: savedEvent.id,
+                            userEventName: userEventName,
+                            emailUsedForCloud: userEmail,
+                            parseResult: emailResult,
+                            at: new Date().toISOString(),
+                            copyPaste: 'Confirm inbox (booking@, submitter). Email path: POST /api/notify-new-submission-email (Express SendGrid).'
+                        };
+                        console.log('[SSBookingSmoke] ' + JSON.stringify(report));
+                        window.__SS_BOOKING_SMOKE_LAST_REPORT__ = report;
+                    }
+                } catch (emailError) {
+                    console.error('[SSL messaging] client sendEventSubmissionEmail error', emailError);
+                    if (smokeCtx && smokeCtx.runId) {
+                        var errRep = {
+                            runId: smokeCtx.runId,
+                            phase: 'client_sendEventSubmissionEmail_error',
+                            eventObjectId: savedEvent.id,
+                            error: emailError && (emailError.message || String(emailError)),
+                            at: new Date().toISOString()
+                        };
+                        console.log('[SSBookingSmoke] ' + JSON.stringify(errRep));
+                        window.__SS_BOOKING_SMOKE_LAST_REPORT__ = errRep;
+                    }
+                    // Don't fail the whole submission if email fails
+                    // Event is already saved, email is just a notification
+                }
+            }
+
+            if (instantPublishOpenCall) {
+                alert('Event is live on the calendar and event page.');
+                window.location.href = 'eventDetails.html?eventId=' + encodeURIComponent(savedEvent.id);
+            } else {
+                alert('Event created successfully!');
+                window.location.href = 'member.html';
+            }
+            
+        } catch (error) {
+            console.error('Error creating event:', error);
+            alert('Error creating event: ' + error.message);
+        }
+    });
+    </script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="open-call-duration.js?v=20260606-open-call-duration-1"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof window.ssBindOpenCallDurationSelect === 'function') {
+            window.ssBindOpenCallDurationSelect('eventDuration');
+        }
+    });
+    </script>
+    <script src="venue-blocked-dates-client.js?v=20260721-block-fix-1"></script>
+    <script src="member-booking-slot-ui.js?v=20260715-tier-slots-1"></script>
+    <script>
+    (function () {
+        function initOpenCallSlotUi() {
+            if (window.SSOpenCallSlot && typeof window.SSOpenCallSlot.initCreateEventSlotUi === 'function') {
+                window.SSOpenCallSlot.initCreateEventSlotUi();
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initOpenCallSlotUi);
+        } else {
+            initOpenCallSlotUi();
+        }
+    })();
+    </script>
+    <script src="auth.js?v=20260715-logout-leave-1"></script>
+    <script src="navigation.min.js?v=20260715-logout-leave-1"></script>
+    <script src="booking-proceed-terms-notice.js?v=20260610-step1-terms-counts-1"></script>
+</body>
+</html>
