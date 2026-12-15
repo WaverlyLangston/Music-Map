@@ -49,3 +49,39 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
 - Approach: "Upcoming Music Events" page: title, then "Monday, December 14 — 7:30 PM".
 - Hard parts: the admission price is in the blurb and not read yet.
 - Quick check: 2 of 2 December events (Dec 14 An Enchanted Christmas 7:30 pm, Dec 20 Family Carol Sing-Along 3 pm).
+
+## 7. Young Ethel's (v_bc6ca0a06ebf), youngethels.com
+- Time: about 8 minutes. Existing side-work `wp_cards` reader (it works on any site): one block per day
+  ("FRI 12/18"), then a time and "TITLE (Category)" per event.
+- Hard parts: the bar books comedy, readings, drag, trivia and open mics too, so only "(Music)" lines are kept and
+  "TBA" music slots dropped. Bills separate acts with "//". Titles still carry the "(Music)" tag.
+- Quick check: 7 of 7 named music events from Dec 16 to Dec 21 found, acts split right. One time is wrong: "1-4pm"
+  on Dec 20 was read as 4:00 pm (the end of the range), so 6 of 7 times are right.
+
+## 8. Crown Hill Theatre (v_e67827c3d5df), crownhilltheatre.com
+- Time: about 5 minutes. New `date_lines` reader on the Calendar page: title, then "December 18, 2026", then a
+  Tickets or RSVP button.
+- Hard parts: no times on the list (only on the Eventim/SeeTickets pages). An event space: pop-ups and socials are
+  dropped by title; parties named for a music style (Afrobeat, Soca) are kept for the event pipeline to judge.
+- Quick check: 2 of 2 December events kept (Dec 18, Dec 27); the Dec 19 pop-up market dropped on purpose.
+
+## 9. ISSUE Project Room (v_3753665df3fe), issueprojectroom.org
+- Time: about 8 minutes. `date_lines` on the Events page, which lists upcoming shows ("Saturday, December 19, 2026 -
+  8:00 pm") and the season's past shows ("Sat 12 Dec, 2026, 6pm", one line per set). The reader now steps over a
+  second date line so both sets of a show get the title. v_08e0331147cf is the same venue ranked twice; one config.
+- Hard parts: "Sold Out!" stays in the title; a few shows are off-site (MITU580, Brooklyn Music School) and the location
+  line isn't checked yet (none in December).
+- Quick check: 4 of 4 December sets (Dec 5, Dec 12 at 6 and 8 pm, Dec 19) with the right times.
+
+## 10. Black Spectrum Theater Co. (v_3d0bca5ab67c), blackspectrum.net
+- Time: about 4 minutes. `date_lines` on the Concert Series page: title, then "Saturday, December 12th, 2026".
+- Hard parts: the show time is in the blurb ("Show: 7PM"); every listed concert says 7PM, so 7 pm is set as the default
+  rather than read per show. Theatre productions are on other pages and not read.
+- Quick check: 1 of 1 December concert (Dec 12, Kirk Whalum & The Holiday Divas, 7 pm).
+
+## 11. Advent Lutheran Church (v_a6e6238f1ec0), musicmondays.org
+- Time: about 5 minutes. Existing `text_lines` on the Music Mondays home page (the free monthly series held at
+  Advent Lutheran): "DEC 7: Cantus Vocal Ensemble".
+- Hard parts: some names are broken over two lines on the page, so a few season titles are cut short ("Pacifica
+  Quartet &"); no year and no times on the list.
+- Quick check: 1 of 1 December concert (Dec 7, Cantus Vocal Ensemble). Cut-short titles in other months need a fix.
