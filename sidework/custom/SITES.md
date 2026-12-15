@@ -6,16 +6,21 @@ quick-check result. Pages were fetched from GitHub's runners (`run.txt`: `fetch`
 them with `sidework/wordpress/local.py`, then live in one `collect` run.
 
 ## Summary (2026-12-15)
-- 23 drafts in about 1 hour 15 minutes of work, including fetch runs (pages fetched from GitHub's runners, since
-  this side work can't reach venue sites directly). Four new readers: `month_grid`, `date_lines`, `spektrix`,
-  `wix_warmup`; the rest reuse the repo's readers or the side-work ones from `sidework/wordpress`.
+- 29 drafts in about 2 hours of work (17:20 to 18:45 UTC, plus the earlier set), including fetch runs (pages
+  fetched from GitHub's runners, since this side work can't reach venue sites directly). Six new readers:
+  `month_grid`, `date_lines`, `spektrix`, `wix_warmup`, `card_dates`, `next_data`; the rest reuse the repo's readers
+  or the side-work ones from `sidework/wordpress`.
 - Quick checks: every draft found all the December shows its page listed when checked (one partial: Young Ethel's
-  read one afternoon show's time as its end time). Live `collect` run (GitHub Actions, 2026-12-15 18:16 UTC):
-  159 shows across 22 venues. Black Spectrum had 0 live because its only December concert (Dec 12) has left the
-  page; the reader still matches the page.
-- Known gaps for the vetting pass: no prices or performer splits on most sites; times missing at Moondog HiFi,
-  St. Monica, St. Mary the Virgin and Zürcher; music filter missing at The RAT NYC, The Urbane Arts Club,
-  Gramercy Theatre, Bronx Music Hall and Lincoln Center Presents; one-night-only reads for Iridium multi-night runs.
+  read one afternoon show's time as its end time).
+- Live `collect` runs (GitHub Actions, 2026-12-15 18:34 and 18:40 UTC): 158 December shows across 27 venues, plus
+  70 Irish Repertory Theatre performances (mostly play nights). Black Spectrum had 0 because its only December
+  concert (Dec 12) has left the page; the reader still matches the page. The Red Room's site timed out in one run
+  and answered in the next.
+- Known gaps for the vetting pass: no prices or performer splits on most sites (The Stephen Talkhouse has prices);
+  times missing at Moondog HiFi, St. Monica, Trinity Lutheran, St. Mary the Virgin and Zürcher; music filter missing
+  at The RAT NYC, The Urbane Arts Club, Gramercy Theatre, Bronx Music Hall, Lincoln Center Presents, Hostos, The
+  Klein, The Red Room, The Stephen Talkhouse and Irish Rep; one-night-only reads for Iridium multi-night runs;
+  Wix component ids in the Hostos selectors.
 
 ## 1. Kaufman Music Center (v_918e3aa1bee8), kaufmanmusiccenter.org
 - Time: about 10 minutes, including a small new reader, `musicmap/venuesite/plat/month_grid.py` (new file): month-grid
@@ -205,6 +210,13 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   instead. Off-site and non-music nights (Guild Hall, karaoke, parties) are kept for the vetting pass.
 - Quick check: 9 of 9 December shows, day, time and title right.
 
+## 29. Irish Repertory Theatre (v_d85aa9a10a2c), irishrep.org (Spektrix)
+- Time: about 3 minutes; same `spektrix` reader and settings as Symphony Space, client `irishrep`.
+- Hard parts: a theatre, and its Spektrix events carry no genre, so there is no music filter: 70 December rows,
+  nearly all performances of three plays; "Emerald Strings: A Winter Journey" (Dec 12, two shows) is the music.
+  How to treat play runs is a question for the vetting pass.
+- Quick check: the live run read 70 performances for 6 events, matching the instances list fetched earlier.
+
 ## Looked at and skipped (2026-12-15)
 - Did not load from GitHub's runners (no response, 403 or 521): The Living Gallery, Tea Bar Brooklyn (tbabrooklyn),
   KGB Bar (Trumba calendar), 92NY, DTUT, Downtown Music Gallery, Otto's Shrunken Head, Sisters,
@@ -240,5 +252,5 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   Perseus Gallery and Miracle Event Venue had no December list.
 - Left alone on purpose: venues ranked under 50 (Rubulad, Main Drag, Baby's All Right, National Sawdust, Hotel
   Chantelle, Arlene's Grocery, ShapeShifter Lab), so this stays out of the Venue App project's way.
-- Readers that would cover more venues later: `spektrix` (Irish Repertory Theatre, a theatre; its instances API answered on 2026-12-15), the EventON selectors
+- Readers that would cover more venues later: `spektrix` (Queens Theatre uses it, on its own ticket domain), the EventON selectors
   in entry 23 (Hammerstein Ballroom's events page returned 404 today).
