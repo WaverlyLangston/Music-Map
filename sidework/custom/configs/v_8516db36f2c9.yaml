@@ -1,0 +1,25 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_8516db36f2c9
+name: Lincoln Center Presents
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: month_grid
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.lincolncenter.org/lincoln-center-at-home/calendar
+    html:
+      day_cell: div.calendar-day-body
+      day_number: h1.calendar-day-date
+      item: div.cal-day-show.lincoln-center-presents
+      title: h2.show-name
+      time_text: span.show-time
+      event_url: 'a:has(> h2.show-name)@href'
+    note: >-
+      Whole-campus calendar, one day block per date ("Dec 1", then "2", "3"...). Only cards tagged
+      lincoln-center-presents are read; the resident companies (Jazz at Lincoln Center, Met Opera, Philharmonic,
+      Juilliard, Chamber Music Society, film) are left to their own venue entries. The page shows the current month
+      only; a later month needs a URL parameter that was not found yet. Room is in the org line and not read.
