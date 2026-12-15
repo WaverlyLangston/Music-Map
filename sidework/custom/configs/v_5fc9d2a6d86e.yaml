@@ -1,0 +1,20 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_5fc9d2a6d86e
+name: The Red Room at KGB
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: date_lines
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://redroomnyc.com/
+    date_line: '^(?P<date>[A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)?\s*\|\s*(?P<time>\d{1,2}:\d{2}\s*[AP]M)$'
+    title_offset: 1
+    start_after: '^all events$'
+    note: >-
+      Home page "All Events" list: "December 19th | 10:00 PM", then the title. Event pages (/event/...) are not read,
+      so no prices or performer splits. Open mics and the weekly Tuesday series are kept; the music filter is left
+      for the vetting pass. The inventory tag "Trumba calendar" did not show in this page.

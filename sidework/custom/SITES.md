@@ -167,9 +167,31 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   times 5 hours early, so the microdata is used instead. Same selectors should fit other EventON sites.
 - Quick check: 6 of 6 December shows, day, time and title match the visible list.
 
+## 24. Hostos Center for the Arts & Culture (v_ff395800e29b), hostoscenter.org
+- Time: about 10 minutes, including a small new reader, `musicmap/venuesite/plat/card_dates.py` (new file): cards
+  with a title box and a date box that can hold one line per show. The inventory tag "Wix Events" was wrong; the
+  events page is a Wix repeater.
+- Hard parts: titles run over three lines with a kicker ("FOR SCHOOLS & DAYTIME GROUPS", "FREE ADMISSION"), which a
+  skip pattern drops; one card holds two daytime shows; selectors use Wix component ids, which change if the page is
+  rebuilt. Exhibitions ("On View" date ranges) are skipped. Tickets go through tickets.com (no collector).
+- Quick check: 4 of 4 December shows (Dec 18 at 11:00 and 12:30, Dec 20, Dec 27), day, time and title right.
+
+## 25. Trinity Lutheran Church (v_6e3b29884ee3), trinitylutheransi.org
+- Time: about 4 minutes. `text_lines` on the Music and Arts page: one line per concert ("Wonder & Light - Saturday,
+  December 19 at 4pm"). Inventory tag "Wix Events" was wrong here too.
+- Hard parts: the time is in the date part of the line and is not read yet (date only).
+- Quick check: 1 of 1 December concert.
+
+## 26. The Red Room at KGB (v_5fc9d2a6d86e), redroomnyc.com
+- Time: about 4 minutes. `date_lines` on the home page's "All Events" list ("December 19th | 10:00 PM", then the
+  title). The site loaded today from GitHub's runners after failing in an earlier batch.
+- Hard parts: none; event pages are not read, so no prices or performer splits. "Easy Paradise Open Mic @ Private
+  Curtain" may be held in another room or place; left for the vetting pass.
+- Quick check: 7 of 7 December listings (Dec 15 to Dec 29), day, time and title right.
+
 ## Looked at and skipped (2026-12-15)
 - Did not load from GitHub's runners (no response, 403 or 521): The Living Gallery, Tea Bar Brooklyn (tbabrooklyn),
-  Red Room and KGB Bar (Trumba calendars), 92NY, DTUT, Downtown Music Gallery, Otto's Shrunken Head, Sisters,
+  KGB Bar (Trumba calendar), 92NY, DTUT, Downtown Music Gallery, Otto's Shrunken Head, Sisters,
   National Jazz Museum in Harlem, Sid Gold's, Tarrytown Music Hall, Future Space, City Vineyard, Baryshnikov Arts
   Center, The Wellmont Theater, The Folly, Superfine, Electric Room. Signal (ssiiggnnaall.com) gave no response.
   Carnegie Hall's calendar sits behind a queue page. None of these were retried around a block.
@@ -178,13 +200,21 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   (Church Center needs its own API work).
 - No public show list, or not music: Cobra Club (weekly blog posts), Ergot Records (label blog), Lucky Tiger, Capitale
   (one DJ party), Holy Trinity and Saint Ignatius (services), Exit 9, Mehanata ("updating our events"), The Laurels
-  (two holiday parties), Dia (gallery programs), Cork Wine Bar, Wild Goose, Lot45 (flyers only), The Garret,
+  (two holiday parties), The Collectors Bar (one Christmas party), Braata Productions (a theatre company), Dia (gallery programs), Cork Wine Bar, Wild Goose, Lot45 (flyers only), The Garret,
   Printers Alley, Spiga, Threes Brewing, Pisticci, Laissez Faire, Bar Bedford, Metropolitan (weekly DJ nights in
   prose), Lovejoys, Filthy Diamond, Unlisted, Honey's, The Ditty (movie nights), The Rabbit Books & Bar (readings),
   Common Country (watch parties), Lehman Center (one party), Gabriela and Outer Heaven (Resident Advisor links),
   Jupiter Disco and Silence Please (Resident Advisor widgets), Daddy Rabbit, King Killer Studios, The Windjammer,
   Row House, HK Hall, Church of the Incarnation, Casa CeCe (no events in the page).
+- Wix sites tagged "Wix Events" in the inventory with no December list in the page: San Antonio's, Out of Ordinary,
+  Loudmouth Brooklyn, Seven House, Nefer Bookcafe, Vue180, The Chelsea Bell, Angel of Harlem. Manhattan Center's
+  pages had no show list either.
+- Second batch (2026-12-15 ~18:40 UTC) with no December list in the page: Albert's Bar and The Gem Saloon
+  (BentoBox restaurant sites), Joyface, Secret Room, All Saints Episcopal, CODE Astoria, the Willow Place concert
+  page (semensemble.org). The Stephen Talkhouse calendar is drawn by Tixr in the browser (no reader yet). The
+  inventory gives queenstheatre.org (Queens Theatre, a Spektrix site) for The Corona Plaza Theatre, which looks like
+  a different venue, so it was left out.
 - Left alone on purpose: venues ranked under 50 (Rubulad, Main Drag, Baby's All Right, National Sawdust, Hotel
   Chantelle, Arlene's Grocery, ShapeShifter Lab), so this stays out of the Venue App project's way.
-- Readers that would cover more venues later: `spektrix` (Irish Repertory Theatre, a theatre), the EventON selectors
+- Readers that would cover more venues later: `spektrix` (Irish Repertory Theatre, a theatre; its instances API answered on 2026-12-15), the EventON selectors
   in entry 23 (Hammerstein Ballroom's events page returned 404 today).
