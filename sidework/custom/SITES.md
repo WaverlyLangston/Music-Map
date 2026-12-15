@@ -147,3 +147,10 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
 - Time: about 5 minutes. `text_lines` on the concert series page: one line per concert.
 - Hard parts: the time sits before the dash in the line and is not read yet (date only).
 - Quick check: 1 of 1 December concert (Dec 11, The Annual Christmas Concert).
+
+## 23. The Stone Pony (v_b161cc0a6ef7), stoneponyonline.com (EventON)
+- Time: about 6 minutes. The repo's `html` reader with EventON selectors: each `div.eventon_list_event` carries
+  hidden microdata (name, startDate in the venue's wall clock, endDate, event page link). No new code.
+- Hard parts: the page's JSON-LD has broken dates ("2026-12-18T19-19-00-00"); the `jsonld` reader turned them into
+  times 5 hours early, so the microdata is used instead. Same selectors should fit other EventON sites.
+- Quick check: 6 of 6 December shows, day, time and title match the visible list.
