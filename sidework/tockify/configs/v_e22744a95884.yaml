@@ -1,0 +1,17 @@
+# Sunny's: side work (vet-venue-map-work), shared Tockify adapter. Kept out of config/venuesites until vetted.
+venue_id: v_e22744a95884
+name: Sunny's
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: tockify
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://www.sunnysredhook.com/calendar2/
+  calname: sunnysmusic
+  title_performers:
+    sep: '\s*,\s*'
+    patterns:
+    - '^(?!.*(?:[,&+/:]|\b(?:and|with|w|x|vs|feat|featuring|ft|jam|jams|karaoke|open mic|closed|christmas|xmas|holiday|nye|new year|party|night|bash|tribute|presents|friends|roundup|brunch|dj|trivia|comedy|show|special|guests?)\b|[''’]s\b))(?P<headliner>.*[^.])$'
+note: 'Tockify calendar on the calendar page (calendar sunnysmusic). Title taken as the act only when it is a plain name (no and/&/featuring/friends, jam, bash, roundup or possessive); "A and B" left blank. Weekly jams have no performers. No price in the feed.'

@@ -1,0 +1,17 @@
+# The Red Lion: side work (vet-venue-map-work), shared Tockify adapter. Kept out of config/venuesites until vetted.
+venue_id: v_def0d2f5a0e7
+name: The Red Lion
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: tockify
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://redlionnyc.com/live-music/
+  calname: redlionnyc
+  title_performers:
+    sep: '\s*,\s*'
+    patterns:
+    - '^(?!.*(?:[,&+/:]|\b(?:and|with|w|x|vs|feat|featuring|ft|jam|jams|karaoke|open mic|closed|christmas|xmas|holiday|nye|new year|party|night|bash|tribute|presents|friends|roundup|brunch|dj|trivia|comedy|show|special|guests?)\b|[''’]s\b))(?P<headliner>.*[^.])$'
+note: 'Tockify calendar on the live-music page (calendar redlionnyc). Three sets a night (7, 10 pm, 1 am); each title is one act. Title taken as the act only when it has no joining word, jam, karaoke, holiday or possessive; otherwise performers left blank. No price per show (the page states a weekend cover only).'
