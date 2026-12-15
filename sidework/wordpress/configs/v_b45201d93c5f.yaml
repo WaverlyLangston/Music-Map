@@ -1,0 +1,13 @@
+venue_id: v_b45201d93c5f
+name: St. Frances Cabrini Shrine
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: tribe
+  tier: 1
+  url_role: venue_calendar
+  base: https://cabrinishrinenyc.org
+  params:
+    categories: 91
+note: 'The Events Calendar REST; only the Concert category (id 91) is kept, the rest are masses, prayer and parish events'

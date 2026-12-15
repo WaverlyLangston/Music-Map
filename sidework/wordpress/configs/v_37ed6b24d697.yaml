@@ -1,0 +1,26 @@
+# Arthur's Tavern: side work (vet-venue-map-work), WordPress (Elementor + Ele Custom Skin listing of the theme's
+# "events_dates" posts). Rough draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_37ed6b24d697
+name: Arthur's Tavern
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: html
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://arthurstavern.nyc/events/
+  html:
+    item: .ecs-post-loop
+    title: h3
+    date: div.elementor-heading-title
+    event_url: a
+  exclude_title_all: \bclosed\b|\bprivate event\b
+  title_performers:
+    patterns: ['^(?P<headliner>.+)$']
+    sep: \s*\|\|\|\s*
+note: 'Live Music page lists every set (one card per set: act name, "December 10, 10:00 pm", READ MORE link whose query
+  carries id, date, begin and endtime). The REST API has the events_dates posts but no dates. Card title is the act, so
+  the whole title is the headliner. "Closed For a Private Event" cards dropped. No cover; a $15 per-set minimum is not
+  a ticket price, so no price is emitted.'
