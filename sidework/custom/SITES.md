@@ -85,3 +85,36 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
 - Hard parts: some names are broken over two lines on the page, so a few season titles are cut short ("Pacifica
   Quartet &"); no year and no times on the list.
 - Quick check: 1 of 1 December concert (Dec 7, Cantus Vocal Ensemble). Cut-short titles in other months need a fix.
+
+## 12. Symphony Space (v_19ca32996582), symphonyspace.org (Spektrix)
+- Time: about 15 minutes, including a new reader, `musicmap/venuesite/plat/spektrix.py` (new file). The site's
+  listing is drawn in the browser, but Spektrix serves it from a public API with no key: instances for the window,
+  then each event's name and genre. Should work for other Spektrix venues too (Irish Repertory Theatre, a theatre).
+- Approach: keep only events whose Spektrix genre is Music (talks, film, comedy and theatre dropped); one show per
+  event and start time (some performances are listed twice).
+- Hard parts: no event page links in the API (the field is empty), so shows point back to the events page. The
+  instance records carry the venue's internal sales fields; the reader ignores them.
+- Quick check (API read 2026-12-15): 3 of 3 December music performances (Hot Sardines Dec 10, Queer Big Apple Corps
+  Dec 12 and 13). Nothing is listed after Dec 14.
+
+## 13. Gramercy Theatre (v_604ad8229362), venue.thegramercytheatre.com (Live Nation)
+- Time: about 4 minutes. The Live Nation venue page has one schema.org MusicEvent per show, so the repo's `jsonld`
+  reader works with no new code.
+- Hard parts: Live Nation marks comedy nights as MusicEvent too; they are kept for now. Irving Plaza's Live Nation
+  page has no JSON-LD (see the skipped list).
+- Quick check: 6 of 6 upcoming December shows (Dec 15 to 23), right day, time and title, with livenation.com links.
+
+## 14. Bronx Music Hall (v_632db850cf45), bronxmusichall.org
+- Time: about 4 minutes. `date_lines` on the home page's "Upcoming Events" list, where the date line ("December 18,
+  2026 · 7:45 PM") comes before the title.
+- Hard parts: the listed time can be VIP doors (Grand Slam: 7:45 VIP, show 8:15). A poetry slam and a family event are
+  in the list; the music filter is left for the vetting pass.
+- Quick check: 4 of 4 December events.
+
+## 15. Lincoln Center Presents (v_8516db36f2c9), lincolncenter.org
+- Time: about 8 minutes. `month_grid` on the campus calendar, which has one block per day ("Dec 1", then "2"...).
+- Approach: only cards tagged `lincoln-center-presents`; the resident companies (Jazz at Lincoln Center, Met Opera,
+  Philharmonic, Juilliard, Chamber Music Society, film) are left to their own venue entries.
+- Hard parts: the page shows the current month only; no URL for later months was found yet. Some cards are talks or
+  family shows; no genre filter yet.
+- Quick check: 21 of 21 Lincoln Center Presents cards for December, right day, time and title.
