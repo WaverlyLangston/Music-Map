@@ -250,6 +250,10 @@ them with `sidework/wordpress/local.py`, then live in one `collect` run.
   so it was left alone. Andrew Freedman Home, Shillelagh Tavern, Good Shepherd and Queens Palace did not load
   (526, 404, 403, no answer). Time Out Market, Brooklyn Recording, Pacific BK, Gospël, Tavern 29, Bar Bonobo,
   Perseus Gallery and Miracle Event Venue had no December list.
+- Last batch (~18:40 UTC), probe-failed venues tried once more: Trinity Church Wall Street and MTS Productions (Made
+  In Mexico, Level Astoria) answered 403; Vybz Astoria, Smoke & Mirrors, ReVision Lounge, 239 Arts, The Bomb
+  Shelter, Old Stone House and Horse Trade (Under St Marks) gave no page. None retried further. The Theatre at
+  Westbury sells through Ticketmaster, which the repo rules leave out.
 - Left alone on purpose: venues ranked under 50 (Rubulad, Main Drag, Baby's All Right, National Sawdust, Hotel
   Chantelle, Arlene's Grocery, ShapeShifter Lab), so this stays out of the Venue App project's way.
 - Readers that would cover more venues later: `spektrix` (Queens Theatre uses it, on its own ticket domain), the EventON selectors
