@@ -1,0 +1,25 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_ff395800e29b
+name: Hostos Center for the Arts & Culture
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: card_dates
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.hostoscenter.org/events
+    item: 'div[id^="comp-msrqse6s__item"]'
+    title: 'div[id^="comp-msrqse6w3"]'
+    title_skip: '^(for schools.*|free\b.*)$'
+    dates: 'div[id^="comp-msrqto3g"]'
+    date_line: '^[a-z]+day,\s+(?P<date>[a-z]+\s+\d{1,2}(?:,\s*\d{4})?)\s*\|\s*(?P<time>\d{1,2}:\d{2}\s*[ap]m)$'
+    event_url: 'a[href]@href'
+    ticket_url: 'a[href*="tickets.com"]@href'
+    note: >-
+      Wix events page built as a repeater (not Wix Events): each card has a title box, a date box with one line per
+      show and links. Selectors use Wix component ids, which change if the page is rebuilt. Exhibitions ("On View"
+      ranges) are skipped. Tickets are sold through tickets.com (ProVenue, no collector). Dance, theatre and school
+      matinees are kept; the music filter is left for the vetting pass.
