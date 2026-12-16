@@ -194,7 +194,7 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
 
 
 # ticket and billing text that a lineup split leaves behind ("$15 ADV", "Support by", "Solo Piano", "Surprise Headliner")
-BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano|(?:vocal )?open mic|surprise (?:headliner|guests?)|special guests?|"
+BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano|(?:vocal )?open mic|surprise (?:headliner|guests?)|(?:plus |and )?special guests?|(?:his|her|their) (?:big )?(?:orchestra|band|trio|quartet|quintet|sextet|septet|octet|group|friends)|"
                           r"more tba|tba|doors?|adv|dos)\W*$", re.I)
 
 
@@ -209,9 +209,28 @@ def valid_perf(name: str | None, venues: list[str]) -> bool:
     return not any(k and k == key(v) for v in venues)
 
 
+# people a night is about, not on stage: "The Music of Charles Mingus, Gil Evans, and Gerry Mulligan"
+HONOR_RX = re.compile(r"\b(?:(?:music|songs|works|compositions|legacy|genius) of|tribute to|honou?ring|celebrating)\s+(.+?)"
+                      r"(?=\s+(?:w/|with|feat\.?|ft\.?|featuring|by|at)\s|\s[|–—-]\s|[()]|$)", re.I)
+
+
+def honorees(titles) -> set[str]:
+    out = set()
+    for t in titles:
+        for m in HONOR_RX.finditer(t) if isinstance(t, str) else ():
+            txt = m.group(1)
+            if re.search(r"\d", txt):          # "Celebrating 20 years of X": X plays
+                continue
+            head, _, tail = txt.partition(":")   # "Big Band Vocalists: A, B, and C" honours the list; "…: X Quintet" plays
+            for x in [head] + ([tail] if "," in tail else []):
+                out |= {key(re.sub(r"^and\s+", "", y.strip(), flags=re.I)) for y in re.split(r",|\s(?:and|&)\s", x)}
+    return out - {""}
+
+
 def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], title: str | None,
                       name_index: dict, thr_each: float):
     srcs_listing = set(pf["source"]) if len(pf) else set()
+    honored = honorees(list(g["title"].dropna()) + ([title] if title else []))
     keys = {}
     rows_ = []
     for r in pf.itertuples():
@@ -239,6 +258,11 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
                 nm0 = nm0[: -len(v)].strip(" -@,")
         if nm0.count("(") != nm0.count(")"):
             nm0 = nm0.replace("(", "").replace(")", "").strip()
+        nm0 = re.sub(r"^and\s+(?=[A-ZÀ-Þ])", "", nm0)          # "A, B, and C" split at its commas
+        if r.name_basis == "title_split" or not isinstance(r.name_basis, str):
+            hk = key(nm0)
+            if hk in honored or key(re.sub(r"^.*?\bof\s+", "", nm0)) in honored:
+                continue
         if not valid_perf(nm0, venues) or nm0.startswith("["):
             continue
         well = nm0 if nm0 != nm0.upper() or len(nm0) <= 5 else fix_case(nm0)
@@ -317,6 +341,8 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         parts = [x.strip(" .!&+") for x in re.split(r"\s*(?:,|//|•|\|| / | w/ | with | & more)\s*", title) if x.strip()]
         parts = [x for x in parts if 1 <= len(x.split()) <= 5 and valid_perf(x, venues) and not EVENT_WORDS.search(x)
                  and not INSTRUMENT_RX.fullmatch(x.strip())]
+        parts = [re.sub(r"^and\s+(?=[A-ZÀ-Þ])", "", x) for x in parts]
+        parts = [x for x in parts if key(x) not in honored and key(re.sub(r"^.*?\bof\s+", "", x)) not in honored]
         have = {key(p["name"]) for p in out}
         if len(parts) >= 2 and sum(key(x) in have for x in parts) >= 1:
             for x in parts:

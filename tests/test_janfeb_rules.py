@@ -51,3 +51,13 @@ def test_confirmed_performers_carry_over(tmp_path):
     assert (P.loc["A", "first_seen"], P.loc["A", "last_seen"]) == ("2026-12-05", "2027-01-09")
     d = out["performer_descriptions"]
     assert list(d[(d.performer_id == "A") & (d.reason == "best")]["hash"]) == ["a2.com"]
+
+
+def test_people_a_night_honours_are_not_on_stage():
+    from musicmap.eventdisplay.build import honorees, valid_perf
+    h = honorees(["Juilliard Jazz Orchestra | The Music of Charles Mingus, Gil Evans, and Gerry Mulligan"])
+    assert h == {"charlesmingus", "gilevans", "gerrymulligan"}
+    assert honorees(["The Music of Avril Lavigne with Meghan Rose"]) == {"avrillavigne"}
+    assert "davidjanewayquintet" not in honorees(["A Tribute to Jazz from Detroit: David Janeway Quintet"])
+    assert honorees(["Celebrating 20 years of Yo La Tengo"]) == set()
+    assert not valid_perf("His Orchestra", []) and not valid_perf("Plus Special Guests", []) and valid_perf("Her Saving", [])
