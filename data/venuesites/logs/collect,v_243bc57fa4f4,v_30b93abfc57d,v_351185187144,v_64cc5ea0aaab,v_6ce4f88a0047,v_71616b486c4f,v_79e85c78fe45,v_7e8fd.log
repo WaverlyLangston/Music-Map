@@ -1,0 +1,38 @@
+== venuesite collect v_243bc57fa4f4 v_30b93abfc57d v_351185187144 v_64cc5ea0aaab v_6ce4f88a0047 v_71616b486c4f v_79e85c78fe45 v_7e8fd644e2bf v_8983f4756a75 v_92be1e4af299 v_ad64c161fb14 v_de0cae92a0f8 v_e19d59485aaa
+v_243bc57fa4f4 Bowery Palace {'observations': 29, 'in_window': 29, 'requests': 2, 'bytes': 371028, 'seconds': 13.4, 'health_flags': []}
+/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:78: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
+
+However, if you want to parse some data that happens to look like a URL, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  el = BeautifulSoup(el, "lxml")
+v_30b93abfc57d Sour Mouse {'observations': 46, 'in_window': 46, 'requests': 2, 'bytes': 774038, 'seconds': 3.0, 'health_flags': []}
+/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:78: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
+
+However, if you want to parse some data that happens to look like a URL, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  el = BeautifulSoup(el, "lxml")
+v_351185187144 Hart Bar {'observations': 2027, 'in_window': 29, 'requests': 1, 'bytes': 1214817, 'seconds': 4.0, 'health_flags': []}
+v_64cc5ea0aaab Blue Note {'observations': 120, 'in_window': 120, 'requests': 32, 'bytes': 2117682, 'seconds': 94.3, 'health_flags': []}
+v_6ce4f88a0047 Birdland (Jazz Club + Theater) {'observations': 251, 'in_window': 251, 'requests': 49, 'bytes': 13588040, 'seconds': 480.9, 'health_flags': []}
+v_71616b486c4f Mercury Lounge {'observations': 46, 'in_window': 46, 'requests': 50, 'bytes': 7385495, 'seconds': 490.7, 'health_flags': ['http_non200 1']}
+v_79e85c78fe45 The DL {'observations': 15, 'in_window': 0, 'requests': 1, 'bytes': 44660, 'seconds': 0.3, 'health_flags': ['no_in_window_events']}
+v_7e8fd644e2bf Berlin {'observations': 19, 'in_window': 19, 'requests': 2, 'bytes': 294592, 'seconds': 7.6, 'health_flags': []}
+v_8983f4756a75 Stone Circle Theatre {'observations': 13, 'in_window': 8, 'requests': 1, 'bytes': 5672, 'seconds': 0.2, 'health_flags': []}
+v_92be1e4af299 Smoke {'observations': 56, 'in_window': 56, 'requests': 1, 'bytes': 238398, 'seconds': 1.0, 'health_flags': []}
+v_ad64c161fb14 Bowery Ballroom {'observations': 30, 'in_window': 30, 'requests': 33, 'bytes': 4965157, 'seconds': 320.7, 'health_flags': []}
+v_de0cae92a0f8 The Django {'observations': 74, 'in_window': 74, 'requests': 38, 'bytes': 14599888, 'seconds': 112.0, 'health_flags': []}
+v_e19d59485aaa Village Vanguard {'observations': 21, 'in_window': 21, 'requests': 1, 'bytes': 59164, 'seconds': 1.2, 'health_flags': []}
