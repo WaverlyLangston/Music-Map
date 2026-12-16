@@ -1,0 +1,63 @@
+collector: v_628781ca0031
+name: First Unitarian Congregational Society
+checked_at: "2026-12-16T17:52Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.firstubrooklyn.org/calendar/
+notes: "The /events/ page renders empty in a browser; the church's Calendar page (December 2026 month grid) lists every activity with its time and title: services, AA meetings, choir practice, children's theatre, and a few concerts. Nothing listed for January-February at snapshot time, so Dec 17-19 2026 used. Choir practice, voice lessons and children's plays are not shows. No prices, doors or ticket links on the grid, so those keys are left out. Performers are the ensemble names in the titles, marked unsure. Titles link to event pages (not opened)."
+nights:
+  - date: "2026-12-17"
+    room: null
+  - date: "2026-12-18"
+    room: null
+  - date: "2026-12-19"
+    room: null
+events:
+  - date: "2026-12-17"
+    starts: ["19:30"]
+    room: null
+    page: https://www.firstubrooklyn.org/calendar/
+    event_url: https://www.firstubrooklyn.org/events/brooklyn-choir-project-2026-12-17/
+    title_raw: "Brooklyn Choir Project"
+    event_name: "Brooklyn Choir Project"
+    performers: [Brooklyn Choir Project]
+    performers_from: title
+    status: scheduled
+    unsure: [performers]
+    note: "Shown '7:30 PM - Brooklyn Choir Project' in the December month grid."
+  - date: "2026-12-18"
+    starts: ["19:30"]
+    room: null
+    page: https://www.firstubrooklyn.org/calendar/
+    event_url: https://www.firstubrooklyn.org/events/brooklyn-choir-project-2026-12-18/
+    title_raw: "Brooklyn Choir Project"
+    event_name: "Brooklyn Choir Project"
+    performers: [Brooklyn Choir Project]
+    performers_from: title
+    status: scheduled
+    unsure: [performers]
+    note: "Shown '7:30 PM - Brooklyn Choir Project' in the December month grid."
+  - date: "2026-12-19"
+    starts: ["10:00"]
+    room: null
+    page: https://www.firstubrooklyn.org/calendar/
+    event_url: https://www.firstubrooklyn.org/events/noel-pointer-foundation-holiday-concert/
+    title_raw: "Noel Pointer Foundation: Holiday Concert"
+    event_name: "Noel Pointer Foundation: Holiday Concert"
+    performers: []
+    performers_from: title
+    status: scheduled
+    unsure: [performers]
+    note: "Shown '10:00 AM - Noel Pointer Foundation: Holiday Concert' in the December month grid."
+  - date: "2026-12-19"
+    starts: ["19:30"]
+    room: null
+    page: https://www.firstubrooklyn.org/calendar/
+    event_url: https://www.firstubrooklyn.org/events/brooklyn-choir-project-2026-12-19/
+    title_raw: "Brooklyn Choir Project"
+    event_name: "Brooklyn Choir Project"
+    performers: [Brooklyn Choir Project]
+    performers_from: title
+    status: scheduled
+    unsure: [performers]
+    note: "Shown '7:30 PM - Brooklyn Choir Project' in the December month grid."
