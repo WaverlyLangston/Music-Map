@@ -3,8 +3,8 @@
   python -m musicmap.venuesite.compare            -> data/venuesites/window_compare.csv and a printed table
 
 December = the latest observation of each December slot under the newest December config; current = the latest run for
-config/window.json. Compared per venue id: events a week over the dates the site lists, the share of rows with each
-field, title shapes December never had, the furthest date listed, and the two latest runs (accept.stability).
+config/window.json. Compared per venue id: events a week over the dates the site lists, the share of distinct shows with
+each field, title shapes December never had, the furthest date listed, and the two latest runs (accept.stability).
 A flag means "look here", not "wrong": a site that lists little yet, or changed its programme, also trips it.
 """
 from __future__ import annotations
@@ -55,6 +55,11 @@ def _weekly(O: pd.DataFrame, lo: str, hi: str) -> float | None:
     return round(7 * len(O) / max(n, 7), 1)
 
 
+def _shows(O: pd.DataFrame) -> pd.DataFrame:
+    """One row per distinct title: a 40-set residency counts once in field shares and title shapes."""
+    return O.drop_duplicates("title") if len(O) else O
+
+
 def load(cid: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     O = pd.read_parquet(DATA / "observations" / f"{cid}.parquet")
     O = O[(O.in_window == True) & ~O.extras.fillna("").str.contains('"check_only": true')].copy()  # noqa: E712
@@ -80,7 +85,8 @@ def run() -> pd.DataFrame:
             if vid not in ok:
                 continue
             b, c = B[B.venue_id == vid], C[C.venue_id == vid]
-            fb, fc = _fill(b), _fill(c)
+            sb, sc = _shows(b), _shows(c)
+            fb, fc = _fill(sb), _fill(sc)
             wb, wc = _weekly(b, *BASE), _weekly(c, WINDOW_START.isoformat(), WINDOW_END.isoformat())
             flags = []
             if c.empty:
@@ -89,12 +95,12 @@ def run() -> pd.DataFrame:
                 flags.append(f"thin {wb}->{wc} a week")
             elif wb and len(b) >= MIN_ROWS and wc > 2 * wb:
                 flags.append(f"many {wb}->{wc} a week")
-            if len(b) >= MIN_ROWS and len(c) >= MIN_ROWS:
+            if len(sb) >= MIN_ROWS and len(sc) >= MIN_ROWS:
                 flags += [f"{k} {fb[k]:.0%}->{fc[k]:.0%}" for k in FILL if k != "event_type" and fb[k] - fc[k] > DROP]
-            tb, tc = b.title_raw.fillna(b.title).map(shape), c.title_raw.fillna(c.title).map(shape)
+            tb, tc = sb.title_raw.fillna(sb.title).map(shape), sc.title_raw.fillna(sc.title).map(shape)
             new = tc[~tc.isin(set(tb))]
-            if len(c) >= 4 and len(new) / len(c) >= NEW_SHAPE:
-                flags.append(f"new title shapes {len(new)}/{len(c)}: {', '.join(new.value_counts().index[:3])}")
+            if len(sc) >= 4 and len(new) / len(sc) >= NEW_SHAPE:
+                flags.append(f"new title shapes {len(new)}/{len(sc)}: {', '.join(new.value_counts().index[:3])}")
             if st.get("slots_stable") is False:
                 flags.append(f"unstable slots {st['share']:.0%}")
             if st.get("fields_changed"):

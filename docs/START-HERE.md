@@ -1,0 +1,54 @@
+# Start here
+
+Read this page and [QUEUE.md](QUEUE.md), nothing else, then open a document only when your task needs it. Priorities, in
+order: **accuracy**, **little Claude usage**, **more coverage**.
+
+## Where things stand (@@DATE@@)
+@@STATE@@
+
+## Where things live
+| Need | Place |
+|---|---|
+| Open work, who has what | [QUEUE.md](QUEUE.md); venue batches in [queue-batches.csv](queue-batches.csv) |
+| Every rule, with its code | [rules.md](rules.md) |
+| Dates being collected | `config/window.json` (rule G8); past months frozen in `data/archive/<month>/` |
+| Decisions | [venuesites/decisions-log.md](venuesites/decisions-log.md), [app/decisions.md](app/decisions.md); waiting on Waverly: QUEUE section 2 |
+| Venue-site collectors | [venuesites/](venuesites/README.md): playbook (add a venue), platforms, data contract, acceptance notes. Code `musicmap/venuesite/`, configs `config/venuesites/` |
+| Drafts, not vetted | `sidework/`; output in `data/venuesites/side/` |
+| Other stages | [venues/](venues/README.md) · [events/](events/README.md) · [performers/](performers/README.md) · [linking/](linking/README.md) · [app/](app/README.md), each with a playbook and lessons learned |
+| Waverly's checked facts | `data/curated/` (outrank everything) |
+| Hand-checked answer keys | `scrapercheck/samples/<venue_id>.yaml` |
+| What past sessions cost | [usage-log.md](usage-log.md) |
+
+## How to run
+All fetching runs in GitHub Actions, started by a session with the scripts below; nothing is scheduled. `--wait` blocks
+until the run ends. Local setup: `pip install -r requirements.txt geopandas pyyaml pytest`, then `pytest tests/`.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Event sources | `scripts/run_events.sh "<sources>" --wait`, in two passes, then `"ticketvenue geocode+summary"` ([order](events/1-collect/playbook.md)) |
+| 2 | Venue sites | `scripts/run_venuesites.sh "collect,<ids>" --wait`; drafts `"side,<ids>"`; then `python -m musicmap.venuesite emit` |
+| 3 | Pre-checks, no agent | `python -m musicmap.venuesite.compare`, `python -m musicmap.venuesite.accept stability <id>`, `python -m scrapercheck.score` |
+| 4 | Event dedupe | `bash scripts/eventdedupe_all.sh 4` |
+| 5 | Event display | `python -m musicmap.eventdisplay.targets`; commit; `scripts/run_eventdisplay.sh "linkcheck@0/12 … linkcheck@11/12 descscore" --wait`; `bash scripts/eventdisplay_all.sh` |
+| 6 | Linking, core data, app file | `bash scripts/run_linking.sh` |
+| 7 | Performers, then step 6 again | [performers/README.md](performers/README.md) |
+
+Jobs that fetch the same site must not run side by side (Dice and Eventbrite appear in both steps 1 and 2). Pushing
+`app/**` to `main` redeploys the site.
+
+## Rules in force
+- **Acceptance:** an agent that did not build the collector checks the live site: recall ≥98%, every checked field
+  correct, stable across two runs. No pooling across venues. Report counts and the page formats covered.
+- **Check cheaply:** scripts first. An agent sees a collector only when a script flags it or its code or config changed.
+  One checker per batch; after a fix, re-check only the defects and a few other events. Save what a checker reads as a sample.
+- **Fetching:** robots.txt is flagged, not obeyed, on venue sites (VS5); crawl-delay is kept. Never sign in, solve a
+  CAPTCHA or get around a 403 or 429.
+- **Access:** `fetch` items in cloud sessions, `browser` items (DICE above all) in duet sessions.
+- **Waverly:** message her when starting a check that needs her approvals. Unanswered prompts time out and block the
+  rest. Put all decisions in one message per session.
+- **A blank beats a wrong value** (G1). Her curated facts win (G2).
+
+## End of every session
+Close or release your queue items · one line in [usage-log.md](usage-log.md) · new rules in [rules.md](rules.md),
+decisions in the log · update the numbers above · a short report: what changed, counts, what waits on Waverly, what's next.
