@@ -334,6 +334,43 @@ def handle_lineup(lines: list[str]) -> list[dict]:
     return out if len(out) >= 3 else []
 
 
+PROFILE_RX = re.compile(r"(?:https?://)?(?:www\.)?(?:instagram\.com|open\.spotify\.com/artist|[\w-]+\.bandcamp\.com|soundcloud\.com)/?\S*", re.I)
+
+
+def link_lineup(lines: list[str], title: str = "") -> list[dict]:
+    """Config lineup_links (Wonderville): acts named next to their own profile link, 'Name - instagram.com/x' or a name
+    line followed by the link; else names one a line under 'Lineup', each followed by its blurb; else a 'Label: A, B, C'
+    title whose acts each open a body line ('A: what they play'). At least 2 names, else []."""
+    L, out = [re.sub(r"[\s\xa0]+", " ", x).strip() for x in lines], []
+    L = [x for x in L if x]
+    short = lambda n: 2 <= len(n) <= 40 and len(n.split()) <= 6 and not re.search(r"[:?!]|\.$|https?|@|/", n)  # noqa: E731
+
+    def add(n):
+        if n.lower() not in [x["name"].lower() for x in out]:
+            out.append({"name": n, "instrument": None})
+    for i, ln in enumerate(L):
+        m = re.match(r"^(.{2,40}?)\s+[–—-]\s+(\S+)$", ln)
+        if m and PROFILE_RX.fullmatch(m.group(2)) and short(m.group(1)):
+            add(m.group(1))
+        elif i + 1 < len(L) and PROFILE_RX.fullmatch(L[i + 1]) and short(ln) and not PROFILE_RX.search(ln):
+            add(ln)
+    if len(out) < 2:
+        out.clear()
+        k = next((i for i, x in enumerate(L) if re.fullmatch(r"line-?\s?up:?", x, re.I)), None)
+        for i in range(k + 1 if k is not None else len(L), len(L) - 1):
+            if re.match(r"the details|tickets|when:", L[i], re.I):
+                break
+            if short(L[i]) and len(L[i + 1]) > 60:
+                add(L[i])
+    if len(out) < 2:
+        out.clear()
+        parts = [x.strip() for x in title.partition(": ")[2].split(",")]
+        if len(parts) >= 2 and all(any(b.lower().startswith(x.lower() + ":") for b in L) for x in parts):
+            for x in parts:
+                add(x)
+    return [{**x, "role": "headliner" if i == 0 else "support", "name_basis": "lineup"} for i, x in enumerate(out)] if len(out) >= 2 else []
+
+
 def parse_lineup(lines: list[str]) -> list[dict]:
     """Structured lineups only: 'Name -instrument' / 'Name ~ Instrument' lines, '(instrument)' entries, group
     headers ('SAXOPHONE', 'Vocalists:') followed by name-only lines, and 'Header: a, b, c' lists. Placeholders
@@ -507,6 +544,9 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     labeled = False
     if not perfs and cfg.get("lineup_labels"):
         perfs = label_lineup(body_lines or ex_lines)
+        labeled = bool(perfs)
+    if not perfs and cfg.get("lineup_links"):
+        perfs = link_lineup(body_lines or ex_lines, ev.get("title") or "")
         labeled = bool(perfs)
     from ..extract import name_in
     # v5: the title's lead (before '|', ':', 'ft.', 'feat', 'with') names the headliner; names after ft./feat./with

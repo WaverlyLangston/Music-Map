@@ -1,14 +1,14 @@
 # Jazz at Lincoln Center (jazz.org): one calendar for Dizzy's Club and the main-stage halls; robots Crawl-delay 10
 venue_id: v_f58690b5041b
 name: Jazz at Lincoln Center (+ Dizzy's Club)
-config_version: 2
+config_version: 3
 status: building
 min_interval: 10
 rooms: {"Dizzy's": v_1998562feca1, "Main Stage Performances": v_f58690b5041b}
 sources:
   - adapter: bespoke
     bespoke: jalc
-    adapter_version: 2     # 2026-12-16: every month in the window, not only the one on screen
+    adapter_version: 3     # 2026-12-16: every month in the window, not only the one on screen
     tier: 4
     url_role: venue_calendar
     per_performance: true

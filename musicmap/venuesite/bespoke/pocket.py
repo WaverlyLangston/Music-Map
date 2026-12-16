@@ -31,8 +31,30 @@ INSTR = (r"(?:(?:alto|tenor|baritone|bari|soprano|bass|lead|electric|acoustic|up
          r"trombone|flute|clarinet|guitar|vocals?|voice|violin|viola|cello|vibes|vibraphone|harp|tuba|"
          r"flugelhorn|french horn|horn|accordion|harmonica|banjo|mandolin|turntables|dj|electronics|synths?|"
          r"cuatro|tres|bata|cajon|steelpan|musical director|md|conductor|leader|arranger)")
-LINEUP_RX = re.compile(rf"^(?P<name>[A-Z\u00C0-\u024F][^–—:\-]{{1,60}}?)\s*[–—-]\s*(?P<inst>{INSTR}(?:\s*(?:,|/|&|and)\s*{INSTR})*)\s*$",
+LINEUP_RX = re.compile(rf"^(?P<name>[A-Z\u00C0-\u024F][^–—:\-]{{1,60}}?)\s*(?:[–—-]|,)\s*(?P<inst>{INSTR}(?:\s*(?:,|/|&|and)\s*{INSTR})*)\s*$",
                        re.I)
+# v3: 'Vocals: Dominique Eade', 'Tenor and Clarinet: Nathan Nakadegawa-Lee'
+ROLE_LINE_RX = re.compile(rf"^(?P<inst>(?:{INSTR}|tenor|alto|soprano|baritone)(?:\s*(?:,|/|&|and)\s*(?:{INSTR}|tenor|alto|soprano|baritone))*)"
+                          r"\s*:\s*(?P<name>[A-Z\u00C0-\u024F][^:,]{2,40})$", re.I)
+# v3: a night of short sets, one act a line: 'karrin allyson 7:00 – 7:45'
+SLOT_RX = re.compile(r"^(?P<name>[^\d:]{3,60}?)\s+(?P<t>\d{1,2}:\d\d)(?:\s*[–—-]\s*\d{1,2}:\d\d)?$")
+
+
+def _as_printed(name: str, text: str) -> str:
+    """The page prints some names in lower case and shows them in capitals; use the spelling of its prose."""
+    for m in re.finditer(re.escape(name), text, re.I):
+        if m.group(0) != m.group(0).lower():
+            return m.group(0)
+    return name.title() if name == name.lower() else name
+
+
+def slot_lineup(lines: list[str], text: str) -> list[dict]:
+    """Acts of a multi-act night listed with their set times (at least 3 lines), each a headliner of its own set."""
+    got = [m for m in (SLOT_RX.match(x) for x in lines) if m]
+    if len(got) < 3:
+        return []
+    return [{"name": _as_printed(re.sub(r"\s+jam session$", "", m.group("name").strip(), flags=re.I), text),
+             "instrument": None, "links": None, "slot": m.group("t")} for m in got]
 
 
 def _txt(el) -> str:
@@ -170,9 +192,15 @@ def parse_event(html: str) -> dict:
     # block). Only lines whose right side is a short instrument credit count.
     if not musicians:
         content = soup.select_one(".wp-block-post-content, .entry-content")
+        lines = []
         for p in (content.select("p") if content else []):
-            for line in re.split(r"\n|<br\s*/?>", p.get_text("\n")):
-                m = LINEUP_RX.match(re.sub(r"[\s\xa0]+", " ", line).strip())
+            for br in p.select("br"):
+                br.replace_with("\x00")          # a line break, unlike the line wraps inside the page's source
+            lines += [re.sub(r"[\s\xa0]+", " ", x).strip() for x in p.get_text("").split("\x00")]
+        musicians = slot_lineup(lines, " ".join(lines))
+        for rx in ([] if musicians else (LINEUP_RX, ROLE_LINE_RX)):
+            for line in lines:
+                m = rx.match(line)
                 if m and m.group("name").lower() not in {x["name"].lower() for x in musicians}:
                     musicians.append({"name": m.group("name").strip(), "instrument": m.group("inst").strip(),
                                       "links": None})
@@ -186,7 +214,10 @@ def parse_event(html: str) -> dict:
             times_in(t2 + ("" if re.search("[ap]m", t2, re.I) else "pm"))
         if a and b:
             doors[a[0]] = b[0]
-    return {"ld": dict(ld), "rows": rows, "title": title, "description": desc, "status": status,
+    # v3: "**Doors are at 8:30pm and 11:30pm for these shows**": one time per set of the night, in order
+    m = re.search(r"doors are at ((?:\d{1,2}(?::\d\d)?\s*[ap]m(?:,|\s|and|&)*)+)for these shows", page_text, re.I)
+    doors_list = [(times_in(x) or [None])[0] for x in re.findall(r"\d{1,2}(?::\d\d)?\s*[ap]m", m.group(1), re.I)] if m else []
+    return {"doors_list": doors_list, "ld": dict(ld), "rows": rows, "title": title, "description": desc, "status": status,
             "musicians": musicians, "minimum": minimum, "doors": doors, "embeds": embeds}
 
 
@@ -204,9 +235,21 @@ def _perfs(title: str, musicians: list[dict], spec: dict | None) -> list[dict]:
     """Lineup names that appear in the title are headliners, the rest band (sidemen). When no lineup name is in the
     title, the act named by the title (config title_performers, checker-verified) is the headliner (a group)."""
     from ..extract import name_in, title_split
+    if musicians and all(m.get("slot") for m in musicians):
+        return [{**{k: v for k, v in m.items() if k != "slot"}, "role": "headliner", "name_basis": "lineup"} for m in musicians]
+    # v3: 'CEG Presents Dezron Douglas …': the presenter is not on stage
+    title = re.sub(r"^.{2,40}?\bpresents:?\s+(?=\S)", "", title, flags=re.I) if musicians else title
+    # v3: 'GRAMMY Nominees …: The Baylor Project': the lineup says which side of the colon is the act
+    before, _, after = title.partition(": ")
+    if after and any(name_in(m["name"], after) for m in musicians) and not any(name_in(m["name"], before) for m in musicians):
+        title = after
     split = title_split(title, spec)
     heads = [p["name"] for p in split if p["role"] == "headliner"]
     sups = [p["name"] for p in split if p["role"] == "support"]
+    t2 = re.split(r"\b(?:featuring|feat\.?)\s", title, maxsplit=1, flags=re.I)
+    if musicians and len(t2) == 2:         # 'A & Kinship featuring B, C': the guests do not lead
+        heads = [h for h in (re.split(r"\b(?:featuring|feat\.?)\s", h, flags=re.I)[0].strip() for h in heads)
+                 if h.lower() in t2[0].lower()]
     lead = re.split(r"\b(?:with|w/|feat\.?|featuring)\b|special guests?", title, flags=re.I)[0]
     group_head = any(re.search(r"\b(?:trio|quartet|quintet|sextet|band|orchestra|ensemble|collective)\b", h, re.I)
                      for h in heads)
@@ -229,8 +272,14 @@ def _perfs(title: str, musicians: list[dict], spec: dict | None) -> list[dict]:
 def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str | None,
               spec: dict | None = None) -> list[dict]:
     items = []
+    nights = defaultdict(list)
+    for c in cal:
+        if c["time"]:
+            nights[(c["url"], c["date"])].append(c["time"])
     for c in cal:
         ev = pages.get(c["url"]) or {}
+        dl, ts = ev.get("doors_list") or [], sorted(set(nights[(c["url"], c["date"])]))
+        own_doors = dict(zip(ts, dl)) if len(ts) == len(dl) else {}
         k = (c["date"], c["time"])
         row = (ev.get("rows") or {}).get(k)
         prices = (row or {}).get("prices") or []      # JSON-LD prices are not shown on the page: extras only
@@ -249,7 +298,7 @@ def items_for(cal: list[dict], pages: dict[str, dict], src: str, fetched_at: str
             "performers": _with_embeds(_perfs(c["title"], ev.get("musicians") or [], spec), ev.get("embeds") or {}),
             "minimum_text": ev.get("minimum"),
             "billing_rule": False,
-            "doors_text": (ev.get("doors") or {}).get(c["time"]),
+            "doors_text": own_doors.get(c["time"]) or (ev.get("doors") or {}).get(c["time"]),
             "extras": {k: v for k, v in {"jsonld_prices": sorted(set(ldp)) if ldp else None,
                                          "act_links": ev.get("embeds") or None}.items() if v} or None,
         })

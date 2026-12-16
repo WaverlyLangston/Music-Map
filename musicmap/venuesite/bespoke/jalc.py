@@ -122,12 +122,20 @@ def parse_lineup(html: str) -> tuple[list[dict], str | None, str | None]:
     perfs = []
     blocks = []
     if h is not None:
-        nxt = h.find_next(["p", "ul"])
-        blocks.append((nxt, "unknown"))
-        if nxt is not None:      # "With special guests:" then another block of lines
-            g = nxt.find_next_sibling(["p", "ul"])
-            if g is not None and re.fullmatch(r"with special guests?:?", _txt(g), re.I):
-                blocks.append((g.find_next_sibling(["p", "ul"]), "band"))
+        sibs = [x for x in h.find_next_siblings() if x.name in ("p", "ul", "div", "h2", "h3", "h4")]
+        stop = next((i for i, x in enumerate(sibs) if x.name.startswith("h")), len(sibs))
+        sibs = [x for x in sibs[:stop] if _txt(x)]
+        if sibs:
+            blocks.append((sibs[0], "unknown"))
+            i = 1
+            while i < len(sibs) and sibs[0].name == "div" and sibs[i].name == "div":   # v3: one <div> per line
+                blocks.append((sibs[i], "unknown"))
+                i += 1
+            # "With special guests:" then another block of lines
+            if i + 1 < len(sibs) and re.fullmatch(r"with special guests?:?", _txt(sibs[i]), re.I):
+                blocks.append((sibs[i + 1], "band"))
+        else:
+            blocks.append((h.find_next(["p", "ul"]), "unknown"))
     for nxt, grole in blocks:
         if nxt is not None:
             for br in nxt.find_all("br"):
@@ -167,13 +175,29 @@ def parse_price(html: str) -> dict:
             "max": max(v[1] for v in vals), "sold_out": False}
 
 
+HOUSE_RX = re.compile(r"(?:The )?Jazz at Lincoln Center Orchestra with Wynton Marsalis")
+
+
+def title_role(name: str, i: int, lead: str, title: str) -> str:
+    """The first player listed leads. 'with Kate Kortum and David Marino' bills both; 'X with Special Guest Y': Y is support."""
+    if i == 0:
+        return "headliner"
+    if re.search(rf"special guests?:?\s+(?:.{{0,60}}?\b)?{re.escape(name)}\b", title, re.I):
+        return "support"
+    if re.search(rf"{re.escape(lead)}\s*(?:and|&|/)\s*{re.escape(name)}\b", title, re.I):
+        return "headliner"
+    return "band"
+
+
 def items_for(cells: list[dict], prods: dict[str, tuple], src: str, fetched_at: str | None,
               prices: dict | None = None) -> list[dict]:
     items = []
     for c in cells:
         perfs, _, desc = prods.get(c["production"], ([], None, None))
         if perfs and (perfs[0]["name"].split(",")[0].lower() in c["title"].lower()):
-            perfs = [{**p, "role": "headliner" if i == 0 else "band"} for i, p in enumerate(perfs)]
+            perfs = [{**p, "role": title_role(p["name"], i, perfs[0]["name"], c["title"])} for i, p in enumerate(perfs)]
+        elif not perfs and HOUSE_RX.search(c["title"]):      # the house orchestra, billed in the title, no lineup block
+            perfs = [{"name": HOUSE_RX.search(c["title"]).group(0), "role": "headliner", "instrument": None}]
         pr = (prices or {}).get(c["ticket_url"]) or {}
         items.append({
             "title": c["title"], "start": c["start"], "end": c["end"], "time_text": c["time_raw"],

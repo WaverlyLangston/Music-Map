@@ -1,80 +1,85 @@
 collector: v_71616b486c4f
 name: Mercury Lounge
-checked_at: "2026-12-14T01:01Z"
-checked_by: claude-hand-check
+checked_at: 2026-12-16T18:00Z
+checked_by: claude-checker-jf1
 pages:
-  - https://mercuryeastpresents.com/mercurylounge/
-  - https://mercuryeastpresents.com/mercurylounge/page/2/
-  - https://mercuryeastpresents.com/tm-event/chris-simpson-of-mineral/
-  - https://mercuryeastpresents.com/tm-event/hailo/
-  - https://mercuryeastpresents.com/tm-event/day-drooler-why-another-kmph/
-  - https://mercuryeastpresents.com/tm-event/djr/
-notes: "List view (paginated) shows title, a 'with ...' support line, date, 'Doors: h:mm pm', room 'Mercury Lounge' and a Ticketmaster Buy Tickets link. Detail /tm-event/ pages show the same single time (unlabelled), an ABOUT THIS EVENT line in brackets with ages, doors, advance/day-of-show price, and an Artists section (names link only to the site's own /tm-attraction/ pages, no performer socials, so no performer_links recorded). No separate show/start time is given anywhere: starts recorded as the one time shown (= doors) and marked unsure. Times are venue local text, not browser-converted. Cookie banner: Reject All. Dec 16 had two events, both recorded. Nothing listed Dec 24-25, 27-29; first date >= Dec 27 with an event is Dec 30."
+- https://mercuryeastpresents.com/mercurylounge/
+- https://mercuryeastpresents.com/tm-event/bandits-on-the-run-john-gallagher-jr-one-very-special-show/
+- https://mercuryeastpresents.com/tm-event/bleech-93/
+- https://mercuryeastpresents.com/tm-event/all-my-xs/
+notes: The one time shown is labelled Doors; no start field.
 nights:
-  - date: "2026-12-16"
-    room: "Mercury Lounge"
+- date: '2027-01-18'
+  room: null
+- date: '2027-01-21'
+  room: null
+- date: '2027-01-31'
+  room: null
 events:
-  - date: "2026-12-16"
-    starts: ["18:00"]
-    room: "Mercury Lounge"
-    page: https://mercuryeastpresents.com/tm-event/chris-simpson-of-mineral/
-    event_url: https://mercuryeastpresents.com/tm-event/chris-simpson-of-mineral/
-    title_raw: "Chris Simpson (of Mineral)"
-    event_name: "Chris Simpson (of Mineral)"
-    performers: [Chris Simpson, Oldstar]
-    performers_from: lineup
-    price: {free: false, min: 30, max: 35, text: "$30 Advance, $35 Day of Show"}
-    ticket_url: "https://www.ticketmaster.com/chris-simpson-of-mineral-new-york-new-york-12-16-2026/event/00006539A5DAFB3B"
-    doors: "18:00"
-    status: scheduled
-    age: "16+"
-    unsure: [starts, age]
-    note: "List: 'with Oldstar', Doors: 6:00 pm. Detail: 'Chris Simpson (of Mineral) w/ Oldstar [Ages 16+ (Under 16 with parent or guardian), Doors Open 6pm, $30 Advance, $35 Day of Show]'. Artists section: Chris Simpson, Oldstar. Age 16+ is outside the format's value set."
-  - date: "2026-12-16"
-    starts: ["21:00"]
-    room: "Mercury Lounge"
-    page: https://mercuryeastpresents.com/tm-event/hailo/
-    event_url: https://mercuryeastpresents.com/tm-event/hailo/
-    title_raw: "hailo"
-    event_name: "hailo"
-    performers: [Hailo, Katie Fonda, Blake Parker]
-    performers_from: lineup
-    price: {free: false, min: 15, max: 18, text: "$15 Advance, $18 Day of Show"}
-    ticket_url: "https://www.ticketmaster.com/hailo-new-york-new-york-12-16-2026/event/000065692A6E6EAD"
-    doors: "21:00"
-    status: scheduled
-    age: "21+"
-    unsure: [starts]
-    note: "List: 'with Katie Fonda, Blake Parker', Doors: 9:00 pm. Detail: 'hailo W/ Katie Fonda, Blake Parker [Doors Open 9pm, Ages 21+, $15 Advance, $18 Day of Show]'. Artists section spells the headliner 'Hailo'."
-  - date: "2026-12-21"
-    starts: ["18:00"]
-    room: "Mercury Lounge"
-    page: https://mercuryeastpresents.com/tm-event/day-drooler-why-another-kmph/
-    event_url: https://mercuryeastpresents.com/tm-event/day-drooler-why-another-kmph/
-    title_raw: "Day Drooler, Why Another, KMPH"
-    event_name: "Day Drooler, Why Another, KMPH"
-    performers: [Day Drooler, Why Another, kmph]
-    performers_from: lineup
-    price: {free: false, min: 15, max: 20, text: "$15 Advance, $20 Day of Show"}
-    ticket_url: "https://www.ticketmaster.com/day-drooler-why-another-kmph-new-york-new-york-12-21-2026/event/00006577E9A1C841"
-    doors: "18:00"
-    status: scheduled
-    age: "21+"
-    unsure: [starts]
-    note: "First of two Dec 21 events (other: Mevius, doors 9pm, not recorded). Detail: 'Day Drooler, KMPH, Why Another [Ages 21+, Doors Open 6pm, $15 Advance, $20 Day of Show]' (order differs from title); Artists section order: Day Drooler, Why Another, kmph."
-  - date: "2026-12-30"
-    starts: ["18:00"]
-    room: "Mercury Lounge"
-    page: https://mercuryeastpresents.com/tm-event/djr/
-    event_url: https://mercuryeastpresents.com/tm-event/djr/
-    title_raw: "DJR"
-    event_name: "DJR"
-    performers: [DJR, Circle Drive, 2/14]
-    performers_from: lineup
-    price: {free: false, min: 12, max: 12, text: "$12 Advance, $12 Day of Show"}
-    ticket_url: "https://www.ticketmaster.com/djr-new-york-new-york-12-30-2026/event/00006574C37723A0"
-    doors: "18:00"
-    status: scheduled
-    age: "16+"
-    unsure: [starts, age]
-    note: "Only event on Dec 30 (first date >= Dec 27 with a listing). Detail: 'DJR w/ Circle Drive, 2/14 [Ages 16+, Doors Open 6pm, $12 Advance, $12 Day of Show]'. Age 16+ is outside the format's value set."
+- date: '2027-01-18'
+  starts:
+  - '18:30'
+  room: Mercury Lounge
+  page: https://mercuryeastpresents.com/tm-event/bandits-on-the-run-john-gallagher-jr-one-very-special-show/
+  event_url: https://mercuryeastpresents.com/tm-event/bandits-on-the-run-john-gallagher-jr-one-very-special-show/
+  title_raw: Bandits on the Run & John Gallagher Jr. - One very special show
+  event_name: Bandits on the Run & John Gallagher Jr. - One very special show
+  performers:
+  - Bandits On the Run
+  - John Gallagher Jr.
+  performers_from: lineup
+  price:
+    free: null
+    min: 25
+    max: 30
+    text: $25 Advance, $30 Day of Show
+  ticket_url: https://www.ticketmaster.com/bandits-on-the-run-john-gallagher-new-york-new-york-01-18-2027/event/00006571E6D6D854
+  status: scheduled
+  unsure: []
+  note: The event text states a 6:30 pm start.
+  doors: '18:00'
+  age: 21+
+- date: '2027-01-21'
+  starts: []
+  room: Mercury Lounge
+  page: https://mercuryeastpresents.com/tm-event/bleech-93/
+  event_url: https://mercuryeastpresents.com/tm-event/bleech-93/
+  title_raw: Bleech 9:3
+  event_name: Bleech 9:3
+  performers:
+  - Bleech 9:3
+  performers_from: lineup
+  price:
+    free: null
+    min: 25
+    max: 27
+    text: $25 Advance, $27 Day of Show
+  ticket_url: https://www.ticketmaster.com/bleech-93-new-york-new-york-01-21-2027/event/0000653ECCECD1F8
+  status: scheduled
+  unsure: []
+  note: ''
+  doors: '21:00'
+  age: 18+
+- date: '2027-01-31'
+  starts: []
+  room: Mercury Lounge
+  page: https://mercuryeastpresents.com/tm-event/all-my-xs/
+  event_url: https://mercuryeastpresents.com/tm-event/all-my-xs/
+  title_raw: All My X's
+  event_name: All My X's
+  performers:
+  - All My X's
+  - The Greenstreets
+  - Allie Tamburello
+  performers_from: lineup
+  price:
+    free: null
+    min: 12
+    max: 20
+    text: $12 Advance, $20 Day of Show
+  ticket_url: https://www.ticketmaster.com/all-my-xs-new-york-new-york-01-31-2027/event/0000658AAB5EA10C
+  status: scheduled
+  unsure: []
+  note: Shown as "On Sale 12/18"; may have been posted on 2026-12-16.
+  doors: '17:00'
+  age: 21+

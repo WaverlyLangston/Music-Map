@@ -8,7 +8,11 @@ one observation per time) and no prices (SquadUp does).
   * a residency gives one observation per night in its range (Mondays left to the VJO when a VJO block is listed);
   * a single-night block (NYE) replaces that night of an overlapping residency;
   * "Every Monday Night" gives every Monday from the fetch date to the window end (past Mondays are not on the page);
-  * blocks without a date range or Monday tagline (the book, "Coming soon" lists) are skipped.
+  * blocks without a date range or Monday tagline (the book) are skipped;
+  * v4: the "Coming soon" block lists later weeks as h4 "February 9-14<strong>Name</strong>" + "with A, B, C" (no ticket
+    links yet), closed weeks, and "We will reopen with the … on Monday, January 11";
+  * v4: the FAQ gives the club's nightly show times ("8:00 p.m. and 10:00 p.m."), used when a block states none;
+  * config `checked_nights`: nights read by hand on the club's ticket page, which needs a browser.
 """
 from __future__ import annotations
 
@@ -58,11 +62,67 @@ def lineup(block, title: str) -> list[dict]:
     return lead_roles(out, title)
 
 
-def parse(html: str, url: str, today: date) -> list[dict]:
+SOON_RX = re.compile(r"^([A-Za-z]+ \d{1,2})\s*[–—\u2010\u2011-]\s*((?:[A-Za-z]+ )?\d{1,2})$")
+
+
+def coming_soon(box, today: date) -> tuple[list[dict], list[tuple[date, date]]]:
+    """-> (engagement blocks, closed ranges) of the 'Coming soon' list."""
+    blocks, closed = [], []
+    for h4 in box.select("h4"):
+        strong = h4.find("strong")
+        title = _txt(strong)
+        raw = _txt(h4)
+        rng = raw[:len(raw) - len(title)].strip() if title and raw.endswith(title) else ""
+        m = SOON_RX.match(rng)
+        if not m:
+            continue
+        start = _d(m.group(1), today)
+        end = _d(m.group(2) if " " in m.group(2) else f"{m.group(1).split()[0]} {m.group(2)}", start) if start else None
+        if not end or end < start or (end - start).days > 20:
+            continue
+        if re.fullmatch(r"closed", title, re.I):
+            closed.append((start, end))
+            continue
+        nxt = h4.find_next_sibling(["h4", "p"])
+        line = _txt(nxt) if nxt is not None and nxt.name == "p" else ""
+        act = re.split(r":\s+", title)[0].strip()
+        band = [x.strip() for x in re.split(r",\s*(?!jr\b|sr\b)|\s+and\s+", re.sub(r"^with\s+", "", line, flags=re.I), flags=re.I)] \
+            if re.match(r"with\s", line, re.I) else []
+        perfs = [{"name": act, "role": "headliner"}] + [{"name": x, "role": "band"} for x in band if x]
+        blocks.append({"title": title, "ticket_url": None, "performers": perfs, "times": [], "sold": False, "note": None,
+                       "range_raw": rng, "kind": "run", "start": start, "end": end})
+    for m in re.finditer(r"reopen with (?:the )?(.+?) on (?:[A-Z][a-z]+day), ([A-Z][a-z]+ \d{1,2})", _txt(box)):
+        d = _d(m.group(2), today)
+        if d:
+            blocks.append({"title": m.group(1), "ticket_url": None, "performers": [{"name": m.group(1), "role": "headliner"}],
+                           "times": [], "sold": False, "note": None, "range_raw": m.group(2), "kind": "single",
+                           "start": d, "end": d})
+    return blocks, closed
+
+
+def faq_times(html: str | None) -> list[str]:
+    """'What time are the shows?' -> '8:00 p.m. and 10:00 p.m.'"""
+    txt = re.sub(r"\s+", " ", BeautifulSoup(html or "", "lxml").get_text(" "))
+    m = re.search(r"(\d{1,2}(?::\d\d)?) ?p\.?m\.? and (\d{1,2}(?::\d\d)?) ?p\.?m\.?(?= .{0,60}what time do the doors)", txt, re.I)
+    return times_in(f"{m.group(1)} pm and {m.group(2)} pm") if m else []
+
+
+def parse(html: str, url: str, today: date, nightly: list[str] | None = None, checked: list[dict] | None = None) -> list[dict]:
     soup = BeautifulSoup(html, "lxml")
-    blocks = []
+    blocks, closed = [], []
+    for c in checked or []:
+        for x in c["dates"]:
+            d = date.fromisoformat(str(x))
+            blocks.append({"title": c["title"], "ticket_url": c.get("ticket_url"),
+                           "performers": [{"name": c["title"], "role": "headliner"}], "times": [], "sold": False,
+                           "note": None, "range_raw": f"read by hand {c['checked']}", "kind": "single", "start": d, "end": d})
     for b in soup.select(".event-details"):
         title = _txt(b.select_one("h2"))
+        if re.match(r"coming soon", title, re.I):
+            more, closed = coming_soon(b, today)
+            held = {x["start"] for x in blocks if x["kind"] == "single"}
+            blocks += [x for x in more if x["kind"] != "single" or x["start"] not in held]
+            continue
         h3 = b.select_one("h3")
         rng = _txt(h3)
         a = b.select_one("a.btn[href]")
@@ -102,14 +162,14 @@ def parse(html: str, url: str, today: date) -> list[dict]:
             d += timedelta(days=1)
     items = []
     for d, b in nights:
-        if not (WINDOW_START <= d <= WINDOW_END):
+        if not (WINDOW_START <= d <= WINDOW_END) or any(a <= d <= z for a, z in closed):
             continue
-        slots = b["times"] or [None]
+        slots = b["times"] or nightly or [None]
         for i, t in enumerate(slots):
             cal = d + timedelta(days=1) if t and int(t[:2]) < 6 else d
             items.append({
                 "title": b["title"], "date": d.isoformat(), "start": f"{cal.isoformat()}T{t}:00" if t else None,
-                "time_text": b["note"] if t else None, "event_url": url, "ticket_url": b["ticket_url"],
+                "time_text": (b["note"] if b["times"] else "nightly show times from the club's FAQ") if t else None, "event_url": url, "ticket_url": b["ticket_url"],
                 "status_text": "sold out" if b.get("sold") else None,
                 "ticket_platform": "squadup" if b["ticket_url"] and "squadup" in b["ticket_url"] else None,
                 "source_event_id": f"{(b['ticket_url'] or b['title']).rstrip('/').rsplit('/', 1)[-1]}#{d}#{t or ''}",
@@ -129,7 +189,11 @@ def collect(ctx, cfg: dict) -> list[dict]:
     if not p.ok:
         return []
     today = datetime.fromisoformat(p.fetched_at).astimezone(NY).date() if p.fetched_at else date.today()
-    items = parse(p.body, p.url, today)
+    faq = ctx.get(url.rstrip("/") + "/faq", max_age_h=24)
+    nightly = faq_times(faq.body) if faq.ok else []
+    if not nightly:
+        ctx.stats.setdefault("notes", []).append("vanguard: no show times found on the FAQ page")
+    items = parse(p.body, p.url, today, nightly, cfg.get("checked_nights"))
     for it in items:
         it["fetched_at"] = p.fetched_at
     return items

@@ -1,61 +1,112 @@
 collector: v_f4c45726e245
 name: Wonderville
-checked_at: "2026-12-14T17:35Z"
-checked_by: claude-hand-check
+checked_at: 2026-12-16T18:00Z
+checked_by: claude-checker-jf1
 pages:
-  - https://www.wonderville.nyc/events
-  - https://www.wonderville.nyc/events/kq-open-hive-night-12-16-26
-notes: "Squarespace list view; each list item shows the full description, time range (venue local; browser UTC still shows 8:00 PM so not converted) and an RSVP/Buy Tickets link (mostly pools.events). Detail page checked for Dec 16 repeats the list content exactly. Many non-music events (arcade game nights, film, talks). Dec 16 has a single listing. Dec 21 has 2 (FORT90 TV broadcast 8 PM-5 AM, Headfooter 8-11 PM); the music show was sampled. Dec 27 has a single listing. Prices/age appear only in description text when given (none for the sampled events)."
+- https://www.wonderville.nyc/events
+- https://www.wonderville.nyc/events/gig-economy-1-5-27
+- https://www.wonderville.nyc/events/weird-theater-kid-rock-upstart-crows-mars-ray-the-raptures-the-kings-opera-1-7-27
+- https://www.wonderville.nyc/events/jukework-x-glitch-please-launch-party-1-23-27
+- https://www.wonderville.nyc/events/infinite-good-times-vol-xv-1-23-26
+notes: Events list mixes music with game nights, karaoke and screenings.
 nights:
-  - date: "2026-12-16"
-    room: null
+- date: '2027-01-05'
+  room: null
+- date: '2027-01-07'
+  room: null
+- date: '2027-01-23'
+  room: null
 events:
-  - date: "2026-12-16"
-    starts: ["20:00"]
-    room: null
-    page: https://www.wonderville.nyc/events/kq-open-hive-night-12-16-26
-    event_url: https://www.wonderville.nyc/events/kq-open-hive-night-12-16-26
-    title_raw: "Killer Queen Open Hive Night"
-    music: false        # arcade game night
-    event_name: "Killer Queen Open Hive Night"
-    performers: []
-    performers_from: null
-    price: null
-    ticket_url: null
-    doors: null
-    status: scheduled
-    age: null
-    unsure: []
-    note: "8:00 PM - Thu 12:30 AM. Arcade-game tournament, not music: 'tournament commences at 8:30pm ... sign ups end at 8pm sharp.' No RSVP/ticket link on this one."
-  - date: "2026-12-21"
-    starts: ["20:00"]
-    room: null
-    page: https://www.wonderville.nyc/events
-    event_url: https://www.wonderville.nyc/events/headfooter-w/-analog-monsters-benjamin-rosfeld-12-21-26
-    title_raw: "Headfooter w/ Analog Monsters & Benjamin Rosfeld"
-    event_name: "Headfooter w/ Analog Monsters & Benjamin Rosfeld"
-    performers: [Headfooter, Analog Monsters, Benjamin Rosfeld]
-    performers_from: title
-    price: null
-    ticket_url: https://pools.events/event/CxBEyabA/headfooter-w-analog-monsters-benjamin-rosfeld
-    doors: null
-    status: scheduled
-    age: null
-    unsure: []
-    note: "8:00 PM - 11:00 PM. Link button labeled 'RSVP' (pools.events). Description lists handles @headfooter.nyc, @theamshow.nyc, @brosfeld as plain text (not links), so no performer_links recorded."
-  - date: "2026-12-27"
-    starts: ["20:00"]
-    room: null
-    page: https://www.wonderville.nyc/events
-    event_url: https://www.wonderville.nyc/events/up-to-something-12-27-26
-    title_raw: "Up To Something"
-    event_name: "Up To Something"
-    performers: [Ody]
-    performers_from: lineup
-    price: null
-    ticket_url: https://pools.events/event/he4NCzh1/up-to-something
-    doors: null
-    status: scheduled
-    age: null
-    unsure: [performers]
-    note: "8:00 PM - 11:00 PM. Description: 'An Intimate Night with Ody & Friends; All music performed will be released next year.' Link labeled 'RSVP'. Only event Dec 27."
+- date: '2027-01-05'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.wonderville.nyc/events/gig-economy-1-5-27
+  event_url: https://www.wonderville.nyc/events/gig-economy-1-5-27
+  title_raw: Gig Economy
+  event_name: Gig Economy
+  performers:
+  - Lexaverse
+  - Schrodinger’s Cats
+  - NFG Collective
+  - Tevin Williams
+  - Blxck Moon
+  performers_from: lineup
+  price:
+    free: null
+    min: 10
+    max: 10
+    text: Suggested donation $10.
+  ticket_url: https://partiful.com/e/69VvlubWdg16Xiw4vqVu
+  status: scheduled
+  unsure:
+  - price
+  note: $10 is a suggested donation, not a ticket price.
+  doors: null
+  age: null
+- date: '2027-01-07'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.wonderville.nyc/events/weird-theater-kid-rock-upstart-crows-mars-ray-the-raptures-the-kings-opera-1-7-27
+  event_url: https://www.wonderville.nyc/events/weird-theater-kid-rock-upstart-crows-mars-ray-the-raptures-the-kings-opera-1-7-27
+  title_raw: 'Weird Theater Kid Rock: Upstart Crows, Mars Ray & the Raptures, The King''s Opera'
+  event_name: 'Weird Theater Kid Rock: Upstart Crows, Mars Ray & the Raptures, The King''s Opera'
+  performers:
+  - Upstart Crows
+  - Mars Ray & The Raptures
+  - The King's Opera
+  performers_from: lineup
+  price:
+    free: null
+    min: null
+    max: null
+    text: null
+  ticket_url: https://pools.events/event/2365175e27aaf040/weird-theater-kid-rock-upstart-crows-mars-ray-the-raptures-the-kings-opera
+  status: scheduled
+  unsure: []
+  note: ''
+  doors: null
+  age: null
+- date: '2027-01-23'
+  starts:
+  - '21:00'
+  room: null
+  page: https://www.wonderville.nyc/events/jukework-x-glitch-please-launch-party-1-23-27
+  event_url: https://www.wonderville.nyc/events/jukework-x-glitch-please-launch-party-1-23-27
+  title_raw: JUKEWORK x Glitch, Please! Launch Party
+  event_name: JUKEWORK x Glitch, Please! Launch Party
+  performers:
+  - Lita Da Doll
+  - Petal
+  - ivaindistress
+  performers_from: lineup
+  price:
+    free: null
+    min: 5
+    max: 15
+    text: $5 Early Bird / $10 General Admission / $15 Door
+  ticket_url: https://pools.events/event/bafc1ef54a90c58c/jukework-x-glitch-please-launch-party
+  status: scheduled
+  unsure: []
+  note: ''
+  doors: null
+  age: 21+
+- date: '2027-01-23'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.wonderville.nyc/events/infinite-good-times-vol-xv-1-23-26
+  event_url: https://www.wonderville.nyc/events/infinite-good-times-vol-xv-1-23-26
+  title_raw: Infinite Good Times, Vol. XV
+  event_name: Infinite Good Times, Vol. XV
+  performers: []
+  performers_from: title
+  ticket_url: https://pools.events/event/NSEAEcQx/infinite-good-times-vol-xv
+  status: scheduled
+  unsure:
+  - starts
+  note: Film screening. Doors 2:30, screening 3:00; the list shows 2:30. Free with RSVP, $5 suggested donation.
+  doors: '14:30'
+  age: null
+  music: false

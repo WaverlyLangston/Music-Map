@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-NUM = r"(\d{1,4}(?:\.\d\d)?)"
+NUM = r"(\d{1,4}(?:\.\d\d?(?!\d))?)"
 AMOUNT_RX = re.compile(r"\$\s?" + NUM + r"|(?<![\d.])" + NUM + r"(?=\s*(?:usd|dollars|adv|advance|door|dos)\b)", re.I)
 RANGE_RX = re.compile(r"\$?\s?" + NUM + r"\s*(?:-|–|—|to)\s*\$?\s?" + NUM, re.I)
 FREE_RX = re.compile(r"\bfree\b|\bno cover\b|\bno charge\b", re.I)

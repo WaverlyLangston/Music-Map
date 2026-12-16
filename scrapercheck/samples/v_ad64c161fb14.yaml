@@ -1,45 +1,85 @@
 collector: v_ad64c161fb14
 name: Bowery Ballroom
-checked_at: "2026-12-14T01:01Z"
-checked_by: claude-hand-check
+checked_at: 2026-12-16T18:00Z
+checked_by: claude-checker-jf1
 pages:
-  - https://mercuryeastpresents.com/boweryballroom/
-  - https://mercuryeastpresents.com/tm-event/lenny-kaye-special-guest/
-  - https://mercuryeastpresents.com/tm-event/marc-rebillet/
-notes: "Same Mercury East list/detail layout as Mercury Lounge: list shows title, optional 'with ...' line, date, 'Doors: h:mm pm', room 'Bowery Ballroom', Ticketmaster Buy Tickets link; detail page shows one unlabelled time plus an ABOUT THIS EVENT bracket line (ages, doors, advance/day-of price) and an Artists section linking only to the site's own /tm-attraction/ pages (no performer_links recorded). No separate show time anywhere: starts = the one time shown (= doors), marked unsure. Times are venue-local text. Cookie banner rejected. Dec 16 has one event (recorded). Nothing listed Dec 20-28, so the first date >= Dec 21 and the first date >= Dec 27 are both Dec 29 (Marc Rebillet, first of three nights Dec 29/30/31): one event recorded for both slots."
+- https://mercuryeastpresents.com/boweryballroom/
+- https://mercuryeastpresents.com/tm-event/rainer-maria-first-day-back/
+- https://mercuryeastpresents.com/tm-event/jake-minch-getting-big-tour/
+- https://mercuryeastpresents.com/tm-event/thao-2/
+notes: The one time shown is labelled Doors; no start time given.
 nights:
-  - date: "2026-12-16"
-    room: "Bowery Ballroom"
+- date: '2027-01-23'
+  room: null
+- date: '2027-02-10'
+  room: null
+- date: '2027-02-24'
+  room: null
 events:
-  - date: "2026-12-16"
-    starts: ["19:00"]
-    room: "Bowery Ballroom"
-    page: https://mercuryeastpresents.com/tm-event/lenny-kaye-special-guest/
-    event_url: https://mercuryeastpresents.com/tm-event/lenny-kaye-special-guest/
-    title_raw: "Goin’ Local 80: Lenny Kaye, Friends and Family"
-    event_name: "Goin’ Local 80: Lenny Kaye, Friends and Family"
-    performers: [Lenny Kaye]
-    performers_from: lineup
-    price: {free: false, min: 50, max: 50, text: "$50 Advance, $50 Day of Show"}
-    ticket_url: "https://www.ticketmaster.com/goin-local-80-lenny-kaye-friends-new-york-new-york-12-16-2026/event/00006570D78AC275"
-    doors: "19:00"
-    status: scheduled
-    age: "18+"
-    unsure: [starts]
-    note: "List title uses a curly apostrophe (Goin’); detail heading uses a straight one (Goin'). Detail: [Ages 18+, Doors Open 7:00pm, $50 Advance, $50 Day of Show]. Artists section lists only Lenny Kaye ('Friends and Family' unnamed)."
-  - date: "2026-12-29"
-    starts: ["19:00"]
-    room: "Bowery Ballroom"
-    page: https://mercuryeastpresents.com/tm-event/marc-rebillet/
-    event_url: https://mercuryeastpresents.com/tm-event/marc-rebillet/
-    title_raw: "Marc Rebillet"
-    event_name: "Marc Rebillet"
-    performers: [Marc Rebillet]
-    performers_from: lineup
-    price: {free: false, min: 65, max: 70, text: "$65 Advance, $70 Day of Show"}
-    ticket_url: "https://www.ticketmaster.com/marc-rebillet-new-york-new-york-12-29-2026/event/00006529E7A9B554"
-    doors: "19:00"
-    status: scheduled
-    age: "21+"
-    unsure: [starts]
-    note: "Covers both the >= Dec 21 and >= Dec 27 slots. Detail: 'Marc Rebillet [Ages 21+, Doors Open 7pm, $65 Advance, $70 Day of Show]'."
+- date: '2027-01-23'
+  starts: []
+  room: Bowery Ballroom
+  page: https://mercuryeastpresents.com/tm-event/rainer-maria-first-day-back/
+  event_url: https://mercuryeastpresents.com/tm-event/rainer-maria-first-day-back/
+  title_raw: Rainer Maria, First Day Back
+  event_name: Rainer Maria, First Day Back
+  performers:
+  - Rainer Maria
+  - First Day Back
+  performers_from: lineup
+  price:
+    free: null
+    min: 29.5
+    max: 35
+    text: $29.5 Advance, $35 Day of Show
+  ticket_url: https://www.ticketmaster.com/rainer-maria-first-day-back-new-york-new-york-01-23-2027/event/00006570E1C5DA29
+  status: scheduled
+  unsure: []
+  note: ''
+  doors: '19:30'
+  age: 16+
+- date: '2027-02-10'
+  starts: []
+  room: Bowery Ballroom
+  page: https://mercuryeastpresents.com/tm-event/jake-minch-getting-big-tour/
+  event_url: https://mercuryeastpresents.com/tm-event/jake-minch-getting-big-tour/
+  title_raw: Jake Minch - Getting Big Tour
+  event_name: Jake Minch - Getting Big Tour
+  performers:
+  - Jake Minch
+  - Alix Page
+  performers_from: lineup
+  price:
+    free: null
+    min: 25
+    max: 30
+    text: $25 Advance, $30 Day of Show
+  ticket_url: https://www.ticketmaster.com/jake-minch-getting-big-tour-new-york-new-york-02-10-2027/event/00006565E2AB18FB
+  status: scheduled
+  unsure:
+  - performers
+  note: Artists list shows only Jake Minch; the info line reads "w/ Alix Page".
+  doors: '19:00'
+  age: 16+
+- date: '2027-02-24'
+  starts: []
+  room: Bowery Ballroom
+  page: https://mercuryeastpresents.com/tm-event/thao-2/
+  event_url: https://mercuryeastpresents.com/tm-event/thao-2/
+  title_raw: Thao
+  event_name: Thao
+  performers:
+  - Thao
+  - V.V. Lightbody
+  performers_from: lineup
+  price:
+    free: null
+    min: 25
+    max: 30
+    text: $25 Advance, $30 Day of Show
+  ticket_url: https://www.ticketmaster.com/thao-new-york-new-york-02-24-2027/event/00006530B0AFDF17
+  status: scheduled
+  unsure: []
+  note: ''
+  doors: '19:00'
+  age: 18+

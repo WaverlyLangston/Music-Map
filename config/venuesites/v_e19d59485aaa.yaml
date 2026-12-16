@@ -1,14 +1,19 @@
 # Village Vanguard: front page lists engagements (date ranges + lineups); robots Crawl-delay 3
 venue_id: v_e19d59485aaa
 name: Village Vanguard
-config_version: 2
+config_version: 3
 status: accepted
 min_interval: 3
 sources:
   - adapter: bespoke
     bespoke: vanguard
-    adapter_version: 3     # 2026-12-16: roles from the title (co-leaders joined by slashes)
+    adapter_version: 4     # 2026-12-16: roles from the title (co-leaders joined by slashes)
     tier: 4
     url_role: venue_calendar
     url: https://villagevanguard.com/
+    checked_nights:        # shown only in the ticket page's date picker (needs a browser)
+      - title: Vanguard Jazz Orchestra
+        dates: [2027-01-11, 2027-01-18, 2027-01-25]
+        ticket_url: https://vv.squadup.com/artists/vanguard-jazz-orchestra-december
+        checked: 2026-12-16
 note: one observation per night of each residency; Monday VJO from the fetch date on; no set times (except stated notes) and no prices on the site (SquadUp sells).

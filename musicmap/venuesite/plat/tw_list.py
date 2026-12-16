@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 from ..extract import name_in, parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3   # 2026-12-16: acts the page bills outside its artist list; a stated show time
 
 
 def _txt(el) -> str:
@@ -72,6 +72,23 @@ def parse_event(html: str) -> dict:
             "age_text": age.group(1) if age else None, "doors_text": doors.group(1) if doors else None}
 
 
+def also_billed(title: str, desc: str | None, names: list[str]) -> list[str]:
+    """Acts the page bills but leaves out of its Artists list: the line before the [info] bracket ('Jake Minch w/ Alix
+    Page [Ages 16+ …'), the rest of a 'Label: A, B, C' title, and 'Featured Musicians Include: A (City) B (City)'."""
+    out, desc = [], desc or ""
+    head = desc.split("[")[0].strip()
+    m = re.match(r"^(.{2,60}?)\s+w/\s*(.{2,60})$", head)
+    if m and len(names) == 1 and name_in(names[0], m.group(1)):
+        out += re.split(r",\s*|\s+&\s+", m.group(2))
+    parts = [x.strip() for x in re.split(r",\s*", title.partition(": ")[2])]
+    if len(parts) >= 3 and sum(any(name_in(n, x) for n in names) for x in parts) >= 2:
+        out += parts
+    m = re.search(r"featured musicians include:\s*(.+)", desc, re.I)
+    if m:
+        out += [x.strip(" ,") for x in re.findall(r"([^()]+?)\s*\([^()]+\)", m.group(1).split(" with Additional")[0])]
+    return [x.strip() for x in dict.fromkeys(out) if 2 <= len(x.strip()) <= 45 and not any(name_in(x, n) or name_in(n, x) for n in names)]
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     base = cfg["list_url"].rstrip("/")
     keep = set(cfg.get("keep_rooms") or [])
@@ -112,10 +129,15 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if names and r["support"] and not any(name_in(n, f"{r['title']} {' / '.join(r['support'])}") for n in names):
             perfs = [{"name": r["title"], "role": "headliner"}] + [{"name": x, "role": "support"} for x in r["support"]]
             ctx.stats.setdefault("notes", []).append(f"page acts {names} not on the list; list bill used: {r['title']}")
+        more = also_billed(r["title"], ev.get("description"), [p["name"] for p in perfs])
+        if more and re.search(r"featured musicians include", ev.get("description") or "", re.I):
+            perfs = []                   # the 'artist' is the event's own title
+        perfs += [{"name": x, "role": "support" if perfs else "headliner"} for x in more]
+        starts = re.search(r"show starts (?:promptly )?at (\d{1,2}(?::\d\d)?\s*[ap]m)", ev.get("description") or "", re.I)
         m = re.search(r"/event/(?:[^/]+/)*?([0-9A-F]{16})|/(\d{6,})", r["ticket_url"] or "")
         items.append({
             "title": r["title"], "date": r["date"].isoformat(), "date_raw": r["date_raw"],
-            "time_text": None if is_doors else label or None,
+            "time_text": (starts.group(1) if starts else None) if is_doors else label or None,
             "doors_text": label if is_doors else ev.get("doors_text"),
             "event_url": r["event_url"], "ticket_url": r["ticket_url"],
             "ticket_platform": ("ticketmaster" if "ticketmaster" in (r["ticket_url"] or "") else

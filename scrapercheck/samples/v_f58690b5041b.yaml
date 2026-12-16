@@ -1,92 +1,94 @@
 collector: v_f58690b5041b
-name: "Jazz at Lincoln Center (+ Dizzy's Club)"
-checked_at: "2026-12-14T00:32Z"
-checked_by: claude-hand-check
+name: Jazz at Lincoln Center
+checked_at: 2026-12-16T18:00Z
+checked_by: claude-checker-jf1
 pages:
-  - https://jazz.org/concerts-events/calendar/
-  - https://ticketing.jazz.org/21940/21943
-  - https://ticketing.jazz.org/21940/21944
-  - https://ticketing.jazz.org/21954/21955
-  - https://ticketing.jazz.org/21967/21970
-notes: >-
-  Calendar is a month grid; clicking a day shows "Events on <date>" with local times (e.g. 7:00 pm) and a color
-  for room (red = Dizzy's, blue = Main Stage). Clicking an entry opens a ticketing.jazz.org page per set with the
-  date/time, description, PERFORMANCE LINEUP and seating prices (or "Sold Out!"). Times are New York local as shown.
-  Night 1 restricted to room Dizzy's: on Dec 16 the calendar shows Big Band Holidays (JLCO with Catherine Russell and
-  Georgia Heers) 7:00 pm on Main Stage and The Pan-American Nutcracker Suite at Dizzy's at 7:00 pm and 9:00 pm; the
-  two Dizzy's sets are recorded as two events because each has its own ticketing page and prices. Dec 21 and Dec 27
-  samples are Dizzy's shows (only Dizzy's entries listed those days); both pages say "Sold Out!" and show no prices.
-  Dizzy's pages also state a $25 food/beverage minimum per person. No doors time or age policy seen on the pages
-  read. Cookie banner and a newsletter popup were closed without consenting.
+- https://jazz.org/concerts-events/calendar/
+- https://ticketing.jazz.org/22183/22184
+- https://ticketing.jazz.org/22186/22187
+- https://ticketing.jazz.org/22068/22069
+notes: Month calendar lists each performance; ticketing pages have a PERFORMANCE LINEUP list.
 nights:
-  - date: "2026-12-16"
-    room: "Dizzy's"
+- date: '2027-01-12'
+  room: null
+- date: '2027-01-13'
+  room: null
+- date: '2027-01-20'
+  room: null
 events:
-  - date: "2026-12-16"
-    starts: ["19:00"]
-    room: "Dizzy's"
-    page: https://jazz.org/concerts-events/calendar/
-    event_url: https://ticketing.jazz.org/21940/21943
-    title_raw: "The Pan-American Nutcracker Suite: Joe McCarthy's NY Afro Bop Alliance Big Band"
-    event_name: "The Pan-American Nutcracker Suite"
-    performers: [Joe McCarthy, John Walsh, John Chudoba, Jason Prover, Diego Urcola, Joe Fiedler, John Yao, Sam Blakeslee, James Borowski, Dave Pietro, Andrew Gould, Steve Kenyon, Luis Hernandez, Frank Basile, Alex Brown, Boris Kozlov, Vinny Valentino, Victor Rendon]
-    performers_from: lineup
-    price: {free: false, min: 30.0, max: 60.0, text: "Table Seating $30.00 - $60.00; Bar Seating $30.00 - $60.00"}
-    ticket_url: https://ticketing.jazz.org/21940/21943
-    doors: null
-    status: scheduled
-    age: null
-    performer_links: {}
-    unsure: [performers]
-    note: "Page date 'Wednesday, Dec 16, 2026 7:00PM'. Lineup lists Nick Marchione marked '12/15 only', excluded here; lineup is for the run, not confirmed per set. $25 food/beverage minimum per person at Dizzy's not included in price."
-  - date: "2026-12-16"
-    starts: ["21:00"]
-    room: "Dizzy's"
-    page: https://jazz.org/concerts-events/calendar/
-    event_url: https://ticketing.jazz.org/21940/21944
-    title_raw: "The Pan-American Nutcracker Suite: Joe McCarthy's NY Afro Bop Alliance Big Band"
-    event_name: "The Pan-American Nutcracker Suite"
-    performers: [Joe McCarthy, John Walsh, John Chudoba, Jason Prover, Diego Urcola, Joe Fiedler, John Yao, Sam Blakeslee, James Borowski, Dave Pietro, Andrew Gould, Steve Kenyon, Luis Hernandez, Frank Basile, Alex Brown, Boris Kozlov, Vinny Valentino, Victor Rendon]
-    performers_from: lineup
-    price: {free: false, min: 30.0, max: 55.0, text: "Table and Bar Seating $30.00 - $55.00"}
-    ticket_url: https://ticketing.jazz.org/21940/21944
-    doors: null
-    status: scheduled
-    age: null
-    performer_links: {}
-    unsure: [performers]
-    note: "Same lineup caveat as the 7:00 PM set (Nick Marchione '12/15 only' excluded)."
-  - date: "2026-12-21"
-    starts: ["19:00"]
-    room: "Dizzy's"
-    page: https://jazz.org/concerts-events/calendar/
-    event_url: https://ticketing.jazz.org/21954/21955
-    title_raw: "Matt Wilson’s Christmas Tree-O"
-    event_name: "Matt Wilson’s Christmas Tree-O"
-    performers: [Jeff Lederer, Paul Sikivie, Matt Wilson]
-    performers_from: lineup
-    price: null
-    ticket_url: https://ticketing.jazz.org/21954/21955
-    doors: null
-    status: sold_out
-    age: null
-    performer_links: {}
-    unsure: []
-    note: "Page date 'Monday, Dec 21, 2026 7:00PM', shows 'Sold Out!' and no prices. Also a 9:00 PM set the same night. Lineup order as on page: Jeff Lederer (saxophone), Paul Sikivie (bass), Matt Wilson (drums)."
-  - date: "2026-12-27"
-    starts: ["17:00"]
-    room: "Dizzy's"
-    page: https://jazz.org/concerts-events/calendar/
-    event_url: https://ticketing.jazz.org/21967/21970
-    title_raw: "Carlos Henriquez Nonet"
-    event_name: "Carlos Henriquez Nonet"
-    performers: [Carlos Henriquez, Marshall Gilkes, Melissa Aldana, Mike Rodriguez, Terell Stafford, Anthony Almonte, Jeremy Bosch, Robert Rodriguez, Obed Calvaire]
-    performers_from: lineup
-    price: null
-    ticket_url: https://ticketing.jazz.org/21967/21970
-    doors: null
-    status: sold_out
-    age: null
-    performer_links: {}
-    unsure: []
-    note: "Page date 'Sunday, Dec 27, 2026 5:00PM', shows 'Sold Out!' and no prices. Also a 7:30 PM set the same night."
+- date: '2027-01-12'
+  starts:
+  - '19:00'
+  - '21:00'
+  room: Dizzy's Club
+  page: https://ticketing.jazz.org/22183/22184
+  event_url: https://ticketing.jazz.org/22183/22184
+  title_raw: 'Ertegun Jazz Hall of Fame: Celebrating Nancy Wilson with Denise Thimes, George Cables, Rufus Reid and Roy McCurdy'
+  event_name: 'Ertegun Jazz Hall of Fame: Celebrating Nancy Wilson with Denise Thimes, George Cables, Rufus Reid and Roy McCurdy'
+  performers:
+  - Denise Thimes
+  - George Cables
+  - Rufus Reid
+  - Roy McCurdy
+  performers_from: lineup
+  price:
+    free: null
+    min: 30
+    max: 60
+    text: 'Table Seating: $30.00 - $60.00; Bar Seating: $30.00 - $60.00'
+  ticket_url: https://ticketing.jazz.org/22183/22184
+  status: scheduled
+  unsure: []
+  note: 7 pm set page read; 9 pm set from the calendar. $30 is the student reservation.
+  doors: null
+  age: null
+- date: '2027-01-13'
+  starts:
+  - '19:00'
+  - '21:00'
+  room: Dizzy's Club
+  page: https://ticketing.jazz.org/22186/22187
+  event_url: https://ticketing.jazz.org/22186/22187
+  title_raw: 'Ertegun Jazz Hall of Fame: Celebrating Willie “The Lion” Smith with ELEW'
+  event_name: 'Ertegun Jazz Hall of Fame: Celebrating Willie “The Lion” Smith with ELEW'
+  performers:
+  - ELEW
+  performers_from: lineup
+  price:
+    free: null
+    min: 30
+    max: 55
+    text: 'Table Seating: $30.00 - $55.00; Bar Seating: $30.00 - $55.00'
+  ticket_url: https://ticketing.jazz.org/22186/22187
+  status: scheduled
+  unsure: []
+  note: 7 pm set page read; 9 pm set from the calendar. $30 is the student reservation.
+  doors: null
+  age: null
+- date: '2027-01-20'
+  starts:
+  - '19:00'
+  - '21:00'
+  room: Dizzy's Club
+  page: https://ticketing.jazz.org/22068/22069
+  event_url: https://ticketing.jazz.org/22068/22069
+  title_raw: Sachal Vasandani with Special Guest Geoffrey Keezer
+  event_name: Sachal Vasandani with Special Guest Geoffrey Keezer
+  performers:
+  - Sachal Vasandani
+  - Geoffrey Keezer
+  - Russell Hall
+  - Roberto Vizcaino Jr
+  - Mike Rodriguez
+  performers_from: lineup
+  price:
+    free: null
+    min: 30
+    max: 55
+    text: 'Table Seating: $30.00 - $55.00; Bar Seating: $30.00 - $55.00'
+  ticket_url: https://ticketing.jazz.org/22068/22069
+  status: scheduled
+  unsure: []
+  note: 7 pm set page read; 9 pm set from the calendar. $30 is the student reservation.
+  doors: null
+  age: null
