@@ -1,0 +1,20 @@
+# Crown Hill Theatre: side work (vet-venue-map-work), custom site (Squarespace page typed as text; tickets on
+# Eventim/SeeTickets, which have no collector here). Rough draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_e67827c3d5df
+name: Crown Hill Theatre
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: date_lines
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://crownhilltheatre.com/calendar
+  date_line: ^(?P<date>[A-Z][a-z]{2,8}\.? \d{1,2},? \d{4})$
+  title_offset: -1
+  start_after: ^upcoming events$
+  exclude_title_all: \bpop up\b|\bwatch party\b|\bservice social\b
+note: 'Calendar page: title, then "December 18, 2026", then a Tickets or RSVP button. No times on the list (they are on
+  the ticket pages). Event space: parties and pop-ups are listed too; pop-ups and socials are dropped by title, while
+  parties with a music style in the title (Afrobeat, Soca) are kept for the event pipeline to judge.'

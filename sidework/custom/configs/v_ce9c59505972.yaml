@@ -1,0 +1,18 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_ce9c59505972
+name: Irving Plaza
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: jsonld
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.livenation.com/venue/KovZpaFPje/irving-plaza-powered-by-verizon-5g-events
+    note: >-
+      Live Nation venue page on livenation.com (the venue.irvingplaza.com page draws its list in the browser and
+      has no JSON-LD). The page carries one schema.org MusicEvent JSON-LD block per show (name,
+      start with offset, performers, livenation.com event link), so the repo's jsonld reader is enough. Live Nation
+      tags comedy nights as MusicEvent too; they are kept. Tickets are sold on Ticketmaster; no prices in the JSON-LD.

@@ -1,0 +1,19 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_628ed7ce8d0e
+name: Moondog HiFi
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: date_lines
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.moondoghifi.com/events
+    date_line: '^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s+(?P<date>[a-z]+\s+\d{1,2},\s*\d{4})$'
+    title_offset: 1
+    note: >-
+      Wix site, but the list is a custom block, not the Wix Events app: "Tuesday, December 15, 2026", then the
+      title. The times shown on the page do not match the blurbs (a 5pm night shows "2:00 PM"), so no time is read;
+      shows get the date only.

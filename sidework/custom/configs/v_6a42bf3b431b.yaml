@@ -1,0 +1,16 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_6a42bf3b431b
+name: Common Ground Bar
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: wix_warmup
+    tier: 2
+    url_role: venue_calendar
+    mode: events
+    urls:
+      - https://www.commongroundnyc.com/
+    note: >-
+      Wix Events widget on the home page; mostly bar specials with no date, which are skipped. Events come from the page's wix-warmup-data JSON (no extra request); times converted from UTC.

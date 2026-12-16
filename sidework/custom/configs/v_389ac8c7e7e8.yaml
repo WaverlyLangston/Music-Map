@@ -1,0 +1,19 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_389ac8c7e7e8
+name: St. Monica-St. Elizabeth of Hungary
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: text_lines
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.stelmo79.org/concertseries
+    date_line: '^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s+(?P<date>[a-z]+\s+\d{1,2},\s*\d{4})\s+at\s+\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\s*[–—-]?\s*(?P<rest>.*)$'
+    stop_at: '^previous concerts$'
+    note: >-
+      Wix site; the concert series page is plain text, one line per concert ("FRIDAY, DECEMBER 11, 2026 at 7PM – The Annual Christmas Concert"), not
+      the Wix Events app. The time in the line (3PM or 7PM) is not read yet. Free concerts, no ticket links. One season entry has a wrong year on the site (April 2026
+      in the 2026-2027 season) and falls outside the window.

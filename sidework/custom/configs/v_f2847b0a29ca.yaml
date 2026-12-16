@@ -1,0 +1,18 @@
+# Christ and St. Stephen's Church: side work (vet-venue-map-work), custom site (Squarespace page typed as text).
+# Rough draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_f2847b0a29ca
+name: Christ and St. Stephen's Church
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: date_lines
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://csschurch.org/upcoming-music-events
+  date_line: ^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s+(?P<date>[a-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)\s*[—–-]\s*(?P<time>\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)
+  title_offset: -1
+  start_after: ^upcoming music events$
+note: '"Upcoming Music Events" page: a bold title, then "Monday, December 14 — 7:30 PM", then the blurb with
+  "Admission: $85" (price not read yet). Presenter names sit on the line above the title and are not used.'

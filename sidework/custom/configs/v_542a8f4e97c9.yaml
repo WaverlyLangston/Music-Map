@@ -1,0 +1,21 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_542a8f4e97c9
+name: The Klein Memorial Auditorium
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: date_lines
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.theklein.org/
+    date_line: '^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*day,\s+(?P<date>[a-z]+\s+\d{1,2},\s*\d{4})$'
+    title_offset: -1
+    time_offset: 1
+    note: >-
+      Bridgeport, CT. Home page list of headings: title (sometimes over two headings, only the second is read), date
+      ("SATURDAY, DECEMBER 19, 2026"), time ("7:30PM"; with two shows "4:00PM & 6:00PM" only the first is read).
+      Weekend runs typed as one line ("SATURDAY, MARCH 13 & SUNDAY, MARCH 14, 2027") are not read. Tickets are sold
+      through Fever and other sellers, not read. Dance and theatre are kept; the music filter is left for vetting.

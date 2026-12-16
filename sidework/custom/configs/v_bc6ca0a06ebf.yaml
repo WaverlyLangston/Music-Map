@@ -1,0 +1,27 @@
+# Young Ethel's: side work (vet-venue-map-work), custom site (hand-built React page rendered on the server). Rough
+# draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_bc6ca0a06ebf
+name: Young Ethel's
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: wp_cards
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://www.youngethels.com/events
+  html:
+    item: ul.list-none > li
+    title: span.block
+    time_text: time
+    date_ancestor: li:has(> time.font-black)
+    date_in_ancestor: time.font-black
+  include_title: \(music\)\s*$
+  exclude_title_all: ^tba\b|\btrivia\b|\bkaraoke\b|open mic
+  title_performers:
+    patterns: ['^(?:.*?\bfeat\.?\s+)?(?P<headliner>.+?)\s*\(music\)\s*$']
+    sep: \s*//\s*
+note: 'Events page: one block per day ("FRI 12/18"), then time and "TITLE (Category)" lines. The bar books comedy,
+  readings, drag, trivia and open mics too; only "(Music)" lines are kept, and "TBA" music slots are dropped. Acts in a
+  bill are separated by "//"; "feat" bills keep only the acts after "feat". Titles keep the "(Music)" tag for now.'

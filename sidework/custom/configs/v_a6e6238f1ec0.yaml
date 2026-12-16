@@ -1,0 +1,19 @@
+# Advent Lutheran Church: side work (vet-venue-map-work), Music Mondays series site (musicmondays.org, Squarespace
+# page typed as text). Rough draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_a6e6238f1ec0
+name: Advent Lutheran Church
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: text_lines
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://www.musicmondays.org/
+  date_line: ^(?P<date>(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s+\d{1,2})\s*:?\s*(?P<rest>.*)$
+  start_after: ^\d{4}.\d{4} season$
+  stop_at: ^[“"]$
+note: 'Music Mondays, the free monthly concert series held at Advent Lutheran (Broadway at 93rd St): the season list on
+  the home page ("DEC 7: Cantus Vocal Ensemble", some names broken over two lines). No year on the lines (the window''s
+  year is used) and no times on the list. A second list further down (another series with years) is not read.'

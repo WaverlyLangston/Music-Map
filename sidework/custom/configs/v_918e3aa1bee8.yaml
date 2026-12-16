@@ -1,0 +1,24 @@
+# Kaufman Music Center: side work (vet-venue-map-work), custom site, month-grid calendar. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_918e3aa1bee8
+name: Kaufman Music Center
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: month_grid
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://www.kaufmanmusiccenter.org/kc/calendar/{year}/{mm}/
+  html:
+    day_cell: div.day
+    day_number: div.date
+    item: .entries a.entry
+    title: span.title
+    time_text: strong
+    event_url: '@href'
+  exclude_title_all: \bclosed\b|holiday break
+note: 'Whole-building calendar (Merkin Hall and the school halls): month grid, one link per event with its time and title;
+  the day cell holds only the day number, so the month comes from the URL. No performers split from titles yet; prices are
+  on the event pages.'

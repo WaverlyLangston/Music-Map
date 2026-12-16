@@ -1,0 +1,17 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_d85aa9a10a2c
+name: Irish Repertory Theatre
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: spektrix
+    tier: 2
+    url_role: venue_api
+    client: irishrep
+    page_url: https://irishrep.org/whats-on/
+    note: >-
+      Same Spektrix reader as Symphony Space. A theatre: plays run many nights, so most December rows are play
+      performances. No genre filter yet (the event attributes were not checked); the music filter and how to treat
+      long play runs are left for the vetting pass.

@@ -1,0 +1,23 @@
+# 11th St. Bar: side work (vet-venue-map-work), SpotHopper restaurant-site template (no SpotHopper collector exists).
+# Rough draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_3fc10bae2b34
+name: 11th St. Bar
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: html
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://11thstbar.com/new-york-east-village-11th-st-bar-events
+  html:
+    item: div.event-text-holder
+    title: h2
+    start: var.atc_date_start
+    end: var.atc_date_end
+  exclude_title_all: \bvs\.?\s|premier league|\bclosed\b|^open for\b|\btrivia\b|\bkaraoke\b|watch party
+note: 'SpotHopper template: one .event-text-holder per date (recurring nights are listed once per date), with an
+  add-to-calendar block giving start and end in New York time. Football matches, "Open for Christmas Eve" and closures are
+  dropped. Titles are the act or the night''s name (Monday jazz, Sunday Irish session); no performers split, no prices.
+  Other SpotHopper venues in the inventory (Mehanata, The Laurels, Fandi Mata, Margarita Island) may share the template.'

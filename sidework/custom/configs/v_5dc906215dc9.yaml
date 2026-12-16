@@ -1,0 +1,23 @@
+# H0l0: side work (vet-venue-map-work), custom site (Next.js + MUI page rendered on the server). Rough draft, not
+# vetted. Kept out of config/venuesites until vetted.
+venue_id: v_5dc906215dc9
+name: H0l0
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: html
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://h0l0.nyc
+  html:
+    item: div:has(> h2.MuiTypography-h2)
+    title: h2
+    date: h2 ~ p
+    ticket_url: a[href*="ra.co/events"]
+  exclude_title_all: \bclosed\b|\bprivate event\b
+note: 'Home page lists upcoming nights: h2 title, "Fri, Dec 18 10:00pm", then a lineup or blurb, and a Resident Advisor
+  ticket link. The page has no year; the window''s year is used (a night in early January would be read as the wrong
+  year once the window moves). Selectors lean on MUI class names, which can change on a redeploy. Club nights (DJs): the
+  map''s DJ rule (M5) is left to the event pipeline. Lineups are not split into performers yet.'

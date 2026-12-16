@@ -1,0 +1,80 @@
+name: sidework-custom
+# Side work (vet-venue-map-work): rough per-site collectors for custom venue sites (no shared platform), tested
+# without touching the daily venue-site collection. Runs only on pushes to the custom-collector branch that change
+# sidework/custom/run.txt (first word: fetch URL... or collect [venue ids]). Outputs go to the separate custom-out
+# branch (and an artifact); nothing is pushed to main. No schedule.
+# The collect job copies sidework/custom/configs/*.yaml into config/venuesites/ inside this runner only.
+on:
+  push:
+    branches: [custom-collector]
+    paths: ["sidework/custom/run.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sidework-custom
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: custom-collector }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt pyyaml pytest
+      - name: Run
+        run: |
+          set -o pipefail
+          export MUSICMAP_PRIVATE="$RUNNER_TEMP/private"
+          MODE=$(head -n1 sidework/custom/run.txt | awk '{print $1}')
+          ARGS=$(head -n1 sidework/custom/run.txt | cut -s -d' ' -f2-)
+          mkdir -p sidework_out
+          if [ "$MODE" = "none" ]; then
+            true
+          elif [ "$MODE" = "fetch" ]; then
+            python -m sidework.custom.fetch $ARGS 2>&1 | tee sidework_out/log.txt
+            cp -r sidework/custom/fetch_out sidework_out/ || true
+          elif [ "$MODE" = "collect" ]; then
+            IDS=""
+            if [ -n "$ARGS" ]; then CFGS=""; for a in $ARGS; do CFGS="$CFGS sidework/custom/configs/$a.yaml"; done; else CFGS=$(ls sidework/custom/configs/v_*.yaml); fi
+            for f in $CFGS; do cp "$f" config/venuesites/; IDS="$IDS $(basename "$f" .yaml)"; done
+            python -m musicmap.venuesite collect $IDS 2>&1 | tee sidework_out/log.txt
+            for i in $IDS; do
+              cp "data/venuesites/observations/$i.parquet" sidework_out/ 2>/dev/null || true
+              for r in data/venuesites/runs/*/"$i".*; do [ -f "$r" ] && mkdir -p "sidework_out/runs/$(basename "$(dirname "$r")")" && cp "$r" "sidework_out/runs/$(basename "$(dirname "$r")")/"; done
+            done
+            for i in $IDS; do d="$MUSICMAP_PRIVATE/venuesites/raw/$i"; [ -d "$d" ] && mkdir -p sidework_out/raw && cp -r "$d" "sidework_out/raw/$i"; done
+            python -m sidework.wordpress.dump $IDS > sidework_out/shows.txt 2>&1 || true
+            SAMPLES=""
+            for i in $IDS; do [ -f "sidework/custom/samples/$i.yaml" ] && cp "sidework/custom/samples/$i.yaml" scrapercheck/samples/ && SAMPLES="$SAMPLES $i"; done
+            if [ -n "$SAMPLES" ]; then
+              python -m scrapercheck.score $SAMPLES --out sidework_out/score 2>&1 | tee sidework_out/score.txt || true
+            fi
+          else
+            echo "unknown mode '$MODE'"; exit 1
+          fi
+      - name: Keep the outputs on the custom-out branch only
+        if: always()
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q -- config data scrapercheck 2>/dev/null || true; git clean -fdq config data scrapercheck sidework
+          git fetch -q --depth=1 origin custom-out 2>/dev/null && git checkout -q -B custom-out FETCH_HEAD || git checkout -q --orphan custom-out
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sidework_out -exec rm -rf {} +
+          RUN="runs/$(date -u +%Y%m%dT%H%M%S)-${{ github.run_id }}"
+          mkdir -p "$RUN" && cp -r sidework_out/. "$RUN"/ && rm -rf sidework_out
+          rm -rf latest && cp -r "$RUN" latest
+          git add -A runs latest
+          git commit -qm "sidework-custom output (run ${{ github.run_id }})"
+          for i in 1 2 3; do git push -q origin HEAD:custom-out && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sidework-custom-${{ github.run_id }}
+          path: runs
+          retention-days: 14
+          if-no-files-found: ignore

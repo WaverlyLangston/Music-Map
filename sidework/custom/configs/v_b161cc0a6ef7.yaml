@@ -1,0 +1,25 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_b161cc0a6ef7
+name: The Stone Pony
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: html
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.stoneponyonline.com/calendar/
+    html:
+      item: div.eventon_list_event
+      title: '.evo_event_schema span[itemprop="name"]'
+      start: 'meta[itemprop="startDate"]@content'
+      end: 'meta[itemprop="endDate"]@content'
+      event_url: 'a[itemprop="url"]@href'
+      status_text: 'meta[itemprop="eventStatus"]@content'
+    note: >-
+      EventON (WordPress events plugin) list on the calendar page. Read from EventON's hidden microdata
+      (startDate "2026-12-18T19:00", the venue's wall clock). The page's JSON-LD has broken dates
+      ("2026-12-18T19-19-00-00") and must not be used. Asbury Park, NJ. These selectors should fit other EventON
+      sites too (Hammerstein Ballroom, Row House were tagged EventON).

@@ -1,0 +1,18 @@
+# The Church of Saint Mary the Virgin: side work (vet-venue-map-work), custom site (Squarespace page typed as text).
+# Rough draft, not vetted. Kept out of config/venuesites until vetted.
+venue_id: v_a5f335684ccc
+name: The Church of Saint Mary the Virgin
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: text_lines
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://www.stmvirgin.org/concerts
+  date_line: ^(?P<date>[A-Z][a-z]{2,8}\.? \d{1,2},? \d{4})\s*[-–—]?\s*(?P<rest>.*)$
+  exclude_title_all: \bplay\b
+note: 'The 2026-2027 "Concerts & Events" page lists rental concerts as text: a "December 5, 2026 -" line, then the
+  presenter or ensemble on the next line. No times or prices (they are on the presenters'' own sites); "Offerings" is a
+  recurring series whose content is not named. The play "Paint My Eyes" is dropped (theatre).'

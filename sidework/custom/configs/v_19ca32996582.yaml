@@ -1,0 +1,17 @@
+# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
+# Kept out of config/venuesites until vetted.
+venue_id: v_19ca32996582
+name: Symphony Space
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: spektrix
+    tier: 2
+    url_role: venue_api
+    client: symphonyspace
+    page_url: https://www.symphonyspace.org/events
+    include_genre: '^music$'
+    note: >-
+      Spektrix public API (instances for the window, then each event). Music genre only; talks, film, comedy and
+      theatre are dropped. Includes rental music events (visiting presenters). No prices or performer split.
