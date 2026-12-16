@@ -30,6 +30,8 @@ PAGES = Path(__file__).with_name("pages.yaml")
 BOT_RX = re.compile(r"verify you are human|are you a robot|captcha|access denied|just a moment|"
                     r"attention required|request blocked|enable javascript and cookies|queue-it|waiting room", re.I)
 MAX_CHARS = 250_000
+AD_RX = re.compile(r"doubleclick|googlesyndication|google\.com/recaptcha|facebook|twitter|youtube|vimeo|"
+                   r"googletagmanager|hotjar|intercom|hubspot|klaviyo|about:blank", re.I)
 PAUSE_S = 3.0
 
 _robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
@@ -56,10 +58,10 @@ def allowed(url: str) -> bool:
 def grab(page, url: str) -> dict:
     status = None
     try:
-        resp = page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+        resp = page.goto(url, wait_until="domcontentloaded", timeout=40_000)
         status = resp.status if resp else None
         try:
-            page.wait_for_load_state("networkidle", timeout=25_000)
+            page.wait_for_load_state("networkidle", timeout=12_000)
         except Exception:  # noqa: BLE001  (busy pages never go idle; carry on with what has drawn)
             pass
         page.wait_for_timeout(2500)
@@ -74,15 +76,16 @@ def grab(page, url: str) -> dict:
         parts.append(("main", page.inner_text("body")))
     except Exception:  # noqa: BLE001
         parts.append(("main", ""))
-    for fr in page.frames[1:]:
+    frames = [fr for fr in page.frames[1:] if not AD_RX.search(fr.url or "")][:6]
+    for fr in frames:
         try:
-            t = fr.inner_text("body", timeout=5000)
+            t = fr.inner_text("body", timeout=3000)
             if t and len(t.strip()) > 40:
                 parts.append((fr.url, t))
         except Exception:  # noqa: BLE001
             pass
     links = []
-    for fr in page.frames:
+    for fr in [page.main_frame, *frames]:
         try:
             for text, href in fr.eval_on_selector_all(
                     "a[href]", "els => els.map(e => [(e.innerText||e.getAttribute('aria-label')||'').trim(), e.href])"):
@@ -124,9 +127,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--out", default="sidework_out/snap")
+    ap.add_argument("--shard", default="0/1", help="k/n: only every n-th venue starting at k (parallel runs)")
     a = ap.parse_args(argv)
     pages = yaml.safe_load(PAGES.read_text())
-    ids = [i for i in pages if not a.ids or i in a.ids]
+    k, n = (int(x) for x in a.shard.split("/"))
+    ids = [i for i in pages if not a.ids or i in a.ids][k::n]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     index = ["venue_id\tn\turl\tfinal\thttp\tchars\tbot_check\tnote"]
@@ -135,6 +140,7 @@ def main(argv=None) -> int:
         br = p.chromium.launch()
         ctx = br.new_context(user_agent=USER_AGENT, viewport={"width": 1280, "height": 2000}, locale="en-US",
                              timezone_id="America/New_York")
+        ctx.set_default_timeout(15_000)
         page = ctx.new_page()
         for vid in ids:
             for n, url in enumerate(pages[vid].get("pages") or []):
@@ -150,7 +156,7 @@ def main(argv=None) -> int:
                 print(vid, n, g.get("status"), chars, "BOT" if bot else "", url, flush=True)
                 time.sleep(PAUSE_S)
         br.close()
-    (out / "index.tsv").write_text("\n".join(index) + "\n")
+    (out / f"index-{k}.tsv").write_text("\n".join(index) + "\n")
     return 0
 
 

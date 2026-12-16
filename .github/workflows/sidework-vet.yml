@@ -48,7 +48,9 @@ jobs:
           if [ "$MODE" = "snapshot" ]; then
             pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
             # shellcheck disable=SC2086
-            python -m sidework.vet.snapshot $IDS --out sidework_out/snap 2>&1 | tee sidework_out/log.txt
+            for k in 0 1 2 3 4 5; do python -m sidework.vet.snapshot $IDS --shard $k/6 --out sidework_out/snap > sidework_out/log-$k.txt 2>&1 & done
+            wait
+            cat sidework_out/snap/index-*.tsv > sidework_out/snap/index.tsv || true
           elif [ "$MODE" = "collect" ]; then
             # shellcheck disable=SC2086
             python -m musicmap.venuesite side ${IDS:-all} 2>&1 | tee sidework_out/log.txt
