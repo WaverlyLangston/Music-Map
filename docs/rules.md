@@ -19,6 +19,7 @@ threshold · **S** display (what is shown and how).
 | G5 | F | Venue stages obey robots.txt and use no API keys. Event stages record robots.txt and may use free API keys. | `musicmap/fetch.py`, `musicmap/events/` | 2026-12-02 |
 | G6 | D | NYC = the five boroughs. | `musicmap/eventscope.py` (M7), venue geo rules | 2026-12-01 |
 | G7 | D | Quality figures are Claude's self-estimates unless a person checked them. | docs | 2026-12-01 |
+| G8 | D | **One window:** every pipeline collects and publishes the dates in `config/window.json` (now 2027-01-01 to 2027-02-28). Earlier months are frozen in `data/archive/<month>/`. Every run is started by a session; nothing is scheduled. | `musicmap/window.py` | 2026-12-16 |
 
 ## V — Venues ([docs/venues/](venues/README.md))
 
@@ -110,6 +111,8 @@ threshold · **S** display (what is shown and how).
 | VS6 | F | **Titles:** `title_raw` keeps the published title; the event name is the clean name. Performers may be split out of a title only with a per-venue pattern in config (`title_performers`) verified by the checker. `event_type` only from the site's own words. Check-only second sources are never emitted. | `venuesite/extract.py`, `emit.py` | 2026-12-11 |
 | VS7 | F | **Dates from a venue site:** an accepted venue site alone confirms an event's date (confidence 0.97, as one seller or aggregator), so venue-only shows are displayable. | `eventdisplay/build.py choose_date` | 2026-12-11 |
 | VS8 | F | **Superseded listings:** at a venue with an accepted venue site, a map event that no venue-site observation backs and that sits on the same date and start as a venue-site event is left off the map (`data/linking/review/superseded_by_venue_site.csv`). | `linking/outputs.py` | 2026-12-11 |
+| VS9 | F | **Past nights stay:** sites drop nights once they pass, so emit keeps nights before the latest run's date from earlier runs under the same config. | `venuesite/emit.py` `latest_run()` | 2026-12-15 |
+| VS10 | F | **Side collectors** (`sidework/`, not vetted) write to `data/venuesites/side/` and are never emitted until they pass acceptance and their config moves to `config/venuesites/`. | `venuesite/collect.py` `use_side()` | 2026-12-16 |
 
 ## L — Linking ([docs/linking/](linking/README.md))
 
@@ -136,7 +139,7 @@ no choosing: it places each string in its slot, and a null value means the slot 
 | A5 | S | Date: "Sat Dec 12", on the real calendar day of the start (after-midnight sets on the next day). | export `fmt_day()`, `start_at()` | 2026-12-06 |
 | A6 | S | **Price:** the display price (P6), "Free", or "price not listed". | export `price_text()` | 2026-12-07 |
 | A7 | S | Link: the ticket link labelled "tickets", else the event page labelled "event page", else none. | export | 2026-12-06 |
-| A8 | F | Cancelled and postponed events are left out; sold-out events stay with a sold-out tag. Events from the 1st of the current month on are exported. | export `build()` | 2026-12-06 |
+| A8 | F | Cancelled and postponed events are left out; sold-out events stay with a sold-out tag. Events from the 1st of the current month on are exported, including archived nights before the live window (no gap while a new window is gathered). | export `build()` | 2026-12-06 |
 | A9 | S | Search text = venue name, venue aliases, event name (even when not shown) and performers, folded (lower case, accents removed, "&" → "and"). | export | 2026-12-06 |
 | A10 | S | **Map card = one per venue per night:** venue name; one line per show not yet started, in start order (time + first two performers); a later set of the same act gets its own faint line ("2nd set"); at most three lines, then "+ N more tonight"; the walk/train lines once at the bottom. The lines come from each event's `show` block; the app only drops started shows. Planned, not built yet. | export (planned `show.cardLines`), `map/engine.ts` | 2026-12-10 |
 | VS9 | venue sites | Emit takes each accepted collector's latest run, plus nights before that run's date from earlier runs (latest earlier observation per night/time/title, runs under the same config_version) that the latest run no longer lists — sites drop past nights. | 2026-12-15 |

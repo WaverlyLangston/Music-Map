@@ -1,5 +1,7 @@
 # Scrapercheck vs accepted venues — reconcile (2026-12-15)
 
+> **Retired 2026-12-16.** Open items now live in [docs/QUEUE.md](../QUEUE.md); this file stays as the detail behind them. Add nothing new here.
+
 Scored `scrapercheck/samples/` (hand-read 2026-12-14, Claude duet) against fresh runs (49700901962) for the accepted
 venues that showed core-field differences. Overall: 170/174 sampled shows found, 94% of core fields right.
 

@@ -1,5 +1,7 @@
 # Prompt: venue sites, round 2: improve the 20 accepted venues, then expand via existing platform collectors
 
+> **Retired 2026-12-16.** Open items now live in [docs/QUEUE.md](../../QUEUE.md); this file stays as the detail behind them. Add nothing new here.
+
 Read `claude/music-map-playbook.md`, `claude/venue-site-record.md` and `claude/venue-site-collection-prompt.md`. Then,
 in `WaverlyLangston/Music-Map`, read `docs/venuesites/` (README, playbook, data-contract, platforms, lessons-learned,
 open-decisions, blocked-sites, prompts/decisions-log) and `docs/rules.md`. Carry on the venue-sites process with the

@@ -1,5 +1,7 @@
 # Venue sites — future work (flagged 2026-12-15, Waverly)
 
+> **Retired 2026-12-16.** Open items now live in [docs/QUEUE.md](../QUEUE.md); this file stays as the detail behind them. Add nothing new here.
+
 Not scheduled; pick up when Waverly says so.
 
 1. **Side collectors through acceptance** (`sidework/`, all marked not vetted): AEG Presents (Racket, Webster Hall,

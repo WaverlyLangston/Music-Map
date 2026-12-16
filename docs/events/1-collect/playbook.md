@@ -48,16 +48,12 @@ automatically at the end of every collector; `images:<source>` backfills. Paid v
   `BANDSINTOWN_APP_ID`, `JAMBASE_KEY`, `SONGKICK_KEY`. `keys` reports which exist (names only).
 - **Private repo** `WaverlyLangston/Music-Map-private` must exist with a main branch. Without the token, private rows
   go to a 90-day Actions artifact instead.
-- **Month:** the code is written for December 2026. For another month change these (search for `2026-12`,
-  `December`, `DEC`):
-  - `musicmap/events/schema.py` `WINDOW` (the filter every collector uses);
-  - `musicmap/events/collectors.py`: `DEC` day list (DoNYC and Songkick day pages), nyc-noise month URL
-    (`nyc-noise.com/2026-12`, twice), NYC Jazz Record PDF parsing (month name and page-header regex; the PDF is whichever issue the homepage links),
-    The Events Calendar API window (`start_date`/`end_date`, Brooklyn Paper/amNY/Classical Voice), Dice and Eventbrite
-    page filters (`st[:7] == "2026-12"`), Eventbrite API filter, SeatGeek and Ticketmaster windows;
-  - `musicmap/events/summary.py` labels; `musicmap/events/probe_urls.txt` dated URLs (only if re-probing).
-  - Then delete `data/events/checkpoints/` so every source starts over, and give the new run its own data folder or
-    accept that rows append (every row carries `run_id`).
+- **Window:** set `start` and `end` in `config/window.json` (rule G8). Every collector, the venue sites and the app
+  export read it through `musicmap/window.py`; nothing else names a month. Before a new window:
+  1. copy the outputs the app reads to `data/archive/<month>/` (as in `data/archive/december-2026/`);
+  2. delete `data/events/observations`, `data/events/checkpoints` and `data/events/stats`, so every source starts over;
+  3. tests always run with the December window (`tests/conftest.py`), because their fixtures are from December.
+  - The NYC Jazz Record PDF is whichever issue the homepage links, so a month appears only once its issue is out.
 
 ## Commands (full run, in order)
 ```bash

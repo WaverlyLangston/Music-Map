@@ -8,7 +8,10 @@ configs, data or workflows.
   module itself is a new file in `musicmap/venuesite/plat/` (found by `adapters.resolve`; no shared code is edited).
 - Test runs: `.github/workflows/sidework-<platform>.yml`, started only by a push that changes
   `sidework/<platform>/run.txt` on the side branch. Output is committed to `sidework/<platform>/out/` on the side branch only, never to main.
-- `claims.csv` lists the venues this side work has taken, so the Venue App project can skip them.
+- `claims.csv` listed the venues this side work had taken. **Retired 2026-12-16:** check venues out in
+  [docs/QUEUE.md](../docs/QUEUE.md) instead.
+- Since 2026-12-16 the drafts also run from main: `scripts/run_venuesites.sh "side,<venue ids|all>"` writes to
+  `data/venuesites/side/`, which `emit` never reads.
 - Bringing a vetted collector into the project (moving configs into `config/venuesites/`, samples into
   `scrapercheck/samples/`, accepting it) is left to Waverly and the Venue App project.
 

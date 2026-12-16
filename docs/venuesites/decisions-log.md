@@ -20,3 +20,10 @@
 - DICE checks ran in the built-in browser on Waverly's desktop (pd2 → pd3 → final). Accepted (11): Union Pool, Pianos, Sleepwalk, Saint Vitus, Cassette, Gold Sounds, The Delancey, Public Records, The Sultan Room, Alphaville, Rough Trade NYC. Madame X: no December music event left after excluding its drag show (held). Basement deferred.
 - 3 Dollar Bill accepted (labeled lineups, Squarespace v15).
 - Scrapercheck reconcile (`scrapercheck-reconcile.md`): Village Vanguard nb-hyphen date ranges fixed (a week had collapsed to one night); the rest are site changes, second-source fields or conventions — listed in `future-work.md`.
+
+## 2026-12-16 — January–February 2027 becomes the live window
+- Window set once, in `config/window.json` (2027-01-01 to 2027-02-28); December frozen in `data/archive/december-2026/`
+  (source commit `c350854`; the git tag could not be pushed from a cloud session, queue item w-9).
+- Claude's choice, for Waverly to confirm: until January 1 the app keeps showing the remaining December nights from the
+  archive next to the new data, so the site doesn't go empty for two weeks (`export_app_data.py`, `--no-archive` turns it off).
+- Side collectors run from main into their own folder (VS10). Open work is tracked only in `docs/QUEUE.md`.

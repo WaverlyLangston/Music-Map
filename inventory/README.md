@@ -2,6 +2,9 @@
 
 An inventory of the 670 ranked venues in `data/venuesites/phase2_rank.csv` that have no collector config in `config/venuesites/` yet. Each venue is sorted by the platform its events live on, with a note on whether the repo already has a collector for that platform, or marked as needing a custom collector.
 
+**To pick work:** the venues an existing collector covers are split into batches in
+[docs/QUEUE.md](../docs/QUEUE.md) (lists in `docs/queue-batches.csv`). Check a batch out there first.
+
 This folder only adds files. It doesn't change any collector, config, workflow or data file.
 
 ## Files

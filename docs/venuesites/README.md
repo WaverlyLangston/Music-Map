@@ -16,7 +16,9 @@ to outrank every other automatic source in the event pipeline. Code `musicmap/ve
 | 7 Rebuild | `bash scripts/eventdedupe_all.sh 4`, `bash scripts/eventdisplay_all.sh`, `bash scripts/run_linking.sh` | local | events, display, map points, core datasets, master source list |
 | 8 Vetting | `python -m musicmap.venuesite.vetting build` → Claude Sheet; `… vetting read <labels.csv>` | local | `data/venuesites/vetting/` |
 Status table: `python -m musicmap.venuesite status` → `data/venuesites/venue_status.csv`.
-The window (December 2026) is set only in `musicmap/venuesite/settings.py` (`VENUESITE_START`/`_END` env vars override).
+The window is the one in `config/window.json` (rule G8; `MUSICMAP_START`/`MUSICMAP_END` override it for a run).
+Side collectors (drafts): `scripts/run_venuesites.sh "side,<ids|all>"` → `data/venuesites/side/`, never emitted.
+Window comparison with December, by script: `python -m musicmap.venuesite.compare` → `data/venuesites/window_compare.csv`.
 
 ## Rules (ids in [docs/rules.md](../rules.md))
 - **VS0** only accepted collectors are emitted (latest run, in-window rows). **VS1** venue-site start time beats

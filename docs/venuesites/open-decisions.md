@@ -1,5 +1,7 @@
 # Venue sites — open decisions (for Waverly)
 
+> **Retired 2026-12-16.** Open items now live in [docs/QUEUE.md](../QUEUE.md); this file stays as the detail behind them. Add nothing new here.
+
 1. **`PRIVATE_DATA_TOKEN`** — set and working (round 2; it was wrongly listed as missing). The workflow pushes raw pages, descriptions and bios to `Music-Map-private/venuesites/`
    only if this repo secret exists (a fine-grained token with write access to Music-Map-private). Without it they go
    to a 90-day Actions artifact, and reparsing from cache needs a refetch.

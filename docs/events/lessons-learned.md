@@ -15,7 +15,7 @@ Actions mechanics.
 3. **Residual duplicates 3.1%** (target 3%) — remaining cases: rows with no or "TBA" venue, date-only vs timed rows,
    one-hour clock disagreements at jazz clubs (JALC/Dizzy's, Mezzrow), and same-source reposts under different titles
    ([audit](2-dedupe/audit.md)). Linking events to the venue dataset would settle the venue-name ones.
-4. **Month is hard-coded** (December 2026) in ~12 places — list in [1-collect/playbook.md](1-collect/playbook.md) "Before a run".
+4. *(Fixed 2026-12-16: `config/window.json`.)* **Month is hard-coded** (December 2026) in ~12 places — list in [1-collect/playbook.md](1-collect/playbook.md) "Before a run".
    Make it one setting before weekly/daily runs.
 5. **Ticketmaster and SeatGeek** never ran (keys pending); RA and Ticketmaster block the link check. Expect big-venue
    coverage to rise once keys arrive.

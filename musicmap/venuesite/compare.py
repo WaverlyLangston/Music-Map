@@ -111,5 +111,5 @@ def run() -> pd.DataFrame:
 if __name__ == "__main__":
     T = run()
     pd.set_option("display.width", 250, "display.max_colwidth", 110)
-    print(f"{date.today()}  window {WINDOW_START}..{WINDOW_END}  venues {len(T)}  flagged {int((T.flags != '').sum())}")
+    print(f"{date.today()}  window {WINDOW_START}..{WINDOW_END}  venues {len(T)}  flagged {int((T['flags'] != '').sum())}")
     print(T[["name", "venue_id", "dec_rows", "rows", "last_date", "dec_week", "week", "flags"]].to_string(index=False))
