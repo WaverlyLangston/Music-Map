@@ -1,3 +1,12 @@
-== venuesite snap jalc_cal|https://jazz.org/concerts-events/calendar/|raw:admin-ajax|raw:sugar_calendar|raw:sugar-calendar-block__form|raw:<script[^>]
-== venuesite sugar pocket_list|https://thepocketnyc.com/calendar/list|(january|february|jan|feb)|raw:query-0-page|raw:wp-json/[a-z-]*event pocket_cal|https://thepocketnyc.com/calendar/|raw:admin-ajax|raw:next-month|raw:data-wp-|raw:<script[^>]
-unknown step sugar
+== venuesite snap jalc_cal|https://jazz.org/concerts-events/calendar/|raw:admin-ajax|raw:sugar_calendar|raw:sugar-calendar-block__form|raw:sugar-calendar.{0 60}js pocket_list|https://thepocketnyc.com/calendar/list|(january|february|jan|feb)|raw:query-0-page|raw:wp-json/[a-z-]*event pocket_cal|https://thepocketnyc.com/calendar/|raw:admin-ajax|raw:next-month|raw:data-wp-|raw:simple-events.{0 60}js
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/__main__.py", line 87, in <module>
+    main(sys.argv[1:])
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/__main__.py", line 78, in main
+    snap(a)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/snap.py", line 23, in snap
+    name, url, *rxs = spec.split("|")
+    ^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected at least 2, got 1)
