@@ -263,7 +263,7 @@ HANDLE_NAME = r"[A-Z0-9][\w'&.!-]*(?:\s+(?:[A-Z0-9][\w'&.!-]*|of|the|and|&|de|la
 
 
 LABEL_RX = re.compile(r"^\W*(?P<lab>hosts?|hosted by|starring|featuring|featured|(?:live\s+)?performances?\s+by|shows?(?:\s+by)?|"
-                      r"music\s+by|sounds?\s+by|beats\s+by|(?:midnight\s+)?djs?|line-?\s?up)(?:\s*[:\-–—]\s*|(?<=by)\s+)(?P<rest>.*)$", re.I)
+                      r"music\s+by|sounds?\s+by|beats\s+by|(?:midnight\s+)?djs?|line-?\s?up)(?:\s*[:\-–—]\s*|(?<=by)\s+|(?<=starring)\s+|(?<=featuring)\s+)(?P<rest>.*)$", re.I)
 LABEL_ROLE = [(re.compile(r"^host", re.I), "host"), (re.compile(r"music|sound|beats|dj", re.I), "support")]
 
 
