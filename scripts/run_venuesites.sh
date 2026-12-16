@@ -5,7 +5,10 @@
 set -e
 cd "$(dirname "$0")/.."
 { echo "$1"; echo "(First line = jobs for the venuesites workflow. $(date -u +%FT%TZ))"; } > triggers/venuesites.txt
-git add -A triggers/ && git commit -qm "trigger venuesites: $1" && git pull -q --rebase -X theirs origin main && git push -q
+git add -A triggers/
+git commit -qm "trigger venuesites: $1" -- triggers/
+git pull -q --rebase --autostash -X theirs origin main
+git push -q origin HEAD:main      # set -e: a failed pull or push stops here instead of reporting "pushed"
 SHA=$(git rev-parse HEAD); echo "pushed $SHA"
 [ "$2" = "--wait" ] || exit 0
 API=https://api.github.com/repos/WaverlyLangston/Music-Map/actions/runs
@@ -15,4 +18,4 @@ for i in $(seq 1 240); do
   echo "$(date +%T) $L"
   case "$L" in completed*) break;; esac
 done
-git pull -q --rebase -X theirs origin main
+git pull -q --rebase --autostash -X theirs origin main
