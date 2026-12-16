@@ -1,0 +1,598 @@
+{
+ "checked_at": "2026-12-16T08:05:23+00:00",
+ "main_sha": "abd4275ec4171059a206ff82f7443c03a478549f",
+ "units": {
+  "events/allevents": {
+   "fetched_at": "2026-12-16T06:14:21+00:00",
+   "paths": [
+    "data/events/observations/events/allevents.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/amny_events": {
+   "fetched_at": "2026-12-16T06:13:14+00:00",
+   "paths": [
+    "data/events/observations/events/amny_events.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/brooklynpaper_events": {
+   "fetched_at": "2026-12-16T06:13:01+00:00",
+   "paths": [
+    "data/events/observations/events/brooklynpaper_events.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/classicalvoice": {
+   "fetched_at": "2026-12-16T06:13:24+00:00",
+   "paths": [
+    "data/events/observations/events/classicalvoice.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/clubfreetime": {
+   "fetched_at": "2026-12-16T06:12:49+00:00",
+   "paths": [
+    "data/events/observations/events/clubfreetime.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/donyc": {
+   "fetched_at": "2026-12-16T06:12:57+00:00",
+   "paths": [
+    "data/events/observations/events/donyc.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/nyc_permitted_events": {
+   "fetched_at": "2026-12-16T06:13:01+00:00",
+   "paths": [
+    "data/events/observations/events/nyc_permitted_events.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/nycnoise": {
+   "fetched_at": "2026-12-16T06:12:47+00:00",
+   "paths": [
+    "data/events/observations/events/nycnoise.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/ohmyrockness": {
+   "fetched_at": "2026-12-16T06:14:38+00:00",
+   "paths": [
+    "data/events/observations/events/ohmyrockness.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/resident_advisor": {
+   "fetched_at": "2026-12-16T06:12:42+00:00",
+   "paths": [
+    "data/events/observations/events/resident_advisor.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/songkick": {
+   "fetched_at": "2026-12-16T06:12:43+00:00",
+   "paths": [
+    "data/events/observations/events/songkick.parquet"
+   ],
+   "run_id": "49732696356",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_00327e4c21c6": {
+   "fetched_at": "2026-12-16T06:12:38.476519+00:00",
+   "paths": [
+    "data/venuesites/observations/v_00327e4c21c6.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_04af15624cf5": {
+   "fetched_at": "2026-12-16T06:12:57.479957+00:00",
+   "paths": [
+    "data/venuesites/observations/v_04af15624cf5.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_06877e8e18b6": {
+   "fetched_at": "2026-12-16T02:39:15.832311+00:00",
+   "paths": [
+    "data/venuesites/observations/v_06877e8e18b6.parquet"
+   ],
+   "run_id": "49703264341",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_06c461fce24c": {
+   "fetched_at": "2026-12-16T06:45:40.958869+00:00",
+   "paths": [
+    "data/venuesites/observations/v_06c461fce24c.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_08435fd0cd15": {
+   "fetched_at": "2026-12-16T06:45:31.342530+00:00",
+   "paths": [
+    "data/venuesites/observations/v_08435fd0cd15.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_1205f1b20c0b": {
+   "fetched_at": "2026-12-16T06:45:34.112195+00:00",
+   "paths": [
+    "data/venuesites/observations/v_1205f1b20c0b.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_16dd8b8496f9": {
+   "fetched_at": "2026-12-16T07:32:40.205747+00:00",
+   "paths": [
+    "data/venuesites/observations/v_16dd8b8496f9.parquet"
+   ],
+   "run_id": "49744568906",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_1e5d1aaec4a2": {
+   "fetched_at": "2026-12-16T06:46:00.371364+00:00",
+   "paths": [
+    "data/venuesites/observations/v_1e5d1aaec4a2.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_243bc57fa4f4": {
+   "fetched_at": "2026-12-16T06:45:47.872795+00:00",
+   "paths": [
+    "data/venuesites/observations/v_243bc57fa4f4.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_27ba10192c2a": {
+   "fetched_at": "2026-12-16T06:45:45.789727+00:00",
+   "paths": [
+    "data/venuesites/observations/v_27ba10192c2a.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_2879aa9f522d": {
+   "fetched_at": "2026-12-11T20:58:21.007830+00:00",
+   "paths": [
+    "data/venuesites/observations/v_2879aa9f522d.parquet"
+   ],
+   "run_id": "48874163492",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_2e45df7926f4": {
+   "fetched_at": "2026-12-16T06:12:31.709450+00:00",
+   "paths": [
+    "data/venuesites/observations/v_2e45df7926f4.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_2eb63c71f7e1": {
+   "fetched_at": "2026-12-16T06:45:41.590762+00:00",
+   "paths": [
+    "data/venuesites/observations/v_2eb63c71f7e1.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_30b93abfc57d": {
+   "fetched_at": "2026-12-16T06:45:51.349971+00:00",
+   "paths": [
+    "data/venuesites/observations/v_30b93abfc57d.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_336dea59627b": {
+   "fetched_at": "2026-12-16T06:13:24.774451+00:00",
+   "paths": [
+    "data/venuesites/observations/v_336dea59627b.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_34c31de01986": {
+   "fetched_at": "2026-12-16T02:23:04.123398+00:00",
+   "paths": [
+    "data/venuesites/observations/v_34c31de01986.parquet"
+   ],
+   "run_id": "49700901962",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_351185187144": {
+   "fetched_at": "2026-12-16T06:45:54.227448+00:00",
+   "paths": [
+    "data/venuesites/observations/v_351185187144.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_363d6773faec": {
+   "fetched_at": "2026-12-16T06:45:34.800088+00:00",
+   "paths": [
+    "data/venuesites/observations/v_363d6773faec.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_39e3d3af48b9": {
+   "fetched_at": "2026-12-11T18:21:41.844390+00:00",
+   "paths": [
+    "data/venuesites/observations/v_39e3d3af48b9.parquet"
+   ],
+   "run_id": "48846228990",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_40acd16d75fb": {
+   "fetched_at": "2026-12-16T06:14:05.765292+00:00",
+   "paths": [
+    "data/venuesites/observations/v_40acd16d75fb.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_527868e19f14": {
+   "fetched_at": "2026-12-16T06:47:34.766886+00:00",
+   "paths": [
+    "data/venuesites/observations/v_527868e19f14.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_59d4c680045c": {
+   "fetched_at": "2026-12-16T06:45:39.955781+00:00",
+   "paths": [
+    "data/venuesites/observations/v_59d4c680045c.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_5a9f408a5be4": {
+   "fetched_at": "2026-12-16T06:45:35.084107+00:00",
+   "paths": [
+    "data/venuesites/observations/v_5a9f408a5be4.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_5b220cc8140e": {
+   "fetched_at": "2026-12-16T06:12:33.984429+00:00",
+   "paths": [
+    "data/venuesites/observations/v_5b220cc8140e.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_5def65d87e62": {
+   "fetched_at": "2026-12-12T02:00:16.523574+00:00",
+   "paths": [
+    "data/venuesites/observations/v_5def65d87e62.parquet"
+   ],
+   "run_id": "48916337288",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_61b7b0024a4a": {
+   "fetched_at": "2026-12-16T06:14:36.768343+00:00",
+   "paths": [
+    "data/venuesites/observations/v_61b7b0024a4a.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_64cc5ea0aaab": {
+   "fetched_at": "2026-12-16T06:45:58.342310+00:00",
+   "paths": [
+    "data/venuesites/observations/v_64cc5ea0aaab.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_67f623228ca7": {
+   "fetched_at": "2026-12-16T06:45:37.465955+00:00",
+   "paths": [
+    "data/venuesites/observations/v_67f623228ca7.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_6b0524b532a0": {
+   "fetched_at": "2026-12-16T02:23:07.400962+00:00",
+   "paths": [
+    "data/venuesites/observations/v_6b0524b532a0.parquet"
+   ],
+   "run_id": "49700901962",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_6ce4f88a0047": {
+   "fetched_at": "2026-12-16T06:47:52.655632+00:00",
+   "paths": [
+    "data/venuesites/observations/v_6ce4f88a0047.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_70567ccd8144": {
+   "fetched_at": "2026-12-16T06:14:59.885492+00:00",
+   "paths": [
+    "data/venuesites/observations/v_70567ccd8144.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_71616b486c4f": {
+   "fetched_at": "2026-12-16T06:55:33.674035+00:00",
+   "paths": [
+    "data/venuesites/observations/v_71616b486c4f.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_74fd7bf6b186": {
+   "fetched_at": "2026-12-16T06:45:35.748507+00:00",
+   "paths": [
+    "data/venuesites/observations/v_74fd7bf6b186.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_770d41a132fd": {
+   "fetched_at": "2026-12-16T06:45:52.141373+00:00",
+   "paths": [
+    "data/venuesites/observations/v_770d41a132fd.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_79e85c78fe45": {
+   "fetched_at": "2026-12-16T07:03:44.451990+00:00",
+   "paths": [
+    "data/venuesites/observations/v_79e85c78fe45.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_7e8fd644e2bf": {
+   "fetched_at": "2026-12-16T07:03:47.612362+00:00",
+   "paths": [
+    "data/venuesites/observations/v_7e8fd644e2bf.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_8983f4756a75": {
+   "fetched_at": "2026-12-16T07:03:52.335364+00:00",
+   "paths": [
+    "data/venuesites/observations/v_8983f4756a75.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_92be1e4af299": {
+   "fetched_at": "2026-12-16T07:32:44.740198+00:00",
+   "paths": [
+    "data/venuesites/observations/v_92be1e4af299.parquet"
+   ],
+   "run_id": "49744568906",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_94fdb939a14a": {
+   "fetched_at": "2026-12-16T06:15:33.168469+00:00",
+   "paths": [
+    "data/venuesites/observations/v_94fdb939a14a.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_a5a25d02ae0e": {
+   "fetched_at": "2026-12-16T06:47:37.890737+00:00",
+   "paths": [
+    "data/venuesites/observations/v_a5a25d02ae0e.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_ad00b3f6578d": {
+   "fetched_at": "2026-12-12T02:00:16.094352+00:00",
+   "paths": [
+    "data/venuesites/observations/v_ad00b3f6578d.parquet"
+   ],
+   "run_id": "48916337288",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_ad64c161fb14": {
+   "fetched_at": "2026-12-16T07:03:53.679927+00:00",
+   "paths": [
+    "data/venuesites/observations/v_ad64c161fb14.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_b2857b248dec": {
+   "fetched_at": "2026-12-16T06:15:46.155781+00:00",
+   "paths": [
+    "data/venuesites/observations/v_b2857b248dec.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_cab2b1ef19c6": {
+   "fetched_at": "2026-12-16T02:23:03.073279+00:00",
+   "paths": [
+    "data/venuesites/observations/v_cab2b1ef19c6.parquet"
+   ],
+   "run_id": "49700901962",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_ceee29faece6": {
+   "fetched_at": "2026-12-16T06:16:23.260769+00:00",
+   "paths": [
+    "data/venuesites/observations/v_ceee29faece6.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_de0cae92a0f8": {
+   "fetched_at": "2026-12-16T07:09:14.276562+00:00",
+   "paths": [
+    "data/venuesites/observations/v_de0cae92a0f8.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_df6f501425d8": {
+   "fetched_at": "2026-12-16T06:45:40.851502+00:00",
+   "paths": [
+    "data/venuesites/observations/v_df6f501425d8.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_e0d76377327e": {
+   "fetched_at": "2026-12-16T06:45:52.758860+00:00",
+   "paths": [
+    "data/venuesites/observations/v_e0d76377327e.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_e13234d876be": {
+   "fetched_at": "2026-12-16T06:16:42.173355+00:00",
+   "paths": [
+    "data/venuesites/observations/v_e13234d876be.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_e19d59485aaa": {
+   "fetched_at": "2026-12-16T07:32:45.517830+00:00",
+   "paths": [
+    "data/venuesites/observations/v_e19d59485aaa.parquet"
+   ],
+   "run_id": "49744568906",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_e43e769db55b": {
+   "fetched_at": "2026-12-16T06:47:50.981279+00:00",
+   "paths": [
+    "data/venuesites/observations/v_e43e769db55b.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_e4dbe1c630bb": {
+   "fetched_at": "2026-12-16T06:12:43.823109+00:00",
+   "paths": [
+    "data/venuesites/observations/v_e4dbe1c630bb.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_e6e617700a49": {
+   "fetched_at": "2026-12-16T06:13:36.876704+00:00",
+   "paths": [
+    "data/venuesites/observations/v_e6e617700a49.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_eb0c184e86fe": {
+   "fetched_at": "2026-12-12T23:31:31.507419+00:00",
+   "paths": [
+    "data/venuesites/observations/v_eb0c184e86fe.parquet"
+   ],
+   "run_id": "49040538380",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_eb5504575e94": {
+   "fetched_at": "2026-12-16T06:45:42.602562+00:00",
+   "paths": [
+    "data/venuesites/observations/v_eb5504575e94.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_ee9d98a75ed1": {
+   "fetched_at": "2026-12-16T06:45:37.067617+00:00",
+   "paths": [
+    "data/venuesites/observations/v_ee9d98a75ed1.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_f19f4b8179a5": {
+   "fetched_at": "2026-12-11T20:49:57.610132+00:00",
+   "paths": [
+    "data/venuesites/observations/v_f19f4b8179a5.parquet"
+   ],
+   "run_id": "48872777472",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_f2e9032588bb": {
+   "fetched_at": "2026-12-11T21:16:05.156551+00:00",
+   "paths": [
+    "data/venuesites/observations/v_f2e9032588bb.parquet"
+   ],
+   "run_id": "48877258049",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_f3a4ce105a8e": {
+   "fetched_at": "2026-12-16T06:47:53.930926+00:00",
+   "paths": [
+    "data/venuesites/observations/v_f3a4ce105a8e.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_f4c45726e245": {
+   "fetched_at": "2026-12-16T07:32:47.075317+00:00",
+   "paths": [
+    "data/venuesites/observations/v_f4c45726e245.parquet"
+   ],
+   "run_id": "49744568906",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_f58690b5041b": {
+   "fetched_at": "2026-12-16T07:34:13.016612+00:00",
+   "paths": [
+    "data/venuesites/observations/v_f58690b5041b.parquet"
+   ],
+   "run_id": "49744568906",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_f6c17b25d381": {
+   "fetched_at": "2026-12-16T06:46:00.027538+00:00",
+   "paths": [
+    "data/venuesites/observations/v_f6c17b25d381.parquet"
+   ],
+   "run_id": "49737529869",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "venuesites/v_fab3f1e54069": {
+   "fetched_at": "2026-12-16T06:17:19.465918+00:00",
+   "paths": [
+    "data/venuesites/observations/v_fab3f1e54069.parquet"
+   ],
+   "run_id": "49732690310",
+   "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  }
+ }
+}
