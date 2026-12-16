@@ -1,2 +1,7 @@
-shard 6/12: 518 URLs to check (0 done)
-done [('skipped_host_blocked', 493), ('blocked', 25)] blocked hosts: {'ra.co': 25}
+shard 6/12: 522 URLs to check (0 done)
+  100/522 [('live', 57), ('redirected', 24), ('dead', 16), ('error', 3)]
+  200/522 [('live', 117), ('redirected', 64), ('dead', 16), ('error', 3)]
+  300/522 [('live', 175), ('redirected', 105), ('dead', 17), ('error', 3)]
+  400/522 [('live', 244), ('redirected', 136), ('dead', 17), ('error', 3)]
+  500/522 [('live', 311), ('redirected', 169), ('dead', 17), ('error', 3)]
+done [('live', 327), ('redirected', 175), ('dead', 17), ('error', 3)] blocked hosts: {}
