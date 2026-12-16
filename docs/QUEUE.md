@@ -1,0 +1,160 @@
+# Queue — all open work, shared by cloud and duet sessions
+
+**How to use it.** Before working on an item, set its status to `checked-out <cloud|duet>, <date>`, commit and push. When
+done, set `done <date>` with a one-line result (move done rows to the bottom table). Never work on a venue whose row, or
+whose batch, is checked out. New work gets a row here and nowhere else.
+
+- **Owner:** `cloud` (shell, Actions, WebFetch, checker agents) · `duet` (Waverly's desktop, built-in browser) · `waverly` (a decision or label)
+- **Access:** `fetch` = WebFetch can open the site · `browser` = needs the built-in browser · `none` = scripts only
+- **Status:** `open` · `checked-out <who, date>` · `done <date>`
+
+Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is Waverly's.
+
+## 1. January–February 2027 run
+| id | Item | Owner | Access | Status | Next step | Links |
+|---|---|---|---|---|---|---|
+| jf-1 | Gather Jan–Feb 2027 through every pipeline | cloud | none | checked-out cloud, 2026-12-16 | See the run report | [janfeb-2027-report.md](janfeb-2027-report.md) |
+| jf-2 | Compare accepted venues with December; check flagged ones | cloud | fetch | open | `python -m musicmap.venuesite.compare`, then one checker on flagged venues only | [janfeb-2027-report.md](janfeb-2027-report.md) |
+| jf-3 | Late-listing sources: re-run those whose furthest date falls short of Feb 28 | cloud | none | open | Early January; table of furthest dates in the report | [janfeb-2027-report.md](janfeb-2027-report.md) |
+| jf-4 | Collectors that read only the month on screen: JALC / Dizzy's, The Pocket, The Django | cloud | fetch | open | Find each site's next-month view, extend the collector, re-check | [platforms.md](venuesites/platforms.md) |
+
+## 2. Waiting on Waverly
+| id | Item | Owner | Access | Status | Next step | Links |
+|---|---|---|---|---|---|---|
+| w-1 | Label the venue-site vetting sheet (all tabs) | waverly | none | open | Mark `ok`, `wrong_fields`, `correction`; Claude reads it back | [sheet](https://claude.ai/artifact/3oXQsCC7keKP5nocNPPQYx) |
+| w-2 | Label the event, performer, display-value and venue vetting sheets | waverly | none | open | The only independent check of those pipelines | [events](events/open-decisions.md), [performers](performers/open-decisions.md), [venues](venues/open-decisions.md) |
+| w-3 | Smalls jam nights shown "Free" (one source says $40); Cafe Wha? NYE at $25.95 | waverly | none | open | Confirm, or add a row to `data/curated/events.csv` | [open-decisions.md](venuesites/open-decisions.md) 10 |
+| w-4 | Venues that refuse our requests: Zinc Bar, Brooklyn Bowl, Juilliard, The Bell House, TV Eye, Brooklyn Music Kitchen | waverly | none | open | Leave to aggregators, ask the venue for a feed, or name a ticket page to read | [blocked-sites.md](venuesites/blocked-sites.md) |
+| w-5 | JALC Main Stage prices (only on a JavaScript seat map) | waverly | none | open | Worth a rendered browser run in Actions? | [open-decisions.md](venuesites/open-decisions.md) 2 |
+| w-6 | Event-name conventions: "X presents", "Live Music! X", room suffixes | waverly | none | open | Keep as published, or show the bare act name? | [scrapercheck-reconcile.md](venuesites/scrapercheck-reconcile.md) |
+| w-7 | Supabase project for accounts; app name; desktop layout; street-label style | waverly | none | open | Steps in the app's open decisions | [app/open-decisions.md](app/open-decisions.md) |
+| w-8 | Ticketmaster and SeatGeek API keys | waverly | none | open | Add as repo secrets once approved | [events/open-decisions.md](events/open-decisions.md) 3 |
+| w-9 | Tag December: cloud sessions can't push tags | waverly | none | open | `git tag december-2026 c350854 && git push origin december-2026` | [archive](../data/archive/december-2026/README.md) |
+
+## 3. Built but not accepted
+### Open defects
+| id | Item | Owner | Access | Status | Next step | Links |
+|---|---|---|---|---|---|---|
+| d-1 | The Broadway `v_e0d76377327e` | cloud | fetch | open | Separate "8PM" line; "&" co-headliners; re-check | [round 2](venuesites/prompts/venue-site-round2-prompt.md) |
+| d-2 | Bowery Palace `v_243bc57fa4f4` | cloud | fetch | open | Read page lineups; re-check | same |
+| d-3 | An Beal Bocht `v_5a9f408a5be4` | cloud | fetch | open | One Square ticket link missed; re-check | same |
+| d-4 | Market Hotel `v_06c461fce24c`, Trans-Pecos `v_eb5504575e94` | duet | browser | open | Built; VenuePilot widget needs a browser to check | same |
+| d-5 | Hart Bar `v_351185187144` | duet | browser | open | ' X ' bills; Google Calendar embed needs a browser to check | same |
+| d-6 | Madame X `v_06877e8e18b6` | duet | browser | open | No music event in December; check when it lists one | [future-work.md](venuesites/future-work.md) 10 |
+| d-7 | Bar LunAtico `v_f2e9032588bb` | cloud | fetch | open | Doors on ticketed shows; roles on "Group: members" titles | [acceptance](venuesites/acceptance/v_f2e9032588bb.md) |
+| d-8 | Groove `v_e4dbe1c630bb` | cloud | fetch | open | Eventbrite series give only their first date | [decisions-log](venuesites/decisions-log.md) |
+| d-9 | Sour Mouse `v_30b93abfc57d` | duet | browser | open | Full-calendar count needs a browser | same |
+| d-10 | The Bitter End `v_2eb63c71f7e1` | cloud | fetch | open | One unparseable lineup line; re-check | [acceptance](venuesites/acceptance/v_2eb63c71f7e1.md) |
+| d-11 | JALC Main Stage (room of `v_f58690b5041b`) | cloud | fetch | open | Waits on w-5 | [acceptance](venuesites/acceptance/v_f58690b5041b.md) |
+| d-12 | Five Spot NYE roles; Terra Blues co-leader roles | cloud | fetch | open | Minor gaps at accepted venues | [future-work.md](venuesites/future-work.md) 4 |
+| d-13 | Deferred: Judson `v_39e3d3af48b9`, Purgatory `v_a1179def54d7`, Union Hall `v_f19f4b8179a5`, pinkFROG `v_2879aa9f522d`, Brooklyn Art Haus `v_ad00b3f6578d` | cloud | fetch | open | Music filters and missing sources; reasons in each config's note | `config/venuesites/` |
+| d-14 | Deferred: Good Room `v_3a02f9582318`, Roulette `v_7e0fa4eada51`, Soho Live `v_5def65d87e62`, Basement `v_164b03eb6189` | duet | browser | open | Find the VenuePilot ids; find where Basement sells its nights | `config/venuesites/` |
+| d-15 | SmallsLIVE prices: fetch TicketWeb pages in small slices across runs | cloud | none | open | Rule VS4; TicketWeb answers 403 after ~30 pages | [rules.md](rules.md) |
+| d-16 | 123 value conflicts after VS9 | cloud | none | open | Review the list by script first | `data/eventdisplay/review/time_price_conflicts.csv` |
+| d-17 | `app-checks` workflow fails on main | cloud | none | open | Failing since at least 2026-12-15 (runs 49708477569, 49711106045); read its report | [checks.md](app/checks.md) |
+
+### Side collectors (drafts, not vetted)
+Each needs the full standard by an agent that did not build it. Run them with `scripts/run_venuesites.sh "side,<id>"`
+(output in `data/venuesites/side/`, never emitted).
+
+| id | Venue | Owner | Access | Status | Next step | Links |
+|---|---|---|---|---|---|---|
+| side-2878a0 | Brooklyn Steel `v_2878a01838e8` (AEG Presents widget) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [aeg](../sidework/aeg/) |
+| side-39e6f4 | Racket `v_39e6f4e3e6d2` (AEG Presents widget) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [aeg](../sidework/aeg/) |
+| side-75d36b | Terminal 5 `v_75d36b4d8d44` (AEG Presents widget) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [aeg](../sidework/aeg/) |
+| side-34b63f | Webster Hall `v_34b63fdbb102` (AEG Presents widget) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [aeg](../sidework/aeg/) |
+| side-910859 | Seeds `v_9108599545d3` (Tockify) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [tockify](../sidework/tockify/) |
+| side-e22744 | Sunny's `v_e22744a95884` (Tockify) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [tockify](../sidework/tockify/) |
+| side-def0d2 | The Red Lion `v_def0d2f5a0e7` (Tockify) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [tockify](../sidework/tockify/) |
+| side-76e0e3 | 54 Below `v_76e0e3ba076d` (WordPress (wp_cards)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-2e9991 | Ace Hotel Brooklyn `v_2e999167f9b4` (WordPress (The Events Calendar REST)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-37ed6b | Arthur's Tavern `v_37ed6b24d697` (WordPress (html page)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-d2ecd9 | Brooklyn Society for Ethical Culture `v_d2ecd9e6a7d9` (WordPress (Modern Events Calendar page)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-628781 | First Unitarian Congregational Society `v_628781ca0031` (WordPress (Events Manager iCal)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-b71fc6 | Flairmaison Bar and Lounge `v_b71fc643f8dd` (WordPress (html page)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-b7cbd9 | Kvartira Books `v_b7cbd9b92112` (WordPress (Eventin iCal)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-b45201 | St. Frances Cabrini Shrine `v_b45201d93c5f` (WordPress (The Events Calendar REST)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-53d7d1 | The Gallery at Dream Downtown `v_53d7d10bdd6a` (WordPress (wp_rest)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-1fc8ba | The Record Shop `v_1fc8ba7e8857` (WordPress (text_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
+| side-3fc10b | 11th St. Bar `v_3fc10bae2b34` (SpotHopper (html)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-a6e623 | Advent Lutheran Church `v_a6e6238f1ec0` (custom (text_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-3d0bca | Black Spectrum Theater Co. `v_3d0bca5ab67c` (custom (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-632db8 | Bronx Music Hall `v_632db850cf45` (custom (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-f2847b | Christ and St. Stephen's Church `v_f2847b0a29ca` (custom (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-6a42bf | Common Ground Bar `v_6a42bf3b431b` (Wix (wix_warmup)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-e67827 | Crown Hill Theatre `v_e67827c3d5df` (custom (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-604ad8 | Gramercy Theatre `v_604ad8229362` (Live Nation (jsonld)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-5dc906 | H0l0 `v_5dc906215dc9` (custom (html)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-ff3958 | Hostos Center for the Arts & Culture `v_ff395800e29b` (custom Wix repeater (card_dates)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-375366 | ISSUE Project Room `v_3753665df3fe` (custom (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-d85aa9 | Irish Repertory Theatre `v_d85aa9a10a2c` (Spektrix (spektrix)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-ce9c59 | Irving Plaza `v_ce9c59505972` (Live Nation (jsonld)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-918e3a | Kaufman Music Center `v_918e3aa1bee8` (custom (month_grid)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-8516db | Lincoln Center Presents `v_8516db36f2c9` (custom (month_grid)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-628ed7 | Moondog HiFi `v_628ed7ce8d0e` (Wix site plain text (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-389ac8 | St. Monica-St. Elizabeth of Hungary `v_389ac8c7e7e8` (Wix site plain text (text_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-19ca32 | Symphony Space `v_19ca32996582` (Spektrix (spektrix)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-a5f335 | The Church of Saint Mary the Virgin `v_a5f335684ccc` (custom (text_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-7b73da | The Iridium `v_7b73dadffc5e` (Wix (wix_warmup)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-542a8f | The Klein Memorial Auditorium `v_542a8f4e97c9` (custom (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-fd2718 | The RAT NYC `v_fd27180353af` (Wix (wix_warmup)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-5fc9d2 | The Red Room at KGB `v_5fc9d2a6d86e` (custom (date_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-3843c6 | The Stephen Talkhouse `v_3843c614859c` (Tixr (next_data)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-b161cc | The Stone Pony `v_b161cc0a6ef7` (EventON (html)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-a4ac7c | The Urbane Arts Club `v_a4ac7ccf4ad2` (Wix (wix_warmup)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-6e3b29 | Trinity Lutheran Church `v_6e3b29884ee3` (custom (text_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-bc6ca0 | Young Ethel's `v_bc6ca0a06ebf` (custom (wp_cards)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-f52387 | Zürcher Gallery `v_f5238798bc2f` (custom (text_lines)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+## 4. New venues
+### On platforms with a collector (config only)
+Venue lists per batch: [queue-batches.csv](queue-batches.csv). Checking a batch out reserves every venue in it.
+
+| id | Batch | Owner | Access | Status | Next step | Links |
+|---|---|---|---|---|---|---|
+| D1 | DICE venue pages, 10 venues: TV Eye, C'mon Everybody, Skinny Dennis… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D2 | DICE venue pages, 10 venues: ArtSpace, Knockdown Center, Guggenheim Museum… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D3 | DICE venue pages, 10 venues: Jolene Sound Room, Empire Stage, 5th&Mad… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D4 | DICE venue pages, 10 venues: The Sheen Center for Thought & Culture, Virgo, Don't Tell Mama… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D5 | DICE venue pages, 10 venues: House of Yes, 1 Hotel Brooklyn Bridge, Music For A While… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D6 | DICE venue pages, 10 venues: Ernest Records, Nexo, UNRULY Collective… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D7 | DICE venue pages, 10 venues: Metropolitan Pavilion, Polygon, Ivory on Park… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D8 | DICE venue pages, 10 venues: 1 Hotel Central Park, Beverly's, Musica Club NYC… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D9 | DICE venue pages, 10 venues: Neue Zukunft, Le Petit Village, Sexy Queen Restaurant… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D10 | DICE venue pages, 7 venues: Green Room, Schokoladen, niku x rooftop… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| E1 | Eventbrite organizers, 10 venues: Pioneer Works, Williamsburg Music Center, Pete's Candy Store… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| E2 | Eventbrite organizers, 10 venues: Plowshares Coffee Roasters, National Arts Club, Jouvay Night Club… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| E3 | Eventbrite organizers, 10 venues: Concerts on the Slope, Italian Charities of America, Art Collective Cafe… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| E4 | Eventbrite organizers, 10 venues: Barrow's Intense Ginger, Morris-Jumel Mansion, Partake NYC… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| E5 | Eventbrite organizers, 10 venues: Tenri Cultural Institute, Tropicalfete, Dixon Place… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| E6 | Eventbrite organizers, 10 venues: NARS Foundation, SVA Chelsea Gallery, Dream Center Harlem… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| E7 | Eventbrite organizers, 1 venues: Mingles NYC… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| S1 | Squarespace calendars, 10 venues: Anyone Comics, The Ear Inn, Sanger Hall… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| S2 | Squarespace calendars, 10 venues: Soup and Sound, The Paris Cafe, Center for Performance Research… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| S3 | Squarespace calendars, 10 venues: Focal Point Beer Co, The Church of the Holy Trinity, Soapbox Gallery… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| S4 | Squarespace calendars, 10 venues: Gingers Bar, Horological Society of New York, New York School of Interior Design… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| S5 | Squarespace calendars, 9 venues: Singers, Sculptors Guild, New York Irish Center… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| W1 | The Events Calendar (WordPress), 10 venues: The People's Forum, The DiMenna Center for Classical Music, Gerald W. Lynch Theater… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| W2 | The Events Calendar (WordPress), 10 venues: Inwood Art Works, Oberon, Mark Morris Dance Center… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| W3 | The Events Calendar (WordPress), 10 venues: The Children's Art Carnival, Haiti Cultural Exchange, Farm.One… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| W4 | The Events Calendar (WordPress), 3 venues: Astoria SDA Church, Casa Banonome, Highpoint Bible Church NYC… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| J1 | JSON-LD pages, 10 venues: Michiko Studios, Red Rooster Harlem, The Club Room… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| J2 | JSON-LD pages, 10 venues: East Village Stand Up Comedy, Cannavita, Japan Society… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| J3 | JSON-LD pages, 8 venues: Film Forum, So & So's, Don Coqui Edgewater… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| G1 | iCal / Google Calendar feeds, 10 venues: Boyfriend Coop, Branded Saloon, Madison Square Garden… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| G2 | iCal / Google Calendar feeds, 1 venues: Beulah Church of the Nazarene… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| I1 | Inffuse (Wix) calendars, 10 venues: The Wood Shop, Sugar Mouse, Pine Box Rock Shop… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| I2 | Inffuse (Wix) calendars, 1 venues: Razor Productions… | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| M1 | Viewcy, VenuePilot, TicketWeb, 8 venues: The Red Pavilion, Night Club 101, (Le) Poisson Rouge, Loove Labs Annex, Lucinda's, Bar Freda, Jalopy Tavern, The Woods | cloud | fetch | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+### Needing new code
+| id | Item | Owner | Access | Status | Next step | Links |
+|---|---|---|---|---|---|---|
+| c-1 | Elsewhere `v_eb0c184e86fe` | cloud | fetch | open | Build from elsewhere.club (full lineups by room); first custom collector | config note |
+| c-2 | Rubulad `v_56fb5ac2ecf6`, ShapeShifter Lab and the other custom sites | cloud | fetch | open | In phase-2 rank order | [inventory](../inventory/README.md) |
+| c-3 | Wix Events: 38 venues, no accepted collector | cloud | fetch | open | `wix_warmup` draft exists in side work; vet it, then batch | [inventory](../inventory/platform_summary.csv) |
+| c-4 | Vetting-sheet tabs for The DL, 3 Dollar Bill and the 11 DICE venues | cloud | none | open | `python -m musicmap.venuesite.vetting build` | [future-work.md](venuesites/future-work.md) 9 |
+
+## Done
+| id | Item | Done | Result |
+|---|---|---|---|
+| o-1 | START-HERE, this queue, usage log | 2026-12-16 | Old lists point here |
+| o-2 | One window setting; December archived | 2026-12-16 | `config/window.json`; `data/archive/december-2026/` |
