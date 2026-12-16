@@ -1,7 +1,7 @@
 # Wonderville: round 2 phase 2 batch 1 (group A)
 venue_id: v_f4c45726e245
 name: Wonderville
-config_version: 6
+config_version: 7     # v7: a date's slash ('Sat 1/16') is not a bill separator
 status: accepted
 min_interval: 2
 sources:
@@ -24,5 +24,6 @@ note: 'Arcade bar; the events collection mixes karaoke, movie nights and games: 
 title_performers:
   sep: \s*(?:&|,|/)\s*
   patterns:
-  - ^(?P<headliner>[^/]+?)\s+w/\s+(?P<support>.+)$
-  - ^(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$
+  - ^(?P<headliner>[^/]+?)\s+-\s+(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\s+\d{1,2}/\d{1,2}\b
+  - ^(?!.*\d/\d)(?P<headliner>[^/]+?)\s+w/\s+(?P<support>.+)$
+  - ^(?!.*\d/\d)(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$

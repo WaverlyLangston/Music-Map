@@ -184,6 +184,20 @@ def name_in(name: str | None, text: str | None) -> bool:
     return any(w == f or (len(f) >= 3 and len(w) >= 3 and w[:3] == f[:3]) for w in words)
 
 
+GUEST_RX = re.compile(r"\b(?:with|w/|feat(?:uring|\.)?|ft\.?|special guests?|plus)(?=\W|$)", re.I)
+
+
+def lead_roles(perfs: list[dict], title: str | None) -> list[dict]:
+    """Roles of a printed lineup from the title's structure (2026-12-16): players named before 'with' / 'featuring' /
+    'special guest' lead, all of them when several do ('A / B / C'); everyone else is band. When nobody is named there,
+    the first player listed leads if the title names them anywhere; otherwise no role is claimed."""
+    t = title or ""
+    heads = [i for i, p in enumerate(perfs) if name_in(p["name"], GUEST_RX.split(t)[0])]
+    if not heads and perfs and (name_in(perfs[0]["name"], t) or perfs[0]["name"].split()[-1].lower() in t.lower()):
+        heads = [0]
+    return [{**p, "role": ("headliner" if i in heads else "band") if heads else "unknown"} for i, p in enumerate(perfs)]
+
+
 CLOSED_RX = re.compile(r"^\W*(?:closed|venue closed)\b", re.I)
 
 

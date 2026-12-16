@@ -59,3 +59,24 @@ def test_all_configs_load():
     for f in (Path(__file__).parents[1] / "config/venuesites").glob("v_*.yaml"):
         c = yaml.safe_load(f.read_text())
         assert c["venue_id"] == f.stem and c.get("sources") is not None or c.get("status") == "failed", f.name
+
+
+def test_lead_roles_follow_the_title():
+    from musicmap.venuesite.extract import lead_roles
+    r = lambda names, t: [p["role"][0] for p in lead_roles([{"name": n} for n in names], t)]  # noqa: E731
+    assert r(["Chris Potter", "Dezron Douglas", "Johnathan Blake"], "Johnathan Blake Trion+1 featuring Chris Potter") == ["b", "b", "h"]
+    assert r(["Fred Hersch", "Thomas Morgan"], "FRED HERSCH / THOMAS MORGAN") == ["h", "h"]
+    assert r(["Riko Sasaki", "Kenny Barron"], "KENNY BARRON QUARTET") == ["b", "h"]
+    assert r(["Louis Hayes"], "The Music of Horace Silver featuring NEA Jazz Master Louis Hayes") == ["h"]
+    assert r(["Ted Nash", "Rich Perry"], "VANGUARD JAZZ ORCHESTRA") == ["u", "u"]
+
+
+def test_wonderville_dates_are_not_bills():
+    import yaml
+    from pathlib import Path
+    from musicmap.venuesite.extract import title_split
+    spec = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/venuesites/v_f4c45726e245.yaml").read_text())["title_performers"]
+    n = lambda t: [p["name"] for p in title_split(t, spec)]  # noqa: E731
+    assert n("DRMAGDN - Sat 1/16 - Wonderville BKLN - 8pm-1am") == ["DRMAGDN"]
+    assert n("A Band / B Band / C Band") == ["A Band", "B Band", "C Band"]
+    assert n("Weird Theater Kid Rock: Upstart Crows") == []

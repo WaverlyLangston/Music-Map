@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta
 
 from bs4 import BeautifulSoup
 
-from ..extract import NY, times_in
+from ..extract import lead_roles, NY, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
 URL = "https://villagevanguard.com/"
@@ -55,8 +55,7 @@ def lineup(block, title: str) -> list[dict]:
             out.append({"name": name, "instrument": inst})
     if not out:
         return []
-    lead = out[0]["name"].lower() in title.lower() or out[0]["name"].split()[-1].lower() in title.lower()
-    return [{**p, "role": ("headliner" if i == 0 else "band") if lead else "unknown"} for i, p in enumerate(out)]
+    return lead_roles(out, title)
 
 
 def parse(html: str, url: str, today: date) -> list[dict]:

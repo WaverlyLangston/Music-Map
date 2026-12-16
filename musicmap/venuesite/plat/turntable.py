@@ -15,10 +15,10 @@ from datetime import timedelta
 
 from bs4 import BeautifulSoup
 
-from ..extract import parse_start
+from ..extract import lead_roles, parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 4
+VERSION = 5       # v5: roles from the title's structure (extract.lead_roles)
 
 
 def lineup(desc_html: str | None) -> list[dict]:
@@ -102,8 +102,7 @@ def items_from(results: list[dict], base: str, src: str, fetched_at: str | None)
         if d is None:
             continue
         perfs = lineup(show.get("description"))
-        if perfs and perfs[0]["name"].lower() in (name or "").lower():
-            perfs = [{**p, "role": "headliner" if i == 0 else "band"} for i, p in enumerate(perfs)]
+        perfs = lead_roles(perfs, name)
         ppp = [float(x) for x in show.get("price_per_person") or [] if x not in (None, "")]
         night = d - timedelta(days=1) if hhmm and int(hhmm[:2]) < 6 else d
         dp = day_prices(show.get("description")).get(night.weekday())
