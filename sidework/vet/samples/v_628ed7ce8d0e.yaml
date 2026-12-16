@@ -1,0 +1,60 @@
+collector: v_628ed7ce8d0e
+name: Moondog HiFi
+checked_at: "2026-12-16T08:01Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.moondoghifi.com/events
+notes: "Squarespace events calendar showing only Tue Dec 15 - Sun Dec 20 2026 (full dates with year), one event per day: title, description, start time, RSVP link (shotgun.live) in list order. Nothing in Jan-Feb 2027 or after Dec 20 is listed, so Dec 17-31 fallback used. Mostly DJ nights plus a listening session and a Wednesday jazz series. No prices except the Wednesday series ('$10 per person will be added to your bill'). No event pages on the site; RSVP links are the only per-event links."
+nights:
+  - date: "2026-12-18"
+    room: null
+  - date: "2026-12-19"
+    room: null
+  - date: "2026-12-20"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["22:00"]
+    room: null
+    page: https://www.moondoghifi.com/events
+    title_raw: "DIGI"
+    event_name: "DIGI"
+    performers: [DIGI]
+    performers_from: title
+    price: null
+    ticket_url: https://shotgun.live/events/digi-2
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Friday, December 18, 2026, 10:00 PM. DJ set. Link labelled RSVP."
+  - date: "2026-12-19"
+    starts: ["22:00"]
+    room: null
+    page: https://www.moondoghifi.com/events
+    title_raw: "DJ Domewrecka"
+    event_name: "DJ Domewrecka"
+    performers: [DJ Domewrecka]
+    performers_from: title
+    price: null
+    ticket_url: https://shotgun.live/en/events/dj-domewrecka-4
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Saturday, December 19, 2026, 10:00 PM. Link labelled RSVP."
+  - date: "2026-12-20"
+    starts: ["17:00"]
+    room: null
+    page: https://www.moondoghifi.com/events
+    title_raw: "Compass Rose presents: Leah Rose + Courtny K"
+    event_name: "Compass Rose presents: Leah Rose + Courtny K"
+    performers: [Leah Rose, Courtny K]
+    performers_from: title
+    price: null
+    ticket_url: https://shotgun.live/en/events/compass-rose-presents-fluture-4
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Sunday, December 20, 2026, 5:00 PM. Description spells the second DJ 'Courtney K' (title says 'Courtny K'). The RSVP link is the sixth RSVP on the page, matching this event by position, but its slug names 'fluture' (likely a reused Shotgun event)."

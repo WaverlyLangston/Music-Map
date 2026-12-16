@@ -372,18 +372,20 @@ def config_filters(cid: str) -> list[tuple]:
 
 def excluded_by_config(ev: dict, filters: list[tuple]) -> bool:
     """True when every source of the collector would drop this sampled title by its configured exclude filter."""
-    title = " ".join(str(ev.get(k) or "") for k in ("title_raw", "event_name"))
-    if not filters or not title.strip():
+    # each title the sample records is tried on its own (the filters may be anchored, e.g. "\\(music\\)\\s*$")
+    titles = [str(ev.get(k)) for k in ("title_raw", "event_name") if ev.get(k) and str(ev.get(k)).strip()]
+    if not filters or not titles:
         return False
-    for ex_all, keep, ex, inc, inc_other in filters:
-        dropped = (ex_all and re.search(ex_all, title, re.I) and not (keep and re.search(keep, title, re.I))) \
-            or (ex and re.search(ex, title, re.I))
-        # a music filter on titles only: a title with no music word is dropped on purpose. When the filter can also
-        # pass a night by its description or site category the sample cannot tell, so the night stays scored.
-        if inc and not inc_other and not re.search(inc, title, re.I):
-            dropped = True
-        if not dropped:
-            return False
+    for title in titles:
+        for ex_all, keep, ex, inc, inc_other in filters:
+            dropped = (ex_all and re.search(ex_all, title, re.I) and not (keep and re.search(keep, title, re.I))) \
+                or (ex and re.search(ex, title, re.I))
+            # a music filter on titles only: a title with no music word is dropped on purpose. When the filter can
+            # also pass a night by its description or site category the sample cannot tell, so the night stays scored.
+            if inc and not inc_other and not re.search(inc, title, re.I):
+                dropped = True
+            if not dropped:
+                return False
     return True
 
 

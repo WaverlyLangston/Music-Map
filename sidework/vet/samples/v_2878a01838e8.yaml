@@ -1,0 +1,41 @@
+collector: v_2878a01838e8
+name: Brooklyn Steel
+checked_at: "2026-12-16T07:57Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.bowerypresents.com/venues/Brooklyn-Steel
+notes: "The venue URL rendered the generic Bowery Presents all-regions page (title 'The Bowery Presents', region selector 'All Regions'), not a Brooklyn Steel-only calendar. It mixes a featured carousel (title, support line, venue, date, BUY TICKETS; no times), a 'Just announced' block and an 'ALL SHOWS' list (title, support, venue, date, 'Doors H:MM PM') that only reaches Dec 18 before 'Load More Events'. Brooklyn Steel shows on the page: LA ROUX Feb 5 2027 and DINOSAUR JR. Feb 11 2027 (featured carousel only), Beirut Apr 1, Madra Salach May 26, Joshua Slone Jun 24 2027. Only two Brooklyn Steel shows fall in Jan-Feb 2027, so only two are recorded. No prices or ages anywhere on the page. Because the page is not a complete venue calendar, no night is listed as complete. Dates on the page carry the year."
+nights: []
+events:
+  - date: "2027-02-05"
+    starts: []
+    room: null
+    page: https://www.bowerypresents.com/venues/Brooklyn-Steel
+    event_url: https://www.bowerypresents.com/events/detail?event_id=1613779
+    title_raw: "LA ROUX"
+    event_name: "LA ROUX"
+    performers: [LA ROUX]
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1613779/la-roux-tickets?skin=brooklynsteel
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [starts, doors, price, age]
+    note: "Featured-carousel card: 'LA ROUX / Brooklyn Steel / Fri, February 5, 2027 / BUY TICKETS'. No time, price or age on this page; the event detail page may give them, so those fields are marked unsure."
+  - date: "2027-02-11"
+    starts: []
+    room: null
+    page: https://www.bowerypresents.com/venues/Brooklyn-Steel
+    event_url: https://www.bowerypresents.com/events/detail?event_id=1587767
+    title_raw: "DINOSAUR JR."
+    event_name: "DINOSAUR JR."
+    performers: [DINOSAUR JR., Horse Jumper of Love]
+    performers_from: lineup
+    price: null
+    ticket_url: https://www.axs.com/events/1587767/dinosaur-jr-tickets?skin=brooklynsteel
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [starts, doors, price, age]
+    note: "Featured-carousel card with support line 'Horse Jumper of Love'. Do not confuse with the Feb 13 Dinosaur Jr. show at Union Transfer (event_id 1582226) on the same page. No time, price or age shown."

@@ -14,6 +14,7 @@ sources:
     title: span.title
     time_text: .performance-time
     event_url: a:has(span.title)
+    ticket_url: a[href*="salesforce-sites.com/ticket"]@href
     date_ancestor: div.day--has-events
     date_in_ancestor: span.day__labels
   exclude_title_all: ^livestream\b|\bprivate event\b|^closed\b

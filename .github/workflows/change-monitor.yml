@@ -1,0 +1,51 @@
+name: change-monitor
+# Side work (vet-venue-map-work): light monitor of how event listings change over time.
+# Once a day it re-collects the small venue panel in sidework/monitor/panel.txt (accepted collectors with light
+# feeds) for the next 60 days, inside this runner only, then compares the listings with the previous day's and appends
+# the edits it finds (shows added or dropped, moved nights, time, title, lineup, price, status, ticket-link changes)
+# to the change-monitor branch: snapshots/, changes.csv, runs.csv, summary.md. Nothing is committed to main, and the
+# project's own venuesites data is not touched (the runner's copy is thrown away).
+on:
+  schedule:
+    - cron: "17 14 * * *"        # 09:17 New York (winter)
+  workflow_dispatch: {}
+  push:                          # test runs from the side branch only
+    branches: [vet-drafts]
+    paths: ["sidework/monitor/run.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: change-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COLLECT_RUN_ID: monitor-${{ github.run_id }}
+      MUSICMAP_PRIVATE: ${{ github.workspace }}/../private
+      MUSICMAP_RAW: ${{ github.workspace }}/../rawcache
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: pip install -r requirements-collect.txt pyyaml
+      - name: Collect the panel for the next 60 days (runner only)
+        run: |
+          export MUSICMAP_START=$(TZ=America/New_York date +%F) MUSICMAP_END=$(TZ=America/New_York date -d '+60 days' +%F)
+          IDS=$(grep -v '^#' sidework/monitor/panel.txt | awk 'NF{print $1}' | tr '\n' ' ')
+          python -m musicmap.venuesite collect $IDS 2>&1 | tail -n 80
+      - name: Snapshot and compare on the change-monitor branch
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git fetch -q --depth=1 origin change-monitor 2>/dev/null && git worktree add -q ../store FETCH_HEAD \
+            || { git worktree add -q --detach ../store && (cd ../store && git checkout -q --orphan change-monitor && git rm -rqf . ); }
+          python -m sidework.monitor.track snapshot --run-id "$COLLECT_RUN_ID" --store ../store
+          python -m sidework.monitor.track diff --store ../store
+          cat ../store/summary.md >> "$GITHUB_STEP_SUMMARY"
+          cd ../store && git add -A && (git diff --cached --quiet || git commit -qm "change-monitor: run ${{ github.run_id }}")
+          for i in 1 2 3; do git push -q origin HEAD:change-monitor && break; sleep $((i*7)); done

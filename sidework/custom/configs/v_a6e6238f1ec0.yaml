@@ -11,8 +11,9 @@ sources:
   url_role: venue_calendar
   urls:
   - https://www.musicmondays.org/
-  date_line: ^(?P<date>(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s+\d{1,2})\s*:?\s*(?P<rest>.*)$
+  date_line: ^(?P<date>(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s+\d{1,2})(?!\d|\s*,\s*\d{4})\s*:?\s*(?P<rest>.*)$
   start_after: ^\d{4}.\d{4} season$
+  join_wrapped: true
   stop_at: ^[“"]$
 note: 'Music Mondays, the free monthly concert series held at Advent Lutheran (Broadway at 93rd St): the season list on
   the home page ("DEC 7: Cantus Vocal Ensemble", some names broken over two lines). No year on the lines (the window''s

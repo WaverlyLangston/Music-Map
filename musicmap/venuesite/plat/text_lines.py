@@ -7,6 +7,8 @@ config: urls; date_line: regex on one text line with named groups m and d (month
         title. start_after / stop_at: regexes on lines that open and close the part of the page to read (a "PAST
         EVENTS" heading below would otherwise be read with the wrong year). default_time_text: time used when the
         title has none ("Shows at 7:30 unless noted"). The year is the window's (dates outside it drop out).
+        join_wrapped: true joins the following lines to the title while the title ends with "," "&" or "+" or the
+        next line starts with one (names broken over two lines); off unless set.
 """
 from __future__ import annotations
 
@@ -41,6 +43,14 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 rest = lines[i + 1].strip(" :–—-")
             if not rest:
                 continue
+            if cfg.get("join_wrapped"):   # a name broken over lines: "Harlem Quartet" / "& Aldo López-Gavilán, piano"
+                k = i + 1
+                if (g.get("rest") or "").strip(" :–—-") == "":
+                    k = i + 2                      # the title itself came from the next line
+                while k < len(lines) and k < i + 5 and not re.search(cfg["date_line"], lines[k], re.I) and (
+                        re.search(r"[,&+]\s*$", rest) or re.match(r"\s*[,&+]", lines[k])):
+                    rest = re.sub(r"\s+", " ", f"{rest} {lines[k].strip()}").strip(" ,")
+                    k += 1
             date = g.get("date") or f"{int(g['m'])}/{int(g['d'])}"
             tm = re.search(TIME_RX, rest, re.I)
             items.append({"title": rest, "date": date,

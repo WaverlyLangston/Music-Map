@@ -1,0 +1,65 @@
+collector: v_7b73dadffc5e
+name: The Iridium
+checked_at: "2026-12-16T08:03Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.theiridium.com/events
+notes: "Wix events list. Each card shows a month-year heading (e.g. 'January 2027'), a genre tag, the day ('15th', or a run like '7th-8th', '22nd & 23rd'), 'View Details', then the artist title; in the rendered text the month/genre/day of a card appear just BEFORE its title, so the first card (Dec 15, past) reads 'December 2026 / Jazz, Funk & Blues / 15th / View Details / In The Pocket Series: Jerry Z & Oz Noy'. Card-to-date pairing confirmed with the 'View Details' link slugs, but several slugs carry a wrong year (e.g. bria-skonberg/january-15th-2026, ana%C3%AFs-reo/january-16th-2026 with 'Reno' misspelled) while the page heading says January 2027. The list shows NO show times, prices, doors or ages; those live on the event pages (not in the snapshot), so starts is [] and marked unsure, and price/ticket_url/doors/age are left out. 'Switch to Calendar View' goes to TicketWeb. Multi-night runs (Mark Lettieri Jan 7-8, Albert Lee Jan 22-23, Steve Forbert Jan 29-30, Jeff Lorber Feb 12-13) are single cards; none sampled. One card per night on the sampled nights; the venue usually runs two sets a night, which the list does not show."
+nights:
+  - date: "2027-01-15"
+    room: null
+  - date: "2027-01-16"
+    room: null
+  - date: "2027-02-05"
+    room: null
+  - date: "2027-02-11"
+    room: null
+events:
+  - date: "2027-01-15"
+    starts: []
+    room: null
+    page: https://www.theiridium.com/events
+    event_url: https://www.theiridium.com/Events/bria-skonberg/january-15th-2026
+    title_raw: "Bria Skonberg"
+    event_name: "Bria Skonberg"
+    performers: [Bria Skonberg]
+    performers_from: title
+    status: scheduled
+    unsure: [starts]
+    note: "Card: 'January 2027 / Jazz / 15th'. Event link slug says 2026 but the card is under January 2027. No time on the list page."
+  - date: "2027-01-16"
+    starts: []
+    room: null
+    page: https://www.theiridium.com/events
+    event_url: https://www.theiridium.com/Events/ana%C3%AFs-reo/january-16th-2026
+    title_raw: "Anaïs Reno"
+    event_name: "Anaïs Reno"
+    performers: [Anaïs Reno]
+    performers_from: title
+    status: scheduled
+    unsure: [starts]
+    note: "Card: 'January 2027 / Jazz / 16th'. Link slug misspells the name ('ana%C3%AFs-reo') and says 2026."
+  - date: "2027-02-05"
+    starts: []
+    room: null
+    page: https://www.theiridium.com/events
+    event_url: https://www.theiridium.com/Events/special-efx-featuring-chieli-minucci/february-5th-2027
+    title_raw: "Special EFX featuring Chieli Minucci"
+    event_name: "Special EFX featuring Chieli Minucci"
+    performers: [Special EFX, Chieli Minucci]
+    performers_from: title
+    status: scheduled
+    unsure: [starts]
+    note: "Card: 'February 2027 / Contemporary Jazz / 5th'."
+  - date: "2027-02-11"
+    starts: []
+    room: null
+    page: https://www.theiridium.com/events
+    event_url: https://www.theiridium.com/Events/vanessa-collier/february-11th-2027
+    title_raw: "Vanessa Collier"
+    event_name: "Vanessa Collier"
+    performers: [Vanessa Collier]
+    performers_from: title
+    status: scheduled
+    unsure: [starts]
+    note: "Card: 'February 2027 / R&B / 11th'."

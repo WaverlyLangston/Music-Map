@@ -1,0 +1,64 @@
+collector: v_918e3aa1bee8
+name: Kaufman Music Center
+checked_at: "2026-12-16T08:04Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.kaufmanmusiccenter.org/kc/calendar/2027/01/
+  - https://www.kaufmanmusiccenter.org/kc/calendar/2027/02/
+notes: "Month-grid calendar (one URL per month). In the rendered text each day number is followed by that day's items as 'H:MMam/pm Title'; cells from the previous/next month have NO day number, so their items attach to the wrong day if read naively: the January page ends '31 / 11:00am Broadway Playhouse: Rodgers & Hammerstein / 8:00pm Basel, 1947...' but the February page shows Basel on Sat Feb 6 and only Broadway Playhouse in the Jan 31 cell (so Basel = Feb 6, not Jan 31). Day-number-then-events order confirmed by slugs ny-phil-ensembles-at-merkin-hall-1-17-27 (under '17') and ...-2-21-27 (under '21'). Leading Jan cells (Dec 27-31) and Jan 1-2 are 'Holiday Break - Kaufman Music Center Closed' (not events). All event links go to /mch/event/... (Merkin Hall pages). The calendar shows only time and title: no price, doors, age or ticket link (event pages not in the snapshot), so those keys are left out. Non-music items exist (Jan 23 Rachel47 comedy special, Jan 27 and Feb 28 Selected Shorts readings)."
+nights:
+  - date: "2027-01-14"
+    room: null
+  - date: "2027-01-24"
+    room: null
+  - date: "2027-02-13"
+    room: null
+events:
+  - date: "2027-01-14"
+    starts: ["19:30"]
+    room: null
+    page: https://www.kaufmanmusiccenter.org/kc/calendar/2027/01/
+    event_url: https://www.kaufmanmusiccenter.org/mch/event/stand-up-sit-down-the-westerlies-play-bill-frisell-album-release-show/
+    title_raw: "7:30pm The Westerlies"
+    event_name: "The Westerlies"
+    performers: [The Westerlies]
+    performers_from: title
+    status: scheduled
+    unsure: []
+    note: "Calendar title is just 'The Westerlies'; the event URL slug suggests the full title is a Bill Frisell album-release show ('Stand Up Sit Down'). Not to be confused with Jan 15 'Mentor Sessions: The Westerlies'."
+  - date: "2027-01-24"
+    starts: ["13:00"]
+    room: null
+    page: https://www.kaufmanmusiccenter.org/kc/calendar/2027/01/
+    event_url: https://www.kaufmanmusiccenter.org/mch/event/vivo-international-music-competition-first-prize-winners-concert27a/
+    title_raw: "1:00pm VIVO International Music Competition First Prize Winners' Concert"
+    event_name: "VIVO International Music Competition First Prize Winners' Concert"
+    performers: []
+    performers_from: title
+    status: scheduled
+    unsure: [performers]
+    note: "First of two same-titled concerts that day, each with its own event page (...27a and ...27b). No performer names on the calendar."
+  - date: "2027-01-24"
+    starts: ["17:30"]
+    room: null
+    page: https://www.kaufmanmusiccenter.org/kc/calendar/2027/01/
+    event_url: https://www.kaufmanmusiccenter.org/mch/event/vivo-international-music-competition-first-prize-winners-concert27b/
+    title_raw: "5:30pm VIVO International Music Competition First Prize Winners' Concert"
+    event_name: "VIVO International Music Competition First Prize Winners' Concert"
+    performers: []
+    performers_from: title
+    status: scheduled
+    unsure: [performers]
+    note: "Second same-titled concert that day; separate event page. A scraper may merge the two into one event with starts [13:00, 17:30]."
+  - date: "2027-02-13"
+    starts: ["19:30"]
+    room: null
+    page: https://www.kaufmanmusiccenter.org/kc/calendar/2027/02/
+    event_url: https://www.kaufmanmusiccenter.org/mch/event/chloe-flower/
+    title_raw: "7:30pm Chloe Flower"
+    event_name: "Chloe Flower"
+    performers: [Chloe Flower]
+    performers_from: title
+    status: scheduled
+    unsure: []
+    note: "Only item in the Feb 13 cell."

@@ -1,0 +1,96 @@
+collector: v_def0d2f5a0e7
+name: The Red Lion
+checked_at: "2026-12-16T09:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.redlionnyc.com/live-music/
+  - https://tockify.com/redlionnyc/agenda
+notes: "Tockify calendar 'redlionnyc'. The agenda snapshot (tockify.com/redlionnyc/agenda) only loaded Dec 16-19, 2026 ('Load more events'). The live-music page embeds the Tockify Monthly view for December 2026, whose grid runs to Sat Jan 2, 2027; the grid text shows titles only, so set times were read from each event link's Tockify timestamp (ms UTC, converted to New York). That timestamp-to-time mapping was checked against the agenda's printed times for Dec 16-19 (e.g. Alex Miller detail/7082/1797714000000 = Sat Dec 19 4:00pm). Three or four sets a night (4pm on weekends, 7pm, 10pm, 1am), each its own event named after the act; the 1am set belongs to the night before. Jan 1, 2027 night is complete (its 1am set on Jan 2 and later Jan 2 events appear after it); Jan 2's 1am set falls on Jan 3, outside the grid, so Jan 2 is not complete. Main page: 'Doors open at 7:00 PM', 'No cover charge Sunday through Thursday', cover on Fridays, Saturdays and Holidays, amount not shown, so price is left unscored. No ticket links."
+nights:
+  - date: "2027-01-01"
+    room: null
+events:
+  - date: "2027-01-01"
+    starts: ["19:00"]
+    room: null
+    page: https://www.redlionnyc.com/live-music/
+    event_url: https://tockify.com/redlionnyc/detail/7169/1798848000000
+    title_raw: "The Dogs"
+    event_name: "The Dogs"
+    performers: [The Dogs]
+    performers_from: title
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Fri Jan 1, 2027 (Monthly grid, January column). Time from link timestamp 1798848000000 = 19:00 New York."
+  - date: "2027-01-01"
+    starts: ["22:00"]
+    room: null
+    page: https://www.redlionnyc.com/live-music/
+    event_url: https://tockify.com/redlionnyc/detail/7006/1798858800000
+    title_raw: "Kenny Raye Band"
+    event_name: "Kenny Raye Band"
+    performers: [Kenny Raye Band]
+    performers_from: title
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Time from link timestamp 1798858800000 = 22:00 New York."
+  - date: "2027-01-01"
+    starts: ["01:00"]
+    room: null
+    page: https://www.redlionnyc.com/live-music/
+    event_url: https://tockify.com/redlionnyc/detail/7184/1798869600000
+    title_raw: "2Complicated"
+    event_name: "2Complicated"
+    performers: [2Complicated]
+    performers_from: title
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Late set: Tockify places it on Sat Jan 2 at 1:00am (timestamp 1798869600000); it belongs to the Jan 1 night."
+  - date: "2027-01-02"
+    starts: ["16:00"]
+    room: null
+    page: https://www.redlionnyc.com/live-music/
+    event_url: https://tockify.com/redlionnyc/detail/7162/1798923600000
+    title_raw: "Gibson Malone"
+    event_name: "Gibson Malone"
+    performers: [Gibson Malone]
+    performers_from: title
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Sat Jan 2, 2027 afternoon set; timestamp 1798923600000 = 16:00 New York."
+  - date: "2027-01-02"
+    starts: ["19:00"]
+    room: null
+    page: https://www.redlionnyc.com/live-music/
+    event_url: https://tockify.com/redlionnyc/detail/6914/1798934400000
+    title_raw: "Kool Beans"
+    event_name: "Kool Beans"
+    performers: [Kool Beans]
+    performers_from: title
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Timestamp 1798934400000 = 19:00 New York."
+  - date: "2027-01-02"
+    starts: ["22:00"]
+    room: null
+    page: https://www.redlionnyc.com/live-music/
+    event_url: https://tockify.com/redlionnyc/detail/7022/1798945200000
+    title_raw: "Green Knuckle Material"
+    event_name: "Green Knuckle Material"
+    performers: [Green Knuckle Material]
+    performers_from: title
+    ticket_url: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Timestamp 1798945200000 = 22:00 New York. Jan 2 night not listed as complete (its 1am set is beyond the grid)."

@@ -9,7 +9,7 @@ sources:
   url_role: venue_calendar
   urls:
   - https://kvartirabooks.org/?etn_ical_feed=1
-  include_title: \bconcert|\bmusic|\bjazz\b|\bsongs?\b|\bband\b|\bguitar|\bpiano|концерт|музык|песн|джаз
+  include_title: \bconcert|\bmusic|\bchanson|шансон|\bjazz\b|\bsongs?\b|\bband\b|\bguitar|\bpiano|концерт|музык|песн|джаз
   exclude_title_all: малыш|для детей|\(0\s*[-–]\s*2\)|\bkids?\b|\bbaby\b|\btoddler
   exclude_keep_text: концерт
 note: 'Eventin iCal; a Russian-language bookstore whose calendar is mostly talks, kids events and readings, so only titles naming music are kept, and music classes for small children are left out (December 2026 has only those, so 0 shows)'

@@ -1,0 +1,77 @@
+collector: v_3843c614859c
+name: The Stephen Talkhouse
+checked_at: "2026-12-16T07:58Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.stephentalkhouse.com/calendar
+notes: "Calendar page shows only the 'December 2026' view (options 'by event / by day / by month'); no January or February 2027 events are on this page, so a next-month view would be needed for Jan-Feb. Samples therefore use Dec 17-31 2026 nights. Cards: day number, 'DEC', weekday, title, 'Saturday, 08:00 PM', price ('$34'), '+ more info' (event page) and 'Buy Now' (tixr). Year comes from the 'December 2026' heading. Two shows per Saturday (8 PM and 10 PM). Dec 17 listing is 'The Stephen Talkhouse at Guild Hall!' (off-site, $0); Dec 18 10 PM is karaoke. No ages shown."
+nights:
+  - date: "2026-12-19"
+    room: null
+  - date: "2026-12-26"
+    room: null
+events:
+  - date: "2026-12-19"
+    starts: ["20:00"]
+    room: null
+    page: https://www.stephentalkhouse.com/calendar
+    event_url: https://www.stephentalkhouse.com/events/204163
+    title_raw: "Heavy Traffic Band"
+    event_name: "Heavy Traffic Band"
+    performers: [Heavy Traffic Band]
+    performers_from: title
+    price: {free: false, min: 34, max: 34, text: "$34"}
+    ticket_url: https://www.tixr.com/groups/stephentalkhouse/events/heavy-traffic-band-204163
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [doors, age]
+    note: "'Saturday, 08:00 PM', '$34'. Year from the 'December 2026' month heading."
+  - date: "2026-12-19"
+    starts: ["22:00"]
+    room: null
+    page: https://www.stephentalkhouse.com/calendar
+    event_url: https://www.stephentalkhouse.com/events/201832
+    title_raw: "LHT"
+    event_name: "LHT"
+    performers: [LHT]
+    performers_from: title
+    price: {free: false, min: 15, max: 15, text: "$15"}
+    ticket_url: https://www.tixr.com/groups/stephentalkhouse/events/lht-201832
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [doors, age]
+    note: "'Saturday, 10:00 PM', '$15'."
+  - date: "2026-12-26"
+    starts: ["20:00"]
+    room: null
+    page: https://www.stephentalkhouse.com/calendar
+    event_url: https://www.stephentalkhouse.com/events/217251
+    title_raw: "Klyph Black & Rumor Has It"
+    event_name: "Klyph Black & Rumor Has It"
+    performers: [Klyph Black, Rumor Has It]
+    performers_from: title
+    price: {free: false, min: 25, max: 25, text: "$25"}
+    ticket_url: https://www.tixr.com/groups/stephentalkhouse/events/klyph-black-rumor-has-it-217251
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers, doors, age]
+    note: "'Saturday, 08:00 PM', '$25'. May be one act ('Klyph Black & Rumor Has It') or two; performers marked unsure."
+  - date: "2026-12-26"
+    starts: ["22:00"]
+    room: null
+    page: https://www.stephentalkhouse.com/calendar
+    event_url: https://www.stephentalkhouse.com/events/210693
+    title_raw: "Hi Def"
+    event_name: "Hi Def"
+    performers: [Hi Def]
+    performers_from: title
+    price: {free: false, min: 12, max: 12, text: "$12"}
+    ticket_url: https://www.tixr.com/groups/stephentalkhouse/events/hi-def-210693
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [doors, age]
+    note: "'Saturday, 10:00 PM', '$12'."

@@ -1,0 +1,45 @@
+collector: v_a6e6238f1ec0
+name: Advent Lutheran Church (Music Mondays)
+checked_at: "2026-12-16T08:05Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.musicmondays.org/
+notes: "Music Mondays home page (series held at Advent Lutheran Church, 2504 Broadway @ 93rd St). 'Up Next' block shows 'Harlem Quartet & Aldo López-Gavilán, piano / January 11, 2027'; the 2026-2027 season list gives 'MON DD: performers' with no year (Sep 14 ... May 17), each linked to a month page (e.g. /january-2027). Tagline: 'Free monthly performances by today’s most exciting ensembles.' No start times, doors, ages or ticket links on the page. A second list (Oct 20, Nov 17, Mar 2, Apr 27 - the Music Middays series, venue not stated) has nothing in Jan-Feb. Only one Music Mondays concert per month, so only two Jan-Feb events exist."
+nights:
+  - date: "2027-01-11"
+    room: null
+  - date: "2027-02-22"
+    room: null
+events:
+  - date: "2027-01-11"
+    starts: []
+    room: null
+    page: https://www.musicmondays.org/
+    event_url: https://www.musicmondays.org/january-2027
+    title_raw: "Harlem Quartet & Aldo López-Gavilán, piano"
+    event_name: "Harlem Quartet & Aldo López-Gavilán, piano"
+    performers: [Harlem Quartet, Aldo López-Gavilán]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "Free monthly performances by today’s most exciting ensembles."}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Year shown in the 'Up Next' block (January 11, 2027); season list shows 'JAN 11: Harlem Quartet & Aldo López-Gavilán, piano'. Free per the site tagline. No time on the page."
+  - date: "2027-02-22"
+    starts: []
+    room: null
+    page: https://www.musicmondays.org/
+    event_url: https://www.musicmondays.org/february-2027
+    title_raw: "Ariadne Greif, soprano, Seth Parker Woods, cello, & Conor Hanick, piano"
+    event_name: "Ariadne Greif, soprano, Seth Parker Woods, cello, & Conor Hanick, piano"
+    performers: [Ariadne Greif, Seth Parker Woods, Conor Hanick]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "Free monthly performances by today’s most exciting ensembles."}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Season list line 'FEB 22: Ariadne Greif, soprano, Seth Parker Woods, cello, & Conor Hanick, piano'; year 2027 inferred from the 2026-2027 season and the link /february-2027 (Feb 22, 2027 is a Monday). Free per the site tagline. No time on the page."

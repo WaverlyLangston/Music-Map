@@ -1,0 +1,77 @@
+collector: v_3fc10bae2b34
+name: 11th St. Bar
+checked_at: "2026-12-16T08:00Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://11thstbar.com/new-york-east-village-11th-st-bar-events
+notes: "Single long events list (Dec 15 2026 to Sep 2027), each entry: title (rendered in upper case; the add-to-calendar data has the mixed-case title), 'Weekday Month Dayth' with no year, description, 'HH:MM PM - HH:MM PM', ADD TO CALENDAR. Year inferred (Jan/Feb = 2027) and confirmed by the addtocalendar links (date_start=2027-01-12 20:30 America/New_York etc.). Mixes Liverpool FC match screenings (non-music) and closed/open-day notices with music. Recurring weekly events (Sunday Irish Seisiun, Monday jazz) are listed only once ('Every Sunday'/'Every Monday', Dec 20/21) and not repeated on later dates. No event pages, no ticket links, no prices on the recorded events. Recorded Tue Jan 12, Wed Jan 13, Thu Jan 14 and Thu Feb 4 2027; each of those nights has exactly one listing on the page."
+nights:
+  - date: "2027-01-12"
+    room: null
+  - date: "2027-01-13"
+    room: null
+  - date: "2027-01-14"
+    room: null
+  - date: "2027-02-04"
+    room: null
+events:
+  - date: "2027-01-12"
+    starts: ["20:30"]
+    room: null
+    page: https://11thstbar.com/new-york-east-village-11th-st-bar-events
+    title_raw: "THE BAKERSFIELD BREAKERS"
+    event_name: "THE BAKERSFIELD BREAKERS"
+    performers: [The Bakersfield Breakers]
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Shown as 'Tuesday January 12th', 08:30 PM - 11:00 PM; year inferred, confirmed by add-to-calendar link (title 'The Bakersfield Breakers'). Description names members Keith Yaun, John Hamilton, John DiGiulio (not a lineup field)."
+  - date: "2027-01-13"
+    starts: ["20:00"]
+    room: null
+    page: https://11thstbar.com/new-york-east-village-11th-st-bar-events
+    title_raw: "THE BROTHERS YEE"
+    event_name: "THE BROTHERS YEE"
+    performers: [The Brothers Yee]
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'Wednesday January 13th', 08:00 PM - 11:00 PM; year inferred, confirmed by add-to-calendar link. Description: fronted by P.J. O'Connor and Billy Ryan with Chris Fischer, Brendan Ryan, Patrick Carmichael (prose, not a lineup field)."
+  - date: "2027-01-14"
+    starts: ["20:00"]
+    room: null
+    page: https://11thstbar.com/new-york-east-village-11th-st-bar-events
+    title_raw: "MULLER / KOLKER"
+    event_name: "MULLER / KOLKER"
+    performers: [MULLER, KOLKER]
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'Thursday January 14th', 08:00 PM - 11:00 PM; year inferred, confirmed by add-to-calendar link (title 'Muller / Kolker'). Two acts sharing the night; description says MULLER is Mike Muller's band."
+  - date: "2027-02-04"
+    starts: ["20:00"]
+    room: null
+    page: https://11thstbar.com/new-york-east-village-11th-st-bar-events
+    title_raw: "THE WHISKEY BISCUITS"
+    event_name: "THE WHISKEY BISCUITS"
+    performers: [The Whiskey Biscuits]
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'Thursday February 4th', 08:00 PM - 11:00 PM; year inferred, confirmed by add-to-calendar link."

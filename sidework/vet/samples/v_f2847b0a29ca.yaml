@@ -1,0 +1,42 @@
+collector: v_f2847b0a29ca
+name: Christ and St. Stephen's Church
+checked_at: "2026-12-16T09:01Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.csschurch.org/upcoming-music-events
+notes: "Squarespace text page 'Upcoming Music Events' with three entries; dates have no year (weekday + month + day). Dec 14 (The Opera Tech, An Enchanted Christmas) is past. Upcoming: Family Carol Sing-Along Sun Dec 20 3:00 PM and North/South Consonance 'Robert Martin @ 75!' Mon Jan 11 7:00 PM (weekday matches 2027). Some entries have a presenter line above the title. No per-event pages; only outside links (presenter websites, Zeffy for the past concert). Only two upcoming events exist, so the sample has two; each is the only listing on its night. Page ends 'Check back soon for more upcoming concerts'."
+nights:
+  - date: "2026-12-20"
+    room: null
+  - date: "2027-01-11"
+    room: null
+events:
+  - date: "2027-01-11"
+    starts: ["19:00"]
+    room: null
+    page: https://www.csschurch.org/upcoming-music-events
+    title_raw: "Robert Martin @ 75!"
+    event_name: "Robert Martin @ 75!"
+    performers: [North/South Consonance]
+    performers_from: lineup
+    price: {free: true, min: null, max: null, text: "Admission: Free"}
+    ticket_url: null
+    doors: "18:40"
+    status: scheduled
+    age: null
+    unsure: [title_raw, event_name, performers]
+    note: "Year inferred (2027; Jan 11 2027 is a Monday as printed). Presenter line 'North/South Consonance' above title 'Robert Martin @ 75!' — a scraper may join them into one title. Robert Martin is the composer being celebrated, not a listed performer. 'Doors open at 6:40pm'. Only link: northsouthmusic.org (presenter site)."
+  - date: "2026-12-20"
+    starts: ["15:00"]
+    room: null
+    page: https://www.csschurch.org/upcoming-music-events
+    title_raw: "Family Carol Sing-Along!"
+    event_name: "Family Carol Sing-Along!"
+    performers: []
+    performers_from: title
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price]
+    note: "Printed 'Sunday, December 20 — 3:00 PM' (year 2026 inferred). Audience sing-along with piano; no performers named. No admission price; text invites donations, so price not scored."

@@ -1,0 +1,42 @@
+collector: v_6e3b29884ee3
+name: Trinity Lutheran Church
+checked_at: "2026-12-16T08:03Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.trinitylutheransi.org/music-and-arts
+notes: "Wix 'Music and Arts' page; concerts are plain text lines 'Title - Weekday, Month D at H(am/pm)' under 'Concerts at Trinity — Fall–Winter 2026', each followed by an 'Admission:' / price line. Only one upcoming concert in the Fall-Winter list (Dec 19); the only Jan-Feb 2027 item is under 'Looking Ahead / Other great music opportunities' (New Amsterdam String Band, Feb 7, 'details' links to 5bmf.org), so Dec 19 was added from the Dec 17-31 fallback window. The Feb 7 line is written 'Sunday, February, 7 at 4pm' (stray comma) with no year. Earlier concerts (Sep 26, Nov 1, Nov 14) and a Compline note (Sep 13) are past. The page shows no doors, age or performer lineups."
+nights:
+  - date: "2026-12-19"
+    room: null
+  - date: "2027-02-07"
+    room: null
+events:
+  - date: "2026-12-19"
+    starts: ["16:00"]
+    room: null
+    page: https://www.trinitylutheransi.org/music-and-arts
+    title_raw: "Wonder & Light - Saturday, December 19 at 4pm"
+    event_name: "Wonder & Light"
+    performers: []
+    performers_from: title
+    price: {free: false, min: 20, max: null, text: "Tickets from $20; advance purchase on Eventbrite."}
+    ticket_url: https://www.eventbrite.com/e/wonder-light-2026-a-concert-of-christmas-glory-tickets-1994571198146?aff=ebdsoporgprofile
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Dec 17-31 fallback night. Year from the section heading 'Fall–Winter 2026' (Dec 19, 2026 is a Saturday). No performers named on the page (Eventbrite link title: 'Wonder & Light 2026 - A Concert of Christmas Glory'; presumably Trinity's own choir). Price text shows only a 'from' price."
+  - date: "2027-02-07"
+    starts: ["16:00"]
+    room: null
+    page: https://www.trinitylutheransi.org/music-and-arts
+    title_raw: "New Amsterdam String Band - Sunday, February, 7 at 4pm"
+    event_name: "New Amsterdam String Band"
+    performers: [New Amsterdam String Band]
+    performers_from: title
+    price: {free: false, min: 15, max: 15, text: "$15 admission; details"}
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Year 2027 inferred (no year shown; Feb 7, 2027 is a Sunday). Listed under 'Looking Ahead / Other great music opportunities', directly above Trinity's 'Plan your visit' address block; the page does not state a different venue, but the 'details' link goes to 5bmf.org (an outside presenter), so this may be a presented event. ticket_url left out: the only link is a 'details' link to the presenter's home page, not a ticket page."

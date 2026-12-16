@@ -1,0 +1,66 @@
+collector: v_76e0e3ba076d
+name: 54 Below
+checked_at: "2026-12-16T09:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://54below.org/calendar/?month=January+2027
+  - https://54below.org/calendar/?month=February+2027
+notes: "Month-grid calendar (one page per month via ?month=); each cell lists show title and time (usually 7:00pm and 9:30pm, plus LIVESTREAM | duplicates of some shows). The title links to the event page (only on its first occurrence in the grid; repeats have no title link) and the time links to a Salesforce ticket instance. The grid also spills into adjacent months (Dec 27-31 on the January page). The calendar shows no prices, doors or ages, so those keys are left out (the event pages were not read). Jan 1 2027 shows 'Closed - No Shows'. Jan 17 9:30pm is 'Private Event'. All programming is cabaret/musical-theatre concerts."
+nights:
+  - date: "2027-01-12"
+    room: null
+  - date: "2027-01-30"
+    room: null
+events:
+  - date: "2027-01-12"
+    starts: ["19:00"]
+    room: null
+    page: https://54below.org/calendar/?month=January+2027
+    event_url: https://54below.org/events/adam-pascal-and-anthony-rapp-celebrating-1980s-inspirations-and-rent/
+    title_raw: "Adam Pascal and Anthony Rapp: Celebrating 1980s Inspirations and Rent"
+    event_name: "Adam Pascal and Anthony Rapp: Celebrating 1980s Inspirations and Rent"
+    performers: [Adam Pascal, Anthony Rapp]
+    performers_from: title
+    ticket_url: https://54below.my.salesforce-sites.com/ticket/#/instances/a0FUY00000BSCr72AH
+    status: scheduled
+    unsure: []
+    note: "Run continues Jan 13-16 at 7:00pm (separate ticket instances)."
+  - date: "2027-01-12"
+    starts: ["21:30"]
+    room: null
+    page: https://54below.org/calendar/?month=January+2027
+    event_url: https://54below.org/events/a-novel-night-the-songs-you-werent-supposed-to-take-seriously/
+    title_raw: "A Novel Night: The Songs You Weren't Supposed To Take Seriously"
+    event_name: "A Novel Night: The Songs You Weren't Supposed To Take Seriously"
+    performers: []
+    performers_from: title
+    ticket_url: https://54below.my.salesforce-sites.com/ticket/#/instances/a0FUY00000AN2ub2AD
+    status: scheduled
+    unsure: [performers]
+    note: "Calendar title names no performer."
+  - date: "2027-01-30"
+    starts: ["19:00"]
+    room: null
+    page: https://54below.org/calendar/?month=January+2027
+    event_url: https://54below.org/events/ute-lemper-sings-kurt-weill-3/
+    title_raw: "Ute Lemper Sings Kurt Weill"
+    event_name: "Ute Lemper Sings Kurt Weill"
+    performers: [Ute Lemper]
+    performers_from: title
+    ticket_url: https://54below.my.salesforce-sites.com/ticket/#/instances/a0Fjz000000F3gjEAC
+    status: scheduled
+    unsure: []
+    note: "Kurt Weill is the composer, not a performer."
+  - date: "2027-01-30"
+    starts: ["21:30"]
+    room: null
+    page: https://54below.org/calendar/?month=January+2027
+    event_url: https://54below.org/events/54-sings-bear-in-the-big-blue-house/
+    title_raw: "54 Sings Bear in the Big Blue House"
+    event_name: "54 Sings Bear in the Big Blue House"
+    performers: []
+    performers_from: title
+    ticket_url: https://54below.my.salesforce-sites.com/ticket/#/instances/a0FUY00000AdYIb2AN
+    status: scheduled
+    unsure: [performers]
+    note: "House tribute series; calendar names no performers."

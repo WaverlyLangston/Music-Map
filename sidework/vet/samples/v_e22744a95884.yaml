@@ -1,0 +1,59 @@
+collector: v_e22744a95884
+name: Sunny's
+checked_at: "2026-12-16T09:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://tockify.com/sunnysmusic/agenda
+  - https://www.sunnysredhook.com/calendar2/
+notes: "Tockify calendar 'sunnysmusic' (agenda; the venue page embeds the same calendar as a pinboard). Agenda loaded Dec 16, 2026 through Sat Jan 9, 2027 before 'Load more events'. Dates in 2027 carry the year on the page ('Sat Jan 2nd 2027'). One event per night at most; no prices, no ticket links, no doors. Jan 2 and Jan 3 nights are complete (a later day appears after each); Jan 9 is the last loaded day so it is not marked complete. Nothing is listed for Dec 31 or Jan 1. Odd: the Edith's Agnostic Gospel Jam link timestamp (1798954200000 = Jan 3 00:30 New York) does not match the printed time 12:00pm-2:30pm; the printed time is recorded."
+nights:
+  - date: "2027-01-02"
+    room: null
+  - date: "2027-01-03"
+    room: null
+events:
+  - date: "2027-01-02"
+    starts: ["20:00"]
+    room: null
+    page: https://tockify.com/sunnysmusic/agenda
+    event_url: https://tockify.com/sunnysmusic/detail/277/1798938000000
+    title_raw: "Tone's Bluegrass Jam"
+    event_name: "Tone's Bluegrass Jam"
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [performers]
+    note: "Shown 'Sat Jan 2nd 2027 8:00pm - 11:59pm'; description 'Back on Saturday nights! 8pm until 1am. All welcome, 21 and older.' Open jam; no named performers (host 'Tone' only in the title), so performers not scored."
+  - date: "2027-01-03"
+    starts: ["12:00"]
+    room: null
+    page: https://tockify.com/sunnysmusic/agenda
+    event_url: https://tockify.com/sunnysmusic/detail/279/1798954200000/3
+    title_raw: "Edith's Agnostic Gospel Jam"
+    event_name: "Edith's Agnostic Gospel Jam"
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Shown 'Sun Jan 3rd 2027 12:00pm - 2:30pm'. Sing-along jam led by Edith (no surname); performers not scored. Link timestamp disagrees with printed time (see notes)."
+  - date: "2027-01-09"
+    starts: ["20:00"]
+    room: null
+    page: https://tockify.com/sunnysmusic/agenda
+    event_url: https://tockify.com/sunnysmusic/detail/277/1799542800000
+    title_raw: "Tone's Bluegrass Jam"
+    event_name: "Tone's Bluegrass Jam"
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [performers]
+    note: "Shown 'Sat Jan 9th 2027 8:00pm - 11:59pm'; 'All welcome, 21 and older.' Last day loaded in the agenda."
