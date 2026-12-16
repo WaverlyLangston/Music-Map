@@ -16,7 +16,7 @@ January is queue item jf-3.
   NYC Parks, Partiful, Salsa Vida. The Django and Barbès get most performer names from NYC Jazz Record, so they are thinner.
 - **Sources that stop early:** Club Free Time (January 31), NYC Noise (February 19), TicketWeb (answers 403 after 38 pages),
   amNY and Brooklyn Paper (both read only the first days of any month; queue jf-5).
-- **Eventbrite organizers:** x rows. GitHub's 6-hour limit ends this job before all of about 700 organizers are read. The
+- **Eventbrite organizers:** 1,400 rows used in this build. GitHub's 6-hour limit ends this job before all of about 700 organizers are read. The
   job saves as it goes, and the next run resumes there (queue jf-6).
 
 ## What broke under the new dates, and the fix
@@ -36,8 +36,8 @@ January is queue item jf-3.
 - December's 1,728 shows in the app are unchanged, and the December build reproduces from its archive.
 - Links: 10,234 tested; 389 dead ones are not shown.
 - Possible duplicates: no pair left on the map; 37 of 37 borderline pairs were decided correctly (Claude read them).
-- Performers: 1,400 newly confirmed for these months. Claude read all 81 proposals (79 accepted, 2 unsure and left out) and all
-  99 event links. 79 performers have a card.
+- Performers: 79 newly confirmed for these months. Claude read all 81 proposals (79 accepted, 2 unsure and left out) and all
+  99 event links. 175 performers have a card on the map.
 - One show left the map in the last rebuild because no source names its performers: Randy Coleman at Roulette, January 27.
 - Same result in two runs: Jazz at Lincoln Center, The Pocket, Smoke, Village Vanguard, Wonderville.
 

@@ -8,7 +8,7 @@ order: **accuracy**, **little Claude usage**, **more coverage**.
   Details, thin sources and what broke: [janfeb-2027-report.md](janfeb-2027-report.md).
 - **Accepted venue-site collectors:** 48 venue ids. Seven changed this session and need a checker (QUEUE jf-2).
 - **Drafts:** 46 side collectors, not vetted; another session is hand-checking 41 of them on branch `vet-drafts`.
-- **Performers:** 1,400 confirmed for these months, December's kept; 79 have a card.
+- **Performers:** 79 confirmed for these months, December's kept; 175 have a card on the map.
 
 ## Where things live
 | Need | Place |
