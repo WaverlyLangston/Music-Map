@@ -54,6 +54,63 @@ def parse_calendar(html: str) -> list[dict]:
     return out
 
 
+def _flat(prefix: str, v) -> dict:
+    """Nested values as form fields, the way jQuery.post sends them: a[b][]=1&a[b][]=2."""
+    if isinstance(v, dict):
+        return {k2: x for k, w in v.items() for k2, x in _flat(f"{prefix}[{k}]", w).items()}
+    if isinstance(v, (list, tuple)):
+        return {f"{prefix}[]": list(v)} if v else {}
+    return {prefix: "true" if v is True else "false" if v is False else "" if v is None else v}
+
+
+def month_request(html: str, year: int, month: int) -> tuple[str, dict] | None:
+    """The call behind the calendar's month arrows (admin-ajax `sugar_calendar_block_update`) -> (url, form fields)."""
+    soup = BeautifulSoup(html, "lxml")
+    box = soup.select_one(".sugar-calendar-block[data-attributes]")
+    m = re.search(r"sugar_calendar_obj\s*=\s*", html)
+    if box is None or not m:
+        return None
+    obj = json.JSONDecoder().raw_decode(html[m.end():])[0]
+    val = lambda n: (box.select_one(f'input[name="{n}"]') or {}).get("value") or ""  # noqa: E731
+    ids = lambda n: [x for x in val(n).split(",") if x]  # noqa: E731
+    block = {"id": val("sc_calendar_id"), "attributes": json.loads(box["data-attributes"]), "calendars": [],
+             "calendarsFilter": ids("sc_calendars_filter"), "venuesFilter": ids("sc_venues_filter"),
+             "speakersFilter": ids("sc_speakers_filter"), "organizersFilter": ids("sc_organizers_filter"),
+             "tagsFilter": ids("sc_tags_filter"), "day": 1, "month": month, "year": year, "search": "",
+             "accentColor": box.get("data-accentcolor") or "", "display": "month", "visitor_tz_convert": 0,
+             "visitor_tz": "America/New_York", "updateDisplay": False, "action": ""}
+    return obj["ajax_url"], {"action": "sugar_calendar_block_update", "nonce": obj["nonce"], **_flat("calendar_block", block)}
+
+
+def month_cells(ctx, page) -> list[dict]:
+    """Performances of every month in the window: the page shows the current month, the rest come from its month call."""
+    from ...window import months as window_months
+    cells = parse_calendar(page.body)
+    og = re.search(r'data-ogmonth="(\d+)"\s+data-ogyear="(\d+)"', page.body or "")
+    for y, m in window_months():
+        if og and (int(og.group(2)), int(og.group(1))) == (y, m):
+            continue
+        req = month_request(page.body, y, m)
+        if req is None:
+            ctx.stats["errors"].append("jalc: calendar block settings not found")
+            break
+        q = ctx.post_form(*req)
+        if not q.ok:
+            continue
+        try:
+            j = json.loads(q.body)
+        except json.JSONDecodeError:
+            j = {}
+        data = j.get("data") if isinstance(j, dict) else None
+        if not (isinstance(data, dict) and data.get("body")):
+            ctx.stats["errors"].append(f"jalc {y}-{m:02d}: no month body ({(q.body or '')[:80]})")
+            continue
+        got = parse_calendar(f'<div class="sugar-calendar-block__calendar-month">{data["body"]}</div>')
+        ctx.stats.setdefault("notes", []).append(f"jalc {y}-{m:02d}: {len(got)} performances in the month grid")
+        cells += got
+    return list({(c["ticket_url"], c["start"]): c for c in cells}.values())
+
+
 def parse_lineup(html: str) -> tuple[list[dict], str | None, str | None]:
     """ticketing page -> (performers, title, description text)."""
     soup = BeautifulSoup(html, "lxml")
@@ -138,7 +195,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
     if not p.ok:
         return []
     cells = []
-    for c in parse_calendar(p.body):
+    for c in month_cells(ctx, p):
         d = datetime.fromisoformat(c["start"]).date()
         if WINDOW_START <= d <= WINDOW_END:
             cells.append(c)

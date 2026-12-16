@@ -16,6 +16,7 @@ import json
 import re
 from collections import defaultdict
 from datetime import date
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
@@ -61,6 +62,43 @@ def parse_calendar(html: str) -> list[dict]:
                 ".simple-events-calendar-month__calendar-event-datetime")), "title": a.get("title") or _txt(a),
                 "url": a["href"].split("?")[0], "cal_url": a["href"]})
     return out
+
+
+def block_attributes(html: str) -> dict:
+    """The calendar block's settings, as the page's own script sends them back (`const attributes = {...}`)."""
+    i = (html or "").find("const attributes = ")
+    if i < 0:
+        return {}
+    try:
+        return json.JSONDecoder().raw_decode(html[i + len("const attributes = "):])[0]
+    except json.JSONDecodeError:
+        return {}
+
+
+def months(ctx, page) -> list[dict]:
+    """Sets of every month in the window. The page itself shows the current month; its 'Next month' arrow posts the
+    month's first day to /wp-json/simple-events/calendar and gets that month's grid as HTML (2026-12-16)."""
+    from ...window import months as window_months
+    from ..plat._util import post_json
+    nonce = re.search(r'createNonceMiddleware\(\s*"([0-9a-f]+)"', page.body or "")
+    cal = parse_calendar(page.body)
+    shown = re.search(r'simple-events-top-bar__today-button[^>]*data-date="(\d{4}-\d\d)', page.body or "")
+    for y, m in window_months():
+        if shown and shown.group(1) == f"{y}-{m:02d}":
+            continue
+        q = post_json(ctx, urljoin(page.url, "/wp-json/simple-events/calendar"),
+                      {"date": f"{y}-{m:02d}-01", "attributes": block_attributes(page.body)},
+                      headers={"X-WP-Nonce": nonce.group(1)} if nonce else None)
+        if not q.ok:
+            continue
+        try:
+            got = parse_calendar(json.loads(q.body).get("html") or "")
+        except json.JSONDecodeError:
+            got = []
+        ctx.stats.setdefault("notes", []).append(f"pocket {y}-{m:02d}: {len(got)} sets in the month grid")
+        cal += got
+    # a month grid also shows its neighbours' edge days: one row per date, time and event
+    return list({(c["date"], c["time"], c["url"]): c for c in cal}.values())
 
 
 def parse_event(html: str) -> dict:
@@ -226,7 +264,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
     p = ctx.get(url)
     if not p.ok:
         return []
-    cal = [c for c in parse_calendar(p.body) if WINDOW_START <= c["date"] <= WINDOW_END]
+    cal = [c for c in months(ctx, p) if WINDOW_START <= c["date"] <= WINDOW_END]
     pages = {}
     for u in dict.fromkeys(c["url"] for c in cal):
         q = ctx.get(u, max_age_h=12)

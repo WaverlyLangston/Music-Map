@@ -7,6 +7,7 @@ min_interval: 3
 sources:
   - adapter: bespoke
     bespoke: pocket
+    adapter_version: 2     # 2026-12-16: every month in the window, not only the one on screen
     tier: 4
     url_role: venue_calendar
     url: https://thepocketnyc.com/calendar/
