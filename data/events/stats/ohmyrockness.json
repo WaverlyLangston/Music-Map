@@ -1,0 +1,48 @@
+{
+ "source": "ohmyrockness",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.ohmyrockness.com/venues/all",
+ "found_how": "prompt list",
+ "method": "jsonld (every venue page in 'All NYC venues'; MusicEvent per show, lineup = event name)",
+ "robots": {
+  "www.ohmyrockness.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 4634,
+ "notes": "",
+ "stats": {
+  "requests": 2317,
+  "venue_pages": 2316,
+  "seen": 1470,
+  "kept": 560,
+  "scope_keep": 559,
+  "dropped_date_outside_window": 882,
+  "blocked_cloudflare_challenge": 59,
+  "dropped_outside_nyc": 18,
+  "dropped_scope": 10,
+  "dropped_scope_generic_dj_without_live_music": 10,
+  "scope_borderline": 1
+ },
+ "fetch": {
+  "fetched": 2317,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T07:30:21+00:00",
+ "history": [
+  {
+   "run_id": "49732696356",
+   "status": "done",
+   "runtime_s": 4634,
+   "finished_at": "2026-12-16T07:30:21+00:00",
+   "kept": 560
+  }
+ ]
+}
