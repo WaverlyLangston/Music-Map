@@ -1,5 +1,5 @@
-shard 9/12: 480 URLs to check (0 done)
-  100/480 [('live', 71), ('blocked', 13), ('redirected', 10), ('dead', 5), ('error', 1)]
-  200/480 [('live', 124), ('blocked', 45), ('redirected', 17), ('dead', 13), ('error', 1)]
-  400/480 [('live', 278), ('blocked', 63), ('skipped_host_blocked', 28), ('redirected', 17), ('dead', 13), ('error', 1)]
-done [('live', 358), ('blocked', 63), ('skipped_host_blocked', 28), ('redirected', 17), ('dead', 13), ('error', 1)] blocked hosts: {'prod-nts-api.seeticketsusa.us': 1, 'seatgeek.com': 2, 'seetickets.us': 25, 'shotgun.live': 23, 'jambase.com': 12}
+shard 9/12: 522 URLs to check (0 done)
+  100/522 [('live', 35), ('redirected', 25), ('blocked', 24), ('dead', 15), ('error', 1)]
+  200/522 [('blocked', 63), ('live', 50), ('redirected', 47), ('dead', 39), ('error', 1)]
+  300/522 [('dead', 79), ('blocked', 75), ('redirected', 52), ('live', 50), ('skipped_host_blocked', 43), ('error', 1)]
+done [('skipped_host_blocked', 239), ('dead', 105), ('blocked', 75), ('redirected', 52), ('live', 50), ('error', 1)] blocked hosts: {'ci.ovationtix.com': 25, 'juilliard.edu': 25, 'ticketmaster.com': 25}
