@@ -300,7 +300,10 @@ def label_lineup(lines: list[str]) -> list[dict]:
                     lab = m2.group("lab")
                     add(m2.group("rest"), lab)
             continue
-        if lab and ln and len(ln) <= 60 and not re.search(r"[.?!]\s|\d{1,2}\s*[ap]m|\$\d", ln, re.I):
+        stop = re.search(r"[.?!]\s|\d{1,2}\s*[ap]m|\$\d|:|\btickets?\b|\.com\b|\b3 dollar bill\b|\bon sale\b|"
+                         r"\b(?:mon|tues?|wednes|thurs?|fri|satur|sun)(?:day)?\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d",
+                         ln, re.I)
+        if lab and ln and len(ln) <= 60 and not stop:
             add(ln, lab)                  # names one a line under a label
         else:
             lab = None
