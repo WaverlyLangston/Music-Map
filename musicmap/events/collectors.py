@@ -695,7 +695,8 @@ for _n, (_u, _h, _t) in GENERIC_LD.items():
 def allevents(ctx: EvCtx):
     ctx.loc_required = True
     for city in ("new%20york", "brooklyn", "queens", "bronx", "staten%20island"):
-        for page in range(1, 80):
+        listed = set()          # event URLs this city's pages have shown, in or out of the window
+        for page in range(1, 250):
             if ctx.out_of_time():
                 return
             u = f"https://allevents.in/{city}/music" + (f"?page={page}" if page > 1 else "")
@@ -703,19 +704,21 @@ def allevents(ctx: EvCtx):
             if is_blocked(p):
                 raise Blocked(f"{is_blocked(p)} at {u}")
             nodes = ld.events_in(p.body) if p.ok else []
-            new = 0
+            before = len(listed)
             for n in nodes:
                 ev, perfs, venue = ld.to_ev(n, u)
                 ev["source_event_id"] = ev["source_url"]
                 ev["extras"]["list_page"] = u
-                new += ctx.add(ev, perfs, venue)
+                listed.add(ev["source_url"])
+                ctx.add(ev, perfs, venue)
             ctx.bump("pages")
-            if not nodes or (new == 0 and page > 3):
+            # the list starts today, so pages before the window hold nothing we keep: stop only when a page repeats
+            if not nodes or len(listed) == before:
                 break
 
 
 # =============================================================== TIER 2: ticketing platforms ===
-def _collect_platform_urls(rx: str) -> list[str]:
+def _collect_platform_urls(rx: str, archived: bool = False) -> list[str]:
     """Event / organizer / venue URLs for a platform from (a) the venue collection's ticketing links and
     (b) ticket links already captured in this stage's observations."""
     import glob
@@ -731,9 +734,10 @@ def _collect_platform_urls(rx: str) -> list[str]:
                 if x.get("url") and re.search(rx, x["url"]):
                     out.add(x["url"])
     tabs = [schema.read_table("events")]
-    # (c) links seen in earlier, archived months: organizers and venue pages carry over to a new window
-    tabs += [pd.read_parquet(f, columns=["ticket_url", "source_url", "organizer_url"]) for f in
-             sorted(glob.glob(str(schema.config.DATA / "archive" / "*" / "events" / "observations" / "events" / "*.parquet")))]
+    # (c) `archived`: links from earlier months, for organizer pages only (an old event page is never in a new window)
+    if archived:
+        tabs += [pd.read_parquet(f, columns=["ticket_url", "source_url", "organizer_url"]) for f in
+                 sorted(glob.glob(str(schema.config.DATA / "archive" / "*" / "events" / "observations" / "events" / "*.parquet")))]
     for ev in tabs:
         cols = ["ticket_url", "source_url"] + (["organizer_url"] if len(ev.columns) == 3 else [])
         for u in pd.concat([ev[c].dropna() for c in cols]):
@@ -922,7 +926,7 @@ def eventbrite(ctx: EvCtx):
     ctx.loc_required = True
     orgs = ctx.ckpt.get("orgs")
     if orgs is None:
-        orgs = sorted({re.search(r"-(\d{6,})/?$", u.split("?")[0]).group(1) for u in _collect_platform_urls(r"eventbrite\.com/o/")
+        orgs = sorted({re.search(r"-(\d{6,})/?$", u.split("?")[0]).group(1) for u in _collect_platform_urls(r"eventbrite\.com/o/", archived=True)
                        if re.search(r"-(\d{6,})/?$", u.split("?")[0])})
         ctx.ckpt.set("orgs", orgs)
     events = ctx.ckpt.get("events") or {}
@@ -1171,7 +1175,7 @@ def eventbrite_api(ctx: EvCtx):
     orgs = set(map(str, (ck.get("orgs") or []) + (ck.get("done_orgs") or [])))
     ev_tab = schema.read_table("events")
     orgs |= set(ev_tab.loc[ev_tab["source"] == "eventbrite", "organizer_source_id"].dropna().astype(str))
-    for u in _collect_platform_urls(r"eventbrite\.com/o/"):  # also organizers seen in the venue crawl
+    for u in _collect_platform_urls(r"eventbrite\.com/o/", archived=True):  # also organizers seen in the venue crawl
         m = re.search(r"-(\d{6,})/?$", u.split("?")[0])
         if m:
             orgs.add(m.group(1))
