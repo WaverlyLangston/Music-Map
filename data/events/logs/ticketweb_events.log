@@ -14,34 +14,26 @@
  "key": "",
  "terms": "",
  "status": "partial",
- "runtime_s": 65,
- "notes": "blocked: http_403 at https://ticketweb.com/event/yacht-lobsters-soft-rock-of-gramercy-theatre-tickets/14348654",
+ "runtime_s": 77,
+ "notes": "blocked: http_403 at https://ticketweb.com/event/daniel-donatos-cosmic-country-beacon-theatre-tickets/14391194",
  "stats": {
-  "urls": 699,
-  "requests": 34,
-  "seen": 27,
-  "kept": 20,
-  "scope_keep": 16,
-  "dropped_outside_nyc": 7,
-  "scope_borderline": 4,
-  "blocked_http_403": 1,
-  "image_ocr": {
-   "queued": 2,
-   "processed": 2,
-   "with_performers": 2,
-   "skipped_seen": 0,
-   "errors": 0
-  }
+  "urls": 255,
+  "requests": 39,
+  "seen": 38,
+  "kept": 38,
+  "scope_borderline": 25,
+  "scope_keep": 13,
+  "blocked_http_403": 1
  },
  "fetch": {
-  "fetched": 32,
+  "fetched": 39,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "48829228132",
- "finished_at": "2026-12-11T16:51:37+00:00"
+ "run_id": "49750832361",
+ "finished_at": "2026-12-16T08:14:46+00:00"
 }
------ ticketweb_events done in 65s
-[commit] events: ticketweb_events (run 48829228132)
+----- ticketweb_events done in 77s
+[commit] events: ticketweb_events (run 49750832361)
