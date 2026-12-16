@@ -93,8 +93,11 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
             start = f"{o.date}T{o.start_local}:00" if isinstance(o.start_local, str) else None
             if start and int(o.start_local[:2]) < 6:      # after-midnight set: the calendar day is the next one
                 start = (pd.Timestamp(o.date) + pd.Timedelta(days=1)).strftime("%Y-%m-%d") + f"T{o.start_local}:00"
+            # like every other source, `date` is the calendar day of the start; the dedupe files a set before 5 am under
+            # the night before (it used to get the night here and moved it back a second day, 2026-12-16)
+            evdate = start[:10] if start and start[11:13] < "05" else o.date
             ev = {"source_event_id": o.obs_id, "source_url": o.event_url or o.source_url, "fetch_method": f"venue_site:{o.adapter}",
-                  "title": (getattr(o, "event_name", None) or o.title), "date": o.date, "start": start,
+                  "title": (getattr(o, "event_name", None) or o.title), "date": evdate, "start": start,
                   "doors": f"{o.date}T{o.doors_local}:00" if isinstance(o.doors_local, str) else None,
                   "end": None, "status": o.status_raw or (o.status if o.status not in (None, "scheduled") else None),
                   "description": o.description_excerpt, "age": o.age_restriction or o.age_raw,

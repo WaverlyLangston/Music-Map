@@ -9,10 +9,10 @@ disagreement), not an independent check.
 | Source | Events compared | Same date | With both times | Start within 30 min | Median offset | Earlier ≥45 min | Later ≥45 min | Alt clock within 30 |
 |---|---|---|---|---|---|---|---|---|
 | donyc | 454 | 100% | 453 | 98% | +0 | 1% | 2% |  |
-| songkick | 239 | 100% | 234 | 98% | +0 | 1% | 1% |  |
-| venue_site | 234 | 100% | 234 | 100% | +0 | 0% | 0% |  |
+| songkick | 238 | 100% | 233 | 98% | +0 | 1% | 1% |  |
+| venue_site | 233 | 100% | 233 | 100% | +0 | 0% | 0% |  |
 | ohmyrockness | 163 | 100% | 163 | 95% | +0 | 1% | 4% |  |
-| allevents | 129 | 100% | 0 |  |  |  |  |  |
+| allevents | 130 | 100% | 0 |  |  |  |  |  |
 | nycnoise | 4 | 100% | 4 | 100% | +0 | 0% | 0% |  |
 
 ## Conflicts inside merged events, by type and source
@@ -21,4 +21,4 @@ disagreement), not an independent check.
 |---|---|---|---|
 | date | other_date | 1 | eventbrite 1, donyc 1 |
 | date | unmerged_candidate | 21 | venue_site 16, donyc 13, songkick 12, eventbrite 1 |
-| start | other | 3 | songkick 3, donyc 3 |
+| start | other | 2 | songkick 2, donyc 2 |

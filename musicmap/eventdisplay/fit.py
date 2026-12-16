@@ -8,6 +8,9 @@ from __future__ import annotations
 import json
 import math
 import re
+from pathlib import Path
+
+import pandas as pd
 
 from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay.common import MUSIC_ONLY, REVIEW
@@ -287,6 +290,23 @@ def category(f, sig) -> str | None:
     return "other"
 
 
+VS_DOUBT = ("excl_comedy", "excl_theatre", "excl_drag", "drag_any", "neg_text", "neg_strong", "ld_comedy", "ld_theater",
+            "venue_neg", "grey", "grey_rule", "dj_generic", "dj_word", "ra_club", "dj_presumed_alone", "party_word",
+            "broadway_venue", "talk_word")
+_NOT_MUSIC: dict | None = None
+
+
+def not_music(pf) -> str:
+    """Kind of act ('comedy' ...) when every billed performer is in config/not_music_acts.csv, else ''."""
+    global _NOT_MUSIC
+    from musicmap.eventdisplay.text import key
+    if _NOT_MUSIC is None:
+        fn = Path(__file__).resolve().parents[2] / "config/not_music_acts.csv"
+        _NOT_MUSIC = {key(r.name): r.kind for r in pd.read_csv(fn).itertuples(index=False)} if fn.exists() else {}
+    names = {key(n) for n in pf["name_raw"].dropna()} if pf is not None and len(pf) else set()
+    return _NOT_MUSIC[min(names)] if names and names <= set(_NOT_MUSIC) else ""
+
+
 def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     W, T = model()
     f, sig = features(e, g, pf, matched, dfeat)
@@ -299,6 +319,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     z = W.get("bias", 0) + sum(W.get(k, 0) * v for k, v in f.items())
     p = 1 / (1 + math.exp(-z))
     # hard rules on top of the model (ids: musicmap/eventscope.py, docs/events/music-scope.md)
+    f["not_music_act"] = not_music(pf)
     forced = None
     if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):   # M2
         p, forced = min(p, 0.04), "out"
@@ -307,8 +328,20 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
         p, forced = min(p, 0.04), "out"
         sig.insert(0, {"signal": "DJ event without vinyl, composer or live evidence (out)", "source": "rule",
                        "direction": "-"})
+    elif f.get("not_music_act"):                                                   # M3, M4, M6
+        p, forced = min(p, 0.04), "out"
+        sig.insert(0, {"signal": f"not a music act ({f['not_music_act']})", "source": "config/not_music_acts.csv",
+                       "direction": "-"})
     elif f.get("excl_comedy"):                                                     # M3
         p = min(p, 0.3 if not f.get("live_tag") else 0.6)
+    elif len(g) and "venue_site" in set(g["source"]) and f.get("perf_any") and f.get("venue_music", 0) >= 0.6 \
+            and not any(f.get(k) for k in VS_DOUBT):                                   # VS11
+        # an accepted collector's own music filter was checked; at a room that mostly hosts music, with acts billed and
+        # nothing pointing elsewhere, that is enough for likely_fit
+        if p < T["likely_fit"]:
+            p = T["likely_fit"]
+            sig.insert(0, {"signal": "on the accepted music calendar of a music venue", "source": "venue_site",
+                           "direction": "+"})
     if forced:
         cls = forced
     elif p >= T["fit"]:

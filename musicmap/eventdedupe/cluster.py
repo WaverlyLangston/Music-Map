@@ -97,6 +97,24 @@ def series_key(title_main: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def keep_ids(eid: dict, votes: dict) -> dict:
+    """Event ids across rebuilds (rule ED6): the biggest claim on an earlier id keeps it. A cluster left without one uses
+    its own hash, unless another cluster has taken that very id: then it gets a new one (two sets of one night used to
+    end up under one id when a listing moved between them, 2026-12-16)."""
+    taken, kept = set(), set()
+    for c in sorted(votes, key=lambda c: -sum(votes[c].values())):
+        for old_id, _ in votes[c].most_common():
+            if old_id not in taken:
+                eid[c] = old_id
+                taken.add(old_id)
+                kept.add(c)
+                break
+    for c in eid:
+        if c not in kept and eid[c] in taken:
+            eid[c] = stable_id("e_", eid[c], c)
+    return eid
+
+
 def run():
     recs = pd.read_parquet(WORK / "recs.parquet")
     d = pd.read_parquet(WORK / "decided.parquet")
@@ -136,16 +154,7 @@ def run():
             old_id = prev.get((r.source, str(r.sid)))
             if old_id:
                 votes[r.cluster][old_id] += 1
-        taken = set()
-        for c in sorted(votes, key=lambda c: -sum(votes[c].values())):
-            for old_id, _ in votes[c].most_common():
-                if old_id not in taken:
-                    eid[c] = old_id
-                    taken.add(old_id)
-                    break
-        clash = {c for c, v in eid.items() if v in taken and c not in votes}
-        for c in clash:   # a new cluster whose own hash equals a kept id (cannot really happen; be safe)
-            eid[c] = stable_id("e_", eid[c], c)
+        eid = keep_ids(eid, votes)
     recs["event_id"] = recs.cluster.map(eid)
     # relations between clusters
     rel = []

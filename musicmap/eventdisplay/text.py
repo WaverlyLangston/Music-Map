@@ -38,6 +38,11 @@ GENERIC_RX = re.compile(r"^(live music|music|live|concert|show|jam session|jazz 
                         r"salsa night|latin night|open mic night)( night| session| party)?s?$", re.I)
 
 
+# a bare ensemble word names no act (The Stone's listings: "Duo", "Quintet", "Two Duos")
+ENSEMBLE_RX = re.compile(r"^(?:(?:two|three|solo and) )?(?:solos?|duos?|trios?|quartets?|quintets?|sextets?|septets?|octets?|"
+                         r"ensembles?|band)$", re.I)
+
+
 def fold(s: str) -> str:
     s = unicodedata.normalize("NFKD", s)
     return "".join(ch for ch in s if not unicodedata.combining(ch))
@@ -126,7 +131,7 @@ def is_generic(title: str | None, venues: list[str] | None = None) -> bool:
     if re.fullmatch(r"\$?\s?\d+(\.\d\d)?\s?\+?|free|sold out|tba|tbd", title.strip(), re.I):
         return True
     k = key(title)
-    if GENERIC_RX.match(title.strip()):
+    if GENERIC_RX.match(title.strip()) or ENSEMBLE_RX.match(title.strip()):
         return True
     for v in venues or []:
         vk = key(v)

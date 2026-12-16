@@ -19,7 +19,7 @@ from musicmap.eventdisplay import linkinfo as LI
 from musicmap.eventdisplay import signals as S
 from musicmap.events import price as PR
 from musicmap.eventdisplay.common import AGGREGATORS, CURATED, OUT, REVIEW, SELLERS, VENUE_SITE, WORK, con, trust
-from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar)
+from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar, ENSEMBLE_RX)
 
 FIELDS = ["name", "performers", "date", "start", "doors", "end", "venue_name", "room", "ticket_url", "info_url",
           "price", "age_policy", "status"]
@@ -193,10 +193,15 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
                                   key=lambda x: x[1])[0] for _, g2 in scored[1:4]])
 
 
+# ticket and billing text that a lineup split leaves behind ("$15 ADV", "Support by", "Solo Piano", "Surprise Headliner")
+BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano|surprise (?:headliner|guests?)|special guests?|"
+                          r"more tba|tba|doors?|adv|dos)\W*$", re.I)
+
+
 def valid_perf(name: str | None, venues: list[str]) -> bool:
     if not isinstance(name, str) or len(name.strip()) < 2 or len(name) > 70:
         return False
-    if NOT_PERF_RX.search(name.strip()):
+    if NOT_PERF_RX.search(name.strip()) or ENSEMBLE_RX.match(name.strip()) or BILL_TEXT_RX.search(name):
         return False
     if re.fullmatch(r"[\d\s:./-]+", name) or INSTRUMENT_RX.fullmatch(name.strip()):
         return False
@@ -356,12 +361,21 @@ def ld_for_event(urls: list[str], ck: dict, date: str | None, names: list[str], 
     return res
 
 
+def _night(d: str, start) -> str:
+    """Calendar date + start -> the night it belongs to (starts before 5 am: the evening before, as in the dedupe)."""
+    if isinstance(start, str) and start[:10] == d and start[11:16] < "05:00" and start[11:16] != "00:00":
+        return (pd.Timestamp(d) - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    return d
+
+
 def choose_date(ev_row, g, matched, dconf_ids):
     date = ev_row.date if isinstance(ev_row.date, str) else None
     if not date:
         return None, True, "no date candidate"
     srcs = sorted(set(g["source"]))
-    disagree = [r.source for r in g.itertuples() if isinstance(r.date, str) and r.date != date]
+    # sources give the calendar day; the event's date is the night, so a 12:15 am set listed on the 2nd agrees with the 1st
+    nights = [(r.source, _night(r.date, r.start_local)) for r in g.itertuples() if isinstance(r.date, str)]
+    disagree = [s for s, n in nights if n != date]
     sellers_ok = [m for m in matched if m[3] == "same" and m[1] == "seller"]
     seller_bad = [m for m in matched if m[3] in ("same_name_other_date",) and m[1] == "seller"]
     if ev_row.event_id in dconf_ids or ev_row.date_conflict:
@@ -383,13 +397,14 @@ def choose_date(ev_row, g, matched, dconf_ids):
         conf, why, meth = 0.8, "one source", "rule"
     # recurring-series pages that only list the first occurrence are not confirmation
     if any(isinstance(r.title, str) and re.search(r"\b(every|weekly|daily|through|thru|until)\b", r.title, re.I)
-           for r in g.itertuples()) and not sellers_ok and len(srcs) == 1:
+           for r in g.itertuples()) and not sellers_ok and len(srcs) == 1 and srcs[0] not in VENUE_SITE:
+        # (an accepted venue-site collector already gives every night of a run its own date, VS7)
         conf = min(conf, 0.85)
         why += "; title suggests a run of dates"
     rec = dict(value=date, display_value=date, confidence=conf, sources=srcs, obs_ids=sorted(g["obs_id"]),
                method=meth, reason=why, alternatives_n=len(set(disagree)), agreement=1.0 if not disagree else
                round(1 - len(disagree) / max(1, len(g)), 3), alternatives=sorted(set(
-                   r.date for r in g.itertuples() if isinstance(r.date, str) and r.date != date)))
+                   n for _, n in nights if n != date)))
     return rec, conf < 0.9, why
 
 
@@ -1070,24 +1085,13 @@ def main():
         if cur is None or (lnk and not cur["link"]):
             name_index[k] = {"key": r.performer_key, "link": lnk}
     obs_g = {k: v for k, v in obs.groupby("event_id")}
-    # venue music share (curated music sources), for map fit
-    from musicmap.eventdisplay.common import MUSIC_ONLY
-    vst = defaultdict(lambda: [0, 0])
-    for eid, gg in obs_g.items():
-        mus = bool(set(gg["source"]) & (MUSIC_ONLY - {"resident_advisor"}))
-        for vk_ in {key(clean_venue(v) or "") for v in gg["venue_raw"].dropna()} - {""}:
-            vst[vk_][1] += 1
-            vst[vk_][0] += int(mus)
-    vdj = defaultdict(lambda: [0, 0])
-    for eid, gg in obs_g.items():
-        djish = "resident_advisor" in set(gg["source"]) or bool(FIT.DJ_WORD.search(" ".join(gg["title"].dropna())))
-        for vk_ in {key(clean_venue(v) or "") for v in gg["venue_raw"].dropna()} - {""}:
-            vdj[vk_][1] += 1
-            vdj[vk_][0] += int(djish)
+    # venue music / DJ shares for map fit, this window plus earlier ones
+    from musicmap.eventdisplay.venue_history import with_history
+    music, dj = with_history(obs)
     FIT.VSTATS_DJ.clear()
-    FIT.VSTATS_DJ.update({k: tuple(v) for k, v in vdj.items()})
+    FIT.VSTATS_DJ.update(dj)
     FIT.VSTATS.clear()
-    FIT.VSTATS.update({k: tuple(v) for k, v in vst.items()})
+    FIT.VSTATS.update(music)
     perf_by_obs = {k: v for k, v in perf.groupby("obs_id")}
     fields_rows, ev_rows, fit_rows, link_choice = [], [], [], []
     for e in ev.itertuples():

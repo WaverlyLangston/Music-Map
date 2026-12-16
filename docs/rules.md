@@ -113,6 +113,7 @@ threshold · **S** display (what is shown and how).
 | VS8 | F | **Superseded listings:** at a venue with an accepted venue site, a map event that no venue-site observation backs and that sits on the same date and start as a venue-site event is left off the map (`data/linking/review/superseded_by_venue_site.csv`). | `linking/outputs.py` | 2026-12-11 |
 | VS9 | F | **Past nights stay:** sites drop nights once they pass, so emit keeps nights before the latest run's date from earlier runs under the same config. | `venuesite/emit.py` `latest_run()` | 2026-12-15 |
 | VS10 | F | **Side collectors** (`sidework/`, not vetted) write to `data/venuesites/side/` and are never emitted until they pass acceptance and their config moves to `config/venuesites/`. | `venuesite/collect.py` `use_side()` | 2026-12-16 |
+| VS11 | F | **Map fit at accepted venues:** a show on an accepted venue's own music calendar counts as `likely_fit` when the room mostly hosts music (≥60% of its listings in curated music sources, this window and earlier ones), acts are billed, and nothing suggests comedy, theatre, drag, DJ-only, a talk or a grey area. Needed because curated sources list a new month weeks after the venues do. | `eventdisplay/fit.py`, `eventdisplay/venue_history.py` | 2026-12-16 |
 
 ## L — Linking ([docs/linking/](linking/README.md))
 
