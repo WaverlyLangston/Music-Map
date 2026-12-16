@@ -67,6 +67,14 @@ def run(iteration: int):
     tr = tr[tr.dec != "unsure"]
     y = (tr.dec == "match").astype(int).values
     Xtr = X(tr)
+    # pairs Claude labelled in earlier windows: those observations are archived, so their features are kept in the model
+    # folder (one file per window, 2026-12-16). A pair labelled in this window counts once.
+    cur = set(zip(tr.l, tr.r))
+    for fp in sorted((OUT / "model/training_pairs").glob("*.parquet")):
+        T = pd.read_parquet(fp)
+        T = T[[k not in cur for k in zip(T.l, T.r)]]
+        Xtr = pd.concat([Xtr, T[FEATS].astype(float)], ignore_index=True)
+        y = np.concatenate([y, T.is_match.values.astype(int)])
     clf = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.08, max_leaf_nodes=15, min_samples_leaf=8,
                                          random_state=7)
     cv = StratifiedKFold(5, shuffle=True, random_state=7)
