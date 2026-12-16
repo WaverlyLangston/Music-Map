@@ -1,0 +1,42 @@
+{
+ "source": "nycnoise",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://nyc-noise.com/",
+ "found_how": "web search (experimental/DIY calendar)",
+ "method": "html (month page: one div.event per show: time, artists, venue, area, notes, access, ticket link)",
+ "robots": {
+  "nyc-noise.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 2,
+ "notes": "",
+ "stats": {
+  "requests": 2,
+  "seen": 70,
+  "kept": 70,
+  "scope_keep": 66,
+  "scope_borderline": 4
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:12:47+00:00",
+ "history": [
+  {
+   "run_id": "49732696356",
+   "status": "done",
+   "runtime_s": 2,
+   "finished_at": "2026-12-16T06:12:47+00:00",
+   "kept": 70
+  }
+ ]
+}
