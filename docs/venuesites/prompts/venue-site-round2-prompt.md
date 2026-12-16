@@ -289,3 +289,10 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   Elsewhere deferred (build from elsewhere.club). Shared fixes: prizes not prices, Eventim links, overnight to 8 AM =
   one night, "video release party" ≠ album release. Integrated: map 1,691 performances, 156 venues with points, app
   1,689 events. Phase 2 accepted: 16. Next: 3 Dollar Bill lineup labels; Elsewhere (elsewhere.club); more group A.
+- **2026-12-15 ~20:45 ET (session 2) — 3 Dollar Bill ready for re-check.** Squarespace v14: labeled lineups
+  (`lineup_labels`: Hosts / Starring / Featuring / Shows by / Music by / Sounds by / DJs; a block stops at dates,
+  ticket lines, the venue name or another label), 'show starts at 4pm'; prices: winners' prizes are not prices. Stable
+  (49688712904/49689093479). Other Squarespace venues unchanged by the code (differences = site edits: a Jazz Gallery
+  lineup, a past Superior Ingredients link). Still empty: irL word's lineup (label format unseen). Note: other sessions
+  merged AEG, Tockify and WordPress side collectors into main (not through acceptance). Next: 3 Dollar Bill re-check
+  (ping Waverly), Elsewhere from elsewhere.club, more group A; DICE checks wait for the desktop app.
