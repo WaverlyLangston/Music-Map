@@ -156,7 +156,7 @@ def main(argv=None) -> int:
                 print(vid, n, g.get("status"), chars, "BOT" if bot else "", url, flush=True)
                 time.sleep(PAUSE_S)
         br.close()
-    (out / f"index-{k}.tsv").write_text("\n".join(index) + "\n")
+    (out / f"index-{ids[0] if len(ids) == 1 else k}.tsv").write_text("\n".join(index) + "\n")
     return 0
 
 
