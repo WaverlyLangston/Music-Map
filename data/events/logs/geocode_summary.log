@@ -65,23 +65,24 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/internals/blocks.py", line 484, in coerce_to_target_dtype
     raise TypeError(f"Invalid value '{other}' for dtype '{self.values.dtype}'")
 TypeError: Invalid value '44 WILSON AVENUE, Brooklyn, NY, USA' for dtype 'float64'
------ geocode done in 7s
-[commit] events: geocode (run 49844023404)
+----- geocode done in 8s
+[commit] events: geocode (run 49868408027)
 
 ===== summary =====
-master sources: 135 sources, 86 sites, 57 used
+master sources: 138 sources, 88 sites, 60 used
 {
- "sources": 68,
+ "sources": 69,
  "by_status": {
-  "done": 22,
+  "done": 23,
   "blocked": 19,
   "skipped": 18,
   "empty": 7,
   "needs_key": 1,
   "partial": 1
  },
- "events": 9554,
- "performers": 10256,
- "venues": 9554
+ "events": 10975,
+ "performers": 10366,
+ "venues": 10975
 }
 ----- summary done in 1s
+[commit] events: summary (run 49868408027)
