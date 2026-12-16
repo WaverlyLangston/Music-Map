@@ -4,7 +4,7 @@ checked_at: "2026-12-16T08:01Z"
 checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
 pages:
   - https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
-notes: "Venue URL redirects to the Live Nation venue page. List of shows: date ('JAN 16, 2027' with year; Dec dates as 'FRI, DEC 18' without year), title in upper case, genre tag (ROCK, METAL, COMEDY, THEATRE, LECTURE/SEMINAR...), and a Buy Tickets link (Ticketmaster, sometimes also a TicketWeb duplicate listing, e.g. Almost Queen Jan 15, Tell Me Lies Jan 17, Brass Against Feb 6). No show times (except 'TODAY 5 PM' for today's show), no prices, no door times, no ages (except '(18+)' inside a comedy title). Many comedy/podcast/lecture nights - non-music. Ticket links tied to events by the date and slug in the Ticketmaster URL. No Live Nation event-page links in the snapshot, so no event_url."
+notes: "Performers marked unsure: the list page shows only the headliner, and support acts are on the event pages, which were not snapshotted. Venue URL redirects to the Live Nation venue page. List of shows: date ('JAN 16, 2027' with year; Dec dates as 'FRI, DEC 18' without year), title in upper case, genre tag (ROCK, METAL, COMEDY, THEATRE, LECTURE/SEMINAR...), and a Buy Tickets link (Ticketmaster, sometimes also a TicketWeb duplicate listing, e.g. Almost Queen Jan 15, Tell Me Lies Jan 17, Brass Against Feb 6). No show times (except 'TODAY 5 PM' for today's show), no prices, no door times, no ages (except '(18+)' inside a comedy title). Many comedy/podcast/lecture nights - non-music. Ticket links tied to events by the date and slug in the Ticketmaster URL. No Live Nation event-page links in the snapshot, so no event_url."
 nights:
   - date: "2027-01-16"
     room: null
@@ -28,7 +28,7 @@ events:
     doors: null
     status: scheduled
     age: null
-    unsure: []
+    unsure: [performers]
     note: "Tag ROCK. No time shown on the page."
   - date: "2027-01-22"
     starts: []
@@ -43,7 +43,7 @@ events:
     doors: null
     status: scheduled
     age: null
-    unsure: []
+    unsure: [performers]
     note: "Tag METAL. No time shown. Iron Maiden is the subject of the tribute, not a performer."
   - date: "2027-02-10"
     starts: []
@@ -58,7 +58,7 @@ events:
     doors: null
     status: scheduled
     age: null
-    unsure: []
+    unsure: [performers]
     note: "Tag ROCK. No time shown."
   - date: "2027-02-13"
     starts: []
@@ -73,5 +73,5 @@ events:
     doors: null
     status: scheduled
     age: null
-    unsure: []
+    unsure: [performers]
     note: "Tag METAL. No time shown."

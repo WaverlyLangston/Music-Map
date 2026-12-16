@@ -4,7 +4,7 @@ checked_at: "2026-12-16T09:01Z"
 checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
 pages:
   - https://www.livenation.com/venue/KovZpaFPje/irving-plaza-powered-by-verizon-5g-events
-notes: "Live Nation venue page. Each show: date ('JAN 7, 2027'; near-term ones as 'FRI, DEC 18' or 'TODAY 7 PM'), title in upper case (likely CSS text-transform; the Ticketmaster slugs suggest normal case), genre label, and a Buy Tickets link to ticketmaster.com. Only 'TODAY 7 PM' shows a time; future shows show no time, price, doors or support acts on this page, so starts is [] and marked unsure, and price/doors/age keys are left out. No Live Nation event-page links (only Ticketmaster), so event_url is left out. The Flaming Lips have a separate 'JAN 26 – 27, 2027 ... 2 DAY TICKET' listing beside the Jan 26 and Jan 27 shows, so those nights were avoided. Also lists non-music items (e.g. today's 'UNPOPULAR OPINION NIGHT', MISCELLANEOUS THEATRE)."
+notes: "Performers marked unsure: the list page shows only the headliner, and support acts are on the event pages, which were not snapshotted. Live Nation venue page. Each show: date ('JAN 7, 2027'; near-term ones as 'FRI, DEC 18' or 'TODAY 7 PM'), title in upper case (likely CSS text-transform; the Ticketmaster slugs suggest normal case), genre label, and a Buy Tickets link to ticketmaster.com. Only 'TODAY 7 PM' shows a time; future shows show no time, price, doors or support acts on this page, so starts is [] and marked unsure, and price/doors/age keys are left out. No Live Nation event-page links (only Ticketmaster), so event_url is left out. The Flaming Lips have a separate 'JAN 26 – 27, 2027 ... 2 DAY TICKET' listing beside the Jan 26 and Jan 27 shows, so those nights were avoided. Also lists non-music items (e.g. today's 'UNPOPULAR OPINION NIGHT', MISCELLANEOUS THEATRE)."
 nights:
   - date: "2027-01-07"
     room: null
@@ -25,7 +25,7 @@ events:
     performers_from: title
     ticket_url: https://www.ticketmaster.com/tesseract-new-york-new-york-01-07-2027/event/00006545CAE084D0?preferredOfferProvider=LN
     status: scheduled
-    unsure: [starts]
+    unsure: [starts, performers]
     note: "Genre METAL. Headliner only; support acts not shown on this page. Title case as rendered (upper case)."
   - date: "2027-01-16"
     starts: []
@@ -37,7 +37,7 @@ events:
     performers_from: title
     ticket_url: https://www.ticketmaster.com/jess-williamson-new-york-new-york-01-16-2027/event/00006542D193768C?preferredOfferProvider=LN
     status: scheduled
-    unsure: [starts]
+    unsure: [starts, performers]
     note: "Genre FOLK. Headliner only shown."
   - date: "2027-02-10"
     starts: []
@@ -49,7 +49,7 @@ events:
     performers_from: title
     ticket_url: https://www.ticketmaster.com/ibeyi-new-york-new-york-02-10-2027/event/000064CFE32B4D08?preferredOfferProvider=LN
     status: scheduled
-    unsure: [starts]
+    unsure: [starts, performers]
     note: "Genre OTHER. Headliner only shown."
   - date: "2027-02-12"
     starts: []
@@ -61,5 +61,5 @@ events:
     performers_from: title
     ticket_url: https://www.ticketmaster.com/penelope-road-new-york-new-york-02-12-2027/event/0000655AA3465770?preferredOfferProvider=LN
     status: scheduled
-    unsure: [starts]
+    unsure: [starts, performers]
     note: "Genre ROCK. Headliner only shown."
