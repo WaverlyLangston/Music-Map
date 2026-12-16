@@ -1,6 +1,6 @@
-# Unmatched displayable performances — review list (2026-12-12)
+# Unmatched displayable performances — review list (2026-12-15)
 
-128 of 1819 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+128 of 1804 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
@@ -91,7 +91,7 @@
 | 2026-12-13 | Ulysses Owens, Jr. Big Band | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-15 | The Pan-American Nutcracker Suite: Joe McCarthy's NY Afro Bo | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-16 | The Pan-American Nutcracker Suite | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
-| 2026-12-23 | Marcus and Riza Printup’s Pajama Jam Jazz Party | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
+| 2026-12-23 | Marcus Printup’s Ugly Holiday Sweater Party | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-24 | Marcus Printup’s Ugly Holiday Sweater Party | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-26 | Carlos Henriquez Nonet | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
 | 2026-12-27 | Carlos Henriquez Nonet | Dizzy's Club | ambiguous | next v_f58690b5041b name,location,platform score 10.0 | Dizzy's Club |
