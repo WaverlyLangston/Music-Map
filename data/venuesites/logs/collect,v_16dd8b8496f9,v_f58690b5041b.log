@@ -1,17 +1,3 @@
 == venuesite collect v_16dd8b8496f9 v_f58690b5041b
-Traceback (most recent call last):
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 225, in run_one
-    items = fn(ctx, s)
-            ^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/adapters.py", line 591, in bespoke
-    return mod.collect(ctx, cfg)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/bespoke/pocket.py", line 267, in collect
-    cal = [c for c in months(ctx, p) if WINDOW_START <= c["date"] <= WINDOW_END]
-                      ^^^^^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/bespoke/pocket.py", line 92, in months
-    if not q.ok:
-           ^^^^
-AttributeError: 'tuple' object has no attribute 'ok'
-v_16dd8b8496f9 The Pocket Jazz Club {'observations': 0, 'in_window': 0, 'requests': 2, 'bytes': 446833, 'seconds': 10.8, 'health_flags': ['count_drop 2->0', "fingerprint_change ['jsonld_event', 'wordpress']->['wordpress']", 'no_in_window_events']}
-v_f58690b5041b Jazz at Lincoln Center (+ Dizzy's Club) {'observations': 128, 'in_window': 128, 'requests': 134, 'bytes': 16122613, 'seconds': 1523.4, 'health_flags': ['http_non200 21']}
+v_16dd8b8496f9 The Pocket Jazz Club {'observations': 53, 'in_window': 53, 'requests': 29, 'bytes': 5386360, 'seconds': 93.5, 'health_flags': []}
+v_f58690b5041b Jazz at Lincoln Center (+ Dizzy's Club) {'observations': 128, 'in_window': 128, 'requests': 132, 'bytes': 16113716, 'seconds': 1391.0, 'health_flags': ['http_non200 2']}
