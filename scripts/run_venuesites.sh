@@ -4,6 +4,12 @@
 #   jobs are space-separated (run in parallel); steps inside a job joined by '+'; words inside a step by ','
 set -e
 cd "$(dirname "$0")/.."
+# Two runs that collect the same venue overwrite each other's rows (each commits its own copy of the venue's file;
+# happened 2026-12-16). Stop while another run is going; FORCE=1 when the venue ids don't overlap.
+if [ -z "$FORCE" ]; then
+  BUSY=$(curl -s "https://api.github.com/repos/WaverlyLangston/Music-Map/actions/runs?per_page=30" | python3 -c "import sys,json;print(' '.join(str(r['id']) for r in json.load(sys.stdin).get('workflow_runs',[]) if r['name']=='venuesites' and r['status']!='completed'))" || true)
+  if [ -n "$BUSY" ]; then echo "NOT triggered: venuesites run $BUSY is still going (FORCE=1 to override)"; exit 1; fi
+fi
 { echo "$1"; echo "(First line = jobs for the venuesites workflow. $(date -u +%FT%TZ))"; } > triggers/venuesites.txt
 git add -A triggers/
 git commit -qm "trigger venuesites: $1" -- triggers/
