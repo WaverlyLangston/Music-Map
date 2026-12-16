@@ -1,0 +1,156 @@
+
+===== jambase =====
+{
+ "source": "jambase",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.jambase.com/concerts/us/new-york",
+ "found_how": "prompt list",
+ "method": "jsonld (state concert list; NYC kept by address)",
+ "robots": {
+  "www.jambase.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 3,
+ "notes": "only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each",
+ "stats": {
+  "requests": 2,
+  "seen": 80,
+  "dropped_date_outside_window": 80
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:12:51+00:00"
+}
+----- jambase done in 3s
+[commit] events: jambase (run 49732696356)
+
+===== brooklynpaper_events =====
+{
+ "source": "brooklynpaper_events",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://events.brooklynpaper.com/",
+ "found_how": "prompt list",
+ "method": "api (The Events Calendar REST: /wp-json/tribe/events/v1/events, collection window)",
+ "robots": {
+  "events.brooklynpaper.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5,
+ "notes": "",
+ "stats": {
+  "requests": 3,
+  "seen": 32,
+  "kept": 9,
+  "scope_borderline": 8,
+  "dropped_scope": 6,
+  "dropped_scope_always_out_karaoke": 4,
+  "scope_keep": 1,
+  "dup_in_run": 17,
+  "dropped_scope_exclusion_signals_without_music": 2,
+  "pages": 3
+ },
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:13:05+00:00"
+}
+----- brooklynpaper_events done in 5s
+[commit] events: brooklynpaper_events (run 49732696356)
+
+===== amny_events =====
+{
+ "source": "amny_events",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://events.amny.com/",
+ "found_how": "link on events.brooklynpaper.com",
+ "method": "api (The Events Calendar REST, collection window)",
+ "robots": {
+  "events.amny.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5,
+ "notes": "",
+ "stats": {
+  "requests": 3,
+  "seen": 32,
+  "kept": 13,
+  "scope_borderline": 10,
+  "dropped_scope": 4,
+  "dropped_scope_exclusion_signals_without_music": 4,
+  "scope_keep": 3,
+  "dup_in_run": 15,
+  "pages": 3
+ },
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:13:18+00:00"
+}
+----- amny_events done in 5s
+[commit] events: amny_events (run 49732696356)
+
+===== classicalvoice =====
+{
+ "source": "classicalvoice",
+ "shard": null,
+ "source_type": "editorial",
+ "tier": "1",
+ "url": "https://classicalvoiceamerica.org/events/",
+ "found_how": "web search (classical calendar)",
+ "method": "api (The Events Calendar REST, collection window, region category new-york-city)",
+ "robots": {
+  "classicalvoiceamerica.org": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 5,
+  "kept": 5,
+  "scope_borderline": 3,
+  "scope_keep": 2,
+  "pages": 1
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:13:24+00:00"
+}
+----- classicalvoice done in 5s
+[commit] events: classicalvoice (run 49732696356)
