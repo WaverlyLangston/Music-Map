@@ -45,11 +45,27 @@ def accepted_collectors(include_all: bool = False) -> list[str]:
 
 
 def latest_run(O: pd.DataFrame) -> pd.DataFrame:
-    """Observations of the most recent non-offline run of the collector."""
+    """Observations of the most recent run of the collector, plus past December nights from earlier runs (VS9)."""
     if O.empty:
         return O
-    last = O.sort_values("fetched_at").run_id.iloc[-1]
-    return O[O.run_id == last]
+    O = O.sort_values("fetched_at")
+    last = O.run_id.iloc[-1]
+    L = O[O.run_id == last]
+    # VS9 (2026-12-15): sites drop nights once they pass, so a later run no longer lists them. Nights before the
+    # latest run's date keep their most recent earlier observation (same collector), unless the latest run has them.
+    cut = str(pd.to_datetime(L.fetched_at.iloc[0]).date()) if L.fetched_at.notna().any() else None
+    if cut is None:
+        return L
+    key = ["date", "start_local", "title"]
+    P = O[(O.run_id != last) & (O.date.astype(str) < cut)]
+    if "config_version" in O.columns:    # only runs under the same config (same filters and patterns)
+        P = P[P.config_version.astype(str) == str(L.config_version.iloc[0])]
+    P = P.drop_duplicates(key, keep="last")
+    have = set(map(tuple, L[key].astype(str).values))
+    P = P[[tuple(x) not in have for x in P[key].astype(str).values]]
+    if "obs_id" in P.columns and len(P):
+        P = P[~P.obs_id.isin(set(L.obs_id))].drop_duplicates("obs_id", keep="last")
+    return pd.concat([L, P], ignore_index=True)
 
 
 def emit(include_all: bool | None = None) -> pd.DataFrame:

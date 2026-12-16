@@ -296,3 +296,11 @@ Wait for her go-ahead only if a decision is needed; otherwise continue.
   lineup, a past Superior Ingredients link). Still empty: irL word's lineup (label format unseen). Note: other sessions
   merged AEG, Tockify and WordPress side collectors into main (not through acceptance). Next: 3 Dollar Bill re-check
   (ping Waverly), Elsewhere from elsewhere.club, more group A; DICE checks wait for the desktop app.
+- **2026-12-16 ~00:30 ET (session 2) — DICE accepted; scrapercheck reconciled.** Waverly at her desktop: DICE checked in
+  the built-in browser (pd2 → pd3 → final). Accepted: Union Pool, Pianos, Sleepwalk, Saint Vitus, Cassette, Gold Sounds,
+  The Delancey, Public Records, The Sultan Room, Alphaville, Rough Trade NYC (dice_venue v6), and 3 Dollar Bill
+  (Squarespace v15 labeled lineups). Madame X held (no December music event). Scrapercheck reconcile
+  (`scrapercheck-reconcile.md`): Vanguard nb-hyphen ranges fixed; rest = site changes / second sources / conventions.
+  New rule VS9: emit keeps past December nights from earlier runs (same config) once sites drop them. Map 1,730
+  performances, 158 venues with points; app 1,728 events. Phase 2 accepted: 28. Future work: `future-work.md`
+  (also: vetting tabs for DL, 3 Dollar Bill and the DICE venues; conflicts rose 102 → 123 with VS9, review).

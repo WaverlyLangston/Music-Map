@@ -22,3 +22,5 @@ Not scheduled; pick up when Waverly says so.
    "Live Music!" prefixes; sidemen listed in descriptions.
 8. **Waiting on Waverly:** vetting sheet labels; Smalls jam "Free" and Cafe Wha? NYE price; LunAtico / Zinc Bar access;
    JALC Main Stage pricing.
+9. **Vetting tabs** for The DL, 3 Dollar Bill and the 11 DICE venues; review the conflicts list (102 → 123 after VS9).
+10. **Madame X** (DICE): no December music event after excluding its drag show; re-check when it lists one.
