@@ -161,5 +161,5 @@ Venue lists per batch: [queue-batches.csv](queue-batches.csv). Checking a batch 
 | jf-4 | Collectors that read only the month on screen | 2026-12-16 | JALC / Dizzy's and The Pocket read every month; The Django lists to January 25 |
 | w-10 | December nights next to Jan–Feb | 2026-12-16 | Waverly: show everything we have good data for that isn't past |
 | w-11 | Not-music filter by act name | 2026-12-16 | Waverly: no such filter for now; keep a record of ruled-out events (rule ES8) |
-| w-12 | Daily `change-monitor` schedule | 2026-12-16 | Waverly: off. Workflow disabled in GitHub; its data stays on branch `change-monitor` |
+| w-12 | Scheduled runs: `change-monitor` (daily), `eventchanges` (every 3 hours) | 2026-12-16 | Waverly: all off. Both disabled in GitHub; its data stays on branch `change-monitor` |
 | o-2 | One window setting; December archived | 2026-12-16 | `config/window.json`; `data/archive/december-2026/` |

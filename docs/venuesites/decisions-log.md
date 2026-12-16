@@ -33,3 +33,5 @@
   `config/ruled_out_events.csv` and apply to that date only. Every event kept off the map is recorded with its wording in
   `data/events/ruled_out/<window>.csv`, so patterns can inform the filters later. Nothing reads that record yet.
 - **Daily change monitor off (Waverly):** `change-monitor` (side session `vet-venue-map-work`) is disabled in GitHub.
+- **No scheduled runs at all (Waverly, 13:26):** `eventchanges` (every 3 hours) is disabled in GitHub too. No other workflow has a schedule.
+  Exception: work she has asked to continue until it is resolved or when usage refreshes.

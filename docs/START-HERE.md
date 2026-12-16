@@ -26,8 +26,8 @@ order: **accuracy**, **little Claude usage**, **more coverage**.
 | What past sessions cost | [usage-log.md](usage-log.md) |
 
 ## How to run
-All fetching runs in GitHub Actions, started by a session with the scripts below; no collection is
-scheduled (`eventchanges` compares already committed data every 3 hours and fetches nothing). `--wait` blocks
+All fetching runs in GitHub Actions, started by a session with the scripts below; nothing is
+scheduled (`change-monitor` and `eventchanges` are disabled in GitHub; leave them off unless Waverly says otherwise). `--wait` blocks
 until the run ends. Local setup: `pip install -r requirements.txt geopandas pyyaml pytest`, then `pytest tests/`.
 
 | # | Step | Command |
