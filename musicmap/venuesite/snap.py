@@ -1,6 +1,6 @@
 """Page-structure snapshots for writing or fixing a parser, fetched in Actions (no page text kept beyond 40-char samples).
 
-  snap <name>|<url>|<text regex>[|<text regex>...]
+  snap <name>|<url>|<text regex>[|<text regex>...]      (raw:<regex> = page source around a match, for data calls)
 Writes data/venuesites/snaps/<name>.json: status, robots flag, and for each regex the tag/class skeleton of the
 smallest ancestor (climbing up to 4 levels) around each of the first 3 matching text nodes, those
 nodes' own text (<= 200 chars), plus every external link
@@ -29,7 +29,10 @@ def snap(spec: str) -> dict:
     for t in soup(["script", "style", "noscript"]):
         t.decompose()
     found = {}
-    for rx in rxs:
+    for rx in [x[4:] for x in rxs if x.startswith("raw:")]:      # raw:<regex> = the page source around a match, scripts included
+        out.setdefault("raw", {})[rx] = [re.sub(r"\s+", " ", body[max(0, m.start() - 150): m.end() + 900])
+                                         for m in list(re.finditer(rx, body))[:2]]
+    for rx in [x for x in rxs if not x.startswith("raw:")]:
         r = re.compile(rx, re.I)
         hits, texts = [], []
         for s in soup.find_all(string=r):
