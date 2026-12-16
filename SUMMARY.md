@@ -1,6 +1,6 @@
 # Event change monitor: summary
 
-Updated 2026-12-16T08:07+00:00. Built by `sidework/eventchanges` from data already committed to main; nothing is fetched from venue or ticket sites.
+Updated 2026-12-16T08:11+00:00. Built by `sidework/eventchanges` from data already committed to main; nothing is fetched from venue or ticket sites.
 
 - Comparisons: 1128 (487 unflagged) across 61 venues/sources.
 - Change rows: 7943 (128 unflagged; flagged rows are left out of the tables below).

@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-16T08:05:23+00:00",
- "main_sha": "abd4275ec4171059a206ff82f7443c03a478549f",
+ "checked_at": "2026-12-16T08:11:19+00:00",
+ "main_sha": "f2c8e7d6f0169b072eb1753b4aed70de9529ebc1",
  "units": {
   "events/allevents": {
    "fetched_at": "2026-12-16T06:14:21+00:00",
@@ -42,6 +42,14 @@
    "run_id": "49732696356",
    "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
   },
+  "events/dice": {
+   "fetched_at": "2026-12-16T06:57:54+00:00",
+   "paths": [
+    "data/events/observations/events/dice.parquet"
+   ],
+   "run_id": "49735155551",
+   "sha": "f2c8e7d6f0169b072eb1753b4aed70de9529ebc1"
+  },
   "events/donyc": {
    "fetched_at": "2026-12-16T06:12:57+00:00",
    "paths": [
@@ -49,6 +57,14 @@
    ],
    "run_id": "49732696356",
    "sha": "abd4275ec4171059a206ff82f7443c03a478549f"
+  },
+  "events/eventbrite": {
+   "fetched_at": "2026-12-16T06:44:59+00:00",
+   "paths": [
+    "data/events/observations/events/eventbrite.parquet"
+   ],
+   "run_id": "49735155551",
+   "sha": "f2c8e7d6f0169b072eb1753b4aed70de9529ebc1"
   },
   "events/nyc_permitted_events": {
    "fetched_at": "2026-12-16T06:13:01+00:00",
