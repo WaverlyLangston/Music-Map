@@ -17,7 +17,7 @@ import re
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 5
+VERSION = 6
 MUSIC_TAGS = {"Gigs", "Gig", "Party", "Parties", "DJ", "Club", "Clubbing", "Festival", "Music"}
 NON_MUSIC_TAGS = {"Comedy", "Film", "Food & drink", "Social", "Theatre", "Theater", "Talks", "Talk", "Wellness",
                   "Art", "Arts", "Workshop", "Sport", "Gaming", "Trivia", "Literature", "Dance class"}
@@ -101,7 +101,7 @@ def _lineup(ev: dict, title: str = "") -> list[dict]:
         out = []
         for a in v:
             nm = (a.get("name") or a.get("details") or a.get("title")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
-            if not nm or re.search(r"\b(?:doors?|tba|special guests?)\b", nm, re.I):
+            if not nm or re.search(r"\b(?:doors?|tba|special guests?|start|starts|begins?|signing|set times?|curfew|ends?)\b", nm, re.I):
                 continue
             out.append({"name": nm.strip(), "name_basis": "platform_lineup",
                         "headliner_flag": a.get("is_headliner") if isinstance(a, dict) else None,
@@ -121,7 +121,7 @@ def _lineup(ev: dict, title: str = "") -> list[dict]:
         # name shows them (never splitting names out of it); the first is the headliner. Names the event name does not
         # show keep the list order after them; with no name in it at all, roles stay unknown.
         t = (title or "").lower()
-        pos = {p["name"]: t.find(p["name"].lower()) for p in best}
+        pos = {p["name"]: t.find(re.sub(r"^the\s+", "", p["name"].lower())) for p in best}   # 'The Telescreens' ~ 'Telescreens'
         inn = sorted([p for p in best if pos[p["name"]] >= 0], key=lambda p: pos[p["name"]])
         rest = [p for p in best if pos[p["name"]] < 0]
         if inn:

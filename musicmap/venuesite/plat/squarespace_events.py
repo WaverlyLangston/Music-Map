@@ -276,8 +276,8 @@ def label_lineup(lines: list[str]) -> list[dict]:
     def add(chunk: str, lab: str):
         for n in re.split(r"\s*(?:,|&|\+|•|\||/|\band\b)\s*", chunk):
             n = n.strip(" .!-–—*")
-            if "@" in chunk and not n.startswith("@"):
-                continue                     # a list of handles: words after it are prose ('come early')
+            if "@" in chunk and not n.startswith("@") and n[:1].islower():
+                continue                     # a list of handles: lowercase words after it are prose ('come early')
             if n.startswith("@"):            # a handle: the handle alone ('@thequeerghoul at midnight!')
                 n = re.match(r"@([\w.]*\w)", n).group(1) if re.match(r"@[\w.]*\w", n) else ""
             n = re.sub(r"\s+(?:with|and|&|\+)(?:\s+live)?$", "", n, flags=re.I)   # 'nickyonyc with live
