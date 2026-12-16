@@ -72,7 +72,7 @@ def run() -> dict:
         r = {"source": name, "source_type": d["source_type"], "tier": d["tier"], "url": d["url"], "found_how": d["found_how"],
              "method": d["method"], "robots": ", ".join(f"{h}: {v}" for h, v in sorted(d["robots"].items())) or "n/a",
              "key_needed": d.get("key") or "", "terms": d.get("terms") or "free, no key", "status": d["status"],
-             "sightings": s.get("seen", 0), "december_nyc_found": max(found_dec, 0), "kept_after_scope": s.get("kept", 0),
+             "sightings": s.get("seen", 0), "window_nyc_found": max(found_dec, 0), "kept_after_scope": s.get("kept", 0),
              "dropped_scope": sum(v for k, v in s.items() if k.startswith("dropped_scope_")),
              "dropped_date": s.get("dropped_date_outside_window", 0) + s.get("dropped_no_date", 0),
              "dropped_location": s.get("dropped_outside_nyc", 0) + s.get("dropped_location_unknown", 0),

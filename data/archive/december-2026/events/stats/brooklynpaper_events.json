@@ -1,0 +1,66 @@
+{
+ "source": "brooklynpaper_events",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://events.brooklynpaper.com/",
+ "found_how": "prompt list",
+ "method": "api (The Events Calendar REST: /wp-json/tribe/events/v1/events, December window)",
+ "robots": {
+  "events.brooklynpaper.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 3,
+ "notes": "",
+ "stats": {
+  "requests": 3,
+  "seen": 32,
+  "kept": 16,
+  "scope_borderline": 10,
+  "scope_keep": 6,
+  "dropped_scope": 1,
+  "dropped_scope_exclusion_signals_without_music": 1,
+  "dup_in_run": 15,
+  "pages": 3
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 1,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47020974727",
+ "finished_at": "2026-12-03T02:36:44+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "error",
+   "runtime_s": 1,
+   "finished_at": "2026-12-03T02:26:56+00:00",
+   "kept": 0
+  },
+  {
+   "run_id": "47020204217",
+   "status": "done",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:31:07+00:00",
+   "kept": 15
+  },
+  {
+   "run_id": "47020749938",
+   "status": "done",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:35:08+00:00",
+   "kept": 15
+  },
+  {
+   "run_id": "47020974727",
+   "status": "done",
+   "runtime_s": 3,
+   "finished_at": "2026-12-03T02:36:44+00:00",
+   "kept": 16
+  }
+ ]
+}

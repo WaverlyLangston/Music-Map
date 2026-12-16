@@ -1,0 +1,28 @@
+{
+ "source": "seatgeek",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://api.seatgeek.com/2/events",
+ "found_how": "prompt list",
+ "method": "api (events: taxonomies.name=concert, venue.city per borough, December window)",
+ "robots": {},
+ "key": "SEATGEEK_CLIENT_ID",
+ "terms": "Platform API: free client_id; attribution/link to SeatGeek required; no resale of data",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "SEATGEEK_CLIENT_ID secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:58+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "needs_key",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:26:58+00:00",
+   "kept": 0
+  }
+ ]
+}

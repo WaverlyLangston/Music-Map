@@ -304,6 +304,33 @@ def build(points, performers_df, aliases_df, date_from: str | None) -> dict:
     }
 
 
+def add_archived(live: dict, archived: list[dict], date_from: str | None, live_start: str) -> int:
+    """Add the nights of earlier, archived months (data/archive/<month>/app/app.json) that fall before the live window
+    starts and are not older than date_from, so the app has no gap while a new window is being gathered. Live rows win."""
+    have = {e["id"] for e in live["events"]}
+    venues = {v["id"]: v for v in live["venues"]}
+    n = 0
+    for a in archived:
+        av = {v["id"]: v for v in a["venues"]}
+        for e in a["events"]:
+            if e["date"] >= live_start or (date_from and e["date"] < date_from) or e["id"] in have:
+                continue
+            have.add(e["id"])
+            live["events"].append(e)
+            venues.setdefault(e["v"], av[e["v"]])
+            for pid in filter(None, e["pids"]):
+                if pid in a["performers"]:
+                    live["performers"].setdefault(pid, a["performers"][pid])
+            n += 1
+    if n:
+        live["events"].sort(key=lambda e: (e["date"], e["id"]))
+        live["venues"] = sorted(venues.values(), key=lambda v: v["id"])
+        live["performers"] = {k: live["performers"][k] for k in sorted(live["performers"])}
+        dates = [e["date"] for e in live["events"]]
+        live["range"] = {"from": date_from or min(dates), "to": max(dates)}
+    return n
+
+
 def main(argv=None) -> int:
     import pandas as pd
 
@@ -311,6 +338,7 @@ def main(argv=None) -> int:
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--all", action="store_true", help="export every event, whatever its date")
     g.add_argument("--from", dest="date_from", help="first date to export (YYYY-MM-DD)")
+    ap.add_argument("--no-archive", action="store_true", help="leave out archived nights before the live window")
     ap.add_argument("--out", default=str(ROOT / "app/public/data/app"))
     a = ap.parse_args(argv)
     date_from = None if a.all else (a.date_from or month_start_ny())
@@ -320,6 +348,12 @@ def main(argv=None) -> int:
     ap_path = ROOT / "data/core/venue_aliases.parquet"
     aliases = pd.read_parquet(ap_path) if ap_path.exists() else None
     out = build(pts, perf, aliases, date_from)
+    n_arch = 0
+    if not a.no_archive:
+        sys.path.insert(0, str(ROOT))
+        from musicmap import window
+        arch = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "data/archive").glob("*/app/app.json"))]
+        n_arch = add_archived(out, arch, date_from, window.START.isoformat())
 
     od = Path(a.out)
     od.mkdir(parents=True, exist_ok=True)
@@ -332,7 +366,8 @@ def main(argv=None) -> int:
     print(f"app data: {len(ev)} events ({out['range']['from']} .. {out['range']['to']}), {len(out['venues'])} venues, "
           f"{len(out['performers'])} performers; name shown {sum(bool(x['name']) for x in sh)}, "
           f"time listed {sum(x['time'] != 'time not listed' for x in sh)}, "
-          f"price listed {sum(x['price'] != 'price not listed' for x in sh)} -> {od / 'app.json'}")
+          f"price listed {sum(x['price'] != 'price not listed' for x in sh)}; "
+          f"{n_arch} from archived months -> {od / 'app.json'}")
     return 0
 
 

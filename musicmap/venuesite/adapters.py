@@ -124,11 +124,8 @@ class Ctx:
 
 # ------------------------------------------------------------------ helpers --------
 def months_in_window() -> list[tuple[int, int]]:
-    out, d = [], WINDOW_START.replace(day=1)
-    while d <= WINDOW_END:
-        out.append((d.year, d.month))
-        d = (d.replace(day=28) + timedelta(days=4)).replace(day=1)
-    return out
+    from ..window import months
+    return months()
 
 
 def expand_urls(cfg: dict) -> list[str]:

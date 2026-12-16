@@ -1,9 +1,10 @@
-"""Venue-site process settings: the collection window and paths live here and nowhere else."""
+"""Venue-site process settings: paths live here; the window comes from config/window.json."""
 from __future__ import annotations
 
 import os
-from datetime import date
 from pathlib import Path
+
+from .. import window
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/venuesites"
@@ -12,9 +13,8 @@ CURATED = ROOT / "data/curated/venue_sources.csv"
 # private store (descriptions, bios, raw pages); pushed to WaverlyLangston/Music-Map-private from Actions
 PRIVATE = Path(os.environ.get("MUSICMAP_PRIVATE", ROOT / "data/events_private")) / "venuesites"
 
-# --- the window: change these two lines for another month -------------------------------------------------------
-WINDOW_START = date.fromisoformat(os.environ.get("VENUESITE_START", "2026-12-01"))
-WINDOW_END = date.fromisoformat(os.environ.get("VENUESITE_END", "2026-12-31"))
+# --- the window: one setting for every pipeline, config/window.json (musicmap/window.py) -----------------------
+WINDOW_START, WINDOW_END = window.START, window.END
 TZ = "America/New_York"
 NIGHT_CUTOFF_HOUR = 6          # a start before 06:00 belongs to the previous night
 

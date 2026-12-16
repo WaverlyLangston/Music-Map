@@ -33,11 +33,12 @@ import yaml
 from . import adapters as AD
 from . import platforms as PF
 from .extract import OBS_COLS, build
-from .settings import CONFIG, DATA, PRIVATE
+from .settings import CONFIG, DATA, PRIVATE, WINDOW_END, WINDOW_START
 
 RUN_ID = os.environ.get("COLLECT_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%S")
 OBS = DATA / "observations"
 RUNS = DATA / "runs"
+WINDOW = [WINDOW_START.isoformat(), WINDOW_END.isoformat()]
 
 
 def load(vid: str) -> dict:
@@ -73,6 +74,8 @@ def health(vid: str, obs: list[dict], stats: dict, fingerprint: list[str]) -> li
     inw = df[df.in_window] if len(df) else df
     prev = sorted((RUNS).glob(f"*/{vid}.json"))
     prev = [p for p in prev if p.parent.name != RUN_ID]
+    # compare only with runs for the same window (runs before 2026-12-16 carry no window: December 2026)
+    prev = [p for p in prev if json.loads(p.read_text()).get("window", ["2026-12-01", "2026-12-31"]) == WINDOW]
     if prev:
         pj = json.loads(prev[-1].read_text())
         if pj.get("in_window", 0) and len(inw) < 0.6 * pj["in_window"]:
@@ -262,7 +265,8 @@ def run_one(vid: str, offline: bool = False) -> dict:
             ("start_local", "doors_local", "price_min", "performers", "ticket_url", "event_url", "title",
              "description_len", "age_restriction")} if len(inw) else {}
     n_dis = sum(1 for o in all_obs if o["in_window"] and o.get("extras") and '"robots_disallowed": true' in o["extras"])
-    rec = {"run_id": RUN_ID, "venue_id": vid, "offline": offline, "finished_at": datetime.now(timezone.utc).isoformat(),
+    rec = {"run_id": RUN_ID, "venue_id": vid, "window": WINDOW, "last_date": str(inw.date.max()) if len(inw) else None,
+           "offline": offline, "finished_at": datetime.now(timezone.utc).isoformat(),
            "robots_disallowed_requests": ctx.stats.get("robots_disallowed", 0), "link_census": census,
            "notes": ctx.stats.get("notes"),
            "robots_disallowed_obs_in_window": n_dis, "robots_disallowed_urls": ctx.disallowed[:50],

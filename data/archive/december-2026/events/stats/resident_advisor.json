@@ -1,0 +1,44 @@
+{
+ "source": "resident_advisor",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://ra.co/graphql",
+ "found_how": "prompt list",
+ "method": "api (GraphQL endpoint the ra.co pages call; area 8 = New York; event pages themselves return 403)",
+ "robots": {
+  "ra.co": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 67,
+ "notes": "",
+ "stats": {
+  "requests": 34,
+  "seen": 646,
+  "kept": 509,
+  "scope_keep": 360,
+  "scope_borderline": 149,
+  "dropped_scope": 125,
+  "dropped_scope_generic_dj_without_live_music": 125,
+  "dup_in_run": 12
+ },
+ "fetch": {
+  "fetched": 34,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:58+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "done",
+   "runtime_s": 67,
+   "finished_at": "2026-12-03T02:27:58+00:00",
+   "kept": 509
+  }
+ ]
+}

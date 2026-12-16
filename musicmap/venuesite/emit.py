@@ -19,7 +19,7 @@ import pandas as pd
 import yaml
 
 from ..events import schema
-from .settings import CONFIG, DATA, ROOT
+from .settings import CONFIG, DATA, ROOT, WINDOW_END, WINDOW_START
 
 SOURCE = "venue_site"
 
@@ -45,7 +45,7 @@ def accepted_collectors(include_all: bool = False) -> list[str]:
 
 
 def latest_run(O: pd.DataFrame) -> pd.DataFrame:
-    """Observations of the most recent run of the collector, plus past December nights from earlier runs (VS9)."""
+    """Observations of the most recent run of the collector, plus past nights from earlier runs (VS9)."""
     if O.empty:
         return O
     O = O.sort_values("fetched_at")
@@ -78,8 +78,11 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
         fn = DATA / "observations" / f"{cid}.parquet"
         if not fn.exists():
             continue
-        O = latest_run(pd.read_parquet(fn))
-        O = O[O.in_window == True]  # noqa: E712
+        O = pd.read_parquet(fn)
+        # in_window = inside the window set when the row was collected; the date test = inside the window set now. Both,
+        # before picking the latest run, so each window is emitted from its own runs (December stays reproducible)
+        O = O[(O.in_window == True) & O.date.astype(str).str[:10].between(WINDOW_START.isoformat(), WINDOW_END.isoformat())]  # noqa: E712
+        O = latest_run(O)
         O = O[~O.extras.fillna("").str.contains('"check_only": true')]     # second sources are checks, not emitted
         if not include_all:
             O = O[O.venue_id.isin(accepted_venues())]       # VS0: only rooms that passed acceptance

@@ -27,11 +27,13 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
+from .. import window
 from .common import DEDUPE, OUT, WORK
 from .names import fold, name_on_page
 
 LEDGER = OUT / "ledger"
-RUN_ID = os.environ.get("PERFORMER_RUN_ID", "2026-12-dec-v1")
+# one ledger run per window; December 2026 keeps the id it was registered under
+RUN_ID = os.environ.get("PERFORMER_RUN_ID") or {"2026-12": "2026-12-dec-v1"}.get(window.label(), f"{window.label()}-v1")
 GOOD_BASIS = {"performer_field", "artists_field"}
 
 

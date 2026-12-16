@@ -49,8 +49,11 @@ def build(n: int = 10, seed: int = 11) -> pd.DataFrame:
     rows = []
     for cid, name in accepted().items():
         O = pd.read_parquet(DATA / "observations" / f"{cid}.parquet")
+        O = O[(O.in_window == True) & O.date.astype(str).str[:10].between(WINDOW_START.isoformat(), WINDOW_END.isoformat())]  # noqa: E712
+        if O.empty:
+            continue
         last = O.groupby("run_id").fetched_at.max().sort_values().index[-1]
-        O = O[(O.run_id == last) & (O.in_window == True)]  # noqa: E712
+        O = O[O.run_id == last]
         for vid, g in O.groupby("venue_id"):
             if ok_venues and vid not in ok_venues:
                 continue

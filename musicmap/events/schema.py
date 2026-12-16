@@ -20,11 +20,11 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from .. import config
+from .. import config, window
 from ..collect import schema as cs  # normalizers + evidence regexes shared with the venue collection
 
 TZ = ZoneInfo("America/New_York")
-WINDOW = (date(2026, 12, 1), date(2026, 12, 31))
+WINDOW = (window.START, window.END)      # config/window.json
 
 EV = config.DATA / "events"
 OBS = EV / "observations"

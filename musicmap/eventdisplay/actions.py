@@ -165,7 +165,15 @@ def linkcheck(spec: str):
 
 
 SENT_RX = re.compile(r"(?<=[.!?])\s+|\n+")
-DATE_RX = re.compile(r"\b(dec(?:ember)?\.?\s+(\d{1,2}))(?:st|nd|rd|th)?\b|\b12/(\d{1,2})\b", re.I)
+_MON = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+DATE_RX = re.compile(r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|"
+                     r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b|\b(1[0-2]|[1-9])/(\d{1,2})\b",
+                     re.I)
+
+
+def month_days(text: str) -> list[tuple[int, int]]:
+    """(month, day) of every date written in the text ('Jan 14', 'February 3rd', '1/14')."""
+    return [(_MON.index(a[:3].lower()) + 1, int(b)) if a else (int(c), int(d)) for a, b, c, d in DATE_RX.findall(text)]
 
 
 def descscore(privdir: str):
@@ -206,8 +214,8 @@ def descscore(privdir: str):
         t_hit = len([w for w in ttoks if w in tl]) / len(ttoks) if ttoks else 0
         day = None
         if isinstance(m.get("date"), str) and len(m["date"]) >= 10:
-            day = int(m["date"][8:10])
-        days = [int(a or b) for _, a, b in DATE_RX.findall(t) if (a or b)]
+            day = (int(m["date"][5:7]), int(m["date"][8:10]))
+        days = month_days(t)
         other = sum(1 for x in days if day and x != day)
         same = sum(1 for x in days if day and x == day)
         f = S.desc_features(t)

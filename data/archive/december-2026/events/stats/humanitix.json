@@ -1,0 +1,42 @@
+{
+ "source": "humanitix",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "https://humanitix.com/us/events/us--ny--new-york",
+ "found_how": "prompt list (ticketing)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "humanitix.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 7,
+  "kept": 2,
+  "scope_borderline": 2,
+  "dropped_date_outside_window": 2,
+  "dropped_location_unknown": 3
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:23+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "done",
+   "runtime_s": 1,
+   "finished_at": "2026-12-03T02:27:23+00:00",
+   "kept": 2
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "source": "bandsintown_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://rest.bandsintown.com/",
+ "found_how": "prompt list",
+ "method": "api",
+ "robots": {},
+ "key": "BANDSINTOWN_APP_ID",
+ "terms": "artist-scoped only (no city search); app_id by application; robots.txt disallows",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "BANDSINTOWN_APP_ID secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:01+00:00",
+ "history": [
+  {
+   "run_id": "47019647534",
+   "status": "needs_key",
+   "runtime_s": 0,
+   "finished_at": "2026-12-03T02:27:01+00:00",
+   "kept": 0
+  }
+ ]
+}

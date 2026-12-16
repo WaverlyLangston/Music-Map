@@ -19,7 +19,7 @@ from datetime import date
 
 import pandas as pd
 
-from .settings import DATA
+from .settings import DATA, WINDOW_END, WINDOW_START
 
 ACC_COLS = ["venue_id", "collector", "verdict", "recall", "recall_ci", "recall_n", "precision", "precision_ci",
             "precision_n", "field_detail", "stable", "runs_compared", "checked_on", "checked_by", "notes"]
@@ -40,7 +40,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 def runs(cid: str, check_only: bool = False) -> pd.DataFrame:
     O = pd.read_parquet(DATA / "observations" / f"{cid}.parquet")
-    O = O[O.in_window == True]  # noqa: E712
+    O = O[(O.in_window == True) & O.date.astype(str).str[:10].between(WINDOW_START.isoformat(), WINDOW_END.isoformat())]  # noqa: E712
     co = O.extras.fillna("").str.contains('"check_only": true')
     for f in FIELDS:
         if f not in O:

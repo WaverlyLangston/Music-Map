@@ -77,15 +77,21 @@ MONTHS_RX = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july
 
 
 def own_window_events(body: str, page_url: str, jsonld: list[dict]) -> int:
-    """How many window (December) events this page of the venue's own site shows: JSON-LD events dated in the window,
+    """How many events in the window (config/window.json) this page of the venue's own site shows: JSON-LD events dated in the window,
     or event links whose card text carries a window date (distinct link × date). A floor, not a census: calendars
     that load by script show none here."""
     from .settings import WINDOW_END, WINDOW_START
-    mon = WINDOW_START.strftime("%b").lower()
-    n_ld = sum(1 for x in jsonld if str(x.get("startDate") or "")[:7] == WINDOW_START.strftime("%Y-%m"))
+    from datetime import date
+    from ..window import months
+    ms = months()
+    n_ld = sum(1 for x in jsonld if WINDOW_START.isoformat() <= str(x.get("startDate") or "")[:10] <= WINDOW_END.isoformat())
+    abbr = {date(y, m, 1).strftime("%b").lower(): (y, m) for y, m in ms}
+    by_num = {m: (y, m) for y, m in ms}
     soup = BeautifulSoup(body, "lxml")
-    date_rx = re.compile(rf"\b{mon}[a-z]*\.?\s+(\d{{1,2}})\b|\b{WINDOW_START.month}/(\d{{1,2}})\b|"
-                         rf"{WINDOW_START.strftime('%Y-%m')}-(\d\d)", re.I)
+    nums = "|".join(str(m) for _, m in ms)
+    isos = "|".join(f"{y}-{m:02d}" for y, m in ms)
+    date_rx = re.compile(rf"\b(?P<mon>{'|'.join(abbr)})[a-z]*\.?\s+(?P<d1>\d{{1,2}})\b|\b(?P<num>{nums})/(?P<d2>\d{{1,2}})\b|"
+                         rf"(?P<iso>{isos})-(?P<d3>\d\d)", re.I)
     seen = set()
     for a in soup.find_all("a", href=True):
         if not re.search(EVENT_HREF, a["href"]):
@@ -100,8 +106,13 @@ def own_window_events(body: str, page_url: str, jsonld: list[dict]) -> int:
             txt = a.get_text(" ", strip=True)
         m = date_rx.search(txt)
         if m:
-            d = int(next(g for g in m.groups() if g))
-            if WINDOW_START.day <= d <= WINDOW_END.day:
+            y, mo = (abbr[m["mon"].lower()] if m["mon"] else by_num[int(m["num"])] if m["num"]
+                     else tuple(int(v) for v in m["iso"].split("-")))
+            try:
+                d = date(y, mo, int(m["d1"] or m["d2"] or m["d3"]))
+            except ValueError:
+                continue
+            if WINDOW_START <= d <= WINDOW_END:
                 seen.add((urljoin(page_url, a["href"]).split("?")[0], d))
     return max(n_ld, len(seen))
 

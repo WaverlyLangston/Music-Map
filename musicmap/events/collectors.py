@@ -13,11 +13,13 @@ from urllib.parse import urljoin, urlsplit, quote
 
 from bs4 import BeautifulSoup
 
+from .. import window
 from . import ld, schema
 from .registry import source
 from .util import Blocked, EvCtx, is_blocked
 
-DEC = [date(2026, 12, d) for d in range(1, 32)]
+DAYS = window.days()          # every day of the collection window (config/window.json)
+MONTHS = window.months()
 TODAY = date.today()
 NYC_WORDS = re.compile(r"\b(new york|nyc|manhattan|brooklyn|queens|bronx|staten island)\b", re.I)
 
@@ -75,7 +77,7 @@ DONYC = "https://donyc.com"
 @source("donyc", "listing", url="https://donyc.com/events/music", tier="1",
         method="html (daily music listing cards) + event detail pages (jsonld)")
 def donyc(ctx: EvCtx):
-    for d in DEC:
+    for d in DAYS:
         if d < TODAY - timedelta(days=1):
             continue  # past days are no longer listed
         key = f"day:{d}"
@@ -198,13 +200,20 @@ def ohmyrockness(ctx: EvCtx):
 
 
 # ---------------------------------------------------------------- nyc noise --
-@source("nycnoise", "listing", url="https://nyc-noise.com/2026-12", tier="1", found_how="web search (experimental/DIY calendar)",
+@source("nycnoise", "listing", url="https://nyc-noise.com/", tier="1", found_how="web search (experimental/DIY calendar)",
         method="html (month page: one div.event per show: time, artists, venue, area, notes, access, ticket link)")
 def nycnoise(ctx: EvCtx):
-    u = "https://nyc-noise.com/2026-12"
-    p = ctx.get(u, max_age_h=6)
-    soup = _soup(p.body)
-    for div in soup.select("div.event[id^=event-]"):
+    divs = []
+    for y, mo in MONTHS:
+        u = f"https://nyc-noise.com/{y}-{mo:02d}"
+        p = ctx.get(u, max_age_h=6, raise_blocked=False)
+        if is_blocked(p):
+            raise Blocked(f"{is_blocked(p)} at {u}")
+        if not p.ok:
+            ctx.notes.append(f"{u} -> {p.status}")        # a month not published yet
+            continue
+        divs += [(u, div) for div in _soup(p.body).select("div.event[id^=event-]")]
+    for u, div in divs:
         eid = div["id"].split("-", 1)[1]
         dd = div.get("data-date") or ""  # MMDDYY
         if not re.fullmatch(r"\d{6}", dd):
@@ -266,7 +275,7 @@ def songkick(ctx: EvCtx):
     ctx.loc_required = True
     base = "https://www.songkick.com/metro-areas/7644-us-new-york-nyc"
     # the unfiltered calendar thins out (~300 shows for the whole month); a one-day date filter lists every show
-    for d in DEC:
+    for d in DAYS:
         key = f"day:{d}"
         if ctx.ckpt.done(key) or d < TODAY - timedelta(days=1):
             continue
@@ -355,7 +364,7 @@ RA_Q = """query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int
 @source("resident_advisor", "listing", url="https://ra.co/graphql", tier="1",
         method="api (GraphQL endpoint the ra.co pages call; area 8 = New York; event pages themselves return 403)")
 def resident_advisor(ctx: EvCtx):
-    for d in DEC:
+    for d in DAYS:
         key = f"day:{d}"
         if ctx.ckpt.done(key) or d < TODAY - timedelta(days=1):
             continue
@@ -474,6 +483,19 @@ def njr_items(who: str, times_text: str, price: str | None, date: str):
     return out
 
 
+def _njr_date(weekday: str, month: str, day: str) -> str | None:
+    """'Friday, January 1' -> '2027-01-01'. The calendar prints no year: take the year, near today, in which that date
+    falls on that weekday."""
+    for y in (TODAY.year, TODAY.year + 1, TODAY.year - 1):
+        try:
+            d = datetime.strptime(f"{day} {month} {y}", "%d %B %Y")
+        except ValueError:
+            continue
+        if d.strftime("%A") == weekday:
+            return d.date().isoformat()
+    return None
+
+
 @source("nycjazzrecord", "editorial", url="https://nycjazzrecord.com/", tier="1",
         method="pdf (monthly print 'Event Calendar' linked from the homepage menu; text parsed line by line)")
 def nycjazzrecord(ctx: EvCtx):
@@ -531,15 +553,15 @@ def nycjazzrecord(ctx: EvCtx):
     for txt in pages:
         lines = [l.rstrip() for l in txt.split("\n")]
         for ln in lines:
-            dm = re.match(r"^\s*(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+(December)\s+(\d{1,2})\s*$", ln.strip())
-            if dm:
-                cur_date = f"2026-12-{int(dm.group(3)):02d}"
+            dm = re.match(r"^\s*(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+([A-Z][a-z]+)\s+(\d{1,2})\s*$", ln.strip())
+            if dm and (njr_day := _njr_date(*dm.groups())):
+                cur_date = njr_day
                 buf = ""
                 continue
             if cur_date is None:
                 continue
             l2 = ln.strip()
-            if not l2 or re.match(r"^\d+\s+December 2026 \| THE NEW YORK CITY JAZZ RECORD", l2) or l2 == "CALENDAR":
+            if not l2 or re.match(r"^\d+\s+[A-Z][a-z]+ 20\d\d \| THE NEW YORK CITY JAZZ RECORD", l2) or l2 == "CALENDAR":
                 continue
             starts_item = l2[:1] in "•ê●•"
             if starts_item:
@@ -581,7 +603,7 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
     seen_ids = set()
     while not ctx.out_of_time() and page <= 120:
         p = ctx.get(f"{base}/wp-json/tribe/events/v1/events", params={"per_page": 50, "page": page,
-                    "start_date": "2026-12-01 00:00:00", "end_date": "2026-12-31 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
+                    "start_date": f"{window.START} 00:00:00", "end_date": f"{window.END} 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
         if not p.ok:
             if p.status not in (400, 404):
                 ctx.notes.append(f"page {page} -> {p.status}")
@@ -625,19 +647,19 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
 
 
 @source("brooklynpaper_events", "aggregator", url="https://events.brooklynpaper.com/", tier="1",
-        method="api (The Events Calendar REST: /wp-json/tribe/events/v1/events, December window)")
+        method="api (The Events Calendar REST: /wp-json/tribe/events/v1/events, collection window)")
 def brooklynpaper_events(ctx: EvCtx):
     _tribe(ctx, "https://events.brooklynpaper.com", "brooklynpaper")
 
 
 @source("amny_events", "aggregator", url="https://events.amny.com/", tier="1", found_how="link on events.brooklynpaper.com",
-        method="api (The Events Calendar REST, December window)")
+        method="api (The Events Calendar REST, collection window)")
 def amny_events(ctx: EvCtx):
     _tribe(ctx, "https://events.amny.com", "amny")
 
 
 @source("classicalvoice", "editorial", url="https://classicalvoiceamerica.org/events/", tier="1", found_how="web search (classical calendar)",
-        method="api (The Events Calendar REST, December window, region category new-york-city)")
+        method="api (The Events Calendar REST, collection window, region category new-york-city)")
 def classicalvoice(ctx: EvCtx):
     # region category 'new-york-city' = NYC; most CVA entries carry no venue record, so location comes from the category
     _tribe(ctx, "https://classicalvoiceamerica.org", "cva", extra={"categories": "new-york-city"}, music=True)
@@ -708,10 +730,15 @@ def _collect_platform_urls(rx: str) -> list[str]:
             for x in json.loads(s):
                 if x.get("url") and re.search(rx, x["url"]):
                     out.add(x["url"])
-    ev = schema.read_table("events")
-    for u in list(ev["ticket_url"].dropna()) + list(ev["source_url"].dropna()):
-        if re.search(rx, u):
-            out.add(u)
+    tabs = [schema.read_table("events")]
+    # (c) links seen in earlier, archived months: organizers and venue pages carry over to a new window
+    tabs += [pd.read_parquet(f, columns=["ticket_url", "source_url", "organizer_url"]) for f in
+             sorted(glob.glob(str(schema.config.DATA / "archive" / "*" / "events" / "observations" / "events" / "*.parquet")))]
+    for ev in tabs:
+        cols = ["ticket_url", "source_url"] + (["organizer_url"] if len(ev.columns) == 3 else [])
+        for u in pd.concat([ev[c].dropna() for c in cols]):
+            if re.search(rx, u):
+                out.add(u)
     return sorted(out)
 
 
@@ -776,7 +803,7 @@ def _dice_event(ctx: EvCtx, url: str, hint: dict | None = None):
 
 
 @source("dice", "ticketing", url="https://dice.fm/browse/new-york", tier="2",
-        method="embedded_json (browse pages incl. ~160 genre filters + NYC venue pages) -> each December event page (jsonld + __NEXT_DATA__)")
+        method="embedded_json (browse pages incl. ~160 genre filters + NYC venue pages) -> each event page in the window (jsonld + __NEXT_DATA__)")
 def dice(ctx: EvCtx):
     ctx.loc_required = True
     urls = ctx.ckpt.get("event_urls")
@@ -797,7 +824,7 @@ def dice(ctx: EvCtx):
             nd = ld.next_data(q.body) if q.ok else None
             for e in ((nd or {}).get("props", {}).get("pageProps", {}).get("events") or []):
                 st = (e.get("dates") or {}).get("event_start_date") or ""
-                if st[:7] == "2026-12":
+                if schema.in_window(st):
                     found[e["id"]] = {"name": e.get("name"), "browse": path}
             for a in _soup(q.body).find_all("a", href=re.compile(r"^/event/|dice\.fm/event/")) if q.ok else []:
                 found.setdefault(urljoin("https://dice.fm", a["href"].split("?")[0]), {"browse": path})
@@ -828,10 +855,11 @@ def dice(ctx: EvCtx):
         ctx.stats["browse_ids"] = sum(1 for k in found if not k.startswith("http"))
         ctx.ckpt.set("event_urls", urls)
         ctx.ckpt.save()
-    dec = re.compile(r"-(\d{1,2})(st|nd|rd|th)-dec-")
-    todo = [u for u in sorted(urls) if dec.search(u) or not re.search(r"-\d{1,2}(st|nd|rd|th)-[a-z]{3}-", u)]
+    abbr = "|".join(date(y, m, 1).strftime("%b").lower() for y, m in MONTHS)
+    inwin = re.compile(rf"-(\d{{1,2}})(st|nd|rd|th)-(?:{abbr})-")        # the slug carries the day and month
+    todo = [u for u in sorted(urls) if inwin.search(u) or not re.search(r"-\d{1,2}(st|nd|rd|th)-[a-z]{3}-", u)]
     ctx.stats["event_urls"] = len(urls)
-    ctx.stats["event_urls_december"] = len(todo)
+    ctx.stats["event_urls_window"] = len(todo)
     for u in todo[ctx.shard_i::ctx.shard_n]:
         if ctx.ckpt.done(u):
             continue
@@ -914,7 +942,7 @@ def eventbrite(ctx: EvCtx):
         pp = ((nd or {}).get("props") or {}).get("pageProps") or {}
         org = pp.get("organizer") or {}
         for e in pp.get("upcomingEvents") or []:
-            if (e.get("start_date") or "")[:7] != "2026-12" or e.get("is_online_event"):
+            if not schema.in_window(e.get("start_date")) or e.get("is_online_event"):
                 continue
             pv = e.get("primary_venue") or {}
             a = pv.get("address") or {}
@@ -1023,7 +1051,7 @@ for _n, _rx in PLATFORM_PAGES.items():
 # =============================================================== TIER 3: APIs needing keys ===
 @source("ticketmaster", "api", url="https://app.ticketmaster.com/discovery/v2/events.json", tier="3", key="TICKETMASTER_KEY",
         terms="Discovery API: free key, 5000 calls/day, 5 req/s; attribution + link back to Ticketmaster required; cache allowed",
-        method="api (Discovery v2: classificationName=music, dmaId=345 New York, December window, paged by day)")
+        method="api (Discovery v2: classificationName=music, dmaId=345 New York, collection window, paged by day)")
 def ticketmaster(ctx: EvCtx):
     key = os.environ.get("TICKETMASTER_KEY")
     if not key:
@@ -1031,7 +1059,7 @@ def ticketmaster(ctx: EvCtx):
         ctx.notes.append("TICKETMASTER_KEY secret not set")
         return
     ctx.loc_required = True
-    for d in DEC:
+    for d in DAYS:
         k = f"day:{d}"
         if ctx.ckpt.done(k) or ctx.out_of_time():
             continue
@@ -1080,7 +1108,7 @@ def ticketmaster(ctx: EvCtx):
 
 @source("seatgeek", "api", url="https://api.seatgeek.com/2/events", tier="3", key="SEATGEEK_CLIENT_ID",
         terms="Platform API: free client_id; attribution/link to SeatGeek required; no resale of data",
-        method="api (events: taxonomies.name=concert, venue.city per borough, December window)")
+        method="api (events: taxonomies.name=concert, venue.city per borough, collection window)")
 def seatgeek(ctx: EvCtx):
     cid = os.environ.get("SEATGEEK_CLIENT_ID")
     if not cid:
@@ -1092,7 +1120,7 @@ def seatgeek(ctx: EvCtx):
     while not ctx.out_of_time():
         p = ctx.get("https://api.seatgeek.com/2/events", params={
             "client_id": cid, "taxonomies.name": "concert", "lat": 40.7128, "lon": -74.0060, "range": "20mi",
-            "datetime_local.gte": "2026-12-01", "datetime_local.lte": "2026-12-31T23:59:59", "per_page": 100, "page": page},
+            "datetime_local.gte": str(window.START), "datetime_local.lte": f"{window.END}T23:59:59", "per_page": 100, "page": page},
             max_age_h=12, raise_blocked=False)
         if not p.ok:
             ctx.notes.append(f"page {page} -> {p.status}")
@@ -1129,7 +1157,7 @@ def seatgeek(ctx: EvCtx):
 @source("eventbrite_api", "api", url="https://www.eventbriteapi.com/v3/", tier="3", key="EVENTBRITE_TOKEN",
         terms="Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); "
               "2,000 calls/hour; attribution and link back to the Eventbrite event page",
-        method="api (/v3/organizers/{id}/events/ December window, expand=venue,organizer,ticket_availability,music_properties,"
+        method="api (/v3/organizers/{id}/events/ collection window, expand=venue,organizer,ticket_availability,music_properties,"
                "category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found")
 def eventbrite_api(ctx: EvCtx):
     tok = os.environ.get("EVENTBRITE_TOKEN")
@@ -1173,7 +1201,7 @@ def eventbrite_api(ctx: EvCtx):
                 break
             j = p.json()
             for e in j.get("events", []):
-                if e.get("online_event") or ((e.get("start") or {}).get("local") or "")[:7] != "2026-12":
+                if e.get("online_event") or not schema.in_window((e.get("start") or {}).get("local")):
                     continue
                 v = e.get("venue") or {}
                 a = v.get("address") or {}

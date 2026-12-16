@@ -87,7 +87,7 @@ class Clusters:
         return None
 
 
-SERIES_STRIP = re.compile(r"\b(\d{1,2}[/.]\d{1,2}([/.]\d{2,4})?|dec(ember)?\s*\d{1,2}(st|nd|rd|th)?|\d{1,2}(st|nd|rd|th)?|"
+SERIES_STRIP = re.compile(r"\b(\d{1,2}[/.]\d{1,2}([/.]\d{2,4})?|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*\d{1,2}(st|nd|rd|th)?|\d{1,2}(st|nd|rd|th)?|"
                           r"(mon|tues|wednes|thurs|fri|satur|sun)day|nye\s*\d+|20\d\d|vol\s*\d+|night\s*\d+|"
                           r"week\s*\d+|part\s*\d+|edition)\b")
 

@@ -29,18 +29,18 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import pandas as pd
 import yaml
 
-try:   # the scrape window (Dec 1-31 2026 unless VENUESITE_START/_END say otherwise); settings.py needs no extra deps
+try:   # the scrape window (config/window.json unless MUSICMAP_START/_END say otherwise); settings.py needs no extra deps
     from musicmap.venuesite.settings import WINDOW_END, WINDOW_START
 except Exception:  # noqa: BLE001
-    import os
-    WINDOW_START = date.fromisoformat(os.environ.get("VENUESITE_START", "2026-12-01"))
-    WINDOW_END = date.fromisoformat(os.environ.get("VENUESITE_END", "2026-12-31"))
+    import json
+    _w = json.loads((Path(__file__).resolve().parents[1] / "config/window.json").read_text())
+    WINDOW_START, WINDOW_END = date.fromisoformat(_w["start"]), date.fromisoformat(_w["end"])
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "scrapercheck" / "samples"
 OBS = ROOT / "data" / "venuesites" / "observations"
 REPORTS = ROOT / "scrapercheck" / "reports"
-NY_OFFSET = timedelta(hours=-5)          # December; only used to turn a UTC fetch time into a New York date
+NY_OFFSET = timedelta(hours=-5)          # winter; only used to turn a UTC fetch time into a New York date
 STALE_RUN_DAYS = 1                       # a run more than this older than the hand check may miss later site edits
 CONFIGS = ROOT / "config" / "venuesites"
 IGNORED_LINK_KINDS = {"dice"}            # ticket-seller artist pages are not data-contract link kinds
@@ -120,7 +120,7 @@ def load_run(cid: str) -> tuple[pd.DataFrame, dict]:
     if not p.exists():
         return pd.DataFrame(), {"error": "no observations file"}
     O = pd.read_parquet(p)
-    O = O[O.in_window == True]  # noqa: E712
+    O = O[(O.in_window == True) & O.date.astype(str).str[:10].between(WINDOW_START.isoformat(), WINDOW_END.isoformat())]  # noqa: E712
     if O.empty:
         return O, {"error": "no in-window observations"}
     O = O[~O.extras.fillna("").astype(str).str.contains('"check_only": true')]
