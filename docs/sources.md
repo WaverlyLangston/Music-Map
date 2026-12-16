@@ -2,7 +2,7 @@
 
 _Generated 2026-12-16 by `python -m musicmap.sources` from each stage's run table and outputs; data: `data/sources/master_sources.parquet`. Edit sources in code (collectors), not here._
 
-**59 sources in use** on 35 sites; 78 more were tried and are blocked, skipped, empty or waiting for a key (last section). Performer identity links are counted per site (performer websites, Spotify, …), not per performer; the links themselves live in the performer datasets.
+**60 sources in use** on 35 sites; 78 more were tried and are blocked, skipped, empty or waiting for a key (last section). Performer identity links are counted per site (performer websites, Spotify, …), not per performer; the links themselves live in the performer datasets.
 
 Columns per process — **Venues:** obs = observations · venues = venues it is part of (music candidates / core) · shown = display values that cite it. **Events:** obs = observations kept · events = unique events (share also seen elsewhere) · displayable · on map · shown = display values that cite it. **Performers:** sightings = name–link sightings · anchors = identity links of confirmed performers · cards = links shown. **Linking:** event-site venue ids seen on mapped events (highly certain / conflict).
 
@@ -22,6 +22,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | DoNYC | `donyc` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, genre, description; P: performer names, performer links; L: venue id | 735 · 679 (608/415) · 1,525 | 1,873 · 1,845 (57%) · 708 · 640 · 11,032 | 5,862 sightings | 91 (57/1) |
 | DoNYC | `donyc_sitemap` | venues | V: name, address+pin, BIN, phone, website, music evidence | 908 · 874 (496/333) · 1,172 |  |  |  |
 | Eventbrite | `eventbrite` | events,linking,performers | E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id |  | 448 · 440 (66%) · 128 · 127 · 3,467 | 173 sightings | 77 (0/0) |
+| Eventbrite | `eventbrite_api` | events | E: name, date, venue, start, doors, performers, venue id, venue address, ticket link, price, description |  | 2,821 · 1,274 (25%) · 37 · 36 · 7,179 |  |  |
 | Humanitix | `humanitix_events` | events | E: name, date, venue, start, venue address, ticket link, price, description |  | 1 · 1 (0%) · 0 · 0 · 8 |  |  |
 | IRS | `irs_eo_bmf` | venues | V: name, address+pin, BIN, music evidence | 4,261 · 3,737 (1,629/0) · 1,537 |  |  |  |
 | JamBase | `jambase` | performers | P: performer names, performer links |  |  | 58 sightings |  |
