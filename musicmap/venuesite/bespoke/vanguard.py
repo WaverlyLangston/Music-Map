@@ -77,7 +77,7 @@ def parse(html: str, url: str, today: date) -> list[dict]:
         if re.search(r"every monday", rng, re.I):
             blocks.append({**base, "kind": "monday"})
             continue
-        parts = [p.strip() for p in re.split(r"\s+[–—-]\s*|\s*[–—-]\s+|\s*[–—-]$", rng)]
+        parts = [p.strip() for p in re.split(r"\s+[–—\u2010\u2011-]\s*|\s*[–—\u2010\u2011-]\s+|\s*[–—\u2010\u2011-]$", rng)]
         start = _d(parts[0], today) if parts and parts[0] else None
         if start is None or not perfs:
             continue
