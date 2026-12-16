@@ -1209,6 +1209,9 @@ def eventbrite_api(ctx: EvCtx):
                     continue
                 v = e.get("venue") or {}
                 a = v.get("address") or {}
+                if a.get("region") and a["region"].upper() not in ("NY", "NEW YORK"):
+                    ctx.bump("dropped_other_state")   # before the two detail calls: most organizers tour the country
+                    continue
                 o = e.get("organizer") or {}
                 ta = e.get("ticket_availability") or {}
                 desc = (e.get("description") or {}).get("text")
