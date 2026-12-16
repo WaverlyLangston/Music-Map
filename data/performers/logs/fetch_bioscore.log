@@ -1,37 +1,51 @@
-hop1: 1352 URLs on 384 domains
-  100/1352 [('live', 71), ('redirected', 16), ('error', 12), ('dead', 1)]
-  200/1352 [('live', 135), ('redirected', 35), ('error', 25), ('blocked', 3), ('dead', 2)]
-  300/1352 [('live', 204), ('redirected', 50), ('error', 35), ('dead', 7), ('blocked', 4)]
-  400/1352 [('live', 280), ('redirected', 63), ('error', 42), ('dead', 10), ('blocked', 5)]
-  600/1352 [('live', 433), ('redirected', 83), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-  700/1352 [('live', 532), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-  800/1352 [('live', 632), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-  900/1352 [('live', 732), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-  1000/1352 [('live', 832), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-  1100/1352 [('live', 932), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-  1200/1352 [('live', 1032), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-  1300/1352 [('live', 1132), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)]
-hop1 done [('live', 1184), ('redirected', 84), ('error', 42), ('skipped_host_blocked', 18), ('blocked', 13), ('dead', 11)] blocked: {'icfuh.com': 1, 'kungfugue.com': 1, 'lennykaye.com': 1, 'michaelkanan.com': 1, 'tylerblantonmusic.com': 1, 'jambase.com': 8}
-hop2: 2094 URLs on 980 domains
-  100/2094 [('redirected', 51), ('live', 36), ('blocked', 6), ('dead', 4), ('error', 3)]
-  200/2094 [('redirected', 106), ('live', 68), ('blocked', 16), ('dead', 5), ('error', 5)]
-  300/2094 [('redirected', 160), ('live', 98), ('blocked', 22), ('dead', 12), ('error', 8)]
-  400/2094 [('redirected', 216), ('live', 127), ('blocked', 29), ('dead', 19), ('error', 9)]
-  500/2094 [('redirected', 271), ('live', 157), ('blocked', 34), ('dead', 23), ('error', 15)]
-  600/2094 [('redirected', 312), ('live', 198), ('blocked', 42), ('dead', 25), ('error', 23)]
-  700/2094 [('redirected', 361), ('live', 224), ('blocked', 52), ('dead', 32), ('error', 31)]
-  800/2094 [('redirected', 396), ('live', 262), ('blocked', 69), ('error', 37), ('dead', 36)]
-  900/2094 [('redirected', 454), ('live', 289), ('blocked', 81), ('dead', 38), ('error', 38)]
-  1000/2094 [('redirected', 491), ('live', 323), ('blocked', 97), ('dead', 48), ('error', 41)]
-  1100/2094 [('redirected', 521), ('live', 354), ('blocked', 117), ('dead', 65), ('error', 43)]
-  1200/2094 [('redirected', 543), ('live', 395), ('blocked', 128), ('dead', 77), ('error', 46), ('skipped_host_blocked', 11)]
-  1300/2094 [('redirected', 557), ('live', 450), ('blocked', 131), ('dead', 77), ('error', 47), ('skipped_host_blocked', 38)]
-  1400/2094 [('redirected', 568), ('live', 513), ('blocked', 131), ('dead', 78), ('skipped_host_blocked', 63), ('error', 47)]
-  1500/2094 [('live', 584), ('redirected', 577), ('blocked', 131), ('skipped_host_blocked', 83), ('dead', 78), ('error', 47)]
-  1600/2094 [('live', 645), ('redirected', 591), ('blocked', 131), ('skipped_host_blocked', 106), ('dead', 80), ('error', 47)]
-  1700/2094 [('live', 707), ('redirected', 602), ('skipped_host_blocked', 132), ('blocked', 131), ('dead', 81), ('error', 47)]
-  1800/2094 [('live', 753), ('redirected', 619), ('skipped_host_blocked', 165), ('blocked', 131), ('dead', 85), ('error', 47)]
-  2000/2094 [('live', 850), ('redirected', 652), ('skipped_host_blocked', 232), ('blocked', 131), ('dead', 88), ('error', 47)]
-hop2 done [('live', 872), ('redirected', 669), ('skipped_host_blocked', 287), ('blocked', 131), ('dead', 88), ('error', 47)] blocked: {'icfuh.com': 1, 'kungfugue.com': 1, 'lennykaye.com': 1, 'michaelkanan.com': 1, 'tylerblantonmusic.com': 1, 'jambase.com': 8, 'ahoy.nl': 1, 'badearl.com': 1, 'bayoumusiccenter.com': 1, 'beatkitchen.com': 1, 'bitterzoet.com': 1, 'bogarts.com': 1, 'bogos.io': 1, 'boletia.com': 2, 'boomte.ch': 1, 'cargo.site': 2, 'carnegiehall.org': 1, 'casbahmusic.com': 1, 'cloudfront.net': 2, 'cocacolaroxy.com': 1, 'com.au': 1, 'com.br': 1, 'dgrk2e.net': 1, 'drummerworld.com': 1, 'etsy.com': 1, 'filesusr.com': 8, 'foxtheatredetroit.net': 1, 'funkybiscuit.com': 1, 'hextom.com': 1, 'historyottawa.com': 1, 'hollywoodpalladium.com': 1, 'hostinger.com': 1, 'houseofblues.com': 1, 'instagram.com': 8, 'judge.me': 2, 'kaskcreativity.com': 1, 'klaviyo.com': 1, 'laylo.com': 1, 'livnightclub.com': 1, 'machineswithmagnets.com': 1, 'midwaymusichall.com': 1, 'musiccenter.org': 1, 'mywebsitebuilder.com': 1, 'namecheap.com': 1, 'nitroapps.co': 1, 'observatorysd.com': 1, 'orpheumflagstaff.com': 1, 'papertigersatx.com': 1, 'plot.ly': 1, 'punchlinesac.com': 1, 'purplebear.co': 1, 'rescuerooms.com': 1, 'rickshawstop.com': 1, 'roxiantheatre.com': 1, 'saintandrewsdetroit.com': 1, 'samsburgerjoint.com': 1, 'scdn.co': 4, 'sfjazz.org': 1, 'shopyoungma.com': 1, 'sndcdn.com': 3, 'sofiafromsofia.com': 1, 'sonymusic.com': 1, 'spotifycdn.com': 1, 'stripe.com': 1, 'stubhub.com': 1, 'substack.com': 3, 'subt.net': 1, 'supercp.com': 1, 'synctrack.io': 1, 'teamwass.com': 1, 'texashotelvegas.com': 1, 'thebelasco.com': 1, 'theblueroommusic.com': 1, 'thebuckheadtheatre.com': 1, 'thecapitoltheatre.com': 1, 'thecuttingroomnyc.com': 1, 'thefillmorephilly.com': 1, 'thegarage.london': 1, 'thegrace.london': 1, 'themarquistheatre.com': 1, 'themetphilly.com': 1, 'themodclub.com': 1, 'theoperahousetoronto.com': 1, 'therebellounge.com': 1, 'theslowdown.com': 1, 'threcords.com': 1, 'tlaphilly.com': 1, 'tmstor.es': 1, 'varsitytheater.org': 1, 'viagogo.com': 1, 'warnertheatredc.com': 1, 'waveict.com': 1, 'website-files.com': 1, 'wigotechnologies.com': 1, 'wixapps.net': 8, 'wixstatic.com': 4, 'wp-royal-themes.com': 1, 'zoematthiessen.com': 1, 'amazonaws.com': 1, 'appspot.com': 1, 'fontawesome.com': 1, 'parastorage.com': 3, 'strikinglycdn.com': 2, 'co.uk': 4}
-pages 3446 private texts 3377
-bio features 4615
+hop1: 1377 URLs on 296 domains
+  100/1377 [('live', 62), ('redirected', 22), ('error', 14), ('blocked', 2)]
+  200/1377 [('live', 131), ('redirected', 45), ('error', 20), ('blocked', 3), ('dead', 1)]
+  300/1377 [('live', 204), ('redirected', 65), ('error', 25), ('blocked', 5), ('dead', 1)]
+  400/1377 [('live', 290), ('redirected', 77), ('error', 26), ('blocked', 5), ('dead', 2)]
+  500/1377 [('live', 379), ('redirected', 88), ('error', 26), ('blocked', 5), ('dead', 2)]
+  600/1377 [('live', 468), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+  700/1377 [('live', 568), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+  800/1377 [('live', 668), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+  900/1377 [('live', 768), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+  1000/1377 [('live', 868), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+  1100/1377 [('live', 968), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+  1200/1377 [('live', 1068), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+  1300/1377 [('live', 1168), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)]
+hop1 done [('live', 1245), ('redirected', 98), ('error', 27), ('blocked', 5), ('dead', 2)] blocked: {'dyingfetus.com': 1, 'feeblelittlehorse.com': 1, 'kangdingray.com': 1, 'manwomanchainsaw.com': 1, 'sopercussion.com': 1, 'substack.com': 1}
+hop2: 2253 URLs on 1071 domains
+  100/2253 [('redirected', 42), ('live', 41), ('blocked', 7), ('error', 5), ('dead', 5)]
+/home/runner/work/Music-Map/Music-Map/musicmap/performers/actions.py:101: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(body, "lxml")
+  200/2253 [('redirected', 97), ('live', 69), ('blocked', 14), ('error', 13), ('dead', 7)]
+  300/2253 [('redirected', 146), ('live', 105), ('blocked', 19), ('error', 15), ('dead', 15)]
+  400/2253 [('redirected', 204), ('live', 126), ('blocked', 32), ('dead', 22), ('error', 16)]
+  500/2253 [('redirected', 260), ('live', 157), ('blocked', 38), ('dead', 24), ('error', 21)]
+  600/2253 [('redirected', 313), ('live', 190), ('blocked', 49), ('dead', 26), ('error', 22)]
+  700/2253 [('redirected', 366), ('live', 226), ('blocked', 53), ('error', 28), ('dead', 27)]
+  800/2253 [('redirected', 410), ('live', 258), ('blocked', 69), ('error', 33), ('dead', 30)]
+  900/2253 [('redirected', 450), ('live', 300), ('blocked', 83), ('error', 37), ('dead', 30)]
+  1000/2253 [('redirected', 504), ('live', 335), ('blocked', 93), ('error', 38), ('dead', 30)]
+  1100/2253 [('redirected', 542), ('live', 369), ('blocked', 105), ('error', 42), ('dead', 42)]
+  1200/2253 [('redirected', 568), ('live', 399), ('blocked', 131), ('dead', 58), ('error', 44)]
+  1300/2253 [('redirected', 585), ('live', 449), ('blocked', 140), ('dead', 70), ('error', 45), ('skipped_host_blocked', 11)]
+  1400/2253 [('redirected', 611), ('live', 504), ('blocked', 142), ('dead', 72), ('error', 45), ('skipped_host_blocked', 26)]
+  1500/2253 [('redirected', 631), ('live', 568), ('blocked', 142), ('dead', 72), ('error', 46), ('skipped_host_blocked', 41)]
+  1600/2253 [('redirected', 650), ('live', 630), ('blocked', 143), ('dead', 73), ('skipped_host_blocked', 58), ('error', 46)]
+  1700/2253 [('live', 701), ('redirected', 658), ('blocked', 143), ('skipped_host_blocked', 78), ('dead', 74), ('error', 46)]
+  1800/2253 [('live', 768), ('redirected', 669), ('blocked', 143), ('skipped_host_blocked', 98), ('dead', 76), ('error', 46)]
+  2000/2253 [('live', 884), ('redirected', 697), ('skipped_host_blocked', 151), ('blocked', 143), ('dead', 79), ('error', 46)]
+  2100/2253 [('live', 930), ('redirected', 718), ('skipped_host_blocked', 184), ('blocked', 143), ('dead', 79), ('error', 46)]
+hop2 done [('live', 973), ('redirected', 750), ('skipped_host_blocked', 262), ('blocked', 143), ('dead', 79), ('error', 46)] blocked: {'dyingfetus.com': 1, 'feeblelittlehorse.com': 1, 'kangdingray.com': 1, 'manwomanchainsaw.com': 1, 'sopercussion.com': 1, 'substack.com': 6, '4562.world': 1, '92y.org': 1, 'aceofspadessac.com': 1, 'ahoy.nl': 1, 'archermusichall.com': 1, 'atlantucky.com': 1, 'auratempe.com': 1, 'bayer.de': 1, 'bayoumusiccenter.com': 1, 'bj.org': 1, 'bogarts.com': 1, 'boomte.ch': 1, 'cargo.site': 2, 'cloudfront.net': 3, 'co.uk': 5, 'cocacolaroxy.com': 1, 'dbldblwhmmy.com': 1, 'elbo.com': 1, 'envato.com': 2, 'filesafe.space': 1, 'filesusr.com': 8, 'fillmoresilverspring.com': 1, 'fontawesome.com': 1, 'geteventviewer.com': 1, 'goodyeartheater.com': 1, 'greenfieldlakeamphitheater.com': 1, 'halandmals.com': 1, 'highergroundmusic.com': 1, 'historyottawa.com': 1, 'historytoronto.com': 1, 'hotelcafe.com': 1, 'houseofblues.com': 1, 'in.ua': 1, 'instagram.com': 8, 'kennedy-center.org': 1, 'klaviyo.com': 1, 'laylo.com': 1, 'loopreturns.com': 1, 'louisvillepalace.com': 1, 'meta.ai': 1, 'metricool.com': 1, 'mhrth.com': 1, 'minibarkc.com': 1, 'mitsubishi-electric-halle.com': 1, 'moesdenver.com': 1, 'msgsndr.com': 2, 'musiccenter.org': 1, 'nfcube.com': 1, 'nga.gov': 1, 'observatorysd.com': 1, 'onguardonline.gov': 1, 'orpheumflagstaff.com': 1, 'oslohackney.com': 1, 'plot.ly': 1, 'rescuerooms.com': 1, 'rjm88ok.com': 1, 'rmcdn.net': 2, 'roxiantheatre.com': 1, 'saintandrewsdetroit.com': 1, 'scdn.co': 4, 'scootinnaustin.com': 1, 'scoutbar.com': 1, 'sfmasonic.com': 1, 'smithsoldebar.com': 1, 'smoove.io': 1, 'sndcdn.com': 3, 'sobatl.com': 1, 'sonymusic.com': 1, 'spotifycdn.com': 1, 'stackstaging.com': 1, 'stubbsaustin.com': 1, 'summitdenver.com': 1, 'sunsky-online.com': 1, 'swymrelay.com': 1, 'tabernacleatl.com': 1, 'teepublic-staging.com': 1, 'theaztectheatre.com': 1, 'thebellhouseny.com': 1, 'thebuckheadtheatre.com': 1, 'thefillmore.com': 1, 'thefillmoredetroit.com': 1, 'thefillmorephilly.com': 1, 'thegarage.london': 1, 'thelyricoxford.com': 1, 'themarquistheatre.com': 1, 'themetphilly.com': 1, 'thepaviliontmf.com': 1, 'therebellounge.com': 1, 'theslowdown.com': 1, 'tlaphilly.com': 1, 'tmstor.es': 2, 'ttthebears.com': 1, 'unitedcenter.com': 1, 'varsitytheater.org': 1, 'waveict.com': 1, 'website-files.com': 1, 'wixapps.net': 8, 'wixstatic.com': 4, 'wolftrap.org': 1, 'xbklive.com': 1, 'parastorage.com': 3, 'com.au': 2, 'wp.com': 1}
+pages 3630 private texts 3727
+bio features 8193
