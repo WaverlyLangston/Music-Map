@@ -293,6 +293,15 @@ def category(f, sig) -> str | None:
 VS_DOUBT = ("excl_comedy", "excl_theatre", "excl_drag", "drag_any", "neg_text", "neg_strong", "ld_comedy", "ld_theater",
             "venue_neg", "grey", "grey_rule", "dj_generic", "dj_word", "ra_club", "dj_presumed_alone", "party_word",
             "broadway_venue", "talk_word")
+
+
+def music_room(g) -> int:
+    """1 when the venue is on the documented list of rooms with music every night (venuesite/rank.py DAILY_ROOMS)."""
+    from musicmap.venuesite.rank import DAILY_ROOMS
+    v = [re.sub(r"[^a-z0-9]+", " ", x.lower()).strip() for x in g["venue_raw"].dropna()] if len(g) else []
+    return int(any(re.fullmatch(rf"(?:the )?{d}(?: jazz club| at .*)?", x) for x in v for d in DAILY_ROOMS))
+
+
 _NOT_MUSIC: dict | None = None
 
 
@@ -320,6 +329,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     p = 1 / (1 + math.exp(-z))
     # hard rules on top of the model (ids: musicmap/eventscope.py, docs/events/music-scope.md)
     f["not_music_act"] = not_music(pf)
+    f["music_room"] = music_room(g)
     forced = None
     if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):   # M2
         p, forced = min(p, 0.04), "out"
@@ -334,7 +344,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
                        "direction": "-"})
     elif f.get("excl_comedy"):                                                     # M3
         p = min(p, 0.3 if not f.get("live_tag") else 0.6)
-    elif len(g) and "venue_site" in set(g["source"]) and f.get("perf_any") and f.get("venue_music", 0) >= 0.6 \
+    elif len(g) and "venue_site" in set(g["source"]) and f.get("perf_any") and (f.get("venue_music", 0) >= 0.5 or f.get("music_room")) \
             and not any(f.get(k) for k in VS_DOUBT):                                   # VS11
         # an accepted collector's own music filter was checked; at a room that mostly hosts music, with acts billed and
         # nothing pointing elsewhere, that is enough for likely_fit

@@ -344,6 +344,10 @@ def decide(S: pd.DataFrame, t) -> tuple[pd.DataFrame, pd.DataFrame]:
     S["decision"] = "nonmatch"
     S["reason"] = ""
     rows = []
+    # VS3 (2026-12-16): the venue an accepted venue site itself names for the event. A second venue that only a listing
+    # site names (DoNYC files Dizzy's shows under "Jazz at Lincoln Center") is then not a rival
+    eo = pd.read_parquet(WORK / "ev_obs.parquet", columns=["event_id", "source", "source_venue_id"])
+    own = eo[eo.source == "venue_site"].groupby("event_id").source_venue_id.agg(lambda s: set(s.dropna())).to_dict()
     groups = dict(tuple(S.groupby("event_id")))
     for e in ev.event_id:
         g = groups.get(e)
@@ -399,7 +403,7 @@ def decide(S: pd.DataFrame, t) -> tuple[pd.DataFrame, pd.DataFrame]:
             nxt = I[I.venue_id != bestI.venue_id]
             nxt = nxt[[not same_place_dup(best, x) for x in nxt.itertuples()]] if len(nxt) else nxt
             bestI = nxt.iloc[0] if len(nxt) else None
-        rivals = [x for x in (secE, bestI) if x is not None]
+        rivals = [] if own.get(e) == {best.venue_id} else [x for x in (secE, bestI) if x is not None]
         margin = best.score - max((x.score for x in rivals), default=0.0)
         if best.constraints:
             rows.append(dict(event_id=e, venue_id=None, decision="unmatched", unmatched_reason="constraint_conflict",
