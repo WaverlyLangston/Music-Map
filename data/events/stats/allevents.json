@@ -1,0 +1,56 @@
+{
+ "source": "allevents",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://allevents.in/new%20york/music",
+ "found_how": "web search (aggregators)",
+ "method": "jsonld (city music listing, 15 events per page, paged until empty; NYC kept by address)",
+ "robots": {
+  "allevents.in": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 175,
+ "notes": "",
+ "stats": {
+  "requests": 90,
+  "seen": 322,
+  "dropped_date_outside_window": 254,
+  "pages": 27,
+  "kept": 63,
+  "scope_keep": 61,
+  "scope_borderline": 2,
+  "dropped_scope": 4,
+  "dropped_scope_generic_dj_without_live_music": 2,
+  "dup_in_run": 1,
+  "dropped_scope_always_out_dueling_pianos": 1,
+  "dropped_scope_exclusion_signals_without_live_music": 1,
+  "image_ocr": {
+   "queued": 63,
+   "processed": 63,
+   "with_performers": 16,
+   "skipped_seen": 0,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 27,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:17:14+00:00",
+ "history": [
+  {
+   "run_id": "49732696356",
+   "status": "done",
+   "runtime_s": 175,
+   "finished_at": "2026-12-16T06:17:14+00:00",
+   "kept": 63
+  }
+ ]
+}
