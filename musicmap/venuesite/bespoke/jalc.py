@@ -184,9 +184,23 @@ def title_role(name: str, i: int, lead: str, title: str) -> str:
         return "headliner"
     if re.search(rf"special guests?:?\s+(?:.{{0,60}}?\b)?{re.escape(name)}\b", title, re.I):
         return "support"
-    if re.search(rf"{re.escape(lead)}\s*(?:and|&|/)\s*{re.escape(name)}\b", title, re.I):
-        return "headliner"
+    m = re.search(rf"{re.escape(lead)}\s*(,.*?|)(?:,|\band\b|&|/)\s*(?:and\s+)?{re.escape(name)}\b", title, re.I)
+    if m and not re.search(r"\b(?:with|feat\w*|plus|guests?)\b|[:(]", m.group(1), re.I):
+        return "headliner"                          # 'A and B', 'A, B, C, and D'
     return "band"
+
+
+def title_spelling(name: str, title: str) -> str:
+    """The lineup block's typing slips ('Cyrus Chestrnut') take the title's spelling when the title names the same person."""
+    import difflib
+    n = len(name.split())
+    words = re.findall(r"[^\s,&/:()]+", title)
+    chunks = [" ".join(words[i:i + n]) for i in range(len(words) - n + 1)] if n >= 2 else []
+    if name.lower() in title.lower():
+        return name
+    best = max(chunks, key=lambda c: difflib.SequenceMatcher(None, c.lower(), name.lower()).ratio(), default=None)
+    ok = best and difflib.SequenceMatcher(None, best.lower(), name.lower()).ratio() >= 0.9 and best[0].isupper()
+    return best if ok and best.split()[0][:3].lower() == name.split()[0][:3].lower() else name
 
 
 def items_for(cells: list[dict], prods: dict[str, tuple], src: str, fetched_at: str | None,
@@ -194,6 +208,7 @@ def items_for(cells: list[dict], prods: dict[str, tuple], src: str, fetched_at: 
     items = []
     for c in cells:
         perfs, _, desc = prods.get(c["production"], ([], None, None))
+        perfs = [{**p, "name": title_spelling(p["name"], c["title"])} for p in perfs]
         if perfs and (perfs[0]["name"].split(",")[0].lower() in c["title"].lower()):
             perfs = [{**p, "role": title_role(p["name"], i, perfs[0]["name"], c["title"])} for i, p in enumerate(perfs)]
         elif not perfs and HOUSE_RX.search(c["title"]):      # the house orchestra, billed in the title, no lineup block

@@ -116,3 +116,20 @@ def test_wonderville_lineups_next_to_links():
     assert n(["Upstart Crows: anxious rock.", "The King's Opera: bangers."], "Weird Rock: Upstart Crows, The King's Opera") \
         == ["Upstart Crows", "The King's Opera"]
     assert n(["A night of fun.", "Doors at 8"], "Party: one, two") == []
+
+
+def test_tw_list_cancelled_and_full_bill_from_the_title():
+    assert tw_list.button_status("Cancelled button tw-buy-tix-btn tw_cancelled") == "cancelled"
+    assert tw_list.button_status("Sold Out tw_soldout") == "sold out" and tw_list.button_status("Buy Tickets tw_onsale") is None
+    b = lambda t, *n: [(p["name"], p["role"]) for p in tw_list.title_bill(t, [{"name": x, "role": "x"} for x in n])]  # noqa: E731
+    assert b("Two Headed Girl, Sky Castles, At Risk, Desk Job", "At Risk", "Sky Castles") == [
+        ("Two Headed Girl", "headliner"), ("Sky Castles", "support"), ("At Risk", "support"), ("Desk Job", "support")]
+    assert b("Earth, Wind & Fire", "Earth, Wind & Fire") == [("Earth, Wind & Fire", "x")]
+
+
+def test_jalc_equal_billing_and_title_spelling():
+    t = "James Carter, Cyrus Chestnut, Reginald Veal, and Ali Jackson"
+    assert jalc.title_spelling("Cyrus Chestrnut", t) == "Cyrus Chestnut" and jalc.title_spelling("Reginal Veal", t) == "Reginald Veal"
+    assert jalc.title_spelling("Russell Hall", t) == "Russell Hall"
+    assert [jalc.title_role(n, 1, "James Carter", t) for n in ("Cyrus Chestnut", "Reginald Veal", "Ali Jackson")] == ["headliner"] * 3
+    assert jalc.title_role("Dan Nimmer", 1, "Ann Lee", "Ann Lee, vocals with Dan Nimmer and Bo Li") == "band"

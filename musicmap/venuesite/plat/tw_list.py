@@ -18,11 +18,29 @@ from bs4 import BeautifulSoup
 from ..extract import name_in, parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 3   # 2026-12-16: acts the page bills outside its artist list; a stated show time
+VERSION = 4   # v4: cancelled / postponed shows; the full bill from the title; v3: 2026-12-16: acts the page bills outside its artist list; a stated show time
 
 
 def _txt(el) -> str:
     return re.sub(r"[\s\xa0]+", " ", el.get_text(" ", strip=True)).strip() if el else ""
+
+
+def button_status(text: str) -> str | None:
+    """The ticket button's words and class ('Cancelled', tw_cancelled) -> status, None when tickets are simply on sale."""
+    m = re.search(r"sold[\s_]*out|cancell?ed|postponed|rescheduled", text or "", re.I)
+    return {"s": "sold out", "c": "cancelled", "p": "postponed", "r": "rescheduled"}[m.group(0)[0].lower()] if m else None
+
+
+def title_bill(title: str, perfs: list[dict]) -> list[dict]:
+    """'Two Headed Girl, Sky Castles, At Risk, Desk Job' with only Sky Castles and At Risk in the Artists list: the title
+    is the full bill in billing order. Used when every listed act is one of the title's comma-separated names."""
+    parts = [x.strip() for x in re.split(r",\s*(?!jr\b|sr\b)", title, flags=re.I) if x.strip()]
+    fold = lambda x: re.sub(r"[^a-z0-9]+", "", x.lower())  # noqa: E731
+    by = {fold(p["name"]): p for p in perfs}
+    if ":" in title or len(parts) < 3 or len(parts) <= len(perfs) or not perfs or not set(by) <= {fold(x) for x in parts} \
+            or not all(x[:1].isupper() or x[:1].isdigit() for x in parts):
+        return perfs
+    return [{**by.get(fold(x), {"name": x}), "role": "headliner" if i == 0 else "support"} for i, x in enumerate(parts)]
 
 
 def parse_list(html: str) -> list[dict]:
@@ -45,8 +63,7 @@ def parse_list(html: str) -> list[dict]:
                     "support": [_txt(x) for x in s.select(".tw-attractions span") if _txt(x)],
                     "time_label": tm, "room": room or None,
                     "ticket_url": buy["href"] if buy else None,
-                    "status_text": "sold out" if re.search(r"sold\s*out", btxt + " " + " ".join(
-                        buy.get("class") or []) if buy else "", re.I) else None,
+                    "status_text": button_status(btxt + " " + " ".join(buy.get("class") or []) if buy else ""),
                     "price_list": _txt(s.select_one(".tw-price")) or None})
     return out
 
@@ -132,6 +149,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if names and r["support"] and not any(name_in(n, f"{r['title']} {' / '.join(r['support'])}") for n in names):
             perfs = [{"name": r["title"], "role": "headliner"}] + [{"name": x, "role": "support"} for x in r["support"]]
             ctx.stats.setdefault("notes", []).append(f"page acts {names} not on the list; list bill used: {r['title']}")
+        perfs = title_bill(r["title"], perfs)
         more = also_billed(r["title"], ev.get("description"), [p["name"] for p in perfs])
         if more and re.search(r"featured musicians include", ev.get("description") or "", re.I):
             perfs = []                   # the 'artist' is the event's own title
