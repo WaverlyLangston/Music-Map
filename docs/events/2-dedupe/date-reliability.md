@@ -8,24 +8,17 @@ disagreement), not an independent check.
 
 | Source | Events compared | Same date | With both times | Start within 30 min | Median offset | Earlier ≥45 min | Later ≥45 min | Alt clock within 30 |
 |---|---|---|---|---|---|---|---|---|
-| donyc | 525 | 100% | 524 | 97% | +0 | 2% | 2% |  |
-| songkick | 317 | 100% | 305 | 96% | +0 | 2% | 2% |  |
-| allevents | 264 | 100% | 0 |  |  |  |  |  |
-| ohmyrockness | 198 | 100% | 198 | 93% | +0 | 2% | 6% |  |
-| venue_site | 144 | 100% | 144 | 97% | +0 | 1% | 2% |  |
-| nycnoise | 52 | 100% | 52 | 96% | +0 | 2% | 2% |  |
-| nycjazzrecord | 35 | 100% | 35 | 97% | +0 | 0% | 3% |  |
-| jambase | 8 | 100% | 8 | 100% | +0 | 0% | 0% |  |
-| salsavida | 2 | 100% | 2 | 100% | +0 | 0% | 0% |  |
-| clubfreetime | 1 | 100% | 1 | 100% | +0 | 0% | 0% | 0% |
-| brooklynpaper_events | 1 | 100% | 1 | 100% | +0 | 0% | 0% |  |
+| donyc | 454 | 100% | 453 | 98% | +0 | 1% | 2% |  |
+| songkick | 239 | 100% | 234 | 98% | +0 | 1% | 1% |  |
+| venue_site | 233 | 100% | 233 | 100% | +0 | 0% | 0% |  |
+| ohmyrockness | 163 | 100% | 163 | 95% | +0 | 1% | 4% |  |
+| allevents | 129 | 100% | 0 |  |  |  |  |  |
+| nycnoise | 4 | 100% | 4 | 100% | +0 | 0% | 0% |  |
 
 ## Conflicts inside merged events, by type and source
 
 | Field | Type | Count | Sources involved (top) |
 |---|---|---|---|
-| date | other_date | 2 | donyc 2, ticketweb_events 1, venue_site 1 |
-| date | unmerged_candidate | 14 | dice 8, donyc 7, nycjazzrecord 4, venue_site 3 |
-| start | am_pm_swap | 7 | donyc 4, venue_site 3, nycjazzrecord 2, eventbrite_api 2 |
-| start | other | 16 | songkick 14, donyc 4, eventbrite 3, resident_advisor 3 |
-| start | utc_offset | 4 | resident_advisor 3, venue_site 3, eventbrite_api 1, nycjazzrecord 1 |
+| date | other_date | 1 | eventbrite 1, donyc 1 |
+| date | unmerged_candidate | 21 | venue_site 16, donyc 13, songkick 12, eventbrite 1 |
+| start | other | 2 | songkick 2, donyc 2 |
