@@ -33,7 +33,7 @@ def snap(spec: str) -> dict:
         out.setdefault("raw", {})[rx] = [re.sub(r"\s+", " ", body[max(0, m.start() - 150): m.end() + 900])
                                          for m in list(re.finditer(rx, body))[:2]]
     for rx in [x[5:] for x in rxs if x.startswith("find:")]:     # find:<regex> = every distinct match itself
-        out.setdefault("find", {})[rx] = list(dict.fromkeys(m.group(0)[:300] for m in re.finditer(rx, body)))[:60]
+        out.setdefault("find", {})[rx] = list(dict.fromkeys(m.group(0)[:1500] for m in re.finditer(rx, body)))[:60]
     for rx in [x for x in rxs if not x.startswith(("raw:", "find:"))]:
         r = re.compile(rx, re.I)
         hits, texts = [], []
