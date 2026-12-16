@@ -1,0 +1,52 @@
+{
+ "source": "eventbrite_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.eventbriteapi.com/v3/",
+ "found_how": "prompt list",
+ "method": "api (/v3/organizers/{id}/events/ collection window, expand=venue,organizer,ticket_availability,music_properties,category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found",
+ "robots": {
+  "www.eventbriteapi.com": "allowed"
+ },
+ "key": "EVENTBRITE_TOKEN",
+ "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
+ "status": "done",
+ "runtime_s": 13656,
+ "notes": "",
+ "stats": {
+  "organizers": 700,
+  "requests": 6286,
+  "dropped_other_state": 3661,
+  "seen": 2558,
+  "kept": 2021,
+  "scope_borderline": 807,
+  "dropped_outside_nyc": 110,
+  "dropped_scope": 121,
+  "dropped_scope_exclusion_signals_without_music": 77,
+  "dropped_scope_generic_dj_without_live_music": 21,
+  "dropped_scope_always_out_trivia": 1,
+  "scope_keep": 1214,
+  "dropped_location_unknown": 306,
+  "dropped_scope_always_out_karaoke": 13,
+  "dropped_scope_always_out_dueling_pianos": 9
+ },
+ "fetch": {
+  "fetched": 6286,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49817460405",
+ "finished_at": "2026-12-16T18:05:27+00:00",
+ "history": [
+  {
+   "run_id": "49817460405",
+   "status": "done",
+   "runtime_s": 13656,
+   "finished_at": "2026-12-16T18:05:27+00:00",
+   "kept": 2021
+  }
+ ]
+}
