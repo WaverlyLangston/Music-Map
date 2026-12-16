@@ -1,7 +1,7 @@
 # 3 Dollar Bill: round 2, phase 2 batch 4 (group A)
 venue_id: v_f3a4ce105a8e
 name: 3 Dollar Bill
-config_version: 3
+config_version: 4
 status: building
 min_interval: 2
 sources:
@@ -15,8 +15,9 @@ sources:
   - excerpt
   - body
   times_from_text: true
+  lineup_labels: true
   detail: true
-note: 'OPEN 2026-12-13 (checker p2b4b, 13/22 events clean): labeled lineups in descriptions (Featured / Sounds by / Hosts / FEATURING:) not read; irL word contest prize still read as a price; Gaytivity doors 3pm. Drag nights without a billed DJ, competitions and lookalike contests excluded (Waverly''s rule; checker p2b4). Title pattern (checker-verified): slash-separated acts (''A/B/C & D''). Squarespace events collection on /rsvp (tickets via Tixr/Eventim links). (round 2 phase 2 batch 4)'
+note: 'Labeled lineups in descriptions read (lineup_labels: Hosts / Featuring / Shows by / Music by / Sounds by / DJs; v14). Drag nights without a billed DJ, competitions and lookalike contests excluded (Waverly''s rule; checker p2b4). Title pattern (checker-verified): slash-separated acts (''A/B/C & D''). Squarespace events collection on /rsvp (tickets via Tixr/Eventim links). (round 2 phase 2 batch 4)'
 title_performers:
   sep: \s*/\s*
   patterns:

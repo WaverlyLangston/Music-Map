@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 13
+VERSION = 14
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -262,6 +262,51 @@ def _lineup_entry(part: str):
 HANDLE_NAME = r"[A-Z0-9][\w'&.!-]*(?:\s+(?:[A-Z0-9][\w'&.!-]*|of|the|and|&|de|la|y))*"
 
 
+LABEL_RX = re.compile(r"^\W*(?P<lab>hosts?|hosted by|starring|featuring|featured|(?:live\s+)?performances?\s+by|shows?(?:\s+by)?|"
+                      r"music\s+by|sounds?\s+by|beats\s+by|(?:midnight\s+)?djs?|line-?\s?up)(?:\s*[:\-–—]\s*|(?<=by)\s+)(?P<rest>.*)$", re.I)
+LABEL_ROLE = [(re.compile(r"^host", re.I), "host"), (re.compile(r"music|sound|beats|dj", re.I), "support")]
+
+
+def label_lineup(lines: list[str]) -> list[dict]:
+    """v14 (config lineup_labels; 3 Dollar Bill): a lineup under labels: 'Hosts: A, B', 'FEATURING:' then one name a
+    line, 'Music by: @dj', 'Shows by: …'. Hosts get the host flag; music / sounds / beats / DJs are support; the acts
+    under starring / featuring / performances / shows are headliners. Handles keep their text without the '@'."""
+    out, lab = [], None
+
+    def add(chunk: str, lab: str):
+        for n in re.split(r"\s*(?:,|&|\+|•|\||/|\band\b)\s*", chunk):
+            n = re.sub(r"^@", "", n.strip(" .!-–—*"))
+            n = re.sub(r"\s*\(@[\w.]+\)$", "", n)
+            if not n or len(n) > 40 or len(n.split()) > 5 or re.search(r"[.?!]\s|\b(?:tba|more|special guests?)\b", n, re.I):
+                continue
+            role = next((r for rx, r in LABEL_ROLE if rx.search(lab)), "headliner")
+            if n.lower() not in [x["name"].lower() for x in out]:
+                out.append({"name": n, "role": "headliner" if role == "host" else role, "instrument": None,
+                            "name_basis": "labeled_lineup", **({"host": True} if role == "host" else {})})
+
+    for ln in lines:
+        ln = ln.strip()
+        m = LABEL_RX.match(ln)
+        if m:
+            lab = m.group("lab")
+            rest = m.group("rest")
+            # 'Hosted by @a with live performances by B, C': each label keeps its own names
+            pieces = re.split(r"\s+(?:with|and|\+)\s+(?=(?:live\s+)?(?:performances?|music|sounds?|beats|shows?)\s+by\b)", rest, flags=re.I)
+            if rest:
+                add(pieces[0], lab)
+            for pc in pieces[1:]:
+                m2 = LABEL_RX.match(pc)
+                if m2:
+                    lab = m2.group("lab")
+                    add(m2.group("rest"), lab)
+            continue
+        if lab and ln and len(ln) <= 60 and not re.search(r"[.?!]\s|\d{1,2}\s*[ap]m|\$\d", ln, re.I):
+            add(ln, lab)                  # names one a line under a label
+        else:
+            lab = None
+    return out
+
+
 def handle_lineup(lines: list[str]) -> list[dict]:
     """v12 (config lineup_handles): a lineup written as lines of 'Band Name @handle' (Starr Bar). Each name is
     Title Case and directly followed by its @handle; a line may hold several. At least 3 names, else []."""
@@ -447,6 +492,10 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             break
     if not perfs and cfg.get("lineup_handles"):
         perfs = handle_lineup(body_lines or ex_lines)
+    labeled = False
+    if not perfs and cfg.get("lineup_labels"):
+        perfs = label_lineup(body_lines or ex_lines)
+        labeled = bool(perfs)
     from ..extract import name_in
     # v5: the title's lead (before '|', ':', 'ft.', 'feat', 'with') names the headliner; names after ft./feat./with
     # are guests (support); names after '|' or ':' are the band ('Elé Howell Quintet ft. X | A | B')
@@ -454,10 +503,10 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     parts = re.split(r"\s+\|\s*|:\s+|\s+(?:ft\.?|feat\.?|featuring|with|w/)\s+", title, maxsplit=1, flags=re.I)
     lead = parts[0]
     guest_part = (re.search(r"\s(?:ft\.?|feat\.?|featuring|with|w/)\s+(.*?)(?:\s+\||$)", title, re.I) or [None, ""])[1]
-    for p in perfs:
+    for p in ([] if labeled else perfs):
         p["role"] = "headliner" if name_in(p["name"], lead) else \
             "support" if guest_part and name_in(p["name"], guest_part) else "band"
-    if perfs and not any(p["role"] == "headliner" for p in perfs):
+    if perfs and not labeled and not any(p["role"] == "headliner" for p in perfs):
         perfs = [{**p, "role": "unknown"} for p in perfs]
     ptxt = None
     for f in cfg.get("price_from") or []:
@@ -490,7 +539,7 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         doors_t = times_in(dm.group(1) or dm.group(2))[:1]
         doors_t = doors_t[0] if doors_t else None
     # v12: 'MUSIC 8PM' wins over '8PM music'; and the time after 'Doors' is never the start ('Doors 7PM Music 8PM')
-    mm = re.search(r"\b(?:music|show|showtime|bands?|start)s?\s*(?:at\s*|@\s*|:\s*)?(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", txt, re.I) or \
+    mm = re.search(r"\b(?:music|show|showtime|bands?|start)s?(?:\s+starts?)?\s*(?:at\s*|@\s*|:\s*)?(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", txt, re.I) or \
         next((m for m in re.finditer(r"(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*(?:start|show|music)\b", txt, re.I)
               if not (doors_t and (times_in(m.group(1)) or [None])[0] == doors_t)), None)
     if not mm and cfg.get("times_from_text"):

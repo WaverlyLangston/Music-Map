@@ -278,6 +278,7 @@ def norm_price(item: dict) -> dict:
         clean = re.sub(r"(?:(?:grand\s+)?prizes?|winnings?|cash prize|pot)\b[^.$]{0,30}\$\s?\d[\d,]*(?:\.\d\d)?|"
                        r"\$\s?\d[\d,]*(?:\.\d\d)?\s*(?:grand\s+)?(?:prize|cash prize|in prizes)", " ", clean,
                        flags=re.I)                                 # '$3,000 grand prize': not a price
+        clean = re.sub(r"\bwinners?\b[^.]{0,80}", " ", clean, flags=re.I)   # 'winners get … free entry & $50': a prize
         p = PR.parse(clean) if re.search(r"\d|free|cover|donation", clean, re.I) else None
         if (len(txt) > 60 or re.search(r"\bprizes?\b", txt, re.I)) and (not p or (p.get("min") is None and p.get("max") is None and not p.get("free"))):
             out["price_raw"] = None   # a sentence with no price in it is not a price (batch 1 checker)
