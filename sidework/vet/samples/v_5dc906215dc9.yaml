@@ -1,0 +1,60 @@
+collector: v_5dc906215dc9
+name: H0l0
+checked_at: "2026-12-16T08:00Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://h0l0.nyc/
+notes: "Home page list of upcoming events (club, Ridgewood). Only five events, all Dec 17-31 2026; nothing in Jan-Feb 2027, so Dec 17-31 fallback used. Each entry: title, 'DAY, MON DD 10:00PM' (no year; Dec = 2026), lineup lines (sometimes grouped by room, 'ON THE FLOOR' / 'IN THE LAIR'), BUY TICKETS (ra.co) and MORE. The MORE links do not appear in the links list, so no event_url. BUY TICKETS links are in the same order as the five events (Dec 17, 18, 19, 30, 31). No prices, door times or ages shown. Dec 19 and Dec 31 entries have prose only, no lineup list."
+nights:
+  - date: "2026-12-17"
+    room: null
+  - date: "2026-12-18"
+    room: null
+  - date: "2026-12-30"
+    room: null
+events:
+  - date: "2026-12-17"
+    starts: ["22:00"]
+    room: null
+    page: https://h0l0.nyc/
+    title_raw: "NOCTURNA"
+    event_name: "NOCTURNA"
+    performers: [Kurilo, Dati, Yochanan, Ani Be, Nico Noir]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ra.co/events/2601147
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'THU, DEC 17 10:00PM'; year inferred (2026). DJ night; ticket link matched by list order."
+  - date: "2026-12-18"
+    starts: ["22:00"]
+    room: null
+    page: https://h0l0.nyc/
+    title_raw: "SHEILA"
+    event_name: "SHEILA"
+    performers: [LUVr, Ushka, phlegm, Eggz]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ra.co/events/2592867
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'FRI, DEC 18 10:00PM'; year inferred. Lineup split by room inside the one listing: ON THE FLOOR LUVr, Ushka, phlegm; IN THE LAIR Eggz. Recorded as one event with room null."
+  - date: "2026-12-30"
+    starts: ["22:00"]
+    room: null
+    page: https://h0l0.nyc/
+    title_raw: "JULIANA HUXTABLE PRESENTS: SHOCK VALUE"
+    event_name: "JULIANA HUXTABLE PRESENTS: SHOCK VALUE"
+    performers: [SOLTERA, LCN, Fakethias, Nick León, LOKA (US), Neon Christina, sydfalls, DICAP, Via App, Juliana Huxtable]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ra.co/events/2597143
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'WED, DEC 30 10:00PM'; year inferred. Juliana Huxtable is both presenter (title) and last name in the lineup."

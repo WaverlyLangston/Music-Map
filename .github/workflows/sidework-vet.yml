@@ -51,7 +51,7 @@ jobs:
             # one process per venue, six at a time, each with a hard time limit (a page can hang a browser)
             [ -n "$IDS" ] || IDS=$(grep -E '^v_' sidework/vet/pages.yaml | tr -d ':')
             # shellcheck disable=SC2086
-            printf '%s\n' $IDS | xargs -P 6 -I{} sh -c 'timeout -k 10 240 python -m sidework.vet.snapshot {} --out sidework_out/snap > sidework_out/log-{}.txt 2>&1 || echo "{} exit $?" >> sidework_out/timeouts.txt'
+            printf '%s\n' $IDS | xargs -P 6 -I{} sh -c 'timeout -k 10 420 python -m sidework.vet.snapshot {} --out sidework_out/snap > sidework_out/log-{}.txt 2>&1 || echo "{} exit $?" >> sidework_out/timeouts.txt'
             cat sidework_out/snap/index-*.tsv > sidework_out/snap/index.tsv || true
           elif [ "$MODE" = "collect" ]; then
             # shellcheck disable=SC2086

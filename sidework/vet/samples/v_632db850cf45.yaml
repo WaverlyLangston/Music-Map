@@ -1,0 +1,60 @@
+collector: v_632db850cf45
+name: Bronx Music Hall
+checked_at: "2026-12-16T08:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://bronxmusichall.org/
+notes: "Home page 'Upcoming Events' list: 'MONTH DD, YYYY · H:MM PM', title, long description (ticket tiers, doors, lineup in prose), GET TICKETS (ovationtix production link, in list order). Five events: Dec 18 poetry slam (non-music), Dec 19 Boyer Lodge family Christmas event, Dec 20 Fiesta Navidena, Dec 31 New Year's Eve concert, Jan 15 2027 Richard Pena Trio. Only one music event in Jan-Feb 2027, so Dec 20 and Dec 31 added from the Dec 17-31 window. Full years shown. Nav 'Events' links to the ovationtix list, not snapshotted."
+nights:
+  - date: "2026-12-20"
+    room: null
+  - date: "2026-12-31"
+    room: null
+  - date: "2027-01-15"
+    room: null
+events:
+  - date: "2026-12-20"
+    starts: ["15:00"]
+    room: null
+    page: https://bronxmusichall.org/
+    title_raw: "Fiesta Navideña LP21"
+    event_name: "Fiesta Navideña LP21"
+    performers: [Ben Lápidus Trío, Los Pleneros de la 21, Los Chamacos de la 21]
+    performers_from: lineup
+    price: null
+    ticket_url: https://ci.ovationtix.com/36821/production/1297220
+    doors: "14:30"
+    status: scheduled
+    age: null
+    unsure: []
+    note: "DECEMBER 20, 2026 · 3:00 PM; description: '3pm | (doors open at 2:30pm)' and 'Live music by: Ben Lápidus Trío ..., Los Pleneros de la 21 ..., and Los Chamacos de la 21'. Tickets include food; no price shown."
+  - date: "2026-12-31"
+    starts: ["22:00"]
+    room: null
+    page: https://bronxmusichall.org/
+    title_raw: "New Years Eve 2027"
+    event_name: "New Years Eve 2027"
+    performers: [Bobby Sanabria & Ascensión]
+    performers_from: lineup
+    price: {free: false, min: 50, max: 50, text: "Tickets: $50"}
+    ticket_url: https://ci.ovationtix.com/36821/production/1298391
+    doors: "21:30"
+    status: scheduled
+    age: null
+    unsure: []
+    note: "DECEMBER 31, 2026 · 10:00 PM; 'Concert & Dance | 10:00 PM – 1:00 AM', 'Doors open at 9:30 PM'. Performer named in description: 'Bobby Sanabria & Ascensión take the stage'."
+  - date: "2027-01-15"
+    starts: ["19:30"]
+    room: null
+    page: https://bronxmusichall.org/
+    title_raw: "Nuevas Voces: Richard Peña Trio"
+    event_name: "Nuevas Voces: Richard Peña Trio"
+    performers: [Richard Peña Trio]
+    performers_from: title
+    price: null
+    ticket_url: https://ci.ovationtix.com/36821/production/1298877
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "JANUARY 15, 2027 · 7:30 PM. 'Nuevas Voces' is the series name. Description adds sidemen Evan Salvación (bass) and Daniel Prim (drums) in prose; a scraper listing them is acceptable but they are not a lineup field."

@@ -1,0 +1,22 @@
+collector: v_3d0bca5ab67c
+name: Black Spectrum Theater Co.
+checked_at: "2026-12-16T07:59Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.blackspectrum.com/concertseries
+notes: "Squarespace 'Concert Series' page (redirect from blackspectrum.net). The carousel ('Item 1 of 8') repeats the same two shows four times: 'Kings & Queens of R&B' (Sat Feb 6 2027, dinner 5PM, show 7PM) and 'A Pre-Mother's Day Concert' (Sat May 1 2027). Only one music event falls in Jan-Feb 2027, so only one is recorded; nothing in Dec 17-31 2026 is listed. No performers, prices or ages are shown. Each show has a 'More Info' link to its own page; the only ticket link is the site-wide 'Buy Tickets' (ovationtix) nav link, not tied to an event. Dates show full year. nights left empty because theatre/community events live on other pages of the site."
+nights: []
+events:
+  - date: "2027-02-06"
+    starts: ["19:00"]
+    room: null
+    page: https://www.blackspectrum.com/concertseries
+    event_url: https://www.blackspectrum.com/a-pre-valentines-day-concert
+    title_raw: "Kings & Queens of R&B"
+    event_name: "Kings & Queens of R&B"
+    performers: []
+    price: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Subtitle 'A Pre-Valentine's Day Dinner and Show'. Page shows 'Dinner: 5PM' and 'Show: 7PM'; dinner is not a door time, so doors is left out. No performer names shown (show title is a theme, not an act). Ticket link: only the generic site 'Buy Tickets' nav link, so ticket_url left out."

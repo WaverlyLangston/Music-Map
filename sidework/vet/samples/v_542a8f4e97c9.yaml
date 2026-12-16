@@ -1,0 +1,43 @@
+collector: v_542a8f4e97c9
+name: The Klein Memorial Auditorium
+checked_at: "2026-12-16T08:00Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.theklein.org/
+notes: "Home page 'EVENT CALENDAR' list (venue is in Bridgeport, CT). Each entry: title (upper case, sometimes 'X PRESENTS:' on its own line), full date with year, time, BUY TICKETS / MORE INFO link. Many entries are dance, theatre, kids' shows or talks. Only one music event in Jan-Feb 2027 (Eagles tribute, Jan 9), so the Dec 19 2026 symphony concert is added from the Dec 17-31 fallback window. No prices, ages or door times shown. Some ticket links go to third-party sites (gbs.org, feverup), some to the Klein's own event pages."
+nights:
+  - date: "2026-12-19"
+    room: null
+  - date: "2027-01-09"
+    room: null
+events:
+  - date: "2026-12-19"
+    starts: ["19:30"]
+    room: null
+    page: https://www.theklein.org/
+    title_raw: "GREATER BRIDGEPORT SYMPHONY PRESENTS: AMERICAN HOLIDAY"
+    event_name: "GREATER BRIDGEPORT SYMPHONY PRESENTS: AMERICAN HOLIDAY"
+    performers: [Greater Bridgeport Symphony]
+    performers_from: title
+    price: null
+    ticket_url: https://www.gbs.org/
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "SATURDAY, DECEMBER 19, 2026, 7:30PM. BUY TICKETS goes to the orchestra's home page (gbs.org); no event page on the Klein site."
+  - date: "2027-01-09"
+    starts: ["19:30"]
+    room: null
+    page: https://www.theklein.org/
+    event_url: https://www.theklein.org/buy-tickets/upcoming-events/a-tribute-night-to-the-eagles/
+    title_raw: "MOXIE EVENTS PRESENTS: A TRIBUTE NIGHT TO THE EAGLES"
+    event_name: "MOXIE EVENTS PRESENTS: A TRIBUTE NIGHT TO THE EAGLES"
+    performers: []
+    price: null
+    ticket_url: https://www.theklein.org/buy-tickets/upcoming-events/a-tribute-night-to-the-eagles/
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "SATURDAY, JANUARY 9, 2027, 7:30PM. 'MOXIE EVENTS PRESENTS:' is on its own line above the title. The tribute band is not named (Moxie Events is the promoter, the Eagles the subject), so performers are unclear. BUY TICKETS and the event link are the same Klein page."

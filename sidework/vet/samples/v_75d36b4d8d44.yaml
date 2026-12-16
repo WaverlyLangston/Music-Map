@@ -1,0 +1,57 @@
+collector: v_75d36b4d8d44
+name: Terminal 5
+checked_at: "2026-12-16T07:58Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.bowerypresents.com/shows/terminal-5/calendar
+notes: "https://www.terminal5nyc.com/calendar redirects to https://www.bowerypresents.com/shows/terminal-5/calendar, which rendered the generic Bowery Presents all-regions page (same event content as the Brooklyn Steel snapshot), not a Terminal 5-only calendar. Sections: featured carousel (title, support line, venue, date, BUY TICKETS; no times), 'Just announced' and other blocks with 'Doors H:MM PM', and an 'ALL SHOWS' list that only reaches Dec 18 before 'Load More Events'. Terminal 5 shows on the page: IMRAN KHAN LIVE IN NEW YORK Jan 30 2027, ALLEYCVT Feb 21 2027, Jess Lee Feb 26 2027, The Hellp May 1 2027. No prices or ages anywhere. Not a complete venue calendar, so no night is listed as complete. Dates carry the year."
+nights: []
+events:
+  - date: "2027-01-30"
+    starts: []
+    room: null
+    page: https://www.bowerypresents.com/shows/terminal-5/calendar
+    event_url: https://www.bowerypresents.com/events/detail?event_id=1729160
+    title_raw: "IMRAN KHAN LIVE IN NEW YORK"
+    event_name: "IMRAN KHAN LIVE IN NEW YORK"
+    performers: [IMRAN KHAN]
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1729160/imran-khan-live-in-new-york-tickets?skin=terminal5
+    doors: "22:00"
+    status: scheduled
+    age: null
+    unsure: [price, age]
+    note: "Card shows 'Doors 10:00 PM' only, so starts is []. Judged a concert (singer Imran Khan); the page itself gives no genre. Performer name taken from the title."
+  - date: "2027-02-21"
+    starts: []
+    room: null
+    page: https://www.bowerypresents.com/shows/terminal-5/calendar
+    event_url: https://www.bowerypresents.com/events/detail?event_id=1664455
+    title_raw: "ALLEYCVT"
+    event_name: "ALLEYCVT"
+    performers: [ALLEYCVT, Kompany, Machaki]
+    performers_from: lineup
+    price: null
+    ticket_url: https://www.axs.com/events/1664455/alleycvt-tickets?skin=terminal5
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [starts, doors, price, age]
+    note: "Featured-carousel card only, support line 'Kompany, Machaki'; no time shown on this page."
+  - date: "2027-02-26"
+    starts: []
+    room: null
+    page: https://www.bowerypresents.com/shows/terminal-5/calendar
+    event_url: https://www.bowerypresents.com/events/detail?event_id=1732815
+    title_raw: "Jess Lee"
+    event_name: "Jess Lee"
+    performers: [Jess Lee]
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1732815/jess-lee-tickets?skin=terminal5
+    doors: "19:00"
+    status: scheduled
+    age: null
+    unsure: [price, age]
+    note: "Card shows 'Doors 7:00 PM' only, so starts is []."

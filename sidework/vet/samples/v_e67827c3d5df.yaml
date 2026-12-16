@@ -1,0 +1,39 @@
+collector: v_e67827c3d5df
+name: Crown Hill Theatre
+checked_at: "2026-12-16T09:01Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://crownhilltheatre.com/calendar
+notes: "Squarespace 'Upcoming Events' list with four entries, each only a title, a date with year and an Eventim button (RSVP or Tickets); no times, prices, performers or event pages on the site. Listed: 'Merry Christmas Pop Up Happy Kwanzaa' Dec 19, 2026 (RSVP; reads as a holiday pop-up, not music), 'R.A.S. Holiday 100% Afrobeat Soca' Dec 18, 2026, 'Unruly Concert After Party' Dec 27, 2026, 'MLK Service Social' dated January 17, 2026 (as printed, a past year; reads as a service social, not music). Nothing music in Jan-Feb 2027, so Dec nights are used. The two party nights are recorded as music (named for Afrobeat/Soca and a concert after-party) but no performers are named. Dec 18 and Dec 27 each have only this one listing."
+nights:
+  - date: "2026-12-18"
+    room: null
+  - date: "2026-12-27"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: []
+    room: null
+    page: https://crownhilltheatre.com/calendar
+    title_raw: "R.A.S. Holiday 100% Afrobeat Soca"
+    event_name: "R.A.S. Holiday 100% Afrobeat Soca"
+    performers_from: title
+    ticket_url: https://wl.eventim.us/event/ras-holiday-100percent-afrobeat-soca/714403?afflky=CrownHillTheatre
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Date printed 'December 18, 2026'. No time, price or lineup on the page; 'R.A.S.' may be a promoter, so performers not scored. Price left out (only on the Eventim page, not seen)."
+  - date: "2026-12-27"
+    starts: []
+    room: null
+    page: https://crownhilltheatre.com/calendar
+    title_raw: "Unruly Concert After Party"
+    event_name: "Unruly Concert After Party"
+    performers_from: title
+    ticket_url: https://wl.eventim.us/event/unruly-concert-after-party/713556?afflky=CrownHillTheatre
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Date printed 'December 27, 2026'. No time, price or lineup shown; price left out (Eventim page not seen)."

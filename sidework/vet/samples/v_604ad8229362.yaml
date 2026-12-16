@@ -1,0 +1,77 @@
+collector: v_604ad8229362
+name: Gramercy Theatre
+checked_at: "2026-12-16T08:01Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
+notes: "Venue URL redirects to the Live Nation venue page. List of shows: date ('JAN 16, 2027' with year; Dec dates as 'FRI, DEC 18' without year), title in upper case, genre tag (ROCK, METAL, COMEDY, THEATRE, LECTURE/SEMINAR...), and a Buy Tickets link (Ticketmaster, sometimes also a TicketWeb duplicate listing, e.g. Almost Queen Jan 15, Tell Me Lies Jan 17, Brass Against Feb 6). No show times (except 'TODAY 5 PM' for today's show), no prices, no door times, no ages (except '(18+)' inside a comedy title). Many comedy/podcast/lecture nights - non-music. Ticket links tied to events by the date and slug in the Ticketmaster URL. No Live Nation event-page links in the snapshot, so no event_url."
+nights:
+  - date: "2027-01-16"
+    room: null
+  - date: "2027-01-22"
+    room: null
+  - date: "2027-02-10"
+    room: null
+  - date: "2027-02-13"
+    room: null
+events:
+  - date: "2027-01-16"
+    starts: []
+    room: null
+    page: https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
+    title_raw: "LEZ ZEPPELIN PERFORM LED ZEPPELIN'S 1977 MSG SHOW"
+    event_name: "LEZ ZEPPELIN PERFORM LED ZEPPELIN'S 1977 MSG SHOW"
+    performers: [Lez Zeppelin]
+    performers_from: title
+    price: null
+    ticket_url: https://www.ticketmaster.com/lez-zeppelin-perform-led-zeppelins-1977-new-york-new-york-01-16-2027/event/000064FEA4C983B5?preferredOfferProvider=LN
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Tag ROCK. No time shown on the page."
+  - date: "2027-01-22"
+    starts: []
+    room: null
+    page: https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
+    title_raw: "EYES OF THE NILE: THE ULTIMATE IRON MAIDEN TRIBUTE"
+    event_name: "EYES OF THE NILE: THE ULTIMATE IRON MAIDEN TRIBUTE"
+    performers: [Eyes of the Nile]
+    performers_from: title
+    price: null
+    ticket_url: https://www.ticketmaster.com/eyes-of-the-nile-the-ultimate-new-york-new-york-01-22-2027/event/000064EAD11258E8?preferredOfferProvider=LN
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Tag METAL. No time shown. Iron Maiden is the subject of the tribute, not a performer."
+  - date: "2027-02-10"
+    starts: []
+    room: null
+    page: https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
+    title_raw: "DIAMANTE: SUPERNOVA TOUR"
+    event_name: "DIAMANTE: SUPERNOVA TOUR"
+    performers: [Diamante]
+    performers_from: title
+    price: null
+    ticket_url: https://www.ticketmaster.com/diamante-supernova-tour-new-york-new-york-02-10-2027/event/00006571DA40C690?preferredOfferProvider=LN
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Tag ROCK. No time shown."
+  - date: "2027-02-13"
+    starts: []
+    room: null
+    page: https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
+    title_raw: "CASKETS"
+    event_name: "CASKETS"
+    performers: [Caskets]
+    performers_from: title
+    price: null
+    ticket_url: https://www.ticketmaster.com/caskets-new-york-new-york-02-13-2027/event/00006562D4B4BF6E?preferredOfferProvider=LN
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Tag METAL. No time shown."

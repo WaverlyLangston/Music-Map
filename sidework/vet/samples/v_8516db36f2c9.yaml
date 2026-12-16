@@ -1,0 +1,21 @@
+collector: v_8516db36f2c9
+name: Lincoln Center Presents
+checked_at: "2026-12-16T08:03Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.lincolncenter.org/lincoln-center-at-home/calendar
+  - https://www.lincolncenter.org/calendar
+notes: "Snapshot 0 is the campus-wide month calendar, rendered for DECEMBER 2026 only (grid Sun Nov 29 - Thu Dec 31; first-of-month cell labelled 'Dec 1', year inferred from the grid: Dec 1 falls on a Tuesday as in 2026). Each item is 'Title / presenting organization / time' (sometimes a series line above the title, e.g. 'Lincoln Center Moments', and a venue line, e.g. SNFCC). It mixes all resident organizations (Jazz at LC, Juilliard, NY Phil, Met Opera, Film, Theater, NYCB, etc.); this sample covers only items whose organization line is 'Lincoln Center Presents'. January/February 2027 need the next-month view (not in the snapshot), so the Dec 17-31 fallback window was used. From Dec 17 on, the calendar shows only two LCP items: 'Lyricist Lounge Presents Origin Stories' (Dec 17, 7:30 pm) and 'Spotlight: Boombox Burlesque' (Dec 18, 7:30 pm, burlesque - not counted as music); none Dec 19-31. Snapshot 1 (URL /calendar redirected to /home) is the home page: a 'Lincoln Center Presents - Heartbeat Summit: Jan 31' teaser (no time, not clearly music) and Dec 16 'Upcoming events'. The calendar shows no prices, doors or ages. nights left empty because the calendar mixes organizations and the collector's scope (LCP only vs whole campus) is not visible on the page."
+nights: []
+events:
+  - date: "2026-12-17"
+    starts: ["19:30"]
+    page: https://www.lincolncenter.org/lincoln-center-at-home/calendar
+    event_url: https://www.lincolncenter.org/series/lincoln-center-presents/lyricist-lounge-presents-origin-stories-712
+    title_raw: "Lyricist Lounge Presents Origin Stories"
+    event_name: "Lyricist Lounge Presents Origin Stories"
+    performers: []
+    performers_from: title
+    status: scheduled
+    unsure: [performers]
+    note: "Dec 17-31 fallback night; year inferred (see notes). Organization line 'Lincoln Center Presents'. No performer names on the calendar; 'Lyricist Lounge' is the presenting series (a hip-hop showcase brand), so judged a music event but the page itself does not say so. Price/ticket/doors/age not shown on the calendar (event page not in snapshot), so those keys are left out. Only usable LCP music item in the window."

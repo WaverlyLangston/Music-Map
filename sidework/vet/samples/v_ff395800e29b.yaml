@@ -1,0 +1,44 @@
+collector: v_ff395800e29b
+name: Hostos Center for the Arts & Culture
+checked_at: "2026-12-16T09:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.hostoscenter.org/events
+notes: "Wix events page with cards: presenter/artist line, title split over lines, date lines without year ('Friday, December 18 | 11:00 AM'), blurb, MORE INFO and TICKETS buttons. Only music events are Papo Vázquez Holiday Jazz & Latin Jazz Parranda: a free daytime schools/groups show Fri Dec 18 at 11:00 AM and 12:30 PM (under 'FOR SCHOOLS & DAYTIME GROUPS') and a public concert Sun Dec 20 3:00 PM. Other cards: Layer the Walls Part II (puppetry, Jan 23), a visual-art exhibition (Dec 10-Feb 4) and Forces of Nature Dance Theatre's Kwanzaa celebration (dance, Dec 27). No music in Jan-Feb 2027, so December nights are used. Years inferred as 2026 (weekdays match). Dec 18 and Dec 20 each have only the Papo Vázquez listing."
+nights:
+  - date: "2026-12-18"
+    room: null
+  - date: "2026-12-20"
+    room: null
+events:
+  - date: "2026-12-18"
+    starts: ["11:00", "12:30"]
+    room: null
+    page: https://www.hostoscenter.org/events
+    event_url: https://www.hostoscenter.org/papo-vazquez-daytime-shows
+    title_raw: "Papo Vázquez Holiday Jazz & Latin Jazz Parranda"
+    event_name: "Holiday Jazz & Latin Jazz Parranda"
+    performers: [Papo Vázquez]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "FREE ADMISSION | RSVP REQUIRED"}
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [title_raw, event_name]
+    note: "Year inferred (2026). Two 50-minute daytime performances listed as separate date lines (11:00 AM, 12:30 PM) on one card; a scraper may emit two events. Card heading 'FOR SCHOOLS & DAYTIME GROUPS'. The TICKETS button links to the same event page as MORE INFO, so ticket_url is left unscored. Title shown as 'Papo Vázquez' / 'Holiday Jazz' / '& Latin Jazz Parranda' on separate lines."
+  - date: "2026-12-20"
+    starts: ["15:00"]
+    room: null
+    page: https://www.hostoscenter.org/events
+    event_url: https://www.hostoscenter.org/papovazquez
+    title_raw: "Papo Vázquez Holiday Jazz & Latin Jazz Parranda"
+    event_name: "Holiday Jazz & Latin Jazz Parranda"
+    performers: [Papo Vázquez, Camille Thurman, Steve Wilson, Alvin Medina]
+    performers_from: lineup
+    price: null
+    ticket_url: https://mpv.tickets.com/?agency=HCAV_PL_MPV&orgid=56451&pid=9788626#/event/9788626
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [title_raw, event_name, performers_from]
+    note: "Printed 'Sunday, December 20 | 3:00 PM' (year 2026 inferred). Guests named in the blurb: 'Featuring special guests Camille Thurman, Steve Wilson, and Alvin Medina' (no separate lineup field). No price shown on the events page."

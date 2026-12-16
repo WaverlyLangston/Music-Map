@@ -1,0 +1,60 @@
+collector: v_34b63fdbb102
+name: Webster Hall
+checked_at: "2026-12-16T07:57Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.websterhall.com/shows/
+notes: "Bowery Presents venue site; one long list grouped by month (DECEMBER 2026 ... SEPTEMBER 2027) with title (upper case), optional support line, 'FRI,DEC 18, 2026', one unlabelled time (e.g. '7:00 PM') and BUY TICKETS / GET TICKETS / COMING SOON. Hidden card markup (seen in link texts) has mixed-case titles and sometimes a presenter or tour line (e.g. 'World Music Institute' before DakhaBrakha, 'Close to the Giants Tour' after French 79). The unlabelled time appears to be the door time: the same shows on bowerypresents.com are labelled 'Doors' with the same time (e.g. The Body Ball 9:30 PM, Hurray For The Riff Raff 7:00 PM), so starts is recorded but marked unsure and doors is left out. No prices or ages on the listing. Many non-music events (club nights, fashion-week runway shows, 9AM Banger). Each recorded night has a single listing."
+nights:
+  - date: "2027-01-16"
+    room: null
+  - date: "2027-02-04"
+    room: null
+  - date: "2027-02-18"
+    room: null
+events:
+  - date: "2027-01-16"
+    starts: ["19:00"]
+    room: null
+    page: https://www.websterhall.com/shows/
+    event_url: https://www.websterhall.com/events/detail?event_id=1644571
+    title_raw: "THE WOMACK SISTERS"
+    event_name: "THE WOMACK SISTERS"
+    performers: [THE WOMACK SISTERS]
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1644571/the-womack-sisters-tickets?skin=websterhall
+    status: scheduled
+    age: null
+    unsure: [starts, price, age]
+    note: "Listing: 'THE WOMACK SISTERS / SAT,JAN 16, 2027 / 7:00 PM / BUY TICKETS'. Card text is 'The Womack Sisters'. 7:00 PM is unlabelled and likely doors."
+  - date: "2027-02-04"
+    starts: ["19:00"]
+    room: null
+    page: https://www.websterhall.com/shows/
+    event_url: https://www.websterhall.com/events/detail?event_id=1491814
+    title_raw: "DAKHABRAKHA"
+    event_name: "DAKHABRAKHA"
+    performers: [DAKHABRAKHA]
+    performers_from: title
+    price: null
+    ticket_url: https://www.axs.com/events/1491814/dakhabrakha-tickets?skin=websterhall
+    status: scheduled
+    age: null
+    unsure: [starts, price, age]
+    note: "Card text 'World Music InstituteDakhaBrakha' (presenter line 'World Music Institute' is not a performer). 7:00 PM is unlabelled and likely doors."
+  - date: "2027-02-18"
+    starts: ["18:30"]
+    room: null
+    page: https://www.websterhall.com/shows/
+    event_url: https://www.websterhall.com/events/detail?event_id=1675239
+    title_raw: "GREENSKY BLUEGRASS"
+    event_name: "GREENSKY BLUEGRASS"
+    performers: [GREENSKY BLUEGRASS, CLAY STREET UNIT]
+    performers_from: lineup
+    price: null
+    ticket_url: https://www.axs.com/events/1675239/greensky-bluegrass-tickets?skin=websterhall
+    status: scheduled
+    age: null
+    unsure: [starts, price, age]
+    note: "Support line 'CLAY STREET UNIT' (card: 'Greensky Bluegrass' / 'Clay Street Unit'). 6:30 PM is unlabelled and likely doors."

@@ -1,0 +1,63 @@
+collector: v_3753665df3fe
+name: ISSUE Project Room
+checked_at: "2026-12-16T07:58Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://issueprojectroom.org/events?page=1
+notes: "Events page (https://issueprojectroom.org/events, final URL ?page=1). 'UPCOMING EVENTS' lists six shows: upper-case title, 'Friday, January 29, 2027 - 8:00 pm', location (mostly '22 Boerum Place, Brooklyn 11201'; Feb 26 Living Sound Lab is at 'Brooklyn Music School Playhouse'), a blurb, 'More' (event page) and 'Tickets' (ticketspice). Below is a 'PAST EVENTS' list (Dec 12 2026 and earlier) that must not be scraped as upcoming. Link texts carry mixed-case titles (e.g. 'L'Rain / Darian Donovan Thomas'). No price or age on the listing. Single listing on each recorded night."
+nights:
+  - date: "2027-01-29"
+    room: null
+  - date: "2027-02-06"
+    room: null
+  - date: "2027-02-19"
+    room: null
+events:
+  - date: "2027-01-29"
+    starts: ["20:00"]
+    room: null
+    page: https://issueprojectroom.org/events?page=1
+    event_url: https://issueprojectroom.org/event/lrain-darian-donovan-thomas
+    title_raw: "L'RAIN / DARIAN DONOVAN THOMAS"
+    event_name: "L'RAIN / DARIAN DONOVAN THOMAS"
+    performers: [L'Rain, Darian Donovan Thomas]
+    performers_from: title
+    price: null
+    ticket_url: https://issueprojectroom.ticketspice.com/taja-cheek-darian-donovan-thomas
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price, doors, age]
+    note: "'Friday, January 29, 2027 - 8:00 pm', 22 Boerum Place. Blurb: solo performances by L'Rain and Darian Donovan Thomas. Ticket link slug uses Taja Cheek (L'Rain's own name)."
+  - date: "2027-02-06"
+    starts: ["20:00"]
+    room: null
+    page: https://issueprojectroom.org/events?page=1
+    event_url: https://issueprojectroom.org/event/evidence-stephan-moore-scott-smallwood
+    title_raw: "EVIDENCE: STEPHAN MOORE & SCOTT SMALLWOOD"
+    event_name: "EVIDENCE: STEPHAN MOORE & SCOTT SMALLWOOD"
+    performers: [Evidence, Stephan Moore, Scott Smallwood]
+    performers_from: title
+    price: null
+    ticket_url: https://issueprojectroom.ticketspice.com/evidence-stephan-moore-scott-smallwood
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers, price, doors, age]
+    note: "'Saturday, February 6, 2027 - 8:00 pm'. Evidence is the duo of Stephan Moore and Scott Smallwood (blurb: 'Evidence's newest project, Nanocosmos'), so performers may be scored as the duo name or the two members."
+  - date: "2027-02-19"
+    starts: ["20:00"]
+    room: null
+    page: https://issueprojectroom.org/events?page=1
+    event_url: https://issueprojectroom.org/event/sunken-cheek-shredded-nerve-scant-madeline-stepien
+    title_raw: "SUNKEN CHEEK / SHREDDED NERVE & SCANT / MADELINE STEPIEN"
+    event_name: "SUNKEN CHEEK / SHREDDED NERVE & SCANT / MADELINE STEPIEN"
+    performers: [Sunken Cheek, Shredded Nerve, Scant, Madeline Stepien]
+    performers_from: title
+    price: null
+    ticket_url: https://issueprojectroom.ticketspice.com/sunken-cheek-shredded-nerve--scant--madeline-stepien
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [price, doors, age]
+    note: "'Friday, February 19, 2027 - 8:00 pm'. Blurb names four acts: Sunken Cheek (Weston Czerkies), Shredded Nerve (Justin Lakes), Scant (Matt Boettke) and Madeline Stepien; 'Shredded Nerve & Scant' may be a shared set."

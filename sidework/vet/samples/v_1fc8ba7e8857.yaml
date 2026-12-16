@@ -1,0 +1,60 @@
+collector: v_1fc8ba7e8857
+name: The Record Shop
+checked_at: "2026-12-16T09:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://360recordshop.com/
+notes: "One long hand-typed page. Upcoming block under '~~2026~~' lists DECEMBER (12/4, 12/5, 12/12 past; 12/18 Angela Morris Big Band), JANUARY (Sat 1/16 THE THING, Sat 1/30 Sandee + Ferinds), FEBRUARY (Fri 2/12 Luke Stewart), MARCH (Sat 3/13); below that a long PAST EVENTS archive (2023-2026) that must not be scraped as upcoming. Lines are 'Weekday M/D: names', no year: January/February inferred as 2027 (weekdays match 2027: 1/16 and 1/30 are Saturdays, 2/12 is a Friday). Header says 'Shows at 7:30 unless noted', so start 19:30 is taken from that page-wide line. No prices, tickets, event links or per-event times are shown for the upcoming shows."
+nights:
+  - date: "2027-01-16"
+    room: null
+  - date: "2027-01-30"
+    room: null
+  - date: "2027-02-12"
+    room: null
+events:
+  - date: "2027-01-16"
+    starts: ["19:30"]
+    room: null
+    page: https://360recordshop.com/
+    title_raw: "Saturday 1/16: THE THING"
+    event_name: "THE THING"
+    performers: [THE THING]
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Year 2027 inferred (January listing seen Dec 16 2026; Jan 16 2027 is a Saturday). Start from header 'Shows at 7:30 unless noted'."
+  - date: "2027-01-30"
+    starts: ["19:30"]
+    room: null
+    page: https://360recordshop.com/
+    title_raw: "Saturday 1/30: Sandee + Ferinds"
+    event_name: "Sandee + Ferinds"
+    performers: [Sandee]
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: [performers]
+    note: "Year 2027 inferred. 'Ferinds' is shown as written (probably 'Friends'), so performers are unclear: Sandee, possibly plus friends."
+  - date: "2027-02-12"
+    starts: ["19:30"]
+    room: null
+    page: https://360recordshop.com/
+    title_raw: "Friday 2/12: Luke Stewart"
+    event_name: "Luke Stewart"
+    performers: [Luke Stewart]
+    performers_from: title
+    price: null
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Year 2027 inferred (Feb 12 2027 is a Friday). The past archive also has a 2/13 Luke Stewart (solo) line from an earlier year; do not confuse."

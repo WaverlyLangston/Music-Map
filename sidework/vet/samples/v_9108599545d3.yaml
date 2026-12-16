@@ -1,0 +1,42 @@
+collector: v_9108599545d3
+name: Seeds
+checked_at: "2026-12-16T09:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://seedsbrooklyn.org/calendar/
+  - https://tockify.com/seeds.calendar/agenda
+notes: "seedsbrooklyn.org/calendar embeds the Tockify agenda (tockify.com/seeds.calendar/agenda). Agenda 'Events from Dec 16th' shows only three events, Stephan Crump Otherlands Trio on Wed Dec 16, Thu Dec 17 and Fri Dec 18 at 8:00pm, then 'No More Events'. So nothing is listed for January-February 2027; Dec 17-18 2026 used instead. Year not shown on the agenda; detail-link epoch ms (e.g. 1797555600000 = 2026-12-18 01:00Z = Dec 17 20:00 New York) confirm 2026 and the time. The line under each title is the lineup ('Stephan Crump - Bass Darius Jones - Alto Sax Eric McPherson - Drums'). Agenda shows no price or ticket link; Tockify detail pages were not read, so price/ticket keys are left out."
+nights:
+  - date: "2026-12-17"
+    room: null
+  - date: "2026-12-18"
+    room: null
+events:
+  - date: "2026-12-17"
+    starts: ["20:00"]
+    room: null
+    page: https://tockify.com/seeds.calendar/agenda
+    event_url: https://tockify.com/seeds.calendar/detail/214/1797555600000
+    title_raw: "Stephan Crump Otherlands Trio"
+    event_name: "Stephan Crump Otherlands Trio"
+    performers: [Stephan Crump, Darius Jones, Eric McPherson]
+    performers_from: lineup
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Shown 'Thu Dec 17th 8:00pm'; year 2026 from detail-link timestamp."
+  - date: "2026-12-18"
+    starts: ["20:00"]
+    room: null
+    page: https://tockify.com/seeds.calendar/agenda
+    event_url: https://tockify.com/seeds.calendar/detail/214/1797642000000
+    title_raw: "Stephan Crump Otherlands Trio"
+    event_name: "Stephan Crump Otherlands Trio"
+    performers: [Stephan Crump, Darius Jones, Eric McPherson]
+    performers_from: lineup
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Shown 'Fri Dec 18th 8:00pm'; last event before 'No More Events'."

@@ -1,0 +1,77 @@
+collector: v_37ed6b24d697
+name: Arthur's Tavern
+checked_at: "2026-12-16T09:02Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://arthurstavern.nyc/events/
+notes: "The events page lists sets from Dec 15 to Dec 31 2026 only (no January/February listings yet), so Dec 17-31 nights are used. Each entry: artist name, 'December D, hh:mm pm', bio, READ MORE link whose query carries date/begin/endtime. Page-wide text: 'there's never a cover charge — just a $15 minimum per person per set'. Dates have no year (2026 from the link query). Two entries disagree with their links (Dec 20 Eri Yamamoto Duo text 03:00 pm vs link begin=17:00; Dec 25 Tomohiro Mori text 07:00 pm vs link begin=17:00) so those nights were avoided. Event links reuse one slug per artist with ?id=&date=&begin= per occurrence. Dec 17 5pm act is shown as 'Aeterna Fuse' but its link slug is 'aftertones'."
+nights:
+  - date: "2026-12-17"
+    room: null
+  - date: "2026-12-22"
+    room: null
+events:
+  - date: "2026-12-17"
+    starts: ["17:00"]
+    room: null
+    page: https://arthurstavern.nyc/events/
+    event_url: https://arthurstavern.nyc/events/aftertones/?id=9458&date=2026-12-17&begin=17:00:00&endtime=18:30:00
+    title_raw: "Aeterna Fuse"
+    event_name: "Aeterna Fuse"
+    performers: [Aeterna Fuse]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "never a cover charge — just a $15 minimum per person per set"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Shown 'December 17, 05:00 pm'; link begin=17:00 end 18:30. Price text is page-wide, not per event."
+  - date: "2026-12-17"
+    starts: ["19:00"]
+    room: null
+    page: https://arthurstavern.nyc/events/
+    event_url: https://arthurstavern.nyc/events/shc-collective/?id=9472&date=2026-12-17&begin=19:00:00&endtime=21:30:00
+    title_raw: "SHC Collective"
+    event_name: "SHC Collective"
+    performers: [SHC Collective]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "never a cover charge — just a $15 minimum per person per set"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Shown 'December 17, 07:00 pm'; link begin=19:00 end 21:30."
+  - date: "2026-12-17"
+    starts: ["22:00"]
+    room: null
+    page: https://arthurstavern.nyc/events/
+    event_url: https://arthurstavern.nyc/events/cheo-y-los-consentidos-de-la-casa/?id=11541&date=2026-12-17&begin=22:00:00&endtime=02:00:00
+    title_raw: "Cheo Y Los Consentidos De La Casa"
+    event_name: "Cheo Y Los Consentidos De La Casa"
+    performers: [Cheo Y Los Consentidos De La Casa]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "never a cover charge — just a $15 minimum per person per set"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Shown 'December 17, 10:00 pm'; link begin=22:00 end 02:00 (next day)."
+  - date: "2026-12-22"
+    starts: ["17:00"]
+    room: null
+    page: https://arthurstavern.nyc/events/
+    event_url: https://arthurstavern.nyc/events/tomohiro-mori/?id=9311&date=2026-12-22&begin=17:00:00&endtime=18:30:00
+    title_raw: "Tomohiro Mori"
+    event_name: "Tomohiro Mori"
+    performers: [Tomohiro Mori]
+    performers_from: title
+    price: {free: true, min: null, max: null, text: "never a cover charge — just a $15 minimum per person per set"}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Only listing on Dec 22. Shown 'December 22, 05:00 pm'; link begin=17:00."

@@ -1,0 +1,41 @@
+collector: v_a5f335684ccc
+name: The Church of Saint Mary the Virgin
+checked_at: "2026-12-16T08:05Z"
+checked_by: "claude-hand-check (rendered page snapshot, GitHub Actions)"
+pages:
+  - https://www.stmvirgin.org/concerts
+notes: "URL redirects to https://www.smokymarys.org/concerts. Plain list of lines 'Month D, YYYY - Presenter/Title' (year shown on every line), each linked to the outside presenter's site ('Click below for more details and ticket information'). No times, prices, doors or ages on the page. Most items are outside presenters renting the church (Miller Theatre, New York Repertory Orchestra, Offerings, choirs). Jan 2027 has no items. Feb 2027 items: Paint My Eyes (immersive play, Feb 5-7 and 12-14; theatre, skipped), Feb 11 Miller Theatre/Quince Ensemble, Feb 19 Offerings (not sampled: the page does not say what kind of event it is), Feb 20 New York Repertory Orchestra. Only two clear Jan-Feb music items, so only two events recorded. event_url and ticket_url left out because every link goes to an outside presenter's page, not the church's own site."
+nights:
+  - date: "2027-02-11"
+    room: null
+  - date: "2027-02-20"
+    room: null
+events:
+  - date: "2027-02-11"
+    starts: []
+    room: null
+    page: https://www.smokymarys.org/concerts
+    title_raw: "February 11, 2027  - Miller Theatre/Quince Ensemble"
+    event_name: "Miller Theatre/Quince Ensemble"
+    performers: [Quince Ensemble]
+    performers_from: title
+    price: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Two spaces before the dash on the page. 'Miller Theatre' is the presenter, not a performer. Link goes to millertheatre.com/events/quince-ensemble-cantus-ad-fontem. No time shown."
+  - date: "2027-02-20"
+    starts: []
+    room: null
+    page: https://www.smokymarys.org/concerts
+    title_raw: "February 20, 2027 - New York Repertory Orchestra"
+    event_name: "New York Repertory Orchestra"
+    performers: [New York Repertory Orchestra]
+    performers_from: title
+    price: null
+    doors: null
+    status: scheduled
+    age: null
+    unsure: []
+    note: "Link goes to the orchestra's home page (nyro.org). No time shown."
