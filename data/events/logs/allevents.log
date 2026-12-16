@@ -14,29 +14,39 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 295,
+ "runtime_s": 1503,
  "notes": "",
  "stats": {
-  "requests": 148,
-  "seen": 2038,
-  "kept": 1427,
-  "scope_keep": 1390,
-  "scope_borderline": 37,
-  "pages": 148,
-  "dup_in_run": 20,
-  "dropped_date_outside_window": 560,
-  "dropped_scope": 31,
-  "dropped_scope_generic_dj_without_live_music": 18,
-  "dropped_scope_exclusion_signals_without_live_music": 13
+  "requests": 772,
+  "seen": 2478,
+  "dropped_date_outside_window": 1539,
+  "pages": 177,
+  "kept": 870,
+  "scope_keep": 851,
+  "scope_borderline": 19,
+  "dup_in_run": 47,
+  "dropped_scope": 22,
+  "dropped_scope_always_out_karaoke": 8,
+  "dropped_scope_generic_dj_without_live_music": 9,
+  "dropped_scope_exclusion_signals_without_live_music": 4,
+  "dropped_scope_always_out_dueling_pianos": 1,
+  "image_ocr": {
+   "queued": 870,
+   "processed": 484,
+   "with_performers": 138,
+   "skipped_seen": 5,
+   "errors": 0
+  }
  },
  "fetch": {
-  "fetched": 148,
+  "fetched": 177,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47020816375",
- "finished_at": "2026-12-03T02:40:26+00:00"
+ "run_id": "49750832361",
+ "finished_at": "2026-12-16T08:38:16+00:00"
 }
------ allevents done in 295s
-[commit] events: allevents (run 47020816375)
+----- allevents done in 1503s
+[commit] events: allevents (run 49750832361)
