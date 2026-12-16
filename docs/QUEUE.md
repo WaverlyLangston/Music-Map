@@ -51,7 +51,7 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | d-14 | Deferred: Good Room `v_3a02f9582318`, Roulette `v_7e0fa4eada51`, Soho Live `v_5def65d87e62`, Basement `v_164b03eb6189` | duet | browser | open | Find the VenuePilot ids; find where Basement sells its nights | `config/venuesites/` |
 | d-15 | SmallsLIVE prices: fetch TicketWeb pages in small slices across runs | cloud | none | open | Rule VS4; TicketWeb answers 403 after ~30 pages | [rules.md](rules.md) |
 | d-16 | 123 value conflicts after VS9 | cloud | none | open | Review the list by script first | `data/eventdisplay/review/time_price_conflicts.csv` |
-| d-17 | `app-checks` workflow fails on main | cloud | none | open | Failing since at least 2026-12-15 (runs 49708477569, 49711106045); read its report | [checks.md](app/checks.md) |
+| d-17 | `app-checks` fails on main (13 of 74 checks) | cloud | none | open | 11 are outdated tests: the route label now names two lines ("or 6 Q 30 min") and a saved event id changed in a rebuild. Point the tests at `data/archive/december-2026/app/app.json`. 2 may be real: at 360 px the composition stays visible after a pan; on desktop a card sits over the sheet | [checks.md](app/checks.md) |
 
 ### Side collectors (drafts, not vetted)
 Each needs the full standard by an agent that did not build it. Run them with `scripts/run_venuesites.sh "side,<id>"`

@@ -86,15 +86,12 @@ def months(ctx, page) -> list[dict]:
     for y, m in window_months():
         if shown and shown.group(1) == f"{y}-{m:02d}":
             continue
-        q = post_json(ctx, urljoin(page.url, "/wp-json/simple-events/calendar"),
-                      {"date": f"{y}-{m:02d}-01", "attributes": block_attributes(page.body)},
-                      headers={"X-WP-Nonce": nonce.group(1)} if nonce else None)
-        if not q.ok:
+        j, _ = post_json(ctx, urljoin(page.url, "/wp-json/simple-events/calendar"),
+                         {"date": f"{y}-{m:02d}-01", "attributes": block_attributes(page.body)},
+                         headers={"X-WP-Nonce": nonce.group(1)} if nonce else None)
+        if not isinstance(j, dict):
             continue
-        try:
-            got = parse_calendar(json.loads(q.body).get("html") or "")
-        except json.JSONDecodeError:
-            got = []
+        got = parse_calendar(j.get("html") or "")
         ctx.stats.setdefault("notes", []).append(f"pocket {y}-{m:02d}: {len(got)} sets in the month grid")
         cal += got
     # a month grid also shows its neighbours' edge days: one row per date, time and event

@@ -157,3 +157,31 @@ def test_pocket_embeds_to_headliner():
     p = _with_embeds([{**m, "role": "headliner"} for m in e["musicians"]], e["embeds"])
     assert p[0]["links"] == {"instagram": "https://www.instagram.com/emilykingmusic/?hl=en",
                              "spotify": "https://open.spotify.com/artist/6jlWj6y00bMQt8XoKuCjyZ"}
+
+
+def test_month_calls_cover_the_window(monkeypatch):
+    """JALC and The Pocket show one month; the collectors ask each site's month call for the others."""
+    import json as _j
+    from types import SimpleNamespace as NS
+    from musicmap import window
+    from musicmap.venuesite.bespoke import jalc as J, pocket as K
+    monkeypatch.setattr(window, "months", lambda: [(2026, 12), (2027, 1)])
+    asked = []
+    html = (FX / "pocket_calendar.html").read_text()
+
+    class F:
+        def post_json(self, url, payload, **kw):
+            asked.append((url, payload["date"]))
+            return NS(ok=True, status=200, body=_j.dumps({"html": html.replace("2026-12", "2027-01")}), from_cache=False,
+                      blocked_by_robots=False, robots_disallowed=False, url=url, fetched_at="")
+    stats = {"seconds": 0, "cache_hits": 0, "requests": 0, "bytes": 0, "robots_blocked": 0, "statuses": {}, "errors": []}
+    ctx = NS(f=F(), stats=stats, pages={}, _note=lambda *a, **k: None, log=[], disallowed=[])
+    top = '<a class="simple-events-top-bar__today-button" data-js="x" data-date="2026-12-01"></a>'
+    got = K.months(ctx, NS(url="https://thepocketnyc.com/calendar/", body=top + html))
+    assert asked == [("https://thepocketnyc.com/wp-json/simple-events/calendar", "2027-01-01")]
+    assert {c["date"].month for c in got} == {12, 1}
+    page = ('<div class="sugar-calendar-block" data-attributes="{&quot;calendars&quot;:[35]}" data-ogday="1" data-ogmonth="12" '
+            'data-ogyear="2026"><form><input name="sc_calendars_filter" value="35"/></form></div>'
+            '<script>var sugar_calendar_obj = {"ajax_url":"https://x/a.php","nonce":"n"};</script>')
+    url, form = J.month_request(page, 2027, 1)
+    assert url == "https://x/a.php" and form["calendar_block[month]"] == 1 and form["calendar_block[calendarsFilter][]"] == ["35"]
