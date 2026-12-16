@@ -30,3 +30,24 @@ def test_two_sets_never_share_an_event_id():
     ids = keep_ids({"A": "e_A", "B": "e_B"}, {"B": Counter({"e_A": 1, "e_B": 1}), "A": Counter({"e_A": 1})})
     assert ids["A"] != ids["B"]
     assert keep_ids({"A": "e_new"}, {"A": Counter({"e_old": 2})}) == {"A": "e_old"}
+
+
+def test_confirmed_performers_carry_over(tmp_path):
+    from musicmap.performers.build import carry_over
+    def tabs(pid, ev, date, link):
+        return {"performers": pd.DataFrame([{"performer_id": pid, "display_name": pid, "n_events": 1,
+                                             "first_seen": date, "last_seen": date}]),
+                "performer_names": pd.DataFrame([{"performer_id": pid, "name": pid}]),
+                "performer_links": pd.DataFrame([{"performer_id": pid, "url_norm": link}]),
+                "performer_descriptions": pd.DataFrame([{"performer_id": pid, "hash": link, "reason": "best"}]),
+                "performer_events": pd.DataFrame([{"performer_id": pid, "event_id": ev, "date": date}])}
+    a, b = tabs("A", "e1", "2026-12-05", "a.com"), tabs("B", "e2", "2026-12-06", "b.com")
+    (tmp_path / "2026-12").mkdir()
+    for k in a:
+        pd.concat([a[k], b[k]]).to_parquet(tmp_path / "2026-12" / f"{k}.parquet")
+    out = carry_over(tabs("A", "e3", "2027-01-09", "a2.com"), "2027-01", tmp_path)
+    P = out["performers"].set_index("performer_id")
+    assert list(P.index) == ["A", "B"] and P.loc["A", "n_events"] == 2
+    assert (P.loc["A", "first_seen"], P.loc["A", "last_seen"]) == ("2026-12-05", "2027-01-09")
+    d = out["performer_descriptions"]
+    assert list(d[(d.performer_id == "A") & (d.reason == "best")]["hash"]) == ["a2.com"]

@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 import duckdb
 import pandas as pd
 
+from .. import window
 from .common import DISPLAY, OUT, WORK
 from .names import fold
 
@@ -37,6 +38,26 @@ def new_id(used: set) -> str:
         if i not in used:
             used.add(i)
             return i
+
+
+def carry_over(tables: dict, label: str, root=None) -> dict:
+    """Add the performers confirmed in earlier windows (confirmed/<window>/): the dataset grows, a new window never
+    drops anyone. This window's values win; earlier names, links and events a performer still lacks are added."""
+    root = root or OUT / "confirmed"
+    keys = {"performers": ["performer_id"], "performer_names": ["performer_id", "name"],
+            "performer_links": ["performer_id", "url_norm"], "performer_descriptions": ["performer_id", "hash"],
+            "performer_events": ["performer_id", "event_id"]}
+    old = [d for d in sorted(root.glob("*"), reverse=True) if d.is_dir() and d.name != label]
+    for t, k in keys.items():
+        frames = [tables[t]] + [pd.read_parquet(d / f"{t}.parquet") for d in old]
+        tables[t] = pd.concat([f for f in frames if len(f)], ignore_index=True).drop_duplicates(k, keep="first")
+    P, ev = tables["performers"], tables["performer_events"].groupby("performer_id")
+    P["n_events"] = P.performer_id.map(ev.event_id.nunique()).fillna(0).astype(int)
+    P["first_seen"], P["last_seen"] = P.performer_id.map(ev.date.min()), P.performer_id.map(ev.date.max())
+    D = tables["performer_descriptions"]   # one best and one second-best bio per performer: this window's
+    seen = D.duplicated(["performer_id", "reason"]) & D.reason.isin(["best", "second_best"])
+    D.loc[seen, "reason"] = "other"
+    return tables
 
 
 def build():
@@ -225,6 +246,12 @@ def build():
     R = pd.concat([reg, pd.DataFrame(regrows)]).drop_duplicates(["url_norm", "performer_key"], keep="first") \
         if regrows else reg
     out["performer_registry"] = R
+    snap = OUT / "confirmed" / window.label()
+    snap.mkdir(parents=True, exist_ok=True)
+    for k in ("performers", "performer_names", "performer_links", "performer_descriptions", "performer_events"):
+        out[k].to_parquet(snap / f"{k}.parquet", index=False)
+    print(f"confirmed in {window.label()}: {len(P)}")
+    out = carry_over(out, window.label())
     for k, v in out.items():
         v.to_parquet(OUT / f"{k}.parquet", index=False)
         print(f"{k}: {len(v)}")
