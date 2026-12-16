@@ -1,5 +1,8 @@
 
 ===== donyc =====
+[commit] events: donyc partial (525 kept, run 49732696356)
+[commit] events: donyc partial (1043 kept, run 49732696356)
+[commit] events: donyc partial (1529 kept, run 49732696356)
 {
  "source": "donyc",
  "shard": null,
@@ -14,30 +17,38 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 5215,
+ "runtime_s": 4744,
  "notes": "",
  "stats": {
-  "requests": 2599,
-  "listing_cards": 2431,
-  "detail_ok": 2353,
-  "seen": 2428,
-  "kept": 2292,
-  "scope_keep": 2150,
-  "dropped_outside_nyc": 49,
-  "scope_borderline": 142,
-  "dropped_scope": 87,
-  "dropped_scope_generic_dj_without_live_music": 63,
-  "detail_fail": 75,
-  "dropped_scope_exclusion_signals_without_live_music": 24
+  "requests": 2372,
+  "listing_cards": 2138,
+  "detail_ok": 2123,
+  "seen": 2123,
+  "kept": 1873,
+  "scope_keep": 1774,
+  "dropped_outside_nyc": 212,
+  "scope_borderline": 99,
+  "dropped_scope": 38,
+  "dropped_scope_always_out_karaoke": 13,
+  "dropped_scope_exclusion_signals_without_live_music": 13,
+  "dropped_scope_generic_dj_without_live_music": 12,
+  "image_ocr": {
+   "queued": 54,
+   "processed": 43,
+   "with_performers": 6,
+   "skipped_seen": 0,
+   "errors": 0
+  }
  },
  "fetch": {
-  "fetched": 2525,
+  "fetched": 2318,
   "cache_hits": 0,
   "robots_blocked": 0,
-  "errors": 74
+  "robots_disallowed": 0,
+  "errors": 0
  },
- "run_id": "47019647534",
- "finished_at": "2026-12-03T03:53:44+00:00"
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T07:31:54+00:00"
 }
------ donyc done in 5215s
-[commit] events: donyc (run 47019647534)
+----- donyc done in 4744s
+[commit] events: donyc (run 49732696356)
