@@ -1,0 +1,76 @@
+name: eventchanges
+# Light monitor of event edits (sidework/eventchanges). Reads the event observations the Venue App pipelines already
+# commit to main, compares each newly finished run with the previous one per venue or source, and appends what changed
+# (time, date, price, performers, status, title, links, listings added or gone) to the eventchanges-data branch.
+# No site is fetched, no Claude is used, and nothing is written to main.
+# Runs every 3 hours (minute 23) and from the Actions tab. A push to sidework/eventchanges/run.txt on the
+# eventchanges branch runs a test that writes to eventchanges-data-test instead.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [eventchanges]
+    paths: ["sidework/eventchanges/run.txt"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: eventchanges
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATA_BRANCH: ${{ github.event_name == 'push' && 'eventchanges-data-test' || 'eventchanges-data' }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Note the time before main is read
+        run: echo "CHECKED_OUT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+      - name: Monitor code (this workflow's commit)
+        uses: actions/checkout@v4
+        with:
+          path: tool
+          fetch-depth: 1
+          sparse-checkout: sidework/eventchanges
+      - name: Event observations on main (only the folders the monitor reads)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/events/observations/events/
+            /data/events/observations/performers/
+            /data/venuesites/observations/
+            /config/venuesites/
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas pyarrow
+      - name: Tests
+        run: python tool/sidework/eventchanges/test_monitor.py
+      - name: Data branch
+        run: |
+          url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git clone -q --depth 1 --branch "$DATA_BRANCH" "$url" ecdata; then echo "found $DATA_BRANCH"; else
+            mkdir ecdata && cd ecdata && git init -q -b "$DATA_BRANCH" && git remote add origin "$url"; fi
+      - name: Compare new runs
+        run: |
+          python tool/sidework/eventchanges/monitor.py --main main --data ecdata --checked-out "$CHECKED_OUT" \
+            --sha "$(git -C main rev-parse HEAD)" | tee monitor.log
+          cp tool/sidework/eventchanges/DATA_README.md ecdata/README.md
+          [ -f ecdata/SUMMARY.md ] && cat ecdata/SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Commit to the data branch
+        run: |
+          cd ecdata
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -qm "eventchanges: $(tail -n1 ../monitor.log) (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git push -q origin "HEAD:$DATA_BRANCH" && echo pushed && break; sleep $((i*5)); done
