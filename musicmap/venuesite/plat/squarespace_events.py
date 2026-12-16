@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 14
+VERSION = 15
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -38,7 +38,7 @@ TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm
                 "universe.com": "universe", "prekindle": "prekindle", "tickettailor": "tickettailor",
                 "humanitix": "humanitix", "simpletix": "simpletix", "brownpapertickets": "brownpapertickets",
                 "venuepilot": "venuepilot", "squadup": "squadup", "freshtix": "freshtix",
-                "partiful.com/e/": "partiful", "checkout.square.site": "square", "pools.events/event/": "pools", "posh.vip/e/": "posh", "eventim.us/event": "eventim"}
+                "partiful.com/e/": "partiful", "checkout.square.site": "square", "pools.events/event/": "pools", "posh.vip/e/": "posh", "eventim.us/event": "eventim", "ra.co/events/": "resident_advisor"}
 NOT_TICKET_RX = re.compile(r"livestream|stream|sponsor|donat|gift|member|merch|subscri", re.I)
 INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|sax(?:ophones?)?|saxes|alto|tenor|"
          r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
@@ -277,6 +277,7 @@ def label_lineup(lines: list[str]) -> list[dict]:
         for n in re.split(r"\s*(?:,|&|\+|•|\||/|\band\b)\s*", chunk):
             n = re.sub(r"^@", "", n.strip(" .!-–—*"))
             n = re.sub(r"\s*\(@[\w.]+\)$", "", n)
+            n = re.sub(r"[^\w.)!]+$", "", n).strip()
             if not n or len(n) > 40 or len(n.split()) > 5 or re.search(r"[.?!]\s|\b(?:tba|more|special guests?)\b", n, re.I):
                 continue
             role = next((r for rx, r in LABEL_ROLE if rx.search(lab)), "headliner")
@@ -284,7 +285,10 @@ def label_lineup(lines: list[str]) -> list[dict]:
                 out.append({"name": n, "role": "headliner" if role == "host" else role, "instrument": None,
                             "name_basis": "labeled_lineup", **({"host": True} if role == "host" else {})})
 
-    for ln in lines:
+    split = []
+    for ln in lines:      # 'xyz 🎶 sounds by @a, @b & @c 🎤 hosted by @d': each label starts its own line
+        split += [x for x in re.split(r"(?<=\S)\s*(?=\b(?:sounds?|music|beats|hosted|performances?|shows?)\s+by\b)", ln, flags=re.I) if x.strip()]
+    for ln in split:
         ln = ln.strip()
         m = LABEL_RX.match(ln)
         if m:
@@ -534,6 +538,10 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     if not cfg.get("times_from_text"):
         dm = None
     if not dm and cfg.get("times_from_text"):
+        # v15: '3pm: Doors Open/Pre-Show' (the time before the word)
+        tm = re.search(r"\b(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)\s*[:\-–—]?\s*doors?\b", txt, re.I)
+        if tm:
+            dm = re.match(r"(.*)", tm.group(1))
         # v9: 'Doors at 6!' (bare hour after 'doors at/@'): evening pm
         bm = re.search(r"\bdoors?\s*(?:open\s*)?(?:at|@)\s*(\d{1,2}(?::\d\d)?)(?![\d:]|\s*[ap]\.?m)", txt, re.I)
         if bm and 1 <= int(bm.group(1).split(":")[0]) <= 11:
