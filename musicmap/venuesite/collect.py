@@ -41,8 +41,20 @@ RUNS = DATA / "runs"
 WINDOW = [WINDOW_START.isoformat(), WINDOW_END.isoformat()]
 
 
+SIDE = False        # side collectors (sidework/*/configs, not vetted): own output folder, never read by emit
+
+
+def side_configs() -> dict:
+    return {p.stem: p for p in sorted((CONFIG.parents[1] / "sidework").glob("*/configs/v_*.yaml"))}
+
+
+def use_side() -> None:
+    global SIDE, OBS, RUNS
+    SIDE, OBS, RUNS = True, DATA / "side" / "observations", DATA / "side" / "runs"
+
+
 def load(vid: str) -> dict:
-    return yaml.safe_load((CONFIG / f"{vid}.yaml").read_text())
+    return yaml.safe_load((side_configs()[vid] if SIDE else CONFIG / f"{vid}.yaml").read_text())
 
 
 def _write_obs(vid: str, rows: list[dict], sources: set[str]):
@@ -289,7 +301,8 @@ def run(vids: list[str], offline: bool = False):
             run_one(v, offline)
         except Exception:  # noqa: BLE001
             traceback.print_exc()
-    status_table()
+    if not SIDE:
+        status_table()
 
 
 def status_table() -> pd.DataFrame:

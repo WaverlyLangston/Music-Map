@@ -5,6 +5,7 @@
   discover top:<n> | <ids...>   fetch-based discovery for ranked venues (Actions)
   collect <ids|top:n|all>       run the collectors in config/venuesites/<venue_id>.yaml (Actions)
   reparse <ids|all>             rerun parsers on cached raw pages (no fetching)
+  side <ids|all>                run side collectors (sidework/*/configs, not vetted) into data/venuesites/side/ (Actions)
   emit                          write accepted venues' observations as event observations (source venue_site)
   snap name|url|rx|rx           page-structure snapshot to data/venuesites/snaps/ (Actions)
   status                        rebuild data/venuesites/venue_status.parquet
@@ -64,6 +65,10 @@ def main(argv: list[str]) -> None:
         elif cmd in ("collect", "reparse"):
             from .collect import run
             run(_ids(args), offline=(cmd == "reparse"))
+        elif cmd == "side":                     # side collectors (not vetted) -> data/venuesites/side/, never emitted
+            from . import collect as C
+            C.use_side()
+            C.run(sorted(C.side_configs()) if args == ["all"] else args)
         elif cmd == "emit":
             from .emit import emit
             emit()
