@@ -1,0 +1,43 @@
+{
+ "source": "nyc_permitted_events",
+ "shard": null,
+ "source_type": "gov",
+ "tier": "1",
+ "url": "https://data.cityofnewyork.us/d/tvpp-9vvx",
+ "found_how": "Waverly (2026-12-05): government permits with future dates",
+ "method": "api (Socrata, NYC Permitted Event Information: CECM/SAPO/Parks permits, next ~12 months; rows from today on whose event name has a music word)",
+ "robots": {
+  "data.cityofnewyork.us": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5,
+ "notes": "",
+ "stats": {
+  "requests": 2,
+  "dropped_no_music_word": 5354,
+  "seen": 34,
+  "dropped_date_outside_window": 30,
+  "kept": 4,
+  "scope_keep": 4
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:13:01+00:00",
+ "history": [
+  {
+   "run_id": "49732696356",
+   "status": "done",
+   "runtime_s": 5,
+   "finished_at": "2026-12-16T06:13:01+00:00",
+   "kept": 4
+  }
+ ]
+}
