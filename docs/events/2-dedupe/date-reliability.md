@@ -11,14 +11,14 @@ disagreement), not an independent check.
 | donyc | 458 | 100% | 457 | 98% | +0 | 1% | 2% |  |
 | songkick | 242 | 100% | 237 | 98% | +0 | 1% | 1% |  |
 | venue_site | 233 | 100% | 233 | 100% | +0 | 0% | 0% |  |
+| allevents | 184 | 100% | 0 |  |  |  |  |  |
 | ohmyrockness | 165 | 100% | 165 | 95% | +0 | 1% | 4% |  |
-| allevents | 139 | 100% | 0 |  |  |  |  |  |
 | nycnoise | 4 | 100% | 4 | 100% | +0 | 0% | 0% |  |
 
 ## Conflicts inside merged events, by type and source
 
 | Field | Type | Count | Sources involved (top) |
 |---|---|---|---|
-| date | other_date | 1 | eventbrite 1, donyc 1 |
-| date | unmerged_candidate | 21 | venue_site 16, donyc 13, songkick 12, eventbrite 1 |
+| date | other_date | 2 | donyc 2, eventbrite_api 1, eventbrite 1 |
+| date | unmerged_candidate | 22 | venue_site 16, donyc 14, songkick 12, eventbrite 1 |
 | start | other | 2 | songkick 2, donyc 2 |

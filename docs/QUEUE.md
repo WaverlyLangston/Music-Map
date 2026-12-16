@@ -13,10 +13,9 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 ## 1. January–February 2027 run
 | id | Item | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
-| jf-2 | Check the collectors that changed: JALC / Dizzy's, The Pocket, Smoke, Village Vanguard, Wonderville, Bowery Ballroom, Mercury Lounge; plus a small sample per platform | cloud | fetch | open | Needs Waverly present to approve pages; one checker agent; save samples in `scrapercheck/samples/` | [report](janfeb-2027-report.md) |
+| jf-2 | Look at Mercury Lounge's two fixed shows (January 2 Two Headed Girl, January 29 Danz CM), and check a small sample per other platform | cloud | fetch | open | The seven changed collectors are checked; save samples in `scrapercheck/samples/` | [report](janfeb-2027-report.md) |
 | jf-3 | Early January re-run of late listers: the venues and sources named in the report, NYC Jazz Record first; then rebuild | cloud | none | open | After January 2 | [report](janfeb-2027-report.md) |
 | jf-5 | amNY and Brooklyn Paper calendars read only the first days of a month (13 and 9 rows, same in December) | cloud | none | open | Page through the rest of the calendar | [report](janfeb-2027-report.md) |
-| jf-6 | Eventbrite organizers: finish the list (about 700; GitHub stops a job at 6 hours) | cloud | none | open | `git pull`, then `scripts/run_events.sh "eventbrite_api" --wait` until it ends by itself; it resumes. Then `geocode+summary` and steps 4–7 | [report](janfeb-2027-report.md) |
 
 ## 2. Waiting on Waverly
 | id | Item | Owner | Access | Status | Next step | Links |
@@ -157,8 +156,9 @@ Venue lists per batch: [queue-batches.csv](queue-batches.csv). Checking a batch 
 | id | Item | Done | Result |
 |---|---|---|---|
 | o-1 | START-HERE, this queue, usage log | 2026-12-16 | Old lists point here |
-| jf-1 | Gather Jan–Feb 2027 through every pipeline | 2026-12-16 | 1,920 shows at 101 venues; [report](janfeb-2027-report.md) |
+| jf-1 | Gather Jan–Feb 2027 through every pipeline | 2026-12-16 | 2,048 shows at 103 venues; [report](janfeb-2027-report.md) |
 | jf-4 | Collectors that read only the month on screen | 2026-12-16 | JALC / Dizzy's and The Pocket read every month; The Django lists to January 25 |
+| jf-6 | Eventbrite organizers read to the end | 2026-12-16 | 2,821 rows, all in the published build |
 | w-10 | December nights next to Jan–Feb | 2026-12-16 | Waverly: show everything we have good data for that isn't past |
 | w-11 | Not-music filter by act name | 2026-12-16 | Waverly: no such filter for now; keep a record of ruled-out events (rule ES8) |
 | w-12 | Scheduled runs: `change-monitor` (daily), `eventchanges` (every 3 hours) | 2026-12-16 | Waverly: all off. Both disabled in GitHub; its data stays on branch `change-monitor` |

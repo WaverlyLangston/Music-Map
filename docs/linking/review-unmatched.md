@@ -1,6 +1,6 @@
 # Unmatched displayable performances — review list (2026-12-16)
 
-76 of 1996 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+76 of 2125 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
@@ -65,7 +65,7 @@
 | 2027-01-26 | Jihye Lee Orchestra | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |
 | 2027-01-27 | Anderson Brothers Play Early Ellington | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |
 | 2027-01-28 | James Carter | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |
-| 2027-01-29 | James Carter | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |
+| 2027-01-29 | James Carter, Cyrus Chestnut, Reginald Veal, Ali Jackson | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |
 | 2027-01-30 | James Carter, Cyrus Chestnut, Reginald Veal, Ali Jackson | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |
 | 2027-01-31 | James Carter, Cyrus Chestnut, Reginald Veal, Ali Jackson | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |
 | 2027-02-01 | Ted Nash Big Band | Dizzy's Club | constraint_conflict | another source names a different venue: donyc:Jazz at Lincoln Center | Dizzy's Club |

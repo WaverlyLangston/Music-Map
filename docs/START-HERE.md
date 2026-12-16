@@ -4,11 +4,11 @@ Read this page and [QUEUE.md](QUEUE.md), nothing else, then open a document only
 order: **accuracy**, **little Claude usage**, **more coverage**.
 
 ## Where things stand (2026-12-16)
-- **January–February 2027 is live:** 1,920 shows at 101 venues. The app holds 3,648 shows including the December nights still to come.
+- **January–February 2027 is live:** 2,048 shows at 103 venues. The app holds 3,776 shows including the December nights still to come.
   Details, thin sources and what broke: [janfeb-2027-report.md](janfeb-2027-report.md).
-- **Accepted venue-site collectors:** 48 venue ids. Seven changed this session and need a checker (QUEUE jf-2).
+- **Accepted venue-site collectors:** 48 venue ids. Seven changed this session: six pass a live check; Mercury Lounge has two fixes waiting for a look (QUEUE jf-2).
 - **Drafts:** 46 side collectors, not vetted; another session is hand-checking 41 of them on branch `vet-drafts`.
-- **Performers:** 79 confirmed for these months, December's kept; 175 have a card on the map.
+- **Performers:** 79 confirmed for these months, December's kept; 174 have a card on the map.
 
 ## Where things live
 | Need | Place |

@@ -2,8 +2,8 @@
 
 Run on 2026-12-16 for shows from 2027-01-01 to 2027-02-28. "Earlier" is December, frozen in `data/archive/december-2026/`.
 
-**On the map: 1,920 shows at 101 venues** (December: 1,728 at 158). The app also keeps the remaining December nights until
-January 1, 3,648 shows in all. No checker agent has looked at these months yet: what is below was checked by script only.
+**On the map: 2,048 shows at 103 venues** (December: 1,728 at 158). The app also keeps the remaining December nights until
+January 1, 3,776 shows in all. Seven collectors were checked against the live sites (below); the rest by script only.
 
 ## Why January is fuller than February
 Many venues publish four to six weeks ahead, so the run on December 16 reaches mid or late January for them. A re-run in early
@@ -16,8 +16,7 @@ January is queue item jf-3.
   NYC Parks, Partiful, Salsa Vida. The Django and Barbès get most performer names from NYC Jazz Record, so they are thinner.
 - **Sources that stop early:** Club Free Time (January 31), NYC Noise (February 19), TicketWeb (answers 403 after 38 pages),
   amNY and Brooklyn Paper (both read only the first days of any month; queue jf-5).
-- **Eventbrite organizers:** 1,400 rows used in this build. GitHub's 6-hour limit ends this job before all of about 700 organizers are read. The
-  job saves as it goes, and the next run resumes there (queue jf-6).
+- **Eventbrite organizers:** the full list was read (2,821 rows); this build uses all of it. Most of the gain is at Groove and Chelsea Table & Stage.
 
 ## What broke under the new dates, and the fix
 | What broke | Fix |
@@ -34,16 +33,28 @@ January is queue item jf-3.
 
 ## Checks by script
 - December's 1,728 shows in the app are unchanged, and the December build reproduces from its archive.
-- Links: 10,234 tested; 389 dead ones are not shown.
+- Links: 10,234 tested; 389 dead ones are not shown. 19 ticket links added in the last rebuild have not been tested.
 - Possible duplicates: no pair left on the map; 37 of 37 borderline pairs were decided correctly (Claude read them).
 - Performers: 79 newly confirmed for these months. Claude read all 81 proposals (79 accepted, 2 unsure and left out) and all
-  99 event links. 175 performers have a card on the map.
-- One show left the map in the last rebuild because no source names its performers: Randy Coleman at Roulette, January 27.
+  99 event links. 174 performers have a card on the map.
+- Left the map in rebuilds: Randy Coleman at Roulette, January 27 (no source names its performers); Danz CM at Mercury Lounge, January 29 (cancelled);
+  Nicole Zuraitis at JazzCultural, January 16 (sources disagree on the lineup); Luke Waldron at Williamsburg Music Center, January 22 (venue name).
 - Same result in two runs: Jazz at Lincoln Center, The Pocket, Smoke, Village Vanguard, Wonderville.
 
-## Still to check on the live sites (queue jf-2)
-Collectors whose code changed: Jazz at Lincoln Center / Dizzy's, The Pocket, Smoke, Village Vanguard, Wonderville, Bowery Ballroom,
-Mercury Lounge. Plus one or two events from each other platform with new title shapes.
+## Checks on the live sites
+Two checker agents, neither of which built the collectors. The first checked seven collectors; the second re-checked the fixes.
+
+| Collector | Result |
+|---|---|
+| Smoke | Pass, first check |
+| The Pocket, Village Vanguard, Wonderville, Bowery Ballroom (recall 13/13), Jazz at Lincoln Center / Dizzy's | Failed first, fixed, pass on re-check |
+| Mercury Lounge (recall 16/16) | Two defects on re-check (a cancelled show, a lineup cut short); both fixed and confirmed in the collected data, not yet seen by a checker |
+
+All seven give the same result in two runs. Known gaps: Domo Branch's leader (Dizzy's, February 3), Wonderville's "Growl ARCADE" (January 2),
+no ticket links yet for Village Vanguard in February.
+
+## Still to check (queue jf-2)
+Mercury Lounge's two fixed shows, and one or two events from each other platform with new title shapes.
 
 ## Tables
 ### Sources
@@ -53,7 +64,7 @@ Mercury Lounge. Plus one or two events from each other platform with new title s
 | venue_site | 1676 | 1922 | 2027-02-28 |
 | donyc | 2292 | 1873 | 2027-02-28 |
 | songkick | 1287 | 1428 | 2027-02-28 |
-| eventbrite_api | 944 | 1400 | 2027-02-28 |
+| eventbrite_api | 944 | 2821 | 2027-02-28 |
 | allevents | 1427 | 933 | 2027-02-28 |
 | ohmyrockness | 535 | 560 | 2027-02-28 |
 | dice | 820 | 503 | 2027-02-28 |
@@ -127,29 +138,30 @@ Mercury Lounge. Plus one or two events from each other platform with new title s
 | Village Vanguard | 16 | 21 | 2027-01-31 | new title shapes 1/4: amp; changed between runs: performers 6 |
 | Wonderville | 18 | 16 | 2027-02-25 | thin 4.3->2.0 a week; new title shapes 5/16: colon+comma+amp, presents, time+date+dash |
 
-### Shows on the map, 2027-01_2027-02: 1920 at 101 venues (earlier window: 1730 at 158)
+### Shows on the map, 2027-01_2027-02: 2048 at 103 venues (earlier window: 1730 at 158)
 
 | Venue | Earlier window | 2027-01 | 2027-02 | Furthest date |
 |---|---|---|---|---|
-| Smalls Jazz Club | 139 | 160 | 92 | 2027-02-27 |
+| Smalls Jazz Club | 139 | 161 | 92 | 2027-02-27 |
 | Birdland | 105 | 127 | 110 | 2027-02-28 |
-| JazzCultural | 98 | 126 | 27 | 2027-02-25 |
+| JazzCultural | 98 | 125 | 27 | 2027-02-25 |
 | Mezzrow | 147 | 134 | 10 | 2027-02-27 |
 | Blue Note | 75 | 59 | 48 | 2027-02-28 |
+| Village Vanguard | 28 | 48 | 48 | 2027-02-28 |
 | Cafe Wha? | 41 | 49 | 42 | 2027-02-28 |
 | Close Up | 40 | 58 | 6 | 2027-02-14 |
 | Terra Blues | 50 | 57 | 0 | 2027-01-31 |
-| The Pocket Jazz Club | 43 | 29 | 22 | 2027-02-23 |
+| The Pocket Jazz Club | 43 | 30 | 22 | 2027-02-23 |
 | Smoke | 29 | 51 | 0 | 2027-01-31 |
-| Mercury Lounge | 32 | 31 | 15 | 2027-02-26 |
+| Mercury Lounge | 32 | 32 | 17 | 2027-02-26 |
+| Groove | 1 | 30 | 15 | 2027-02-27 |
+| Dizzy's Club | 24 | 22 | 19 | 2027-02-28 |
 | The Django | 57 | 40 | 0 | 2027-01-25 |
-| Dizzy's Club | 24 | 21 | 19 | 2027-02-28 |
 | Baby's All Right | 20 | 14 | 19 | 2027-02-27 |
 | The Jazz Gallery | 21 | 17 | 13 | 2027-02-27 |
 | Elsewhere | 16 | 15 | 14 | 2027-02-27 |
 | Barbès | 29 | 19 | 9 | 2027-02-26 |
-| Bowery Ballroom | 18 | 11 | 14 | 2027-02-27 |
-| Village Vanguard | 28 | 21 | 0 | 2027-01-31 |
+| Bowery Ballroom | 18 | 11 | 15 | 2027-02-27 |
 | Union Pool | 18 | 13 | 6 | 2027-02-22 |
 | Berlin | 6 | 14 | 3 | 2027-02-24 |
 | Saint Vitus | 15 | 11 | 5 | 2027-02-18 |
@@ -166,11 +178,11 @@ Mercury Lounge. Plus one or two events from each other platform with new title s
 | Peck Slip Social | 12 | 10 | 0 | 2027-01-30 |
 | Public Records | 11 | 4 | 6 | 2027-02-24 |
 | Brooklyn Paramount | 7 | 6 | 4 | 2027-02-25 |
-| Gold Sounds | 14 | 9 | 0 | 2027-01-24 |
 | Sleepwalk | 14 | 8 | 1 | 2027-02-07 |
+| Gold Sounds | 14 | 9 | 0 | 2027-01-24 |
 | Alphaville | 11 | 4 | 5 | 2027-02-25 |
-| Webster Hall | 9 | 2 | 7 | 2027-02-27 |
 | Racket | 9 | 6 | 3 | 2027-02-27 |
+| Webster Hall | 9 | 2 | 7 | 2027-02-27 |
 | The Juilliard School | 7 | 6 | 3 | 2027-02-25 |
 | Gramercy Theatre | 7 | 5 | 3 | 2027-02-23 |
 | Sony Hall | 5 | 3 | 4 | 2027-02-18 |
@@ -183,8 +195,8 @@ Mercury Lounge. Plus one or two events from each other platform with new title s
 | Metropolitan Museum of Art | 2 | 4 | 1 | 2027-02-20 |
 | Pianos | 9 | 4 | 0 | 2027-01-15 |
 | Beacon Theatre | 8 | 1 | 3 | 2027-02-20 |
-| The Meadows | 4 | 3 | 1 | 2027-02-19 |
 | Madison Square Garden | 4 | 2 | 2 | 2027-02-08 |
+| The Meadows | 4 | 3 | 1 | 2027-02-19 |
 | Rough Trade NYC | 4 | 3 | 1 | 2027-02-26 |
 | Somewhere Nowhere | 3 | 4 | 0 | 2027-01-27 |
 | Terminal 5 | 1 | 2 | 2 | 2027-02-21 |
@@ -193,45 +205,46 @@ Mercury Lounge. Plus one or two events from each other platform with new title s
 | Warsaw | 8 | 1 | 2 | 2027-02-20 |
 | Marquee New York | 4 | 2 | 1 | 2027-02-26 |
 | The Town Hall | 3 | 1 | 2 | 2027-02-27 |
-| Groove | 1 | 2 | 1 | 2027-02-27 |
-| City Winery | 0 | 2 | 1 | 2027-02-22 |
-| Littlefield | 0 | 2 | 1 | 2027-02-06 |
-| Superior Ingredients | 0 | 2 | 1 | 2027-02-28 |
+| Chelsea Table & Stage | 1 | 3 | 0 | 2027-01-23 |
 | Kings Theatre | 0 | 0 | 3 | 2027-02-27 |
+| City Winery | 0 | 2 | 1 | 2027-02-22 |
+| Superior Ingredients | 0 | 2 | 1 | 2027-02-28 |
+| Wonderville | 0 | 3 | 0 | 2027-01-22 |
+| Littlefield | 0 | 2 | 1 | 2027-02-06 |
 | National Sawdust | 4 | 1 | 1 | 2027-02-06 |
 | David Geffen Hall | 2 | 1 | 1 | 2027-02-12 |
-| Palladium Times Square | 1 | 1 | 1 | 2027-02-13 |
 | The Broadway | 1 | 1 | 1 | 2027-02-05 |
+| Palladium Times Square | 1 | 1 | 1 | 2027-02-13 |
 | Trans-Pecos | 1 | 1 | 1 | 2027-02-06 |
 | The Gutter | 0 | 1 | 1 | 2027-02-06 |
 | The Brooklyn Monarch | 0 | 1 | 1 | 2027-02-27 |
-| Wonderville | 0 | 2 | 0 | 2027-01-22 |
 | One Flight Up | 29 | 1 | 0 | 2027-01-08 |
-| Market Hotel | 3 | 1 | 0 | 2027-01-09 |
 | SOB's | 3 | 1 | 0 | 2027-01-22 |
 | Stone Circle Theatre | 3 | 0 | 1 | 2027-02-13 |
 | Lucinda's | 3 | 0 | 1 | 2027-02-24 |
+| Market Hotel | 3 | 1 | 0 | 2027-01-09 |
 | Kaufman Music Center | 2 | 0 | 1 | 2027-02-18 |
 | Pioneer Works | 2 | 0 | 1 | 2027-02-06 |
-| 99 Scott | 2 | 0 | 1 | 2027-02-06 |
 | The Stone | 2 | 0 | 1 | 2027-02-04 |
+| 99 Scott | 2 | 0 | 1 | 2027-02-06 |
 | IBeam Brooklyn | 1 | 1 | 0 | 2027-01-22 |
-| Good Room | 1 | 0 | 1 | 2027-02-09 |
-| The Delancey | 1 | 1 | 0 | 2027-01-02 |
 | Peoples' Symphony Concerts | 1 | 1 | 0 | 2027-01-30 |
-| Brooklyn Roots Collective | 0 | 0 | 1 | 2027-02-13 |
+| The Delancey | 1 | 1 | 0 | 2027-01-02 |
+| Good Room | 1 | 0 | 1 | 2027-02-09 |
 | Jolene Sound Room | 0 | 1 | 0 | 2027-01-16 |
+| Michiko Studios | 0 | 1 | 0 | 2027-01-17 |
+| Ivory on Park | 0 | 1 | 0 | 2027-01-16 |
+| The Milton Resnick and Pat Passlof Foundation | 0 | 1 | 0 | 2027-01-07 |
 | Eden | 0 | 0 | 1 | 2027-02-05 |
 | Wildcard Bar | 0 | 0 | 1 | 2027-02-18 |
-| Michiko Studios | 0 | 1 | 0 | 2027-01-17 |
-| Xanadu | 0 | 0 | 1 | 2027-02-25 |
-| The Milton Resnick and Pat Passlof Foundation | 0 | 1 | 0 | 2027-01-07 |
+| Brooklyn Roots Collective | 0 | 0 | 1 | 2027-02-13 |
 | Joe's Pub | 0 | 0 | 1 | 2027-02-24 |
-| Holy Trinity Lutheran Church | 0 | 0 | 1 | 2027-02-24 |
 | The Rockaway Hotel | 0 | 1 | 0 | 2027-01-23 |
-| Williamsburg Music Center | 0 | 1 | 0 | 2027-01-22 |
+| Holy Trinity Lutheran Church | 0 | 0 | 1 | 2027-02-24 |
+| National Arts Club | 0 | 1 | 0 | 2027-01-19 |
 | SILO Brooklyn | 0 | 1 | 0 | 2027-01-29 |
 | Soapbox Gallery | 0 | 0 | 1 | 2027-02-14 |
+| Xanadu | 0 | 0 | 1 | 2027-02-25 |
 | Cellar Dog | 37 | 0 | 0 | – |
 | Zinc Bar | 28 | 0 | 0 | – |
 | Bar Bayeux | 23 | 0 | 0 | – |
@@ -241,74 +254,72 @@ Mercury Lounge. Plus one or two events from each other platform with new title s
 | Kato Sake Works | 12 | 0 | 0 | – |
 | St. Mazie | 8 | 0 | 0 | – |
 | Knickerbocker Bar & Grill | 7 | 0 | 0 | – |
-| The Bell House | 6 | 0 | 0 | – |
-| Barclays Center | 6 | 0 | 0 | – |
-| Joyce Theater | 6 | 0 | 0 | – |
 | Birds | 6 | 0 | 0 | – |
-| Spiga Ristorante & Cocktail Bar | 5 | 0 | 0 | – |
+| Barclays Center | 6 | 0 | 0 | – |
+| The Bell House | 6 | 0 | 0 | – |
+| Joyce Theater | 6 | 0 | 0 | – |
+| Shrine | 5 | 0 | 0 | – |
 | Sour Mouse | 5 | 0 | 0 | – |
-| Red Rooster Harlem | 5 | 0 | 0 | – |
 | ShapeShifter Lab | 5 | 0 | 0 | – |
 | Music Hall of Williamsburg | 5 | 0 | 0 | – |
-| Shrine | 5 | 0 | 0 | – |
-| Winnie's Jazz Bar | 4 | 0 | 0 | – |
+| Spiga Ristorante & Cocktail Bar | 5 | 0 | 0 | – |
+| Red Rooster Harlem | 5 | 0 | 0 | – |
 | C'mon Everybody | 4 | 0 | 0 | – |
-| St. George Theatre | 4 | 0 | 0 | – |
-| The Ear Inn | 4 | 0 | 0 | – |
 | Ornithology Jazz Club | 4 | 0 | 0 | – |
+| St. George Theatre | 4 | 0 | 0 | – |
+| Winnie's Jazz Bar | 4 | 0 | 0 | – |
 | Plowshares Coffee Roasters | 4 | 0 | 0 | – |
+| The Ear Inn | 4 | 0 | 0 | – |
 | Row House | 4 | 0 | 0 | – |
-| Albert's Bar | 3 | 0 | 0 | – |
-| Lowlands Bar | 3 | 0 | 0 | – |
-| Pangea | 3 | 0 | 0 | – |
 | First Unitarian Congregational Society | 3 | 0 | 0 | – |
-| Hammerstein Ballroom | 3 | 0 | 0 | – |
-| Alamo Drafthouse Cinema Lower Manhattan | 3 | 0 | 0 | – |
-| Cork Wine Bar | 3 | 0 | 0 | – |
 | Andrew Freedman Home | 3 | 0 | 0 | – |
+| Albert's Bar | 3 | 0 | 0 | – |
+| Pangea | 3 | 0 | 0 | – |
+| Cork Wine Bar | 3 | 0 | 0 | – |
+| Lowlands Bar | 3 | 0 | 0 | – |
+| Alamo Drafthouse Cinema Lower Manhattan | 3 | 0 | 0 | – |
+| Hammerstein Ballroom | 3 | 0 | 0 | – |
 | OPERA America | 2 | 0 | 0 | – |
-| Arthur's Tavern | 2 | 0 | 0 | – |
-| Sisters | 2 | 0 | 0 | – |
 | Threes Brewing | 2 | 0 | 0 | – |
 | 54 Below | 2 | 0 | 0 | – |
+| Sisters | 2 | 0 | 0 | – |
 | Arlene's Grocery | 2 | 0 | 0 | – |
-| The DiMenna Center for Classical Music | 1 | 0 | 0 | – |
-| Bar Freda | 1 | 0 | 0 | – |
-| Central Presbyterian Church | 1 | 0 | 0 | – |
-| St. Ann & the Holy Trinity Church | 1 | 0 | 0 | – |
-| Symphony Space | 1 | 0 | 0 | – |
-| High School of Fashion Industries | 1 | 0 | 0 | – |
-| Bar Milagro | 1 | 0 | 0 | – |
-| Chelsea Table & Stage | 1 | 0 | 0 | – |
-| Pisticci | 1 | 0 | 0 | – |
-| United Palace | 1 | 0 | 0 | – |
-| Rubulad | 1 | 0 | 0 | – |
-| Soho Live | 1 | 0 | 0 | – |
-| Starr Bar | 1 | 0 | 0 | – |
-| Baryshnikov Arts Center | 1 | 0 | 0 | – |
-| Barrow's Intense Ginger | 1 | 0 | 0 | – |
-| Museum at Eldridge Street | 1 | 0 | 0 | – |
-| The Robert Blackburn Printmaking Workshop (RBPMW) | 1 | 0 | 0 | – |
-| Main Drag Music | 1 | 0 | 0 | – |
-| The New York Public Library for the Performing Arts | 1 | 0 | 0 | – |
-| 92nd St Y | 1 | 0 | 0 | – |
-| The New School | 1 | 0 | 0 | – |
-| Rocking the Boat | 1 | 0 | 0 | – |
-| Boyfriend Coop | 1 | 0 | 0 | – |
-| The Billie Holiday Theatre | 1 | 0 | 0 | – |
-| Skinny Dennis | 1 | 0 | 0 | – |
-| The Church of St Luke & St Matthew | 1 | 0 | 0 | – |
-| Scholes Street Studio | 1 | 0 | 0 | – |
-| Middle Collegiate Church | 1 | 0 | 0 | – |
-| Club Cumming | 1 | 0 | 0 | – |
+| Arthur's Tavern | 2 | 0 | 0 | – |
 | Outer Heaven | 1 | 0 | 0 | – |
-| Crown Hill Theatre | 1 | 0 | 0 | – |
+| Central Presbyterian Church | 1 | 0 | 0 | – |
+| Soho Live | 1 | 0 | 0 | – |
+| The DiMenna Center for Classical Music | 1 | 0 | 0 | – |
 | Desert 5 Spot | 1 | 0 | 0 | – |
-| All Saints Episcopal Church | 1 | 0 | 0 | – |
-| Freddy's Bar | 1 | 0 | 0 | – |
-| Christ and St. Stephen's Church | 1 | 0 | 0 | – |
+| Skinny Dennis | 1 | 0 | 0 | – |
+| Main Drag Music | 1 | 0 | 0 | – |
 | 3 Dollar Bill | 1 | 0 | 0 | – |
+| 92nd St Y | 1 | 0 | 0 | – |
+| Symphony Space | 1 | 0 | 0 | – |
+| The New School | 1 | 0 | 0 | – |
+| The Church of St Luke & St Matthew | 1 | 0 | 0 | – |
+| Rocking the Boat | 1 | 0 | 0 | – |
+| The Robert Blackburn Printmaking Workshop (RBPMW) | 1 | 0 | 0 | – |
+| Bar Milagro | 1 | 0 | 0 | – |
+| Middle Collegiate Church | 1 | 0 | 0 | – |
+| Rubulad | 1 | 0 | 0 | – |
+| Museum at Eldridge Street | 1 | 0 | 0 | – |
+| Crown Hill Theatre | 1 | 0 | 0 | – |
+| Barrow's Intense Ginger | 1 | 0 | 0 | – |
+| St. Ann & the Holy Trinity Church | 1 | 0 | 0 | – |
+| Starr Bar | 1 | 0 | 0 | – |
+| United Palace | 1 | 0 | 0 | – |
+| The Billie Holiday Theatre | 1 | 0 | 0 | – |
 | Ace Hotel | 1 | 0 | 0 | – |
 | Zürcher Gallery | 1 | 0 | 0 | – |
-
-
+| Pisticci | 1 | 0 | 0 | – |
+| Bar Freda | 1 | 0 | 0 | – |
+| Baryshnikov Arts Center | 1 | 0 | 0 | – |
+| Freddy's Bar | 1 | 0 | 0 | – |
+| Scholes Street Studio | 1 | 0 | 0 | – |
+| Club Cumming | 1 | 0 | 0 | – |
+| Christ and St. Stephen's Church | 1 | 0 | 0 | – |
+| All Saints Episcopal Church | 1 | 0 | 0 | – |
+| The New York Public Library for the Performing Arts | 1 | 0 | 0 | – |
+| Boyfriend Coop | 1 | 0 | 0 | – |
+| High School of Fashion Industries | 1 | 0 | 0 | – |
+| Williamsburg Music Center | 0 | 0 | 0 | – |
