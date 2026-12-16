@@ -1,5 +1,8 @@
 
 ===== ohmyrockness =====
+[commit] events: ohmyrockness partial (188 kept, run 49732696356)
+[commit] events: ohmyrockness partial (375 kept, run 49732696356)
+[commit] events: ohmyrockness partial (473 kept, run 49732696356)
 {
  "source": "ohmyrockness",
  "shard": null,
@@ -14,28 +17,30 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 4632,
+ "runtime_s": 4634,
  "notes": "",
  "stats": {
-  "requests": 2313,
-  "venue_pages": 2312,
-  "seen": 1493,
-  "kept": 535,
-  "scope_keep": 531,
-  "dropped_date_outside_window": 925,
-  "dropped_scope": 12,
-  "dropped_scope_generic_dj_without_live_music": 12,
-  "dropped_outside_nyc": 21,
-  "scope_borderline": 4
+  "requests": 2317,
+  "venue_pages": 2316,
+  "seen": 1470,
+  "kept": 560,
+  "scope_keep": 559,
+  "dropped_date_outside_window": 882,
+  "blocked_cloudflare_challenge": 59,
+  "dropped_outside_nyc": 18,
+  "dropped_scope": 10,
+  "dropped_scope_generic_dj_without_live_music": 10,
+  "scope_borderline": 1
  },
  "fetch": {
-  "fetched": 2313,
+  "fetched": 2317,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47019647534",
- "finished_at": "2026-12-03T03:44:12+00:00"
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T07:30:21+00:00"
 }
------ ohmyrockness done in 4632s
-[commit] events: ohmyrockness (run 47019647534)
+----- ohmyrockness done in 4634s
+[commit] events: ohmyrockness (run 49732696356)
