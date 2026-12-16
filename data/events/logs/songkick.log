@@ -14,29 +14,38 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 85,
+ "runtime_s": 137,
  "notes": "",
  "stats": {
-  "requests": 43,
-  "seen": 1407,
-  "kept": 1287,
-  "scope_keep": 1277,
+  "requests": 70,
+  "seen": 1553,
+  "kept": 1428,
+  "scope_keep": 1424,
+  "pages": 63,
   "dropped_scope": 26,
-  "dropped_scope_exclusion_signals_without_live_music": 11,
-  "pages": 43,
-  "dropped_outside_nyc": 88,
-  "scope_borderline": 10,
-  "dropped_scope_generic_dj_without_live_music": 15,
-  "dup_in_run": 6
+  "dropped_scope_exclusion_signals_without_live_music": 21,
+  "dropped_outside_nyc": 94,
+  "dropped_scope_generic_dj_without_live_music": 5,
+  "dup_in_run": 4,
+  "scope_borderline": 4,
+  "dropped_location_unknown": 1,
+  "image_ocr": {
+   "queued": 7,
+   "processed": 1,
+   "with_performers": 0,
+   "skipped_seen": 0,
+   "errors": 0
+  }
  },
  "fetch": {
-  "fetched": 43,
+  "fetched": 63,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47020749938",
- "finished_at": "2026-12-03T02:36:38+00:00"
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:14:59+00:00"
 }
------ songkick done in 85s
-[commit] events: songkick (run 47020749938)
+----- songkick done in 138s
+[commit] events: songkick (run 49732696356)
