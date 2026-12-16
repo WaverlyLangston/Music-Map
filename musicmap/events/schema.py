@@ -282,7 +282,7 @@ def clean_performer(n) -> str | None:
     n = clean_text(n)
     if not n:
         return None
-    n = n.strip(" ,;:-–—|·•")
+    n = re.sub(r"^(?:with\s+)?(?:very\s+)?special guests?\s*:?\s+(?=\S)", "", n.strip(" ,;:-–—|·•"), flags=re.I)
     if not n or len(n) > 120 or NOT_PERFORMER_RX.match(n):
         return None
     return n

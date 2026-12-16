@@ -290,6 +290,7 @@ def category(f, sig) -> str | None:
     return "other"
 
 
+LISTENING_RX = re.compile(r"\b(?:vinyl|album|record|playback)?\s*listening (?:series|party|session|event)\b", re.I)
 VS_DOUBT = ("excl_comedy", "excl_theatre", "excl_drag", "drag_any", "neg_text", "neg_strong", "ld_comedy", "ld_theater",
             "venue_neg", "grey", "grey_rule", "dj_generic", "dj_word", "ra_club", "dj_presumed_alone", "party_word",
             "broadway_venue", "talk_word")
@@ -345,7 +346,8 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     elif f.get("excl_comedy"):                                                     # M3
         p = min(p, 0.3 if not f.get("live_tag") else 0.6)
     elif len(g) and "venue_site" in set(g["source"]) and f.get("perf_any") and (f.get("venue_music", 0) >= 0.5 or f.get("music_room")) \
-            and not any(f.get(k) for k in VS_DOUBT):                                   # VS11
+            and not any(f.get(k) for k in VS_DOUBT) \
+            and not LISTENING_RX.search(" ".join(g["title"].dropna())):                        # VS11
         # an accepted collector's own music filter was checked; at a room that mostly hosts music, with acts billed and
         # nothing pointing elsewhere, that is enough for likely_fit
         if p < T["likely_fit"]:

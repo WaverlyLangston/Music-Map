@@ -194,7 +194,7 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
 
 
 # ticket and billing text that a lineup split leaves behind ("$15 ADV", "Support by", "Solo Piano", "Surprise Headliner")
-BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano|surprise (?:headliner|guests?)|special guests?|"
+BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano|(?:vocal )?open mic|surprise (?:headliner|guests?)|special guests?|"
                           r"more tba|tba|doors?|adv|dos)\W*$", re.I)
 
 
