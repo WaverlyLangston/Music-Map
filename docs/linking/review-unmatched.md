@@ -1,13 +1,13 @@
 # Unmatched displayable performances — review list (2026-12-16)
 
-75 of 1994 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+76 of 1996 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
 | constraint_conflict | 42 |
-| venue_ineligible | 16 |
+| venue_ineligible | 17 |
 | one_signal_only | 12 |
 | ambiguous | 3 |
 | no_candidate | 2 |
@@ -24,9 +24,10 @@
 | the laundromat | 2 | one_signal_only | The Laundromat | False | name |
 | 314 Scholes | 1 | venue_ineligible | 314 Scholes | False | name,location,platform |
 | Bowery Ballroom | 1 | constraint_conflict | Bowery Ballroom | True | name,location,platform,phone |
+| David Geffen Hall, Lincoln Center | 1 | ambiguous | New York Philharmonic | False | name,location,platform |
+| Jamaica Performing Arts Center | 1 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
 | Elsewhere | 1 | ambiguous | Pioneer Works | True | name,location,platform,phone |
 | David Rubenstein Atrium at Lincoln Center | 1 | ambiguous | David Rubenstein Atrium | True | name,location,platform |
-| David Geffen Hall, Lincoln Center | 1 | ambiguous | New York Philharmonic | False | name,location,platform |
 | The Sultan Room | 1 | constraint_conflict | The Sultan Room | True | name,location,platform,website |
 | Peoples' Symphony Concerts | 1 | constraint_conflict | The Town Hall | True | name,location,platform,phone |
 | Michiko Studios | 1 | constraint_conflict | Michiko Studios | True | name,location,platform |
@@ -114,4 +115,5 @@
 | 2027-02-12 | Modeselektor | 314 Scholes | venue_ineligible | venue_ineligible: name_not_shown | 314 Scholes |
 | 2027-02-17 | Mozart's Quintet in E-flat major for Horn, Violin, Two Viola | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-23 | Mozart and the Piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
+| 2027-02-24 | Riddim Section Presents: William Cepeda | Jamaica Performing Arts Center | venue_ineligible | venue_ineligible: not_music_candidate | Jamaica Performing Arts Center |
 | 2027-02-24 | Mozart's Fantasia in C minor for Piano, K. 475 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |

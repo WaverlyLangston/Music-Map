@@ -61,3 +61,11 @@ def test_people_a_night_honours_are_not_on_stage():
     assert "davidjanewayquintet" not in honorees(["A Tribute to Jazz from Detroit: David Janeway Quintet"])
     assert honorees(["Celebrating 20 years of Yo La Tengo"]) == set()
     assert not valid_perf("His Orchestra", []) and not valid_perf("Plus Special Guests", []) and valid_perf("Her Saving", [])
+
+
+def test_series_name_before_a_comma_bill_is_not_part_of_the_act():
+    from musicmap.eventdisplay.build import unseries
+    t = ["Cloverdale Records: Low Gap, Jack Barksdale, Tori Miller", "Emo Revival: TWIABP, Snowing, Combat"]
+    assert unseries("Cloverdale Records: Low Gap", t) == "Low Gap"
+    assert unseries("Emo Revival: TWIABP", t) == ""
+    assert unseries("Godspeed: Live", ["Godspeed: Live"]) == "Godspeed: Live"

@@ -3,8 +3,12 @@
 Read this page and [QUEUE.md](QUEUE.md), nothing else, then open a document only when your task needs it. Priorities, in
 order: **accuracy**, **little Claude usage**, **more coverage**.
 
-## Where things stand (@@DATE@@)
-@@STATE@@
+## Where things stand (2026-12-16)
+- **January–February 2027 is live:** 1,920 shows at 101 venues. The app holds 3,648 shows including the December nights still to come.
+  Details, thin sources and what broke: [janfeb-2027-report.md](janfeb-2027-report.md).
+- **Accepted venue-site collectors:** 48 venue ids. Seven changed this session and need a checker (QUEUE jf-2).
+- **Drafts:** 46 side collectors, not vetted; another session is hand-checking 41 of them on branch `vet-drafts`.
+- **Performers:** 1,400 confirmed for these months, December's kept; 79 have a card.
 
 ## Where things live
 | Need | Place |

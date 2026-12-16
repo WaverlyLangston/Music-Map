@@ -89,6 +89,8 @@ pytest tests/
 ```
 Claude's labels (reviews, audits, display review) are committed under `data/performers/review/` and
 `data/performerdisplay/review/` and are reused by a rebuild; new proposals and a new month need fresh review.
+A build saves its window's confirmed tables in `data/performers/confirmed/<window>/` and merges the earlier windows, so
+nobody confirmed before is dropped.
 
 ## Code
 `musicmap/performers/` (stages 1–2: `urls`, `names`, `targets`, `families`, `actions` for Actions fetching, `gate`,

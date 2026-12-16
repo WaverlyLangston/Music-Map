@@ -227,6 +227,15 @@ def honorees(titles) -> set[str]:
     return out - {""}
 
 
+def unseries(name: str, titles: list[str]) -> str:
+    """"Cloverdale Records: Low Gap" from the bill "Cloverdale Records: Low Gap, Jack Barksdale, …" is Low Gap. An
+    all-capitals short form there ("Emo Revival: TWIABP") names nobody by itself: blank."""
+    if ": " not in name or not any(t.strip().lower().startswith(name.lower() + ",") for t in titles):
+        return name
+    act = name.split(": ", 1)[1].strip()
+    return "" if re.fullmatch(r"[A-Z]{4,}", act) else act
+
+
 def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], title: str | None,
                       name_index: dict, thr_each: float):
     srcs_listing = set(pf["source"]) if len(pf) else set()
@@ -361,6 +370,10 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
     keys_ = [key(p["name"]) for p in dedup]
     out = [p for p, k in zip(dedup, keys_)
            if not any(o != k and k in o and (len(k) >= 5 or p["key"] is None) for o in keys_)]
+    if len(out) > 1:                    # wording only: which acts are confident enough to show is already settled
+        named = [dict(p, name=unseries(p["name"], titles)) for p in out]
+        named = [p for j, p in enumerate(named) if p["name"] and key(p["name"]) not in {key(q["name"]) for q in named[j + 1:]}]
+        out = named or out
     shown = [p for p in out if p["conf"] >= thr_each]
     head = out[0]
     conf = head["conf"] if head in shown else head["conf"]

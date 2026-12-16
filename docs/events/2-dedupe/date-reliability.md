@@ -8,11 +8,11 @@ disagreement), not an independent check.
 
 | Source | Events compared | Same date | With both times | Start within 30 min | Median offset | Earlier ≥45 min | Later ≥45 min | Alt clock within 30 |
 |---|---|---|---|---|---|---|---|---|
-| donyc | 454 | 100% | 453 | 98% | +0 | 1% | 2% |  |
-| songkick | 238 | 100% | 233 | 98% | +0 | 1% | 1% |  |
+| donyc | 458 | 100% | 457 | 98% | +0 | 1% | 2% |  |
+| songkick | 242 | 100% | 237 | 98% | +0 | 1% | 1% |  |
 | venue_site | 233 | 100% | 233 | 100% | +0 | 0% | 0% |  |
-| ohmyrockness | 163 | 100% | 163 | 95% | +0 | 1% | 4% |  |
-| allevents | 130 | 100% | 0 |  |  |  |  |  |
+| ohmyrockness | 165 | 100% | 165 | 95% | +0 | 1% | 4% |  |
+| allevents | 139 | 100% | 0 |  |  |  |  |  |
 | nycnoise | 4 | 100% | 4 | 100% | +0 | 0% | 0% |  |
 
 ## Conflicts inside merged events, by type and source
