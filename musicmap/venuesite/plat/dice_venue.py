@@ -17,7 +17,7 @@ import re
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 4
+VERSION = 5
 MUSIC_TAGS = {"Gigs", "Gig", "Party", "Parties", "DJ", "Club", "Clubbing", "Festival", "Music"}
 NON_MUSIC_TAGS = {"Comedy", "Film", "Food & drink", "Social", "Theatre", "Theater", "Talks", "Talk", "Wellness",
                   "Art", "Arts", "Workshop", "Sport", "Gaming", "Trivia", "Literature", "Dance class"}
@@ -87,7 +87,7 @@ def _when(e: dict):
     return s, en, doors
 
 
-def _lineup(ev: dict) -> list[dict]:
+def _lineup(ev: dict, title: str = "") -> list[dict]:
     """The event page's own lineup (DICE's artist list), never names split out of the event title. DICE lists the
     acts in playing order with an `is_headliner` flag: headliners first (as flagged), then the others from the last
     to play to the first (billing order). The summary list (top names only) is used when the full one is empty."""
@@ -100,7 +100,7 @@ def _lineup(ev: dict) -> list[dict]:
             continue
         out = []
         for a in v:
-            nm = (a.get("name") or a.get("details")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
+            nm = (a.get("name") or a.get("details") or a.get("title")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
             if not nm or re.search(r"\b(?:doors?|tba|special guests?)\b", nm, re.I):
                 continue
             out.append({"name": nm.strip(), "name_basis": "platform_lineup",
@@ -115,9 +115,19 @@ def _lineup(ev: dict) -> list[dict]:
     if flagged:
         rest = [p for p in best if not p.get("headliner_flag")][::-1]
         order = [(p, "headliner") for p in flagged] + [(p, "support") for p in rest]
-    else:   # no flag: the list is in playing order (checker pd1: always the reverse of the billing), last act = headliner
-        rev = best[::-1]
-        order = [(p, "headliner" if i == 0 else "support") for i, p in enumerate(rev)]
+    else:
+        # no flag (v5, checker pd2): DICE's list order is not reliably billing or playing order. The event's own name
+        # bills the acts in order ('Punkest, Hands First, Nett, Cult Goddess'): order the lineup's names by where the
+        # name shows them (never splitting names out of it); the first is the headliner. Names the event name does not
+        # show keep the list order after them; with no name in it at all, roles stay unknown.
+        t = (title or "").lower()
+        pos = {p["name"]: t.find(p["name"].lower()) for p in best}
+        inn = sorted([p for p in best if pos[p["name"]] >= 0], key=lambda p: pos[p["name"]])
+        rest = [p for p in best if pos[p["name"]] < 0]
+        if inn:
+            order = [(p, "headliner" if i == 0 else "support") for i, p in enumerate(inn)] + [(p, "support") for p in rest]
+        else:
+            order = [(p, "headliner" if len(best) == 1 else "unknown") for p in best]
     out, seen = [], set()
     for p, r in order:                                  # one entry per act ('Andi' listed twice)
         if p["name"].lower() in seen:
@@ -155,8 +165,8 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
     age = _first(ev, "age_limit", "age_restriction")
     desc = _first(ev, "about", "description", "summary")
     desc = desc if isinstance(desc, str) else ((ev.get("about") or {}).get("description") if isinstance(ev.get("about"), dict) else None)
-    if doors and s and parse_start(doors) == (d0, t0):
-        doors = None        # DICE gives the doors time as the start; a separate doors time only when it differs
+    # v5: every DICE page shows 'Doors open <time>' from the venue entry; keep it, also when it equals the start
+    # (as for other venues: doors equal to the start are kept when the page states them)
     # v4 (checker pd1): DICE's one time is the doors time when the event's own text says so ('Doors @ 7')
     if not doors and t0 and desc:
         dm = re.search(r"\bdoors?\s*(?:open\s*)?(?:at|@|:)?\s*(\d{1,2})(?::(\d\d))?\s*([ap]\.?m)?", desc, re.I)
@@ -164,9 +174,24 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
             h = int(dm.group(1)) % 12 + (12 if (dm.group(3) or "p").lower().startswith("p") else 0)
             if f"{h:02d}:{dm.group(2) or '00'}" == t0:
                 doors = s
+    if desc and t0:   # 'Show Begins 7:00 PM' / 'show starts at 8pm': the music start; DICE's time is then doors
+        sm = re.search(r"\bshow\s+(?:begins|starts?)\s*(?:at|@)?\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m", desc, re.I)
+        if sm:
+            h = int(sm.group(1)) % 12 + (12 if sm.group(3).lower() == "p" else 0)
+            st = f"{h:02d}:{sm.group(2) or '00'}"
+            if st > t0:
+                doors, s = s, f"{d0.isoformat()}T{st}:00"
     tax = _money((pr or {}).get("sales_tax")) if isinstance(pr, dict) else None
+    hl = [h.get("title") for h in ((ev.get("about") or {}).get("highlights") or []) if isinstance(h, dict)
+          and h.get("type") == "age_restriction" and h.get("title")]
+    if hl and not age:
+        am = re.search(r"(\d{1,2})\s*\+|all ages", hl[0], re.I)
+        age = (am.group(1) + "+") if am and am.group(1) else ("all ages" if am else None)
+    if lo == 0:      # a $0 DICE ticket (RSVP / 'From free'): no price shown as such; never 'free' admission
+        lo = None
+        hi = hi if hi else None
     return {"title": (ev.get("name") or "").strip(), "start": s, "date": d0.isoformat(),
-            "end": en, "doors": doors, "event_url": url, "ticket_url": url, "ticket_platform": "dice",
+            "end": None, "doors": doors, "event_url": url, "ticket_url": url, "ticket_platform": "dice",
             "source_event_id": str(ev.get("id")),
             "price_min": lo, "price_max": hi if hi is not None else lo,
             # DICE shows all-in prices (fees included); a 0 price is a free DICE ticket (often an RSVP), not free
@@ -175,14 +200,14 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
             "free": None, "currency": (pr.get("currency") if isinstance(pr, dict) else None) or "USD",
             "status_text": "sold out" if "sold" in status else ("cancelled" if "cancel" in status else None),
             "age_text": str(age) if age else None,
-            "performers": _lineup(ev),
+            "performers": _lineup(ev, ev.get("name") or ""),
             "description": desc,
             "source_url": source_url, "fetched_at": fetched_at,
             "extras": {k: v for k, v in {"dice_status": status or None,
                                          "dice_tags": [t.get("title") or t.get("name") for t in ev.get("tags_types") or []
                                                        if isinstance(t, dict)] or None,
                                          "presented_by": ev.get("presented_by") or None,
-                                         "dice_free_ticket": True if lo == 0 and not hi else None,
+                                         "dice_free_ticket": True if _money(_first(pr, "amount_from", "amount") if isinstance(pr, dict) else None) == 0 else None,
                                          "low_availability": ev.get("secondary_status") or None,
                                          "door_sales": ev.get("is_ticket_available_at_door"),
                                          "sales_tax": tax,
