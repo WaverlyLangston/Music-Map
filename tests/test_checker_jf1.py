@@ -37,6 +37,8 @@ def test_pocket_lineup_forms():
     assert p == [(n, "headliner") for n in ("Vanessa Rubin", "Karrin Allyson", "Camille Thurman with the Darrell Green Trio", "Victor Gould")]
     p, _ = _pocket("ROBERTA GAMBARINI with The Roni Ben-Hur Quartet", "<p>Roni Ben-Hur, guitar<br>Bruce Barth, piano</p>")
     assert p[0][1] == "headliner" and p[0][0].lower() == "roberta gambarini" and ("Bruce Barth", "band") in p
+    assert [m["name"] for m in pocket.parse_event('<div class="entry-content"><p>Roni Ben-Hur, guitar<br>Al-Amin Z-piano<br>Ulysses Owens, Jr., drums</p></div>')["musicians"]] \
+        == ["Roni Ben-Hur", "Al-Amin Z", "Ulysses Owens, Jr."]
     p, _ = _pocket("Dave Douglas", "<p>Vocals: Dominique Eade<br>Vocals: Aubrey Johnson</p><p>Trumpet: Dave Douglas<br>"
                    "Tenor and Clarinet: Nathan Nakadegawa-Lee<br>Piano and Keys: Gary Versace</p>")
     assert ("Dave Douglas", "headliner") in p and len(p) == 5 and ("Nathan Nakadegawa-Lee", "band") in p
@@ -92,6 +94,7 @@ def test_tw_list_acts_outside_the_artist_list():
     assert b("Cloverdale Records: Low Gap, Jack Barksdale, Tori Miller", "", ["Low Gap", "Jack Barksdale"]) == ["Tori Miller"]
     assert b("DCBday", "x [Ages 18+] Featured Musicians Include: Prison (NYC / Drag City) Lottie's (NYC) with Additional Special Guests",
              ["DCBday"]) == ["Prison", "Lottie's"]
+    assert b("The Schwegs, Cenote", "", ["The Schwegs"]) == ["Cenote"]
     assert b("Thao", "Thao [18+]", ["Thao", "V.V. Lightbody"]) == []
 
 

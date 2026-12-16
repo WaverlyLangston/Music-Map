@@ -83,6 +83,9 @@ def also_billed(title: str, desc: str | None, names: list[str]) -> list[str]:
     parts = [x.strip() for x in re.split(r",\s*", title.partition(": ")[2])]
     if len(parts) >= 3 and sum(any(name_in(n, x) for n in names) for x in parts) >= 2:
         out += parts
+    plain = [x.strip() for x in re.split(r",\s*(?!jr\b|sr\b)", title, flags=re.I)]      # 'The Schwegs, Cenote'
+    if ":" not in title and len(plain) >= 2 and any(n.lower() == plain[0].lower() for n in names) and all(x[:1].isupper() for x in plain):
+        out += plain[1:]
     m = re.search(r"featured musicians include:\s*(.+)", desc, re.I)
     if m:
         out += [x.strip(" ,") for x in re.findall(r"([^()]+?)\s*\([^()]+\)", m.group(1).split(" with Additional")[0])]

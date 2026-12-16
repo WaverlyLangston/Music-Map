@@ -31,7 +31,7 @@ INSTR = (r"(?:(?:alto|tenor|baritone|bari|soprano|bass|lead|electric|acoustic|up
          r"trombone|flute|clarinet|guitar|vocals?|voice|violin|viola|cello|vibes|vibraphone|harp|tuba|"
          r"flugelhorn|french horn|horn|accordion|harmonica|banjo|mandolin|turntables|dj|electronics|synths?|"
          r"cuatro|tres|bata|cajon|steelpan|musical director|md|conductor|leader|arranger)")
-LINEUP_RX = re.compile(rf"^(?P<name>[A-Z\u00C0-\u024F][^–—:\-]{{1,60}}?)\s*(?:[–—-]|,)\s*(?P<inst>{INSTR}(?:\s*(?:,|/|&|and)\s*{INSTR})*)\s*$",
+LINEUP_RX = re.compile(rf"^(?P<name>[A-Z\u00C0-\u024F](?:[^–—:,\-]|(?<=\w)-(?=\w)|,(?=\s*(?:jr|sr)\b)){{1,60}}?)\s*(?:[–—-]|,)\s*(?P<inst>{INSTR}(?:\s*(?:,|/|&|and)\s*{INSTR})*)\s*$",
                        re.I)
 # v3: 'Vocals: Dominique Eade', 'Tenor and Clarinet: Nathan Nakadegawa-Lee'
 ROLE_LINE_RX = re.compile(rf"^(?P<inst>(?:{INSTR}|tenor|alto|soprano|baritone)(?:\s*(?:,|/|&|and)\s*(?:{INSTR}|tenor|alto|soprano|baritone))*)"
