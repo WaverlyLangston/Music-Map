@@ -70,7 +70,9 @@ def parse(html: str, url: str, today: date) -> list[dict]:
         perfs = lineup(b, title)
         note = " ".join(_txt(p) for p in b.select(".event-short-description p"))
         times = times_in(note) if re.search(r"\bshows?\b.*\bat\b", note, re.I) else []
-        base = {"title": title, "ticket_url": a["href"] if a else None, "performers": perfs, "times": times,
+        # sold out only when the block's own ticket button says so (scrapercheck: Kenny Barron, VJO)
+        sold = bool(re.search(r"\bsold\s*out\b", _txt(a) or "", re.I)) or bool(b.select_one(".sold-out, .soldout"))
+        base = {"title": title, "ticket_url": a["href"] if a else None, "performers": perfs, "times": times, "sold": sold,
                 "note": note or None, "range_raw": rng}
         if re.search(r"every monday", rng, re.I):
             blocks.append({**base, "kind": "monday"})
@@ -109,6 +111,7 @@ def parse(html: str, url: str, today: date) -> list[dict]:
             items.append({
                 "title": b["title"], "date": d.isoformat(), "start": f"{cal.isoformat()}T{t}:00" if t else None,
                 "time_text": b["note"] if t else None, "event_url": url, "ticket_url": b["ticket_url"],
+                "status_text": "sold out" if b.get("sold") else None,
                 "ticket_platform": "squadup" if b["ticket_url"] and "squadup" in b["ticket_url"] else None,
                 "source_event_id": f"{(b['ticket_url'] or b['title']).rstrip('/').rsplit('/', 1)[-1]}#{d}#{t or ''}",
                 "performers": b["performers"], "billing_rule": False,
