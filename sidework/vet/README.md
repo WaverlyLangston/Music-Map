@@ -23,6 +23,6 @@ Start a run by committing one line to `run.txt` on `vet-drafts`:
     score [ids] [window=START:END]            # score output already on the branch
 
 Outputs go to the `vet-out` branch (one commit per run, `runs/<UTC stamp>-<run id>/`) and to the run's artifact.
-Snapshots used for the samples are in vet-out commits a57ba37 (run 49748338957) and 96457e3 (run 49759163156).
+Snapshots used for the samples are in vet-out commits a57ba37 (run 49748338957), 96457e3 (run 49759163156) and 16fa16c (run 49863736343).
 
 Use a window inside one calendar year: dates printed without a year take the window's start year (see REPORT.md).
