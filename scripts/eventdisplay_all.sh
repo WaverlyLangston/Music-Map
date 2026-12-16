@@ -6,4 +6,5 @@ set -euo pipefail
 python -m musicmap.eventdedupe.venuefix   # idempotent: umbrella venue labels -> room named on the ticket page
 python -m musicmap.eventdisplay.build
 python -m musicmap.curated events          # Waverly's checked values and hides (data/curated/events.csv)
+python -m musicmap.eventdisplay.ruled_out       # record of events kept off the map, with the wording (reference only)
 python -m musicmap.eventdisplay.report

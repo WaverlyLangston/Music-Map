@@ -20,12 +20,14 @@ order: **accuracy**, **little Claude usage**, **more coverage**.
 | Venue-site collectors | [venuesites/](venuesites/README.md): playbook (add a venue), platforms, data contract, acceptance notes. Code `musicmap/venuesite/`, configs `config/venuesites/` |
 | Drafts, not vetted | `sidework/`; output in `data/venuesites/side/` |
 | Other stages | [venues/](venues/README.md) · [events/](events/README.md) · [performers/](performers/README.md) · [linking/](linking/README.md) · [app/](app/README.md), each with a playbook and lessons learned |
+| Events kept off the map, and why | `data/events/ruled_out/` (record), `config/ruled_out_events.csv` (read by hand) |
 | Waverly's checked facts | `data/curated/` (outrank everything) |
 | Hand-checked answer keys | `scrapercheck/samples/<venue_id>.yaml` |
 | What past sessions cost | [usage-log.md](usage-log.md) |
 
 ## How to run
-All fetching runs in GitHub Actions, started by a session with the scripts below; nothing is scheduled. `--wait` blocks
+All fetching runs in GitHub Actions, started by a session with the scripts below; no collection is
+scheduled (`eventchanges` compares already committed data every 3 hours and fetches nothing). `--wait` blocks
 until the run ends. Local setup: `pip install -r requirements.txt geopandas pyyaml pytest`, then `pytest tests/`.
 
 | # | Step | Command |

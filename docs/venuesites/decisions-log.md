@@ -27,3 +27,9 @@
 - Claude's choice, for Waverly to confirm: until January 1 the app keeps showing the remaining December nights from the
   archive next to the new data, so the site doesn't go empty for two weeks (`export_app_data.py`, `--no-archive` turns it off).
 - Side collectors run from main into their own folder (VS10). Open work is tracked only in `docs/QUEUE.md`.
+- **What the app shows (Waverly):** every event we have good data for, as long as its date isn't past. December's remaining nights stay
+  beside January–February. The app already hides shows that have started.
+- **No filter on act names (Waverly):** the list of non-music acts is gone. Events read and ruled out one by one are in
+  `config/ruled_out_events.csv` and apply to that date only. Every event kept off the map is recorded with its wording in
+  `data/events/ruled_out/<window>.csv`, so patterns can inform the filters later. Nothing reads that record yet.
+- **Daily change monitor off (Waverly):** `change-monitor` (side session `vet-venue-map-work`) is disabled in GitHub.

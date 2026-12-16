@@ -16,11 +16,13 @@ def test_bare_ensemble_words_are_not_acts():
     assert valid_perf("The Band", []) and valid_perf("Duo Doyna", []) and valid_perf("Kronos Quartet", [])
 
 
-def test_not_music_acts_only_when_alone():
-    from musicmap.eventdisplay.fit import not_music
-    assert not_music(pd.DataFrame({"name_raw": ["John Mulaney", "JOHN MULANEY"]})) == "comedy"
-    assert not_music(pd.DataFrame({"name_raw": ["John Mulaney", "Dinosaur Jr."]})) == ""
-    assert not_music(None) == ""
+def test_ruled_out_events_are_single_decisions_not_a_filter():
+    from musicmap.eventdisplay.fit import ruled_out
+    act = pd.DataFrame({"name_raw": ["John Mulaney", "JOHN MULANEY"]})
+    assert ruled_out(act, "2027-01-12") == "comedy"
+    assert ruled_out(act, "2027-03-12") == ""                       # same act, another night: judged afresh
+    assert ruled_out(pd.DataFrame({"name_raw": ["John Mulaney", "Dinosaur Jr."]}), "2027-01-12") == ""
+    assert ruled_out(None, "2027-01-12") == ""
 
 
 def test_two_sets_never_share_an_event_id():

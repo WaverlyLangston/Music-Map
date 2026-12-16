@@ -86,6 +86,7 @@ threshold · **S** display (what is shown and how).
 | ES5 | P | Event name: title variants are cleaned and grouped; the group with the most trusted support wins and its shortest variant is shown. Generic or venue-only titles ×0.45. No constructed names. | `build.py` `choose_name()` | 2026-12-03 |
 | ES6 | P | Performers: performer keys from dedupe, support from distinct sources plus a link bonus; image-OCR-only names are weak unless corroborated; order follows the titles, then billing. | `build.py` `choose_performers()` | 2026-12-03 |
 | ES7 | S | Status is shown only when atypical (sold out, cancelled, postponed, low tickets), with the date seen. No source description text is shown. | `build.py` | 2026-12-03 |
+| ES8 | S | **No filter on act names.** An event read and ruled out by hand is listed in `config/ruled_out_events.csv` and that decision covers only its own date. Every event kept off the map is recorded with its titles, tags, matched wording and reason in `data/events/ruled_out/<window>.csv`; nothing reads that record yet (it is there to inform later filters). | `eventdisplay/fit.py` `ruled_out`, `eventdisplay/ruled_out.py` | 2026-12-16 |
 
 ## F — Performers ([docs/performers/](performers/README.md))
 

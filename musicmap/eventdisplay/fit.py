@@ -303,18 +303,21 @@ def music_room(g) -> int:
     return int(any(re.fullmatch(rf"(?:the )?{d}(?: jazz club| at .*)?", x) for x in v for d in DAILY_ROOMS))
 
 
-_NOT_MUSIC: dict | None = None
+_RULED_OUT: dict | None = None
 
 
-def not_music(pf) -> str:
-    """Kind of act ('comedy' ...) when every billed performer is in config/not_music_acts.csv, else ''."""
-    global _NOT_MUSIC
+def ruled_out(pf, day) -> str:
+    """Kind of act ('comedy' ...) when this one event was read and ruled out by hand (config/ruled_out_events.csv), else
+    ''. Matched by date and act, so the same act on any other date is judged afresh: it is a list of decisions, not a
+    filter (Waverly, 2026-12-16)."""
+    global _RULED_OUT
     from musicmap.eventdisplay.text import key
-    if _NOT_MUSIC is None:
-        fn = Path(__file__).resolve().parents[2] / "config/not_music_acts.csv"
-        _NOT_MUSIC = {key(r.name): r.kind for r in pd.read_csv(fn).itertuples(index=False)} if fn.exists() else {}
+    if _RULED_OUT is None:
+        fn = Path(__file__).resolve().parents[2] / "config/ruled_out_events.csv"
+        _RULED_OUT = {(str(r.date), key(r.act)): r.kind for r in pd.read_csv(fn).itertuples(index=False)} if fn.exists() else {}
     names = {key(n) for n in pf["name_raw"].dropna()} if pf is not None and len(pf) else set()
-    return _NOT_MUSIC[min(names)] if names and names <= set(_NOT_MUSIC) else ""
+    kinds = [_RULED_OUT.get((str(day)[:10], n)) for n in sorted(names)]
+    return kinds[0] if kinds and all(kinds) else ""
 
 
 def score_event(e, g, pf, matched, dfeat, rec) -> dict:
@@ -329,7 +332,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     z = W.get("bias", 0) + sum(W.get(k, 0) * v for k, v in f.items())
     p = 1 / (1 + math.exp(-z))
     # hard rules on top of the model (ids: musicmap/eventscope.py, docs/events/music-scope.md)
-    f["not_music_act"] = not_music(pf)
+    f["ruled_out"] = ruled_out(pf, e.date)
     f["music_room"] = music_room(g)
     forced = None
     if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):   # M2
@@ -339,9 +342,9 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
         p, forced = min(p, 0.04), "out"
         sig.insert(0, {"signal": "DJ event without vinyl, composer or live evidence (out)", "source": "rule",
                        "direction": "-"})
-    elif f.get("not_music_act"):                                                   # M3, M4, M6
+    elif f.get("ruled_out"):                                                   # M3, M4, M6
         p, forced = min(p, 0.04), "out"
-        sig.insert(0, {"signal": f"not a music act ({f['not_music_act']})", "source": "config/not_music_acts.csv",
+        sig.insert(0, {"signal": f"ruled out by hand ({f['ruled_out']})", "source": "config/ruled_out_events.csv",
                        "direction": "-"})
     elif f.get("excl_comedy"):                                                     # M3
         p = min(p, 0.3 if not f.get("live_tag") else 0.6)

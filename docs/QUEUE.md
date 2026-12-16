@@ -29,9 +29,6 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | w-6 | Event-name conventions: "X presents", "Live Music! X", room suffixes | waverly | none | open | Keep as published, or show the bare act name? | [scrapercheck-reconcile.md](venuesites/scrapercheck-reconcile.md) |
 | w-7 | Supabase project for accounts; app name; desktop layout; street-label style | waverly | none | open | Steps in the app's open decisions | [app/open-decisions.md](app/open-decisions.md) |
 | w-8 | Ticketmaster and SeatGeek API keys | waverly | none | open | Add as repo secrets once approved | [events/open-decisions.md](events/open-decisions.md) 3 |
-| w-10 | Until January 1 the app shows the remaining December nights next to Jan–Feb | waverly | none | open | OK to keep? `--no-archive` turns it off | [decisions-log](venuesites/decisions-log.md) |
-| w-11 | Rule VS11 (shows at accepted music rooms count as music) and `config/not_music_acts.csv` | waverly | none | open | Read and confirm | [rules.md](rules.md) |
-| w-12 | Branch `vet-drafts` adds a daily scheduled `change-monitor` run; the rule is no scheduled runs | waverly | none | open | Drop the schedule before that branch is merged? | – |
 | w-9 | Tag December: cloud sessions can't push tags | waverly | none | open | `git tag december-2026 c350854 && git push origin december-2026` | [archive](../data/archive/december-2026/README.md) |
 
 ## 3. Built but not accepted
@@ -162,4 +159,7 @@ Venue lists per batch: [queue-batches.csv](queue-batches.csv). Checking a batch 
 | o-1 | START-HERE, this queue, usage log | 2026-12-16 | Old lists point here |
 | jf-1 | Gather Jan–Feb 2027 through every pipeline | 2026-12-16 | 1,920 shows at 101 venues; [report](janfeb-2027-report.md) |
 | jf-4 | Collectors that read only the month on screen | 2026-12-16 | JALC / Dizzy's and The Pocket read every month; The Django lists to January 25 |
+| w-10 | December nights next to Jan–Feb | 2026-12-16 | Waverly: show everything we have good data for that isn't past |
+| w-11 | Not-music filter by act name | 2026-12-16 | Waverly: no such filter for now; keep a record of ruled-out events (rule ES8) |
+| w-12 | Daily `change-monitor` schedule | 2026-12-16 | Waverly: off. Workflow disabled in GitHub; its data stays on branch `change-monitor` |
 | o-2 | One window setting; December archived | 2026-12-16 | `config/window.json`; `data/archive/december-2026/` |
