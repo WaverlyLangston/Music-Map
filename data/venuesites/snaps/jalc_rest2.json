@@ -1,0 +1,21 @@
+{
+ "url": "https://jazz.org/wp-json/sugar-calendar/v1",
+ "status": 200,
+ "final_url": "https://jazz.org/wp-json/sugar-calendar/v1",
+ "robots_disallowed": false,
+ "raw": {
+  "args": [
+   "namespace\":\"sugar-calendar\\/v1\",\"routes\":{\"\\/sugar-calendar\\/v1\":{\"namespace\":\"sugar-calendar\\/v1\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"default\":\"sugar-calendar\\/v1\",\"required\":false},\"context\":{\"default\":\"view\",\"required\":false}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/jazz.org\\/wp-json\\/sugar-calendar\\/v1\"}]}},\"\\/sugar-calendar\\/v1\\/webhooks\\/(?P<provider>[a-z-]+)\":{\"namespace\":\"sugar-calendar\\/v1\",\"methods\":[\"POST\"],\"endpoints\":[{\"methods\":[\"POST\"],\"args\":{\"provider\":{\"required\":true}}}]}},\"_links\":{\"up\":[{\"href\":\"https:\\/\\/jazz.org\\/wp-json\\/\"}]}}",
+   "1\"}]}},\"\\/sugar-calendar\\/v1\\/webhooks\\/(?P<provider>[a-z-]+)\":{\"namespace\":\"sugar-calendar\\/v1\",\"methods\":[\"POST\"],\"endpoints\":[{\"methods\":[\"POST\"],\"args\":{\"provider\":{\"required\":true}}}]}},\"_links\":{\"up\":[{\"href\":\"https:\\/\\/jazz.org\\/wp-json\\/\"}]}}"
+  ]
+ },
+ "find": {
+  "sugar-calendar[^\"]*v1[^\"]*": [
+   "sugar-calendar\\/v1",
+   "sugar-calendar\\/v1\\/webhooks\\/(?P<provider>[a-z-]+)"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
