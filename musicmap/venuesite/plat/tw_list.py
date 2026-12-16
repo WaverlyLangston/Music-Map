@@ -15,10 +15,10 @@ import re
 
 from bs4 import BeautifulSoup
 
-from ..extract import parse_start
+from ..extract import name_in, parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 
 
 def _txt(el) -> str:
@@ -107,6 +107,11 @@ def collect(ctx, cfg: dict) -> list[dict]:
         perfs = [{"name": a, "role": "headliner" if i == 0 else "support",
                   "links": {"website": ev["links"][a]} if ev.get("links", {}).get(a) else None}
                  for i, a in enumerate(names)]
+        # v2 (2026-12-16): the event page of the band "@" showed an unrelated act. When the list prints support acts and
+        # the page's acts match nothing on the list, the list's own bill is used
+        if names and r["support"] and not any(name_in(n, f"{r['title']} {' / '.join(r['support'])}") for n in names):
+            perfs = [{"name": r["title"], "role": "headliner"}] + [{"name": x, "role": "support"} for x in r["support"]]
+            ctx.stats.setdefault("notes", []).append(f"page acts {names} not on the list; list bill used: {r['title']}")
         m = re.search(r"/event/(?:[^/]+/)*?([0-9A-F]{16})|/(\d{6,})", r["ticket_url"] or "")
         items.append({
             "title": r["title"], "date": r["date"].isoformat(), "date_raw": r["date_raw"],
