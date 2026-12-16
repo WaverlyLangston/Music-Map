@@ -1,0 +1,18 @@
+{
+ "url": "https://thepocketnyc.com/wp-content/plugins/simple-events/build/blocks/calendar/view.js",
+ "status": 200,
+ "final_url": "https://thepocketnyc.com/wp-content/plugins/simple-events/build/blocks/calendar/view.js",
+ "robots_disallowed": false,
+ "raw": {
+  "apiFetch": [
+   "Property(t,s,{enumerable:!0,get:a[s]})},o:(e,t)=>Object.prototype.hasOwnProperty.call(e,t)};const t=window.wp.domReady;var a=e.n(t);const s=window.wp.apiFetch;var n=e.n(s);class i{constructor(){this.DOM={calendars:\".simple-events-calendar\",desktopElements:\".simple-events-hidden-mobile\",navigationItems:\"simple-events-navigation-item\",calendarDay:\"simple-events-calendar-day\",mobileEventContainer:\"simple-events-calendar-month-mobile-events\",status:{dayActive:\"simple-events-calendar-month__day--active\",mobileDayActive:\"simple-events-calendar-month-mobile-events__mobile-day--active\"},calendarModal:\".se-event-modal\",calendarModalContainer:\".simple-events-calendar-month__day\"},this.calendars=document.querySelectorAll(this.DOM.calendars)}init(){this.calendars.length&&this.calendars.forEach((e=>{this.initListeners(e)}))}initListeners(e){this.addNavigationItemsListeners(e),this.addCalendarDayListeners(e),this.handleModalFunctionality()}isMobile(){return window.matchMedia?window.matchMedia(\"(max-width: 767px)\").matches:window.innerWidth<=767}addCalendar"
+  ],
+  "path:": [
+   "n__body\");e&&(e.style.minHeight=\"\")}a&&a.classList.remove(\"simple-events-calendar-content--hidden\")}sendCalendarRequest(e,t){this.showLoading(t),n()({path:\"/simple-events/calendar\",method:\"POST\",data:{date:e,attributes}}).then((e=>{e.html?this.updateContent(t,e.html):console.log(e)})).catch((()=>{})).finally((()=>{this.hideLoading(t),this.initListeners(t)}))}handleHideTimeout(e){return setTimeout((()=>{e.classList.add(\"hidden\")}),150)}handleModalFunctionality(){document.querySelectorAll(this.DOM.calendarModalContainer).forEach(((e,t)=>{let a=null;const s=e.querySelectorAll(\".simple-events-calendar-month__calendar-event-title\");if(!s||!s.length)return;if(e.dataset.seModalBound)return;e.dataset.seModalBound=\"1\";let n=null;e.querySelectorAll(\".se-event-modal\").forEach((e=>{e.addEventListener(\"mouseenter\",(()=>{clearTimeout(n)})),e.addEventListener(\"mouseleave\",(()=>{n=this.handleHideTimeout(e)}))}));const i=e=>{const s=e.currentTarget.closest(\"article\"),i=a;if(a=s.nextElementSibling,!a)return;i&&i!==a&&i.classList.add(\"hidden\"),clearTimeout(n"
+  ],
+  "fetch[(]": []
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
