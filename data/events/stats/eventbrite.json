@@ -1,0 +1,61 @@
+{
+ "source": "eventbrite",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "https://www.eventbrite.com/o/",
+ "found_how": "prompt list",
+ "method": "embedded_json (organizer pages: upcomingEvents) -> event pages (jsonld); organizers from the venue crawl, from event pages and from ticket links in other sources; search pages return 405",
+ "robots": {
+  "www.eventbrite.com": "allowed",
+  "eventbrite.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 6070,
+ "notes": "377 new organizers queued for the next run",
+ "stats": {
+  "requests": 2954,
+  "organizers_with_more_upcoming": 31,
+  "organizers": 322,
+  "event_urls": 2465,
+  "event_page_fail": 44,
+  "seen": 2421,
+  "dropped_date_outside_window": 2115,
+  "kept": 241,
+  "scope_borderline": 198,
+  "scope_keep": 43,
+  "dropped_outside_nyc": 34,
+  "dropped_location_unknown": 5,
+  "dropped_no_date": 15,
+  "dropped_scope": 11,
+  "dropped_scope_exclusion_signals_without_music": 11,
+  "organizers_found_on_event_pages": 377,
+  "image_ocr": {
+   "queued": 195,
+   "processed": 166,
+   "with_performers": 72,
+   "skipped_seen": 28,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 2787,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49735155551",
+ "finished_at": "2026-12-16T08:10:44+00:00",
+ "history": [
+  {
+   "run_id": "49735155551",
+   "status": "done",
+   "runtime_s": 6070,
+   "finished_at": "2026-12-16T08:10:44+00:00",
+   "kept": 241
+  }
+ ]
+}
