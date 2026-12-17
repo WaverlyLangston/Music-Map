@@ -35,3 +35,10 @@
 - **Daily change monitor off (Waverly):** `change-monitor` (side session `vet-venue-map-work`) is disabled in GitHub.
 - **No scheduled runs at all (Waverly, 13:26):** `eventchanges` (every 3 hours) is disabled in GitHub too. No other workflow has a schedule.
   Exception: work she has asked to continue until it is resolved or when usage refreshes.
+
+## 2026-12-16 (evening) — Missing names and performers (Waverly)
+- An event with no separate name is shown under its performers when date, time, venue, address, performers and price are all confident (ES10).
+- A genre list is started (`config/genres.csv`); a title that is only genre words is enough when the rest, price included, is confident (ES11).
+- Acts read from a title must match our performer records; then the genre list; the rest is for manual review (ES12).
+- A trio and a quartet are different billings and are never merged across times (ES13).
+- Claude added: a composer list, so "Elgar & Britten" is not shown as performers; and ES9, the cause of the missing Dizzy's early sets.

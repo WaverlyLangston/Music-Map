@@ -12,7 +12,9 @@ the review samples and judged the audits).
   status (atypical only). End time and room are also scored and stored.
 - Display rule: an event is displayable only if **date, venue name, event name and performers** are all shown with
   confidence **and** its map-fit class is `fit` or `likely_fit`. Others are kept and flagged, never deleted.
-- Unconfirmed dates → `date_unconfirmed = true`, never displayed, no "TBA". No constructed event names.
+- Since 2026-12-16 a missing name or missing performers can be stood in for (rules ES10–ES12); `name_basis` and
+  `performers_basis` say which rule was used.
+- Unconfirmed dates → `date_unconfirmed = true`, never displayed, no "TBA". No constructed event names (except the lineup, ES10).
 - No description text displayed or committed; best and second-best description pointers stored.
 - Venue name from the event sources only (venue linkage is a later stage).
 - Map fit uses the collection scope: live music in any amount; out = comedy, karaoke, Broadway/plays/musicals,

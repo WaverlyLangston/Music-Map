@@ -78,7 +78,7 @@ def apply_events() -> int:
                 E.loc[j, f"conf_{c.field}"] = 1.0
         elif c.action == "hide":
             E.loc[j, "displayable"] = False
-            E.loc[j, "not_displayable_reasons"] = "curated_hide"
+            E.loc[j, "not_displayable_reasons"] = '["curated_hide"]'
         elif c.action == "vetted":
             E.loc[j, "vetted"] = True
         E.loc[j, "curated"] = E.loc[j, "curated"].fillna("").map(lambda x: ",".join(filter(None, [x, c.id])))

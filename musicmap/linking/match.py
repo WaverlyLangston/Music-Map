@@ -445,7 +445,10 @@ def decide(S: pd.DataFrame, t) -> tuple[pd.DataFrame, pd.DataFrame]:
                                                    f"matches by its shown name"))
             S.loc[[idx, twin.Index], ["decision", "reason"]] = ["review", "event_sources_disagree"]
             continue
-        if best.name_dissent:
+        # VS3: the venue's own site names this venue and the address agrees; a listing site's other name (the parent
+        # organisation: "Jazz at Lincoln Center" for Dizzy's) is not a disagreement about the place
+        own_says = own.get(e) == {best.venue_id} and "location" in str(best.strong).split(",")
+        if best.name_dissent and not own_says:
             rows.append(dict(event_id=e, venue_id=None, decision="unmatched", unmatched_reason="constraint_conflict",
                              margin=margin, detail="another source names a different venue: " + best.name_dissent))
             S.loc[idx, ["decision", "reason"]] = ["review", "event_sources_disagree"]

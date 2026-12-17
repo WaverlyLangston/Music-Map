@@ -17,6 +17,7 @@ from musicmap.eventdedupe.norm import canon_url, unwrap
 from musicmap.eventdisplay import fit as FIT
 from musicmap.eventdisplay import linkinfo as LI
 from musicmap.eventdisplay import signals as S
+from musicmap.eventdisplay import title_rules as TR
 from musicmap.events import price as PR
 from musicmap.eventdisplay.common import AGGREGATORS, CURATED, OUT, REVIEW, SELLERS, VENUE_SITE, WORK, con, trust
 from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar, ENSEMBLE_RX)
@@ -177,6 +178,13 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
         disp = max(cand, key=lambda s: (cand[s], -len(s)))
     else:
         disp = max(spells, key=lambda s: (spells[s], -len(s)))
+    own = [sp for k in grp for (sp, src) in variants[k]["spell"] if src == "venue_site"]
+    near = [sp for sp in own if sp != disp and abs(len(key(sp)) - len(key(disp))) <= 2 and similar(key(sp), key(disp)) >= 0.95]
+    if near and disp not in own:            # a typing slip on a listing site never beats the venue's spelling
+        disp = near[0]
+    full = [sp for sp in spells if MEMORIAL_RX.match(sp)]
+    if full:                                # never shorten "X Memorial Concert" to X
+        disp = max(full, key=lambda s: spells[s])
     conf = conf_from(top, rival)
     reason = f"{len(srcs)} source(s) agree" + (f"; rival title support {rival:.2f}" if rival else "")
     if is_generic(disp, venues):
@@ -227,6 +235,23 @@ def honorees(titles) -> set[str]:
     return out - {""}
 
 
+TWO_NAMES_RX = re.compile(r"([A-Z]\w+ [A-Z]\w+) and ([A-Z]\w+ [A-Z]\w+)")
+MEMORIAL_RX = re.compile(r"^(.+?)\s+memorial (?:concert|tribute|show|celebration)\b", re.I)
+WORK_RX = re.compile(r":\s*[\"“'‘](.+?)[,.]?[\"”'’](?=\s|,|$)")
+
+
+def not_playing(titles) -> set[str]:
+    """Names the titles themselves rule out as acts: the person a memorial concert is for, and a piece named in quotes after
+    the act ("Mary Prescott: 'Ancestral Table'")."""
+    out = set()
+    for t in titles:
+        if isinstance(t, str):
+            m = MEMORIAL_RX.match(t)
+            out |= {key(m.group(1))} if m else set()
+            out |= {key(w) for w in WORK_RX.findall(t)}
+    return out - {""}
+
+
 def unseries(name: str, titles: list[str]) -> str:
     """"Cloverdale Records: Low Gap" from the bill "Cloverdale Records: Low Gap, Jack Barksdale, …" is Low Gap. An
     all-capitals short form there ("Emo Revival: TWIABP") names nobody by itself: blank."""
@@ -236,14 +261,49 @@ def unseries(name: str, titles: list[str]) -> str:
     return "" if re.fullmatch(r"[A-Z]{4,}", act) else act
 
 
+def against_venue_lineup(names: list[str], venue_names: list[str], titles: list[str]) -> set[str]:
+    """Pieces of another site's title to drop when the venue's own site gives the lineup: those that contain none of its
+    names ("Salsa Meets Jazz", "Fat Tuesday"), unless the title bills them after "with" / "featuring"."""
+    vk = [key(v) for v in venue_names if key(v)]
+    billed = key(" ".join(m for t in titles if isinstance(t, str) for m in re.findall(r"\b(?:with|feat(?:uring)?\.?|ft\.?)\s+(.*)", t, re.I)))
+    return {n for n in names if vk and not any(v in key(n) for v in vk) and key(n) not in billed}
+
+
+def drop_title_scraps(out: list[dict], thr: float) -> list[dict]:
+    """ES9: a weak candidate never hides a confident act.
+
+    - A weak longer wording that contains a confident act goes ("Veronica Swift: Love Inside Out", "Cautious Clay At").
+    - A weak piece of the title that is event wording goes when a confident act is billed ("An Evening" / Patti Smith).
+    Only an act that a source lists as a performer, or that two independent sources name, can replace a weak one; a piece of
+    one source's title or a flyer reading cannot ("viola & composer", "Breaking").
+    """
+    good = [p for p in out if p["conf"] >= thr and p.get("listed")]
+    if not good:
+        return out
+    gk = [key(p["name"]) for p in good]
+    return [p for p in out if p["conf"] >= thr or not (
+        any(k and k in key(p["name"]) for k in gk) or p.get("scrap"))]
+
+
+# a nickname in quotes inside a person's name (David "Doc" French) is not a quoted title
+NICK_IN_RX = re.compile(r"(?<=\w )[\"“”‘’'](\w+)[\"“”‘’'](?= \w)")
+NICKNAME_RX = re.compile(r"(?<=\w )[\"“”‘’']\w+[\"“”‘’'](?= \w)")
+
+
 def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], title: str | None,
                       name_index: dict, thr_each: float):
     srcs_listing = set(pf["source"]) if len(pf) else set()
     honored = honorees(list(g["title"].dropna()) + ([title] if title else []))
+    ruled = not_playing(g["title"].dropna())
     keys = {}
     rows_ = []
+    split_n = Counter(r.obs_id for r in pf.itertuples() if r.name_basis == "title_split")
     for r in pf.itertuples():
         nm = r.name_raw if isinstance(r.name_raw, str) else ""
+        two = TWO_NAMES_RX.fullmatch(nm)
+        if two and r.name_basis == "title_split" and split_n[r.obs_id] >= 3:      # "A B, C D and E F": the last two acts
+            rows_ += [r._replace(name_raw=x, performer_key=f"{r.performer_key}#{j}") for j, x in enumerate(two.groups())]
+            continue
         if nm.count(",") >= 1 and all(1 <= len(x.split()) <= 4 for x in nm.split(",")) and not re.search(r"\b(jr|sr|inc)\b", nm, re.I):
             for j, x in enumerate(nm.split(",")):
                 rows_.append(r._replace(name_raw=x.strip(), performer_key=f"{r.performer_key}#{j}"))
@@ -274,6 +334,13 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
                 continue
         if not valid_perf(nm0, venues) or nm0.startswith("["):
             continue
+        if key(nm0) in ruled:
+            continue
+        nm0 = TR.clean_billing(nm0)
+        if nm0 and r.name_basis == "title_split":
+            nm0 = re.sub(r"\s+live!*$", "", nm0, flags=re.I) or nm0
+        if not nm0 or (r.name_basis == "title_split" and r.link_basis != "link" and TR.not_an_act(nm0) in ("genre words", "composers")):
+            continue                        # ES11: genres and composers in a title are not the people playing
         well = nm0 if nm0 != nm0.upper() or len(nm0) <= 5 else fix_case(nm0)
         d["names"][well] += 1 + (1 if isinstance(r.purl, str) else 0)
         if r.link_basis == "link" or isinstance(r.purl, str):
@@ -286,6 +353,13 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         d["roles"][r.role] += 1
         bo = r.billing_order if pd.notna(r.billing_order) else 50
         d["order"].append((0 if r.role == "headliner" else 1, -trust(r.source), bo))
+    vs_names = [n for d in keys.values() if "venue_site_lineup" in d["bases"] for n in d["names"]]
+    if vs_names:
+        pieces = {k: max(d["names"], key=d["names"].get) for k, d in keys.items()
+                  if d["names"] and d["bases"] <= {"title_split", "?"} and not d["link"] and len(d["srcs"]) == 1}
+        bad = against_venue_lineup(list(pieces.values()), vs_names, list(g["title"].dropna()))
+        for k in [k for k, n in pieces.items() if n in bad]:
+            del keys[k]
     out = []
     tkey = key(title or "")
     for pkey, d in keys.items():
@@ -296,7 +370,7 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         why = [f"{len(d['srcs'])} source(s)"] + (["performer link"] if d["link"] else [])
         nm = max(d["names"], key=lambda n: (d["names"][n], n != n.upper()))
         in_title = bool(tkey) and key(nm) and key(nm) in tkey
-        if re.search(r":\s|['\"“”‘’]{1}.*['\"“”‘’]|\bpresents?\b|\btour\b|\bwith\b$", nm, re.I):
+        if re.search(r":\s|['\"“”‘’]{1}.*['\"“”‘’]|\bpresents?\b|\btour\b|\bwith\b$", NICKNAME_RX.sub("", nm), re.I):
             conf_pen = 0.4
         else:
             conf_pen = 1.0
@@ -322,6 +396,9 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
             why.append("Songkick-only headliner other sources omit")
         conf *= conf_pen
         out.append(dict(key=pkey, name=nm, conf=round(conf, 3), obs=sorted(d["obs"]), srcs=sorted(d["srcs"]),
+                        listed=any(not b.startswith(("title_split", "image_ocr", "?")) for b in d["bases"]) or
+                        (not d["ocr_only"] and len(independent_sources(d["srcs"])) >= 2),
+                        ocr=any(b.startswith("image_ocr") for b in d["bases"]), scrap=d["bases"] <= {"title_split", "?"} and (not d["link"] or ":" in nm),
                         order=min(d["order"]), why=", ".join(why)))
     method = "rule"
     if not out and title and not is_generic(title, venues):
@@ -350,8 +427,10 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         parts = [x.strip(" .!&+") for x in re.split(r"\s*(?:,|//|•|\|| / | w/ | with | & more)\s*", title) if x.strip()]
         parts = [x for x in parts if 1 <= len(x.split()) <= 5 and valid_perf(x, venues) and not EVENT_WORDS.search(x)
                  and not INSTRUMENT_RX.fullmatch(x.strip())]
-        parts = [re.sub(r"^and\s+(?=[A-ZÀ-Þ])", "", x) for x in parts]
+        parts = [y for x in parts if (y := TR.clean_billing(re.sub(r"^and\s+(?=[A-ZÀ-Þ])", "", x)))]
         parts = [x for x in parts if key(x) not in honored and key(re.sub(r"^.*?\bof\s+", "", x)) not in honored]
+        if len(parts) >= 3 and (two := TWO_NAMES_RX.fullmatch(parts[-1])):
+            parts = parts[:-1] + list(two.groups())
         have = {key(p["name"]) for p in out}
         if len(parts) >= 2 and sum(key(x) in have for x in parts) >= 1:
             for x in parts:
@@ -360,16 +439,20 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
                                     order=(0, tpos(x), (9, 0, 99)), why="named in a lineup title with corroborated acts"))
     out.sort(key=lambda x: x["order"])
     seen, dedup = set(), []
-    for p in out:                       # one display name per spelling
+    for p in out:                       # one display name per spelling, typing slips included (Geoffrey / Geoffery Keezer)
         k = key(p["name"])
-        if k in seen:
+        if k in seen or (len(k) >= 10 and any(len(s) == len(k) and sorted(s) == sorted(k) for s in seen)):
             continue
         seen.add(k)
         dedup.append(p)
+    dedup = drop_title_scraps(dedup, thr_each)
+    nick = {key(n) for p in dedup for n in NICK_IN_RX.findall(p["name"])}       # "Doc" beside David "Doc" French
+    dedup = [p for p in dedup if key(p["name"]) not in nick] or dedup
     # a core name repeated inside a longer billing ("Emmet Cohen" with "Emmet Cohen Trio") is one act
     keys_ = [key(p["name"]) for p in dedup]
     out = [p for p, k in zip(dedup, keys_)
-           if not any(o != k and k in o and (len(k) >= 5 or p["key"] is None) for o in keys_)]
+           if not any(o != k and k in o and (len(k) >= 5 or p["key"] is None) and
+                      (q["conf"] >= thr_each or p["conf"] < thr_each or p.get("ocr")) for q, o in zip(dedup, keys_))]
     if len(out) > 1:                    # wording only: which acts are confident enough to show is already settled
         named = [dict(p, name=unseries(p["name"], titles)) for p in out]
         named = [p for j, p in enumerate(named) if p["name"] and key(p["name"]) not in {key(q["name"]) for q in named[j + 1:]}]
@@ -1101,6 +1184,55 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool):
     return tix, info
 
 
+def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
+    """ES10-ES12: what stands in for a missing event name or missing performers. Fills rec / shown; returns the basis."""
+    basis = {"name": "title" if shown.get("name") else None, "performers": "listed" if shown.get("performers") else None}
+    if fr["fit_class"] not in ("fit", "likely_fit") or not (shown.get("date") and shown.get("venue_name") and shown.get("start")):
+        return basis
+    title = rec["name"]["value"] if rec.get("name") else None
+    ans = next((a for a in (TR.answers().get(TR.series_key(x)) for x in [title, *g["title"].dropna()] if x) if a), None)
+
+    def put(field, value, text, conf, method, reason):
+        rec[field] = dict(value=value, display_value=text, confidence=conf, sources=sorted(set(g["source"])),
+                          obs_ids=sorted(g["obs_id"]), method=method, reason=reason, alternatives_n=0, agreement=1.0,
+                          alternatives=[])
+        shown[field] = text is not None
+
+    def put_acts(acts, method, reason):
+        ks = [{"name": a, "performer_key": (name_index.get(key(a)) or {}).get("key"), "confidence": 0.9} for a in acts]
+        put("performers", json.dumps(ks), " · ".join(acts), 0.9, method, reason)
+        basis["performers"] = method
+    # ES12: the act is in the title and in our performer records (or Waverly has answered)
+    if shown.get("name") and not shown.get("performers"):
+        if ans and ans["decision"] == "act" and ans.get("performers"):
+            put_acts([x.strip() for x in ans["performers"].split(";") if x.strip()], "reviewed title", "data/curated/title_acts.csv")
+        elif not ans:
+            hits = [a for a in TR.title_acts(title, venues)["acts"] if TR.match_known(a)]
+            if hits:
+                put_acts(hits, "known performer in title", "; ".join(
+                    f"{a}: {TR.match_known(a)['how']}, {TR.match_known(a)['level']}" for a in hits)[:200])
+    if ans and ans["decision"] == "genre" and shown.get("name") and not shown.get("performers"):
+        basis["performers"] = "genre title"          # a person said so: shown by its title, price or not
+        return basis
+    if not shown.get("price"):
+        return basis
+    # ES10: no event name, but the lineup is confident and seen repeatedly -> the performers are the name
+    if not shown.get("name") and shown.get("performers") and "RA club listing" not in (fr["fit_reasons"] or ""):  # M5
+        acts = rec["performers"]["display_value"].split(" · ")
+        n2 = [TR.times_seen(a, g, pf, independent_sources) >= 2 for a in acts]
+        if n2[0] and sum(n2) * 2 >= len(acts) and not any(TR.not_an_act(a) for a in acts):
+            put("name", ", ".join(acts), ", ".join(acts), 0.9, "performers", "no confident event name; performers repeated")
+            basis["name"] = "performers"
+    # ES11: neither worked, and the wording is only genre terms
+    if not (shown.get("name") and shown.get("performers")):
+        best = next((x for x in [title, *g["title"].dropna()] if TR.genre_reading(x, venues)["fit"] == "full"), None)
+        if best and not (ans and ans["decision"] == "hold"):
+            if not shown.get("name"):
+                put("name", best or title, best or title, 0.9, "genre", "genre terms only")
+            basis["name"], basis["performers"] = "genre", basis["performers"] or "genre title"
+    return basis
+
+
 # ------------------------------------------------------------------ main ------
 def main():
     thr = thresholds()
@@ -1240,8 +1372,9 @@ def main():
                                 "agreement": float(r["agreement"]),
                                 "alternatives": json.dumps(r.get("alternatives", [])[:4])})
         req = ["date", "venue_name", "name", "performers"]
+        basis = let_through(rec, shown, g, pf, venues, name_index, fr)
         missing = [f for f in FIELDS if not shown.get(f)]
-        req_missing = [f for f in req if not shown.get(f)]
+        req_missing = [f for f in req if not shown.get(f) and not (f == "performers" and basis["performers"] == "genre title")]
         fit_ok = fr["fit_class"] in ("fit", "likely_fit")
         reasons = [f"missing:{f}" for f in req_missing] + ([] if fit_ok else [f"fit:{fr['fit_class']}"])
         disp = (lambda f: rec[f]["display_value"] if rec.get(f) and shown.get(f) else None)
@@ -1276,6 +1409,7 @@ def main():
             "needs_review": needs_review, "resale_only": resale_only,
             "review_flag": e.review_flag if isinstance(e.review_flag, str) else None,
             "time_swaps": json.dumps((rec["start"] or {}).get("swaps", [])) if rec.get("start") else "[]",
+            "name_basis": basis["name"], "performers_basis": basis["performers"],
         })
         link_choice.append({"event_id": e.event_id,
                             "ticket_candidates": json.dumps([{k: t[k] for k in ("url", "score", "tier", "outcome",
@@ -1285,6 +1419,10 @@ def main():
     fd = pd.DataFrame(fields_rows)
     ed = pd.DataFrame(ev_rows)
     fm = pd.DataFrame(fit_rows)
+    for eid, other in TR.hold_duplicates(ed).items():
+        j = ed.index[ed.event_id == eid]
+        ed.loc[j, "displayable"] = False
+        ed.loc[j, "not_displayable_reasons"] = json.dumps([f"duplicate_of:{other}"])
     OUT.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     fd.to_parquet(OUT / "display_fields.parquet", index=False)
@@ -1303,6 +1441,8 @@ def main():
     pd.DataFrame(rows, columns=["event_id", "date", "venue", "name", "field", "reason", "sources", "values"]) \
         .sort_values(["field", "date", "venue"]).to_csv(REVIEW / "time_price_conflicts.csv", index=False)
     fm.to_parquet(OUT / "map_fit.parquet", index=False)
+    TR.group_sizes(obs, ed).to_csv(REVIEW / "group_size_conflicts.csv", index=False)
+    TR.title_review(ed, fd, obs).to_csv(REVIEW / "title_review.csv", index=False)
     pd.DataFrame(link_choice).to_parquet(WORK / "link_choice.parquet", index=False)
     write_desc_choice(ev, obs, dfeat_df, ck)
     write_link_checks(ck)

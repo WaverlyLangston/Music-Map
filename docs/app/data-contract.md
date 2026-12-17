@@ -31,7 +31,7 @@ All JSON is compact (no whitespace), UTF-8, no NaN.
     "soldOut": false,
     "show": {                                  // exactly what the app shows; null = show nothing
       "name": "Event name" | null,             // A1: null when the name only repeats the performers
-      "performers": "A, B, C + 2 more" | null, // A2-A3
+      "performers": "A, B, C + 2 more" | null, // A2-A3; null for a genre-titled event (ES11)
       "card": "A, B" | null,                   // map card's acts line
       "cardTime": "8:00 PM" | "time not listed",
       "day": "Sat Dec 12",

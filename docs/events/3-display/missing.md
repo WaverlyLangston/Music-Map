@@ -7,7 +7,7 @@ Generated from `data/eventdisplay/event_display.parquet` (7,707 events). Shown =
 | field | shown | hidden (stored) | missing | shown % |
 |---|---|---|---|---|
 | name | 6297 | 998 | 412 | 81.7% |
-| performers | 3864 | 413 | 3430 | 50.1% |
+| performers | 3902 | 375 | 3430 | 50.6% |
 | date | 7218 | 79 | 410 | 93.7% |
 | start | 7040 | 152 | 515 | 91.3% |
 | doors | 1315 | 8 | 6384 | 17.1% |
@@ -24,11 +24,11 @@ Generated from `data/eventdisplay/event_display.parquet` (7,707 events). Shown =
 
 | req_missing | events |
 |---|---|
-| none | 3325 |
-| performers | 2686 |
-| name | 435 |
+| none | 3372 |
+| performers | 2647 |
+| name | 428 |
 | name + performers + date + venue_name | 415 |
-| name + performers | 369 |
+| name + performers | 368 |
 | name + performers + venue_name | 178 |
 | performers + venue_name | 163 |
 | venue_name | 51 |
@@ -42,20 +42,20 @@ Generated from `data/eventdisplay/event_display.parquet` (7,707 events). Shown =
 | all_missing | events |
 |---|---|
 | performers + doors + end + room + ticket_url + info_url + age_policy + status | 1445 |
-| doors + end + room + price + age_policy + status | 457 |
+| doors + end + room + price + age_policy + status | 464 |
 | name + performers + date + start + doors + end + venue_name + room + ticket_url + info_url + price + age_policy + status | 410 |
-| doors + end + room + ticket_url + price + age_policy + status | 341 |
+| doors + end + room + ticket_url + price + age_policy + status | 344 |
 | performers + doors + end + room + ticket_url + info_url + status | 341 |
 | name + doors + end + room + ticket_url + price + age_policy + status | 285 |
-| end + status | 272 |
+| end + status | 275 |
 | name + performers + doors + end + room + ticket_url + price + age_policy + status | 199 |
 | doors + end + info_url + price + age_policy + status | 195 |
-| room + status | 174 |
-| doors + end + room + age_policy + status | 151 |
-| doors + room + age_policy + status | 141 |
+| room + status | 179 |
+| doors + end + room + age_policy + status | 154 |
+| doors + room + age_policy + status | 143 |
 | doors + end + room + ticket_url + info_url + price + age_policy + status | 134 |
-| performers + doors + end + room + ticket_url + price + age_policy + status | 127 |
-| room + age_policy + status | 118 |
+| performers + doors + end + room + ticket_url + price + age_policy + status | 124 |
+| room + age_policy + status | 122 |
 
 ## Map fit
 
@@ -89,16 +89,16 @@ Out / unlikely_fit by category:
 
 | why | events |
 |---|---|
-| displayable | 2136 |
-| fit | 1189 |
-| missing fields | 453 |
-| missing fields + fit | 3929 |
+| displayable | 2178 |
+| fit | 1194 |
+| missing fields | 410 |
+| missing fields + fit | 3925 |
 
 ### By event kind
 
 | event_kind | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| performance | 7175 | 2134 | 1171 | 450 | 3420 |
+| performance | 7175 | 2176 | 1176 | 407 | 3416 |
 | parent_series | 410 | 0 | 0 | 0 | 410 |
 | parent_festival | 73 | 2 | 18 | 3 | 50 |
 | listing_only | 49 | 0 | 0 | 0 | 49 |
@@ -116,8 +116,8 @@ Fit class by event kind:
 
 | multi | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| single-source | 5646 | 929 | 830 | 303 | 3584 |
-| multi-source | 2061 | 1207 | 359 | 150 | 345 |
+| single-source | 5646 | 931 | 830 | 301 | 3584 |
+| multi-source | 2061 | 1247 | 364 | 109 | 341 |
 
 Fit class by source mix:
 
@@ -131,13 +131,13 @@ Fit class by source mix:
 | first_source | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
 | eventbrite_api | 2231 | 32 | 93 | 34 | 2072 |
-| donyc | 1399 | 485 | 632 | 93 | 189 |
-| venue_site | 1063 | 834 | 36 | 65 | 128 |
-| allevents | 837 | 255 | 69 | 82 | 431 |
-| songkick | 694 | 332 | 0 | 71 | 291 |
-| dice | 451 | 130 | 153 | 39 | 129 |
-| eventbrite | 237 | 6 | 79 | 2 | 150 |
-| ohmyrockness | 146 | 46 | 63 | 17 | 20 |
+| donyc | 1399 | 512 | 633 | 66 | 188 |
+| venue_site | 1063 | 836 | 36 | 63 | 128 |
+| allevents | 837 | 261 | 68 | 76 | 432 |
+| songkick | 694 | 333 | 0 | 70 | 291 |
+| dice | 451 | 135 | 157 | 33 | 126 |
+| eventbrite | 237 | 6 | 80 | 2 | 149 |
+| ohmyrockness | 146 | 47 | 63 | 16 | 20 |
 | resident_advisor | 95 | 1 | 63 | 1 | 30 |
 | clubfreetime | 71 | 0 | 0 | 21 | 50 |
 | nycnoise | 44 | 15 | 1 | 19 | 9 |
@@ -172,8 +172,8 @@ Fit class by first source:
 
 | borough | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| Manhattan | 4782 | 1825 | 721 | 303 | 1933 |
-| Brooklyn | 1848 | 283 | 391 | 128 | 1046 |
+| Manhattan | 4782 | 1854 | 721 | 274 | 1933 |
+| Brooklyn | 1848 | 296 | 396 | 114 | 1042 |
 | Queens | 478 | 28 | 68 | 8 | 374 |
 | unknown | 420 | 0 | 2 | 6 | 412 |
 | Bronx | 104 | 0 | 2 | 7 | 95 |
@@ -183,13 +183,13 @@ Fit class by first source:
 
 | week | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| W02 | 1194 | 315 | 218 | 95 | 566 |
-| W01 | 1056 | 296 | 182 | 51 | 527 |
-| W03 | 1053 | 327 | 152 | 80 | 494 |
-| W04 | 959 | 311 | 142 | 60 | 446 |
-| W06 | 659 | 195 | 107 | 46 | 311 |
-| W05 | 640 | 204 | 122 | 38 | 276 |
-| W53 | 585 | 141 | 90 | 25 | 329 |
-| W07 | 579 | 176 | 101 | 21 | 281 |
-| W08 | 572 | 171 | 75 | 37 | 289 |
+| W02 | 1194 | 325 | 217 | 85 | 567 |
+| W01 | 1056 | 300 | 182 | 47 | 527 |
+| W03 | 1053 | 333 | 152 | 74 | 494 |
+| W04 | 959 | 317 | 144 | 53 | 445 |
+| W06 | 659 | 199 | 107 | 42 | 311 |
+| W05 | 640 | 207 | 122 | 35 | 276 |
+| W53 | 585 | 143 | 92 | 23 | 327 |
+| W07 | 579 | 178 | 101 | 19 | 281 |
+| W08 | 572 | 176 | 77 | 32 | 287 |
 | no date | 410 | 0 | 0 | 0 | 410 |

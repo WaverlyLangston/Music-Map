@@ -6,3 +6,4 @@ Read it before planning checks, and pick the cheaper route that worked.
 | Date | Session | Done | Checker agents | Fetch prompts |
 |---|---|---|---|---|
 | 2026-12-16 | cloud | Organized the docs; gathered and published Jan–Feb 2027; fixed what broke; read 81 performer proposals, 99 event links, 37 pairs; seven collectors checked live and fixed | 2 | 9 (3 worked, 6 timed out unanswered) |
+| 2026-12-16 | cloud, evening | Rules for missing names and performers (ES9–ES13), genre and composer lists, Dizzy's early sets; 79 more shows | 0 | 0 |
