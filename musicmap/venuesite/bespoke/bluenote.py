@@ -168,7 +168,7 @@ PAREN_ENTRY = re.compile(r"(?P<name>[A-ZÀ-Þ][\w.'’-]*(?:\s+[A-ZÀ-Þ][\w.'�
 def _lineup_parens(text: str) -> list[dict]:
     """Third form (v2, Waverly's note 2026-12-17): 'Featuring Francois Wiss (Guitar & Vocals) Bryan Vargas (Guitar & Vocals)'.
     At least two entries in a row, each with an instrument in brackets and nothing but separators between them."""
-    text = re.sub(r"[\s\xa0]+", " ", text)
+    text = re.sub(r"[\s\xa0\x00]+", " ", text)      # \x00: the line breaks lineup() marked
     run, best, end = [], [], None
     for m in PAREN_ENTRY.finditer(text):
         if not INSTR_RX.search(m.group("inst")):

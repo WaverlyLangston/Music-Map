@@ -21,6 +21,7 @@ def test_blue_note_lineup_outside_a_paragraph():
     from bs4 import BeautifulSoup
     from musicmap.venuesite.bespoke.bluenote import lineup
     for h in ("<div>Featuring<br>Francois Wiss (Guitar &amp; Vocals)<br>Bryan Vargas (Guitar &amp; Vocals)</div>",
+              "<div><p>Featuring<br/>Francois Wiss (Guitar &amp; Vocals)<br/>\nBryan Vargas (Guitar &amp; Vocals)</p></div>",
               "<div><p>Featuring</p><p>Francois Wiss (Guitar &amp; Vocals)</p><p>Bryan Vargas (Guitar &amp; Vocals)</p></div>"):
         assert names(lineup(BeautifulSoup(h, "lxml").div, date(2027, 1, 23), "X")) == ["Francois Wiss", "Bryan Vargas"]
 
