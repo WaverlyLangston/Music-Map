@@ -1,0 +1,75 @@
+name: sidework-fixcheck
+# Side work (vet-venue-map-work): try the five collector fixes proposed in the title review (sidework/fixcheck).
+# Runs only on pushes to the fixcheck branch that change sidework/fixcheck/run.txt. First line of run.txt:
+#   all        save the other events' pages, then score the fixes (sheet rows, other events, all stored events)
+#   evaluate   score only, on the pages saved by the last run on fixcheck-out
+# Outputs go to the separate fixcheck-out branch (and an artifact). Nothing is pushed to main, no schedule.
+on:
+  push:
+    branches: [fixcheck]
+    paths: ["sidework/fixcheck/run.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sidework-fixcheck
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: fixcheck }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: |
+          pip install -r requirements-collect.txt pyyaml playwright
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: Pages saved for the sheet on Dec 18 (titlecheck-out)
+        run: |
+          git fetch -q --depth=1 origin titlecheck-out
+          mkdir -p /tmp/tco && git archive FETCH_HEAD runs/20261218T052718-50228762619/snap | tar -x -C /tmp/tco
+      - name: Run
+        run: |
+          MODE=$(head -n1 sidework/fixcheck/run.txt | awk '{print $1}')
+          mkdir -p sidework_out
+          head -n1 sidework/fixcheck/run.txt > sidework_out/run_line.txt
+          if [ "$MODE" = "all" ]; then
+            # eight shards side by side, each with a hard time limit
+            seq 0 7 | xargs -P 8 -I{} sh -c "timeout -k 10 2900 python -m sidework.fixcheck.snapshot --shard {}/8 --out sidework_out/snap > sidework_out/log-{}.txt 2>&1 || echo 'shard {} exit' \$? >> sidework_out/timeouts.txt"
+            cat sidework_out/snap/index-*.tsv > sidework_out/snap/index.tsv || true
+            SNAP=sidework_out/snap
+          elif [ "$MODE" = "evaluate" ]; then
+            git fetch -q --depth=1 origin fixcheck-out
+            LAST=$(git ls-tree --name-only FETCH_HEAD runs/ | sort | tail -n1)
+            mkdir -p /tmp/fco && git archive FETCH_HEAD "$LAST/snap" | tar -x -C /tmp/fco
+            SNAP="/tmp/fco/$LAST/snap"; echo "$LAST" > sidework_out/pages_from.txt
+          else
+            echo "unknown mode '$MODE'"; exit 1
+          fi
+          python -m sidework.fixcheck.sheet_eval --snap /tmp/tco/runs/20261218T052718-50228762619/snap --out sidework_out/sheet 2>&1 | tee sidework_out/sheet.log
+          python -m sidework.fixcheck.venues_eval --snap "$SNAP" --out sidework_out/venues 2>&1 | tee sidework_out/venues.log
+          python -m sidework.fixcheck.data_eval --out sidework_out/data 2>&1 | tee sidework_out/data.log
+      - name: Keep the outputs on the fixcheck-out branch only
+        if: always()
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q -- . 2>/dev/null || true; git clean -fdq -e sidework_out
+          git fetch -q --depth=1 origin fixcheck-out 2>/dev/null && git checkout -q -B fixcheck-out FETCH_HEAD || git checkout -q --orphan fixcheck-out
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sidework_out -exec rm -rf {} +
+          RUN="runs/$(date -u +%Y%m%dT%H%M%S)-${{ github.run_id }}"
+          mkdir -p "$RUN" && cp -r sidework_out/. "$RUN"/ && rm -rf sidework_out
+          git add -A runs
+          git commit -qm "sidework-fixcheck output (run ${{ github.run_id }})"
+          for i in 1 2 3; do git push -q origin HEAD:fixcheck-out && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sidework-fixcheck-${{ github.run_id }}
+          path: runs
+          retention-days: 14
+          if-no-files-found: ignore
