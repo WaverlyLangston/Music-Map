@@ -1,0 +1,66 @@
+name: sidework-titlecheck
+# Side work (vet-venue-map-work): open the source pages behind the Title review sheet (data/eventdisplay/review/
+# title_review.csv) and save their text, structured data and poster OCR, to check whether performers are on the page.
+# Runs only on pushes to the titlecheck branch that change sidework/titlecheck/run.txt. First line of run.txt:
+#   snapshot [rows]     render the pages in sidework/titlecheck/pages.json
+# Outputs go to the separate titlecheck-out branch (and an artifact). Nothing is pushed to main, no schedule.
+on:
+  push:
+    branches: [titlecheck]
+    paths: ["sidework/titlecheck/run.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sidework-titlecheck
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, ref: titlecheck }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y tesseract-ocr > /dev/null
+          pip install -r requirements-collect.txt pyyaml playwright
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: Run
+        run: |
+          LINE=$(head -n1 sidework/titlecheck/run.txt)
+          MODE=$(echo "$LINE" | awk '{print $1}')
+          ROWS=$(echo "$LINE" | cut -s -d' ' -f2-)
+          mkdir -p sidework_out
+          echo "$LINE" > sidework_out/run_line.txt
+          if [ "$MODE" = "snapshot" ]; then
+            # six shards side by side, each with a hard time limit
+            # shellcheck disable=SC2086
+            seq 0 5 | xargs -P 6 -I{} sh -c "timeout -k 10 2400 python -m sidework.titlecheck.snapshot --shard {}/6 --out sidework_out/snap $ROWS > sidework_out/log-{}.txt 2>&1 || echo 'shard {} exit' \$? >> sidework_out/timeouts.txt"
+            cat sidework_out/snap/index-*.tsv > sidework_out/snap/index.tsv || true
+          else
+            echo "unknown mode '$MODE'"; exit 1
+          fi
+      - name: Keep the outputs on the titlecheck-out branch only
+        if: always()
+        run: |
+          git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q -- . 2>/dev/null || true; git clean -fdq -e sidework_out
+          git fetch -q --depth=1 origin titlecheck-out 2>/dev/null && git checkout -q -B titlecheck-out FETCH_HEAD || git checkout -q --orphan titlecheck-out
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name sidework_out -exec rm -rf {} +
+          RUN="runs/$(date -u +%Y%m%dT%H%M%S)-${{ github.run_id }}"
+          mkdir -p "$RUN" && cp -r sidework_out/. "$RUN"/ && rm -rf sidework_out
+          git add -A runs
+          git commit -qm "sidework-titlecheck output (run ${{ github.run_id }})"
+          for i in 1 2 3; do git push -q origin HEAD:titlecheck-out && break; sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sidework-titlecheck-${{ github.run_id }}
+          path: runs
+          retention-days: 14
+          if-no-files-found: ignore
