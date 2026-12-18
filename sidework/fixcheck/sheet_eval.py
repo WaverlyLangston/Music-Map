@@ -89,11 +89,15 @@ def main():
             new = [n for n in got["names"] if not any(F.same_name(n, o) for o in f1)]
             f1 += new
             where += [w for w in got["where"] if new and w not in where]
+        f1s = []                                   # structured only: Lineup block and the page's performer field
+        for pg in sorted(pages, key=lambda p: order.get(p["plat"], 2)):
+            f1s += [n for n in F.f1_names(pg, r.venue, r.title, prose=False)["names"] if not any(F.same_name(n, o) for o in f1s)]
         t2 = F.f2_title(r.title, r.venue)
         base_acts, fixed_acts = t2["base"]["acts"], t2["fixed"]["acts"]
         main_gate = F.gate_main(base_acts)            # what ES12 lets through today (title act already known)
         proposed = F.gate_proposed(t2["fixed"], f1, r.title)
         f2_only = F.gate_proposed(t2["fixed"], [], r.title)
+        structured = F.gate_proposed(t2["fixed"], f1s, r.title)
         # F3 on the row's event pages: the stored start and price of the single event the row stands for
         one = eids[0] if len(eids) == 1 and eids[0] in ed.index else None
         st = ed.loc[one, "start"] if one else None
@@ -119,7 +123,8 @@ def main():
             f1_names="; ".join(f1), f1_where=", ".join(where), v_f1=verdict(f1, truth),
             title_acts_main="; ".join(base_acts), title_acts_fixed="; ".join(fixed_acts),
             f2_alone="; ".join(f2_only), v_f2_alone=verdict(f2_only, truth),
-            f1_f2="; ".join(proposed), v_f1_f2=verdict(proposed, truth)))
+            f1_f2="; ".join(proposed), v_f1_f2=verdict(proposed, truth),
+            f1s_f2="; ".join(structured), v_f1s_f2=verdict(structured, truth)))
     R = pd.DataFrame(res)
     R.to_csv(out / "rows.csv", index=False)
     summ = {c: R[c].value_counts().to_dict() for c in R.columns if c.startswith("v_")}

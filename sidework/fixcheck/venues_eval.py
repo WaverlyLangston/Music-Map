@@ -77,8 +77,12 @@ def main():
             for n in F.f1_names(x, venue, title)["names"]:
                 if not any(F.same_name(n, o) for o in names):
                     names.append(n)
+        names_s = []
+        for x in pg:
+            names_s += [n for n in F.f1_names(x, venue, title, prose=False)["names"] if not any(F.same_name(n, o) for o in names_s)]
         t2 = F.f2_title(title, venue)
         fixed = F.gate_proposed(t2["fixed"], names, title)
+        fixed_s = F.gate_proposed(t2["fixed"], names_s, title)
         shown = [x for x in str(e["performers"] or "").split(" · ") if x and x not in ("None", "nan")]
         on_map = bool(e["displayable"])
         others = P[P.event_id == eid]
@@ -117,7 +121,10 @@ def main():
             event_id=eid, title=title, venue=venue, date=e["date"], on_map=on_map, pages=len(pg),
             shown=" · ".join(shown), f1_names="; ".join(names), fix_performers="; ".join(fixed),
             fix_vs_shown=overlap(fixed, shown) if shown else ("adds names" if fixed else "none either way"),
+            fix_structured="; ".join(fixed_s),
+            structured_vs_shown=overlap(fixed_s, shown) if shown else ("adds names" if fixed_s else "none either way"),
             other_records="; ".join(other_names[:12]), fix_vs_other_records=overlap(fixed, other_names),
+            structured_vs_other_records=overlap(fixed_s, other_names),
             start_now=st, f3_start=tnew, f3_why=twhy, other_starts=json.dumps(starts), time_check=t_verdict,
             price_now=pr_now, f3_price=pnew if not pr_now else "", f3_price_why=pwhy if not pr_now else "",
             other_prices="; ".join(oprices)))
@@ -128,6 +135,9 @@ def main():
         "performers_on_map_events": R[R.shown != ""].fix_vs_shown.value_counts().to_dict(),
         "performers_without_names_now": R[R.shown == ""].fix_vs_shown.value_counts().to_dict(),
         "fix_vs_other_records": R.fix_vs_other_records.value_counts().to_dict(),
+        "structured_on_map_events": R[R.shown != ""].structured_vs_shown.value_counts().to_dict(),
+        "structured_without_names_now": R[R.shown == ""].structured_vs_shown.value_counts().to_dict(),
+        "structured_vs_other_records": R.structured_vs_other_records.value_counts().to_dict(),
         "time_changes": R.time_check.replace("", pd.NA).dropna().value_counts().to_dict(),
         "prices_added": int((R.f3_price.fillna("") != "").sum()),
     }

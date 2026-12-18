@@ -208,7 +208,7 @@ def desc_names(desc: str, venue: str, host_ok: bool = False) -> list[str]:
     return out
 
 
-def f1_names(page, venue: str, title: str) -> dict:
+def f1_names(page, venue: str, title: str, prose: bool = True) -> dict:
     """Names a collector could store from the page itself: Lineup block, structured performers, then the description."""
     if re.search(r"open[ -]?mic", title, re.I):
         return {"names": [], "where": []}      # hosts and house bands of an open mic are not its acts
@@ -217,7 +217,7 @@ def f1_names(page, venue: str, title: str) -> dict:
     t = page.get("text", "")
     got, where = [], []
     for label, ns in (("Lineup block", dice_lineup(t)), ("Page's performer field", ld_performers(page, venue, title)),
-                      ("Description", desc_names(description(page), venue))):
+                      ("Description", desc_names(description(page), venue) if prose else [])):
         new = [n for n in ns if not any(same_name(n, o) for o in got)]
         if new:
             got += new
