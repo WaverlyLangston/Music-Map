@@ -1202,11 +1202,11 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
         ks = [{"name": a, "performer_key": (name_index.get(key(a)) or {}).get("key"), "confidence": 0.9} for a in acts]
         put("performers", json.dumps(ks), " · ".join(acts), 0.9, method, reason)
         basis["performers"] = method
-    # ES12: the act is in the title and in our performer records (or Waverly has answered)
+    # ES12: the act is in the title and in our performer records. Waverly's own answer wins over any reading
+    if shown.get("name") and ans and ans["decision"] == "act" and ans.get("performers"):
+        put_acts([x.strip() for x in ans["performers"].split(";") if x.strip()], "reviewed title", "data/curated/title_acts.csv")
     if shown.get("name") and not shown.get("performers"):
-        if ans and ans["decision"] == "act" and ans.get("performers"):
-            put_acts([x.strip() for x in ans["performers"].split(";") if x.strip()], "reviewed title", "data/curated/title_acts.csv")
-        elif not ans:
+        if not ans:
             hits = [a for a in TR.title_acts(title, venues)["acts"] if TR.match_known(a)]
             if hits:
                 put_acts(hits, "known performer in title", "; ".join(
@@ -1420,6 +1420,10 @@ def main():
     fd = pd.DataFrame(fields_rows)
     ed = pd.DataFrame(ev_rows)
     fm = pd.DataFrame(fit_rows)
+    for j, o in TR.other_sets(ed):          # ES14
+        if not ed.at[j, "performers"] or ed.at[j, "performers"] != ed.at[j, "performers"]:
+            ed.at[j, "performers"], ed.at[j, "performers_basis"] = ed.at[o, "performers"], "other set"
+        ed.at[j, "displayable"], ed.at[j, "not_displayable_reasons"] = True, "[]"
     for eid, other in TR.hold_duplicates(ed).items():
         j = ed.index[ed.event_id == eid]
         ed.loc[j, "displayable"] = False

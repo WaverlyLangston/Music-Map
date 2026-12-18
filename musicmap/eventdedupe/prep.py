@@ -98,7 +98,7 @@ def perf_rows(pf: pd.DataFrame) -> pd.DataFrame:
             if isinstance(ext, dict):
                 for k, v in ext.items():
                     if v:
-                        links.append(f"ext:{k}:{v}")
+                        links += [f"ext:{k}:{v}"] if k != "instrument" else []     # two guitarists on one bill are two people
             if j > 0:            # featured name split from the tail: platform links belong to the whole billing
                 links = []
             rows.append(dict(perf_obs_id=r.perf_obs_id + (f"#{j}" if j else ""), event_obs_id=r.event_obs_id,

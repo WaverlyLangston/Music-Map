@@ -14,6 +14,7 @@ import csv
 import functools
 import glob
 import html
+import json
 import re
 from pathlib import Path
 
@@ -86,7 +87,7 @@ def only_composers(name: str | None) -> bool:
     return len(parts) >= 2 and all(p in composers() for p in parts)
 
 
-NOT_A_NAME_RX = re.compile(r"\b(?:conducts|performs?|plays|plays and sings)\s+\S", re.I)
+NOT_A_NAME_RX = re.compile(r"\b(?:conducts|performs?|plays|plays and sings)\s+\S|^(?:the )?music of\b", re.I)
 
 
 def not_an_act(name: str) -> str | None:
@@ -319,6 +320,23 @@ def group_sizes(obs: pd.DataFrame, ed: pd.DataFrame) -> pd.DataFrame:
                             venue_site="; ".join(f"{a} {b}".strip() for a, b in own[["title", "time"]].itertuples(index=False)),
                             finding=verdict, event_id=r.event_id, on_map=disp.get(r.event_id, False)))
     return pd.DataFrame(out).drop_duplicates(["date", "venue", "listed", "time", "source"]) if out else pd.DataFrame()
+
+
+def other_sets(ed: pd.DataFrame) -> list[tuple[int, int]]:
+    """ES14: (row of a held set, row of the shown set it follows): the venue's own site lists the same show twice in a night
+    and only one set had enough outside evidence. Same venue, night and title; the held one lacks only fit or performers."""
+    ok, out = {}, []
+    for r in ed[ed.displayable].itertuples():
+        ok.setdefault((r.date, key(r.name or "")), []).append(r)
+    for r in ed[~ed.displayable].itertuples():
+        why = set(json.loads(r.not_displayable_reasons))
+        if not why or why - {"missing:performers", "fit:borderline"} or "venue_site" not in r.sources or not isinstance(r.start, str):
+            continue
+        for o in ok.get((r.date, key(r.name or "")), []) if key(r.name or "") else []:
+            if o.start != r.start and "venue_site" in o.sources and _same_venue(o.venue_name, r.venue_name):
+                out.append((r.Index, o.Index))
+                break
+    return out
 
 
 def hold_duplicates(ed: pd.DataFrame) -> dict[str, str]:

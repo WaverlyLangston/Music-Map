@@ -91,3 +91,13 @@ def test_venue_lineup_beats_pieces_of_a_title():
     assert against_venue_lineup(["Fat Tuesday", "Alphonso Horne and the Gotham Kings"], ["Alphonso Horne"], t) == {"Fat Tuesday"}
     assert against_venue_lineup(["Robert Hurst Quartet"], ["Robert Hurst"], ["Robert Hurst Quartet"]) == set()
     assert against_venue_lineup(["Godwin Louis"], ["Kalí Rodríguez-Peña"], ["Kalí Rodríguez-Peña with Godwin Louis"]) == set()
+
+
+def test_second_set_follows_the_first():
+    c = dict(date="2027-01-11", name="Kota & Friends", name_basis="title")
+    ed = pd.DataFrame([
+        dict(c, event_id="a", start="8 pm", venue_name="Blue Note Jazz Club", performers="KOTA The Friend", displayable=True, not_displayable_reasons="[]", sources='["songkick", "venue_site"]'),
+        dict(c, event_id="b", start="10:30 pm", venue_name="Blue Note", performers=None, displayable=False, not_displayable_reasons='["missing:performers", "fit:borderline"]', sources='["venue_site"]'),
+        dict(c, event_id="c", start="11 pm", venue_name="Blue Note", performers=None, displayable=False, not_displayable_reasons='["curated_hide"]', sources='["venue_site"]'),
+        dict(c, event_id="d", start="10 pm", venue_name="Smalls", performers=None, displayable=False, not_displayable_reasons='["fit:borderline"]', sources='["venue_site"]')])
+    assert T.other_sets(ed) == [(1, 0)]

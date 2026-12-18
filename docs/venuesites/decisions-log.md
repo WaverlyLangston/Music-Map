@@ -42,3 +42,17 @@
 - Acts read from a title must match our performer records; then the genre list; the rest is for manual review (ES12).
 - A trio and a quartet are different billings and are never merged across times (ES13).
 - Claude added: a composer list, so "Elgar & Britten" is not shown as performers; and ES9, the cause of the missing Dizzy's early sets.
+
+## 2026-12-17 — Title review, first notes (Waverly)
+- A missing price never holds an event back when the other fields and the deduplication are confident; some events are free, and the link tells.
+- Claude's suggestions on the [title review sheet](https://claude.ai/artifact/Vp8UVpF6aPRR2Mf89NGa6t) are not applied in bulk. Only her answers count; she will add more.
+- Eight answers applied (`data/curated/title_acts.csv`). A title can stand without performers when she says so ("PROTOTYPE Festival | Dog Days", "Philip Glass (The 90th Birthday Concert)").
+- Her notes on where the names were led to these repairs:
+
+| Venue | Cause | Repair |
+|---|---|---|
+| Blue Note | "Name (Guitar & Vocals)" lines in the description not read | `bluenote.py` `_lineup_parens()` |
+| Wonderville | "Name @handle" acts in the description not read | config v9 `lineup_handles_last` |
+| Freddy's Bar | "Nose - Music": the suffix hid the act | config v5 title pattern "A - Music" |
+| Barbès | the feed has no performer field | `viewcy.py` v5: the title is the act when its own description says so ("Anbessa Orchestra is a seven piece group"). https://www.barbesbrooklyn.com/events loads the same Viewcy feed |
+| Littlefield, Chelsea Table & Stage (via Eventbrite) | lists repeated in the text, "Pianist: A / Vocalist: B" lines not read | `events/schema.py` `title_list_confirmed()`, `role_lines()`; takes effect at the next Eventbrite run (QUEUE jf-3) |

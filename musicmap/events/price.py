@@ -28,7 +28,7 @@ def parse(text) -> dict | None:
     """Price text -> {"min", "max", "free"?, "plus"?, "adv"?, "door"?} or None when no price is stated."""
     if not isinstance(text, str) or not text.strip():
         return None
-    s = text.strip().lower()
+    s = re.sub(r"(?<=\$)(\d)o(?=\D|$)", r"\g<1>0", text.strip().lower())       # "$2O suggested": a letter O typed for zero (Barbès)
     amounts = [float(a or b) for a, b in AMOUNT_RX.findall(s)]
     rng = RANGE_RX.search(s)
     if rng and (s.lstrip().startswith("$") or "$" in s[:rng.end()]):

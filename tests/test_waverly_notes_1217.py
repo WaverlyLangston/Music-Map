@@ -47,3 +47,8 @@ def test_eventbrite_role_lines_and_repeated_list():
     assert S.lineup_from_text(t) == ["Assel Jean-Pierre Jr.", "Sheimyrah Mighty"]
     assert S.title_list_confirmed("2/14, Live You & Computer at littlefield", "rock featuring 2/14, Live You, and Computer.") == ["2/14", "Live You", "Computer"]
     assert S.title_list_confirmed("Dinner, Drinks & Jazz", "Dinner, drinks and more") == []
+
+
+def test_letter_o_typed_for_zero():
+    from musicmap.events import price
+    assert price.parse("$2O suggested")["min"] == 20.0 and price.parse("$5 or more")["min"] == 5.0 and price.parse("$2 off")["min"] == 2.0

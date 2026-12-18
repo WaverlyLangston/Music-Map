@@ -349,7 +349,10 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     elif f.get("excl_comedy"):                                                     # M3
         p = min(p, 0.3 if not f.get("live_tag") else 0.6)
     elif len(g) and "venue_site" in set(g["source"]) and f.get("perf_any") and (f.get("venue_music", 0) >= 0.5 or f.get("music_room")) \
-            and not any(f.get(k) for k in VS_DOUBT) \
+            and not any(f.get(k) for k in VS_DOUBT if not (
+                # a musician's biography that mentions theatre is no doubt at a room where nearly everything is music
+                k == "excl_theatre" and f.get("venue_music", 0) >= 0.9
+                and not re.search(r"theat(?:er|re)|musical|play\b", " ".join(g["title"].dropna()), re.I))) \
             and not LISTENING_RX.search(" ".join(g["title"].dropna())):                        # VS11
         # an accepted collector's own music filter was checked; at a room that mostly hosts music, with acts billed and
         # nothing pointing elsewhere, that is enough for likely_fit

@@ -1,6 +1,6 @@
-# Unmatched displayable performances — review list (2026-12-16)
+# Unmatched displayable performances — review list (2026-12-18)
 
-39 of 2167 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+39 of 2211 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
@@ -19,7 +19,7 @@
 | Chamber Music Society of Lincoln Center | 10 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
 | judgy baby | 5 | one_signal_only | Judgy Baby | False | name |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
-| Jazz at Lincoln Center | 3 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
+| Jazz at Lincoln Center | 3 | venue_ineligible | Jazz at Lincoln Center | | False | name,location |
 | David Geffen Hall, Lincoln Center | 2 | ambiguous | New York Philharmonic | False | name,location,platform |
 | the laundromat | 2 | one_signal_only | The Laundromat | False | name |
 | 314 Scholes | 1 | venue_ineligible | 314 Scholes | False | name,location,platform |
