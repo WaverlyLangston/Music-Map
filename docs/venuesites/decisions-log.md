@@ -56,3 +56,6 @@
 | Freddy's Bar | "Nose - Music": the suffix hid the act | config v5 title pattern "A - Music" |
 | Barbès | the feed has no performer field | `viewcy.py` v5: the title is the act when its own description says so ("Anbessa Orchestra is a seven piece group"). https://www.barbesbrooklyn.com/events loads the same Viewcy feed |
 | Littlefield, Chelsea Table & Stage (via Eventbrite) | lists repeated in the text, "Pianist: A / Vocalist: B" lines not read | `events/schema.py` `title_list_confirmed()`, `role_lines()`; takes effect at the next Eventbrite run (QUEUE jf-3) |
+- Found on the way: an instrument was treated as an ID, so Bryan Vargas and Francois Wiss (both "Guitar & Vocals") became one person (`eventdedupe/prep.py`);
+  "$2O" with a letter O was read as $2 (Barbès); Messer Chups' free Eventbrite page is only an RSVP, so no price is shown (`data/curated/events.csv`).
+- The four changed collectors gave the same result in two runs. No checker agent has looked at them since the change.

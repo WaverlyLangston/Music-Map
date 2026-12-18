@@ -13,7 +13,7 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 ## 1. January–February 2027 run
 | id | Item | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
-| jf-2 | Look at Mercury Lounge's two fixed shows (January 2 Two Headed Girl, January 29 Danz CM), and check a small sample per other platform | cloud | fetch | open | The seven changed collectors are checked; save samples in `scrapercheck/samples/` | [report](janfeb-2027-report.md) |
+| jf-2 | Check Blue Note, Wonderville, Freddy's Bar and Barbès after their 2026-12-17 repairs; look at Mercury Lounge's two fixed shows (January 2 Two Headed Girl, January 29 Danz CM), and check a small sample per other platform | cloud | fetch | open | The seven changed collectors are checked; save samples in `scrapercheck/samples/` | [report](janfeb-2027-report.md) |
 | jf-3 | Early January re-run of late listers: the venues and sources named in the report, NYC Jazz Record first, and Eventbrite (new lineup reading, 2026-12-17); then rebuild | cloud | none | open | After January 2 | [report](janfeb-2027-report.md) |
 | jf-5 | amNY and Brooklyn Paper calendars read only the first days of a month (13 and 9 rows, same in December) | cloud | none | open | Page through the rest of the calendar | [report](janfeb-2027-report.md) |
 
