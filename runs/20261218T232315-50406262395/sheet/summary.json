@@ -1,0 +1,112 @@
+{
+ "v_main_now": {
+  "none": 85,
+  "right": 41,
+  "partial": 1
+ },
+ "v_main_title_gate": {
+  "none": 98,
+  "right": 29
+ },
+ "v_f1": {
+  "none": 72,
+  "right": 37,
+  "wrong": 15,
+  "handles": 2,
+  "partial": 1
+ },
+ "v_f2_alone": {
+  "right": 85,
+  "none": 21,
+  "wrong": 13,
+  "partial": 8
+ },
+ "v_f1_f2": {
+  "right": 86,
+  "wrong": 24,
+  "none": 10,
+  "partial": 5,
+  "handles": 2
+ },
+ "by_tag": {
+  "dance performance, not a music show": {
+   "v_main_now": {
+    "none": 1
+   },
+   "v_f1_f2": {
+    "wrong": 1
+   }
+  },
+  "event name ok without performer names": {
+   "v_main_now": {
+    "right": 29
+   },
+   "v_f1_f2": {
+    "right": 24,
+    "wrong": 5
+   }
+  },
+  "placeholder title; venue's own calendar names the acts": {
+   "v_main_now": {
+    "none": 1
+   },
+   "v_f1_f2": {
+    "wrong": 1
+   }
+  },
+  "this is exactly right, title is performer": {
+   "v_main_now": {
+    "none": 27,
+    "right": 7
+   },
+   "v_f1_f2": {
+    "right": 32,
+    "wrong": 1,
+    "handles": 1
+   }
+  },
+  "title is event name but performer info was available in event image": {
+   "v_main_now": {
+    "right": 1
+   },
+   "v_f1_f2": {
+    "wrong": 1
+   }
+  },
+  "title is event name but performer info was in description": {
+   "v_main_now": {
+    "none": 20,
+    "right": 1
+   },
+   "v_f1_f2": {
+    "wrong": 10,
+    "none": 6,
+    "right": 4,
+    "partial": 1
+   }
+  },
+  "title is multiple performer names": {
+   "v_main_now": {
+    "right": 1,
+    "none": 1
+   },
+   "v_f1_f2": {
+    "handles": 1,
+    "none": 1
+   }
+  },
+  "title is performer name but requires editing first": {
+   "v_main_now": {
+    "none": 35,
+    "right": 2,
+    "partial": 1
+   },
+   "v_f1_f2": {
+    "right": 26,
+    "wrong": 5,
+    "partial": 4,
+    "none": 3
+   }
+  }
+ }
+}
