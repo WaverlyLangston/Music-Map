@@ -37,6 +37,22 @@ def to24(s) -> str | None:
     return F.hhmm(F._mins(*m.groups())) if m else None
 
 
+def low(p) -> float | None:
+    if not isinstance(p, str):
+        return None
+    if re.search(r"\bfree\b", p, re.I) and "$" not in p:
+        return 0.0
+    v = [float(x) for x in re.findall(r"\$\s?(\d+(?:\.\d+)?)", p)]
+    return min(v) if v else None
+
+
+def price_agree(a, b) -> str:
+    x, y = low(a), low(b)
+    if x is None or y is None:
+        return ""
+    return "same" if abs(x - y) <= 1 else ("within 15%" if abs(x - y) <= 0.15 * max(x, y) else "differs")
+
+
 def overlap(a: list[str], b: list[str]) -> str:
     if not a or not b:
         return "n/a"
@@ -110,8 +126,10 @@ def main():
                 t_verdict = "others split"
         # F3 price
         pr_now = e["price"] if isinstance(e["price"], str) else ""
-        pnew, pwhy = None, ""
+        pnew, pwhy, pany = None, "", None
         for x in pg:
+            if pany is None:
+                pany = F.f3_price(x, x["plat"])["price"]
             r = F.f3_price(x, x["plat"])
             if r["price"]:
                 pnew, pwhy = r["price"], f"{x['plat']}: {r['why']}"
@@ -127,7 +145,8 @@ def main():
             structured_vs_other_records=overlap(fixed_s, other_names),
             start_now=st, f3_start=tnew, f3_why=twhy, other_starts=json.dumps(starts), time_check=t_verdict,
             price_now=pr_now, f3_price=pnew if not pr_now else "", f3_price_why=pwhy if not pr_now else "",
-            other_prices="; ".join(oprices)))
+            other_prices="; ".join(oprices), f3_price_where_map_has_one=pany if pr_now else "",
+            price_agrees=price_agree(pany, pr_now) if pr_now and pany else ""))
     R = pd.DataFrame(rows)
     R.to_csv(out / "events.csv", index=False)
     summ = {
@@ -140,6 +159,9 @@ def main():
         "structured_vs_other_records": R.structured_vs_other_records.value_counts().to_dict(),
         "time_changes": R.time_check.replace("", pd.NA).dropna().value_counts().to_dict(),
         "prices_added": int((R.f3_price.fillna("") != "").sum()),
+        "prices_added_vs_other_records": R[(R.f3_price.fillna("") != "")].apply(
+            lambda r: price_agree(r.f3_price, r.other_prices) or "no other price", axis=1).value_counts().to_dict(),
+        "price_where_map_already_has_one": R.price_agrees.replace("", pd.NA).dropna().value_counts().to_dict(),
     }
     (out / "summary.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps(summ, indent=1))

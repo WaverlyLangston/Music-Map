@@ -132,7 +132,7 @@ def write(d: Path, n: int, g: dict, fetched: str) -> tuple[int, bool]:
     text = (g.get("text") or "")[:MAX_CHARS]
     lines += ["===== TEXT =====", text, "===== LINKS (text -> href) ====="]
     lines += [f"{t} -> {h}" for t, h in g.get("links") or []]
-    (d / f"{n}.txt").write_text("\n".join(lines))
+    (d / f"{n}.txt").write_text("\n".join(lines), encoding="utf-8", errors="replace")   # pages can hold stray surrogates
     return len(text), bool(BOT_RX.search(text[:5000]))
 
 
