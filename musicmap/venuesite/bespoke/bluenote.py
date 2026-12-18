@@ -102,7 +102,7 @@ def lineup(desc_el, night: date, title: str) -> list[dict]:
         return []
     p = desc_el.find("p")
     if p is None:
-        return []
+        return _lineup_parens(desc_el.get_text(" "))
     for br in p.find_all("br"):
         br.replace_with("\x00")
     lines = [re.sub(r"[\s\xa0]+", " ", x).strip() for x in p.get_text("").split("\x00")]

@@ -16,6 +16,15 @@ def test_blue_note_name_and_instrument_in_brackets():
     assert _lineup_parens("She toured with John Doe (guitar) for years. Later Jane Roe (piano) joined the label.") == []
 
 
+def test_blue_note_lineup_outside_a_paragraph():
+    from datetime import date
+    from bs4 import BeautifulSoup
+    from musicmap.venuesite.bespoke.bluenote import lineup
+    for h in ("<div>Featuring<br>Francois Wiss (Guitar &amp; Vocals)<br>Bryan Vargas (Guitar &amp; Vocals)</div>",
+              "<div><p>Featuring</p><p>Francois Wiss (Guitar &amp; Vocals)</p><p>Bryan Vargas (Guitar &amp; Vocals)</p></div>"):
+        assert names(lineup(BeautifulSoup(h, "lxml").div, date(2027, 1, 23), "X")) == ["Francois Wiss", "Bryan Vargas"]
+
+
 def test_wonderville_handles():
     t = ["Normal Guy @normalguymakesmusic & NOMAD @stupidblackid are heading back. With DORIS @frankdorrey & Greyhound @wontbleeedme."]
     assert names(handle_lineup(t)) == ["Normal Guy", "NOMAD", "DORIS", "Greyhound"]
