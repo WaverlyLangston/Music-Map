@@ -64,7 +64,24 @@ def inline_lineup(lines: list[str]) -> list[dict]:
             res.append({"name": n, "instrument": i})
     return res
 
-VERSION = 4
+ACT_WORDS = (r"band|group|trio|quartet|quintet|sextet|septet|octet|duo|ensemble|orchestra|collective|project|singer|vocalist|"
+             r"songwriter|musician|guitarist|pianist|drummer|bassist|violinist|fiddler|trumpeter|saxophonist|accordionist|percussionist|"
+             r"trombonist|clarinetist|cellist|composer|bandleader")
+
+
+def title_is_act(title: str, desc: str | None) -> str | None:
+    """v5 (config title_act_from_description; Barbès): the title is the act when the description itself says so, 'Anbessa
+    Orchestra is a seven piece group …'. Returns the act's name as the description writes it, else None."""
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", title or "").strip()
+    if len(t) < 3:
+        return None
+    text = re.sub(r"\s+", " ", " ".join(html_lines(desc)))
+    m = re.search(r"(?:^|(?<=[.!?] )|(?<=[\s“\"]))(" + re.escape(t) + r")[”\"]?(?:\s*\([^)]*\)|,[^.!?]{0,60},)?\s+(?:is|are|was)\s+[^.!?]{0,140}?\b(?:" +
+                  ACT_WORDS + r")s?\b", text, re.I)
+    return m.group(1) if m else None
+
+
+VERSION = 5
 API = "https://www.viewcy.com/api/o/{org}/courses"
 PRICE_LINE = re.compile(r"\$\s?\d")
 
@@ -86,7 +103,7 @@ def price_line(desc: str | None) -> str | None:
     return None
 
 
-def items_from(j: dict, source_url: str, fetched_at: str | None = None) -> list[dict]:
+def items_from(j: dict, source_url: str, fetched_at: str | None = None, title_act: bool = False) -> list[dict]:
     out = []
     for c in j.get("data") or []:
         desc = c.get("description")
@@ -105,6 +122,9 @@ def items_from(j: dict, source_url: str, fetched_at: str | None = None) -> list[
         alt = inline_lineup(html_lines(desc))
         if len(alt) > len(perfs):
             perfs = alt
+        act = None if perfs or not title_act else title_is_act(c.get("name") or "", desc)
+        if act:
+            perfs = [{"name": act, "instrument": None, "name_basis": "lineup"}]
         title_l = (c.get("name") or "").lower()
         for p in perfs:
             p["role"] = "headliner" if p["name"].lower() in title_l else "band"
@@ -131,4 +151,4 @@ def collect(ctx, cfg: dict) -> list[dict]:
         return []
     if j.get("has_more"):
         ctx.stats["errors"].append("viewcy: has_more=true (pagination not implemented)")
-    return items_from(j, p.url, p.fetched_at)
+    return items_from(j, p.url, p.fetched_at, bool(cfg.get("title_act_from_description")))

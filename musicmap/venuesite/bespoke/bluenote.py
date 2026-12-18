@@ -19,6 +19,7 @@ from datetime import date, timedelta
 from bs4 import BeautifulSoup
 
 from ..extract import times_in
+from ..plat.squarespace_events import INSTR_RX
 from ..settings import WINDOW_END, WINDOW_START
 
 BASE = "https://www.bluenotejazz.com/nyc"
@@ -108,7 +109,7 @@ def lineup(desc_el, night: date, title: str) -> list[dict]:
     rx = re.compile(r"^([A-Za-z][A-Za-z /&.'-]{1,40}):\s*([^():$]+?)\s*(\(([^)]*)\))?$")
     hits = [rx.match(x) for x in lines if x]
     if sum(1 for h in hits if h) < 2:
-        return _lineup_name_first(lines, night, title)
+        return _lineup_name_first(lines, night, title) or _lineup_parens(desc_el.get_text(" "))
     out = []
     for h in hits:
         if not h:
@@ -159,6 +160,26 @@ def _lineup_name_first(lines: list[str], night: date, title: str) -> list[dict]:
     if not any(x["role"] == "headliner" for x in out):
         out = [{**x, "role": "unknown"} for x in out]
     return out
+
+
+PAREN_ENTRY = re.compile(r"(?P<name>[A-ZÀ-Þ][\w.'’-]*(?:\s+[A-ZÀ-Þ][\w.'’-]*){1,4})\s*\((?P<inst>[^()]{3,50})\)")
+
+
+def _lineup_parens(text: str) -> list[dict]:
+    """Third form (v2, Waverly's note 2026-12-17): 'Featuring Francois Wiss (Guitar & Vocals) Bryan Vargas (Guitar & Vocals)'.
+    At least two entries in a row, each with an instrument in brackets and nothing but separators between them."""
+    text = re.sub(r"[\s\xa0]+", " ", text)
+    run, best, end = [], [], None
+    for m in PAREN_ENTRY.finditer(text):
+        if not INSTR_RX.search(m.group("inst")):
+            continue
+        if end is not None and not re.fullmatch(r"[\s,;&•|/+-]*(?:and\s+|with\s+)?", text[end:m.start()], re.I):
+            run = []
+        name = re.sub(r"^(?:featuring|with|feat\.?)\s+", "", m.group("name"), flags=re.I)
+        run.append({"name": name, "role": "unknown", "instrument": m.group("inst").strip()})
+        end = m.end()
+        best = run if len(run) > len(best) else best
+    return best if len(best) >= 2 else []
 
 
 def parse_event(html: str, url: str, near: date) -> dict:

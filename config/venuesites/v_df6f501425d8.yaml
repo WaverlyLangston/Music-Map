@@ -1,7 +1,7 @@
 # Barbès: Wix site; the EVENTS page embeds a Viewcy iframe (viewcyembed.com/barbes/...) fed by the Viewcy API
 venue_id: v_df6f501425d8
 name: Barbès
-config_version: 1
+config_version: 2
 status: accepted
 min_interval: 2
 sources:
@@ -9,4 +9,5 @@ sources:
     tier: 2
     url_role: venue_calendar
     org: barbes
-note: Viewcy API (upcoming only, one request). Price only from the description line ("$20 suggested"); ticket prices incl. fees in extras. No lineup field -> performers empty.
+    title_act_from_description: true
+note: Viewcy API (upcoming only, one request). Price only from the description line ("$20 suggested"); ticket prices incl. fees in extras. No lineup field: performers from a lineup in the description, or the title when the description says it is the act (v2). The venue's own page, https://www.barbesbrooklyn.com/events (Waverly, 2026-12-17), shows this same Viewcy feed.

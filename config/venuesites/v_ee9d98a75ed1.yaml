@@ -1,7 +1,7 @@
 # Freddy's Bar: round 2 phase 2 batch 1 (group A)
 venue_id: v_ee9d98a75ed1
 name: Freddy's Bar
-config_version: 4
+config_version: 5     # v5: 'Nose - Music' is the act Nose (Waverly, 2026-12-17)
 status: accepted
 min_interval: 2
 sources:
@@ -17,3 +17,7 @@ sources:
     in the frontroom|paintings|new material night|solstice holiday)\b
   times_from_text: true
 note: 'Squarespace events collection. (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude title filter, venue-specific).'
+title_performers:
+  patterns:
+  - ^(?P<headliner>.+?)\s+[-–—]\s+music$
+  sep: \s*(?:,|\s/\s)\s*

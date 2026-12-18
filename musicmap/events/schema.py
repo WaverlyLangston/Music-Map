@@ -318,6 +318,36 @@ LINEUP_HEAD_RX = re.compile(r"(?:^|\n)\s*(?:line[\s-]?up|lineup|featuring|perfor
                             r"music by|djs?|live)\s*[:\-–]\s*(.+?)(?:\n\s*\n|$)", re.I | re.S)
 
 
+ROLE_LINE_RX = re.compile(r"(?:^|\n)\W*(?:(?:featured|lead|guest|special guest)\s+)?(?:vocalists?|vocals?|singers?|pian(?:ist|o)|keys|keyboards?|"
+                          r"guitar(?:ist)?|bass(?:ist)?|drum(?:mer|s)|percussion(?:ist)?|sax(?:ophone|ophonist)?|trumpet(?:er)?|trombon(?:e|ist)|"
+                          r"violin(?:ist)?|viola|cello|cellist|flut(?:e|ist)|clarinet(?:ist)?|harp(?:ist)?|band\s?leader)"
+                          r"(?:\s*(?:&|/|and)\s*\w+)?\s*:\s*([^\n:]{3,60})(?=\n|$)", re.I)
+
+
+def role_lines(t: str) -> list[str]:
+    """'Pianist: A' / 'Vocalist: B' lines (Waverly's note on "Caribbean Currents", 2026-12-17); at least two, and never the
+    label itself as part of the name. Directors and producers have other labels and are not performers."""
+    out = []
+    for x in ROLE_LINE_RX.findall(t):
+        for n in re.split(r"\s*(?:,|&|\band\b)\s*(?=[A-ZÀ-Þ])", x.strip()):
+            c = clean_performer(n)
+            if c and len(c.split()) <= 5 and c not in out:
+                out.append(c)
+    return out if len(out) >= 2 else []
+
+
+def title_list_confirmed(title, text) -> list[str]:
+    """"2/14, Live You & Computer" with "featuring 2/14, Live You, and Computer" in the text: the title is a list of acts only
+    when the text repeats the same list after 'featuring' / 'with performances by' (Waverly's note, 2026-12-17)."""
+    t = re.sub(r"\s+(?:at|@)\s+[^,&]+$", "", str(title or ""), flags=re.I)
+    names = [x.strip() for x in re.split(r"\s*(?:,|\s&\s|\sand\s|\s\+\s)\s*", t) if x.strip()]
+    if len(names) < 3:
+        return []
+    body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(text or "")))
+    rx = r"(?:featuring|performances by|live music from|music by):?\s+" + r"\s*,?\s*(?:and|&|,)\s*".join(re.escape(n) for n in names)
+    return names if re.search(rx, body, re.I) else []
+
+
 def lineup_from_text(raw) -> list[str]:
     """Free text tier: performers from an explicit 'Line-up:' / 'Featuring:' block in a description or lineup field."""
     if not raw:
@@ -328,6 +358,8 @@ def lineup_from_text(raw) -> list[str]:
         t = re.sub(r"<[^>]+>", " ", t)
     import html
     t = html.unescape(t)
+    if roles := role_lines(t):
+        return roles
     m = LINEUP_HEAD_RX.search(t)
     block = m.group(1) if m else (t if len(t) < 300 and t.count("\n") >= 1 and not re.search(r"[.!?]\s", t) else "")
     names = []
@@ -483,6 +515,9 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
             if got:
                 plist = [{"name": n, "name_basis": basis} for n in got]
                 break
+    if not plist:
+        got = title_list_confirmed(ev.get("title"), " ".join(str(ev.get(k) or "") for k in ("subtitle", "description")))
+        plist = [{"name": n, "name_basis": "lineup_field"} for n in got]
     assign_roles(plist)
     blob = " ".join(x for x in [ev.get("title"), ev.get("subtitle"), desc, ev.get("category"),
                                 " ".join(ev.get("tags") or [])] if x)

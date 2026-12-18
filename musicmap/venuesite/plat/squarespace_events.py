@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 15
+VERSION = 16
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -328,8 +328,8 @@ def handle_lineup(lines: list[str]) -> list[dict]:
         if not re.match(HANDLE_NAME + r"\s+@[\w.]+", ln):
             continue
         for m in re.finditer(r"(?:^|(?<=\s))(" + HANDLE_NAME + r")\s+@[\w.]+", ln):
-            n = m.group(1).strip()
-            if n and n.lower() not in [x["name"].lower() for x in out]:
+            n = re.sub(r"^(?:With|Featuring|Feat\.?|Plus|And)\s+(?=\w)", "", m.group(1).strip())     # 'With DORIS @…' (Wonderville)
+            if n and not re.search(r"\b(?:by|photos?|flyer|poster)\s*:?\s*$", ln[:m.start(1)], re.I) and n.lower() not in [x["name"].lower() for x in out]:
                 out.append({"name": n, "instrument": None})
     return out if len(out) >= 3 else []
 
@@ -546,7 +546,8 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         perfs = label_lineup(body_lines or ex_lines)
         labeled = bool(perfs)
     if not perfs and cfg.get("lineup_links"):
-        perfs = link_lineup(body_lines or ex_lines, ev.get("title") or "")
+        perfs = link_lineup(body_lines or ex_lines, ev.get("title") or "") or (
+            handle_lineup(body_lines or ex_lines) if cfg.get("lineup_handles_last") else [])
         labeled = bool(perfs)
     from ..extract import name_in
     # v5: the title's lead (before '|', ':', 'ft.', 'feat', 'with') names the headliner; names after ft./feat./with

@@ -1211,10 +1211,11 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
             if hits:
                 put_acts(hits, "known performer in title", "; ".join(
                     f"{a}: {TR.match_known(a)['how']}, {TR.match_known(a)['level']}" for a in hits)[:200])
-    if ans and ans["decision"] == "genre" and shown.get("name") and not shown.get("performers"):
-        basis["performers"] = "genre title"          # a person said so: shown by its title, price or not
+    if ans and ans["decision"] in ("genre", "name") and shown.get("name") and not shown.get("performers"):
+        basis["performers"] = "genre title" if ans["decision"] == "genre" else "title only"     # a person said so
         return basis
-    if not shown.get("price"):
+    # Waverly 2026-12-17: a missing price holds nothing back (some events are free); a link must be there to find out
+    if not (shown.get("price") or shown.get("ticket_url") or shown.get("info_url")):
         return basis
     # ES10: no event name, but the lineup is confident and seen repeatedly -> the performers are the name
     if not shown.get("name") and shown.get("performers") and "RA club listing" not in (fr["fit_reasons"] or ""):  # M5
@@ -1374,7 +1375,7 @@ def main():
         req = ["date", "venue_name", "name", "performers"]
         basis = let_through(rec, shown, g, pf, venues, name_index, fr)
         missing = [f for f in FIELDS if not shown.get(f)]
-        req_missing = [f for f in req if not shown.get(f) and not (f == "performers" and basis["performers"] == "genre title")]
+        req_missing = [f for f in req if not shown.get(f) and not (f == "performers" and basis["performers"] in ("genre title", "title only"))]
         fit_ok = fr["fit_class"] in ("fit", "likely_fit")
         reasons = [f"missing:{f}" for f in req_missing] + ([] if fit_ok else [f"fit:{fr['fit_class']}"])
         disp = (lambda f: rec[f]["display_value"] if rec.get(f) and shown.get(f) else None)
