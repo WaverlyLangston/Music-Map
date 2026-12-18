@@ -1,6 +1,6 @@
 /** Map page data rules (pure): today's shows by venue, card text, venue suggestions for the map search. */
 import type { AppEvent, Venue } from '../data/load';
-import { compareByStart, isToday, now } from './time';
+import { addDays, compareByStart, isToday, now, nyWallToInstant, todayDate } from './time';
 import { fold } from './search';
 
 export interface TodayIndex {
@@ -23,6 +23,23 @@ export function todayIndex(events: AppEvent[], venueById: Map<string, Venue>, at
   for (const l of byVenue.values()) l.sort(compareByStart);
   const venues = [...byVenue.keys()].map((id) => venueById.get(id)!).sort((a, b) => (a.id < b.id ? -1 : 1));
   return { venues, byVenue, count };
+}
+
+/** The chosen night if it is still ahead, else null (tonight): a stored date that has come or gone means tonight. */
+export function chosenNight(date: string | null | undefined, at: Date = now()): string | null {
+  return date && /^\d{4}-\d\d-\d\d$/.test(date) && date > todayDate(at) ? date : null;
+}
+
+/** The moment a night is seen from: now for tonight, else just before 6 am that day, so the whole night is ahead. */
+export function nightMoment(date: string | null | undefined, at: Date = now()): Date {
+  const d = chosenNight(date, at);
+  return d ? nyWallToInstant(d, '05:59') : at;
+}
+
+/** The night `step` days from the one shown, kept between tonight (null) and the last date with data. */
+export function stepNight(date: string | null, step: number, last: string, at: Date = now()): string | null {
+  const next = addDays(chosenNight(date, at) ?? todayDate(at), step);
+  return chosenNight(next > last ? last : next, at);
 }
 
 /** The card's acts line, as the export wrote it. */

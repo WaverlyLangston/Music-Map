@@ -7,17 +7,18 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Page } from './Page';
 import { SearchBar } from '../components/SearchBar';
+import { NightPicker } from '../components/NightPicker';
 import { VenueSheet } from '../components/EventSheet';
 import { session, updatePage, setScroll, type Origin } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
 import { consumeMapFocus } from '../state/mapFocus';
 import { appData, appDataError, ensureAppData } from '../data/store';
 import { dataUrl, type AppEvent, type Venue } from '../data/load';
-import { compareByStart } from '../logic/time';
+import { compareByStart, formatDate, nightOf, todayDate } from '../logic/time';
 import { firstView, searchView, spanOf, type ZoomCandidate } from '../logic/zoom';
 import { fallbackPoint } from '../logic/fallback';
 import { inNYC, meters, type LonLat } from '../logic/geo';
-import { todayIndex, cardActs, cardTime, venueMatches, exactVenue, type TodayIndex } from '../logic/mapdata';
+import { todayIndex, chosenNight, nightMoment, stepNight, cardActs, cardTime, venueMatches, exactVenue, type TodayIndex } from '../logic/mapdata';
 import { createRoutingClient, type RoutingClient } from '../routing/client';
 import type { RouteResult } from '../routing/worker';
 import type { MapEngine, CompItem, Insets } from '../map/engine';
@@ -56,6 +57,10 @@ function getPosition(timeout: number): Promise<LonLat | null> {
     );
   });
 }
+
+/** The shows of the night the map is on (tonight unless another was picked). */
+const tonightOr = (d: NonNullable<typeof appData.value>): TodayIndex =>
+  todayIndex(d.events.events, d.venueById, nightMoment(session.value.map.date));
 
 const lonlat = (o: Origin | Venue): LonLat => [o.lon, o.lat];
 
@@ -131,7 +136,7 @@ export function MapPage({ visible }: { visible: boolean }) {
   // ---- today's shows (recomputed when the data arrives)
   useEffect(() => {
     if (!data) return;
-    today.current = todayIndex(data.events.events, data.venueById);
+    today.current = tonightOr(data);
     if (ready && engine) void engine.setTodayVenues(today.current.venues.map((v) => ({ id: v.id, lon: v.lon, lat: v.lat })));
   }, [data, ready]);
 
@@ -144,7 +149,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       let home: Origin;
       if (pos && inNYC(pos)) home = { lon: pos[0], lat: pos[1], kind: 'user' };
       else {
-        const idx = today.current ?? todayIndex(data.events.events, data.venueById);
+        const idx = today.current ?? tonightOr(data);
         const p = fallbackPoint(idx.venues) ?? DEFAULT_HOME;
         engine?.setMarkers(p, null, p); // show "you" early; snapped onto a street below
         const snapped = await getRouter().nearest(p).catch(() => null);
@@ -175,7 +180,14 @@ export function MapPage({ visible }: { visible: boolean }) {
   useEffect(() => {
     if (!m.focusRequest || !ready || !data || !homeReady) return;
     const req = consumeMapFocus();
-    if (req) void selectVenue(req.venueId, { fit: true, eventId: req.eventId });
+    if (!req) return;
+    const ev = req.eventId ? data.eventById.get(req.eventId) : undefined;
+    if (ev && chosenNight(nightOf(ev)) !== chosenNight(m.date)) {
+      // a show on another night: the map turns to that night first
+      updatePage('map', { date: chosenNight(nightOf(ev)) });
+      today.current = tonightOr(data);
+      void compose('first', { keepCamera: true }).then(() => selectVenue(req.venueId, { fit: true, eventId: req.eventId }));
+    } else void selectVenue(req.venueId, { fit: true, eventId: req.eventId });
   }, [focusSeq, ready, data, homeReady]);
 
   // ---- the sheet was closed (back gesture, close button, drag): drop the selection too
@@ -237,7 +249,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const origin = st.origin;
     if (!eng || !d || !origin) return;
     const my = ++token.current;
-    const idx = today.current ?? todayIndex(d.events.events, d.venueById);
+    const idx = today.current ?? tonightOr(d);
     today.current = idx;
     const o = lonlat(origin);
     const home = st.home ? lonlat(st.home) : o;
@@ -246,7 +258,8 @@ export function MapPage({ visible }: { visible: boolean }) {
     eng.setGlow(st.mode === 'browse');
 
     if (!idx.venues.length) {
-      eng.showQuiet('no shows tonight|try search for another night');
+      const night = chosenNight(st.date);
+      eng.showQuiet(night ? `no shows ${formatDate(night)}|try another night` : 'no shows tonight|try another night');
       if (DEBUG) lastView = { kind, origin: o, ids: [], meters: [], all: [], todayVenues: 0, todayEvents: [] };
       if (!opts.keepCamera) eng.frame(o, [], insets(false), { minSpan: 1400 });
       baseItems.current = [];
@@ -362,6 +375,18 @@ export function MapPage({ visible }: { visible: boolean }) {
     engine?.setGlow(true);
   }
 
+  /** Show another night: same origin, new composition. */
+  function showNight(date: string | null) {
+    const d = appData.value;
+    const st = session.value.map;
+    if (!d || chosenNight(date) === chosenNight(st.date)) return;
+    token.current++;
+    if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    updatePage('map', { date: chosenNight(date), selectedVenue: null, mode: 'composition', camera: null });
+    today.current = tonightOr(d);
+    void compose(st.origin?.kind === 'search' ? 'search' : 'first');
+  }
+
   function reset() {
     const st = session.value.map;
     if (!st.home) return;
@@ -446,6 +471,7 @@ export function MapPage({ visible }: { visible: boolean }) {
 
   // ------------------------------------------------------------------------------------------------------------
 
+  const night = chosenNight(m.date);
   const selected = m.selectedVenue && data ? data.venueById.get(m.selectedVenue) ?? null : null;
   const sheetEvents = (() => {
     if (!selected || !data) return [];
@@ -457,7 +483,7 @@ export function MapPage({ visible }: { visible: boolean }) {
 
   return (
     <Page id="map" visible={visible} label="Map" class="map-page">
-      <div ref={rootRef} class="map-root" aria-label="Map of tonight's shows" role="region" />
+      <div ref={rootRef} class="map-root" aria-label={night ? `Map of shows on ${formatDate(night)}` : "Map of tonight's shows"} role="region" />
 
       <Logo class="map-logo" />
 
@@ -480,6 +506,15 @@ export function MapPage({ visible }: { visible: boolean }) {
               </li>
             ))}
           </ul>
+        )}
+        {data && !suggestOpen && (
+          <NightPicker
+            night={night}
+            today={todayDate()}
+            last={data.events.range.to}
+            onPick={showNight}
+            onStep={(n) => showNight(stepNight(m.date, n, data.events.range.to))}
+          />
         )}
         {message && (
           <p class="map-message card" role="status">
@@ -512,6 +547,7 @@ export function MapPage({ visible }: { visible: boolean }) {
         onScroll={(y) => setScroll('sheet:map', y)}
         venue={selected}
         events={sheetEvents}
+        emptyNote={night ? `No shows here ${formatDate(night)}.` : undefined}
       />
     </Page>
   );

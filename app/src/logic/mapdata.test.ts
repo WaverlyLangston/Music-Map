@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { todayIndex, cardActs, cardTime, venueMatches, exactVenue } from './mapdata';
+import { todayIndex, chosenNight, nightMoment, stepNight, cardActs, cardTime, venueMatches, exactVenue } from './mapdata';
 import { nyWallToInstant } from './time';
 import type { AppEvent, Venue } from '../data/load';
 import type { EventShow } from '../data/load';
@@ -67,5 +67,24 @@ describe('venue search on the map', () => {
     expect(exactVenue(V, 'bowery ballroom')?.id).toBe('v2');
     expect(exactVenue(V, 'The Blue Note')?.id).toBe('v3');
     expect(exactVenue(V, 'blue')).toBeNull();
+  });
+});
+
+describe('choosing a night', () => {
+  const at = nyWallToInstant('2026-12-18', '21:00');
+  const ev = (id: string, date: string, startAt: string | null) => ({ id, v: 'v1', date, startAt, show: {} }) as unknown as AppEvent;
+  const venues = new Map([['v1', { id: 'v1', name: 'A', aliases: [] } as unknown as Venue]]);
+  it('shows the whole night, after-midnight sets included', () => {
+    const evs = [ev('a', '2027-01-09', '2027-01-09T14:00'), ev('b', '2027-01-09', '2027-01-10T00:30'), ev('c', '2027-01-09', null),
+      ev('x', '2027-01-08', '2027-01-09T01:00'), ev('y', '2027-01-10', '2027-01-10T20:00')];
+    const idx = todayIndex(evs, venues, nightMoment('2027-01-09', at));
+    expect(idx.byVenue.get('v1')!.map((e) => e.id)).toEqual(['a', 'b', 'c']);
+  });
+  it('a date that has come or gone means tonight; steps stay inside the data', () => {
+    expect(chosenNight('2026-12-18', at)).toBeNull();
+    expect(nightMoment('2026-12-01', at)).toBe(at);
+    expect(stepNight(null, 1, '2027-02-28', at)).toBe('2026-12-19');
+    expect(stepNight('2026-12-19', -1, '2027-02-28', at)).toBeNull();
+    expect(stepNight('2027-02-28', 1, '2027-02-28', at)).toBe('2027-02-28');
   });
 });

@@ -134,7 +134,7 @@ export function EventSheet({ event, canShowOnMap = true, ...s }: SheetCommon & {
  * The map's dot sheet: venue name + address, then `events` in the order given (the map passes the venue's
  * events today, sorted with `compareByStart`). `children` render under the list (e.g. a note when empty).
  */
-export function VenueSheet({ venue, events, children, ...s }: SheetCommon & { venue: Venue | null; events: AppEvent[]; children?: ComponentChildren }) {
+export function VenueSheet({ venue, events, emptyNote, children, ...s }: SheetCommon & { venue: Venue | null; events: AppEvent[]; emptyNote?: string; children?: ComponentChildren }) {
   return (
     <Sheet
       open={s.open && !!venue}
@@ -152,7 +152,7 @@ export function VenueSheet({ venue, events, children, ...s }: SheetCommon & { ve
               <EventBlock event={viewOf(e, venue)} />
             </li>
           ))}
-          {!events.length && <li class="faint event-none">No more shows here today.</li>}
+          {!events.length && <li class="faint event-none">{emptyNote ?? 'No more shows here today.'}</li>}
         </ol>
       )}
       {children}

@@ -196,3 +196,7 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   no suggestion list (datalists removed, `suggestions()` dropped). The time-filter note moved out of the editor to a
   line under the filters, shown while a time is set, so the time editor is the same size as the date editor
   (142 px at 390 px wide). Street labels: setlist stays the default; `?labels=ticket` noted as the best alternative.
+- 2026-12-18 — **Night control on the map (Waverly wants to explore January and February on the map):** `NightPicker.tsx`
+  under the search bar, `session.map.date` (null = tonight), `logic/mapdata.ts` `chosenNight` / `nightMoment` / `stepNight`.
+  A future night is drawn as seen from 05:59 that morning, so every show of the night is ahead. "Show on map" from search
+  turns the map to the show's night. Checked at 390 × 844 and 1280 × 800 on tonight, Dec 19, Jan 9 and Feb 13.

@@ -22,7 +22,7 @@ grey-area tests), and are applied in two places:
 | M7 | **Five boroughs only** | dropped: ZIP/coordinates outside NYC, a non-NYC city, or DoNYC's "at X in City, Day" line | forced `out` (category "outside NYC") |
 | M8 | **Grey areas are borderline** (kept, not displayed): Nutcracker/ballet, opera, Lessons & Carols / carol sings, drag or cabaret with singing, piano-bar singalongs. A jazz/band take on the Nutcracker is a concert, and a venue *named* "… Piano Bar" doesn't count | kept | `fit`/`likely_fit` lowered to `borderline` |
 | M9 | **Collect broadly:** borderline listings are kept with their evidence; only clearly-out listings are dropped | — | — |
-| M10 | **What the map shows:** only `fit` or `likely_fit` events (confidence ≥ 0.86) that also have a confident date, venue name, event name and performers | — | `displayable` flag |
+| M10 | **What the map shows:** only `fit` or `likely_fit` events (confidence ≥ 0.86) that also have a confident date, venue name, event name and performers (exceptions: rules ES10–ES12 and ES14 in [rules.md](../rules.md)) | — | `displayable` flag |
 
 Class cut-offs (from `data/eventdisplay/review/fit_model.json`): fit ≥ 0.95, likely_fit ≥ 0.86, borderline ≥ 0.45,
 unlikely_fit ≥ 0.05, otherwise out.
@@ -33,6 +33,8 @@ unlikely_fit ≥ 0.05, otherwise out.
 | 2026-12-01 | No comedy, karaoke, Broadway, dueling pianos, plays or trivia; DJs only if vinyl or composer; any live music counts | Waverly, venue planning chat ([prompts](../venues/prompts/README.md)) |
 | 2026-12-02 | Same criteria for events; "use the same vinyl and composer rule for djs as before"; five boroughs, December | Waverly, event collection planning ([prompts/README.md](prompts/README.md)) |
 | 2026-12-03 | Map fit added to display: confidence that an event is "appropriate for my map"; only fit/likely fit displayed | Waverly, event display planning |
+| 2026-12-12 | Drag or burlesque nights count when their own text bills a DJ or dance party (VS12) | Waverly |
+| 2026-12-16 | No filter on act names; a genre as the title is enough (ES8, ES11) | Waverly |
 | 2026-12-03 | **v2:** M2 forced out, M5 forced out, M7 also applied at collection, M8 grey areas borderline | Waverly accepted Claude's proposed defaults (playbook request) |
 
 **Effect of v2 on the December data** (rebuild of 2026-12-03): 43 events changed class (35 DJ nights unlikely → out,

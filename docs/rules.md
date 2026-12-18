@@ -8,6 +8,22 @@ and add the date in the "Since" column.
 Rule kinds: **D** definition · **F** filter (what is kept or dropped) · **P** priority (which value wins) · **T**
 threshold · **S** display (what is shown and how).
 
+Last full check against the code: 2026-12-18. "(Waverly)" marks a decision she made; the dated discussion is in the
+[decisions log](venuesites/decisions-log.md).
+
+## From gather to map, in short
+
+| Step | What happens | Rules |
+|---|---|---|
+| 1. Gather | Event sites, ticket sellers and accepted venue websites are read for the dates in the window. Clearly non-music and non-NYC listings are dropped; everything else is kept with its evidence. | G4–G8, M1–M9, E1–E3, VS0, VS5–VS10 |
+| 2. Clean | Prices, times, lineups and titles are turned into one format. | P1, P7, E-NJR, VS6, VS12–VS14 |
+| 3. Merge | Sightings of the same show become one event; early and late sets stay separate shows. | ED1–ED7, ES13 |
+| 4. Choose values | For each field the best-supported value wins: Waverly's facts, then the venue's own site, then ticket sellers, then other sites. Sources that disagree leave the field blank. | G1–G3, VS1–VS4, T1–T8, P2–P6, ES3–ES7, ES9 |
+| 5. Is it music? | Every event gets a music score; only `fit` and `likely_fit` go on. | M1–M10, VS11, VS12, ES8 |
+| 6. Complete enough? | Date, venue, event name and performers must be confident. Three stand-ins are allowed. **Time and price may be missing.** | ES1, ES2, ES10–ES12, ES14 |
+| 7. Place it | The event is matched to one venue with a confident address and pin. | L1–L6, VS3, VS8 |
+| 8. Show it | One file holds the exact words the app shows; the map draws one night at a time. | A1–A10, MAP1–MAP9 |
+
 ## G — General (every pipeline)
 
 | Id | Kind | Rule | Where | Since |
@@ -15,11 +31,14 @@ threshold · **S** display (what is shown and how).
 | G1 | P | Accuracy before coverage: a blank is better than a wrong value. Values are shown only when confident. | all stages | 2026-12-01 |
 | G2 | P | Waverly's curated facts (`data/curated/*.csv`) outrank every automatic value; then a performer's own information (reserved), then the pipelines. | `musicmap/curated.py` | 2026-12-05 |
 | G3 | D | Every stage keeps one row per sighting, then one row per real thing with every value and its provenance, then the best value per field. Conflicting values are kept, never deleted. | all stages | 2026-12-01 |
-| G4 | F | Free sources only; honest User-Agent; ≥2 s between requests to a host; blocks are logged and never evaded; no social-media scraping; facts plus ≤200-character excerpts only; no private individuals' names or contacts. | `musicmap/fetch.py` | 2026-12-01 |
-| G5 | F | Venue stages obey robots.txt and use no API keys. Event stages record robots.txt and may use free API keys. | `musicmap/fetch.py`, `musicmap/events/` | 2026-12-02 |
+| G4 | F | Free sources only; honest User-Agent; ≥2 s between requests to a host (longer if the site asks, crawl-delay); blocks (403, 429, sign-ins, CAPTCHAs) are logged and never worked around; no social-media scraping; facts plus ≤200-character excerpts only; no private individuals' names or contacts. | `musicmap/fetch.py` | 2026-12-01 |
+| G5 | F | The venue dataset stages obey robots.txt and use no API keys. Event stages and venue-site collectors read and record robots.txt but don't enforce it (VS5); event stages may use free API keys. | `musicmap/fetch.py`, `musicmap/events/` | 2026-12-02 |
 | G6 | D | NYC = the five boroughs. | `musicmap/eventscope.py` (M7), venue geo rules | 2026-12-01 |
 | G7 | D | Quality figures are Claude's self-estimates unless a person checked them. | docs | 2026-12-01 |
 | G8 | D | **One window:** every pipeline collects and publishes the dates in `config/window.json` (now 2027-01-01 to 2027-02-28). Earlier months are frozen in `data/archive/<month>/`. Every run is started by a session; nothing is scheduled. | `musicmap/window.py` | 2026-12-16 |
+| G9 | F | **What the app shows (Waverly):** every event we have good data for, as long as its date isn't past. Earlier months stay beside the live window until their nights pass. | `scripts/export_app_data.py` | 2026-12-16 |
+| G10 | D | **No scheduled runs (Waverly):** nothing runs on a timer, except work she has asked to continue until it is resolved or when usage refreshes. | GitHub workflows | 2026-12-16 |
+| G11 | D | **Who decides:** Claude's suggestions on a review list are never applied in bulk; only Waverly's own answers count. Claude may hide a single event or correct a single value in `data/curated/` with the evidence written beside it. | `data/curated/README.md` | 2026-12-17 |
 
 ## V — Venues ([docs/venues/](venues/README.md))
 
@@ -42,14 +61,15 @@ threshold · **S** display (what is shown and how).
 
 | Id | Kind | Rule | Where | Since |
 |---|---|---|---|---|
-| M1–M10 | D/F | **What counts as a music event**: live music of any genre or size is in (M1); karaoke, dueling pianos and trivia are always out (M2); comedy is out (M3); theatre is out (M4); DJs count only if vinyl or composer DJs, or with live music (M5); classes, talks, screenings and markets are out (M6); five boroughs only (M7); grey areas such as Nutcracker, opera and carol sings are borderline, kept but not shown (M8); collect broadly (M9); the map shows `fit`/`likely_fit` events (≥0.86) with a confident date, venue name, event name and performers (M10). The full table is in [events/music-scope.md](events/music-scope.md). | `musicmap/eventscope.py` | v2 2026-12-03 |
-| E1 | F | Aggregators, ticketing platforms, editorial calendars and government permit data only (venue websites come later). Each source's records are kept separately. | `musicmap/events/collectors.py` | 2026-12-02 |
+| M1–M10 | D/F | **What counts as a music event**: live music of any genre or size is in (M1); karaoke, dueling pianos and trivia are always out (M2); comedy is out (M3); theatre is out (M4); DJs count only if vinyl or composer DJs, or with live music (M5); classes, talks, screenings and markets are out (M6); five boroughs only (M7); grey areas such as Nutcracker, opera and carol sings are borderline, kept but not shown (M8); collect broadly (M9); the map shows `fit` (≥0.95) and `likely_fit` (≥0.86) events with a confident date, venue name, event name and performers (M10). M10's exceptions are ES10–ES12. Open mics and jam sessions count as music (M1). The full table is in [events/music-scope.md](events/music-scope.md). | `musicmap/eventscope.py` | v2 2026-12-03 |
+| E1 | F | Aggregators, ticketing platforms, editorial calendars, government permit data and, since 2026-12-08, accepted venue websites (VS0). Each source's records are kept separately. | `musicmap/events/collectors.py` | 2026-12-02 |
 | E2 | D | Ticket sellers ("selling platforms"): Dice, Eventbrite (site and API), Resident Advisor, Humanitix, Partiful and TicketWeb event pages (`ticketweb_events`), plus any fetched page whose host is a primary seller (Ticketmaster, AXS, SeeTickets, Etix, Tixr, KYD, VenuePilot …). | `musicmap/eventdisplay/common.py` `SELLERS`, `linkinfo.py` `tier()` | 2026-12-04; TicketWeb 2026-12-07 |
 | E3 | F | TicketWeb's search and venue pages block us (HTTP 530), so TicketWeb is collected by opening every TicketWeb event link that other sources give (the same as Opendate, Posh, Partiful, VenuePilot and Humanitix pages). Page-title boilerplate ("Tickets for X \| TicketWeb - Venue …") is stripped from the name. | `collectors.py` `PLATFORM_PAGES` | 2026-12-07 |
 | E-NJR1 | D | NYC Jazz Record calendar (monthly PDF): acts separated by **semicolons** are separate performances, each its own event, with all performers equal. Times pair with acts in order: the first act gets the first time, the second act the second time. If the counts don't match, the first act gets the first time and the others none. If there is one time, only the first act gets it. | `collectors.py` `njr_items()` | 2026-12-07 |
 | E-NJR2 | D | One act with several times that night is one event with several sets. All set times are kept (`extras.set_times`), the start is the first set, and a first set after midnight is on the next calendar day. | `njr_items()`, `njr_times()` | 2026-12-07 |
 | E-NJR3 | D | A name in quotes before a colon is the event name; the comma-separated names after it are the performers (also "A with B, C"), with no headliner (`role = performer`, `stated_equal`). | `njr_items()`, `schema.assign_roles()` | 2026-12-07 |
 | P1 | D | Price text becomes numbers at collection: "$45-55" is the range 45–55 (inclusive); "$15+" is a minimum; "Free", "No cover" and "$0" are free; adv/door prices are kept. A source's numeric price fields win over its text. Resident Advisor's "0" means not set. Stored observations were backfilled. | `musicmap/events/price.py` `parse()`, `fill()`; `schema.build()` | 2026-12-07 |
+| P7 | D | A letter O typed for a zero in a dollar amount is a zero ("$2O" is $20). | `price.py` `parse()` | 2026-12-18 |
 
 ### Dedupe ([2-dedupe/methods.md](events/2-dedupe/methods.md))
 
@@ -58,15 +78,16 @@ threshold · **S** display (what is shown and how).
 | ED1 | D | One performance at one place at one time is one event. Early and late sets that a source lists separately are sibling events (`same_night_group`). Festivals and series are parents of their performances. | `musicmap/eventdedupe/` | 2026-12-03 |
 | ED2 | P | Hard constraints beat scores: one act can't be at two venues at once, and one ticket platform doesn't give one show two ids. Exact ticket links are the strongest identity evidence; a shared performer or venue link plus a name match is strong. | `eventdedupe/pairs.py` `decide()` | 2026-12-03 |
 | ED3 | D | Same-source listings with different ids but the exact same title, start and venue are one event, flagged `same_source_double_listing` for review. | `pairs.py` | 2026-12-03 |
-| ED4 | T | Classifier: match ≥0.66, non-match <0.059. Model matches also need their own identity evidence (title, act or link); venue + night alone never links. Authority: Claude > rules > model. | `eventdedupe/calibrate.py` | 2026-12-04 |
+| ED4 | T | Classifier: the two cut-offs are recalibrated at every rebuild from Claude's labelled pairs, aiming for 95% correct matches (last rebuild: match ≥0.75, non-match <0.11). Model matches also need their own identity evidence (title, act or link); venue + night alone never links. Authority: Claude > rules > model. | `eventdedupe/calibrate.py` | 2026-12-04 |
 | ED6 | D | Event ids are kept across runs: a cluster whose members were already filed under an event id (`registry.parquet`) keeps the id most of them had; only new events get a new id (`e_` + hash of the earliest founding sighting). Claude's pair labels are kept by observation id in `review/claude_pair_labels.parquet`. | `eventdedupe/cluster.py`, `review.py` `labels()` | 2026-12-07 |
-| ED5 | D | A start before 6 am belongs to the previous night. An exact 00:00 is date-only. | `eventdedupe/prep.py`, `eventdisplay/linkinfo.py` `night_of` | 2026-12-03 |
+| ED5 | D | After-midnight starts belong to the previous night: before 5 am when events are merged, before 6 am in the app's file and on the map. No show has started between 5 and 6 am so far. An exact 00:00 is date-only. | `eventdedupe/prep.py`, `eventdisplay/linkinfo.py` `night_of` | 2026-12-03 |
+| ED7 | D | An instrument is not an identity: two guitarists on one bill are two people. | `eventdedupe/prep.py` | 2026-12-18 |
 
 ### Display ([3-display/methods.md](events/3-display/methods.md))
 
 | Id | Kind | Rule | Where | Since |
 |---|---|---|---|---|
-| ES1 | F | An event is displayable only when its date, venue name, event name and performers are all shown with confidence and its map-fit class is `fit` or `likely_fit`; ES10–ES12 are the only exceptions. Unconfirmed dates are never shown (no "TBA"). | `eventdisplay/build.py` | 2026-12-03 |
+| ES1 | F | An event is displayable only when its date, venue name, event name and performers are all shown with confidence and its map-fit class is `fit` or `likely_fit`; ES10–ES12 and ES14 are the only exceptions. A missing start time, price or link does not hold an event back (ES10 and ES11 ask for more). Unconfirmed dates are never shown (no "TBA"). | `eventdisplay/build.py` | 2026-12-03 |
 | ES2 | T | Show thresholds: name 0.70, performers 0.70 (each performer 0.60), date 0.90, start 0.95, doors 0.95, end 0.97, venue name 0.72, ticket/info link 0.70, price 0.85, age 0.80, status 0.80. | `data/eventdisplay/review/thresholds.json` | 2026-12-04 |
 | ES3 | P | Date: the selling page confirms → shown; ≥2 sources agree with none disagreeing → shown; one reliable source → shown; any disagreement → not shown and the event is not displayable. | `build.py` `choose_date()` | 2026-12-03 |
 | T1 | P | **Start time, step 1:** a ticket seller's time (E2) is used. Its own fetched page and its listing are the same seller. | `build.py` `_start_rule()` | 2026-12-07 |
@@ -90,7 +111,7 @@ threshold · **S** display (what is shown and how).
 | ES9 | P | **A weak wording never hides a listed act.** When one source's title scrap or a flyer reading contains an act that a source lists as a performer (or that two independent sources name), the act is kept and the scrap dropped ("Veronica Swift: Love Inside Out" → Veronica Swift). A piece of one title or a flyer reading can't replace anything. When the venue's own site gives the lineup, a piece of another site's title that contains none of its names is dropped ("Salsa Meets Jazz", "Fat Tuesday"). The person a memorial concert is for, and a piece named in quotes after the act, are not performers. | `build.py` `drop_title_scraps()`, `not_playing()` | 2026-12-16 |
 | ES10 | F | **No confident event name (Waverly):** the event is let through when date, start, venue and performers are all confident (a missing price holds nothing back since 2026-12-17, as long as there is an event or ticket link), and the lineup is seen repeatedly: the first act and at least half of all acts come from two or more independent sources. The performers are then the name (`name_basis = performers`). Not for club nights of DJs (M5). The venue's address and pin must be confident too (L1). | `build.py` `let_through()` | 2026-12-16 |
 | ES11 | F | **Genre as the title (Waverly):** when an event still has no confident name or no confident performer after the rules above, and date, start and venue are confident and there is a price or a link, it is let through if its title is nothing but genre words (`config/genres.csv`) and fillers ("Surf Rock Show!", "Citypop & Y2K J-Pop"). Words that are also ordinary English ("house", "metal") need a music word beside them. Genre words, and lists of composers (`config/composers.csv`, "Elgar & Britten"), are never shown as performers. | `title_rules.py` `genre_reading()`, `not_an_act()` | 2026-12-16 |
-| ES12 | F | **Act only in the title (Waverly):** events confident in everything but performers are read for an act in the title (venue name, "X presents", series names, "live", "album release" and similar removed). Only an act found in our performer records (confirmed, or at least "very likely" in the link ledger, F3), by its own name or as the leader of a named group, goes through. Then ES11. What is left goes to `data/eventdisplay/review/title_review.csv` for a person; answers go in `data/curated/title_acts.csv`. Claude's suggestions on the review sheet are never applied without Waverly's own answer (2026-12-17). | `title_rules.py` `title_acts()`, `match_known()`, `answers()` | 2026-12-16 |
+| ES12 | F | **Act only in the title (Waverly):** events confident in everything but performers are read for an act in the title (venue name, "X presents", series names, "live", "album release" and similar removed). Only an act found in our performer records (confirmed, or at least "very likely" in the link ledger, F3), by its own name or as the leader of a named group, goes through. Then ES11. What is left goes to `data/eventdisplay/review/title_review.csv` for a person; answers go in `data/curated/title_acts.csv`: `act` (these names are the performers; wins over any reading), `name` (the title is fine without performers), `genre`, or `hold`. | `title_rules.py` `title_acts()`, `match_known()`, `answers()` | 2026-12-16 |
 | ES13 | D | **Group size is information (Waverly):** a "Trio" and a "Quartet" of the same leader are different billings. At different times both are kept. At the same room and start they can't both be right: the venue's own site decides and the other listing is recorded in `data/eventdisplay/review/group_size_conflicts.csv`. An event let in by ES10–ES12 is held as a duplicate only when venue, night, **start** and leader all match a show already there. | `title_rules.py` `group_sizes()`, `hold_duplicates()` | 2026-12-16 |
 | ES14 | F | **Two sets of one show stand together:** when an accepted venue's own site lists the same title twice in a night and one set is on the map, the other set is too, with the same performers. | `title_rules.py` `other_sets()` | 2026-12-17 |
 
@@ -109,7 +130,7 @@ threshold · **S** display (what is shown and how).
 
 | Id | Kind | Rule | Where | Since |
 |---|---|---|---|---|
-| VS0 | F | Only collectors whose config says `status: accepted` (independent check: recall ≥98%, field precision ≥97%, stable across two runs) are emitted to the event pipeline, as source `venue_site` (source type `venue`), latest run only, in-window rows only. Sidemen (`band` role) stay in extras, not acts. | `musicmap/venuesite/emit.py` | 2026-12-08 |
+| VS0 | F | Only collectors whose config says `status: accepted` (checked against the live site by an agent that did not build the collector: at least 98% of shows found, every checked field correct on the shows checked, the same result in two runs; each venue on its own, never pooled. Venues accepted before 2026-12-16 passed at 97% per field) are emitted to the event pipeline, as source `venue_site` (source type `venue`), latest run only, in-window rows only. Sidemen (`band` role) stay in extras, not acts. | `musicmap/venuesite/emit.py` | 2026-12-08 |
 | VS1 | P | **Start time, step 0:** a venue-site time beats sellers and every other source (curated facts still win). Other times on the same event are noted in the reason ("venue site overrides …"). | `eventdisplay/build.py` `_start_rule()` | 2026-12-08 |
 | VS2 | P | **Price, step 0:** a venue-site price beats sellers and aggregators; a disagreement is flagged, not hidden. Titles, names, performer order and age use trust 3.0 for `venue_site` (above any sum of other sources). | `_price_rule()`, `common.py` `TRUST` | 2026-12-08 |
 | VS3 | P | **Linking:** a venue-site observation carries our venue id as key `vs:<venue_id>`; it counts as a highly certain platform id. Umbrella sites (SmallsLIVE, Birdland) map each room to its venue id or keep the room field. When an accepted venue site names the venue, another venue named only by a listing site is not a rival, and a listing site's other name at the same address is not a disagreement (2026-12-16; it had kept 50 Dizzy's shows off the map). | `linking/prep.py`, `linking/match.py` | 2026-12-08 |
@@ -120,7 +141,10 @@ threshold · **S** display (what is shown and how).
 | VS8 | F | **Superseded listings:** at a venue with an accepted venue site, a map event that no venue-site observation backs and that sits on the same date and start as a venue-site event is left off the map (`data/linking/review/superseded_by_venue_site.csv`). | `linking/outputs.py` | 2026-12-11 |
 | VS9 | F | **Past nights stay:** sites drop nights once they pass, so emit keeps nights before the latest run's date from earlier runs under the same config. | `venuesite/emit.py` `latest_run()` | 2026-12-15 |
 | VS10 | F | **Side collectors** (`sidework/`, not vetted) write to `data/venuesites/side/` and are never emitted until they pass acceptance and their config moves to `config/venuesites/`. | `venuesite/collect.py` `use_side()` | 2026-12-16 |
-| VS11 | F | **Map fit at accepted venues:** a show on an accepted venue's own music calendar counts as `likely_fit` when the room mostly hosts music (at least half its listings also appear in curated music sources, this window and earlier ones, or it is on the list of nightly music rooms in `venuesite/rank.py`), acts are billed, and nothing suggests comedy, theatre, drag, DJ-only, a talk or a grey area. Needed because curated sources list a new month weeks after the venues do. | `eventdisplay/fit.py`, `eventdisplay/venue_history.py` | 2026-12-16 |
+| VS11 | F | **Map fit at accepted venues:** a show on an accepted venue's own music calendar counts as `likely_fit` when the room mostly hosts music (at least half its listings also appear in curated music sources, this window and earlier ones, or it is on the list of nightly music rooms in `venuesite/rank.py`), acts are billed, and nothing suggests comedy, theatre, drag, DJ-only, a talk or a grey area. (The word "theatre" in a musician's biography is no doubt at a room where at least 90% of listings are music, 2026-12-18.) Needed because curated sources list a new month weeks after the venues do. | `eventdisplay/fit.py`, `eventdisplay/venue_history.py` | 2026-12-16 |
+| VS12 | F | **Drag and burlesque nights (Waverly)** count as music when their own text bills a DJ or a dance party. Set per venue (`exclude_keep_text`). | `config/venuesites/` | 2026-12-12 |
+| VS13 | F | **Performers named only in running text (Waverly)** are not required for acceptance and are not guessed; the gap is noted. Lineups with a fixed form in a description are read where a venue uses them: "Name (Guitar & Vocals)" (Blue Note), "Name @handle" (Wonderville), "Pianist: Name" lines (Eventbrite). | `venuesite/bespoke/`, `plat/`, `events/schema.py` | 2026-12-12; forms 2026-12-17 |
+| VS14 | F | **The title is the act** at a venue whose feed has no performer field, only when the venue's own description says so ("Anbessa Orchestra is a seven piece group"). Barbès only. | `venuesite/plat/viewcy.py` `title_is_act()` | 2026-12-17 |
 
 ## L — Linking ([docs/linking/](linking/README.md))
 
@@ -143,11 +167,34 @@ no choosing: it places each string in its slot, and a null value means the slot 
 | A1 | S | **Event name:** shown only when it is more than the performer names. When the name is only the performers (all or some of them, joined by with/and/featuring/x/b2b …), `show.name` is null and the app shows no name line; the venue name already heads the event. | `scripts/export_app_data.py` `is_just_performers()` | 2026-12-06; no fallback 2026-12-07 |
 | A2 | S | **Performers** are always in the performers line, never moved into the name's place. | export, `EventSheet.tsx` | 2026-12-07 |
 | A3 | S | Performers line: up to three names, then "+ N more". Map card: the first two names. | export `performers_line()` | 2026-12-06 |
-| A4 | S | **Time:** "8:00 PM"; several sets "7:00, 8:45 & 10:15 PM"; no time → "time not listed". The map card shows the first set. | export `fmt_clock()`, `fmt_sets()` | 2026-12-07 |
+| A4 | S | **Time:** "8:00 PM"; several sets "7:00, 8:45 & 10:15 PM"; when only the doors time is known, that time is shown without saying it is doors; no time → "time not listed". The map card shows the first set. | export `fmt_clock()`, `fmt_sets()` | 2026-12-07 |
 | A5 | S | Date: "Sat Dec 12", on the real calendar day of the start (after-midnight sets on the next day). | export `fmt_day()`, `start_at()` | 2026-12-06 |
 | A6 | S | **Price:** the display price (P6), "Free", or "price not listed". | export `price_text()` | 2026-12-07 |
 | A7 | S | Link: the ticket link labelled "tickets", else the event page labelled "event page", else none. | export | 2026-12-06 |
 | A8 | F | Cancelled and postponed events are left out; sold-out events stay with a sold-out tag. Events from the 1st of the current month on are exported, including archived nights before the live window (no gap while a new window is gathered). | export `build()` | 2026-12-06 |
 | A9 | S | Search text = venue name, venue aliases, event name (even when not shown) and performers, folded (lower case, accents removed, "&" → "and"). | export | 2026-12-06 |
-| A10 | S | **Map card = one per venue per night:** venue name; one line per show not yet started, in start order (time + first two performers); a later set of the same act gets its own faint line ("2nd set"); at most three lines, then "+ N more tonight"; the walk/train lines once at the bottom. The lines come from each event's `show` block; the app only drops started shows. Planned, not built yet. | export (planned `show.cardLines`), `map/engine.ts` | 2026-12-10 |
-| VS9 | venue sites | Emit takes each accepted collector's latest run, plus nights before that run's date from earlier runs (latest earlier observation per night/time/title, runs under the same config_version) that the latest run no longer lists — sites drop past nights. | 2026-12-15 |
+| A10 | S | **Map card = one per venue per night:** venue name; one line per show not yet started, in start order (time + first two performers); a later set of the same act gets its own faint line ("2nd set"); at most three lines, then "+ N more tonight"; the walk/train lines once at the bottom. The lines come from each event's `show` block; the app only drops started shows. **Decided, not built yet:** today a card shows only the venue's first show still to start; tapping the venue lists them all. | export (planned `show.cardLines`), `map/engine.ts` | 2026-12-10 |
+
+## MAP — What the map and search draw ([docs/app/spec.md](app/spec.md))
+
+| Id | Kind | Rule | Where | Since |
+|---|---|---|---|---|
+| MAP1 | F | **One night at a time.** The map opens on tonight: shows that have not started, plus those before 6 am the next morning. Shows leave the map the minute they start. A show with no time counts for its whole date. | `logic/time.ts` `isToday()` | 2026-12-07 |
+| MAP2 | S | **Another night:** the control under the search bar steps a day back or on, or picks any date up to the last one we have. A future night shows all its shows. The choice lasts for the session; a date that has come means tonight. | `NightPicker.tsx`, `logic/mapdata.ts` | 2026-12-18 |
+| MAP3 | D | One dot per venue with a show that night; rooms are never shown. | `todayIndex()` | 2026-12-06 |
+| MAP4 | D | Walks start from your location if you share it and are in the five boroughs; otherwise from a random point near a cluster of venues with shows, new each session. Your location stays on your device. | `MapPage.tsx`, `logic/fallback.ts` | 2026-12-06 |
+| MAP5 | T | **What gets a card:** the 5 venues nearest on foot, within about a 30-minute walk (2.4 km). If fewer than 3 are that close, the nearest 3. Every other venue is a dot. | `logic/zoom.ts` | 2026-12-06 |
+| MAP6 | T | Walking speed is 80 m a minute. The subway line appears only when it is not slower than walking: walk to the station + 3 min wait + 1.8 min a stop + 4 min a change (at most 2) + walk out (Waverly). | `routing/train.ts` | 2026-12-11 |
+| MAP7 | S | Order is always soonest first; shows with no time come after that night's timed shows. | `compareByStart()` | 2026-12-07 |
+| MAP8 | F | Search covers every show still to come. Every word typed must appear in the venue, event name or performers; accents and punctuation don't matter. With a time filter on, shows with no time are left out. | `logic/search.ts` | 2026-12-06 |
+| MAP9 | S | "Show on map" for a show on another night turns the map to that night. | `MapPage.tsx` | 2026-12-18 |
+
+## Where the rules are not settled
+
+| Question | What happens now |
+|---|---|
+| Open mics and student recitals count as music (M1) but rarely name performers (ES1) | Held back, on the title review list |
+| Doors time shown as if it were the start (A4) | Shown, not labelled |
+| Opera, carol sings, Nutcracker, cabaret with singing (M8) | Held back as borderline |
+| Cards for venues with several shows (A10) | Design chosen, not built |
+| Blue Note, Wonderville, Freddy's Bar and Barbès collectors changed on 2026-12-17 | Same result in two runs; not yet checked against the live sites (QUEUE jf-2) |

@@ -64,6 +64,11 @@ When a decision changes, update this file (and the Project doc) before building 
 - The card's text comes from the app data file (each event's `show` block: card time and acts per set); the app only
   drops started shows and counts what is left.
 
+### Choosing a night (2026-12-18)
+Under the search bar, a small control shows the night on the map: "tonight" by default. Arrows step one night; tapping
+the date opens the device's date picker, up to the last date with data; "tonight" returns. Changing the night keeps the
+origin, closes the dot sheet and redraws the composition with that night's shows. Kept for the session.
+
 ### Moving around
 - When the user pans or zooms, the composition fades: cards, route clearings, signs and tubes hide. The static stays,
   and dots for every venue with events today glow through it.
@@ -154,7 +159,7 @@ today in start order, each with:
   web worker at 80 m/min. Train option per the design doc's rule (walk to station + 3 min wait + 1.8 min per stop +
   4 min per change of line, at most two changes + walk out). Shown only where it is not slower than walking (first
   load, search and tapped venues alike). The card lists one line bullet per line ridden.
-- The data currently covers December 2026 only. Empty days must look intentional. A test-only URL override
+- The data covers December 2026 to February 2027. Empty days must look intentional. A test-only URL override
   (`?now=2026-12-12T19:00`) sets "now".
 
 ## Look

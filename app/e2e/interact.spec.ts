@@ -99,6 +99,24 @@ test('tap a dot: route, card and dot sheet; tap empty map closes them', async ({
   await shot(page, info, 'tap-dot-closed');
 });
 
+test('choosing a night: its shows on the map and in the sheet; back to tonight', async ({ page }, info) => {
+  const seq = await layoutSeq(page);
+  await expect(page.locator('.night-date span')).toHaveText('tonight');
+  await page.getByLabel('Choose a night').fill('2027-01-09');
+  await waitComposed(page, seq);
+  await expect(page.locator('.night-date span')).toHaveText('Sat Jan 9');
+  const v = (await view(page))!;
+  expect(v.todayVenues).toBeGreaterThan(10);
+  const s = await snapshot(page);
+  expect(s.cards.length).toBeGreaterThanOrEqual(3);
+  expect.soft(cardOverlaps(s).hard, 'no overlaps').toEqual([]);
+  await shot(page, info, 'night-jan-9');
+  const seq2 = await layoutSeq(page);
+  await page.getByRole('button', { name: 'tonight' }).click();
+  await waitComposed(page, seq2);
+  await expect(page.locator('.night-date span')).toHaveText('tonight');
+});
+
 test('search an address: pin, origin moves, 3–5 venues, you-dot stays', async ({ page }, info) => {
   const seq = await layoutSeq(page);
   const input = page.getByRole('searchbox', { name: 'Search venues or NYC addresses' });

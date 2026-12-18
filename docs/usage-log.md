@@ -8,3 +8,4 @@ Read it before planning checks, and pick the cheaper route that worked.
 | 2026-12-16 | cloud | Organized the docs; gathered and published Jan–Feb 2027; fixed what broke; read 81 performer proposals, 99 event links, 37 pairs; seven collectors checked live and fixed | 2 | 9 (3 worked, 6 timed out unanswered) |
 | 2026-12-16 | cloud, evening | Rules for missing names and performers (ES9–ES13), genre and composer lists, Dizzy's early sets; 79 more shows | 0 | 0 |
 | 2026-12-18 | cloud, night | Waverly's 8 sheet answers, price rule, repairs to 4 venue collectors and the Eventbrite reader; 48 more shows | 0 | 0 |
+| 2026-12-18 | cloud, evening | Rules page checked against the code; date control on the map | 0 | 0 |

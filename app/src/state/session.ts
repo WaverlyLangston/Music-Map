@@ -50,6 +50,8 @@ export interface MapPageState {
   mode: 'composition' | 'browse';
   /** Span [width, height] in metres of the first-load view (search keeps it). */
   homeSpan: [number, number] | null;
+  /** The night shown ('2027-01-09'); null = tonight. */
+  date: string | null;
   /** The searched venue (its own card reads "here"), when the origin is a searched venue. */
   searchVenue: string | null;
 }
@@ -105,7 +107,7 @@ export function defaultSession(): SessionState {
   return {
     v: 1,
     page: DEFAULT_PAGE,
-    map: { camera: null, origin: null, home: null, selectedVenue: null, searchText: '', focusRequest: null, mode: 'composition', homeSpan: null, searchVenue: null },
+    map: { camera: null, origin: null, home: null, selectedVenue: null, searchText: '', focusRequest: null, mode: 'composition', homeSpan: null, searchVenue: null, date: null },
     search: {
       text: '',
       filters: { venue: '', performer: '', dateFrom: null, dateTo: null, after: null, before: null, saved: false },
