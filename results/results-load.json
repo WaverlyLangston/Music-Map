@@ -1,0 +1,562 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/22.24.0/x64/bin/node",
+      "/home/runner/work/Music-Map/Music-Map/app/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "e2e",
+      "load",
+      "--workers=1"
+    ],
+    "configFile": "/home/runner/work/Music-Map/Music-Map/app/e2e/playwright.config.ts",
+    "rootDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/713d0fb4420d6757e3485d58ae948a76569f64ad",
+        "commitHash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+        "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/50407598785"
+      },
+      "gitCommit": {
+        "shortHash": "713d0fb",
+        "hash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+        "subject": "Map: choose any night (January and February on the map); rules page checked against the code and completed",
+        "body": "Map: choose any night (January and February on the map); rules page checked against the code and completed\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n",
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "time": 1797635196000
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "time": 1797635196000
+        },
+        "branch": "HEAD"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "commitHash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/50407598785"
+          },
+          "gitCommit": {
+            "shortHash": "713d0fb",
+            "hash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "subject": "Map: choose any night (January and February on the map); rules page checked against the code and completed",
+            "body": "Map: choose any night (January and February on the map); rules page checked against the code and completed\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1797635196000
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1797635196000
+            },
+            "branch": "HEAD"
+          },
+          "actualWorkers": 1
+        },
+        "id": "phone-390",
+        "name": "phone-390",
+        "testDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "commitHash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/50407598785"
+          },
+          "gitCommit": {
+            "shortHash": "713d0fb",
+            "hash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "subject": "Map: choose any night (January and February on the map); rules page checked against the code and completed",
+            "body": "Map: choose any night (January and February on the map); rules page checked against the code and completed\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1797635196000
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1797635196000
+            },
+            "branch": "HEAD"
+          },
+          "actualWorkers": 1
+        },
+        "id": "phone-360",
+        "name": "phone-360",
+        "testDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "commitHash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/50407598785"
+          },
+          "gitCommit": {
+            "shortHash": "713d0fb",
+            "hash": "713d0fb4420d6757e3485d58ae948a76569f64ad",
+            "subject": "Map: choose any night (January and February on the map); rules page checked against the code and completed",
+            "body": "Map: choose any night (January and February on the map); rules page checked against the code and completed\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1797635196000
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1797635196000
+            },
+            "branch": "HEAD"
+          },
+          "actualWorkers": 1
+        },
+        "id": "desktop-1440",
+        "name": "desktop-1440",
+        "testDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./results/results-load.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite preview --port 4173 --strictPort --bypass-lock",
+      "cwd": "..",
+      "url": "http://localhost:4173/Music-Map/",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "load.spec.ts",
+      "file": "load.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "load budget (4G + 4x CPU)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "load",
+                  "description": "{\"mode\":\"4G + 4x CPU\",\"date\":\"2026-12-18T23:24:36.129Z\",\"firstMapPaintMs\":3775,\"fullCompositionMs\":11484,\"maplibreFirstRenderMs\":2556,\"kbAtFirstPaint\":{\"other\":18,\"js\":340,\"fonts\":51,\"app-data\":384,\"tiles\":186},\"kbTotal\":{\"other\":18,\"js\":473,\"fonts\":68,\"app-data\":384,\"tiles\":186},\"waterfall\":[\"194-394 assets/index-BAl7r3Ks.js\",\"195-372 assets/index-uF4C-FF3.css\",\"196-361 registerSW.js\",\"485-753 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"486-731 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"493-733 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"530-1365 data/app/app.json\",\"534-1296 assets/engine-DtcMvd8i.js\",\"535-751 assets/engine-YdqyxN96.css\",\"2402-2592 data/tiles/nyc.pmtiles\",\"2567-2617 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"2982-2719 assets/worker-DJrwHGQl.js\",\"3049-3318 data/tiles/nyc.pmtiles\",\"3051-3355 data/tiles/nyc.pmtiles\",\"3056-3285 data/tiles/nyc.pmtiles\",\"3057-3523 data/tiles/nyc.pmtiles\",\"3061-3495 data/tiles/nyc.pmtiles\",\"3062-3560 data/tiles/nyc.pmtiles\",\"3065-3580 data/tiles/nyc.pmtiles\",\"3068-3649 data/tiles/nyc.pmtiles\",\"3069-3725 data/tiles/nyc.pmtiles\"]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "phone-390",
+              "projectName": "phone-390",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20781,
+                  "error": {
+                    "message": "Error: first map paint under 3 s on 4G + 4x CPU\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m3000\u001b[39m\nReceived:   \u001b[31m3775.399999999907\u001b[39m",
+                    "stack": "Error: first map paint under 3 s on 4G + 4x CPU\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m3000\u001b[39m\nReceived:   \u001b[31m3775.399999999907\u001b[39m\n    at /home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts:68:101",
+                    "location": {
+                      "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                      "column": 101,
+                      "line": 68
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 66 |\u001b[39m     writeFileSync(join(\u001b[33mOUT\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`load-${mode === 'unthrottled' ? 'unthrottled' : '4g'}.json`\u001b[39m)\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(result\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'LOAD'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(result))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 68 |\u001b[39m     \u001b[36mif\u001b[39m (mode \u001b[33m!==\u001b[39m \u001b[32m'unthrottled'\u001b[39m) expect\u001b[33m.\u001b[39msoft(firstPaint\u001b[33m,\u001b[39m \u001b[32m'first map paint under 3 s on 4G + 4x CPU'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 69 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 70 |\u001b[39m }\n \u001b[90m 71 |\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "column": 101,
+                        "line": 68
+                      },
+                      "message": "Error: first map paint under 3 s on 4G + 4x CPU\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m3000\u001b[39m\nReceived:   \u001b[31m3775.399999999907\u001b[39m\n\n  66 |     writeFileSync(join(OUT, `load-${mode === 'unthrottled' ? 'unthrottled' : '4g'}.json`), JSON.stringify(result, null, 2));\n  67 |     console.log('LOAD', JSON.stringify(result));\n> 68 |     if (mode !== 'unthrottled') expect.soft(firstPaint, 'first map paint under 3 s on 4G + 4x CPU').toBeLessThan(3000);\n     |                                                                                                     ^\n  69 |   });\n  70 | }\n  71 |\n    at /home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts:68:101"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "LOAD {\"mode\":\"4G + 4x CPU\",\"date\":\"2026-12-18T23:24:36.129Z\",\"firstMapPaintMs\":3775,\"fullCompositionMs\":11484,\"maplibreFirstRenderMs\":2556,\"kbAtFirstPaint\":{\"other\":18,\"js\":340,\"fonts\":51,\"app-data\":384,\"tiles\":186},\"kbTotal\":{\"other\":18,\"js\":473,\"fonts\":68,\"app-data\":384,\"tiles\":186},\"waterfall\":[\"194-394 assets/index-BAl7r3Ks.js\",\"195-372 assets/index-uF4C-FF3.css\",\"196-361 registerSW.js\",\"485-753 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"486-731 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"493-733 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"530-1365 data/app/app.json\",\"534-1296 assets/engine-DtcMvd8i.js\",\"535-751 assets/engine-YdqyxN96.css\",\"2402-2592 data/tiles/nyc.pmtiles\",\"2567-2617 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"2982-2719 assets/worker-DJrwHGQl.js\",\"3049-3318 data/tiles/nyc.pmtiles\",\"3051-3355 data/tiles/nyc.pmtiles\",\"3056-3285 data/tiles/nyc.pmtiles\",\"3057-3523 data/tiles/nyc.pmtiles\",\"3061-3495 data/tiles/nyc.pmtiles\",\"3062-3560 data/tiles/nyc.pmtiles\",\"3065-3580 data/tiles/nyc.pmtiles\",\"3068-3649 data/tiles/nyc.pmtiles\",\"3069-3725 data/tiles/nyc.pmtiles\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T23:24:17.968Z",
+                  "annotations": [
+                    {
+                      "type": "load",
+                      "description": "{\"mode\":\"4G + 4x CPU\",\"date\":\"2026-12-18T23:24:36.129Z\",\"firstMapPaintMs\":3775,\"fullCompositionMs\":11484,\"maplibreFirstRenderMs\":2556,\"kbAtFirstPaint\":{\"other\":18,\"js\":340,\"fonts\":51,\"app-data\":384,\"tiles\":186},\"kbTotal\":{\"other\":18,\"js\":473,\"fonts\":68,\"app-data\":384,\"tiles\":186},\"waterfall\":[\"194-394 assets/index-BAl7r3Ks.js\",\"195-372 assets/index-uF4C-FF3.css\",\"196-361 registerSW.js\",\"485-753 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"486-731 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"493-733 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"530-1365 data/app/app.json\",\"534-1296 assets/engine-DtcMvd8i.js\",\"535-751 assets/engine-YdqyxN96.css\",\"2402-2592 data/tiles/nyc.pmtiles\",\"2567-2617 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"2982-2719 assets/worker-DJrwHGQl.js\",\"3049-3318 data/tiles/nyc.pmtiles\",\"3051-3355 data/tiles/nyc.pmtiles\",\"3056-3285 data/tiles/nyc.pmtiles\",\"3057-3523 data/tiles/nyc.pmtiles\",\"3061-3495 data/tiles/nyc.pmtiles\",\"3062-3560 data/tiles/nyc.pmtiles\",\"3065-3580 data/tiles/nyc.pmtiles\",\"3068-3649 data/tiles/nyc.pmtiles\",\"3069-3725 data/tiles/nyc.pmtiles\"]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts/load-load-budget-4G-4x-CPU--phone-390/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts/load-load-budget-4G-4x-CPU--phone-390/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "column": 101,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-dde1288912d300649e22",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (unthrottled)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "load",
+                  "description": "{\"mode\":\"unthrottled\",\"date\":\"2026-12-18T23:24:48.928Z\",\"firstMapPaintMs\":899,\"fullCompositionMs\":4952,\"maplibreFirstRenderMs\":518,\"kbAtFirstPaint\":{\"other\":18,\"js\":340,\"fonts\":51,\"app-data\":384,\"tiles\":186},\"kbTotal\":{\"other\":18,\"js\":473,\"fonts\":68,\"app-data\":384,\"tiles\":186},\"waterfall\":[\"23-53 assets/index-BAl7r3Ks.js\",\"23-49 assets/index-uF4C-FF3.css\",\"23-50 registerSW.js\",\"88-117 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"88-116 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"93-120 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"111-213 data/app/app.json\",\"113-187 assets/engine-DtcMvd8i.js\",\"113-128 assets/engine-YdqyxN96.css\",\"446-456 data/tiles/nyc.pmtiles\",\"480-450 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"547-528 assets/worker-DJrwHGQl.js\",\"658-685 data/tiles/nyc.pmtiles\",\"659-685 data/tiles/nyc.pmtiles\",\"660-693 data/tiles/nyc.pmtiles\",\"660-697 data/tiles/nyc.pmtiles\",\"660-700 data/tiles/nyc.pmtiles\",\"661-702 data/tiles/nyc.pmtiles\",\"661-703 data/tiles/nyc.pmtiles\",\"661-712 data/tiles/nyc.pmtiles\",\"663-713 data/tiles/nyc.pmtiles\"]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "phone-390",
+              "projectName": "phone-390",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13220,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "LOAD {\"mode\":\"unthrottled\",\"date\":\"2026-12-18T23:24:48.928Z\",\"firstMapPaintMs\":899,\"fullCompositionMs\":4952,\"maplibreFirstRenderMs\":518,\"kbAtFirstPaint\":{\"other\":18,\"js\":340,\"fonts\":51,\"app-data\":384,\"tiles\":186},\"kbTotal\":{\"other\":18,\"js\":473,\"fonts\":68,\"app-data\":384,\"tiles\":186},\"waterfall\":[\"23-53 assets/index-BAl7r3Ks.js\",\"23-49 assets/index-uF4C-FF3.css\",\"23-50 registerSW.js\",\"88-117 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"88-116 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"93-120 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"111-213 data/app/app.json\",\"113-187 assets/engine-DtcMvd8i.js\",\"113-128 assets/engine-YdqyxN96.css\",\"446-456 data/tiles/nyc.pmtiles\",\"480-450 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"547-528 assets/worker-DJrwHGQl.js\",\"658-685 data/tiles/nyc.pmtiles\",\"659-685 data/tiles/nyc.pmtiles\",\"660-693 data/tiles/nyc.pmtiles\",\"660-697 data/tiles/nyc.pmtiles\",\"660-700 data/tiles/nyc.pmtiles\",\"661-702 data/tiles/nyc.pmtiles\",\"661-703 data/tiles/nyc.pmtiles\",\"661-712 data/tiles/nyc.pmtiles\",\"663-713 data/tiles/nyc.pmtiles\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T23:24:39.411Z",
+                  "annotations": [
+                    {
+                      "type": "load",
+                      "description": "{\"mode\":\"unthrottled\",\"date\":\"2026-12-18T23:24:48.928Z\",\"firstMapPaintMs\":899,\"fullCompositionMs\":4952,\"maplibreFirstRenderMs\":518,\"kbAtFirstPaint\":{\"other\":18,\"js\":340,\"fonts\":51,\"app-data\":384,\"tiles\":186},\"kbTotal\":{\"other\":18,\"js\":473,\"fonts\":68,\"app-data\":384,\"tiles\":186},\"waterfall\":[\"23-53 assets/index-BAl7r3Ks.js\",\"23-49 assets/index-uF4C-FF3.css\",\"23-50 registerSW.js\",\"88-117 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"88-116 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"93-120 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"111-213 data/app/app.json\",\"113-187 assets/engine-DtcMvd8i.js\",\"113-128 assets/engine-YdqyxN96.css\",\"446-456 data/tiles/nyc.pmtiles\",\"480-450 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"547-528 assets/worker-DJrwHGQl.js\",\"658-685 data/tiles/nyc.pmtiles\",\"659-685 data/tiles/nyc.pmtiles\",\"660-693 data/tiles/nyc.pmtiles\",\"660-697 data/tiles/nyc.pmtiles\",\"660-700 data/tiles/nyc.pmtiles\",\"661-702 data/tiles/nyc.pmtiles\",\"661-703 data/tiles/nyc.pmtiles\",\"661-712 data/tiles/nyc.pmtiles\",\"663-713 data/tiles/nyc.pmtiles\"]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-c230845df9819a752898",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (4G + 4x CPU)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone-360",
+              "projectName": "phone-360",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 200,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T23:24:53.336Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-dc885da7b921a6d13d74",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (unthrottled)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone-360",
+              "projectName": "phone-360",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T23:24:53.668Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-b0314ef287e5f946b9af",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (4G + 4x CPU)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-1440",
+              "projectName": "desktop-1440",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 138,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T23:24:54.280Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-98efb61882714c6fee03",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (unthrottled)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-1440",
+              "projectName": "desktop-1440",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T23:24:54.543Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-1b48f7d7c8b091203c99",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T23:24:16.553Z",
+    "duration": 38191.717000000004,
+    "expected": 1,
+    "skipped": 4,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
