@@ -1,6 +1,6 @@
-# December 2026 (frozen 2026-12-16)
+# December 2026 (frozen 2026-12-16, rebuilt 2026-12-20)
 
-The December outputs as the app and map last read them. Nothing here is rebuilt. Source commit:
+The December outputs as the app and map read them. On 2026-12-20 the display, linking and genre steps were run again on the same December listings with the rules of that day (runs of nights, links per night, sold-out evidence, open mics; `bash scripts/rebuild_december.sh <folder>`); the dedupe was not repeated, so event ids are unchanged. Six shows that were on the map and lost only music-score points were kept. `eventdisplay/status_evidence.csv` and `eventdisplay/run_carried.csv` are December's sold-out sources and carried values. Source commit:
 `c350854ae4cc971b3f89cea13587e756ab6e5ce4` (every stage's full December data and code, including the files not copied here).
 
 | File | What |

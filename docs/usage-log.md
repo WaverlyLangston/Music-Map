@@ -9,3 +9,4 @@ Read it before planning checks, and pick the cheaper route that worked.
 | 2026-12-16 | cloud, evening | Rules for missing names and performers (ES9–ES13), genre and composer lists, Dizzy's early sets; 79 more shows | 0 | 0 |
 | 2026-12-18 | cloud, night | Waverly's 8 sheet answers, price rule, repairs to 4 venue collectors and the Eventbrite reader; 48 more shows | 0 | 0 |
 | 2026-12-18 | cloud, evening | Rules page checked against the code; date control on the map | 0 | 0 |
+| 2026-12-20 | cloud | Runs of nights (ED8, ES15-ES17), sold-out evidence (ES19), open mics (ES18), slot duplicates (ES20), genre step GN1-GN6 (not shown); 5,841 links opened again in Actions; December rebuilt; genre check sheet | 0 | 0 |

@@ -29,6 +29,7 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | w-7 | Supabase project for accounts; app name; desktop layout; street-label style | waverly | none | open | Steps in the app's open decisions | [app/open-decisions.md](app/open-decisions.md) |
 | w-8 | Ticketmaster and SeatGeek API keys | waverly | none | open | Add as repo secrets once approved | [events/open-decisions.md](events/open-decisions.md) 3 |
 | w-9 | Tag December: cloud sessions can't push tags | waverly | none | open | `git tag december-2026 c350854 && git push origin december-2026` | [archive](../data/archive/december-2026/README.md) |
+| w-14 | Genre check sheet: 50 shows and 45 venues with the genre we would show | waverly | none | open | Fill "Your genre"; Claude compares, then genre can go in the app | [sheet](https://claude.ai/artifact/DYrewf3devazhDjKpz2Xqf) |
 | w-13 | Title review: 127 titles (197 shows) whose act isn't in our performer records | waverly | none | open | 8 of 127 answered. Waverly fills "Your decision" and notes as she has time; only rows she answered are applied, never the suggestions. Claude copies answers to `data/curated/title_acts.csv`, repairs the collector each note points to, and rebuilds | [sheet](https://claude.ai/artifact/Vp8UVpF6aPRR2Mf89NGa6t) |
 
 ## 3. Built but not accepted
