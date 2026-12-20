@@ -101,7 +101,9 @@ def settle(c: Counter) -> dict | None:
     for f in top:       # the most specific wording of each family: a plain family name gives way to a named style
         mine = [g for g, _ in c.most_common() if fam.get(g, "other") == f]
         named = [g for g in mine if g != f and g not in ("jazz", "blues", "rock", "pop", "classical", "electronic")]
-        gs.append((named or mine)[0])
+        plain = [g for g in mine if g not in named]
+        # several styles and the plain family word too ("vocal jazz, jazz, big band"): the family word is the fair summary
+        gs.append(plain[0] if plain and len(named) > 1 and c[named[0]] == c[named[1]] else (named or mine)[0])
     return {"genre": ", ".join(gs), "family": ", ".join(top)}
 
 
@@ -228,12 +230,18 @@ def pid(p: dict) -> str:
 
 
 def event_level(g: pd.DataFrame) -> dict | None:
-    """GN2: best-ranked sighting; among equals the family most of them name."""
+    """GN2: best-ranked sighting. Listings of the same rank that name different families without a majority settle
+    nothing: the next rank is asked."""
     r = g.assign(k=g["where"].map(RANK)).sort_values("k")
-    best = r[r.k == r.k.iloc[0]]
-    fam = best.family.mode().iat[0]
-    b = best[best.family == fam].iloc[0]
-    others = sorted(set(r.family) - {fam})
+    for _, best in r.groupby("k", sort=True):
+        fs = Counter(f for x in best.family for f in x.split(", "))
+        fam, n = fs.most_common(1)[0]
+        if n * 2 > len(best) or len(best) == 1:
+            break
+    else:
+        return None
+    b = best[[fam in x.split(", ") for x in best.family]].iloc[0]
+    others = sorted(set(r.family) - {b.family})
     return dict(genre=b.genre, family=b.family, where=b["where"], source=b.source, words=b.words, url=b.url,
                 also=", ".join(others))
 
@@ -242,13 +250,13 @@ def assign():
     E = pd.concat([pd.read_parquet(f) for f in sorted((OUT / "evidence").glob("*.parquet"))], ignore_index=True)
     V = pd.concat([pd.read_parquet(f) for f in sorted((OUT / "events").glob("*.parquet"))], ignore_index=True)
     cur = curated()
-    ev_g = {e: event_level(g) for e, g in E.groupby("event_id")}
+    ev_g = {e: x for e, g in E.groupby("event_id") if (x := event_level(g))}
     # GN4: performer sightings. An event's explicit genre is evidence for its headliner only.
     sight = []
     for r in V.itertuples():
         ps = json.loads(r.performers)
         for i, p in enumerate(ps):
-            t = read_tags(p["tag"])
+            t = read_tags(json.dumps(json.loads(p["tag"])[:1])) if p["tag"] and p["tag"].startswith("[") else None  # first = main
             if t:
                 sight.append(dict(p=p, how="performer tag (Songkick)", obs=p["tag_obs"], event_id=r.event_id, date=r.date, **t))
         if ps and r.event_id in ev_g:
@@ -292,6 +300,7 @@ def assign():
             for f in x["family"].split(", "):
                 vf[r.venue_id][(f, r.event_id)] = 1
     W = []
+    titles = V[V.venue_id.notna()].groupby("venue_id").name.nunique()
     tot = V[V.venue_id.notna()].groupby("venue_id").event_id.nunique()
     for v, name in vn.items():
         fams = Counter(f for f, _ in vf[v])
@@ -299,7 +308,7 @@ def assign():
         word = settle(read_terms(re.sub(r"[^\w&' ]", " ", str(name)) + " "))
         in_name = next((x for x in ("jazz", "blues", "opera") if re.search(rf"\b{x}", str(name), re.I)), None)
         g, why = None, ""
-        if n >= 5 and fams:
+        if n >= 5 and fams and titles[v] >= 3:
             top = [(f, k / n) for f, k in fams.most_common(2)]
             if top[0][1] >= 0.6:
                 g, why = top[0][0], f"{top[0][1]:.0%} of {n} shows with a known genre"
@@ -338,7 +347,7 @@ def assign():
     G.to_parquet(OUT / "event_genres.parquet", index=False)
     m = G[G.on_map]
     print(f"shows {len(m)}: {m.level.value_counts().to_dict()}; performers {len(P)}; venues with a usual genre {len(ug)} of {len(W)}")
-    print(m.groupby("window").level.value_counts().unstack().to_string())
+    print(m.groupby("window")["level"].value_counts().unstack().to_string())
     return G
 
 

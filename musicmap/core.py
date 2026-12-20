@@ -46,9 +46,15 @@ def venues(rel: pd.DataFrame, ids: pd.DataFrame, pts: pd.DataFrame) -> pd.DataFr
     C["aliases"] = C.venue_id.map(al)
     C["source_venue_ids"] = C.venue_id.map(pid)
     C["mapped_events"] = C.venue_id.map(pts.venue_id.value_counts() if len(pts) else {}).fillna(0).astype(int)
+    # GN5: the venue's usual music (broad families), its basis, and whether a person checked it
+    g = ROOT / "data/genre/venue_genres.csv"
+    if g.exists():
+        g = pd.read_csv(g)[["venue_id", "usual_genre", "basis", "vetted"]].rename(
+            columns={"basis": "usual_genre_basis", "vetted": "usual_genre_vetted"})
+        C = C.merge(g, on="venue_id", how="left")
     cols = ["venue_id", "name", "address", "borough", "lat", "lon", "phone", "website", "name_confidence",
             "address_confidence", "phone_confidence", "website_confidence", "entity_kind", "site_status", "aliases",
-            "source_venue_ids", "mapped_events", "vetted", "flags"]
+            "source_venue_ids", "mapped_events", "usual_genre", "usual_genre_basis", "usual_genre_vetted", "vetted", "flags"]
     return C[[c for c in cols if c in C]].sort_values("venue_id").reset_index(drop=True)
 
 
