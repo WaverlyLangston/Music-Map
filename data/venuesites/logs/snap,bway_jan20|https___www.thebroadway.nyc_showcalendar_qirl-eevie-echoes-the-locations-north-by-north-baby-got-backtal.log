@@ -1,4 +1,4 @@
-== venuesite snap bway_jan20|https://www.thebroadway.nyc/showcalendar/qirl-eevie-echoes-the-locations-north-by-north-baby-got-backtalk|\d\s*[AaPp][Mm]|[Dd]oors|21\
+== venuesite snap bway_jan20|https://www.thebroadway.nyc/showcalendar/qirl-eevie-echoes-the-locations-north-by-north-baby-got-backtalk|\d\s*[AaPp][Mm]|[Dd]oors|21\s*and|\$\d|&|find:[^<>]{0 40}\d\s*[AaPp][Mm][^<>]{0 40}
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
@@ -6,28 +6,7 @@ Traceback (most recent call last):
     main(sys.argv[1:])
   File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/__main__.py", line 78, in main
     snap(a)
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/snap.py", line 38, in snap
-    r = re.compile(rx, re.I)
-        ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/__init__.py", line 228, in compile
-    return _compile(pattern, flags)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/__init__.py", line 307, in _compile
-    p = _compiler.compile(pattern, flags)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_compiler.py", line 750, in compile
-    p = _parser.parse(p, flags)
-        ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 979, in parse
-    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 460, in _parse_sub
-    itemsappend(_parse(source, state, verbose, nested + 1,
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 530, in _parse
-    sourceget()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 263, in get
-    self.__next()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 252, in __next
-    raise error("bad escape (end of pattern)",
-re.error: bad escape (end of pattern) at position 2
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/snap.py", line 23, in snap
+    name, url, *rxs = spec.split("|")
+    ^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected at least 2, got 1)
