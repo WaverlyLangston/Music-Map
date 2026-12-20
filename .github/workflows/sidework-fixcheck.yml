@@ -53,9 +53,7 @@ jobs:
             (cd base && PYTHONHASHSEED=0 python -m musicmap.eventdisplay.build > ../sidework_out/build_base.log 2>&1) || echo "base build failed" | tee -a sidework_out/errors.txt
             (cd pr && PYTHONHASHSEED=0 python -m musicmap.eventdisplay.build > ../sidework_out/build_pr.log 2>&1) || echo "branch build failed" | tee -a sidework_out/errors.txt
             (cd base2 && PYTHONHASHSEED=1 python -m musicmap.eventdisplay.build > ../sidework_out/build_base2.log 2>&1) || echo "base2 build failed" | tee -a sidework_out/errors.txt
-            mkdir -p sidework_out/prcheck_noise && python -c "
-import sys; sys.argv=['x','--base','base','--pr','base2','--out','sidework_out/prcheck_noise']
-from sidework.fixcheck.prcheck import main; main()" > sidework_out/prcheck_noise.log 2>&1 || true
+            python -m sidework.fixcheck.prcheck --base base --pr base2 --out sidework_out/prcheck_noise > sidework_out/prcheck_noise.log 2>&1 || true
             tail -n 30 sidework_out/build_pr.log
             python -m sidework.fixcheck.prcheck --base base --pr pr --out sidework_out/prcheck --collect 2>&1 | tee sidework_out/prcheck.log
             git worktree remove --force base; git worktree remove --force pr; git worktree remove --force base2
