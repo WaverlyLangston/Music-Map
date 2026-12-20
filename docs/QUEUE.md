@@ -42,13 +42,13 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | d-4 | Market Hotel `v_06c461fce24c`, Trans-Pecos `v_eb5504575e94` | duet | browser | open | Built; VenuePilot widget needs a browser to check | same |
 | d-5 | Hart Bar `v_351185187144` | duet | browser | open | ' X ' bills; Google Calendar embed needs a browser to check | same |
 | d-6 | Madame X `v_06877e8e18b6` | duet | browser | open | No music event in December; check when it lists one | [future-work.md](venuesites/future-work.md) 10 |
-| d-7 | Bar LunAtico `v_f2e9032588bb` | cloud | fetch | checked-out cloud genre-round, 2026-12-20 | Doors on ticketed shows; roles on "Group: members" titles | [acceptance](venuesites/acceptance/v_f2e9032588bb.md) |
+| d-7 | Bar LunAtico `v_f2e9032588bb` | cloud | fetch | open | Lists no January–February night yet (run 2026-12-20: 0 in window). Re-run after it posts January, with jf-3; then doors on ticketed shows and "Group: members" roles; re-check | [acceptance](venuesites/acceptance/v_f2e9032588bb.md) |
 | d-8 | Groove `v_e4dbe1c630bb` | cloud | fetch | checked-out cloud genre-round, 2026-12-20 | Eventbrite series give only their first date | [decisions-log](venuesites/decisions-log.md) |
 | d-9 | Sour Mouse `v_30b93abfc57d` | duet | browser | open | Full-calendar count needs a browser | same |
 | d-10 | The Bitter End `v_2eb63c71f7e1` | cloud | fetch | open | One unparseable lineup line; re-check | [acceptance](venuesites/acceptance/v_2eb63c71f7e1.md) |
 | d-11 | JALC Main Stage (room of `v_f58690b5041b`) | cloud | fetch | open | Waits on w-5 | [acceptance](venuesites/acceptance/v_f58690b5041b.md) |
 | d-12 | Five Spot NYE roles; Terra Blues co-leader roles | cloud | fetch | open | Minor gaps at accepted venues | [future-work.md](venuesites/future-work.md) 4 |
-| d-13 | Deferred: Judson `v_39e3d3af48b9`, Purgatory `v_a1179def54d7`, Union Hall `v_f19f4b8179a5`, pinkFROG `v_2879aa9f522d`, Brooklyn Art Haus `v_ad00b3f6578d` | cloud | fetch | open; Purgatory checked-out cloud genre-round, 2026-12-20 | Music filters and missing sources; reasons in each config's note | `config/venuesites/` |
+| d-13 | Deferred: Judson `v_39e3d3af48b9`, Union Hall `v_f19f4b8179a5`, pinkFROG `v_2879aa9f522d`, Brooklyn Art Haus `v_ad00b3f6578d` | cloud | fetch | open | Music filters and missing sources; reasons in each config's note | `config/venuesites/` |
 | d-14 | Deferred: Good Room `v_3a02f9582318`, Roulette `v_7e0fa4eada51`, Soho Live `v_5def65d87e62`, Basement `v_164b03eb6189` | duet | browser | open | Find the VenuePilot ids; find where Basement sells its nights | `config/venuesites/` |
 | d-15 | SmallsLIVE prices: fetch TicketWeb pages in small slices across runs | cloud | none | open | Rule VS4; TicketWeb answers 403 after ~30 pages | [rules.md](rules.md) |
 | d-16 | 123 value conflicts after VS9 | cloud | none | open | Review the list by script first | `data/eventdisplay/review/time_price_conflicts.csv` |
@@ -85,7 +85,7 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | side-6a42bf | Common Ground Bar `v_6a42bf3b431b` (Wix (wix_warmup)) | cloud | fetch | checked-out vet-drafts session, 2026-12-16 | Hand check in progress on branch `vet-drafts`; then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
 | side-e67827 | Crown Hill Theatre `v_e67827c3d5df` (custom (date_lines)) | cloud | fetch | checked-out vet-drafts session, 2026-12-16 | Hand check in progress on branch `vet-drafts`; then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
 | side-604ad8 | Gramercy Theatre `v_604ad8229362` (Live Nation (jsonld)) | cloud | fetch | checked-out cloud genre-round, 2026-12-20 (released from vet-drafts by Waverly) | vet-drafts hand check done 2026-12-16 (`sidework/vet/REPORT.md` on that branch); then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
-| side-5dc906 | H0l0 `v_5dc906215dc9` (custom (html)) | cloud | fetch | checked-out cloud genre-round, 2026-12-20 (released from vet-drafts by Waverly) | vet-drafts hand check done 2026-12-16 (`sidework/vet/REPORT.md` on that branch); then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
+| side-5dc906 | H0l0 `v_5dc906215dc9` (custom (html)) | cloud | fetch | open | Released from vet-drafts (Waverly, 2026-12-20). Lists no January–February show yet (run 2026-12-20); re-run when it does, then full acceptance | [custom](../sidework/custom/) |
 | side-ff3958 | Hostos Center for the Arts & Culture `v_ff395800e29b` (custom Wix repeater (card_dates)) | cloud | fetch | checked-out cloud genre-round, 2026-12-20 (released from vet-drafts by Waverly) | vet-drafts hand check done 2026-12-16 (`sidework/vet/REPORT.md` on that branch); then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
 | side-375366 | ISSUE Project Room `v_3753665df3fe` (custom (date_lines)) | cloud | fetch | checked-out cloud genre-round, 2026-12-20 (released from vet-drafts by Waverly) | vet-drafts hand check done 2026-12-16 (`sidework/vet/REPORT.md` on that branch); then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
 | side-d85aa9 | Irish Repertory Theatre `v_d85aa9a10a2c` (Spektrix (spektrix)) | cloud | fetch | checked-out vet-drafts session, 2026-12-16 | Hand check in progress on branch `vet-drafts`; then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
@@ -157,6 +157,7 @@ Venue lists per batch: [queue-batches.csv](queue-batches.csv). Checking a batch 
 ## Done
 | id | Item | Done | Result |
 |---|---|---|---|
+| d-13p | Purgatory `v_a1179def54d7` | rejected 2026-12-20 | No source: its Eventbrite organizer lists no shows and the site lists none itself ([rejected.md](venuesites/rejected.md)) |
 | o-1 | START-HERE, this queue, usage log | 2026-12-16 | Old lists point here |
 | jf-1 | Gather Jan–Feb 2027 through every pipeline | 2026-12-16 | 2,048 shows at 103 venues; [report](janfeb-2027-report.md) |
 | jf-4 | Collectors that read only the month on screen | 2026-12-16 | JALC / Dizzy's and The Pocket read every month; The Django lists to January 25 |

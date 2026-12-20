@@ -70,3 +70,13 @@
   Racket, Gramercy Theatre, Irving Plaza, Brooklyn Steel, Webster Hall, The Iridium, H0l0, ISSUE Project Room, Bronx
   Music Hall, Hostos, Sunny's, Young Ethel's. Take them to accepted, or to a new `rejected` status with reasons when
   they can't meet the standard.
+- Code changes this round are opt-in, so accepted collectors on the same code keep their output:
+  `tw_wp` `detail` / `attractions_support` (Bowery Palace), `eventbrite_org` v7 `series` (Groove; the adapter version
+  moves 6 → 7 for every Eventbrite-organizer venue, output unchanged without the option), `wp_cards` v2 `range_ampm`
+  (Young Ethel's). New platform module `plat/livenation.py` (Gramercy Theatre, Irving Plaza: two target venues share
+  it): Ticketmaster link, doors, age and show time from each event page; Live Nation's own segment decides music
+  (`include_category`); second listings sold elsewhere are dropped.
+- Checking JS-built pages from the cloud (AEG, Wix, Tockify, Live Nation lists): the checker reads a page rendered in
+  a real browser in Actions the same day (`sidework/vet` snapshot workflow on branch `vet-drafts`, outputs on
+  `vet-out`), plus WebFetch for server-rendered event pages. This counts as the live check.
+- New status `rejected` (QUEUE header, [rejected.md](rejected.md)): Purgatory first (no source).

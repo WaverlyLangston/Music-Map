@@ -87,3 +87,14 @@
 - Doors/start in prose: 'Doors 7PM Music 8PM' (the time after "doors" is never the start), bare hours ('Doors at 6!',
   'Show starts at 7!') are evening pm; doors later than the listed start stay dropped (T8 placeholder rule).
 - Many DIY-venue nights are DJ/dance nights or name acts only in prose: they are collected but few reach the map (M5, ES1).
+
+## Genre round (2026-12-20)
+- `snap` specs: no `,`, `+` or spaces anywhere (they split words, steps and jobs in the trigger line). Write `{0,40}`
+  as `*`, `\d+` as `\d\d*`, spaces as `\s`.
+- TicketWeb "calendar2" popups carry no lineup and no age; the /tm-event/ page does. Check which variant a tw_wp
+  venue uses (requests ≈ 2 means popups only).
+- Eventbrite series: the organizer list shows one listing per series; `/api/v3/series/<id>/events/?time_filter=current_future`
+  (public, no token) lists every date with its own event URL. Groove went from 30 to 77 January–February shows.
+- Live Nation lists tag comedy as MusicEvent; the event page's `segment` ("Music" / "Arts & Theatre") is the site's
+  own classification. The list's time is often the doors; "SHOW - 8:00 PM" in `important_info` is the start.
+- A string replace that finds nothing fails silently: check that an edit landed (grep) before running Actions.
