@@ -9,7 +9,7 @@ and the list has no ticket link. Each in-window event page (/event/<discovery id
   ticket_url  the `url` of the block whose discovery_id is the page's own (upsells such as "Coat Check - ... Not a
               Concert Ticket" are other blocks and are never taken)
   categories  [segment, genre] in extras, for the config's include_category (the site's own classification)
-  doors, age  from important_info, only when stated there
+  doors, age  from important_info, only when stated there; a stated "SHOW - 8:00 PM" is the start
 A page that can't be read keeps the list facts and gets the category "page not read" (kept by the config's filter,
 so a failed fetch never drops a show).
 """
@@ -20,8 +20,9 @@ import re
 
 from .. import adapters as AD
 
-VERSION = 1
+VERSION = 2
 DOORS_RX = re.compile(r"\bdoors?(?:\s+open)?(?:\s+at)?\s*[-:]?\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
+SHOW_RX = re.compile(r"\bshow(?:\s*time)?\s*[-:]\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
 AGE_RX = re.compile(r"age restriction:\s*(all ages|\d{2}\s*\+|\d{2} and (?:over|up))", re.I)
 
 
@@ -70,6 +71,13 @@ def collect(ctx, cfg: dict) -> list[dict]:
         dm, am = DOORS_RX.search(info), AGE_RX.search(info)
         if dm and not it.get("doors_text"):
             it["doors_text"] = dm.group(1)
+        sm = SHOW_RX.search(info)
+        if sm and it.get("start"):
+            # "DOORS - 7:00 PM SHOW - 8:00 PM": the listed time is the doors; the stated show time is the start
+            from ..extract import times_in
+            hh = (times_in(sm.group(1)) or [None])[0]
+            if hh:
+                it["start"] = f"{str(it['start'])[:10]}T{hh}"
         if am and not it.get("age_text"):
             it["age_text"] = am.group(1)
     return items

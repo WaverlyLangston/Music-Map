@@ -64,3 +64,10 @@ def test_livenation_event_facts_takes_own_block_only():
     assert livenation.DOORS_RX.search(f["important_info"]).group(1) == "7PM"
     assert livenation.AGE_RX.search(f["important_info"]).group(1) == "16+"
     assert livenation.event_facts(body, "nope") == {}
+
+
+def test_livenation_show_time():
+    from musicmap.venuesite.plat import livenation
+    m = livenation.SHOW_RX.search("DOORS - 7:00 PM SHOW - 8:00 PM Showtime is subject to change")
+    assert m.group(1) == "8:00 PM"
+    assert livenation.SHOW_RX.search("Doors open 7PM All set times and opening acts are subject to change") is None
