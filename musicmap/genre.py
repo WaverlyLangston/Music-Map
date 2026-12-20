@@ -144,6 +144,12 @@ def evidence(label: str | None = None):
         f = pd.read_parquet(p)
         if "genres" in f:
             feats = {r.event_obs_id: r.genres for r in f[f.field == "description"].itertuples() if isinstance(r.genres, str)}
+    p = ROOT / "data/eventdisplay/venue_site_genres.parquet"
+    vsg = dict(pd.read_parquet(p)[["venue_site_obs_id", "genres"]].values) if p.exists() else {}
+    for r in obs[obs.source == "venue_site"].itertuples():      # the venue page's full text, where it was kept
+        vid = (json.loads(r.extras) if isinstance(r.extras, str) else {}).get("venue_site_obs_id")
+        if vid in vsg:
+            feats[r.obs_id] = vsg[vid]
     rows = []
 
     def add(r, where, res, words):

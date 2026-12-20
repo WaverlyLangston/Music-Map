@@ -1251,6 +1251,10 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
     # Waverly 2026-12-17: a missing price holds nothing back (some events are free); a link must be there to find out
     if not (shown.get("price") or shown.get("ticket_url") or shown.get("info_url")):
         return basis
+    # ES18 (Waverly 2026-12-20): open mics and recitals stay; whoever plays is not announced, so the title is enough
+    if shown.get("name") and not shown.get("performers") and not ans and TR.OPEN_STAGE_RX.search(title or ""):
+        basis["performers"] = "title only"
+        return basis
     # ES10: no event name, but the lineup is confident and seen repeatedly -> the performers are the name
     if not shown.get("name") and shown.get("performers") and "RA club listing" not in (fr["fit_reasons"] or ""):  # M5
         acts = rec["performers"]["display_value"].split(" · ")

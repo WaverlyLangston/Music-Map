@@ -176,6 +176,25 @@ def month_days(text: str) -> list[tuple[int, int]]:
     return [(_MON.index(a[:3].lower()) + 1, int(b)) if a else (int(c), int(d)) for a, b, c, d in DATE_RX.findall(text)]
 
 
+def vsgenres(privdir: str):
+    """GN3: genre words in the venue sites' own full descriptions (private store, priv/venuesites/text) ->
+    data/eventdisplay/venue_site_genres.parquet, one row per venue-site listing. The words only, never the text."""
+    from musicmap.genre import read_terms
+    root = Path(privdir).parent / "venuesites" / "text"
+    rows = []
+    for f in sorted(root.glob("*.parquet")):
+        d = pd.read_parquet(f)
+        txt = next((c for c in ("description", "text", "description_raw") if c in d), None)
+        if txt is None or "obs_id" not in d:
+            print(f.name, "columns", list(d.columns), flush=True)
+            continue
+        for r in d.dropna(subset=[txt]).drop_duplicates("obs_id", keep="last").to_dict("records"):
+            rows.append({"venue_site_obs_id": r["obs_id"], "len": len(str(r[txt])), "genres": json.dumps(dict(read_terms(str(r[txt]))))})
+    out = pd.DataFrame(rows, columns=["venue_site_obs_id", "len", "genres"]).drop_duplicates("venue_site_obs_id", keep="last")
+    out.to_parquet(OUT / "venue_site_genres.parquet", index=False)
+    print(len(out), "venue-site descriptions read,", int((out.genres != "{}").sum()), "with genre words", flush=True)
+
+
 def descscore(privdir: str):
     """Per description observation: length, hash, boilerplate share, relevance, other-date mentions, signals."""
     p = Path(privdir) / "descriptions"
@@ -241,5 +260,7 @@ if __name__ == "__main__":
     for a in sys.argv[1:]:
         if a.startswith("linkcheck@"):
             linkcheck(a)
+        elif a == "vsgenres":
+            vsgenres(os.environ.get("PRIV_DIR", "priv/events"))
         elif a == "descscore":
             descscore(os.environ.get("PRIV_DIR", "priv/events"))

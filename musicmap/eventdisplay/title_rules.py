@@ -339,6 +339,10 @@ def other_sets(ed: pd.DataFrame) -> list[tuple[int, int]]:
     return out
 
 
+# shows whose players are not announced by name: open mics, open jams, student and studio recitals (ES18)
+OPEN_STAGE_RX = re.compile(r"\bopen[- ]?(?:mic|mike|jam|stage)s?\b|\brecitals?\b", re.I)
+
+
 def _start_order(s) -> int:
     """'7:30 pm' -> minutes; no time last."""
     m = re.match(r"(\d{1,2})(?::(\d\d))?\s*([ap])m", str(s))
