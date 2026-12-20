@@ -71,3 +71,20 @@ def test_livenation_show_time():
     m = livenation.SHOW_RX.search("DOORS - 7:00 PM SHOW - 8:00 PM Showtime is subject to change")
     assert m.group(1) == "8:00 PM"
     assert livenation.SHOW_RX.search("Doors open 7PM All set times and opening acts are subject to change") is None
+
+
+def test_livenation_drops_second_listing(monkeypatch):
+    from musicmap.venuesite.plat import livenation as L
+    items = [{"title": "Almost Queen: A tribute", "start": "2026-12-15T19:00:00-05:00",
+              "event_url": "https://www.livenation.com/event/k7vGF_K5YHBaG/x"},
+             {"title": "Almost Queen - A tribute", "start": "2026-12-15T19:00:00-05:00",
+              "event_url": "https://www.livenation.com/event/rZ7HnEZ1AfuebV/x"},
+             {"title": "Other Show", "start": "2026-12-16T19:00:00-05:00",
+              "event_url": "https://www.livenation.com/event/rZ7Hn_other/x"}]
+    monkeypatch.setattr(adapters, "jsonld", lambda ctx, cfg: [dict(i) for i in items])
+    body = ('\\"discovery_id\\":\\"k7vGF_K5YHBaG\\",\\"url\\":\\"https://www.ticketmaster.com/a/event/1\\",'
+            '\\"segment\\":\\"Music\\",\\"important_info\\":\\"DOORS - 7:00 PM SHOW - 8:00 PM\\"')
+    ctx = Ctx({items[0]["event_url"]: body, items[1]["event_url"]: "<html></html>", items[2]["event_url"]: "<html>"})
+    out = L.collect(ctx, {})
+    assert [o["title"] for o in out] == ["Almost Queen: A tribute", "Other Show"]
+    assert out[0]["start"] == "2026-12-15T20:00" and ctx.stats["second_listings_dropped"]

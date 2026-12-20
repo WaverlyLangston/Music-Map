@@ -21,7 +21,7 @@ import re
 
 from .. import adapters as AD
 
-VERSION = 4
+VERSION = 5
 DOORS_RX = re.compile(r"\bdoors?(?:\s+open)?(?:\s+at)?\s*[-:]?\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
 SHOW_RX = re.compile(r"\bshow(?:\s*time)?\s*[-:]\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
 AGE_RX = re.compile(r"age restriction:\s*(all ages|\d{2}\s*\+|\d{2} and (?:over|up))", re.I)
@@ -81,4 +81,19 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 it["start"] = f"{str(it['start'])[:10]}T{hh}"
         if am and not it.get("age_text"):
             it["age_text"] = am.group(1)
-    return items
+        it["_ln_read"] = bool(f.get("ticket_url"))     # a Ticketmaster-sold Live Nation event
+    # Gramercy lists some shows twice: the Live Nation event and a copy sold elsewhere (TicketWeb) whose event page
+    # has no Ticketmaster link. A copy on the same date whose title starts with the same word is the same show.
+    def _w(t):
+        return (re.findall(r"[a-z0-9]+", (t or "").lower()) or [""])[0]
+
+    def _k(it):
+        return str(it.get("start") or it.get("date"))[:10], _w(it.get("title"))
+    read = {_k(it) for it in items if it.get("_ln_read")}
+    out = []
+    for it in items:
+        if not it.pop("_ln_read", False) and _k(it) in read:
+            ctx.stats.setdefault("second_listings_dropped", []).append(it.get("title"))
+            continue
+        out.append(it)
+    return out
