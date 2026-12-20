@@ -4,6 +4,7 @@ name: sidework-fixcheck
 #   all        save the other events' pages, then score the fixes (sheet rows, other events, all stored events)
 #   evaluate   score only, on the pages saved by the last run on fixcheck-out
 #   raw URL..  save the raw HTML of a few pages as the collectors fetch them
+#   prcheck    build the map from main and from branch title-rule-and-fixes, compare, and try the branch's collectors
 # Outputs go to the separate fixcheck-out branch (and an artifact). Nothing is pushed to main, no schedule.
 on:
   push:
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 1, ref: fixcheck }
@@ -43,6 +44,15 @@ jobs:
             seq 0 7 | xargs -P 8 -I{} sh -c "timeout -k 10 2900 python -m sidework.fixcheck.snapshot --shard {}/8 --out sidework_out/snap > sidework_out/log-{}.txt 2>&1 || echo 'shard {} exit' \$? >> sidework_out/timeouts.txt"
             cat sidework_out/snap/index-*.tsv > sidework_out/snap/index.tsv || true
             SNAP=sidework_out/snap
+          elif [ "$MODE" = "prcheck" ]; then
+            git fetch -q --depth=1 origin main:refs/remotes/origin/main title-rule-and-fixes:refs/remotes/origin/title-rule-and-fixes
+            git worktree add -q base origin/main && git worktree add -q pr origin/title-rule-and-fixes
+            (cd base && python -m musicmap.eventdisplay.build > ../sidework_out/build_base.log 2>&1) || echo "base build failed" | tee -a sidework_out/errors.txt
+            (cd pr && python -m musicmap.eventdisplay.build > ../sidework_out/build_pr.log 2>&1) || echo "branch build failed" | tee -a sidework_out/errors.txt
+            tail -n 30 sidework_out/build_pr.log
+            python -m sidework.fixcheck.prcheck --base base --pr pr --out sidework_out/prcheck --collect 2>&1 | tee sidework_out/prcheck.log
+            git worktree remove --force base; git worktree remove --force pr
+            SNAP=""
           elif [ "$MODE" = "raw" ]; then
             # shellcheck disable=SC2046
             python -m sidework.fixcheck.raw --out sidework_out/raw $(head -n1 sidework/fixcheck/run.txt | cut -s -d' ' -f2-) 2>&1 | tee sidework_out/raw.log
