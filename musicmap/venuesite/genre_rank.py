@@ -5,10 +5,12 @@
 Targets and their order come from config/venuesites/genre_targets.csv (families of config/genres.csv, plus genre and
 title words for avant-garde, which has no family of its own; DIY from diy.py's points). Per venue:
   families     target families with share >= 15% of its known-genre shows and >= 2 shows, or its top target family;
-               basis "GN" (data/genre/venue_genres.csv shares, event_genres.parquet genre words) or "titles"
+               basis "GN" (data/genre/venue_genres.csv shares, event_genres.parquet genre words), "aggregator tags"
+               (DoNYC genre tags; NYC Noise and Oh My Rockness listings count toward their genre), or "titles"
                (January-February event names with a target word, for venues GN has nothing on). Targeting labels only,
                not vetted genre.
-  nights_agg   January-February nights with a music show (fit / likely / borderline) in the event display, by venue
+  nights_agg   January-February nights with a music show (fit / likely / borderline) in the event display, or with any
+               aggregator listing (larger of the two), by venue
                (venue id from the linked map events, else an exact normalised name match to data/core/venues)
   nights_own   the venue's own-site December count from discovery (own_dec_events), scaled to two months x 2, used
                only when larger (rank volume = max)
@@ -34,7 +36,8 @@ BROWSER = {"dice_venue", "dice", "dice_widget", "venuepilot", "hart_gcal"}
 
 
 def _norm(s) -> str:
-    s = str(s or "").lower().replace("&", " and ")
+    s = "" if s is None or pd.isna(s) else str(s)
+    s = s.lower().replace("&", " and ")
     s = re.sub(r"^the\s+", "", s)
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
@@ -45,7 +48,45 @@ def _targets():
     gw = set(T[T.kind == "genre"].value)
     words = list(T[T.kind == "word"].value)
     prio = T.groupby("target").priority.min().to_dict()
-    return fam, gw, words, prio
+    tags = dict(zip(T[T.kind == "tag"].value, T[T.kind == "tag"].target))
+    srcs = dict(zip(T[T.kind == "source"].value, T[T.kind == "source"].target))
+    return fam, gw, words, prio, tags, srcs
+
+
+def aggregator_evidence(by_name: dict, tags: dict, srcs: dict) -> tuple[dict, pd.Series]:
+    """Aggregator listings in the window: per venue, events per target family from the source's own genre tags
+    (DoNYC) or from a genre-specific source (NYC Noise, Oh My Rockness); and nights with any listing."""
+    import json
+    base = DATA.parent / "events/observations"
+    ev, tagged = [], {}
+    for f in sorted((base / "events").glob("*.parquet")):
+        src = f.stem
+        if src == "venue_site" or not (base / "venues" / f.name).exists():
+            continue
+        E = pd.read_parquet(f, columns=["event_obs_id", "date", "genre_raw", "music_evidence"])
+        Vn = pd.read_parquet(base / "venues" / f.name, columns=["event_obs_id", "name_raw"])
+        E = E.merge(Vn, on="event_obs_id", how="left")
+        E = E[E.date.astype(str) >= "2027-01-01"]
+        E["venue_id"] = E.name_raw.map(lambda n: by_name.get(_norm(n)))
+        E = E.dropna(subset=["venue_id"])
+        ev.append(E[["venue_id", "date"]])
+        for r in E.itertuples():
+            ts = set()
+            if src in srcs:
+                ts.add(srcs[src])
+            try:
+                for g in json.loads(r.genre_raw) if isinstance(r.genre_raw, str) else []:
+                    if g in tags:
+                        ts.add(tags[g])
+            except (json.JSONDecodeError, TypeError):
+                pass
+            d = tagged.setdefault(r.venue_id, {"n": 0, "cnt": {}})
+            if src in srcs or (isinstance(r.genre_raw, str) and r.genre_raw not in ("[]", "")):
+                d["n"] += 1
+            for t in ts:
+                d["cnt"][t] = d["cnt"].get(t, 0) + 1
+    nights = pd.concat(ev).groupby("venue_id").date.nunique() if ev else pd.Series(dtype=int)
+    return tagged, nights
 
 
 def _statuses() -> dict:
@@ -63,7 +104,7 @@ def _statuses() -> dict:
 
 
 def build() -> pd.DataFrame:
-    fam_t, gwords, twords, prio = _targets()
+    fam_t, gwords, twords, prio, tags, srcs = _targets()
     V = pd.read_parquet(DATA.parent / "core/venues.parquet")
     V = V[V.site_status.isin(["live", "redirected", "unknown", "unchecked", "blocked"])]
     by_name = {}
@@ -100,6 +141,18 @@ def build() -> pd.DataFrame:
         if n:
             r = rows.setdefault(vid, {"known": len(gg), "cnt": {}, "basis": "GN"})
             r["cnt"]["avant-garde"] = r["cnt"].get("avant-garde", 0) + n
+    agg, agg_nights = aggregator_evidence(by_name, tags, srcs)
+    for vid, a in agg.items():
+        if not a["cnt"]:
+            continue
+        r = rows.get(vid)
+        if r is None or not r["cnt"]:
+            rows[vid] = {"known": a["n"], "cnt": dict(a["cnt"]), "basis": "aggregator tags"}
+        else:                              # both: add the aggregator counts on top of GN
+            for t, n in a["cnt"].items():
+                r["cnt"][t] = r["cnt"].get(t, 0) + n
+            r["known"] += a["n"]
+            r["basis"] = "GN + aggregator tags"
     wrx = re.compile(r"\b(?:%s)\b" % "|".join(map(re.escape, twords)), re.I)
     for vid, t in titles.items():
         if vid in rows and rows[vid]["cnt"]:
@@ -136,7 +189,7 @@ def build() -> pd.DataFrame:
             real = str(pg.real.get(vid) or "")
             grp, coll = real[:1] or None, coll or (real[2:] or None)
         own = float(d.own_dec_events) if d is not None and pd.notna(d.own_dec_events) else None
-        na = int(nights.get(vid, 0))
+        na = max(int(nights.get(vid, 0)), int(agg_nights.get(vid, 0)))
         vol = max(na, round(own * 2) if own and diy == diy and diy >= 2 else 0)
         name = V.set_index("venue_id").name.get(vid) if vid in set(V.venue_id) else None
         for t, n in fams.items():
