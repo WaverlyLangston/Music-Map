@@ -16,6 +16,7 @@ import pandas as pd
 from musicmap.eventdedupe.norm import canon_url, unwrap
 from musicmap.eventdisplay import fit as FIT
 from musicmap.eventdisplay import linkinfo as LI
+from musicmap.eventdisplay import runs as RUNS
 from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay import title_rules as TR
 from musicmap.events import price as PR
@@ -1070,7 +1071,15 @@ def norm_status(s: str | None) -> list[str]:
     return sorted(set(out))
 
 
-def choose_status(g, matched, dfeat):
+def choose_status(g, matched, dfeat, evidence: list | None = None, event_id=None):
+    """ES7. Every sighting behind a status (and every live page that showed a normal sale) goes to `evidence`, one row
+    each: it becomes data/eventdisplay/status_evidence.csv (ES17), so a flag can be checked against its source."""
+    ev0 = len(evidence) if evidence is not None else 0
+
+    def note(status, src, how, wording, url, seen, oid, w):
+        if evidence is not None:
+            evidence.append(dict(event_id=event_id, status=status, source=src, how=how, wording=str(wording or "")[:160],
+                                 url=url if isinstance(url, str) else None, seen_at=seen, obs_id=oid, weight=round(w, 2)))
     cands = defaultdict(lambda: {"srcs": set(), "obs": [], "w": 0.0, "seen": []})
     normal_fresh = False
 
@@ -1083,11 +1092,13 @@ def choose_status(g, matched, dfeat):
         c["seen"].append(seen)
     for r in g.itertuples():
         for s in norm_status(r.status_raw):
-            add(s, r.source, r.obs_id, 0.9 if r.source in SELLERS else trust(r.source) * 0.9,
-                (r.fetched_at or "")[:10])
+            w = 0.9 if r.source in SELLERS else trust(r.source) * 0.9
+            add(s, r.source, r.obs_id, w, (r.fetched_at or "")[:10])
+            note(s, r.source, "listing's status field", r.status_raw, r.source_url, r.fetched_at, r.obs_id, w)
         for s in S.status_of(r.title) if isinstance(r.title, str) else []:
             if s in ("cancelled", "postponed", "sold out", "rescheduled", "moved"):
                 add(s, r.source + ":title", r.obs_id, 0.8, (r.fetched_at or "")[:10])
+                note(s, r.source, "words in the title", r.title, r.source_url, r.fetched_at, r.obs_id, 0.8)
     for u, tr, node, verdict, rr in matched:
         if verdict != "same" or not node:
             continue
@@ -1096,11 +1107,19 @@ def choose_status(g, matched, dfeat):
             sts = [x for x in sts if x != "low tickets"]
         if sts:
             for s in sts:
-                add(s, "fetch:" + LI.host_of(u), "fetch:" + u[:120], 1.1 if tr == "seller" else 0.6,
-                    (rr.get("fetched_at") or "")[:10])
+                w = 1.1 if tr == "seller" else 0.6
+                add(s, "fetch:" + LI.host_of(u), "fetch:" + u[:120], w, (rr.get("fetched_at") or "")[:10])
+                note(s, LI.host_of(u), "ticket page opened" if tr == "seller" else "event page opened",
+                     " / ".join(filter(None, [node.get("eventStatus"), node.get("availability")])), u,
+                     rr.get("fetched_at"), None, w)
         elif tr == "seller" and (node.get("eventStatus") or node.get("availability")):
             normal_fresh = True
+            note("normal sale", LI.host_of(u), "ticket page opened",
+                 " / ".join(filter(None, [node.get("eventStatus"), node.get("availability")])), u,
+                 rr.get("fetched_at"), None, 1.1)
     if not cands:
+        if evidence is not None:
+            del evidence[ev0:]          # normal sale everywhere: nothing to vet
         return None
     if normal_fresh:
         # the live selling page (fresher than the collection) says scheduled / in stock: older flags lose weight
@@ -1144,7 +1163,8 @@ def clean_link(u: str) -> str:
     return "https://" + (k.split("?")[0] if re.search(r"(dice\.fm|eventbrite\.|ra\.co|songkick)", k) else k)
 
 
-def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool):
+def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=None, pages=None, run_pages=frozenset()):
+    """pages: RUNS.Pages over every listing; run_pages: pages confirmed for another night of this event's run."""
     tix, info = [], []
     for k, d in cands.items():
         r = ck.get(k)
@@ -1161,6 +1181,18 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool):
                 "other_event": 0.0}.get(verdict, 0.7)
         if outcome in ("blocked", "skipped_host_blocked"):
             same = 0.95   # a block says nothing about whether the page is this event
+        listed = False
+        if pages is not None:
+            # ES15: the page lists this night by the venue's (or the seller's) own account, or it is the run's page and
+            # was confirmed for another night. "Other date" on a page that covers the run is not a contradiction.
+            own_page = pages.lists(k, event_id)
+            run_page = k in run_pages or (own_page and pages.shared(k))
+            if pages.wrong_night(u, k):
+                if verdict != "same":
+                    same = min(same, 0.5)       # one night's sale given for several nights: not this night's link
+            elif outcome != "dead" and verdict != "other_event" and (
+                    run_page or (own_page and verdict != "same_name_other_date")):
+                listed, same, alive = True, max(same, 0.97), max(alive, 0.95)
         path = LI.path_of((r or {}).get("final_url") or u)
         generic = bool(LI.GENERIC_PATH.match(path)) and tr != "seller"
         addon = bool(LI.ADDON_RX.search(path))
@@ -1171,7 +1203,7 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool):
             sc = tw * alive * same * (0.3 if generic else 1) * (0.2 if addon else 1)
             sc = min(0.99, sc * (1 + 0.05 * (nsrc - 1)))
             tix.append(dict(url=clean_link(u), canon=k, score=round(sc, 3), tier=tr, outcome=outcome,
-                            verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], generic=generic))
+                            verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], generic=generic, listed=listed))
         # info link: completeness of the page
         comp = 0.4
         if node:
@@ -1179,8 +1211,10 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool):
                                                                 "price_min", "age", "desc_len")) / 7
         iw = 1.0 if own else {"seller": 0.9, "other": 0.85, "aggregator": 0.7, "resale": 0.2}[tr]
         isc = iw * alive * same * comp * (0.5 if generic else 1)
+        if listed and not generic:
+            isc = max(isc, iw * alive * same * 0.65)
         info.append(dict(url=clean_link(u), canon=k, score=round(min(0.99, isc + 0.25), 3), tier=tr, own=own,
-                         outcome=outcome, verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"]))
+                         outcome=outcome, verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], listed=listed))
     return tix, info
 
 
@@ -1265,7 +1299,21 @@ def main():
     FIT.VSTATS.clear()
     FIT.VSTATS.update(music)
     perf_by_obs = {k: v for k, v in perf.groupby("obs_id")}
-    fields_rows, ev_rows, fit_rows, link_choice = [], [], [], []
+    fields_rows, ev_rows, fit_rows, link_choice, status_rows = [], [], [], [], []
+    # ES15/ES16: runs of nights, and the pages that cover them
+    nights = {e.event_id: e.date for e in ev.itertuples() if isinstance(e.date, str)}
+    pages = RUNS.Pages(obs)
+    grps = RUNS.groups(obs, nights, pages)
+    run_of = {x: i for i, gr in enumerate(grps) for x in gr["events"]}
+    names_by = obs.dropna(subset=["title"]).groupby("event_id")["title"].unique().to_dict()
+    confirmed = defaultdict(set)            # run -> pages confirmed for at least one of its nights
+    for x, i in run_of.items():
+        g0 = obs_g.get(x)
+        urls = [d["url"] for k, d in url_candidates(g0).items() if pages.shared(k)] if g0 is not None else []
+        for u, _, _, verdict, _ in ld_for_event(urls, ck, nights[x], list(names_by.get(x, [])), []):
+            if verdict == "same":
+                confirmed[i].add(canon_url(u))
+    stash = []
     for e in ev.itertuples():
         g = obs_g.get(e.event_id)
         if g is None:
@@ -1310,7 +1358,8 @@ def main():
         vweb = {LI.host_of(k.split(":", 1)[1]) for k in vk.get(e.event_id, []) if k.startswith("web:")}
         vweb |= {LI.host_of(w) for w in g["venue_web"].dropna()} if len(g) else set()
         vweb.discard("")
-        tix, info = choose_links(cands, matched_by_canon, ck, vweb, False)
+        tix, info = choose_links(cands, matched_by_canon, ck, vweb, False, e.event_id, pages,
+                                 confirmed.get(run_of.get(e.event_id, -1), frozenset()))
         for m in matched:   # offers.url on matched pages as ticket candidates
             n = m[2]
             if m[3] == "same" and n and isinstance(n.get("offer_url"), str) and n["offer_url"].startswith("http"):
@@ -1342,7 +1391,8 @@ def main():
             rec["info_url"] = dict(value=b["url"], display_value=b["url"], confidence=b["score"], sources=b["srcs"],
                                    obs_ids=b["obs"], method="fetch_confirmed" if b["outcome"] in ("live", "redirected")
                                    else "rule", reason=f"{'venue site' if b['own'] else b['tier']}, page {b['outcome']},"
-                                                       f" {b['verdict']}"[:200], alternatives_n=len(info) - 1,
+                                                       f" {b['verdict']}{', listed for this night' if b.get('listed') else ''}"[:200],
+                                   alternatives_n=len(info) - 1,
                                    agreement=round(len(b["srcs"]) / max(1, len(g)), 3),
                                    alternatives=[x["url"] for x in info[1:4]])
         else:
@@ -1350,7 +1400,11 @@ def main():
         th = LI.host_of(rec["ticket_url"]["value"]) if rec["ticket_url"] else None
         rec["price"] = choose_price(g, matched, th) if len(g) else None
         rec["age_policy"] = choose_age(g, matched, dfeat) if len(g) else None
-        rec["status"] = choose_status(g, matched, dfeat) if len(g) else None
+        rec["status"] = choose_status(g, matched, dfeat, evidence=status_rows, event_id=e.event_id) if len(g) else None
+        stash.append((e, g, pf, venues, matched, rec, date_unconf, tix, info, resale_only))
+    run_log = RUNS.carry({s[0].event_id: {"rec": s[5], "night": nights[s[0].event_id]} for s in stash
+                          if s[0].event_id in run_of}, grps, thr)
+    for e, g, pf, venues, matched, rec, date_unconf, tix, info, resale_only in stash:
         # ---- map fit
         fr = FIT.score_event(e, g, pf, matched, dfeat, rec)
         fit_rows.append({"event_id": e.event_id, **fr})
@@ -1374,6 +1428,8 @@ def main():
                                 "alternatives": json.dumps(r.get("alternatives", [])[:4])})
         req = ["date", "venue_name", "name", "performers"]
         basis = let_through(rec, shown, g, pf, venues, name_index, fr)
+        if any((rec.get(f) or {}).get("carried_from") for f in ("name", "performers", "venue_name")) and basis["name"] == "title":
+            basis["name"] = "run"           # ES16: shown because of the run's other nights
         missing = [f for f in FIELDS if not shown.get(f)]
         req_missing = [f for f in req if not shown.get(f) and not (f == "performers" and basis["performers"] in ("genre title", "title only"))]
         fit_ok = fr["fit_class"] in ("fit", "likely_fit")
@@ -1446,6 +1502,9 @@ def main():
     pd.DataFrame(rows, columns=["event_id", "date", "venue", "name", "field", "reason", "sources", "values"]) \
         .sort_values(["field", "date", "venue"]).to_csv(REVIEW / "time_price_conflicts.csv", index=False)
     fm.to_parquet(OUT / "map_fit.parquet", index=False)
+    pd.DataFrame(run_log, columns=["event_id", "date", "field", "value", "from_event", "from_date", "own_confidence",
+                                   "nights"]).to_csv(REVIEW / "run_carried.csv", index=False)
+    write_status_evidence(status_rows, ed)
     TR.group_sizes(obs, ed).to_csv(REVIEW / "group_size_conflicts.csv", index=False)
     TR.title_review(ed, fd, obs).to_csv(REVIEW / "title_review.csv", index=False)
     pd.DataFrame(link_choice).to_parquet(WORK / "link_choice.parquet", index=False)
@@ -1455,6 +1514,26 @@ def main():
     print(fm.fit_class.value_counts().to_string())
     print(fd.groupby("field").agg(n=("show", "size"), shown=("show", "sum")).to_string())
     return ed, fd, fm
+
+
+def write_status_evidence(rows: list[dict], ed: pd.DataFrame):
+    """ES17: one row per sighting of a sold-out / cancelled / postponed ... status, kept across builds of a window."""
+    cols = ["event_id", "date", "venue", "event", "status", "source", "how", "wording", "url", "seen_at", "weight",
+            "status_shown", "on_map", "obs_id", "first_recorded"]
+    d = ed.set_index("event_id")
+    n = pd.DataFrame(rows, columns=["event_id", "status", "source", "how", "wording", "url", "seen_at", "obs_id", "weight"])
+    n["date"], n["venue"] = n.event_id.map(d["date"]), n.event_id.map(d["venue_name"])
+    n["event"] = n.event_id.map(d["name"]).fillna(n.event_id.map(d["performers"]))
+    n["first_recorded"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+    p = OUT / "status_evidence.csv"
+    if p.exists():
+        n = pd.concat([pd.read_csv(p, dtype={"obs_id": str}), n], ignore_index=True)
+    n["status_shown"] = n.event_id.map(d["status"])
+    n["on_map"] = n.event_id.map(d["displayable"]).fillna(False).astype(bool)
+    n["seen_day"] = n.seen_at.astype(str).str[:10]
+    n = n[cols + ["seen_day"]].drop_duplicates(["event_id", "status", "source", "how", "url", "seen_day"]).drop(columns="seen_day")
+    n.sort_values(["date", "venue", "event_id", "seen_at"], na_position="last").to_csv(p, index=False)
+    print(f"status evidence: {len(n)} sightings of {n.event_id.nunique()} events")
 
 
 def write_desc_choice(ev, obs, dfeat_df, ck):

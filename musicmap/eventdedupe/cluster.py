@@ -97,6 +97,31 @@ def series_key(title_main: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+def run_twins(d: pd.DataFrame, recs: pd.DataFrame) -> list[tuple[str, str]]:
+    """ED8: two sources' listings of a run were joined with confidence on one night -> the same two listings are the same
+    show on the run's other nights too, where the pair alone was not sure enough. Same venue, same two titles, same night,
+    and starts that are equal or not given. A refused or rule-separated pair (another set, another show) stays apart."""
+    r = recs.set_index("obs_id")
+    v, start = r["vgroup"], r["start_local"]
+    tk = r["title_main"].map(series_key)
+
+    def sig(a, b):
+        return tuple(sorted([(r.at[a, "source"], tk[a]), (r.at[b, "source"], tk[b])]))
+    sure, weak = set(), []
+    for x in d.itertuples(index=False):
+        if x.decision not in ("match", "unsure", "nonmatch") or r.at[x.l, "night"] != r.at[x.r, "night"]:
+            continue
+        if (x.venue or 0) < 3 or not tk[x.l] or not tk[x.r]:
+            continue
+        if x.decision == "match":
+            sure.add((frozenset((v[x.l], v[x.r])), sig(x.l, x.r)))
+        elif x.party == "model":
+            a, b = start[x.l], start[x.r]
+            if not (isinstance(a, str) and isinstance(b, str)) or a[11:16] == b[11:16]:
+                weak.append((x.l, x.r))
+    return [(a, b) for a, b in weak if (frozenset((v[a], v[b])), sig(a, b)) in sure]
+
+
 def keep_ids(eid: dict, votes: dict) -> dict:
     """Event ids across rebuilds (rule ED6): the biggest claim on an earlier id keeps it. A cluster left without one uses
     its own hash, unless another cluster has taken that very id: then it gets a new one (two sets of one night used to
@@ -137,6 +162,8 @@ def run():
                       ignore_plat=str(r.dreason).startswith("same-source double listing"))
         if why not in (None, "same"):
             splits.append(dict(l=r.l, r=r.r, party=r.party, decision="split", reason=why))
+    twins = [(a, b) for a, b in run_twins(d, recs) if C.union(a, b) is None]
+    print(f"run twins joined (ED8): {len(twins)}")
     root = {i: C.f(i) for i in recs.obs_id}
     recs["cluster"] = recs.obs_id.map(root)
     # stable event id: earliest founding observation (fetched_at, then source, source id)

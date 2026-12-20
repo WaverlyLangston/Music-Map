@@ -60,5 +60,37 @@ def build(n_shards: int = 12) -> pd.DataFrame:
     return out
 
 
+def refresh(roots: list[str], since: str, shard: int = 12) -> pd.DataFrame:
+    """Links of shows on display from `since` on, plus links never opened, as one extra shard: opened again for their
+    current sale status. roots: working copies (this one first) whose event display has been built."""
+    from musicmap.eventdisplay.linkinfo import load_checks
+    old = pd.read_parquet(OUT / "link_targets.parquet")
+    old = old[old["shard"] != shard]
+    c0 = load_checks()
+    blocked = {h for h, g in c0.groupby("host") if len(g) >= 10 and g.outcome.str.contains("blocked").mean() > 0.9}
+    rows = {}
+    for r in roots:
+        ed = pd.read_parquet(f"{r}/data/eventdisplay/event_display.parquet")
+        ids = set(ed.event_id[ed.displayable & (ed.date >= since)])
+        v = pd.read_parquet(f"{r}/data/eventdedupe/event_values_links.parquet")
+        for x in v[v.event_id.isin(ids) & v.field.isin(["ticket_url", "source_url"])].itertuples():
+            u = unwrap(str(x.value).strip())
+            k, h = canon_url(u), host(u)
+            if u.startswith("http") and k and h and not SKIP_RX.search(u) and not SKIP_HOST.search(h) and h not in blocked:
+                d = rows.setdefault(k, {"url": u, "canon": k, "host": h, "kinds": set(), "event_ids": set(), "sources": set()})
+                d["kinds"].add("ticket" if x.field == "ticket_url" else "source")
+                d["event_ids"].add(x.event_id)
+    new = pd.DataFrame([{**d, "kinds": ",".join(sorted(d["kinds"])), "event_ids": ",".join(sorted(d["event_ids"])),
+                         "sources": "", "shard": shard} for d in rows.values()])
+    out = pd.concat([old, new], ignore_index=True)
+    out.to_parquet(OUT / "link_targets.parquet", index=False)
+    print(len(new), "URLs to open again;", len(blocked), "hosts that always refuse left out"); print(new.host.value_counts().head(12).to_string())
+    return out
+
+
 if __name__ == "__main__":
-    build()
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "refresh":      # refresh <since> [other working copy ...]
+        refresh([".", *sys.argv[3:]], sys.argv[2])
+    else:
+        build()

@@ -57,7 +57,10 @@ def load_checks() -> pd.DataFrame:
     if not parts:
         return pd.DataFrame(columns=["canon", "url", "outcome"])
     df = pd.concat([pd.read_parquet(p) for p in parts], ignore_index=True)
-    return df.drop_duplicates("canon", keep="last")
+    # the latest look wins, except that a refusal or a network error never replaces a page that was read before
+    df["_read"] = df["outcome"].isin(["live", "redirected", "dead"])
+    df = df.sort_values(["_read", "fetched_at"], kind="stable")
+    return df.drop_duplicates("canon", keep="last").drop(columns="_read").sort_index()
 
 
 def ld_list(row) -> list[dict]:

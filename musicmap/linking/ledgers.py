@@ -207,7 +207,7 @@ def summarize_relations(obs, K, V, elig) -> pd.DataFrame:
         ns = g.source.nunique()
         status = "conflict" if other_venues or is_other_venue else (
             "confirmed" if k >= 4 and ns >= 2 else "candidate")
-        out.append(dict(venue_id=v, venue_name=disp.get(v), name_norm=n, name_raw=g.name_raw.mode().iat[0], kind=kind,
+        out.append(dict(venue_id=v, venue_name=disp.get(v), name_norm=n, name_raw=next(iter(g.name_raw.mode()), n), kind=kind,
                         n_events=k, n_sources=g.source.nunique(), tier=tier(k), status=status,
                         conflict_reason=("another venue record's own name" if is_other_venue else
                                          "seen at another venue" if other_venues else None),

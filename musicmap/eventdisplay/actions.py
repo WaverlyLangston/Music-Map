@@ -188,6 +188,10 @@ def descscore(privdir: str):
     perf = pd.concat([pd.read_parquet(f, columns=["event_obs_id", "name_raw"])
                       for f in sorted((OBS / "performers").glob("*.parquet"))], ignore_index=True)
     pnames = perf.groupby("event_obs_id")["name_raw"].apply(lambda s: [x for x in s if isinstance(x, str)]).to_dict()
+    from musicmap.genre import read_terms
+    ven = pd.concat([pd.read_parquet(f, columns=["event_obs_id", "name_raw"])
+                     for f in sorted((OBS / "venues").glob("*.parquet"))], ignore_index=True).dropna()
+    vens = ven.groupby("event_obs_id")["name_raw"].apply(lambda s: sorted(set(s))).to_dict()
     meta = obs.set_index("event_obs_id")[["source", "title", "date", "subtitle"]].to_dict("index")
     rows = []
     # candidate texts: private descriptions + public subtitles
@@ -225,7 +229,9 @@ def descscore(privdir: str):
                      "n_price": f["n_price"], "has_age": f["has_age"], "age": S.age_of(t),
                      "status_words": json.dumps(S.status_of(t)),
                      "name_hits": name_hits, "names_n": len(names), "title_hit": round(t_hit, 2),
-                     "dates_same": same, "dates_other": other, "signals": json.dumps(f["signals"])})
+                     "dates_same": same, "dates_other": other, "signals": json.dumps(f["signals"]),
+                     # GN3: genre words found in the text (the words only, never the text); 
+                     "genres": json.dumps(dict(read_terms(t, vens.get(oid, ()))))})
     out = pd.DataFrame(rows)
     out.to_parquet(OUT / "desc_features.parquet", index=False)
     print(len(out), "description features written", out["field"].value_counts().to_dict(), flush=True)

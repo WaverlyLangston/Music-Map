@@ -339,8 +339,14 @@ def other_sets(ed: pd.DataFrame) -> list[tuple[int, int]]:
     return out
 
 
+def _start_order(s) -> int:
+    """'7:30 pm' -> minutes; no time last."""
+    m = re.match(r"(\d{1,2})(?::(\d\d))?\s*([ap])m", str(s))
+    return (int(m[1]) % 12 + (12 if m[3] == "p" else 0)) * 60 + int(m[2] or 0) if m else 9999
+
+
 def hold_duplicates(ed: pd.DataFrame) -> dict[str, str]:
-    """Events let in by ES10-ES12 that repeat a show already there: same venue, night, start and leader."""
+    """Events let in by ES10-ES12 and ES16 that repeat a show already there: same venue, night, start and leader."""
     base = ed[ed.displayable & (ed.name_basis == "title") & (ed.performers_basis == "listed")]
     by = {}
     for r in base.itertuples():
@@ -348,13 +354,32 @@ def hold_duplicates(ed: pd.DataFrame) -> dict[str, str]:
 
     def core(s):
         return {key(GROUP_RX.sub("", x.strip())) for x in str(s or "").split(" · ")} - {""}
-    out = {}
-    for r in ed[ed.displayable & ~ed.index.isin(base.index)].itertuples():
+    out, let = {}, {}
+    for r in ed[ed.displayable & ~ed.index.isin(base.index)].sort_values("start", key=lambda s: s.map(_start_order)).itertuples():
+        if r.name_basis == "run":       # two listings of one act, venue and night, both let in by the run: the first stays
+            k = (r.date, key(r.venue_name), key(str(r.performers).split(" · ")[0]))
+            if let.setdefault(k, r.event_id) != r.event_id:
+                out[r.event_id] = let[k]
+                continue
         mine = core(r.performers) | {key(GROUP_RX.sub("", str(r.name or "")))}
         for o in by.get(r.date, []):
             theirs = core(o.performers) | {key(GROUP_RX.sub("", str(o.name or "")))}
-            if o.start == r.start and _same_venue(o.venue_name, r.venue_name) and mine & theirs:
+            # a night let in by its run (ES16) gives way to any listing of the same act there that night
+            if (o.start == r.start or r.name_basis == "run") and _same_venue(o.venue_name, r.venue_name) and mine & theirs:
                 out[r.event_id] = o.event_id
+    # the same show twice in one slot: same venue, night, start, and the same title or leader. The better-sourced one stays
+    slot: dict[tuple, list] = {}
+    for r in ed[ed.displayable & ed.start.notna()].sort_values("n_sources", ascending=False, kind="stable").itertuples():
+        if r.event_id in out:
+            continue
+        for o in slot.setdefault((r.date, r.start), []):
+            a, b = key(str(r.name or "")), key(str(o.name or ""))
+            p, q = (key(GROUP_RX.sub("", str(x.performers or "").split(" · ")[0])) for x in (r, o))
+            if _same_venue(o.venue_name, r.venue_name) and ((a and a == b) or (p and p == q and p != "nan")):
+                out[r.event_id] = o.event_id
+                break
+        else:
+            slot[(r.date, r.start)].append(r)
     return out
 
 

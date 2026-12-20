@@ -75,7 +75,7 @@ def test_group_size_is_kept_and_only_same_time_is_a_listing_error():
 
 
 def test_duplicates_need_the_same_start():
-    cols = dict(date="2027-01-21", venue_name="Mezzrow", displayable=True, performers_basis="listed")
+    cols = dict(date="2027-01-21", venue_name="Mezzrow", displayable=True, performers_basis="listed", n_sources=1)
     ed = pd.DataFrame([dict(event_id="a", name="Jeb Patton Quartet", performers="Jeb Patton", start="7:30 pm", name_basis="title", **cols),
                        dict(event_id="b", name="Jeb Patton Trio", performers="Jeb Patton Trio", start="7:30 pm", name_basis="performers", **cols),
                        dict(event_id="c", name="Jeb Patton Trio", performers="Jeb Patton Trio", start="10:30 pm", name_basis="performers", **cols)])
