@@ -3,6 +3,7 @@ name: sidework-fixcheck
 # Runs only on pushes to the fixcheck branch that change sidework/fixcheck/run.txt. First line of run.txt:
 #   all        save the other events' pages, then score the fixes (sheet rows, other events, all stored events)
 #   evaluate   score only, on the pages saved by the last run on fixcheck-out
+#   raw URL..  save the raw HTML of a few pages as the collectors fetch them
 # Outputs go to the separate fixcheck-out branch (and an artifact). Nothing is pushed to main, no schedule.
 on:
   push:
@@ -42,6 +43,10 @@ jobs:
             seq 0 7 | xargs -P 8 -I{} sh -c "timeout -k 10 2900 python -m sidework.fixcheck.snapshot --shard {}/8 --out sidework_out/snap > sidework_out/log-{}.txt 2>&1 || echo 'shard {} exit' \$? >> sidework_out/timeouts.txt"
             cat sidework_out/snap/index-*.tsv > sidework_out/snap/index.tsv || true
             SNAP=sidework_out/snap
+          elif [ "$MODE" = "raw" ]; then
+            # shellcheck disable=SC2046
+            python -m sidework.fixcheck.raw --out sidework_out/raw $(head -n1 sidework/fixcheck/run.txt | cut -s -d' ' -f2-) 2>&1 | tee sidework_out/raw.log
+            SNAP=""
           elif [ "$MODE" = "evaluate" ]; then
             git fetch -q --depth=1 origin fixcheck-out
             LAST=$(git ls-tree --name-only FETCH_HEAD runs/ | sort | tail -n1)
@@ -50,6 +55,7 @@ jobs:
           else
             echo "unknown mode '$MODE'"; exit 1
           fi
+          [ -z "$SNAP" ] && exit 0
           python -m sidework.fixcheck.sheet_eval --snap /tmp/tco/runs/20261218T052718-50228762619/snap --out sidework_out/sheet 2>&1 | tee sidework_out/sheet.log
           python -m sidework.fixcheck.venues_eval --snap "$SNAP" --out sidework_out/venues 2>&1 | tee sidework_out/venues.log
           python -m sidework.fixcheck.data_eval --out sidework_out/data 2>&1 | tee sidework_out/data.log
