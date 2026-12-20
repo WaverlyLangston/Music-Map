@@ -101,3 +101,33 @@ def test_second_set_follows_the_first():
         dict(c, event_id="c", start="11 pm", venue_name="Blue Note", performers=None, displayable=False, not_displayable_reasons='["curated_hide"]', sources='["venue_site"]'),
         dict(c, event_id="d", start="10 pm", venue_name="Smalls", performers=None, displayable=False, not_displayable_reasons='["fit:borderline"]', sources='["venue_site"]')])
     assert T.other_sets(ed) == [(1, 0)]
+
+
+# ES12b: strict title reading (Waverly 2026-12-20). Cases from the title review sheet and the other events at its venues.
+BILLED = {"savionglover": {"e_other"}}
+
+
+@pytest.mark.parametrize("title,venue,act", [
+    ("Ron Jackson Quartet", "The Django", "Ron Jackson Quartet"),
+    ("Fanoos Ensemble APAP Showcase", "DROM", "Fanoos Ensemble"),
+    ("Roy Hargrove Big Band Monthly Residency", "The Jazz Gallery", "Roy Hargrove Big Band"),
+    ("Savion Glover", "Blue Note", "Savion Glover"),                  # billed as a performer at another event
+])
+def test_strict_title_reading_takes(title, venue, act):
+    r = T.strict_title_act(title, [venue], BILLED, {"e_self"})
+    assert r and r["act"] == act
+
+
+@pytest.mark.parametrize("title,venue", [
+    ("Caribbean Currents", "Chelsea Table & Stage"),                  # a show name that looks like a name
+    ("Kino Disk: Eden Aurelius [Live], Psalm Star Electric [Live]", "Public Records"),
+    ("Turn the Music Up: The Azar Lawrence Experience Celebrates John Coltrane", "Dizzy's Club"),
+    ("Jazz Academy Youth Orchestra and Big Band", "Dizzy's Club"),    # two acts
+    ("Black Iris Quartet: Nir Felder × Ben Wendel", "Blue Note Jazz Club"),  # band word, but the title is split
+    ("Brian Drye", "Barbès"),                                         # billed elsewhere only at this same event
+    ("Monday Night LIVE Showcase & Open Mic", "Brooklyn Music Kitchen"),
+    ("Grace’s 30th Birthday Bash: Grace Mincks, Claire Shutters", "Nublu 151"),
+])
+def test_strict_title_reading_refuses(title, venue):
+    billed = {"briandrye": {"e_self"}}
+    assert T.strict_title_act(title, [venue], billed, {"e_self"}) is None

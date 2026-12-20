@@ -1153,6 +1153,8 @@ def url_candidates(g):
             d["obs"].append(r.obs_id)
             # a selling platform's own listing page is a ticket page
             d["kind"].add("ticket" if kind == "ticket" or (kind == "source" and r.source in SELLERS) else kind)
+            if r.source == "eventbrite_api" and canon_url(unwrap(str(r.source_url or ""))) == k:
+                d["own_api"] = True    # the Eventbrite API's own record of this event: its address is the event's page
     return out
 
 
@@ -1181,6 +1183,11 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
                 "other_event": 0.0}.get(verdict, 0.7)
         if outcome in ("blocked", "skipped_host_blocked"):
             same = 0.95   # a block says nothing about whether the page is this event
+        if d.get("own_api") and outcome == "unchecked":
+            # fixcheck F4: the Eventbrite API returned this address for this very event, so an unchecked one counts as
+            # live and the same event. A link check that found it dead or another event still wins.
+            alive = 1.0
+            same = 1.0 if verdict == "unchecked" else same
         listed = False
         if pages is not None:
             # ES17: the page lists this night by the venue's (or the seller's) own account, or it is the run's page and
@@ -1218,6 +1225,9 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
     return tix, info
 
 
+BILLED: dict[str, set] = {}     # performer name -> events that list it (ES12b), filled in main()
+
+
 def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
     """ES10-ES12: what stands in for a missing event name or missing performers. Fills rec / shown; returns the basis."""
     basis = {"name": "title" if shown.get("name") else None, "performers": "listed" if shown.get("performers") else None}
@@ -1245,6 +1255,11 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
             if hits:
                 put_acts(hits, "known performer in title", "; ".join(
                     f"{a}: {TR.match_known(a)['how']}, {TR.match_known(a)['level']}" for a in hits)[:200])
+            else:
+                # ES12b (Waverly 2026-12-20): a strict reading of the title, only when nothing above named the act
+                st = TR.strict_title_act(title, venues, BILLED, set(g["event_id"]))
+                if st:
+                    put_acts([st["act"]], "strict title reading", f"{st['act']}: {st['how']}"[:200])
     if ans and ans["decision"] in ("genre", "name") and shown.get("name") and not shown.get("performers"):
         basis["performers"] = "genre title" if ans["decision"] == "genre" else "title only"     # a person said so
         return basis
@@ -1276,6 +1291,8 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
 def main():
     thr = thresholds()
     ev, obs, perf, vkeys, dcon = load()
+    BILLED.clear()
+    BILLED.update(TR.billed_index(perf, obs))
     ck = checks_by_canon()
     dfeat_df = pd.read_parquet(OUT / "desc_features.parquet") if (OUT / "desc_features.parquet").exists() else None
     dfeat = {}

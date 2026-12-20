@@ -419,3 +419,62 @@ def title_review(ed: pd.DataFrame, fd: pd.DataFrame, obs: pd.DataFrame) -> pd.Da
         R["_o"] = R.names_an_act.map({"likely": 0, "possible": 1, "no": 2})
         R = R.sort_values(["_o", "venue", "title"]).drop(columns="_o")
     return R
+
+
+# ------------------------------------------------- ES12b: strict title reading ----
+# Waverly 2026-12-20: when no source names the performers confidently, a title may still stand in for them if the reading is
+# one we can trust. Measured on the title review sheet (hand-checked rows) and on other Jan-Feb events at the same venues
+# whose acts were already listed: 97 readings, none wrong (sidework/fixcheck/confidence.py, branch fixcheck).
+STRICT_EVENT_WORDS = re.compile(
+    r"\b(?:jam|session|recital|show|concert|festival|holiday|anniversary|presents?|series|night|party|tour|happy hour|"
+    r"showcase|celebrat\w*|tribute|evening|matinee|brunch|spectacular|edition|experience|weekender|christmas|new year|"
+    r"nyd|nye|class|launch|birthday|vol\.?|volume|listening|meets|playhouse|records|disk|postponed|cancel\w*|sold out|"
+    r"tues|fest)\b|\d", re.I)
+STRICT_PRESENTS = re.compile(r"^(?:.{2,60}?\bpresents?\b\s*:?\s*(?:singer/songwriter\s+)?|where worlds collide\s*:\s*|"
+                             r"amster yard sounds\.\s*\w+\s*:\s*)", re.I)
+STRICT_TAIL = re.compile(r"\s*(?:[-–—|:]\s*)?(?:&|and)\s+(?:his\s+)?band$|\s+&\s+friends$|\s+at\s+(?:bmk|the\s+\w+)$|"
+                         r"\s+(?:jazz|live)$|\s+lp release show\b.*$|\s*:\s*the birthday jam$|\s+album release party\b.*$|"
+                         r"\s*,?\s*day\s*#?\s*\d*(?:/\d+)?$", re.I)
+PROGRAM_RX = re.compile(r"\b(?:recital|competition|winners'? concert|faculty|showcase|open mic|for kids|kids|young people'?s|"
+                        r"choral|chorus|school of|tribute|celebrating|hall of fame|awards?|festival|fest\b|in concert$)", re.I)
+
+
+def billed_index(perf: pd.DataFrame, obs: pd.DataFrame) -> dict[str, set]:
+    """Performer name -> events where a source lists it as a performer (lineups, not names a source read from a title)."""
+    p = perf[~perf.name_basis.fillna("").astype(str).str.contains("title")]
+    ev_of = dict(zip(obs.obs_id, obs.event_id))
+    out: dict[str, set] = {}
+    for n, o in zip(p.name_raw.astype(str), p.obs_id):
+        k = key(GROUP_RX.sub("", n))
+        if len(k) >= 3 and o in ev_of:
+            out.setdefault(k, set()).add(ev_of[o])
+    return out
+
+
+def strict_title_act(title: str | None, venues, billed: dict[str, set], own_events: set) -> dict | None:
+    """ES12b: the one act a title names, when the reading can be trusted, else None. Trusted means: exactly one act, no event
+    words in it ("show", "tour", "presents", "celebration", a number...), not a kind of event or a program, and either
+    (a) a band word ("Trio", "Quartet", "Band", "Orchestra", "Ensemble"...) with no colon, dash or bar splitting the title,
+    or (b) another source lists that exact name as a performer at another event."""
+    if not isinstance(title, str) or not title.strip() or NO_ACT_RX.search(title):
+        return None
+    t = html.unescape(title)
+    t = re.sub(r",\s*(?:cello|piano|violin|viola|bass|guitar|voice|soprano|tenor|viola\s*&\s*composer|composer)\b", "", t, flags=re.I)
+    t = STRICT_PRESENTS.sub("", t)
+    prev = None
+    while prev != t:
+        prev, t = t, STRICT_TAIL.sub("", t).strip()
+    r = title_acts(t, venues)
+    if r["suspect"] != "likely":
+        return None
+    acts = [a for a in (STRICT_TAIL.sub("", x).strip() for x in r["acts"]) if a and not PROGRAM_RX.search(a)]
+    if len(acts) != 1 or STRICT_EVENT_WORDS.search(acts[0]):
+        return None
+    act = acts[0]
+    split = bool(re.search(r":\s|\s[-–—]\s|\|", title))
+    if ACT_WORD_RX.search(act) and not split:
+        return {"act": act, "how": "band word in a title with no split"}
+    elsewhere = billed.get(key(GROUP_RX.sub("", act)), set()) - set(own_events)
+    if elsewhere:
+        return {"act": act, "how": f"billed as a performer at {len(elsewhere)} other event(s)"}
+    return None

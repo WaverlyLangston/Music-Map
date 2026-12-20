@@ -148,6 +148,15 @@ def donyc(ctx: EvCtx):
                 if maps and not venue.get("address_raw"):
                     from urllib.parse import unquote
                     venue["address_raw"] = unquote(maps["href"].split("q=", 1)[1]).replace("+", " ")
+                # the event page's ticket heading: <h2 id="event-tickets">Tickets: $30 (children under 12 free)</h2> (fixcheck F3);
+                # a note in brackets stays out of the price, so "$30 (children under 12 free)" is $30, not "Free-$30"
+                th = re.match(r"\s*Tickets:\s*(.+)", _txt(s.select_one("#event-tickets")) or "", re.I)
+                if th and not ev.get("price_text"):
+                    main_part = re.split(r"\s*\(", th.group(1), maxsplit=1)[0].strip()
+                    if re.search(r"\$\s?\d|\bfree\b", main_part, re.I):
+                        ev["price_text"] = main_part
+                        if main_part != th.group(1).strip():
+                            ev.setdefault("extras", {})["price_note"] = th.group(1).strip()[:120]
                 pr = re.search(r"(\$\s?\d[\d.,]*(?:\s*[-–]\s*\$?\s?\d[\d.,]*)?|\bfree\b)", _txt(s.select_one(".ds-ticket-info, .ticket-info, .price")) or "", re.I)
                 if pr and not ev.get("price_text"):
                     ev["price_text"] = pr.group(1)
@@ -760,6 +769,15 @@ def _dice_event(ctx: EvCtx, url: str, hint: dict | None = None):
     nd = ld.next_data(p.body) or {}
     pp = (nd.get("props") or {}).get("pageProps") or {}
     e = pp.get("event") or {}
+    state_lineup = None
+    if not e and isinstance(pp.get("initialState"), str):
+        # Dec 2026: DICE moved the event into pageProps.initialState, a JSON string: {"event": {"event": ..., "lineup": [...]}}
+        try:
+            st = json.loads(pp["initialState"]).get("event") or {}
+        except (json.JSONDecodeError, AttributeError):
+            st = {}
+        e = st.get("event") or {}
+        state_lineup = st.get("lineup")
     nodes = ld.events_in(p.body)
     if nodes:
         ev, perfs, venue = ld.to_ev(nodes[0], url)
@@ -779,10 +797,32 @@ def _dice_event(ctx: EvCtx, url: str, hint: dict | None = None):
         pr = e.get("price") or {}
         if isinstance(pr, dict) and pr.get("amount_from") is not None:
             ev["price_min"] = pr["amount_from"] / 100
-        lineup = e.get("lineup") or []
+        lineup = state_lineup or e.get("lineup") or []
         if lineup and isinstance(lineup, list):
-            ev["extras"] = {**ev.get("extras", {}), "lineup_details": [{k: x.get(k) for k in ("details", "time") if isinstance(x, dict)} for x in lineup][:20]}
+            ev["extras"] = {**ev.get("extras", {}), "lineup_details": [{k: x.get(k) for k in ("type", "title", "details", "time")
+                                                                         if isinstance(x, dict) and x.get(k)} for x in lineup][:20]}
+            # The event's start on DICE is its doors time; the Lineup block gives the set times ("Performance 8:00 PM").
+            # The earliest set time within 4 hours after it becomes the start, and the old start the doors (fixcheck F3).
+            # "Doors close" headers carry a time too (often 10 PM or 4 AM): never a set time
+            sets = sorted(x["time"] for x in lineup if isinstance(x, dict) and isinstance(x.get("time"), str)
+                          and not re.search(r"\bdoors?\b", str(x.get("title") or x.get("details") or ""), re.I))
+            st0 = ev.get("start")
+            if sets and isinstance(st0, str):
+                try:
+                    a, b = datetime.fromisoformat(st0), datetime.fromisoformat(sets[0])
+                    if a.tzinfo and b.tzinfo and 0 < (b - a).total_seconds() <= 4 * 3600:
+                        ev["doors"], ev["start"] = st0, sets[0]
+                        ev["extras"]["start_from"] = "dice lineup (earliest set time; old start kept as doors)"
+                except ValueError:
+                    pass
         arts = e.get("artists") or e.get("summary_lineup", {}).get("top_artists") if isinstance(e.get("summary_lineup"), dict) else e.get("artists")
+        if not arts and isinstance(lineup, list):
+            # names in the Lineup block itself, when DICE lists no artists (section headers such as "Performance" are not acts)
+            named = [x.get("title") or x.get("details") for x in lineup if isinstance(x, dict) and x.get("type") != "section_header"]
+            named = [n for n in named if isinstance(n, str) and n.strip() and not re.fullmatch(
+                r"(?i)(performance|doors?(?: open| close)?|dj set|support|special guests?|tba|tbd|more|and more|live)", n.strip())]
+            if named:
+                perfs = [{"name": n.strip(), "name_basis": "dice_lineup"} for n in named]
         if arts:
             perfs = [{"name": a.get("name"), "id": a.get("id"), "url": urljoin("https://dice.fm", a.get("perm_name") and f"/artist/{a['perm_name']}" or ""),
                       "is_headline": a.get("headliner") if isinstance(a.get("headliner"), bool) else None,
