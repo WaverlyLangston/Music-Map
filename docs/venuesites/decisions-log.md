@@ -59,3 +59,14 @@
 - Found on the way: an instrument was treated as an ID, so Bryan Vargas and Francois Wiss (both "Guitar & Vocals") became one person (`eventdedupe/prep.py`);
   "$2O" with a letter O was read as $2 (Barbès); Messer Chups' free Eventbrite page is only an RSVP, so no price is shown (`data/curated/events.csv`).
 - The four changed collectors gave the same result in two runs. No checker agent has looked at them since the change.
+
+## 2026-12-20 — Genre round starts (Waverly)
+- Target families, in order: hip hop and soul/r&b; latin; african; avant-garde; rock and indie; DIY (a venue type that
+  also counts toward its genre). Caribbean is grouped with latin and african for targeting. Prompt:
+  [prompts/venue-site-genre-round-prompt.md](prompts/venue-site-genre-round-prompt.md).
+- Finish partly built collectors first: The Broadway (d-1), Bowery Palace (d-2), Bar LunAtico (d-7), Groove (d-8),
+  Purgatory (d-13).
+- The vet-drafts checkout (no commits since its final report on 2026-12-16) is released for the target-family drafts:
+  Racket, Gramercy Theatre, Irving Plaza, Brooklyn Steel, Webster Hall, The Iridium, H0l0, ISSUE Project Room, Bronx
+  Music Hall, Hostos, Sunny's, Young Ethel's. Take them to accepted, or to a new `rejected` status with reasons when
+  they can't meet the standard.
