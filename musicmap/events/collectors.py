@@ -803,7 +803,9 @@ def _dice_event(ctx: EvCtx, url: str, hint: dict | None = None):
                                                                          if isinstance(x, dict) and x.get(k)} for x in lineup][:20]}
             # The event's start on DICE is its doors time; the Lineup block gives the set times ("Performance 8:00 PM").
             # The earliest set time within 4 hours after it becomes the start, and the old start the doors (fixcheck F3).
-            sets = sorted(t for t in (x.get("time") for x in lineup if isinstance(x, dict)) if isinstance(t, str))
+            # "Doors close" headers carry a time too (often 10 PM or 4 AM): never a set time
+            sets = sorted(x["time"] for x in lineup if isinstance(x, dict) and isinstance(x.get("time"), str)
+                          and not re.search(r"\bdoors?\b", str(x.get("title") or x.get("details") or ""), re.I))
             st0 = ev.get("start")
             if sets and isinstance(st0, str):
                 try:
