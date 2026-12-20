@@ -11,7 +11,8 @@ and the list has no ticket link. Each in-window event page (/event/<discovery id
   categories  [segment, genre] in extras, for the config's include_category (the site's own classification)
   doors, age  from important_info, only when stated there; a stated "SHOW - 8:00 PM" is the start
 A page that can't be read keeps the list facts and gets the category "page not read" (kept by the config's filter,
-so a failed fetch never drops a show).
+so a failed fetch never drops a show). v3: a second listing of the same show (same date, same first title word,
+no Live Nation event page, e.g. a TicketWeb copy) is dropped.
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ import re
 
 from .. import adapters as AD
 
-VERSION = 2
+VERSION = 3
 DOORS_RX = re.compile(r"\bdoors?(?:\s+open)?(?:\s+at)?\s*[-:]?\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
 SHOW_RX = re.compile(r"\bshow(?:\s*time)?\s*[-:]\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
 AGE_RX = re.compile(r"age restriction:\s*(all ages|\d{2}\s*\+|\d{2} and (?:over|up))", re.I)
