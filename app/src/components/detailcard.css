@@ -1,0 +1,161 @@
+/* Docked detail card (?details=card): the Dusk flat card, expanded and centred at the bottom of the map. */
+.dcard {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: min(calc(100% - 20px - var(--safe-left) - var(--safe-right)), 440px);
+  /* small enough that the route keeps most of the screen; the show list scrolls inside */
+  max-height: min(38%, 340px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: rgba(36, 31, 46, 0.96);
+  box-shadow: 0 10px 30px rgba(8, 6, 12, 0.55), inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  outline: none;
+  animation: dcard-in var(--t-med) var(--ease);
+}
+.dcard:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@keyframes dcard-in {
+  from {
+    transform: translate(-50%, 16px) scale(0.96);
+    opacity: 0;
+  }
+}
+[data-layout='desktop'] .dcard {
+  bottom: 16px;
+  max-height: min(36%, 360px);
+}
+
+.dcard-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 4px 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.dcard-headtext {
+  flex: 1;
+  min-width: 0;
+}
+.dcard-name {
+  margin: 0;
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.dcard-addr {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+.dcard-way {
+  margin: 5px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 11.5px;
+}
+.dcard-train {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-dim);
+}
+.dcard .bullet {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 8px;
+  font-family: var(--font-sign);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+}
+.dcard-close {
+  flex: none;
+  margin-top: -6px;
+}
+
+.dcard-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 2px 14px;
+}
+.dcard-ev {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 0 5px;
+}
+.dcard-ev + .dcard-ev {
+  border-top: 1px solid var(--line);
+}
+.dcard-ev-main {
+  flex: 1;
+  min-width: 0;
+}
+.dcard-title {
+  margin: 0;
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.dcard-perf {
+  margin: 1px 0 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-dim);
+}
+.dcard-perf.is-lead {
+  font-family: var(--font-name);
+  font-size: 17px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.dcard-meta {
+  margin: 2px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  font-size: 11.5px;
+}
+.dcard-meta .tag.sold-out {
+  margin-left: 0;
+}
+.dcard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  letter-spacing: 0.02em;
+}
+.dcard-none {
+  padding: 10px 0;
+  font-size: 12px;
+}
+.dcard .save-controls {
+  margin-top: -6px;
+}
+.dcard .attended {
+  min-height: 32px;
+}

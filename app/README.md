@@ -9,7 +9,8 @@ installed for the map milestone. Live at https://waverlylangston.github.io/Music
 cd app
 npm ci
 npm run dev          # http://localhost:5173/Music-Map/   (add ?now=2026-12-12T19:00 to fix "now";
-                     #  on a wide window ?layout=a / ?layout=b show the two alternative desktop layouts)
+                     #  on a wide window ?layout=a / ?layout=b show the two alternative desktop layouts;
+                     #  ?details=card shows a tapped venue in one docked card instead of the dot sheet)
 npm run typecheck
 npm test             # Vitest (pure logic: src/**/*.test.ts)
 npm run build        # -> dist/ ; BASE_PATH=./ npm run build for the native wrap
