@@ -31,7 +31,8 @@ def read_page(path) -> dict:
             return ""
         return s.split(f"===== {a} =====", 1)[1].split(f"===== {b}", 1)[0]
     return {"text": sec("TEXT", "LINKS").strip(), "jsonld": [x for x in sec("JSON-LD", "IMAGES").strip().split("\n") if x.strip()],
-            "meta": sec("META", "JSON-LD").strip()}
+            "meta": sec("META", "JSON-LD").strip(),
+            "links": s.split("===== LINKS (text -> href) =====", 1)[1] if "===== LINKS (text -> href) =====" in s else ""}
 
 
 def ld_events(page) -> list[dict]:
