@@ -2,7 +2,7 @@
 venue_id: v_a1179def54d7
 name: Purgatory
 config_version: 1
-status: deferred
+status: rejected
 min_interval: 2
 sources:
 - adapter: eventbrite_org
@@ -13,4 +13,4 @@ sources:
   charge_from_page: true
 note: 'Wix site whose events widget lists its Eventbrite organizer (linked from purgatorybk.com).
   (round 2 phase 2 batch 1) deferred: its Eventbrite organizer has no December events;
-  the Wix/Inffuse widget ids are needed'
+  the Wix/Inffuse widget ids are needed. 2026-12-20 (genre round): rejected; the organizer has no events in January-February either and the Wix /events page only links the organizer (docs/venuesites/rejected.md)'
