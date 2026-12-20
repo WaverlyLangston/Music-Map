@@ -11,6 +11,7 @@ vetting sheets. Columns shared by every file: `id` (any unique label, e.g. `w001
 | `events.csv` | `event_id`, `field`, `value` | `set` (show value for a field of `event_display`: name, performers, date, start, doors, end, venue_name, room, ticket_url, info_url, price, age_policy, status), `hide` (never display), `vetted` | end of `bash scripts/eventdisplay_all.sh` |
 | `performers.csv` | `performer_id`, `field`, `value` | `set` (display_name or a `<site>_url` column), `hide` (no card), `vetted` | whenever display values are read (linking, core) |
 | `title_acts.csv` | `title` as in `data/eventdisplay/review/title_review.csv` | `decision` = `act` (show the names in `performers`, separated by "; "), `genre` or `name` (show the title, no performers: a genre night, or a title that is fine on its own) or `hold` (keep off the map, stop asking) | `eventdisplay/build.py` (rule ES12) |
+| `genres.csv` | `kind` (`event`, `performer` or `venue`), `id` (event_id, performer_gid or venue_id), `genre` | the genre to use | `python -m musicmap.genre assign` (rules GN1–GN6) |
 | `aliases.csv` | `venue_id`, `name`, `kind` (`room` / `alias`) | `add` (confirmed at once), `reject` (never confirmed) | linking (rooms/aliases ledger and venue names) |
 | `source_venue_ids.csv` | `pid` (`platform:id`, e.g. `donyc:123`), `venue_id` | `confirm` (highly certain), `reject` (never used) | linking (event-site venue id ledger) |
 

@@ -8,7 +8,7 @@ and add the date in the "Since" column.
 Rule kinds: **D** definition · **F** filter (what is kept or dropped) · **P** priority (which value wins) · **T**
 threshold · **S** display (what is shown and how).
 
-Last full check against the code: 2026-12-18. "(Waverly)" marks a decision she made; the dated discussion is in the
+Last full check against the code: 2026-12-18; rules added since are dated. "(Waverly)" marks a decision she made; the dated discussion is in the
 [decisions log](venuesites/decisions-log.md).
 
 ## From gather to map, in short
@@ -17,11 +17,12 @@ Last full check against the code: 2026-12-18. "(Waverly)" marks a decision she m
 |---|---|---|
 | 1. Gather | Event sites, ticket sellers and accepted venue websites are read for the dates in the window. Clearly non-music and non-NYC listings are dropped; everything else is kept with its evidence. | G4–G8, M1–M9, E1–E3, VS0, VS5–VS10 |
 | 2. Clean | Prices, times, lineups and titles are turned into one format. | P1, P7, E-NJR, VS6, VS12–VS14 |
-| 3. Merge | Sightings of the same show become one event; early and late sets stay separate shows. | ED1–ED7, ES13 |
-| 4. Choose values | For each field the best-supported value wins: Waverly's facts, then the venue's own site, then ticket sellers, then other sites. Sources that disagree leave the field blank. | G1–G3, VS1–VS4, T1–T8, P2–P6, ES3–ES7, ES9 |
+| 3. Merge | Sightings of the same show become one event; early and late sets stay separate shows. A run of nights shares what is known about any one night. | ED1–ED8, ES13, ES15, ES16, ES20 |
+| 4. Choose values | For each field the best-supported value wins: Waverly's facts, then the venue's own site, then ticket sellers, then other sites. Sources that disagree leave the field blank. | G1–G3, VS1–VS4, T1–T8, P2–P6, ES3–ES7, ES9, ES17, ES19 |
 | 5. Is it music? | Every event gets a music score; only `fit` and `likely_fit` go on. | M1–M10, VS11, VS12, ES8 |
-| 6. Complete enough? | Date, venue, event name and performers must be confident. Three stand-ins are allowed. **Time and price may be missing.** | ES1, ES2, ES10–ES12, ES14 |
+| 6. Complete enough? | Date, venue, event name and performers must be confident. Four stand-ins are allowed. **Time and price may be missing.** | ES1, ES2, ES10–ES12, ES14, ES18 |
 | 7. Place it | The event is matched to one venue with a confident address and pin. | L1–L6, VS3, VS8 |
+| 7b. Genre | Event, then performers, then venue. Not shown yet. | GN1–GN6 |
 | 8. Show it | One file holds the exact words the app shows; the map draws one night at a time. | A1–A10, MAP1–MAP9 |
 
 ## G — General (every pipeline)
@@ -82,6 +83,7 @@ Last full check against the code: 2026-12-18. "(Waverly)" marks a decision she m
 | ED6 | D | Event ids are kept across runs: a cluster whose members were already filed under an event id (`registry.parquet`) keeps the id most of them had; only new events get a new id (`e_` + hash of the earliest founding sighting). Claude's pair labels are kept by observation id in `review/claude_pair_labels.parquet`. | `eventdedupe/cluster.py`, `review.py` `labels()` | 2026-12-07 |
 | ED5 | D | After-midnight starts belong to the previous night: before 5 am when events are merged, before 6 am in the app's file and on the map. No show has started between 5 and 6 am so far. An exact 00:00 is date-only. | `eventdedupe/prep.py`, `eventdisplay/linkinfo.py` `night_of` | 2026-12-03 |
 | ED7 | D | An instrument is not an identity: two guitarists on one bill are two people. | `eventdedupe/prep.py` | 2026-12-18 |
+| ED8 | D | **A run of nights, duplicates:** when two sites' listings of a show were joined with confidence on one night, the same two listings (same venue, same titles) are joined on the run's other nights, if the starts are equal or one is missing. Pairs a rule has separated stay apart. | `eventdedupe/cluster.py` `run_twins()` | 2026-12-20 (Waverly) |
 
 ### Display ([3-display/methods.md](events/3-display/methods.md))
 
@@ -114,6 +116,23 @@ Last full check against the code: 2026-12-18. "(Waverly)" marks a decision she m
 | ES12 | F | **Act only in the title (Waverly):** events confident in everything but performers are read for an act in the title (venue name, "X presents", series names, "live", "album release" and similar removed). Only an act found in our performer records (confirmed, or at least "very likely" in the link ledger, F3), by its own name or as the leader of a named group, goes through. Then ES11. What is left goes to `data/eventdisplay/review/title_review.csv` for a person; answers go in `data/curated/title_acts.csv`: `act` (these names are the performers; wins over any reading), `name` (the title is fine without performers), `genre`, or `hold`. | `title_rules.py` `title_acts()`, `match_known()`, `answers()` | 2026-12-16 |
 | ES13 | D | **Group size is information (Waverly):** a "Trio" and a "Quartet" of the same leader are different billings. At different times both are kept. At the same room and start they can't both be right: the venue's own site decides and the other listing is recorded in `data/eventdisplay/review/group_size_conflicts.csv`. An event let in by ES10–ES12 is held as a duplicate only when venue, night, **start** and leader all match a show already there. | `title_rules.py` `group_sizes()`, `hold_duplicates()` | 2026-12-16 |
 | ES14 | F | **Two sets of one show stand together:** when an accepted venue's own site lists the same title twice in a night and one set is on the map, the other set is too, with the same performers. | `title_rules.py` `other_sets()` | 2026-12-17 |
+| ES15 | D | **What a run is:** one show at one venue on several nights, found when one page is given for each of the nights, or when the same title plays there with at most 3 days between nights. The same title further apart (a weekly residency) is not a run. A page given for three or more different shows is a calendar, not a show's page. | `eventdisplay/runs.py` `groups()` | 2026-12-20 (Waverly) |
+| ES16 | P | **Confidence about one night counts for all nights of the run.** Name, performers and venue are carried from a confident night to a night that says the same or nothing (confidence at most 0.9). Start, doors, price and age are carried only when two or more confident nights agree and none differs. Performers also need the shared page, or the act's name in the title. Never carried: the date (a source must list that night) and sold out. A night that says something different keeps its own value. A night let in this way gives way to any other listing of the act there that night. Every carried value is logged in `data/eventdisplay/review/run_carried.csv`. | `runs.py` `carry()` | 2026-12-20 (Waverly) |
+| ES17 | P | **Links for each night:** a page counts as this night's link when the venue's own calendar, or the ticket seller's own listing, gives it for this night, even if our checker could not open it or read a date on it; and when it is the run's page and was confirmed for another night. Never when the page is gone, shows another event, or is the homepage or a calendar. A seller address for a single performance that is given for several nights is not used; the run's event page is. | `build.py` `choose_links()`, `runs.py` `Pages` | 2026-12-20 (Waverly) |
+| ES18 | F | Open mics, open jams and recitals stay: whoever plays is usually not announced, so a confident title, venue and date, with a price or link, are enough. | `build.py` `let_through()` | 2026-12-20 (Waverly) |
+| ES19 | D | **Where a status came from is kept:** one row for every sighting behind sold out, cancelled, postponed or rescheduled, with the source, its exact wording, the page and the date seen, and also any ticket page that showed a normal sale. Rows are added to, not replaced. Correct a flag with a `status` row in `data/curated/events.csv`. | `data/eventdisplay/status_evidence.csv` | 2026-12-20 (Waverly) |
+| ES20 | F | The same show twice in one slot (same venue, night and start, and the same title or leader) is shown once; the listing with more sources stays. | `title_rules.py` `hold_duplicates()` | 2026-12-20 |
+
+## GN — Genre (built 2026-12-20, not shown in the app until Waverly has compared a sample)
+
+| Id | Kind | Rule | Where | Since |
+|---|---|---|---|---|
+| GN1 | P | **Order:** the event's own words, then its performers, then the venue's usual music, else no genre. The level used is stored with the genre. | `musicmap/genre.py` `assign()` | 2026-12-20 (Waverly) |
+| GN2 | P | **Event level, in order:** venue page title, venue page description, genre tag given by a listing site, listing title, listing description. When listings of the same rank name different genres with no majority, the next rank is asked. | `event_level()` | 2026-12-20 |
+| GN3 | D | Genre words come from `config/genres.csv` (492 genres in 17 families); listing tags are translated in `config/genre_tags.csv`. Everyday words ("house", "soul") count only beside a music word or a clear genre. Genre words in the names of places and organisations ("Jazz Gallery") don't count. Text naming four or more families settles nothing. Only the words are stored, never the text. | `read_terms()`, `settle()` | 2026-12-20 |
+| GN4 | D | **Performer level:** every listing that ties a genre to a performer is one row with its own id (performer name + link + listing). Songkick's first genre for the act counts, and the genre of a show the act headlined. A genre is used when at least 60% of sightings agree and there are two, or one with the performer's link known. Headliner first, then the second name. Confidence grows as elsewhere: single, probable, very likely, highly certain, vetted. | `data/genre/performer_sightings.parquet`, `performer_genres.csv` | 2026-12-20 (Waverly) |
+| GN5 | T | **Venue level, broad families only:** one family covers 60% of at least five shows with a known genre, or two families together cover 75%; needs three different titles. Otherwise "jazz" or "blues" in the venue's name. Otherwise none. Kept with the venue in `data/core/venues.parquet`. | `data/genre/venue_genres.csv` | 2026-12-20 (Waverly) |
+| GN6 | P | Waverly's answers in `data/curated/genres.csv` (event, performer or venue) outrank all of it. | `curated()` | 2026-12-20 |
 
 ## F — Performers ([docs/performers/](performers/README.md))
 
@@ -193,7 +212,6 @@ no choosing: it places each string in its slot, and a null value means the slot 
 
 | Question | What happens now |
 |---|---|
-| Open mics and student recitals count as music (M1) but rarely name performers (ES1) | Held back, on the title review list |
 | Doors time shown as if it were the start (A4) | Shown, not labelled |
 | Opera, carol sings, Nutcracker, cabaret with singing (M8) | Held back as borderline |
 | Cards for venues with several shows (A10) | Design chosen, not built |

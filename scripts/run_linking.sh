@@ -7,6 +7,8 @@ python -m musicmap.linking.prep      # keys for events and venues (fixed address
 python -m musicmap.linking.match     # candidates, signals, constraints, decisions, ~2.5 min
 python -m musicmap.linking.outputs   # map points, review list, pair decisions, ledger, DuckDB
 python -m musicmap.linking.checkmap data/linking/checkmap   # data for the plain check map
+python -m musicmap.genre evidence  # genre sightings of this window (rules GN1-GN6)
+python -m musicmap.genre assign    # performer, venue and event genres over every window; not shown in the app yet
 python -m musicmap.core              # data/core/: the high-confidence venues, events, performers, rooms/aliases
 python -m musicmap.sources           # master source list with this run's per-process metrics
 python scripts/export_app_data.py   # app/public/data/app/app.json: everything the app shows (docs/app/data-contract.md)

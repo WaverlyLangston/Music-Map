@@ -1,4 +1,4 @@
-"""Runs of nights: one show playing several nights at one venue (rules ED8, ES15, ES16 in docs/rules.md).
+"""Runs of nights: one show playing several nights at one venue (rules ED8, ES15-ES17 in docs/rules.md).
 
 A run is found once and its evidence is shared: what is confidently known about one night (name, performers, venue,
 and, when the confident nights all agree, start, doors, price, age) is used for the other nights of the same run.

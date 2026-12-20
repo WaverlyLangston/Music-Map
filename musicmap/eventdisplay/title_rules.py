@@ -371,7 +371,7 @@ def hold_duplicates(ed: pd.DataFrame) -> dict[str, str]:
             # a night let in by its run (ES16) gives way to any listing of the same act there that night
             if (o.start == r.start or r.name_basis == "run") and _same_venue(o.venue_name, r.venue_name) and mine & theirs:
                 out[r.event_id] = o.event_id
-    # the same show twice in one slot: same venue, night, start, and the same title or leader. The better-sourced one stays
+    # ES20: the same show twice in one slot: same venue, night, start, and the same title or leader. The better-sourced one stays
     slot: dict[tuple, list] = {}
     for r in ed[ed.displayable & ed.start.notna()].sort_values("n_sources", ascending=False, kind="stable").itertuples():
         if r.event_id in out:

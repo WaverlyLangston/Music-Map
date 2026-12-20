@@ -1073,7 +1073,7 @@ def norm_status(s: str | None) -> list[str]:
 
 def choose_status(g, matched, dfeat, evidence: list | None = None, event_id=None):
     """ES7. Every sighting behind a status (and every live page that showed a normal sale) goes to `evidence`, one row
-    each: it becomes data/eventdisplay/status_evidence.csv (ES17), so a flag can be checked against its source."""
+    each: it becomes data/eventdisplay/status_evidence.csv (ES19), so a flag can be checked against its source."""
     ev0 = len(evidence) if evidence is not None else 0
 
     def note(status, src, how, wording, url, seen, oid, w):
@@ -1183,7 +1183,7 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
             same = 0.95   # a block says nothing about whether the page is this event
         listed = False
         if pages is not None:
-            # ES15: the page lists this night by the venue's (or the seller's) own account, or it is the run's page and
+            # ES17: the page lists this night by the venue's (or the seller's) own account, or it is the run's page and
             # was confirmed for another night. "Other date" on a page that covers the run is not a contradiction.
             own_page = pages.lists(k, event_id)
             run_page = k in run_pages or (own_page and pages.shared(k))
@@ -1304,7 +1304,7 @@ def main():
     FIT.VSTATS.update(music)
     perf_by_obs = {k: v for k, v in perf.groupby("obs_id")}
     fields_rows, ev_rows, fit_rows, link_choice, status_rows = [], [], [], [], []
-    # ES15/ES16: runs of nights, and the pages that cover them
+    # ES15-ES17: runs of nights, and the pages that cover them
     nights = {e.event_id: e.date for e in ev.itertuples() if isinstance(e.date, str)}
     pages = RUNS.Pages(obs)
     grps = RUNS.groups(obs, nights, pages)
@@ -1521,7 +1521,7 @@ def main():
 
 
 def write_status_evidence(rows: list[dict], ed: pd.DataFrame):
-    """ES17: one row per sighting of a sold-out / cancelled / postponed ... status, kept across builds of a window."""
+    """ES19: one row per sighting of a sold-out / cancelled / postponed ... status, kept across builds of a window."""
     cols = ["event_id", "date", "venue", "event", "status", "source", "how", "wording", "url", "seen_at", "weight",
             "status_shown", "on_map", "obs_id", "first_recorded"]
     d = ed.set_index("event_id")

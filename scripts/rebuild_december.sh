@@ -12,7 +12,7 @@ for d in musicmap scripts config data/curated data/performers data/performerdisp
 done
 cp "$MAIN/data/eventdisplay/review/thresholds.json" "$D/data/eventdisplay/review/"
 cp "$MAIN"/data/eventdisplay/link_checks/part_12_of_13.parquet "$D/data/eventdisplay/link_checks/"   # links opened again
-cp "$MAIN/data/eventdisplay/desc_features.parquet" "$D/data/eventdisplay/"
+cp "$MAIN"/data/eventdisplay/{desc_features,venue_site_genres}.parquet "$D/data/eventdisplay/"
 find "$MAIN/data/venuesites" -maxdepth 1 -type f -exec cp {} "$D/data/venuesites/" \;
 cd "$D"; export MUSICMAP_START=2026-12-01 MUSICMAP_END=2026-12-31 PYTHONPATH="$D"
 python -m musicmap.eventdedupe.venuefix
@@ -28,10 +28,9 @@ k = d.event_id.isin(old.event_id[old.displayable]) & ~d.displayable & d.not_disp
 d.loc[k, "displayable"] = True; d.loc[k, "not_displayable_reasons"] = "[]"; d.to_parquet(p, index=False)
 print("kept from the earlier map:", int(k.sum()))
 P
-bash scripts/run_linking.sh
+bash scripts/run_linking.sh      # its genre step writes data/genre/{evidence,events}/2026-12.parquet
 cp "$A/core/venue_aliases.parquet" data/core/venue_aliases.parquet
 python scripts/export_app_data.py --from 2026-12-01 --no-archive
-python -m musicmap.genre evidence --window-label 2026-12
 cp app/public/data/app/app.json "$A/app/app.json"
 cp data/eventdisplay/event_display.parquet data/eventdisplay/status_evidence.csv data/eventdisplay/review/run_carried.csv "$A/eventdisplay/"
 cp data/linking/event_points.parquet data/linking/event_points.geojson "$A/linking/"
