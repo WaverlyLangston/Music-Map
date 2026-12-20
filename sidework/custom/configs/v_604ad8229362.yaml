@@ -2,16 +2,17 @@
 # Kept out of config/venuesites until vetted.
 venue_id: v_604ad8229362
 name: Gramercy Theatre
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2.0
 sources:
-  - adapter: jsonld
+  - adapter: livenation          # v2 (genre round): jsonld list + event pages
     tier: 2
     url_role: venue_calendar
+    include_category: "^Music$|page not read"   # Live Nation's own segment; comedy, talks, theatre are other segments
     urls:
       - http://venue.thegramercytheatre.com/events/upcoming
     note: >-
       Live Nation venue site. The upcoming page carries one schema.org MusicEvent JSON-LD block per show (name,
       start with offset, performers, livenation.com event link), so the repo's jsonld reader is enough. Live Nation
-      tags comedy nights as MusicEvent too; they are kept. Tickets are sold on Ticketmaster; no prices in the JSON-LD.
+      tags comedy nights as MusicEvent too; v2 keeps only the event page's segment "Music". Tickets are sold on Ticketmaster; no prices in the JSON-LD. v2: ticket link, doors and age from each event page (plat/livenation.py).

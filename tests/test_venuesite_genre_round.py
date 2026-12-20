@@ -48,3 +48,19 @@ def test_series_expands_to_every_date():
     assert [o.get("start") for o in out[:2]] == ["2027-02-13T21:30", "2027-02-20T21:30"]
     assert out[0]["event_url"] == "https://www.eventbrite.com/e/mw-1" and out[0]["price_min"] == 10.0
     assert out[2]["title"] == "KEELIN"
+
+
+def test_livenation_event_facts_takes_own_block_only():
+    from musicmap.venuesite.plat import livenation
+    body = ('{\\"targetingArguments\\":{\\"genrename\\":\\"Metal\\",\\"segmentname\\":\\"Music\\"},\\"event\\":{'
+            '\\"discovery_id\\":\\"k7vGF_f91zFK8\\",\\"tm_id\\":\\"00006545CAE084D0\\",\\"name\\":\\"TesseracT\\",'
+            '\\"url\\":\\"https://www.ticketmaster.com/tesseract-new-york-new-york-01-07-2027/event/00006545CAE084D0\\",'
+            '\\"genre\\":\\"Metal\\",\\"segment\\":\\"Music\\",\\"important_info\\":\\"Age Restriction: 16+ Unless '
+            'Accompanied by a Guardian Doors open 7PM All set times\\",\\"artists\\":[]},\\"upsells\\":[{'
+            '\\"discovery_id\\":\\"k7vGF_fbqJRCo\\",\\"url\\":\\"https://www.ticketmaster.com/coat-check/event/X\\"}]}')
+    f = livenation.event_facts(body, "k7vGF_f91zFK8")
+    assert f["ticket_url"].endswith("/event/00006545CAE084D0")
+    assert (f["segment"], f["genre"]) == ("Music", "Metal")
+    assert livenation.DOORS_RX.search(f["important_info"]).group(1) == "7PM"
+    assert livenation.AGE_RX.search(f["important_info"]).group(1) == "16+"
+    assert livenation.event_facts(body, "nope") == {}

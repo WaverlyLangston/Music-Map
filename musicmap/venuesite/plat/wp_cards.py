@@ -6,6 +6,8 @@ Same selectors as the built-in `html` adapter (cfg["html"]: item, title, date, t
   html.date_ancestor:    CSS of the element that holds a card and its date (a month-grid day cell)
   html.date_in_ancestor: CSS, inside that element, of the date text ("Dec 5"); used when the card has no date
   html.date_from_url:    regex on the card's event_url with named groups y, m, d (date only; time still from the card)
+  range_ampm (genre round, opt-in): a time range "3-6pm" gives its am/pm to the start ("3pm-6pm"); without it the
+  start would be read as 6pm.
 A card is skipped when it has neither a title nor performers, or no date could be found (a blank beats a wrong date).
 """
 from __future__ import annotations
@@ -17,7 +19,7 @@ from bs4 import BeautifulSoup
 
 from .. import adapters as AD
 
-VERSION = 1
+VERSION = 2
 
 
 def _urls(cfg: dict) -> list[str]:
@@ -64,6 +66,9 @@ def collect(ctx, cfg: dict) -> list[dict]:
                     it["date"] = d.get_text(" ", strip=True)
             if not it.get("date"):
                 continue
+            if cfg.get("range_ampm") and it.get("time_text"):
+                it["time_text"] = re.sub(r"\b(\d{1,2}(?::\d\d)?)\s*[-–]\s*(\d{1,2}(?::\d\d)?)\s*([ap])\.?m\b",
+                                         r"\1\3m-\2\3m", it["time_text"], flags=re.I)
             it.update(source_url=p.url, fetched_at=p.fetched_at)
             items.append(it)
     return AD.detail_pass(ctx, cfg, items)
