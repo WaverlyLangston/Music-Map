@@ -70,3 +70,15 @@ should win go to `data/curated/events.csv`.
 [playbook.md](playbook.md) (add a venue) · [platforms.md](platforms.md) · [data-contract.md](data-contract.md) ·
 [lessons-learned.md](lessons-learned.md) · [open-decisions.md](open-decisions.md) · [acceptance/](acceptance/) ·
 [prompts/](prompts/) (build prompt, decisions log)
+
+## Genre round ordering (2026-12-20)
+`python -m musicmap.venuesite.genre_rank` → `data/venuesites/genre_rank.csv`: one row per venue × target family
+(targets and their order in `config/venuesites/genre_targets.csv`; avant-garde from genre and title words, as it has
+no family in `config/genres.csv`; DIY = diy points ≥ 4). Family membership: ≥ 15% of a venue's known-genre shows
+and ≥ 2 shows (GN shares, else title words), or its one family when it has ≤ 3 known shows (`thin`). Targeting
+labels only, not vetted genre. Volume = January–February nights with a music show (fit / likely / borderline) in
+the event display, or 2 × the venue's own-site December count from discovery for DIY-profile rooms when larger; sets
+are never counted. Accepted venues are left out. Order: family priority, then group A before B before C (reuse
+first; a C venue with ≥ 3× the top A/B volume moves up), then volume. Columns: access (`browser` = DICE / VenuePilot
+widgets for duet), status, queue batch. First run: 98 venue × family rows; evidence for hip hop, latin, african and
+avant-garde is thin because GN mostly covers the jazz rooms; Step 1 research adds evidence.

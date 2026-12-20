@@ -1,0 +1,30 @@
+kind,value,target,priority,note
+family,hip hop,hip hop / soul / r&b,1,
+family,soul and r&b,hip hop / soul / r&b,1,
+family,latin,latin / caribbean,2,Caribbean grouped with latin and african for targeting (Waverly 2026-12-20)
+family,caribbean,latin / caribbean,2,also counts toward african where the evidence says so
+family,african,african,3,
+genre,free jazz,avant-garde,4,genre words from config/genres.csv
+genre,avant-garde jazz,avant-garde,4,
+genre,free improvisation,avant-garde,4,
+genre,noise rock,avant-garde,4,
+genre,drone metal,avant-garde,4,
+genre,drone,avant-garde,4,
+genre,noise music,avant-garde,4,
+genre,contemporary classical,avant-garde,4,
+genre,experimental music,avant-garde,4,
+genre,avant-garde,avant-garde,4,
+genre,sound art,avant-garde,4,
+word,experimental,avant-garde,4,added for targeting: title or description words
+word,noise,avant-garde,4,
+word,improvised,avant-garde,4,
+word,improvisation,avant-garde,4,
+word,new music,avant-garde,4,
+word,electroacoustic,avant-garde,4,
+word,avant-garde,avant-garde,4,
+word,sound art,avant-garde,4,
+word,drone,avant-garde,4,
+family,rock,rock / indie,5,
+family,punk and hardcore,rock / indie,5,
+family,metal,rock / indie,5,
+diy,points>=4,DIY,6,diy_points from musicmap/venuesite/diy.py (phase2_rank.csv); a venue type that also counts toward its genre
