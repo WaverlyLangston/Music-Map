@@ -45,11 +45,15 @@ jobs:
             cat sidework_out/snap/index-*.tsv > sidework_out/snap/index.tsv || true
             SNAP=sidework_out/snap
           elif [ "$MODE" = "prcheck" ]; then
-            git fetch -q --depth=1 origin main:refs/remotes/origin/main title-rule-and-fixes:refs/remotes/origin/title-rule-and-fixes
-            git worktree add -q base origin/main && git worktree add -q pr origin/title-rule-and-fixes
+            # the main commit the branch sits on (second word of run.txt), so both builds read the same data
+            BASE=$(head -n1 sidework/fixcheck/run.txt | awk '{print $2}')
+            git fetch -q --depth=5 origin title-rule-and-fixes:refs/remotes/origin/title-rule-and-fixes
+            git fetch -q --depth=1 origin "$BASE"
+            git worktree add -q base "$BASE" && git worktree add -q pr origin/title-rule-and-fixes
+            pip install -q pytest && (cd pr && python -m pytest -q tests/test_title_rules.py > ../sidework_out/tests.txt 2>&1; tail -3 ../sidework_out/tests.txt)
             # same hash seed for both builds, so set order (and ties) can't differ between them; a second main build with
             # another seed shows how much the build moves on its own
-            git worktree add -q base2 origin/main
+            git worktree add -q base2 "$BASE"
             (cd base && PYTHONHASHSEED=0 python -m musicmap.eventdisplay.build > ../sidework_out/build_base.log 2>&1) || echo "base build failed" | tee -a sidework_out/errors.txt
             (cd pr && PYTHONHASHSEED=0 python -m musicmap.eventdisplay.build > ../sidework_out/build_pr.log 2>&1) || echo "branch build failed" | tee -a sidework_out/errors.txt
             (cd base2 && PYTHONHASHSEED=1 python -m musicmap.eventdisplay.build > ../sidework_out/build_base2.log 2>&1) || echo "base2 build failed" | tee -a sidework_out/errors.txt
