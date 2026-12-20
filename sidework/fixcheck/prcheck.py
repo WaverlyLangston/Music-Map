@@ -126,7 +126,7 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     res = {"build": build_diff(Path(a.base), Path(a.pr), out)}
-    if a.collect:
+    if a.collect and (Path(a.pr) / "musicmap").exists():
         res["collect"] = collect_check(Path(a.pr), out)
     (out / "summary.json").write_text(json.dumps(res, indent=1, default=str))
     print(json.dumps(res, indent=1, default=str))
