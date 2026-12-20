@@ -447,6 +447,45 @@ def _tw_popups(J: dict, r) -> list[dict]:
     return out
 
 
+def _tw_detail_merge(ctx: Ctx, cfg: dict, items: list[dict]) -> list[dict]:
+    """Opt-in (`detail: true`, genre round 2026-12-20): the 'calendar2' popups carry no lineup and no age; each
+    /tm-event/ page does (`.tw-attractions` 'with A, B', `.tw-age-restriction`, doors, time). Read each page once and
+    fill only what the popup lacks, matching the page's set by date and start time. With `attractions_support: true`
+    a lineup that reads 'with A, B' is the support bill (an act list, so the title's checker-verified pattern names the
+    headliner)."""
+    from .extract import parse_start, times_in
+    pages: dict[str, list[dict]] = {}
+    for it in items:
+        u = it.get("event_url")
+        if not u:
+            continue
+        d0 = (it.get("start") or it.get("date") or "")[:10]
+        if u not in pages:
+            q = ctx.get(u)
+            pages[u] = _tw_sections(q.body, q.url, int(d0[:4]) if d0[:4].isdigit() else WINDOW_START.year,
+                                    q.fetched_at) if q.ok else []
+        t0 = (it.get("start") or "")[11:16] or None
+        cands = []
+        for s in pages[u]:
+            dd, _ = parse_start(s["date"])
+            if dd is not None and dd.isoformat()[5:] == d0[5:]:
+                cands.append(s)
+        m = next((s for s in cands if (times_in(s.get("time_text") or "") or [None])[0] == t0), None)
+        if m is None and len(cands) == 1:
+            m = cands[0]
+        if m is None:
+            continue
+        perfs = m.get("performers") or []
+        if perfs and cfg.get("attractions_support") and re.match(r"\s*with\b", m.get("performers_text") or "", re.I):
+            perfs = [{**p, "role": "support", "act_list": True} for p in perfs]
+        for k, v in (("performers", perfs), ("performers_text", m.get("performers_text")),
+                     ("age_text", m.get("age_text")), ("doors_text", m.get("doors_text")),
+                     ("price_text", m.get("price_text")), ("description", m.get("description"))):
+            if v and not it.get(k):
+                it[k] = v
+    return items
+
+
 def tw_wp(ctx: Ctx, cfg: dict) -> list[dict]:
     """TicketWeb WordPress plugin ('tw-' classes, /tm-event/ pages): calendar via admin-ajax
     (get_events_artist_calendar, public page nonce), then each run's event page once for every set's price/doors/age/
@@ -473,7 +512,8 @@ def tw_wp(ctx: Ctx, cfg: dict) -> list[dict]:
     except json.JSONDecodeError:
         J, evs = {}, []
     if J.get("popupdata"):        # 'calendar2' variant: every event's details are in the response's popup dialogs
-        return _tw_popups(J, r)
+        items = _tw_popups(J, r)
+        return _tw_detail_merge(ctx, cfg, items) if cfg.get("detail") else items
     wanted = []   # (date, hhmm, title, url)
     for e in evs:
         d = e.get("start", "")[:10]

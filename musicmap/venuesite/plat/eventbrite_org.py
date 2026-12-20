@@ -9,13 +9,17 @@ title places elsewhere, e.g. "AT GROOVE"), charge_from_page (true: a $0 minimum 
 page for the stated charge, e.g. "$15 Music Charge + 2 Item Minimum").
 v2: a $0 minimum never means free by itself; sold out also from event_sales_status.
 v4: with charge_from_page every in-window event page is read for the purchase minimum too.
+v7 (genre round, opt-in `series: true`): a listing whose page says "isSeries":true stands for every date of the
+series; the dates come from the public series list /api/v3/series/<id>/events/ (one row per date, its own event
+url and price). Off for every other organizer until each is re-checked.
 """
 from __future__ import annotations
 
 import re
 
-VERSION = 6
+VERSION = 7
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
+SERIES_API = "https://www.eventbrite.com/api/v3/series/{sid}/events/"
 
 
 def _num(x):
@@ -80,6 +84,56 @@ def page_charge(html: str) -> str | None:
     return re.sub(r"\s+", " ", m.group(0)).strip() if m else None
 
 
+def _series_child(e: dict, parent: dict) -> dict:
+    """A v3 series child event in the organizer-list shape that items_from reads."""
+    st, en = (e.get("start") or {}).get("local") or "", (e.get("end") or {}).get("local") or ""
+    return {"id": e.get("id"), "name": (e.get("name") or {}).get("text") or parent.get("title"),
+            "start_date": st[:10] or None, "start_time": st[11:16] or None,
+            "end_date": en[:10] or None, "end_time": en[11:16] or None, "url": e.get("url"),
+            "is_cancelled": (e.get("status") or "") in ("canceled", "cancelled"),
+            "is_online_event": bool(e.get("online_event")),
+            "primary_venue": {"name": (parent.get("extras") or {}).get("venue")},
+            "ticket_availability": e.get("ticket_availability") or {}}
+
+
+def expand_series(ctx, cfg: dict, items: list[dict]) -> list[dict]:
+    out, seen = [], set()
+    for it in items:
+        q = ctx.get(it["event_url"], max_age_h=24) if it.get("event_url") else None
+        body = q.body if q is not None and q.ok else ""
+        sid = re.search(r'"seriesId":"(\d+)"', body) if re.search(r'"isSeries":true', body) else None
+        if not sid:
+            out.append(it)
+            continue
+        sid = sid.group(1)
+        if sid in seen:              # another listing of a series already expanded
+            continue
+        seen.add(sid)
+        kids, cont = [], None
+        for _ in range(10):
+            params = {"time_filter": "current_future", "expand": "ticket_availability", "page_size": 50}
+            if cont:
+                params["continuation"] = cont
+            j, _p = ctx.get_json(SERIES_API.format(sid=sid), params=params)
+            if not j:
+                break
+            kids += j.get("events") or []
+            pg = j.get("pagination") or {}
+            cont = pg.get("continuation")
+            if not (pg.get("has_more_items") and cont):
+                break
+        new = items_from([_series_child(e, it) for e in kids], {**cfg, "venue_match": None}, it.get("source_url"),
+                         it.get("fetched_at"))
+        if not new:
+            out.append(it)
+            continue
+        for n in new:
+            n["extras"] = {**(n.get("extras") or {}), "series_id": sid, "venue": (it.get("extras") or {}).get("venue")}
+        ctx.stats.setdefault("series_expanded", {})[sid] = len(new)
+        out += new
+    return out
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     items, page = [], 1
     while page <= 20:
@@ -91,6 +145,8 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if not j.get("hasMore"):
             break
         page += 1
+    if cfg.get("series"):
+        items = expand_series(ctx, cfg, items)
     if cfg.get("charge_from_page"):
         # v4: every in-window event page is read once (24 h cache): the stated charge when the list has no price,
         # and the purchase minimum the page states ("Please Note: Two item minimum per attendee")

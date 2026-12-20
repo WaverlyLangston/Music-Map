@@ -1,7 +1,7 @@
 # Bowery Palace: round 2 phase 2 batch 1 (group A)
 venue_id: v_243bc57fa4f4
 name: Bowery Palace
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -9,9 +9,12 @@ sources:
   tier: 2
   url_role: venue_calendar
   calendar_url: https://www.bowerypalace.com/calendar/
+  detail: true              # v3 (genre round): read each /tm-event/ page for lineup, age, doors
+  attractions_support: true # the page's 'with A, B' line is the support bill
 note: 'TicketWeb WordPress plugin calendar (round 2 phase 2 batch 1). Title pattern (contract v1.2, checker-verified): titles are the bill ''A | B | C'' (first act headliner); single-name titles not split;
-  holiday shows, drives, parties not split.'
+  holiday shows, drives, parties not split. v3: event pages read (calendar2 popups have no lineup or age); ''A with B'' titles split like ''A | B''.'
 title_performers:
   sep: \s*\|\s*
   patterns:
   - ^(?!.*\b(?:hanukkah|roots|slamboree|party|presents|drive)\b)(?P<headliner>[^|]+?)\s*\|\s*(?P<support>.+)$
+  - ^(?!.*\b(?:hanukkah|roots|slamboree|party|presents|drive|premiere|residency)\b)(?P<headliner>[^|]+?)\s+with\s+(?P<support>[^|]+)$

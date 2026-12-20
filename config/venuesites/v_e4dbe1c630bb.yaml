@@ -3,7 +3,7 @@
 # Collected from that organizer through the existing eventbrite_org platform module (group A).
 venue_id: v_e4dbe1c630bb
 name: Groove
-config_version: 4
+config_version: 5
 status: built
 min_interval: 2
 sources:
@@ -14,6 +14,7 @@ sources:
     organizer_url: https://www.eventbrite.com/o/37068192633
     venue_match: "groove"
     charge_from_page: true
+    series: true          # v5 (genre round): every date of an Eventbrite series (eventbrite_org v7)
 note: "v2 (round 2): the venue calendar widget (Inffuse, embedded on clubgroovenyc.com/music-calendar) reads Eventbrite organizer 37068192633; collected from that organizer's public list. Two sets of one act on a night are two Eventbrite events. The same owner runs Cafe Wha? (organizer 35169766023)."
 # contract v1.2 title pattern (exception to 'never split names from titles'; checker-verified): Groove titles: the act, 'Act w/ | with Guest', 'NYE Party w/ Act', 'Throwback Thursday with Act', 'The Music of X ft Act'; tributes, parties and named nights not split.
 title_performers:
