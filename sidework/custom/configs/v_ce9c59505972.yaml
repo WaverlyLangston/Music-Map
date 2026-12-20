@@ -9,7 +9,7 @@ sources:
   - adapter: livenation          # v2 (genre round): jsonld list + event pages
     tier: 2
     url_role: venue_calendar
-    include_category: "^Music$|page not read"   # Live Nation's own segment; comedy, talks, theatre are other segments
+    include_category: '\bMusic\b|page not read'   # Live Nation's own segment; comedy, talks, theatre are other segments
     urls:
       - https://www.livenation.com/venue/KovZpaFPje/irving-plaza-powered-by-verizon-5g-events
     note: >-
