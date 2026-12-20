@@ -1,0 +1,60 @@
+{
+ "run_id": "50689028756",
+ "venue_id": "v_604ad8229362",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-20T22:33:59.928950+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 32,
+  "pages_with_act_links": 13,
+  "act_link_kinds": {
+   "instagram.com": 12,
+   "facebook.com": 6,
+   "twitter.com": 6,
+   "youtube.com": 5,
+   "music.apple.com": 3,
+   "x.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "livenation",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "eventon",
+  "jsonld_event",
+  "ticketweb_widget"
+ ],
+ "requests": 32,
+ "bytes": 11769916,
+ "seconds": 62.0,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 32
+ },
+ "errors": [],
+ "health_flags": [
+  "count_drop 29->0",
+  "fingerprint_change ['jsonld_event', 'ticketweb_widget']->['eventon', 'jsonld_event', 'ticketweb_widget']",
+  "no_in_window_events"
+ ]
+}
