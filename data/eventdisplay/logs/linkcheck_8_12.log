@@ -1,5 +1,3 @@
-shard 8/12: 522 URLs to check (0 done)
-  100/522 [('live', 63), ('blocked', 22), ('redirected', 13), ('error', 1), ('dead', 1)]
-  200/522 [('live', 120), ('blocked', 47), ('redirected', 31), ('error', 1), ('dead', 1)]
-  300/522 [('live', 154), ('redirected', 61), ('blocked', 47), ('skipped_host_blocked', 34), ('dead', 3), ('error', 1)]
-done [('skipped_host_blocked', 252), ('live', 154), ('redirected', 65), ('blocked', 47), ('dead', 3), ('error', 1)] blocked hosts: {'eventim.us': 18, 'metopera.org': 4, 'ra.co': 25}
+shard 8/12: 145 URLs to check (522 done)
+  100/145 [('skipped_host_blocked', 252), ('live', 228), ('blocked', 69), ('redirected', 68), ('dead', 4), ('error', 1)]
+done [('skipped_host_blocked', 263), ('live', 252), ('blocked', 79), ('redirected', 68), ('dead', 4), ('error', 1)] blocked hosts: {'ci.ovationtix.com': 25, 'moma.org': 7}
