@@ -1,75 +1,1143 @@
 collector: v_30b93abfc57d
 name: Sour Mouse
-checked_at: "2026-12-14T00:30Z"
-checked_by: claude-hand-check
+checked_at: 2026-12-21T03:20Z
+checked_by: claude-browser-check (cloud browser, rendered widget)
 pages:
-  - https://www.sourmousenyc.com/events
-notes: "Home page links to /events, which embeds an 'Eventcal' upcoming-events widget (Google Calendar based) in an iframe; each item shows title, full date, start-end time, and a 'Show more' description. Times match the venue clock (e.g. comedy 'Showtime: 8:00PM' in description = 8:00pm listed), so not browser-converted. Consent banner denied. Item pages have no own URL (event_url null). End times are given in each note. House rule on site: 21+ Thursday-Saturday after 8pm (not per event). Dec 16 has two events (both recorded)."
+- https://www.sourmousenyc.com/events
+notes: 'Full January-February 2027 read of the rendered Inffuse ''Eventcal'' widget (Upcoming events list) in a cloud browser. Every music night is listed (47). Non-music
+  items on the same calendar, not listed as events: Foosball Tournament (Tue), Foosball Social (Fri), Sunday Sqool Comedy (Sun), NYC BRIGHTEST Speed Dating, Art Battle
+  (Jan 21, Feb 18), Startup+ networking mixer (Jan 7, Feb 4), ''Resy: Foosball tables'' (Jan 13). Unclear: ''TK Live Lounge'' Thu Jan 7 and Feb 4, 20:30-23:00, no
+  description; left out (not judged music). event_name follows the config convention: ''LIVE MUSIC:''/''Live:'' prefix and the cover note dropped. Ticket link = the
+  Eventbrite link in ''Show more''. Age: 21+ only where the event text says it; the venue''s house rule (21+ Thu-Sat after 8pm) is not per event, so age is unsure
+  where the text is silent. End times in each note.'
 nights:
-  - date: "2026-12-16"
-    room: null
+- date: '2027-01-01'
+  room: null
+- date: '2027-01-02'
+  room: null
+- date: '2027-01-03'
+  room: null
+- date: '2027-01-04'
+  room: null
+- date: '2027-01-05'
+  room: null
+- date: '2027-01-06'
+  room: null
+- date: '2027-01-08'
+  room: null
+- date: '2027-01-10'
+  room: null
+- date: '2027-01-11'
+  room: null
+- date: '2027-01-12'
+  room: null
+- date: '2027-01-13'
+  room: null
+- date: '2027-01-15'
+  room: null
+- date: '2027-01-16'
+  room: null
+- date: '2027-01-17'
+  room: null
+- date: '2027-01-18'
+  room: null
+- date: '2027-01-19'
+  room: null
+- date: '2027-01-20'
+  room: null
+- date: '2027-01-22'
+  room: null
+- date: '2027-01-23'
+  room: null
+- date: '2027-01-24'
+  room: null
+- date: '2027-01-25'
+  room: null
+- date: '2027-01-26'
+  room: null
+- date: '2027-01-27'
+  room: null
+- date: '2027-01-30'
+  room: null
+- date: '2027-01-31'
+  room: null
+- date: '2027-02-01'
+  room: null
+- date: '2027-02-02'
+  room: null
+- date: '2027-02-03'
+  room: null
+- date: '2027-02-05'
+  room: null
+- date: '2027-02-06'
+  room: null
+- date: '2027-02-07'
+  room: null
+- date: '2027-02-08'
+  room: null
+- date: '2027-02-09'
+  room: null
+- date: '2027-02-10'
+  room: null
+- date: '2027-02-12'
+  room: null
+- date: '2027-02-13'
+  room: null
+- date: '2027-02-14'
+  room: null
+- date: '2027-02-15'
+  room: null
+- date: '2027-02-16'
+  room: null
+- date: '2027-02-17'
+  room: null
+- date: '2027-02-21'
+  room: null
+- date: '2027-02-22'
+  room: null
+- date: '2027-02-23'
+  room: null
+- date: '2027-02-24'
+  room: null
+- date: '2027-02-26'
+  room: null
+- date: '2027-02-27'
+  room: null
+- date: '2027-02-28'
+  room: null
 events:
-  - date: "2026-12-16"
-    starts: ["18:30"]
-    room: null
-    page: https://www.sourmousenyc.com/events
-    event_url: null
-    title_raw: "Phd's and Pints: How AI Can Turn an Idea into a Successful Business"
-    event_name: "Phd's and Pints: How AI Can Turn an Idea into a Successful Business"
-    performers: []
-    performers_from: title
-    price: {free: null, min: null, max: null, text: null}
-    ticket_url: null
-    doors: null
-    status: scheduled
-    age: null
-    unsure: [performers]
-    note: "Wednesday, December 16, 2026, 6:30pm-8:00pm (end 20:00). Description only says 'With Prof. Shane Snipes' (a talk, not music). No price or link."
-  - date: "2026-12-16"
-    starts: ["20:00"]
-    room: null
-    page: https://www.sourmousenyc.com/events
-    event_url: null
-    title_raw: "Live: Jazz Trio and Jam with Russ Nolan - No Cover"
-    event_name: "Live: Jazz Trio and Jam with Russ Nolan - No Cover"
-    performers: [Russ Nolan]
-    performers_from: title
-    price: {free: true, min: null, max: null, text: "No Cover"}
-    ticket_url: null
-    doors: null
-    status: scheduled
-    age: null
-    unsure: [event_name]
-    note: "8:00pm-11:00pm (end 23:00). 'No Cover' is part of the title. Description: Russ Nolan jazz jam every Wednesday 8-11 pm, 'IG: @russnolanjazzsax' (plain text, not a link)."
-  - date: "2026-12-21"
-    starts: ["20:30"]
-    room: null
-    page: https://www.sourmousenyc.com/events
-    event_url: null
-    title_raw: "Live: Jazz in the Basement and Jam - No Cover"
-    event_name: "Live: Jazz in the Basement and Jam - No Cover"
-    performers: []
-    performers_from: title
-    price: {free: true, min: null, max: null, text: "No Cover"}
-    ticket_url: null
-    doors: null
-    status: scheduled
-    age: null
-    unsure: [performers]
-    note: "Monday, December 21, 2026, 8:30pm-11:30pm (end 23:30). Title names no artist; description names house band hosts Charles Colizza and Trevor Robertson and rotating players. Other Dec 21 item: NYC Connect meetup 6:00pm-10:00pm."
-  - date: "2026-12-27"
-    starts: ["20:00"]
-    room: null
-    page: https://www.sourmousenyc.com/events
-    event_url: null
-    title_raw: "Sunday Sqool Comedy"
-    event_name: "Sunday Sqool Comedy"
-    performers: []
-    performers_from: title
-    price: {free: false, min: 18, max: 18, text: "Door Tickets:$18 (always available)"}
-    ticket_url: "https://www.eventbrite.com/e/sunday-sqool-comedy-tickets-783431884857?aff=erelexpmlt"
-    doors: "15:00"
-    status: scheduled
-    age: null
-    unsure: [doors, performers]
-    note: "Sunday, December 27, 2026, 8:00pm-10:30pm (end 22:30). Description: 'Doors Open: 3:00PM - come for some pre-Ashley fun & drinks', 'Showtime: 8:00PM', 'Door Tickets:$18', lineup chosen by Ashley Gavin (host, named only in description), minors welcome with an adult. Comedy, not music. Other Dec 27 item: Live: Jorei Jazz and Jam - No Cover 3:00pm-6:45pm."
+- date: '2027-01-01'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Star69 - Cover Band & Live Karaoke | Free!'
+  event_name: Star69 - Cover Band & Live Karaoke
+  performers:
+  - Star69
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: Free!
+  ticket_url: https://sour-mouse-jan-1-star69.eventbrite.com
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 01:00
+- date: '2027-01-02'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Scaries - Cover Band & Live Karaoke'
+  event_name: Scaries - Cover Band & Live Karaoke
+  performers:
+  - Scaries
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: NO COVER CHARGE!
+  ticket_url: https://www.eventbrite.com/e/2007039512209?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 01:00
+- date: '2027-01-03'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: &id001 []
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-01-04'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: &id002 []
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-01-05'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: &id003
+  - NY Blues Rockets
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-01-06'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: &id004
+  - Russ Nolan
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-01-08'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Zan Harrold | No cover charge'
+  event_name: Zan Harrold
+  performers:
+  - Zan Harrold
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover charge
+  ticket_url: https://SourMouse-ZanHarrold.eventbrite.com
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 01:00
+- date: '2027-01-10'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-01-11'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: *id002
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-01-12'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: *id003
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-01-13'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: *id004
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-01-15'
+  starts:
+  - '21:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Pam Urgiles | No Cover Charge'
+  event_name: Pam Urgiles
+  performers:
+  - Pam Urgiles
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover Charge
+  ticket_url: https://www.eventbrite.com/e/1998560692832?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:55
+- date: '2027-01-16'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Brass Meets World - FREE'
+  event_name: Brass Meets World
+  performers:
+  - Brass Meets World
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: FREE
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 00:00
+- date: '2027-01-17'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-01-18'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: *id002
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-01-19'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: *id003
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-01-20'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: *id004
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-01-22'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Scaries | No cover charge'
+  event_name: Scaries
+  performers:
+  - Scaries
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover charge
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 01:00
+- date: '2027-01-23'
+  starts:
+  - '21:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Saturday Addiction | No cover'
+  event_name: Saturday Addiction
+  performers:
+  - Saturday Addiction
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover
+  ticket_url: https://sour-mouse-jan-23-cover-band.eventbrite.com
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:55
+- date: '2027-01-24'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-01-25'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: *id002
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-01-26'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: *id003
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-01-27'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: *id004
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-01-30'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Blue Tuesday | No cover charge'
+  event_name: Blue Tuesday
+  performers:
+  - Blue Tuesday
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover charge
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 01:00
+- date: '2027-01-31'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-02-01'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: *id002
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-02-02'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: *id003
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-02-03'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: *id004
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-02-05'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Brass Meets World | No cover charge'
+  event_name: Brass Meets World
+  performers:
+  - Brass Meets World
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover charge
+  ticket_url: https://www.eventbrite.com/e/1693328343659?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 00:00
+- date: '2027-02-06'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Party Train | No cover'
+  event_name: Party Train
+  performers:
+  - Party Train
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 01:00
+- date: '2027-02-07'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-02-08'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: *id002
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-02-09'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: *id003
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-02-10'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: *id004
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-02-12'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Zan Harrold | No cover charge'
+  event_name: Zan Harrold
+  performers:
+  - Zan Harrold
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover charge
+  ticket_url: https://sour-mouse-feb-12.eventbrite.com
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 01:00
+- date: '2027-02-13'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Blue Tuesday | No cover charge!'
+  event_name: Blue Tuesday
+  performers:
+  - Blue Tuesday
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover charge!
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 01:00
+- date: '2027-02-14'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-02-15'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: *id002
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-02-16'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: *id003
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-02-17'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: *id004
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-02-21'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
+- date: '2027-02-22'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz in the Basement and Jam - No Cover'
+  event_name: Jazz in the Basement and Jam
+  performers: *id002
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876521700/
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:30
+- date: '2027-02-23'
+  starts:
+  - '20:30'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: NY Blues Rockets - No Cover'
+  event_name: NY Blues Rockets
+  performers: *id003
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006872677201?aff=oddtdtcreator
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 23:59
+- date: '2027-02-24'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jazz Quartet and Jam with Russ Nolan - No Cover'
+  event_name: Jazz Quartet and Jam with Russ Nolan
+  performers: *id004
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://www.eventbrite.com/e/2006876610967/
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:00
+- date: '2027-02-26'
+  starts:
+  - '22:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Scaries Cover Band | NO COVER CHARGE!'
+  event_name: Scaries Cover Band
+  performers:
+  - Scaries
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: NO COVER CHARGE!
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 01:00
+- date: '2027-02-27'
+  starts:
+  - '21:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'LIVE MUSIC: Saturday Addiction | No cover'
+  event_name: Saturday Addiction
+  performers:
+  - Saturday Addiction
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No cover
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: ends 23:55
+- date: '2027-02-28'
+  starts:
+  - '15:00'
+  room: null
+  page: https://www.sourmousenyc.com/events
+  event_url: null
+  title_raw: 'Live: Jorei Jazz and Jam - No Cover'
+  event_name: Jorei Jazz and Jam
+  performers: *id001
+  performers_from: title
+  price:
+    free: true
+    min: null
+    max: null
+    text: No Cover
+  ticket_url: https://sour-mouse-jorei-jazz.eventbrite.com
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - age
+  note: ends 18:45
