@@ -25,7 +25,7 @@ from bs4 import BeautifulSoup
 from .. import adapters as AD
 from . import wp_cards
 
-VERSION = 2
+VERSION = 3
 _MON = {m.lower(): i for i, m in enumerate(calendar.month_abbr) if m}
 _ONLY = re.compile(r"\(\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:\s*(?:&|and|,)\s*(\d{1,2}))*\s+only\s*\)", re.I)
 
@@ -79,6 +79,12 @@ def page_fields(html: str, it: dict, pg: dict) -> dict:
             tail = [x for x in lines if re.search(r"\bminimum\b", x, re.I)]
             lines = groups[it["start_hhmm"]] + [x for x in tail if x not in groups[it["start_hhmm"]]]
     main = next((x for x in lines if x.startswith("$")), None)
+    if main:   # one <li> can hold the whole list (VIP, premiums, box-office note, minimum): keep the first price only
+        main = re.split(r"\s(?=VIP\b|Premiums?\b|Prices shown|Additional\b|Order Fees|\$\d+(?:\.\d\d)? Food)", main)[0]
+    if not any(re.search(r"\bminimum\b", x, re.I) for x in lines):
+        m = re.search(r"\$\d+(?:\.\d\d)?\s+Food\s*(?:&|and)\s*Beverage Minimum", " ".join(lines), re.I)
+        if m:
+            lines = lines + [m.group(0)]
     if main and _money(main):
         v = _money(main)
         out.update(price_min=min(v), price_max=max(v), currency="USD", price_text=main)
@@ -86,7 +92,8 @@ def page_fields(html: str, it: dict, pg: dict) -> dict:
         out.update(free=True, price_text="Free")
     mn = next((x for x in lines if re.search(r"\bminimum\b", x, re.I)), None)
     if mn:
-        out["minimum_text"] = mn
+        m = re.search(r"\$\d+(?:\.\d\d)?\s+[^$]{0,40}?\bminimum\b", mn, re.I)
+        out["minimum_text"] = m.group(0) if m else mn
     d = it.get("date")
     try:
         day = date.fromisoformat(str(d)[:10])

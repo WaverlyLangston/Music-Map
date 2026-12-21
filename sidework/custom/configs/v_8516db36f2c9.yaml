@@ -23,7 +23,7 @@ sources:
     include_in_description: true
     detail:
       fields: [ticket_url]
-      max: 60
+      max: 300
       jsonld_keys: [none]
       html:
         ticket_url: 'a[aria-label="Book Tickets"]@href'

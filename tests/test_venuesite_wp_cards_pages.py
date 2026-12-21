@@ -37,3 +37,12 @@ def test_54below_late_show_prices_and_roles():
     assert [p["name"] for p in out["performers"]] == ["Sophia Leverett", "Mia Zottolo"]
     early = page_fields(PAGE2, {"date": "2027-02-09", "start_hhmm": "19:00"}, PG)
     assert (early["price_min"], early["price_max"]) == (30.5, 63.5)
+
+
+def test_54below_one_li_holds_all_prices():
+    page = ('<div class="pricing"><p>9:30pm:</p><ul><li>$19.50 (includes $4.50 in fees) – $52.50 (includes $7.50 in '
+            'fees) VIP Seating: $58 (includes $8 in fees) Premiums: $63.50 Prices shown are only valid online. '
+            'Additional $6 in fees if purchased at the box office. $25 Food &amp; Beverage Minimum</li></ul></div>')
+    out = page_fields(page, {"date": "2027-02-15", "start_hhmm": "21:30"}, PG)
+    assert (out["price_min"], out["price_max"]) == (19.5, 52.5)
+    assert out["minimum_text"].startswith("$25")
