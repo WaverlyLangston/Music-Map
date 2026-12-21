@@ -1,7 +1,7 @@
 # vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
 venue_id: v_15831daefe7d
 name: The Wolfhound
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -16,7 +16,9 @@ sources:
   - body
   include_category: \blive music\b
   exclude_title_all: ^wolfhound trad week \d{4}$
+  one_night_under_hours: 24
 note: 'Squarespace events collection /calendar. Kept: listings in the site''s own ''Live Music'' category (bands,
   Trad Week sessions and stage shows). Trivia, karaoke, watch parties and tournaments are other categories. The
   week-long ''Wolfhound Trad Week'' umbrella listing is dropped; its sessions are listed one by one. Trad Week lineups
-  are TBA on the site.'
+  are TBA on the site. A listing whose end is under 24 hours after its start stays one night (the site''s ''Saturday
+  Stage Show 2'' reads 10:30 PM to 2:00 PM).'

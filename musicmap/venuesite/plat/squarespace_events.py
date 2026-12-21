@@ -18,6 +18,7 @@ Config (source options):
   price_default: "No cover"                  # page-wide price statement, used when an event states none
   max_pages: 1                               # follow the list's "older" pagination this many extra times
   exclude_address: regex                     # v17: drop list items whose address line matches (off-site shows)
+  one_night_under_hours: 24                  # v18: a two-date listing shorter than this is one night
 Items: one per night (multi-day events expand) and per set when the page lists two or more set times.
 """
 from __future__ import annotations
@@ -31,7 +32,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 17
+VERSION = 18
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -39,7 +40,8 @@ TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm
                 "universe.com": "universe", "prekindle": "prekindle", "tickettailor": "tickettailor",
                 "humanitix": "humanitix", "simpletix": "simpletix", "brownpapertickets": "brownpapertickets",
                 "venuepilot": "venuepilot", "squadup": "squadup", "freshtix": "freshtix",
-                "partiful.com/e/": "partiful", "checkout.square.site": "square", "pools.events/event/": "pools", "posh.vip/e/": "posh", "eventim.us/event": "eventim", "ra.co/events/": "resident_advisor"}
+                "partiful.com/e/": "partiful", "checkout.square.site": "square", "pools.events/event/": "pools", "posh.vip/e/": "posh", "eventim.us/event": "eventim", "ra.co/events/": "resident_advisor",
+                "tickeri.com": "tickeri", "eventcartel.com": "eventcartel"}
 NOT_TICKET_RX = re.compile(r"livestream|stream|sponsor|donat|gift|member|merch|subscri", re.I)
 INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|sax(?:ophones?)?|saxes|alto|tenor|"
          r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
@@ -525,6 +527,14 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
     last_t = _to_time(ev["times"][-1]) if ev.get("times") else None
     if (d1 - d0).days > 14 or d1 < d0 or ((d1 - d0).days == 1 and last_t and int(last_t[:2]) <= 8):
         d1 = d0          # ends after midnight: one night, not a run
+    if d1 > d0 and cfg.get("one_night_under_hours") and ev.get("times"):
+        # v18, opt-in: a listing whose end is less than N hours after its start is one night even when the end
+        # time is mistyped ('10:30 PM – 2:00 PM' next day, The Wolfhound 2026-12-21)
+        t0, t1 = _to_time(ev["times"][0]), last_t
+        if t0 and t1:
+            span = (d1 - d0).days * 24 + int(t1[:2]) - int(t0[:2])
+            if span < float(cfg["one_night_under_hours"]):
+                d1 = d0
     nights = [d0 + timedelta(days=i) for i in range((d1 - d0).days + 1)]
     ex_lines = html_lines(ev.get("excerpt_html"))
     body_lines = html_lines(ev.get("body_html"))

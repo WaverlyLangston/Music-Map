@@ -81,7 +81,7 @@ def title_is_act(title: str, desc: str | None) -> str | None:
     return m.group(1) if m else None
 
 
-VERSION = 5
+VERSION = 6
 API = "https://www.viewcy.com/api/o/{org}/courses"
 PRICE_LINE = re.compile(r"\$\s?\d")
 
@@ -103,7 +103,8 @@ def price_line(desc: str | None) -> str | None:
     return None
 
 
-def items_from(j: dict, source_url: str, fetched_at: str | None = None, title_act: bool = False) -> list[dict]:
+def items_from(j: dict, source_url: str, fetched_at: str | None = None, title_act: bool = False,
+               lineup: bool = True) -> list[dict]:
     out = []
     for c in j.get("data") or []:
         desc = c.get("description")
@@ -118,8 +119,8 @@ def items_from(j: dict, source_url: str, fetched_at: str | None = None, title_ac
         lines = html_lines(desc)
         if len(lines) <= 2 and desc:      # flattened text: try breaking at ' / ' or ' • ' lineup separators
             lines = [x for ln in lines for x in re.split(r"\s+[/•|]\s+", ln)]
-        perfs = parse_lineup(lines)
-        alt = inline_lineup(html_lines(desc))
+        perfs = parse_lineup(lines) if lineup else []    # v6: lineup: false (Jalopy) reads no lineup from text
+        alt = inline_lineup(html_lines(desc)) if lineup else []
         if len(alt) > len(perfs):
             perfs = alt
         act = None if perfs or not title_act else title_is_act(c.get("name") or "", desc)
@@ -151,4 +152,5 @@ def collect(ctx, cfg: dict) -> list[dict]:
         return []
     if j.get("has_more"):
         ctx.stats["errors"].append("viewcy: has_more=true (pagination not implemented)")
-    return items_from(j, p.url, p.fetched_at, bool(cfg.get("title_act_from_description")))
+    return items_from(j, p.url, p.fetched_at, bool(cfg.get("title_act_from_description")),
+                      lineup=cfg.get("lineup_from_description", True))
