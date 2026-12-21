@@ -1,0 +1,117 @@
+collector: v_34b63fdbb102
+name: Webster Hall
+checked_at: 2026-12-21T01:20Z
+checked_by: checker agent genre round
+pages:
+- https://www.websterhall.com/shows/
+- https://www.websterhall.com/events/detail?event_id=1698273
+- https://www.websterhall.com/events/detail?event_id=1491814
+- https://www.websterhall.com/events/detail?event_id=1675239
+- https://www.websterhall.com/events/detail?event_id=1694880
+notes: /shows list prints title, support line, date and the doors time; event pages print 'Doors X, Show Y', age and Buy Tickets
+  (AXS). No prices. Three NYFW Titus Runway fashion shows on Feb 11 are not music.
+nights:
+- date: '2027-02-06'
+  room: null
+- date: '2027-02-11'
+  room: null
+events:
+- date: '2027-02-06'
+  starts:
+  - '16:30'
+  room: null
+  page: https://www.websterhall.com/events/detail?event_id=1698273
+  event_url: https://www.websterhall.com/events/detail?event_id=1698273
+  title_raw: Twenty Years of Flatspot Records / Trapped Under Ice, Breakdown (Blacklisted Line-up), End It, Raw Brigade, Iron
+    Mind, Fröthing Mad
+  event_name: Twenty Years of Flatspot Records
+  performers:
+  - Trapped Under Ice
+  - Breakdown (Blacklisted Line-up)
+  - End It
+  - Raw Brigade
+  - Iron Mind
+  - Fröthing Mad
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.axs.com/events/1698273/twenty-years-of-flatspot-records-tickets?skin=websterhall
+  doors: '16:30'
+  status: scheduled
+  age: 16+
+  unsure: []
+  note: ''
+- date: '2027-02-04'
+  starts:
+  - '20:00'
+  room: null
+  page: https://www.websterhall.com/events/detail?event_id=1491814
+  event_url: https://www.websterhall.com/events/detail?event_id=1491814
+  title_raw: DakhaBrakha
+  event_name: DakhaBrakha
+  performers:
+  - DakhaBrakha
+  performers_from: title
+  price: null
+  ticket_url: https://www.axs.com/events/1491814/dakhabrakha-tickets?skin=websterhall
+  doors: '19:00'
+  status: scheduled
+  age: 18+
+  unsure: []
+  note: ''
+- date: '2027-02-18'
+  starts:
+  - '19:30'
+  room: null
+  page: https://www.websterhall.com/events/detail?event_id=1675239
+  event_url: https://www.websterhall.com/events/detail?event_id=1675239
+  title_raw: Greensky Bluegrass / Clay Street Unit
+  event_name: Greensky Bluegrass
+  performers:
+  - Greensky Bluegrass
+  - Clay Street Unit
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.axs.com/events/1675239/greensky-bluegrass-tickets?skin=websterhall
+  doors: '18:30'
+  status: scheduled
+  age: 16+
+  unsure: []
+  note: ''
+- date: '2027-01-29'
+  starts:
+  - '19:30'
+  room: null
+  page: https://www.websterhall.com/events/detail?event_id=1694880
+  event_url: https://www.websterhall.com/events/detail?event_id=1694880
+  title_raw: 'WONHO 2027 WORLD TOUR : NOCHE'
+  event_name: 'WONHO 2027 WORLD TOUR : NOCHE'
+  performers:
+  - WONHO
+  performers_from: title
+  price: null
+  ticket_url: https://www.axs.com/events/1694880/wonho-2027-world-tour-noche-tickets?skin=websterhall
+  doors: '18:30'
+  status: scheduled
+  age: 16+
+  unsure: []
+  note: ''
+- date: '2027-02-11'
+  starts:
+  - '16:00'
+  room: null
+  page: https://www.websterhall.com/shows/
+  event_url: https://www.websterhall.com/events/detail?event_id=1738328
+  title_raw: NEW YORK FASHION WEEK TITUS RUNWAY FEB 2027 / SHOW ONE | TITUS NOIR
+  event_name: NEW YORK FASHION WEEK TITUS RUNWAY FEB 2027
+  performers: []
+  performers_from: title
+  price: null
+  ticket_url: https://www.axs.com/events/1738328/new-york-fashion-week-titus-runway-feb-2027-tickets?skin=websterhall
+  doors: '15:30'
+  status: scheduled
+  age: null
+  unsure:
+  - starts
+  - age
+  note: Fashion runway show, not music. Two more runway shows the same day (5:30 and 7:30 PM doors).
+  music: false
