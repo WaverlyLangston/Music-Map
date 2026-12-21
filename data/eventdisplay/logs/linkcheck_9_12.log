@@ -1,5 +1,4 @@
-shard 9/12: 522 URLs to check (0 done)
-  100/522 [('live', 35), ('redirected', 25), ('blocked', 24), ('dead', 15), ('error', 1)]
-  200/522 [('blocked', 63), ('live', 50), ('redirected', 47), ('dead', 39), ('error', 1)]
-  300/522 [('dead', 79), ('blocked', 75), ('redirected', 52), ('live', 50), ('skipped_host_blocked', 43), ('error', 1)]
-done [('skipped_host_blocked', 239), ('dead', 105), ('blocked', 75), ('redirected', 52), ('live', 50), ('error', 1)] blocked hosts: {'ci.ovationtix.com': 25, 'juilliard.edu': 25, 'ticketmaster.com': 25}
+shard 9/12: 279 URLs to check (522 done)
+  100/279 [('skipped_host_blocked', 239), ('live', 112), ('dead', 109), ('blocked', 86), ('redirected', 75), ('error', 1)]
+  200/279 [('skipped_host_blocked', 239), ('live', 177), ('dead', 111), ('redirected', 108), ('blocked', 86), ('error', 1)]
+done [('skipped_host_blocked', 239), ('live', 232), ('redirected', 132), ('dead', 111), ('blocked', 86), ('error', 1)] blocked hosts: {'metopera.org': 4, 'ticketmaster.com': 7}
