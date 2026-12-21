@@ -1,12 +1,12 @@
-# Unmatched displayable performances — review list (2026-12-20)
+# Unmatched displayable performances — review list (2026-12-21)
 
-44 of 2334 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+52 of 2580 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| venue_ineligible | 22 |
+| venue_ineligible | 30 |
 | one_signal_only | 13 |
 | constraint_conflict | 4 |
 | ambiguous | 3 |
@@ -17,13 +17,14 @@
 | event-side venue | events | reason(s) | top candidate | eligible | candidate signals |
 |---|---|---|---|---|---|
 | Chamber Music Society of Lincoln Center | 10 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
+| Jazz at Lincoln Center | 8 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | judgy baby | 5 | one_signal_only | Judgy Baby | False | name |
-| Jazz at Lincoln Center | 5 | venue_ineligible | Jazz at Lincoln Center | | False | name,location |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
-| David Geffen Hall, Lincoln Center | 2 | ambiguous | New York Philharmonic | False | name,location,platform |
+| The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,platform |
+| Appel Room, Jazz at Lincoln Center | 3 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | Jamaica Performing Arts Center | 2 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
 | the laundromat | 2 | one_signal_only | The Laundromat | False | name |
-| Appel Room, Jazz at Lincoln Center | 1 | venue_ineligible | Jazz at Lincoln Center | | False | name,location |
+| David Geffen Hall, Lincoln Center | 2 | ambiguous | New York Philharmonic | False | name,location,platform |
 | 314 Scholes | 1 | venue_ineligible | 314 Scholes | False | name,location,platform |
 | Christ Church, Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
 | Bowery Ballroom | 1 | constraint_conflict | Bowery Ballroom | True | name,location,platform,phone |
@@ -70,19 +71,27 @@
 | 2027-01-13 | POSTPONED: James Tonic: The Safety Tour | The Theater at City Tech | venue_ineligible | venue_ineligible: name_not_shown | The Theater at City Tech - NY |
 | 2027-01-14 | Beethoven Piano Sonatas IV | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-01-15 | Beethoven Piano Sonatas IV | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
+| 2027-01-16 | THE THING + Lee Ho Fooks | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2027-01-21 | Folk, Blues, and Spirituals | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
+| 2027-01-22 | Folk, Blues, and Spirituals | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
+| 2027-01-23 | Folk, Blues, and Spirituals | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-01-26 | Beethoven Piano Sonatas V | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-01-27 | Beethoven Piano Sonatas V | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-01-28 | Daniel Phillips, violin | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
+| 2027-01-30 | Sandee + Ferinds | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2027-01-30 | Juilliard String Quartet | Washington Irving Auditorium | venue_ineligible | venue_ineligible: name_not_shown | Washington Irving Auditorium |
 | 2027-02-03 | Grieg's Quartet in G minor for Strings, Op. 27 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-05 | Portraits of Bards, Titans, and Legends | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
+| 2027-02-06 | Portraits of Bards, Titans, and Legends | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-02-10 | Mozart's Quartet in D minor for Strings, K. 421 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-11 | Thursday Night Jazz Presents: Vanisha Gould | Jamaica Performing Arts Center | venue_ineligible | venue_ineligible: not_music_candidate | Jamaica Performing Arts Center |
 | 2027-02-12 | Modeselektor | 314 Scholes | venue_ineligible | venue_ineligible: name_not_shown | 314 Scholes |
+| 2027-02-12 | Luke Stewart | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2027-02-17 | Mozart's Quintet in E-flat major for Horn, Violin, Two Viola | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-23 | Mozart and the Piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-24 | Riddim Section Presents: William Cepeda | Jamaica Performing Arts Center | venue_ineligible | venue_ineligible: not_music_candidate | Jamaica Performing Arts Center |
 | 2027-02-24 | Mozart's Fantasia in C minor for Piano, K. 475 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
+| 2027-02-26 | Emmet Cohen | Appel Room, Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-02-27 | Emmet Cohen | Appel Room, Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-02-27 | Brooklyn Classical Guitar Studio Winter Recital | Christ Church, Cobble Hill | venue_ineligible | venue_ineligible: not_music_candidate | Christ Church |
+| 2027-02-27 | Emmet Cohen | Appel Room, Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |

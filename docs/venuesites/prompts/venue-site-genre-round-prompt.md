@@ -121,3 +121,9 @@ decision is needed.
   Hall ticket links, Sunny's age in text); Brooklyn Steel, Gramercy, Irving Plaza need the built-in browser (duet).
   `genre_rank.py` first ranking (`data/venuesites/genre_rank.csv`). Rebuild under way. Next: finish the rebuild
   and coverage report, then the draft fixes, then Step 1 research and Check-in 1.
+- **2026-12-21 ~19:30 ET — batch 2 accepted.** Racket, Webster Hall (AEG v3 lineups, non-music out), The Iridium (every
+  night of a run), ISSUE Project Room and Bronx Music Hall (date_lines card mode: ticket links, prices, doors),
+  Sunny's (age from text). ISSUE merged / set open / pinned and Hostos set open via `data/curated/venues.csv`.
+  Finding: many genre venues sit outside `data/core/venues` (status unknown or wrongly closed, no address or pin);
+  list in `data/venuesites/genre_noncore_listed.csv`. Map 2,590 Jan–Feb shows (other sessions' acceptances
+  included), app 4,548. Next: Step 1 research (genre listings, venue status fixes), Check-in 1, duet rows.

@@ -82,3 +82,13 @@ are never counted. Accepted venues are left out. Order: family priority, then gr
 first; a C venue with ≥ 3× the top A/B volume moves up), then volume. Columns: access (`browser` = DICE / VenuePilot
 widgets for duet), status, queue batch. First run: 98 venue × family rows; evidence for hip hop, latin, african and
 avant-garde is thin because GN mostly covers the jazz rooms; Step 1 research adds evidence.
+
+### Venues outside the core set (genre round, 2026-12-21)
+Many genre venues are already in the full venue dataset (`data/display/venue_display.parquet`, ~30,400 records) but
+not in `data/core/venues` (confident, open music candidates), mostly because their status is `unknown` or was set
+`closed` by mistake, or the record has no address. A collector can't be accepted for them until that is fixed.
+`data/venuesites/genre_noncore_listed.csv`: venues outside core whose exact normalised name has January–February
+listings on aggregators (49; e.g. Cassette, Wood Shop, Bossa Nova Civic Club, Harlem Stage Gatehouse). Fixes go in
+`data/curated/venues.csv` (`set_status`, `set_field`, `merge`) with the venue's own calendar as evidence, then
+`python -m musicmap.venuefix apply` (first step of linking). Done so far: ISSUE Project Room (vf018–vf021), Hostos
+(vf022). Exact-name matching misses renamed or differently written venues; Step 1 research should check by site too.
