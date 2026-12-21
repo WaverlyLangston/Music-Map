@@ -92,6 +92,12 @@ def health(vid: str, obs: list[dict], stats: dict, fingerprint: list[str]) -> li
         pj = json.loads(prev[-1].read_text())
         if pj.get("in_window", 0) and len(inw) < 0.6 * pj["in_window"]:
             flags.append(f"count_drop {pj['in_window']}->{len(inw)}")
+        # alarm flags (2026-12-21, Waverly): shown in the Actions job summary by run(). A collector that reads a
+        # vendor's private feed (Inffuse, VenuePilot, DICE, ...) fails silently with zero rows when the feed changes.
+        if pj.get("in_window", 0) and not len(inw):
+            flags.append(f"alarm_zero {pj['in_window']}->0")
+        elif pj.get("in_window", 0) and len(inw) < 0.5 * pj["in_window"]:
+            flags.append(f"alarm_half {pj['in_window']}->{len(inw)}")
         if pj.get("fingerprint") and fingerprint and set(pj["fingerprint"]) != set(fingerprint):
             flags.append(f"fingerprint_change {pj['fingerprint']}->{fingerprint}")
     if len(inw):
@@ -277,7 +283,7 @@ def run_one(vid: str, offline: bool = False) -> dict:
             ("start_local", "doors_local", "price_min", "performers", "ticket_url", "event_url", "title",
              "description_len", "age_restriction")} if len(inw) else {}
     n_dis = sum(1 for o in all_obs if o["in_window"] and o.get("extras") and '"robots_disallowed": true' in o["extras"])
-    rec = {"run_id": RUN_ID, "venue_id": vid, "window": WINDOW, "last_date": str(inw.date.max()) if len(inw) else None,
+    rec = {"run_id": RUN_ID, "venue_id": vid, "name": cfg.get("name"), "window": WINDOW, "last_date": str(inw.date.max()) if len(inw) else None,
            "offline": offline, "finished_at": datetime.now(timezone.utc).isoformat(),
            "robots_disallowed_requests": ctx.stats.get("robots_disallowed", 0), "link_census": census,
            "notes": ctx.stats.get("notes"),
@@ -296,13 +302,46 @@ def run_one(vid: str, offline: bool = False) -> dict:
 
 
 def run(vids: list[str], offline: bool = False):
+    recs = []
     for v in vids:
         try:
-            run_one(v, offline)
+            recs.append(run_one(v, offline))
         except Exception:  # noqa: BLE001
             traceback.print_exc()
+    alarm_summary([r for r in recs if r])
     if not SIDE:
         status_table()
+
+
+def alarm_summary(recs: list[dict]) -> list[dict]:
+    """Venues that dropped to zero in-window shows, or below half of their previous run (same window): printed, shown
+    as Actions warnings, and written to the job summary (GITHUB_STEP_SUMMARY) when Actions provides one. Nothing else
+    changes: the rows are kept and emit / the map are untouched."""
+    import os
+    hits = []
+    for r in recs:
+        for f in r.get("health_flags") or []:
+            if f.startswith(("alarm_zero", "alarm_half")):
+                kind, change = f.split(" ", 1)
+                hits.append({"venue_id": r["venue_id"], "name": r.get("name") or "", "change": change,
+                             "kind": "dropped to zero" if kind == "alarm_zero" else "fell below half"})
+    label = "side (draft) collectors" if SIDE else "collectors"
+    for h in hits:
+        print(f"::warning title=Venue collector alarm::{h['venue_id']} {h['name']} {h['kind']} ({h['change']} "
+              f"in-window shows vs its previous run)", flush=True)
+    fn = os.environ.get("GITHUB_STEP_SUMMARY")
+    if fn and recs:
+        lines = [f"### Venue {label}: show-count alarms", ""]
+        if hits:
+            lines += ["Check these venues' pages: a collector that suddenly returns far fewer shows usually means the "
+                      "site or its calendar vendor changed something.", "",
+                      "| venue | name | alarm | in-window shows (previous -> this run) |", "|---|---|---|---|"]
+            lines += [f"| {h['venue_id']} | {h['name']} | {h['kind']} | {h['change']} |" for h in hits]
+        else:
+            lines += [f"No alarms: none of the {len(recs)} {label} dropped to zero or below half of its previous run."]
+        with open(fn, "a") as fh:
+            fh.write("\n".join(lines) + "\n\n")
+    return hits
 
 
 def status_table() -> pd.DataFrame:
