@@ -10,3 +10,4 @@ Read it before planning checks, and pick the cheaper route that worked.
 | 2026-12-18 | cloud, night | Waverly's 8 sheet answers, price rule, repairs to 4 venue collectors and the Eventbrite reader; 48 more shows | 0 | 0 |
 | 2026-12-18 | cloud, evening | Rules page checked against the code; date control on the map | 0 | 0 |
 | 2026-12-20 | cloud | Runs of nights (ED8, ES15-ES17), sold-out evidence (ES19), open mics (ES18), slot duplicates (ES20), genre step GN1-GN6 (not shown); 5,841 links opened again in Actions; December rebuilt; genre check sheet | 0 | 0 |
+| 2026-12-20 | cloud, genre round (evening) | Step 0; Bowery Palace, The Broadway, Groove (series dates), Young Ethel's accepted; Purgatory rejected; Live Nation module; 11 genre drafts checked (none pass yet); genre_rank.py; rebuild | 3 (defects, side drafts, re-check; one 5-hour usage stop mid-check) | ~6 (cloud browser for JS pages, Eventbrite; WebFetch fails on eventbrite.com) |

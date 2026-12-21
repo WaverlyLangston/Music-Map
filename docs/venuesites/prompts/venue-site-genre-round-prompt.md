@@ -112,4 +112,12 @@ decision is needed.
   venue-nights), duet rows waiting, new venues added as leads, vetting sheet links, and what waits on Waverly.
 
 ## Progress
-- (none yet)
+- **2026-12-20 ~17:00 ET — Step 0 done.** 67 built-not-accepted collectors. Waverly: finish The Broadway, Bowery
+  Palace, Groove, Purgatory, Bar LunAtico first; release vet-drafts' target-family drafts; add a `rejected` status.
+- **2026-12-20 ~21:30 ET — first batch checked.** Accepted: Bowery Palace (event pages), The Broadway, Groove
+  (Eventbrite series dates, 30 → 77 shows; Sunday prices fixed), Young Ethel's (moved to `config/venuesites/`).
+  Rejected: Purgatory (no source). Waiting: LunAtico, H0l0 (no Jan–Feb listings yet). 11 target drafts checked, none
+  pass yet; fixes listed per queue row (AEG lineups and music filters, Iridium second nights, ISSUE / Bronx Music
+  Hall ticket links, Sunny's age in text); Brooklyn Steel, Gramercy, Irving Plaza need the built-in browser (duet).
+  `genre_rank.py` first ranking (`data/venuesites/genre_rank.csv`). Rebuild under way. Next: finish the rebuild
+  and coverage report, then the draft fixes, then Step 1 research and Check-in 1.
