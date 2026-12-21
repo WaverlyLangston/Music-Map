@@ -1,10 +1,3 @@
-shard 4/12: 871 URLs to check (0 done)
-  100/871 [('live', 100)]
-  200/871 [('live', 200)]
-  300/871 [('live', 300)]
-  400/871 [('live', 400)]
-  500/871 [('live', 500)]
-  600/871 [('live', 600)]
-  700/871 [('live', 700)]
-  800/871 [('live', 800)]
-done [('live', 871)] blocked hosts: {}
+shard 4/12: 1111 URLs to check (871 done)
+  100/1111 [('live', 942), ('redirected', 25), ('dead', 2), ('blocked', 2)]
+done [('live', 961), ('skipped_host_blocked', 959), ('redirected', 35), ('blocked', 25), ('dead', 2)] blocked hosts: {'ticketweb.com': 25}
