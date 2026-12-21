@@ -33,7 +33,9 @@ export interface ZoomRule {
   minSpanMeters: number;
 }
 
-export const ZOOM_RULE: ZoomRule = { want: 5, atLeast: 3, capMeters: 2400, minSpanMeters: 450 };
+/** want 3 since 2026-12-21 (Waverly: less on screen, more room for cards and routes; was 5). With want = atLeast the
+ * view always holds exactly 3 when there are 3, reaching past the 2.4 km cap if it must. */
+export const ZOOM_RULE: ZoomRule = { want: 3, atLeast: 3, capMeters: 2400, minSpanMeters: 450 };
 
 /** Candidates sorted by walking distance (unknown distances last, by straight line). */
 export function sortByWalk(origin: LonLat, cands: ZoomCandidate[]): ZoomCandidate[] {

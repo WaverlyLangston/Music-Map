@@ -209,3 +209,8 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   card changes height. Default stays the sheet until Waverly picks. (2) Tubes: `TUBE_DEPTH_PX` 150 → 48 (engine.ts and
   tubes.ts), `TUBE_DIAMETER_PX` 12 → 9; halo 2.3 → 1.9 × radius at 0.30 (was 0.42), floor ribbons 0.5/0.35 → 0.3/0.25,
   grid 0.22 → 0.12. Bends and shafts unchanged in form. e2e `card.spec.ts` checks the card mode and takes screenshots.
+- 2026-12-21 — **Waverly: the zoom rule fits the nearest 3 venues, not 5** (less on screen, more room for the cards and
+  routes). `ZOOM_RULE.want` 5 → 3 (`atLeast` stays 3), so the view always holds exactly 3 when there are 3, widening
+  past the 2.4 km cap if it must (a long walk usually has a shorter train). Same on phone and desktop for now; every
+  other venue with shows today stays on the map as a dot. Search keeps the home span unless it holds > 3 (→ nearest 3).
+  Map and app design changes in this channel go straight to main (Waverly, 2026-12-21); collector/data work stays apart.

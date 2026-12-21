@@ -41,8 +41,8 @@ for (const now of NIGHTS) {
       }
 
       // zoom rule on the page's own walking distances
-      expect.soft(new Set(v.ids), 'zoom rule: nearest 5 within 2.4 km, at least 3').toEqual(new Set(expectedZoomIds(v.all)));
-      expect.soft(v.ids.length).toBeLessThanOrEqual(5);
+      expect.soft(new Set(v.ids), 'zoom rule: nearest 3 (past 2.4 km if needed)').toEqual(new Set(expectedZoomIds(v.all)));
+      expect.soft(v.ids.length).toBeLessThanOrEqual(3);
       expect.soft(v.ids.length).toBeGreaterThanOrEqual(Math.min(3, v.todayVenues));
       expect.soft(s.items.map((i) => i.id).sort(), 'cards = chosen venues').toEqual([...v.ids].sort());
 

@@ -51,10 +51,10 @@ export function todayIds(now: string): Set<string> {
   return out;
 }
 
-/** Spec zoom rule on the page's own walking distances: nearest 5 venues within 2.4 km, at least 3. */
+/** Spec zoom rule on the page's own walking distances: nearest 3 venues within 2.4 km, widening past it to reach 3. */
 export function expectedZoomIds(all: [string, number | null][]): string[] {
   const sorted = [...all].sort((a, b) => (a[1] ?? 1e9) - (b[1] ?? 1e9));
-  let chosen = sorted.filter((c) => c[1] != null && c[1] <= 2400).slice(0, 5);
+  let chosen = sorted.filter((c) => c[1] != null && c[1] <= 2400).slice(0, 3);
   if (chosen.length < 3) chosen = sorted.slice(0, 3);
   return chosen.map((c) => c[0]);
 }

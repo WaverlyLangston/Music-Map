@@ -13,10 +13,10 @@ function cand(id: string, m: number | null, dx?: number, dy?: number): ZoomCandi
 }
 
 describe('firstView (zoom rule)', () => {
-  it('fits the origin plus the nearest 5 shows', () => {
+  it('fits the origin plus the nearest 3 shows', () => {
     const c = [cand('a', 900), cand('b', 300), cand('c', 1500), cand('d', 600), cand('e', 1200), cand('f', 1800), cand('g', 2000)];
     const v = firstView(O, c);
-    expect(v.ids).toEqual(['b', 'd', 'a', 'e', 'c']);
+    expect(v.ids).toEqual(['b', 'd', 'a']);
     const [[w, s], [e, n]] = v.bounds;
     for (const id of v.ids) {
       const x = c.find((k) => k.id === id)!;
@@ -27,6 +27,11 @@ describe('firstView (zoom rule)', () => {
     }
     const far = c.find((k) => k.id === 'g')!;
     expect(far.lat > n || far.lon > e).toBe(true);
+  });
+
+  it('always shows exactly 3 when there are 3, even past a 30-minute walk', () => {
+    const c = [cand('a', 400), cand('b', 2600), cand('c', 3000), cand('d', 3400)];
+    expect(firstView(O, c).ids).toEqual(['a', 'b', 'c']);
   });
 
   it('caps the view at a 30-minute walk (2.4 km)', () => {
@@ -66,10 +71,10 @@ describe('searchView', () => {
     expect(Math.round(w)).toBe(1600);
     expect(Math.round(h)).toBe(1600);
   });
-  it('zooms in to the nearest 5 when the span would hold more', () => {
+  it('zooms in to the nearest 3 when the span would hold more', () => {
     const c = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id, i) => cand(id, 100 + i * 80));
     const v = searchView(O, c, span);
-    expect(v.ids).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(v.ids).toEqual(['a', 'b', 'c']);
     expect(spanOf(v.bounds)[1]).toBeLessThan(1600);
   });
   it('widens to the nearest 3 when the span holds only 1 or 2', () => {

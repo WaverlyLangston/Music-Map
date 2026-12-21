@@ -39,8 +39,9 @@ When a decision changes, update this file (and the Project doc) before building 
    shows today (e.g. a street intersection within a short walk of 3+ such venues) and treat it exactly as if it were
    the user's location (same "you" marker, same composition). Pick a new random point each new session.
 3. **Zoom rule:** sort today's events by walking distance from the origin. Fit the origin plus the venues of the
-   nearest 5 events, with comfortable padding for cards. Cap the view at about a 30-minute walk (~2.4 km). If fewer
+   nearest 3 events, with comfortable padding for cards. Cap the view at about a 30-minute walk (~2.4 km). If fewer
    than 3 events fall inside the cap, widen just enough to include the nearest 3. Never zoom closer than a few blocks.
+   (Was the nearest 5 until 2026-12-21; same on phone and desktop. Other venues with shows stay on the map as dots.)
 4. Draw the full **Dusk composition** for those events, as in `claude/tuned-in-dusk-map-prompt.md`: tilted plane,
    north up, soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
    with line circles, small street labels, and one card per venue (see Map cards below).
@@ -88,8 +89,8 @@ origin, closes the dot sheet and redraws the composition with that night's shows
 - Suggestions while typing: venue names (and confirmed aliases) from the dataset first, then NYC addresses from
   NYC GeoSearch. Unknown or outside-NYC input gets a short, friendly message.
 - **On submit:** the origin moves to the venue or address (marked with a small search pin; the "you" dot stays where
-  it is). The view keeps the same span as the first-load view. Exception: if that span would contain more than 5
-  events, zoom in to the nearest 5 (the first-load rule). Redraw the full composition from the new origin.
+  it is). The view keeps the same span as the first-load view. Exception: if that span would contain more than 3
+  events, zoom in to the nearest 3 (the first-load rule). Redraw the full composition from the new origin.
 
 ### Dot sheet
 **Alternative to compare (Waverly, 2026-12-20; test-only switch `?details=card`, phone and provisional desktop):** no

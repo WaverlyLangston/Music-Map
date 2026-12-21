@@ -117,7 +117,7 @@ test('choosing a night: its shows on the map and in the sheet; back to tonight',
   await expect(page.locator('.night-date span')).toHaveText('tonight');
 });
 
-test('search an address: pin, origin moves, 3–5 venues, you-dot stays', async ({ page }, info) => {
+test('search an address: pin, origin moves, 3 venues, you-dot stays', async ({ page }, info) => {
   const seq = await layoutSeq(page);
   const input = page.getByRole('searchbox', { name: 'Search venues or NYC addresses' });
   await input.fill('Williamsburg');
@@ -129,7 +129,7 @@ test('search an address: pin, origin moves, 3–5 venues, you-dot stays', async 
   expect(metersBetween(v.origin, [-73.95717, 40.71789])).toBeLessThan(5);
   if (v.todayVenues >= 3) {
     expect(v.ids.length, 'search zoom: at least 3').toBeGreaterThanOrEqual(3);
-    expect(v.ids.length, 'search zoom: at most 5').toBeLessThanOrEqual(5);
+    expect(v.ids.length, 'search zoom: at most 3').toBeLessThanOrEqual(3);
   }
   await expect(page.locator('.search-pin')).toBeVisible();
   await expect(page.locator('.you-dot')).toBeAttached();
