@@ -20,8 +20,8 @@ import type { Street } from '../routing/astar';
 import './map.css';
 
 export const PITCH = 52;
-/** Keep in step with tubes.ts TUBE_DEPTH_PX (that module is a lazy chunk). */
-const TUBE_DEPTH_PX = 150;
+/** Keep in step with tubes.ts TUBE_DEPTH_PX (that module is a lazy chunk). Was 150 until 2026-12-20. */
+const TUBE_DEPTH_PX = 48;
 const NYC_BOUNDS: [LonLat, LonLat] = [[-74.45, 40.4], [-73.5, 41.05]];
 
 export interface CompItem {
@@ -38,6 +38,8 @@ export interface CompItem {
   here?: boolean;
   route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][] } | null;
   train: TrainOption | null;
+  /** Draw no flat card for this item (its details are shown elsewhere, e.g. the docked detail card). */
+  noCard?: boolean;
 }
 
 export interface DotVenue {
@@ -103,6 +105,7 @@ export class MapEngine {
   private tubesLoading: Promise<void> | null = null;
   private youMarker: Marker;
   private pinMarker: Marker;
+  private destMarker: Marker;
   private origin: LonLat | null = null;
   private items: CompItem[] = [];
   private shown = false; // composition target state
@@ -172,6 +175,10 @@ export class MapEngine {
     pin.setAttribute('aria-hidden', 'true');
     pin.innerHTML = '<svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 29c0 0 9-10.2 9-17.2A9 9 0 0 0 2 11.8C2 18.8 11 29 11 29z" fill="#EFE6DA" stroke="#1C1824" stroke-width="1.4"/><circle cx="11" cy="11.6" r="3.4" fill="#1C1824"/></svg>';
     this.pinMarker = new Marker({ element: pin, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' });
+    const dest = document.createElement('div');
+    dest.className = 'dest-ring';
+    dest.setAttribute('aria-hidden', 'true');
+    this.destMarker = new Marker({ element: dest, pitchAlignment: 'viewport', rotationAlignment: 'viewport' });
 
     this.staticLayer = new StaticLayer((ctx) => this.paintMask(ctx));
 
@@ -219,6 +226,12 @@ export class MapEngine {
     if (pin) this.pinMarker.setLngLat(pin).addTo(this.map);
     else this.pinMarker.remove();
     this.map.triggerRepaint();
+  }
+
+  /** A ring around the selected venue (used when its flat card is not drawn on the map). */
+  setDestination(p: LonLat | null): void {
+    if (p) this.destMarker.setLngLat(p).addTo(this.map);
+    else this.destMarker.remove();
   }
 
   async setTodayVenues(list: DotVenue[]): Promise<void> {
@@ -281,13 +294,16 @@ export class MapEngine {
    * the zoom is found the whole composition is centred in the free area (so a wide, flat composition sits in the
    * middle of the screen instead of leaving the bottom empty). `minSpan` metres across is the closest zoom.
    */
-  frame(origin: LonLat, points: LonLat[], insets: Insets, opts: { animate?: boolean; minSpan?: number; maxZoom?: number; extra?: LonLat[]; deep?: LonLat[][] } = {}): void {
+  frame(origin: LonLat, points: LonLat[], insets: Insets, opts: { animate?: boolean; minSpan?: number; maxZoom?: number; extra?: LonLat[]; deep?: LonLat[][]; deepBottom?: number; spanAt?: LonLat } = {}): void {
     const map = this.map;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     if (W < 10 || H < 10) return;
     const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: 0 };
     const minSpan = opts.minSpan ?? 450;
-    const pts = [origin, ...points, ...(opts.extra ?? []), offset(origin, -minSpan / 2, 0), offset(origin, minSpan / 2, 0)];
+    // the closest zoom is set by two points minSpan apart, around the origin unless `spanAt` names another centre (a
+    // span padded on one side of the origin pushes the drawn route off centre)
+    const sc = opts.spanAt ?? origin;
+    const pts = [origin, ...points, ...(opts.extra ?? []), offset(sc, -minSpan / 2, 0), offset(sc, minSpan / 2, 0)];
     // tube points resampled every ~40 m; their ends are line circles at street level
     const deep: LonLat[] = [];
     for (const line of opts.deep ?? []) {
@@ -301,8 +317,8 @@ export class MapEngine {
       deep.push(line[line.length - 1]);
     }
     const rect = { l: insets.left, t: insets.top, r: W - insets.right, b: H - insets.bottom };
-    // tubes may reach into the bottom card padding (not under a sheet)
-    const deepRect = { l: 10, t: insets.top, r: W - 10, b: H - Math.max(14, insets.bottom - 70) };
+    // tubes may reach into the bottom card padding (not under a sheet); `deepBottom` sets that limit exactly
+    const deepRect = { l: 10, t: insets.top, r: W - 10, b: H - (opts.deepBottom ?? Math.max(14, insets.bottom - 70)) };
     if (rect.r - rect.l < 40 || rect.b - rect.t < 40) return;
     this.solving = true;
     const sinP = Math.sin((PITCH * Math.PI) / 180);
@@ -679,11 +695,12 @@ export class MapEngine {
       }
     }
 
-    // cards (several placement orders tried; the cheapest set wins)
-    const els = this.items.map((it) => { const el = this.cardEl(it); this.overlay.appendChild(el); return el; });
-    const anchors = this.items.map((it) => this.project([it.lon, it.lat]));
-    const placed = placeCards(occ, this.items.map((it, i) => ({ anchor: anchors[i], w: els[i].offsetWidth, h: els[i].offsetHeight, dotR: it.here ? 13 : 9 })));
-    this.items.forEach((it, i) => {
+    // cards (several placement orders tried; the cheapest set wins); items marked noCard get none
+    const carded = this.items.filter((it) => !it.noCard);
+    const els = carded.map((it) => { const el = this.cardEl(it); this.overlay.appendChild(el); return el; });
+    const anchors = carded.map((it) => this.project([it.lon, it.lat]));
+    const placed = placeCards(occ, carded.map((it, i) => ({ anchor: anchors[i], w: els[i].offsetWidth, h: els[i].offsetHeight, dotR: it.here ? 13 : 9 })));
+    carded.forEach((it, i) => {
       const p = placed[i], a = anchors[i];
       this.cards.push({ id: it.id, el: els[i], dx: p.x - a[0], dy: p.y - a[1], lead: [[p.leader[0][0] - a[0], p.leader[0][1] - a[1]], [p.leader[1][0] - a[0], p.leader[1][1] - a[1]]], at: [it.lon, it.lat] });
     });

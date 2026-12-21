@@ -9,6 +9,8 @@ import { Page } from './Page';
 import { SearchBar } from '../components/SearchBar';
 import { NightPicker } from '../components/NightPicker';
 import { VenueSheet } from '../components/EventSheet';
+import { DetailCard, type DetailInfo } from '../components/DetailCard';
+import { detailsInCard } from '../state/details';
 import { session, updatePage, setScroll, type Origin } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
 import { consumeMapFocus } from '../state/mapFocus';
@@ -75,6 +77,11 @@ interface Suggestion {
 
 // ---------------------------------------------------------------------------------------------------------------
 
+/** Halfway between two points (card mode centres the closest-zoom span on the route, not on the origin). */
+function midpoint(a: LonLat, b: LonLat): LonLat {
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+}
+
 export function MapPage({ visible }: { visible: boolean }) {
   const s = session.value;
   const m = s.map;
@@ -97,6 +104,12 @@ export function MapPage({ visible }: { visible: boolean }) {
   const msgTimer = useRef<ReturnType<typeof setTimeout>>();
   const geoAbort = useRef<AbortController | null>(null);
   const geoTimer = useRef<ReturnType<typeof setTimeout>>();
+  // ?details=card: the docked detail card replaces the dot sheet (src/state/details.ts)
+  const cardMode = detailsInCard(layout.value);
+  const cardRef = useRef<HTMLElement>(null);
+  const [selInfo, setSelInfo] = useState<DetailInfo | null>(null);
+  /** the tapped venue's composition item (card mode reframes it when the card changes height) */
+  const selItem = useRef<CompItem | null>(null);
 
   useEffect(() => ensureAppData(), []);
 
@@ -113,7 +126,7 @@ export function MapPage({ visible }: { visible: boolean }) {
         onTapEmpty: () => deselect(true),
         onUserMove: onUserMove,
         onCamera: (c) => updatePage('map', { camera: c }),
-        chrome: () => [searchRef.current, resetRef.current, root.parentElement?.querySelector('.sheet')].filter(Boolean) as Element[],
+        chrome: () => [searchRef.current, resetRef.current, root.parentElement?.querySelector('.sheet'), root.parentElement?.querySelector('.dcard')].filter(Boolean) as Element[],
         onFirstPaint: () => {
           getRouter(); // start loading the walk graph once the basemap is drawing
           firstPaintAt = performance.now();
@@ -195,6 +208,14 @@ export function MapPage({ visible }: { visible: boolean }) {
     if (!sheet && session.value.map.selectedVenue) deselect(false);
   }, [!!sheet]);
 
+  // ---- nothing selected (closed, reset, another night, a search): no destination ring, no detail info
+  useEffect(() => {
+    if (m.selectedVenue) return;
+    engine?.setDestination(null);
+    selItem.current = null;
+    setSelInfo(null);
+  }, [m.selectedVenue]);
+
   // ---- keep the map sized when the page becomes visible again
   useEffect(() => {
     if (drawn) engine?.resize();
@@ -210,6 +231,13 @@ export function MapPage({ visible }: { visible: boolean }) {
     const rootTop = root?.getBoundingClientRect().top ?? 0;
     const top = Math.max(0, sb ? sb.getBoundingClientRect().bottom - rootTop : 60);
     const lay = layout.value;
+    if (withSheet && detailsInCard(lay)) {
+      // the docked card: the route gets everything between the search bar and the card's top edge
+      const card = cardRef.current?.getBoundingClientRect();
+      const cardTop = card && card.height > 0 ? card.top - rootTop : H - 10 - Math.min(H * 0.38, 210);
+      const bottom = Math.max(60, H - cardTop + 16);
+      return lay === 'phone' ? { top: top + 40, left: 30, right: 30, bottom } : { top: top + 56, left: 90, right: 90, bottom };
+    }
     if (lay === 'phone') {
       if (withSheet) return { top: top + 58, left: 50, right: 50, bottom: H * 0.5 + 34 };
       return { top: top + 62, left: 20, right: 20, bottom: 84 };
@@ -223,7 +251,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     return { ...base, left: SHEET };
   }
 
-  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number } = {}): CompItem {
+  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number; noCard?: boolean } = {}): CompItem {
     const events = today.current?.byVenue.get(v.id) ?? [];
     const e = opts.event ?? events[0];
     return {
@@ -238,6 +266,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs } : null,
       // the subway only when it is not slower than walking (Waverly, 2026-12-11; changes of line allowed)
       train: !opts.here && r?.train && !r.train.slower ? r.train : null,
+      noCard: opts.noCard,
     };
   }
 
@@ -328,14 +357,41 @@ export function MapPage({ visible }: { visible: boolean }) {
     const o = lonlat(st.origin);
     const here = st.searchVenue === id;
     const event = opts.eventId ? d.eventById.get(opts.eventId) : undefined;
-    const ins = insets(true);
-    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], ins, { animate: true, maxZoom: 16.2, minSpan: 500 });
+    const card = detailsInCard();
+    const estimate = meters(o, [v.lon, v.lat]) * 1.25 / 80;
+    if (card) {
+      eng.setDestination(here ? null : [v.lon, v.lat]);
+      setSelInfo({ walkMin: here ? 0 : estimate, here, train: null });
+      selItem.current = null;
+    }
+    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], insets(true), { animate: true, maxZoom: 16.2, minSpan: 500, ...(card ? { deepBottom: insets(true).bottom, spanAt: midpoint(o, [v.lon, v.lat]) } : {}) });
     eng.setGlow(session.value.map.mode === 'browse');
     const r = here ? null : await getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
     if (my !== token.current) return;
-    const item = itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate: meters(o, [v.lon, v.lat]) * 1.25 / 80 });
-    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], ins, { animate: true, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]) });
+    const item = itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate, noCard: card });
+    if (card) {
+      selItem.current = item;
+      setSelInfo({ walkMin: item.walkMin, here, train: item.train });
+    }
+    // measured again now: in card mode the card has been drawn with this venue's shows by the time the route is back
+    if (opts.fit) frameSelected(item);
     await eng.setComposition([item]);
+  }
+
+  /** Frame the tapped venue with its route and tube in the free area (above the sheet, or above the docked card). */
+  function frameSelected(item: CompItem, animate = true) {
+    const eng = engine;
+    const st = session.value.map;
+    if (!eng || !st.origin) return;
+    const ins = insets(true);
+    eng.frame(lonlat(st.origin), [[item.lon, item.lat]], ins, { animate, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]), ...(detailsInCard() ? { deepBottom: ins.bottom, spanAt: midpoint(lonlat(st.origin), [item.lon, item.lat]) } : {}) });
+  }
+
+  /** Card mode: the card changed height (another venue, more shows): keep the route clear of it. */
+  function onCardHeight() {
+    const it = selItem.current;
+    if (!it || session.value.map.selectedVenue !== it.id || session.value.map.mode === 'browse') return;
+    frameSelected(it);
   }
 
   /** Route vertices (thinned) and tube slices of composition items, for framing. */
@@ -539,8 +595,21 @@ export function MapPage({ visible }: { visible: boolean }) {
         </svg>
       </button>
 
+      {cardMode && (
+        <DetailCard
+          open={!!sheet && !!selected}
+          venue={selected}
+          events={sheetEvents}
+          info={selInfo}
+          emptyNote={night ? `No shows here ${formatDate(night)}.` : undefined}
+          onClose={() => closeLayer('map')}
+          cardRef={cardRef}
+          onHeight={onCardHeight}
+        />
+      )}
+
       <VenueSheet
-        open={!!sheet && !!selected}
+        open={!cardMode && !!sheet && !!selected}
         full={!!sheet?.full}
         onFullChange={(full) => patchTopLayer({ full }, 'map')}
         onClose={() => closeLayer('map')}

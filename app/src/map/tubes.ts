@@ -1,5 +1,5 @@
 /**
- * Subway tubes: a three.js custom layer (MapLibre CustomLayerInterface) drawing glossy "Windows Pipes" tubes deep
+ * Subway tubes: a three.js custom layer (MapLibre CustomLayerInterface) drawing glossy "Windows Pipes" tubes just
  * below the street for each train option's stop-to-stop slice, each end curving smoothly up into a vertical shaft
  * of the same diameter (one swept tube, no ball joints). Deeper still: a faint grid floor and a soft glow of the
  * line colour.
@@ -23,8 +23,9 @@ export interface TubeFrame {
   mPerPx: number;
 }
 
-export const TUBE_DIAMETER_PX = 12;
-export const TUBE_DEPTH_PX = 150;
+/** 2026-12-20 (Waverly): a bit smaller and much closer to street level (were 12 px and 150 px). */
+export const TUBE_DIAMETER_PX = 9;
+export const TUBE_DEPTH_PX = 48;
 
 const tubeVS = `
 varying vec3 vN;
@@ -62,7 +63,7 @@ varying vec3 vN;
 void main() {
   vec3 V = normalize(vec3(0.0, -0.79, 0.62));
   float f = abs(dot(normalize(vN), V));
-  float a = pow(f, 2.4) * 0.42 * uOpacity;
+  float a = pow(f, 2.4) * 0.30 * uOpacity;
   gl_FragColor = vec4(uColor * a, a);
 }`;
 
@@ -94,7 +95,7 @@ uniform vec3 uColor;
 uniform float uOpacity;
 varying float vFade;
 void main() {
-  float a = 0.22 * vFade * uOpacity;
+  float a = 0.12 * vFade * uOpacity;
   gl_FragColor = vec4(uColor * a, a);
 }`;
 
@@ -258,13 +259,13 @@ export class TubesLayer implements CustomLayerInterface {
       const tube = new THREE.Mesh(new THREE.TubeGeometry(path, segs, R, 18, false), this.mat(tubeFS, tubeVS, { uColor: { value: color } }, { depthWrite: true, depthTest: true }));
       tube.renderOrder = 5;
       const halo = new THREE.Mesh(
-        new THREE.TubeGeometry(path, segs, R * 2.3, 14, false),
+        new THREE.TubeGeometry(path, segs, R * 1.9, 14, false),
         this.mat(haloFS, tubeVS, { uColor: { value: color } }, { side: THREE.BackSide, depthWrite: false, depthTest: true }),
       );
       halo.renderOrder = 6;
-      // the colour glow on the floor beneath the line
-      const ribbon = this.ribbon(pts, -D * 1.75, R * 9, color, 0.5);
-      const ribbonNear = this.ribbon(pts, -D - R * 1.4, R * 4, color, 0.35);
+      // the colour glow on the floor beneath the line (softer since 2026-12-20, so the shallow tube is less focal)
+      const ribbon = this.ribbon(pts, -D * 1.75, R * 9, color, 0.3);
+      const ribbonNear = this.ribbon(pts, -D - R * 1.4, R * 4, color, 0.25);
       this.group.add(ribbon, ribbonNear, tube, halo);
     });
     // grid floor

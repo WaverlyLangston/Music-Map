@@ -50,6 +50,9 @@ When a decision changes, update this file (and the Project doc) before building 
      `?labels=ticket` (an outlined ticket stub on the street) and `?labels=liner` (Instrument Serif italic).
    - **Tubes:** 12 px across (was 16); drawn above water, parks and the static so each line keeps its colour along
      its whole length (it used to turn grey under rivers, parks and dense static).
+   - **Tubes closer to the street (Waverly, 2026-12-20):** 9 px across and 48 px below the street (were 12 and 150), still
+     three-dimensional with their bends up into the shafts; the floor glow, halo and grid are softer, so the tube is
+     less focal and the framing can zoom in further.
 
 ### Map cards (decided 2026-12-10)
 - **One card per venue per night.** A venue with several shows that night keeps a single card (design: Option A,
@@ -89,6 +92,12 @@ origin, closes the dot sheet and redraws the composition with that night's shows
   events, zoom in to the nearest 5 (the first-load rule). Redraw the full composition from the new origin.
 
 ### Dot sheet
+**Alternative to compare (Waverly, 2026-12-20; test-only switch `?details=card`, phone and provisional desktop):** no
+sheet. The tapped venue's map card expands into one card docked at the bottom centre (venue, address, walk and train,
+then each show: name, acts, time, price, sold out, link, star), at most about a third of the screen tall with the show
+list scrolling inside it. The camera frames the walking route, origin and destination (marked with a ring) in the
+space between the search bar and the card. Close button, Escape, back gesture or a tap on empty map close it.
+
 Bottom sheet (half height, draggable to full). Header: venue name, address in small type. Then the venue's events
 today in start order, each with:
 - event name, when it isn't just the performer names

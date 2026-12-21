@@ -203,3 +203,13 @@
 .search-pin svg {
   display: block;
 }
+
+/* the selected venue when its details are in the docked card (?details=card): a ring the eye finds at once */
+.dest-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 4px rgba(239, 230, 218, 0.14), 0 0 18px 4px rgba(239, 230, 218, 0.22);
+  pointer-events: none;
+}

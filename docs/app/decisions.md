@@ -200,3 +200,12 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   under the search bar, `session.map.date` (null = tonight), `logic/mapdata.ts` `chosenNight` / `nightMoment` / `stepNight`.
   A future night is drawn as seen from 05:59 that morning, so every show of the night is ahead. "Show on map" from search
   turns the map to the show's night. Checked at 390 × 844 and 1280 × 800 on tonight, Dec 19, Jan 9 and Feb 13.
+- 2026-12-20 — **Waverly: the dot sheet takes half the phone and the route framing shrinks the route; the tube is too
+  deep and too focal.** (1) `?details=card` (`state/details.ts`, `components/DetailCard.tsx`): the docked detail card
+  replaces the sheet on phone and the provisional desktop layout (`?layout=a|b` keep their panels). It uses the same
+  history layer as the dot sheet, so back, tap-on-empty and night/search/reset close it. The tapped item is drawn with
+  `noCard` (no flat card on the map, a `dest-ring` marker instead); `insets(true)` measures the card, so the route is
+  framed between the search bar and the card's top (tubes too: `frame(… { deepBottom })`), and it reframes when the
+  card changes height. Default stays the sheet until Waverly picks. (2) Tubes: `TUBE_DEPTH_PX` 150 → 48 (engine.ts and
+  tubes.ts), `TUBE_DIAMETER_PX` 12 → 9; halo 2.3 → 1.9 × radius at 0.30 (was 0.42), floor ribbons 0.5/0.35 → 0.3/0.25,
+  grid 0.22 → 0.12. Bends and shafts unchanged in form. e2e `card.spec.ts` checks the card mode and takes screenshots.
