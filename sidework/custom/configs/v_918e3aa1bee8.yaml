@@ -2,7 +2,7 @@
 # Kept out of config/venuesites until vetted.
 venue_id: v_918e3aa1bee8
 name: Kaufman Music Center
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -18,7 +18,11 @@ sources:
     title: span.title
     time_text: strong
     event_url: '@href'
-  exclude_title_all: \bclosed\b|holiday break
+  exclude_title_all: \bclosed\b|holiday break|^mentor sessions\b|^selected shorts\b|\bcomedy\b
+  detail:
+    fields: [price, ticket_url]
+    max: 80
 note: 'Whole-building calendar (Merkin Hall and the school halls): month grid, one link per event with its time and title;
   the day cell holds only the day number, so the month comes from the URL. No performers split from titles yet; prices are
-  on the event pages.'
+  on the event pages. v2 (2026-12-21, checker acc-batch-2): Mentor Sessions workshops, Selected Shorts readings and comedy dropped;
+  each event page (JSON-LD) read for price and ticket link.'
