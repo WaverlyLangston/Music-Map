@@ -89,3 +89,4 @@
 - **Zinc Bar:** left as is; Waverly wants to come back to it later.
 - **Sour Mouse (2026-12-21):** Waverly asked for the cloud browser to read the script-drawn calendar so the collector could be checked and finished; accepted the same day (47/47 nights).
 - **Run-summary alarm (2026-12-21):** Waverly approved a warning in each collect run's summary when a venue drops to zero shows or below half of its previous run; summary only, nothing on the map changes.
+- **Festival passes (Waverly, 2026-12-21):** the map wants events at venues, not categories or festival groupings. A multi-venue festival pass a venue's page lists but sells elsewhere (NYC Winter Jazzfest at Williamsburg Music Center, VenuePilot) is out of scope for a collector's recall.
