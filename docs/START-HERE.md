@@ -10,6 +10,12 @@ order: **accuracy**, **little Claude usage**, **more coverage**.
 - **Drafts:** 46 side collectors, not vetted; another session is hand-checking 41 of them on branch `vet-drafts`.
 - **Performers:** 79 confirmed for these months, December's kept; 174 have a card on the map.
 
+- **Genre round (2026-12-20):** collectors for under-covered music ([prompt](venuesites/prompts/venue-site-genre-round-prompt.md)).
+  Accepted Bowery Palace, The Broadway, Groove, Young Ethel's (52 venue ids now); Purgatory rejected; map 2,344
+  January–February shows, app 4,310 events. Ranking `data/venuesites/genre_rank.csv`; coverage
+  [genre-coverage.md](venuesites/genre-coverage.md). Four link-check slices from run 50713156541 were still running
+  at the rebuild; rebuild display once they land.
+
 ## Where things live
 | Need | Place |
 |---|---|
