@@ -2,7 +2,7 @@
 # Kept out of config/venuesites until vetted.
 venue_id: v_8516db36f2c9
 name: Lincoln Center Presents
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2.0
 sources:
@@ -11,9 +11,6 @@ sources:
     url_role: venue_calendar
     urls:
       - https://www.lincolncenter.org/series/lincoln-center-presents
-    pagination:
-      param: page
-      max: 6
     html:
       item: div.event-with-image-and-description
       title: h2.event-title
@@ -24,9 +21,10 @@ sources:
       description: div.show-icons-container-wide
     include_title: '\b(?:music|classical|r&b|folk|bluegrass|country|blues|indie(?: rock)?|pop|hip-hop|gospel|salsa|jazz|experimental|songwriter/storyteller|festival orchestra|finnish folk|world music|samba|cabaret|showtunes|pop punk)\b'
     include_in_description: true
-    exclude_title_all: '\bcome (?:&|and) sing\b|\btrivia\b|\btalk\b|\bsummit\b|\bcelebration\b'
+    exclude_title_all: '\bcome (?:&|and) sing\b|\btrivia\b|\btalk\b|\bsummit\b|\bcelebration\b|\bimmersive odyssey\b'
 note: 'v2 (2026-12-21, checker acc-batch-2 found v1 read the calendar''s current month only, so December was labelled
   January): reads the Lincoln Center Presents series page instead, which lists upcoming events in date order with a
   date line ("Sunday, January 17 at 7:00 pm"; no year), the hall, and genre tags. Only cards with a music tag are
   kept; sing-alongs, trivia, talks, summits and holiday celebrations are dropped. Resident companies are other venue
-  entries. Programs are free or choose-what-you-pay; no price or ticket link is read.'
+  entries. Programs are free or choose-what-you-pay; no price or ticket link is read. v3: one page (its page
+  parameter repeats the same list); the Yuja Wang immersive installation (date only, Multiple times) is left out.'
