@@ -223,9 +223,12 @@ def detail_pass(ctx: Ctx, cfg: dict, items: list[dict]) -> list[dict]:
         if not p.ok:
             continue
         got = jsonld_items(p.body, p.url, p.fetched_at)
+        keep = det.get("jsonld_keys")    # opt-in (2026-12-21): take only these keys from the page's JSON-LD
         if got:
             g = got[0]
             for k, v in g.items():
+                if keep and k not in keep:
+                    continue
                 if v and not it.get(k) and k not in ("source_url",):
                     it[k] = v
         if det.get("html"):
