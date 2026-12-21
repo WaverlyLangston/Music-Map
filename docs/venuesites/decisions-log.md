@@ -87,3 +87,4 @@
 - **The Bitter End:** split "W/FW/" lineup lines into acts; a line that won't split stays one string, headliner first.
 - **JALC Main Stage (w-5):** price stays blank; the ticket/event link shows.
 - **Zinc Bar:** left as is; Waverly wants to come back to it later.
+- **Sour Mouse (2026-12-21):** Waverly asked for the cloud browser to read the script-drawn calendar so the collector could be checked and finished; accepted the same day (47/47 nights).

@@ -41,7 +41,6 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | d-5 | Hart Bar `v_351185187144` | duet | browser | open | ' X ' bills; Google Calendar embed needs a browser to check | same |
 | d-6 | Madame X `v_06877e8e18b6` | duet | browser | open | No music event in December; check when it lists one | [future-work.md](venuesites/future-work.md) 10 |
 | d-7 | Bar LunAtico `v_f2e9032588bb` | cloud | fetch | open | Lists no January–February night yet (run 2026-12-20: 0 in window). Re-run after it posts January, with jf-3; then doors on ticketed shows and "Group: members" roles; re-check | [acceptance](venuesites/acceptance/v_f2e9032588bb.md) |
-| d-9 | Sour Mouse `v_30b93abfc57d` | duet | browser | checked-out vet-venue-map-work, 2026-12-21 | Full-calendar count in a cloud browser (Waverly, 2026-12-21), then acceptance | same |
 | d-10 | The Bitter End `v_2eb63c71f7e1` | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Waverly 2026-12-21: split "W/FW/" lineup lines into separate acts; a line that won't split cleanly stays one string, headliner to opener; read the ticket page for lineups the widget cuts off; re-check | [acceptance](venuesites/acceptance/v_2eb63c71f7e1.md) |
 | d-11 | JALC Main Stage (room of `v_f58690b5041b`) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Waverly 2026-12-21 (w-5): accept with price blank and the ticket/event link shown; re-check | [acceptance](venuesites/acceptance/v_f58690b5041b.md) |
 | d-12 | Five Spot NYE roles; Terra Blues co-leader roles | cloud | fetch | open | Minor gaps at accepted venues | [future-work.md](venuesites/future-work.md) 4 |
@@ -175,6 +174,7 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 ## Done
 | id | Item | Done | Result |
 |---|---|---|---|
+| d-9 | Sour Mouse `v_30b93abfc57d` | done 2026-12-21 | Accepted (vet-venue-map-work): full January–February read in a cloud browser, 47/47 nights, every field; v6/v7 fixes ([acceptance](venuesites/acceptance/v_30b93abfc57d.md)) |
 | d-8 | Groove `v_e4dbe1c630bb` | done 2026-12-20 | Accepted (genre round): every Eventbrite series date (77 shows); Sunday prices fixed ([acceptance](venuesites/acceptance/v_e4dbe1c630bb.md)) |
 | side-bc6ca0 | Young Ethel's `v_bc6ca0a06ebf` | done 2026-12-20 | Accepted (genre round) after the "//" bill fix; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_bc6ca0a06ebf.md)) |
 | d-1 | The Broadway `v_e0d76377327e` | done 2026-12-20 | Accepted (genre round): 4/4 shows, every field right ([acceptance](venuesites/acceptance/v_e0d76377327e.md)) |
