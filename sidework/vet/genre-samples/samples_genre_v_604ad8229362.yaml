@@ -1,0 +1,97 @@
+collector: v_604ad8229362
+name: Gramercy Theatre
+checked_at: 2026-12-21T01:20Z
+checked_by: checker agent genre round
+pages:
+- https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
+- https://www.livenation.com/event/k7vGF_pEYETLU/kur-a-r-d-tour
+- https://www.livenation.com/event/k7vGF_p5fc5Wm/caskets
+- https://www.livenation.com/event/k7vGF_f6fQ--_/tell-me-lies-a-tribute-to-fleetwood-mac
+notes: 'Live Nation venue list (genre label per show). Several shows are listed twice: a Ticketmaster listing and a TicketWeb
+  mirror (Almost Queen, Tell Me Lies, Brass Against, The Rikkies) - same show. Event pages (read via WebFetch; Live Nation
+  is blocked in the cloud browser) show date + one time and a Lineup; no DOORS/SHOW/age lines were visible, so doors, start
+  and age are left unsure.'
+nights:
+- date: '2027-02-13'
+  room: null
+events:
+- date: '2027-01-08'
+  starts:
+  - '19:00'
+  room: null
+  page: https://www.livenation.com/event/k7vGF_pEYETLU/kur-a-r-d-tour
+  event_url: https://www.livenation.com/event/k7vGF_pEYETLU/kur-a-r-d-tour
+  title_raw: KUR A.R.D. TOUR
+  event_name: KUR A.R.D. TOUR
+  performers:
+  - Kur
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.ticketmaster.com/kur-ard-tour-new-york-new-york-01-08-2027/event/00006569F09FF7F6
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - doors
+  - age
+  note: Page time 7:00 PM (unlabeled).
+- date: '2027-02-13'
+  starts: []
+  room: null
+  page: https://www.livenation.com/event/k7vGF_p5fc5Wm/caskets
+  event_url: https://www.livenation.com/event/k7vGF_p5fc5Wm/caskets
+  title_raw: Caskets
+  event_name: Caskets
+  performers:
+  - Caskets
+  - Nerv
+  - True North
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.ticketmaster.com/caskets-new-york-new-york-02-13-2027/event/00006562D4B4BF6E
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - starts
+  - doors
+  - age
+  note: Page shows unlabeled '6:30 PM'; collector has doors 18:30 start 19:30.
+- date: '2027-01-17'
+  starts: []
+  room: null
+  page: https://www.livenation.com/event/k7vGF_f6fQ--_/tell-me-lies-a-tribute-to-fleetwood-mac
+  event_url: https://www.livenation.com/event/k7vGF_f6fQ--_/tell-me-lies-a-tribute-to-fleetwood-mac
+  title_raw: 'Tell Me Lies: A Tribute to Fleetwood Mac'
+  event_name: 'Tell Me Lies: A Tribute to Fleetwood Mac'
+  performers:
+  - Tell Me Lies - The Fleetwood Mac Experience
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.ticketmaster.com/tell-me-lies-a-tribute-to-new-york-new-york-01-17-2027/event/00006541D46A1859
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - starts
+  - doors
+  - age
+  note: Page shows unlabeled '7:00 PM'.
+- date: '2027-01-09'
+  starts: []
+  room: null
+  page: https://www.livenation.com/venue/KovZpZAEAdaA/gramercy-theatre-events
+  event_url: null
+  title_raw: 'GRITS AND EGGS PODCAST: COMING THRU AMERICA TOUR'
+  event_name: 'GRITS AND EGGS PODCAST: COMING THRU AMERICA TOUR'
+  performers: []
+  performers_from: title
+  price: null
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - starts
+  note: Labeled THEATRE on the list; correctly absent.
+  music: false

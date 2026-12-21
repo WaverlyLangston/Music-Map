@@ -1,0 +1,72 @@
+collector: v_2878a01838e8
+name: Brooklyn Steel
+checked_at: 2026-12-21T01:20Z
+checked_by: checker agent genre round
+pages:
+- https://www.bowerypresents.com/venues/Brooklyn-Steel
+- https://www.bowerypresents.com/events/detail?event_id=1605544
+notes: The Brooklyn-Steel venue URL renders the all-regions Bowery Presents feed (not filtered to the venue) both in the GitHub
+  Actions snapshot and in a live browser; only La Roux and Dinosaur Jr. (Feb 11) appear for Brooklyn Steel in Jan-Feb without
+  paging 'Load More'. No nights recorded as complete. No prices on the site.
+nights: []
+events:
+- date: '2027-02-05'
+  starts: []
+  room: null
+  page: https://www.bowerypresents.com/venues/Brooklyn-Steel
+  event_url: https://www.bowerypresents.com/events/detail?event_id=1613779
+  title_raw: La Roux / Kyle Dion
+  event_name: La Roux
+  performers:
+  - La Roux
+  - Kyle Dion
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.axs.com/events/1613779/la-roux-tickets?skin=brooklynsteel
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - doors
+  - age
+  - starts
+  note: List card shows no time/age; detail page not opened.
+- date: '2027-02-11'
+  starts: []
+  room: null
+  page: https://www.bowerypresents.com/venues/Brooklyn-Steel
+  event_url: https://www.bowerypresents.com/events/detail?event_id=1587767
+  title_raw: Dinosaur Jr. / Horse Jumper of Love
+  event_name: Dinosaur Jr.
+  performers:
+  - Dinosaur Jr.
+  - Horse Jumper of Love
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.axs.com/events/1587767/dinosaur-jr-tickets?skin=brooklynsteel
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - doors
+  - age
+  - starts
+  note: ''
+- date: '2027-01-22'
+  starts:
+  - '21:00'
+  room: null
+  page: https://www.bowerypresents.com/events/detail?event_id=1605544
+  event_url: https://www.bowerypresents.com/events/detail?event_id=1605544
+  title_raw: SIN PERMISO SESSIONS 3BallMTY
+  event_name: 3BallMTY
+  performers:
+  - 3BallMTY
+  performers_from: title
+  price: null
+  ticket_url: https://www.axs.com/events/1605544/3ballmty-tickets?skin=brooklynsteel
+  doors: '21:00'
+  status: scheduled
+  age: 18+
+  unsure: []
+  note: ''

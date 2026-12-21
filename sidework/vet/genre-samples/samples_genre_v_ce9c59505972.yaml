@@ -1,0 +1,75 @@
+collector: v_ce9c59505972
+name: Irving Plaza
+checked_at: 2026-12-21T01:20Z
+checked_by: checker agent genre round
+pages:
+- https://www.livenation.com/venue/KovZpaFPje/irving-plaza-powered-by-verizon-5g-events
+- https://www.livenation.com/event/k7vGF_3lsh7oM/reggaeton-y2k-18
+- https://www.livenation.com/event/k7vGF_pxExPtR/blameless-the-tour-with-jackie-hill-perry
+notes: 'Live Nation venue list; ''THE FLAMING LIPS - 2 DAY TICKET'' (Jan 26-27) is a pass, the two nights are also listed
+  singly. Event pages read via WebFetch (Live Nation blocked in the cloud browser): date + one unlabeled time + Lineup; no
+  DOORS/SHOW/age/status lines visible.'
+nights: []
+events:
+- date: '2027-01-15'
+  starts:
+  - '21:00'
+  room: null
+  page: https://www.livenation.com/event/k7vGF_3lsh7oM/reggaeton-y2k-18
+  event_url: https://www.livenation.com/event/k7vGF_3lsh7oM/reggaeton-y2k-18
+  title_raw: Reggaetón Y2K (18+)
+  event_name: Reggaetón Y2K (18+)
+  performers:
+  - Y2k
+  performers_from: lineup
+  price: null
+  ticket_url: https://www.ticketmaster.com/reggaeton-y2k-18-new-york-new-york-01-15-2027/event/0000652AF16C4477
+  doors: null
+  status: scheduled
+  age: 18+
+  unsure:
+  - status
+  - doors
+  note: No postponed/cancelled text visible on the event page or the venue list; collector says postponed.
+- date: '2027-02-24'
+  starts: []
+  room: null
+  page: https://www.livenation.com/event/k7vGF_pxExPtR/blameless-the-tour-with-jackie-hill-perry
+  event_url: https://www.livenation.com/event/k7vGF_pxExPtR/blameless-the-tour-with-jackie-hill-perry
+  title_raw: 'Blameless: The Tour with Jackie Hill Perry'
+  event_name: 'Blameless: The Tour with Jackie Hill Perry'
+  performers:
+  - Jackie Hill Perry
+  performers_from: lineup
+  price: null
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - starts
+  - doors
+  - age
+  - ticket_url
+  note: Page shows unlabeled '7 PM'; collector has doors 17:45 start 19:30. Listed as RELIGIOUS genre.
+- date: '2027-01-26'
+  starts: []
+  room: null
+  page: https://www.livenation.com/venue/KovZpaFPje/irving-plaza-powered-by-verizon-5g-events
+  event_url: https://www.livenation.com/event/k7v1Ak491_ZA28v6A/the-flaming-lips
+  title_raw: THE FLAMING LIPS
+  event_name: The Flaming Lips
+  performers:
+  - The Flaming Lips
+  performers_from: title
+  price: null
+  ticket_url: null
+  doors: null
+  status: scheduled
+  age: null
+  unsure:
+  - starts
+  - doors
+  - age
+  - ticket_url
+  note: ''
