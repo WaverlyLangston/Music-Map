@@ -3,7 +3,7 @@ name: app-checks
 # Playwright checks of the web app (app/e2e, docs/app/checks.md) against `vite preview` of a production build with the
 # map assets from the `app-assets` branch. Screenshots, the JSON results and a summary are force-pushed as one commit
 # to the orphan branch `app-checks` (and kept as a run artifact). Runs after a successful `pages` deploy, on manual
-# dispatch, and on pull requests touching the app (no branch push for PRs).
+# dispatch, and on pull requests touching the app (same-repo PRs publish to their own branch, app-checks-pr-N).
 
 on:
   workflow_dispatch:
@@ -97,9 +97,11 @@ jobs:
           retention-days: 14
 
       - name: Publish screenshots to the app-checks branch (one commit, force-pushed)
-        if: always() && github.event_name != 'pull_request'
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         env:
           GH_TOKEN: ${{ github.token }}
+          # Pull requests publish to their own branch (app-checks-pr-N) so main's app-checks branch stays main's.
+          TARGET: ${{ github.event_name == 'pull_request' && format('app-checks-pr-{0}', github.event.pull_request.number) || 'app-checks' }}
         run: |
           set -e
           OUT="$RUNNER_TEMP/app-checks"
@@ -122,8 +124,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "app-checks for $SRC_SHA (run $GITHUB_RUN_ID)"
-          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:app-checks
-          echo "Published to branch app-checks"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:"$TARGET"
+          echo "Published to branch $TARGET"
 
       - name: Fail when checks failed
         if: steps.e2e.outcome == 'failure' || steps.load.outcome == 'failure'
