@@ -1,0 +1,64 @@
+{
+ "run_id": "50788952909",
+ "venue_id": "v_d174277edec9",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-27",
+ "offline": false,
+ "finished_at": "2026-12-21T11:21:01.448782+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 11,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 11,
+  "flyer_examples": [
+   "/1797351980104-MEM3KUHG3IBQKB8K8SE7/Neon+Mountain+Nightlife+Poster+Animation.gif",
+   "351b/1797352646256-ITSNKNE697NN5BH22YE2/Animated+New+York+Comedy+Poster+Glow.gif",
+   "3351b/1797354531122-78M856UZMQ65A1IUGAJX/Cinematic+Concert+Poster+Light+Loop.gif"
+  ]
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 5,
+ "in_window": 5,
+ "per_source": [
+  {
+   "adapter": "squarespace_events",
+   "items": 5,
+   "obs": 5,
+   "in_window": 5,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.0,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.8
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "squarespace",
+  "squarespace_events"
+ ],
+ "requests": 11,
+ "bytes": 2718618,
+ "seconds": 20.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 11
+ },
+ "errors": [],
+ "health_flags": []
+}
