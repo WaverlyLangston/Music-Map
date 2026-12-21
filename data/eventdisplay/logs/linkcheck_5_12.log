@@ -1,2 +1,10 @@
-shard 5/12: 560 URLs to check (0 done)
-done [('skipped_host_blocked', 535), ('blocked', 25)] blocked hosts: {'ohmyrockness.com': 25}
+shard 5/12: 871 URLs to check (560 done)
+  100/871 [('skipped_host_blocked', 535), ('live', 97), ('blocked', 25), ('redirected', 3)]
+  200/871 [('skipped_host_blocked', 535), ('live', 193), ('blocked', 25), ('redirected', 7)]
+  300/871 [('skipped_host_blocked', 535), ('live', 291), ('blocked', 25), ('redirected', 9)]
+  400/871 [('skipped_host_blocked', 535), ('live', 389), ('blocked', 25), ('redirected', 11)]
+  500/871 [('skipped_host_blocked', 535), ('live', 483), ('blocked', 25), ('redirected', 16), ('dead', 1)]
+  600/871 [('live', 579), ('skipped_host_blocked', 535), ('blocked', 25), ('redirected', 20), ('dead', 1)]
+  700/871 [('live', 678), ('skipped_host_blocked', 535), ('blocked', 25), ('redirected', 21), ('dead', 1)]
+  800/871 [('live', 774), ('skipped_host_blocked', 535), ('blocked', 25), ('redirected', 25), ('dead', 1)]
+done [('live', 844), ('skipped_host_blocked', 535), ('redirected', 26), ('blocked', 25), ('dead', 1)] blocked hosts: {}
