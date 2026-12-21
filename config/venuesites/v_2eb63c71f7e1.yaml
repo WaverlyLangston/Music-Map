@@ -1,7 +1,7 @@
 # The Bitter End: WordPress home page with the VenuePilot widget (account 188, displayTime start)
 venue_id: v_2eb63c71f7e1
 name: The Bitter End
-config_version: 1
+config_version: 2
 status: built
 min_interval: 10
 sources:
@@ -10,6 +10,7 @@ sources:
     url_role: venue_calendar
     account_ids: [188]
     display_time: start
+    support_forms: extended   # v2 (2026-12-21, Waverly): W/FW/, hyphen and featuring lines; title as headliner
     page_url: https://bitterend.com/
     event_url: "https://bitterend.com/#/events/{id}"
-note: bitterend.com robots Crawl-delay 10 (only the GraphQL host is fetched). Performers only from announceArtists; the free-text support line is kept in performers_raw. No price in the widget.
+note: "bitterend.com robots Crawl-delay 10 (only the GraphQL host is fetched). Performers: announceArtists, plus the support line read by venuepilot v5 support_forms: extended (title as the headliner when it reads as an act; a with-line that won't split stays one bill string, headliner first; Waverly 2026-12-21). The GraphQL support field is the full line (the widget only cuts it on screen). No price in the widget."
