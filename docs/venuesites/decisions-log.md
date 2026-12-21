@@ -88,3 +88,4 @@
 - **JALC Main Stage (w-5):** price stays blank; the ticket/event link shows.
 - **Zinc Bar:** left as is; Waverly wants to come back to it later.
 - **Sour Mouse (2026-12-21):** Waverly asked for the cloud browser to read the script-drawn calendar so the collector could be checked and finished; accepted the same day (47/47 nights).
+- **Run-summary alarm (2026-12-21):** Waverly approved a warning in each collect run's summary when a venue drops to zero shows or below half of its previous run; summary only, nothing on the map changes.

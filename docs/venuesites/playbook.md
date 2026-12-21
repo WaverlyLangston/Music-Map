@@ -36,6 +36,10 @@ Save a trimmed, public-fields-only page or JSON (no descriptions, no contact det
 `scripts/run_venuesites.sh "collect,<venue_id>" --wait` then `git pull`. Read
 `data/venuesites/runs/<run_id>/<venue_id>.json` (counts, fill rates, health flags, requests/bytes/seconds) and
 `data/venuesites/observations/<venue_id>.parquet`. A second run on another run id is the stability check.
+Every collect run's Actions summary lists venues that dropped to zero in-window shows, or below half of their
+previous run (health flags `alarm_zero` / `alarm_half`, also shown as warnings). Treat one as a likely site or vendor
+change: look at the page before trusting the run. Private-feed collectors (Inffuse, VenuePilot, DICE, Eventbrite
+organizer, Viewcy, Turntable, Tockify, AEG, Wix page data) fail this way without an error.
 
 ## 6. Acceptance (by a different agent)
 Recall ≥ 98% of December events visible on the live rendered page; field precision ≥ 97% for date/time, price,
