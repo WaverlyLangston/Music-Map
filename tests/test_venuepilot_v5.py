@@ -40,6 +40,8 @@ def test_other_shapes():
         "Niall Connolly Band", "Len Monachello", "Chris Foley"]
     assert [n for n, _ in _perf(_ev(5, "Andrew Synowiec Band", "W Clint de Ganon, Naom Tanzer"))] == [
         "Andrew Synowiec Band", "Clint de Ganon", "Naom Tanzer"]
+    assert [n for n, _ in _perf(_ev(11, "Jeff Franzel Trio", "W Eric Halverson, Adam Armstrong. Featuring Eva Slossberg"))] == [
+        "Jeff Franzel Trio", "Eric Halverson", "Adam Armstrong", "Eva Slossberg"]
     # 'and the' inside a band name is not a separator; a series title is not an act (billing rule gives roles)
     assert _perf(_ev(6, "John Platt's On Your Radar", "W/ Eddie D. and the Guarantee, Blue Wilder, Bob Westcott")) == [
         ("Eddie D. and the Guarantee", "headliner"), ("Blue Wilder", "support"), ("Bob Westcott", "opener")]

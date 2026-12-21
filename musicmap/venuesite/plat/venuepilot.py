@@ -34,7 +34,7 @@ LINK_KEYS = ("website", "instagram", "spotify", "bandcamp", "facebook", "youtube
 
 import unicodedata
 
-WITH_RX = re.compile(r"^\s*(?:(?P<pre>[^/]*?)\s+)?(?:w/\s*(?:[a-z]{1,3}/\s*)?|w\s+|with\s+|featuring\s+|feat\.?\s+|ft\.?\s+)(?P<rest>.+)$", re.I)
+WITH_RX = re.compile(r"^\s*(?:(?P<pre>[^/]*?)\s+)??(?:w/\s*(?:[a-z]{1,3}/\s*)?|w\s+|with\s+|featuring\s+|feat\.?\s+|ft\.?\s+)(?P<rest>.+)$", re.I)
 GUEST_LEAD = re.compile(r"^(?:very\s+)?special\s+guests?\s*[:\-]?\s*", re.I)
 # title words that mark a series, a format or a non-act (the title is then not taken as the headliner)
 NOT_ACT_RX = re.compile(r"(?:'s\b|’s\b|\b(?:tribute|jam|marathon|presents?|private|event|circle|showcase|open mic|night|nights|"
@@ -78,7 +78,7 @@ def bill_from(title: str | None, support: str | None) -> list[dict] | None:
         if not all(len(x.split()) >= 2 for x in parts):      # 'Jean-Luc Ponty' is one name
             parts = [rest]
     else:
-        parts = re.split(r"\s*,\s*(?:and\s+(?!the\b)|&\s*)?|\s+&\s+(?!the\b)|\s+and\s+(?!the\b)", rest, flags=re.I)
+        parts = re.split(r"\.?\s+(?:featuring|feat\.?|with)\s+|\s*,\s*(?:and\s+(?!the\b)|&\s*)?|\s+&\s+(?!the\b)|\s+and\s+(?!the\b)", rest, flags=re.I)
     names = [GUEST_LEAD.sub("", _clean_name(x)) for x in parts]
     names = [x for x in names if x]
     head = title_act(title)
