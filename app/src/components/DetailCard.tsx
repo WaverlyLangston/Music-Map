@@ -134,6 +134,8 @@ export function DetailCard({ open, venue, events, info, emptyNote, onClose, card
         })}
         {!events.length && <li class="faint dcard-none">{emptyNote ?? 'No more shows here today.'}</li>}
       </ol>
+      {/* on a phone the card covers the map's own attribution line, so the card carries it (detailcard.css) */}
+      <p class="dcard-attrib faint">© OpenStreetMap</p>
     </section>
   );
 }

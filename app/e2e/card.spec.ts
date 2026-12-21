@@ -64,6 +64,10 @@ test('details=card: no sheet, one docked card, route centred above it', async ({
     const pts = [t.origin!, t.items[0].at, ...line];
     const w = Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0]));
     const h = Math.max(...pts.map((p) => p[1])) - Math.min(...pts.map((p) => p[1]));
+    // centred left to right: the drawn route (walk, tube) leaves about the same margin on both sides
+    const drawn = [...pts, ...t.tubes.flatMap((tb) => tb.pipe)];
+    const dl = Math.min(...drawn.map((p) => p[0])), dr = t.W - Math.max(...drawn.map((p) => p[0]));
+    expect.soft(Math.abs(dl - dr), `route centred left to right (margins ${Math.round(dl)} and ${Math.round(dr)} px)`).toBeLessThan(Math.max(40, t.W * 0.15));
     info.annotations.push({ type: 'route extent', description: `${VENUE.get(id)!.name}: ${Math.round(w)}×${Math.round(h)} px in ${t.W}×${Math.round(cardTop - top)} free; zoom ${t.camera.zoom.toFixed(2)}; train ${t.items[0].train?.ref ?? 'none'}` });
     await shot(page, info, k === 0 && byTrain ? 'card-details-train' : 'card-details-walk');
   }

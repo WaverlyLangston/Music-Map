@@ -77,6 +77,11 @@ interface Suggestion {
 
 // ---------------------------------------------------------------------------------------------------------------
 
+/** Halfway between two points (card mode centres the closest-zoom span on the route, not on the origin). */
+function midpoint(a: LonLat, b: LonLat): LonLat {
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+}
+
 export function MapPage({ visible }: { visible: boolean }) {
   const s = session.value;
   const m = s.map;
@@ -359,7 +364,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       setSelInfo({ walkMin: here ? 0 : estimate, here, train: null });
       selItem.current = null;
     }
-    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], insets(true), { animate: true, maxZoom: 16.2, minSpan: 500, ...(card ? { deepBottom: insets(true).bottom } : {}) });
+    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], insets(true), { animate: true, maxZoom: 16.2, minSpan: 500, ...(card ? { deepBottom: insets(true).bottom, spanAt: midpoint(o, [v.lon, v.lat]) } : {}) });
     eng.setGlow(session.value.map.mode === 'browse');
     const r = here ? null : await getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
     if (my !== token.current) return;
@@ -379,7 +384,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const st = session.value.map;
     if (!eng || !st.origin) return;
     const ins = insets(true);
-    eng.frame(lonlat(st.origin), [[item.lon, item.lat]], ins, { animate, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]), ...(detailsInCard() ? { deepBottom: ins.bottom } : {}) });
+    eng.frame(lonlat(st.origin), [[item.lon, item.lat]], ins, { animate, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]), ...(detailsInCard() ? { deepBottom: ins.bottom, spanAt: midpoint(lonlat(st.origin), [item.lon, item.lat]) } : {}) });
   }
 
   /** Card mode: the card changed height (another venue, more shows): keep the route clear of it. */

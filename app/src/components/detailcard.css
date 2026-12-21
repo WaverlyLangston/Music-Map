@@ -11,7 +11,8 @@
   display: flex;
   flex-direction: column;
   border-radius: 10px;
-  background: rgba(36, 31, 46, 0.96);
+  /* opaque: the map's reset button sits under the card on a phone and showed through */
+  background: rgb(36, 31, 46);
   box-shadow: 0 10px 30px rgba(8, 6, 12, 0.55), inset 0 0 0 1px var(--line);
   color: var(--ink);
   outline: none;
@@ -158,4 +159,21 @@
 }
 .dcard .attended {
   min-height: 32px;
+}
+
+/* Phone: the card covers the bottom corners, where the reset button and the attribution sit. The reset button
+   cannot be reached under the card, so it is hidden while the card is open; the card carries the attribution. */
+.dcard-attrib {
+  flex: none;
+  margin: 0;
+  padding: 0 10px 4px;
+  font-size: 10px;
+  text-align: right;
+}
+[data-layout='phone'] .map-page:has(.dcard) .map-reset,
+[data-layout='phone'] .map-page:has(.dcard) .map-attrib {
+  display: none;
+}
+:root:not([data-layout='phone']) .dcard-attrib {
+  display: none;
 }

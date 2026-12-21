@@ -294,13 +294,16 @@ export class MapEngine {
    * the zoom is found the whole composition is centred in the free area (so a wide, flat composition sits in the
    * middle of the screen instead of leaving the bottom empty). `minSpan` metres across is the closest zoom.
    */
-  frame(origin: LonLat, points: LonLat[], insets: Insets, opts: { animate?: boolean; minSpan?: number; maxZoom?: number; extra?: LonLat[]; deep?: LonLat[][]; deepBottom?: number } = {}): void {
+  frame(origin: LonLat, points: LonLat[], insets: Insets, opts: { animate?: boolean; minSpan?: number; maxZoom?: number; extra?: LonLat[]; deep?: LonLat[][]; deepBottom?: number; spanAt?: LonLat } = {}): void {
     const map = this.map;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     if (W < 10 || H < 10) return;
     const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: 0 };
     const minSpan = opts.minSpan ?? 450;
-    const pts = [origin, ...points, ...(opts.extra ?? []), offset(origin, -minSpan / 2, 0), offset(origin, minSpan / 2, 0)];
+    // the closest zoom is set by two points minSpan apart, around the origin unless `spanAt` names another centre (a
+    // span padded on one side of the origin pushes the drawn route off centre)
+    const sc = opts.spanAt ?? origin;
+    const pts = [origin, ...points, ...(opts.extra ?? []), offset(sc, -minSpan / 2, 0), offset(sc, minSpan / 2, 0)];
     // tube points resampled every ~40 m; their ends are line circles at street level
     const deep: LonLat[] = [];
     for (const line of opts.deep ?? []) {
