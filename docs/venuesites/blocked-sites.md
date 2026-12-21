@@ -6,7 +6,7 @@ Requests come from GitHub Actions runners. We never sign in, solve CAPTCHAs or g
 ## Bot walls and blocks (the server refuses us)
 | Rank | Venue | venue_id | URL | Block | Events |
 |---|---|---|---|---|---|
-| 8 | Zinc Bar | v_eeb3b10ce2d4 | https://zincbar.com/ | no response in discovery, HTTP 403 in collection runs; a bespoke collector is built (from inspecting the site in a browser) but can't run from Actions | 32 |
+| 8 | Zinc Bar | v_eeb3b10ce2d4 | https://zincbar.com/ | no response in discovery, HTTP 403 in collection runs; a bespoke collector is built (from inspecting the site in a browser) but can't run from Actions. 2026-12-21: Waverly wants to come back to it later; nothing changes for now | 32 |
 | 22 | Brooklyn Bowl | v_558b52e9af0c | https://www.brooklynbowl.com/ | HTTP 429 rate limit on first request (bot protection) | 27 |
 | 23 | The Juilliard School | v_0aed275607cb | https://www.juilliard.edu/stage-beyond/performance/calendar | HTTP 403 | 29 |
 | 33 | Brooklyn Music Kitchen | v_6b21ab283597 | https://brooklynmusickitchen.com/ (also `/events/?ical=1`) | connection refused from Actions (HTTP 0) | 22 |

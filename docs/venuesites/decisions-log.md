@@ -80,3 +80,10 @@
   a real browser in Actions the same day (`sidework/vet` snapshot workflow on branch `vet-drafts`, outputs on
   `vet-out`), plus WebFetch for server-rendered event pages. This counts as the live check.
 - New status `rejected` (QUEUE header, [rejected.md](rejected.md)): Purgatory first (no source).
+
+## 2026-12-21 — Side channel vet-venue-map-work works on main (Waverly)
+- **How the channel works:** the `vet-venue-map-work` channel now pushes straight to `main`, carefully (pull first, own files and own QUEUE rows only), instead of pull requests.
+- **Split of work:** genre-ranked venues (`data/venuesites/genre_rank.csv`), Bar LunAtico and the AEG, Iridium, ISSUE, Bronx Music Hall and Sunny's draft fixes stay with the Venue App project's genre round. Terminal 5 is handed back to it.
+- **The Bitter End:** split "W/FW/" lineup lines into acts; a line that won't split stays one string, headliner first.
+- **JALC Main Stage (w-5):** price stays blank; the ticket/event link shows.
+- **Zinc Bar:** left as is; Waverly wants to come back to it later.
