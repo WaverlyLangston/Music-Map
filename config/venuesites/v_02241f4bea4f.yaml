@@ -5,10 +5,15 @@ config_version: 1
 status: building
 min_interval: 2
 sources:
-  - adapter: squarespace_events
-    tier: 2
-    url_role: venue_calendar
-    list_urls: [https://www.sangerhall.com/calendar]
-    detail: true
-    price_from: [excerpt, body]
-note: "Squarespace events collection on the venue's own site."
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.sangerhall.com/calendar
+  detail: true
+  price_from:
+  - excerpt
+  - body
+note: 'Squarespace calendar collection /calendar (month view, filled by script). The list_urls read finds nothing:
+  it needs month_api_collection with the collection''s id. Mixed programme (happy hours, trivia, games, comedy,
+  open mics, some live-music showcases). Lists nothing for January 2027 yet (browser, 2026-12-21).'

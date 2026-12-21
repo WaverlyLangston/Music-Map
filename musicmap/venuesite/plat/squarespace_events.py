@@ -17,6 +17,7 @@ Config (source options):
   price_from: [excerpt, body]                # first price-like line ($, cover, donation, free)
   price_default: "No cover"                  # page-wide price statement, used when an event states none
   max_pages: 1                               # follow the list's "older" pagination this many extra times
+  exclude_address: regex                     # v17: drop list items whose address line matches (off-site shows)
 Items: one per night (multi-day events expand) and per set when the page lists two or more set times.
 """
 from __future__ import annotations
@@ -30,7 +31,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 16
+VERSION = 17
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -143,6 +144,7 @@ def parse_list(html: str, page_url: str) -> list[dict]:
                     "excerpt_html": str(ex) if ex else "", "past": "eventlist-event--past" in cls,
                     "categories": _class_cats(a, ".eventlist-cats a, .eventlist-tags a, .event-tags a") or None,
                     "status_text": _txt(a.select_one(".eventlist-datetag-status")) or None,
+                    "address": _txt(a.select_one(".eventlist-meta-address")) or None,
                     "source_url": page_url})
     return out
 
@@ -667,6 +669,8 @@ def collect(ctx, cfg: dict) -> list[dict]:
             if not p.ok:
                 break
             got = parse_list(p.body, p.url)
+            if cfg.get("exclude_address"):      # v17, opt-in: listings the page places at another venue
+                got = [g for g in got if not re.search(cfg["exclude_address"], g.get("address") or "", re.I)]
             for g in got:
                 g["fetched_at"] = p.fetched_at
             evs += got
