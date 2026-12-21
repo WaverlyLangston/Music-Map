@@ -2,7 +2,7 @@
 venue_id: v_9977cb6c3fbe
 name: Talon Bar
 config_version: 2
-status: building
+status: built
 min_interval: 2
 sources:
 - adapter: squarespace_events
@@ -17,4 +17,5 @@ sources:
   include_title: \blive (?:music|band|bands|set|sets)\b|\bconcert\b|\bin concert\b
   include_in_description: true
 note: 'Squarespace events collection /events. Mostly DJ dance parties (M5: out), with occasional live-music and
-  comedy nights; only listings whose title or text names live music are kept.'
+  comedy nights; only listings whose title or text names live music are kept. Built 2026-12-21; lists no January-February
+  music night yet, so not checked. Re-run when it does.'

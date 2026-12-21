@@ -98,3 +98,9 @@
 - Live Nation lists tag comedy as MusicEvent; the event page's `segment` ("Music" / "Arts & Theatre") is the site's
   own classification. The list's time is often the doors; "SHOW - 8:00 PM" in `important_info` is the start.
 - A string replace that finds nothing fails silently: check that an edit landed (grep) before running Actions.
+- Google Calendar feeds: a repeating event with a local `DTSTART;TZID=` and a UTC `UNTIL=...Z` made dateutil refuse the rule, and
+  the ical adapter silently dropped every instance (Branded Saloon's monthly music night). Fixed 2026-12-21: UNTIL is read as New York time.
+- The platform inventory can be wrong about a venue: three of 17 'config-only' venues turned out to be on another platform or to
+  host no music (Pine Box: Boom Calendar of comedy; Scholes: hand-built page; Lucky 13: flyers). Look at the live calendar first.
+- Event-pipeline scope: 'improv' counts as a comedy word (M3), so a free-improvisation concert whose text has no other
+  live-music word is dropped at emit (Soup and Sound, 2026-12-21).

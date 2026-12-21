@@ -2,7 +2,7 @@
 venue_id: v_f075173dd134
 name: Williamsburg Music Center
 config_version: 2
-status: building
+status: failed
 min_interval: 2
 sources:
 - adapter: eventbrite_org
@@ -12,5 +12,6 @@ sources:
   organizer_url: https://www.eventbrite.com/o/31132968871
   charge_from_page: true
   series: true
-note: The venue's own page (wmcjazz.com/buy-tickets, GoDaddy) lists its shows with Eventbrite links sold by this
-  organizer (Williamsburg Music Center).
+note: 'The venue''s own page (wmcjazz.com/buy-tickets, GoDaddy) lists its shows with Eventbrite links sold by this
+  organizer (Williamsburg Music Center). Failed 2026-12-21 (checker): recall 15/16; the venue page''s Jan 16 NYC
+  Winter Jazzfest is sold on VenuePilot, which this organizer feed doesn''t carry. Every collected row was right.'

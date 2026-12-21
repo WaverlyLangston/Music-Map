@@ -2,7 +2,7 @@
 venue_id: v_8e392c919523
 name: Flower Cat
 config_version: 2
-status: building
+status: built
 min_interval: 2
 sources:
 - adapter: squarespace_events
@@ -17,4 +17,5 @@ sources:
   include_title: ^(?![\s\S]*\bkaraoke\b)[\s\S]*\b(?:jazz|bossa nova|live music|live band|band|trio|quartet|concert|songwriter|singer)\b
   include_in_description: true
 note: Squarespace events collection /events. Mostly workshops, readings and social nights; only listings whose title
-  or text names live music are kept (live-band karaoke is karaoke, M2).
+  or text names live music are kept (live-band karaoke is karaoke, M2). Built 2026-12-21; lists no January-February
+  music night yet, so not checked. Re-run when it does.

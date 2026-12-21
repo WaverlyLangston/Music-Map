@@ -143,23 +143,11 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 
 | id | Venue | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
-| r-f07517 | Williamsburg Music Center `v_f075173dd134` (eventbrite_org, batch E1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-68d5a8 | Lucky 13 Saloon `v_68d5a836fe2c` (eventbrite_org, batch E1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-de3dc7 | Scholes Street Studio `v_de3dc7456657` (eventbrite_org, batch E1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-9977cb | Talon Bar `v_9977cb6c3fbe` (squarespace_events, batch S1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-3db773 | Branded Saloon `v_3db77374caab` (ical, batch G1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-b2ea2a | Soup and Sound `v_b2ea2a872d33` (squarespace_events, batch S2) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-633db8 | Mama Tried `v_633db87e6a46` (squarespace_events, batch S2) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-3025de | Jalopy Tavern `v_3025de347868` (viewcy, batch M1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-12f48b | Gingers Bar `v_12f48b2213b7` (squarespace_events, batch S4) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-8e392c | Flower Cat `v_8e392c919523` (squarespace_events, batch S5) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-22bcf3 | Pine Box Rock Shop `v_22bcf35a5c87` (inffuse, batch I1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-02241f | Sanger Hall `v_02241f4bea4f` (squarespace_events, batch S1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-d17427 | Melrose Ballroom `v_d174277edec9` (squarespace_events, batch S1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-15831d | The Wolfhound `v_15831daefe7d` (squarespace_events, batch S2) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-cfbe73 | Gottscheer Hall `v_cfbe73ff4553` (tribe, batch W1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-8ca0a3 | Jouvay Night Club `v_8ca0a3d67072` (eventbrite_org, batch E2) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| r-4ace4c | New York Irish Center `v_4ace4cb0aefc` (squarespace_events, batch S5) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Confirm the venue's own calendar; config; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| r-f07517 | Williamsburg Music Center `v_f075173dd134` (eventbrite_org, batch E1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Failed checker 2026-12-21: 15/15 rows right but the page's Jan 16 NYC Winter Jazzfest (VenuePilot) is missed (recall 15/16). Needs a second source for non-Eventbrite listings, or Waverly to rule festival passes out | [queue-batches.csv](queue-batches.csv) |
+| r-9977cb | Talon Bar `v_9977cb6c3fbe` (squarespace_events, batch S1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Config built (music filter in config); no January-February music night listed yet (2026-12-21). Re-run when it lists one, then one checker | [queue-batches.csv](queue-batches.csv) |
+| r-633db8 | Mama Tried `v_633db87e6a46` (squarespace_events, batch S2) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Config built (music filter in config); no January-February music night listed yet (2026-12-21). Re-run when it lists one, then one checker | [queue-batches.csv](queue-batches.csv) |
+| r-8e392c | Flower Cat `v_8e392c919523` (squarespace_events, batch S5) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Config built (music filter in config); no January-February music night listed yet (2026-12-21). Re-run when it lists one, then one checker | [queue-batches.csv](queue-batches.csv) |
+| r-02241f | Sanger Hall `v_02241f4bea4f` (squarespace_events, batch S1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Calendar is a Squarespace month view: needs month_api_collection with its collection id; nothing listed for January yet (2026-12-21); mixed programme needs a music filter | [queue-batches.csv](queue-batches.csv) |
 ### Needing new code
 | id | Item | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
@@ -167,6 +155,7 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 | c-2 | Rubulad `v_56fb5ac2ecf6`, ShapeShifter Lab and the other custom sites | cloud | fetch | open | In phase-2 rank order | [inventory](../inventory/README.md) |
 | c-3 | Wix Events: 38 venues, no accepted collector | cloud | fetch | open | `wix_warmup` draft exists in side work; vet it, then batch | [inventory](../inventory/platform_summary.csv) |
 | c-4 | Vetting-sheet tabs for The DL, 3 Dollar Bill and the 11 DICE venues | cloud | none | open | `python -m musicmap.venuesite.vetting build` | [future-work.md](venuesites/future-work.md) 9 |
+| c-5 | Scholes Street Studio `v_de3dc7456657` | cloud | fetch | open | Hand-built page scholesstreetstudio.com/news-events (dates without years, lineups in text); not on Eventbrite as the inventory said | [inventory](../inventory/README.md) |
 
 ## Done
 | id | Item | Done | Result |
@@ -180,6 +169,18 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 | d-13u | Union Hall `v_f19f4b8179a5` | done 2026-12-21 | Accepted with the eventbrite_music filter (description, category and tags; M2–M6): 47/47 Jan–Feb listings, none music ([acceptance](venuesites/acceptance/v_f19f4b8179a5.md)) |
 | d-13b | Brooklyn Art Haus `v_ad00b3f6578d` | done 2026-12-21 | Accepted with the eventbrite_music filter plus series expansion and its own room only: 65/65 Jan–Feb sessions, none music ([acceptance](venuesites/acceptance/v_ad00b3f6578d.md)) |
 | d-13p | Purgatory `v_a1179def54d7` | rejected 2026-12-20 | No source: its Eventbrite organizer lists no shows and the site lists none itself ([rejected.md](venuesites/rejected.md)) |
+| r-3db773 | Branded Saloon `v_3db77374caab` | done 2026-12-21 | Accepted (vet-venue-map-work checker): 2/2 live-music nights (the rest is drag, comedy, karaoke, trivia); ical fix for Google rules with a UTC UNTIL ([acceptance](venuesites/acceptance/v_3db77374caab.md)) |
+| r-4ace4c | New York Irish Center `v_4ace4cb0aefc` | done 2026-12-21 | Accepted: 2/2 Crossroads Concerts (site category CONCERTS) ([acceptance](venuesites/acceptance/v_4ace4cb0aefc.md)) |
+| r-b2ea2a | Soup and Sound `v_b2ea2a872d33` | done 2026-12-21 | Accepted: 1/1 (off-site DiMenna show dropped, squarespace_events v17 exclude_address). Note: emit drops its one show (scope M3: 'improv' in the text reads as comedy, and none of the live-music words match); needs a scope-rule look before it reaches the map ([acceptance](venuesites/acceptance/v_b2ea2a872d33.md)) |
+| r-3025de | Jalopy Tavern `v_3025de347868` | done 2026-12-21 | Accepted after one fix: 29/29 shows and open mics, classes dropped; no description lineups (viewcy v6) ([acceptance](venuesites/acceptance/v_3025de347868.md)) |
+| r-15831d | The Wolfhound `v_15831daefe7d` | done 2026-12-21 | Accepted after one fix: 19/19 Live Music listings incl. Trad Week (squarespace_events v18 one-night guard) ([acceptance](venuesites/acceptance/v_15831daefe7d.md)) |
+| r-d17427 | Melrose Ballroom `v_d174277edec9` | done 2026-12-21 | Accepted after one fix: 5/5 concerts; comedy, fan meeting, DJ party left out ([acceptance](venuesites/acceptance/v_d174277edec9.md)) |
+| r-68d5a8 | Lucky 13 Saloon `v_68d5a836fe2c` | rejected 2026-12-21 | Flyer-only calendar; shows sold by several organizers ([rejected.md](venuesites/rejected.md)) |
+| r-cfbe73 | Gottscheer Hall `v_cfbe73ff4553` | rejected 2026-12-21 | No events listed; REST API 404 ([rejected.md](venuesites/rejected.md)) |
+| r-8ca0a3 | Jouvay Night Club `v_8ca0a3d67072` | rejected 2026-12-21 | DJ party nights, no billed acts (M5) ([rejected.md](venuesites/rejected.md)) |
+| r-12f48b | Gingers Bar `v_12f48b2213b7` | rejected 2026-12-21 | No live-music listings ([rejected.md](venuesites/rejected.md)) |
+| r-22bcf3 | Pine Box Rock Shop `v_22bcf35a5c87` | rejected 2026-12-21 | Calendar is comedy, karaoke, trivia, games only ([rejected.md](venuesites/rejected.md)) |
+| r-de3dc7 | Scholes Street Studio `v_de3dc7456657` | released 2026-12-21 | Not on Eventbrite: its own hand-built page lists the shows (Eventbrite only for a few artists' tickets); moved to Needing new code (c-5) |
 | side-3843c6 | The Stephen Talkhouse `v_3843c614859c` | rejected 2026-12-21 | Outside the five boroughs (G6): 161 Main St, Amagansett, NY ([rejected.md](venuesites/rejected.md)) |
 | side-542a8f | The Klein Memorial Auditorium `v_542a8f4e97c9` | rejected 2026-12-21 | Outside the five boroughs (G6): 910 Fairfield Ave, Bridgeport, CT ([rejected.md](venuesites/rejected.md)) |
 | o-1 | START-HERE, this queue, usage log | 2026-12-16 | Old lists point here |
