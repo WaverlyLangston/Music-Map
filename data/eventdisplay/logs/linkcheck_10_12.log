@@ -1,7 +1,5 @@
-shard 10/12: 522 URLs to check (0 done)
-  100/522 [('live', 72), ('redirected', 15), ('blocked', 13)]
-  200/522 [('live', 153), ('redirected', 34), ('blocked', 13)]
-  300/522 [('live', 234), ('redirected', 53), ('blocked', 13)]
-  400/522 [('live', 311), ('redirected', 76), ('blocked', 13)]
-  500/522 [('live', 411), ('redirected', 76), ('blocked', 13)]
-done [('live', 433), ('redirected', 76), ('blocked', 13)] blocked hosts: {'carnegiehall.org': 3, 'moma.org': 7, 'publictheater.org': 3}
+shard 10/12: 303 URLs to check (522 done)
+  100/303 [('live', 486), ('redirected', 92), ('blocked', 29), ('dead', 15)]
+  200/303 [('live', 524), ('redirected', 96), ('blocked', 55), ('dead', 47)]
+  300/303 [('live', 536), ('dead', 103), ('redirected', 96), ('blocked', 56), ('skipped_host_blocked', 31)]
+done [('live', 536), ('dead', 106), ('redirected', 96), ('blocked', 56), ('skipped_host_blocked', 31)] blocked hosts: {'eventim.us': 18, 'juilliard.edu': 25}
