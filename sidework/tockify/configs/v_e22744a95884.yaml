@@ -1,7 +1,7 @@
 # Sunny's: side work (vet-venue-map-work), shared Tockify adapter. Kept out of config/venuesites until vetted.
 venue_id: v_e22744a95884
 name: Sunny's
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -10,6 +10,7 @@ sources:
   url_role: venue_calendar
   page_url: https://www.sunnysredhook.com/calendar2/
   calname: sunnysmusic
+  age_from_text: true   # v2: '21 and older' in the event text
   title_performers:
     sep: '\s*,\s*'
     patterns:

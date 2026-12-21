@@ -26,7 +26,8 @@ from zoneinfo import ZoneInfo
 
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2   # v2 (genre round, opt-in age_from_text): an age stated in the description ("All welcome, 21 and older.")
+AGE_TEXT_RX = re.compile(r"\b(all ages|(?:18|21)\s*(?:\+|and (?:older|over|up)))", re.I)
 NY = ZoneInfo("America/New_York")
 FEED = "https://tockify.com/api/ngevent"
 PAGE = 200
@@ -114,7 +115,7 @@ def items_from(events: list[dict], cfg: dict, source_url: str, fetched_at: str |
             "ticket_platform": None,
             "performers": perfs, "performers_text": (desc if perfs else None),
             "billing_rule": False,
-            "age_text": None,
+            "age_text": (AGE_TEXT_RX.search(desc).group(1) if cfg.get("age_from_text") and desc and AGE_TEXT_RX.search(desc) else None),
             "status_text": status if status and status != "scheduled" else None,
             "description": desc or None, "room": None,
             "source_url": source_url, "fetched_at": fetched_at,

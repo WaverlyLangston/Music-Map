@@ -95,3 +95,61 @@ def test_charge_applies_only_on_named_days():
     t = "$10 Music Charge Fridays, Saturdays, and holiday Sundays"
     assert c(t, "2027-01-08") is True and c(t, "2027-01-10") is False and c(t, "2027-01-17") is None
     assert c("$15 music charge", "2027-01-10") is True
+
+
+def _aeg_event(title, supporting, supporting_text, presented=None):
+    return {"eventId": 1, "venue": {"venueId": "1"}, "publishStatus": 1, "eventDateTime": "2026-12-10T20:00:00",
+            "doorDateTime": "2026-12-10T19:00:00", "title": {"headliners": title, "headlinersText": title,
+            "eventTitleText": title, "supporting": supporting, "supportingText": supporting_text,
+            "presentedByText": presented}, "associations": {}}
+
+
+def test_aeg_support_line_keeps_unlinked_acts_in_order():
+    from musicmap.venuesite.plat import aeg
+    sup = ('<a href="/artists/205995/trapped-under-ice-tickets">Trapped Under Ice</a>, Breakdown (Blacklisted '
+           'Line-up), <a href="/artists/1113277/end-it-tickets">End It</a>, Raw Brigade, Iron Mind, Fröthing Mad')
+    txt = "Trapped Under Ice, Breakdown (Blacklisted Line-up), End It, Raw Brigade, Iron Mind, Fröthing Mad"
+    it = aeg.items_from([_aeg_event("Twenty Years of Flatspot Records", sup, txt)], {}, "u")[0]
+    assert [p["name"] for p in it["performers"]] == ["Trapped Under Ice", "Breakdown", "End It", "Raw Brigade",
+                                                      "Iron Mind", "Fröthing Mad"]
+
+
+def test_aeg_title_headliner_and_presented_by_filter():
+    from musicmap.venuesite.plat import aeg
+    cfg = {"title_headliner_with_support": True, "exclude_presented_by": "twisted spine"}
+    evs = [_aeg_event("Strings from Paris", "Aaron Paris", "Aaron Paris"),
+           _aeg_event("Chuck Palahniuk: Galleria w/ Eric LaRocca", None, None, "The Twisted Spine Presents"),
+           _aeg_event("MOD SUN: Don't Be A Poet Tour", "Public Works", "Public Works")]
+    out = aeg.items_from(evs, cfg, "u")
+    assert len(out) == 2
+    assert [(p["name"], p["role"]) for p in out[0]["performers"]] == [("Strings from Paris", "headliner"),
+                                                                       ("Aaron Paris", "support")]
+    assert [p["name"] for p in out[1]["performers"]] == ["Public Works"]
+
+
+def test_wix_nights_from_date_text():
+    from datetime import datetime
+    from musicmap.venuesite.plat.wix_warmup import nights
+    f = datetime(2027, 1, 7, 20, 0)
+    assert [n.day for n in nights("January 7th-8th", f)] == [7, 8]
+    assert [n.day for n in nights("January 7th & 9th", f)] == [7, 9]
+    assert [(n.month, n.day) for n in nights("Jan 31 - Feb 1", datetime(2027, 1, 31, 19))] == [(1, 31), (2, 1)]
+    assert nights("January 7th", f) == [f] and nights("February 2nd-3rd", f) == [f]
+    assert all(n.hour == 20 for n in nights("January 7th-8th", f))
+
+
+def test_date_lines_cards():
+    from musicmap.venuesite.plat import date_lines
+    page = ("<ul><li class='bmh-card'><div class='bmh-card-date'>December 14, 2026 &middot; 7:00 PM</div>"
+            "<h3 class='bmh-card-title'>Salsa Night</h3><p>Doors open at 6:30 pm</p>"
+            "<a href='https://ci.ovationtix.com/36821/performance/1'>Get Tickets</a></li>"
+            "<li class='bmh-card'><div class='bmh-card-date'>December 15, 2026 &middot; 8:00 PM</div>"
+            "<h3 class='bmh-card-title'>Jazz Trio</h3><a href='https://ci.ovationtix.com/36821/performance/2'>Get "
+            "Tickets</a></li></ul>")
+    cfg = {"urls": ["https://bronxmusichall.org/"], "card_rx": "<li class=.bmh-card.>",
+           "date_line": r"^(?P<date>[A-Z][a-z]+ \d{1,2}, \d{4})\s*·\s*(?P<time>\d{1,2}:\d{2}\s*[AP]M)$",
+           "title_offset": 1, "ticket_link_rx": r"ovationtix\.com/(?!trs/)",
+           "doors_rx": r"doors open (?:at )?(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)"}
+    out = date_lines.collect(Ctx({"https://bronxmusichall.org/": page}), cfg)
+    assert [(o["title"], o["ticket_url"][-1], o.get("doors_text")) for o in out] == [
+        ("Salsa Night", "1", "6:30 pm"), ("Jazz Trio", "2", None)]

@@ -24,7 +24,8 @@ from bs4 import BeautifulSoup
 
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2   # v2 (genre round, opt-in expand_field): a record whose date text spans nights ("January 7th-8th",
+#   "January 30th & 31st", "Jan 31 - Feb 1") gives one row per night at the record's start time
 
 
 def _txt(s) -> str:
@@ -94,6 +95,33 @@ def items_events(j, page_url: str, fetched_at: str | None) -> list[dict]:
     return out
 
 
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov",
+                                      "dec"], 1)}
+SPAN_RX = re.compile(r"\b([a-z]{3})[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\s*(-|–|&|and|,)\s*(?:([a-z]{3})[a-z]*\.?\s+)?"
+                     r"(\d{1,2})(?:st|nd|rd|th)?\b", re.I)
+
+
+def nights(text: str | None, first: datetime) -> list[datetime]:
+    """Every night a date text names, at the first night's time; [first] when it names one night only."""
+    from datetime import timedelta
+    m = SPAN_RX.search(text or "")
+    if not m or (m.group(1) or "").lower()[:3] not in MONTHS:
+        return [first]
+    m1, d1, sep, m2, d2 = MONTHS[m.group(1).lower()[:3]], int(m.group(2)), m.group(3), m.group(4), int(m.group(5))
+    m2 = MONTHS.get((m2 or "").lower()[:3], m1)
+    if (m1, d1) != (first.month, first.day):
+        return [first]                       # the text is not about this record's first night: trust the record
+    try:
+        last = first.replace(month=m2, day=d2, year=first.year + (1 if m2 < m1 else 0))
+    except ValueError:
+        return [first]
+    if last <= first or (last - first).days > 6:
+        return [first]
+    if sep.strip().lower() in ("&", "and", ","):
+        return [first, last]
+    return [first + timedelta(days=i) for i in range((last - first).days + 1)]
+
+
 def items_cms(j, cfg: dict, page_url: str, fetched_at: str | None) -> list[dict]:
     df, tf = cfg.get("date_field", "eventStartDate"), cfg.get("title_field", "title")
     recs: list[dict] = []
@@ -109,11 +137,18 @@ def items_cms(j, cfg: dict, page_url: str, fetched_at: str | None) -> list[dict]
         seen.add(key)
         link = r.get(cfg["link_field"]) if cfg.get("link_field") else None
         tk = r.get(cfg["ticket_field"]) if cfg.get("ticket_field") else None
-        out.append(_item(_txt(r[tf]), st, None, r.get("_id") or f"{r[tf]}|{st:%Y-%m-%dT%H:%M}",
-                         urljoin(page_url, link) if isinstance(link, str) and link else page_url,
-                         tk if isinstance(tk, str) and tk.startswith("http") else None, None, None,
-                         page_url, fetched_at,
-                         {k: r.get(k) for k in (cfg.get("extra_fields") or []) if isinstance(r.get(k), str)}))
+        ns = nights(r.get(cfg["expand_field"]), st) if cfg.get("expand_field") else [st]
+        for i, n in enumerate(ns):
+            if not (WINDOW_START <= n.date() <= WINDOW_END):
+                continue
+            sid = r.get("_id") or f"{r[tf]}|{st:%Y-%m-%dT%H:%M}"
+            ex = {k: r.get(k) for k in (cfg.get("extra_fields") or []) if isinstance(r.get(k), str)}
+            if len(ns) > 1:
+                ex["night_of_run"] = f"{i + 1}/{len(ns)}"
+            out.append(_item(_txt(r[tf]), n, None, sid if i == 0 else f"{sid}|n{i + 1}",
+                             urljoin(page_url, link) if isinstance(link, str) and link else page_url,
+                             tk if isinstance(tk, str) and tk.startswith("http") else None, None, None,
+                             page_url, fetched_at, ex))
     return out
 
 

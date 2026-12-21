@@ -29,7 +29,10 @@ from urllib.parse import urlsplit
 from ..settings import WINDOW_END, WINDOW_START
 from ._util import html_lines
 
-VERSION = 2   # v2: ticket_skin setting for files whose venue record has no skinCode (Racket)
+VERSION = 3   # v2: ticket_skin setting for files whose venue record has no skinCode (Racket)
+# v3 (genre round): a support line with some linked acts keeps every act in page order (Webster Hall's Flatspot bill
+# lost its unlinked acts); opt-in title_headliner_with_support (the heading is the headliner when a support line is
+# printed under it and the heading has no ':' '|' presents / tour / tribute / night / party); exclude_presented_by.
 ARTIST_A_RX = re.compile(r"""<a[^>]*href=["']?/artists/(\d+)[^>]*>(.*?)</a>""", re.I | re.S)
 BUTTON_STATUSES = {"buy tickets", "get tickets", "tickets", "coming soon", "more info", "rsvp", "free", ""}
 LEAD_RX = re.compile(r"^\s*(?:(?:with|w/)\s+)?(?:(?:very\s+)?special\s+guests?\b)?\s*[:\-–]?\s*", re.I)
@@ -128,9 +131,19 @@ def items_from(events: list[dict], cfg: dict, source_url: str, fetched_at: str |
         title = _txt(t.get("eventTitleText") or t.get("eventTitle") or t.get("headlinersText") or t.get("headliners"))
         assoc = e.get("associations") or {}
         perfs = _anchored(t.get("headliners"), assoc.get("headliners"), "headliner")
-        sup = _anchored(t.get("supporting"), assoc.get("supportingActs"), "support")
-        if not sup:
-            sup = [{"name": n, "role": "support"} for n in support_names(t.get("supportingText") or t.get("supporting"))]
+        anch = _anchored(t.get("supporting"), assoc.get("supportingActs"), "support")
+        names = support_names(t.get("supportingText") or t.get("supporting"))
+        if names:                  # v3: the whole line in page order; linked acts keep their links
+            by = {a["name"].lower(): a for a in anch}
+            sup = [by.get(n.lower()) or {"name": n, "role": "support"} for n in names]
+        else:
+            sup = anch
+        if not perfs and sup and cfg.get("title_headliner_with_support"):
+            h = _txt(t.get("headlinersText") or t.get("headliners"))
+            if h and not re.search(r"[:|]|\b(?:presents?|tour|tribute|night|party)\b", h, re.I):
+                perfs = [{"name": h, "role": "headliner"}]    # 'Strings from Paris' over 'Aaron Paris'
+        if cfg.get("exclude_presented_by") and re.search(cfg["exclude_presented_by"], _txt(t.get("presentedByText")), re.I):
+            continue
         seen = {p["name"].lower() for p in perfs}
         perfs += [p for p in sup if p["name"].lower() not in seen]
         for p in perfs:

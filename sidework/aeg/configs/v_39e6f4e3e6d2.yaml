@@ -1,7 +1,7 @@
 # Racket: side work (vet-venue-map-work), shared AEG Presents adapter. Kept out of config/venuesites until vetted.
 venue_id: v_39e6f4e3e6d2
 name: Racket
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -12,5 +12,7 @@ sources:
   data_url: https://aegwebprod.blob.core.windows.net/json/events/264/events.json
   aeg_venue_ids: ['128735']
   ticket_skin: racket
+  title_headliner_with_support: true   # v3: 'Strings from Paris' / 'Aaron Paris'
+  exclude_presented_by: twisted spine   # v3: author talks (The Twisted Spine Presents)
   event_url: https://racketnyc.com/events/detail?event_id={id}
 note: 'AEG widget on the venue calendar; the venue site own file (json/events/264). No price on the site. Headliner names only when the file links them as artists (the Racket file links none); support line split at commas.'
