@@ -1,14 +1,2 @@
 == venuesite side v_918e3aa1bee8
-Traceback (most recent call last):
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 231, in run_one
-    items = fn(ctx, s)
-            ^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/month_grid.py", line 71, in collect
-    return _offers_pass(ctx, cfg, items)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/month_grid.py", line 128, in _offers_pass
-    m = re.search(oc["age"], str(n.get("description") or ""), re.I)
-                                 ^^^^^
-AttributeError: 'str' object has no attribute 'get'
-v_918e3aa1bee8 Kaufman Music Center {'observations': 0, 'in_window': 0, 'requests': 4, 'bytes': 126209, 'seconds': 6.5, 'health_flags': ['count_drop 23->0', 'alarm_zero 23->0', 'no_in_window_events']}
-::warning title=Venue collector alarm::v_918e3aa1bee8 Kaufman Music Center dropped to zero (23->0 in-window shows vs its previous run)
+v_918e3aa1bee8 Kaufman Music Center {'observations': 0, 'in_window': 0, 'requests': 4, 'bytes': 48903, 'seconds': 42.7, 'health_flags': ['no_in_window_events']}
