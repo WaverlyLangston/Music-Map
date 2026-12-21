@@ -1,16 +1,18 @@
 # Union Hall: round 2 phase 2 batch 2 (group A)
 venue_id: v_f19f4b8179a5
 name: Union Hall
-config_version: 1
+config_version: 2
 status: deferred
 min_interval: 2
 sources:
-- adapter: eventbrite_org
+- adapter: eventbrite_music
   tier: 2
   url_role: third_party_listing
   organizer_id: '17899496497'
   organizer_url: https://www.eventbrite.com/o/union-hall-17899496497
   charge_from_page: true
-  exclude_title_all: \b(?:comedy|stand-?up|comedian|improv|trivia|storytelling)\b
+  music_filter: true
 note: 'Eventbrite organizer behind the venue''s calendar widget (unionhallny.com/calendar); comedy nights excluded. (round 2 phase 2 batch 2) Deferred: the organizer lists mostly comedy under comedians''
   names; a music filter needs the event descriptions.'
+# 2026-12-21 (vet-venue-map-work): title filter replaced by eventbrite_music, which reads each listing's own description,
+# Eventbrite category and organizer tags (rules M2-M6); every decision in data/venuesites/musicfilter/<venue_id>.csv. Still deferred until accepted.
