@@ -75,7 +75,6 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | side-b45201 | St. Frances Cabrini Shrine `v_b45201d93c5f` (WordPress (The Events Calendar REST)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
 | side-53d7d1 | The Gallery at Dream Downtown `v_53d7d10bdd6a` (WordPress (wp_rest)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
 | side-1fc8ba | The Record Shop `v_1fc8ba7e8857` (WordPress (text_lines)) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | full acceptance (channel task) | [wordpress](../sidework/wordpress/) |
-| side-3fc10b | 11th St. Bar `v_3fc10bae2b34` (SpotHopper (html)) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | full acceptance (channel task) | [custom](../sidework/custom/) |
 | side-a6e623 | Advent Lutheran Church `v_a6e6238f1ec0` (custom (text_lines)) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | full acceptance (channel task) | [custom](../sidework/custom/) |
 | side-3d0bca | Black Spectrum Theater Co. `v_3d0bca5ab67c` (custom (date_lines)) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | full acceptance (channel task) | [custom](../sidework/custom/) |
 | side-632db8 | Bronx Music Hall `v_632db850cf45` (custom (date_lines)) | cloud | fetch | open | Genre check 2026-12-20 failed: GET TICKETS (OvationTix) links blank 3/3; one doors time missed; a spoken-word night kept | [custom](../sidework/custom/) |
@@ -174,6 +173,7 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 ## Done
 | id | Item | Done | Result |
 |---|---|---|---|
+| side-3fc10b | 11th St. Bar `v_3fc10bae2b34` | done 2026-12-21 | Accepted (vet-venue-map-work): 23/23 shows, every field right, stable across two runs; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_3fc10bae2b34.md)) |
 | d-9 | Sour Mouse `v_30b93abfc57d` | done 2026-12-21 | Accepted (vet-venue-map-work): full January–February read in a cloud browser, 47/47 nights, every field; v6/v7 fixes ([acceptance](venuesites/acceptance/v_30b93abfc57d.md)) |
 | d-8 | Groove `v_e4dbe1c630bb` | done 2026-12-20 | Accepted (genre round): every Eventbrite series date (77 shows); Sunday prices fixed ([acceptance](venuesites/acceptance/v_e4dbe1c630bb.md)) |
 | side-bc6ca0 | Young Ethel's `v_bc6ca0a06ebf` | done 2026-12-20 | Accepted (genre round) after the "//" bill fix; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_bc6ca0a06ebf.md)) |
