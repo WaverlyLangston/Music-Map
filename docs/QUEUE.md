@@ -45,8 +45,6 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | d-11 | JALC Main Stage (room of `v_f58690b5041b`) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Waverly 2026-12-21 (w-5): accept with price blank and the ticket/event link shown; re-check | [acceptance](venuesites/acceptance/v_f58690b5041b.md) |
 | d-12 | Five Spot NYE roles; Terra Blues co-leader roles | cloud | fetch | open | Minor gaps at accepted venues | [future-work.md](venuesites/future-work.md) 4 |
 | d-13 | Deferred: Judson `v_39e3d3af48b9`, pinkFROG `v_2879aa9f522d` (Union Hall and Brooklyn Art Haus split out to d-13u, d-13b, 2026-12-21) | cloud | fetch | open | Music filters and missing sources; reasons in each config's note | `config/venuesites/` |
-| d-13u | Union Hall `v_f19f4b8179a5` | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Music filter that reads each event's description (music and comedy share the same title words) | `config/venuesites/` |
-| d-13b | Brooklyn Art Haus `v_ad00b3f6578d` | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Music filter that reads each event's description (music and other events share the same title words) | `config/venuesites/` |
 | d-14 | Deferred: Good Room `v_3a02f9582318`, Roulette `v_7e0fa4eada51`, Soho Live `v_5def65d87e62`, Basement `v_164b03eb6189` | duet | browser | open | Find the VenuePilot ids; find where Basement sells its nights | `config/venuesites/` |
 | d-15 | SmallsLIVE prices: fetch TicketWeb pages in small slices across runs | cloud | none | open | Rule VS4; TicketWeb answers 403 after ~30 pages | [rules.md](rules.md) |
 | d-16 | 123 value conflicts after VS9 | cloud | none | open | Review the list by script first | `data/eventdisplay/review/time_price_conflicts.csv` |
@@ -179,6 +177,8 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 | side-bc6ca0 | Young Ethel's `v_bc6ca0a06ebf` | done 2026-12-20 | Accepted (genre round) after the "//" bill fix; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_bc6ca0a06ebf.md)) |
 | d-1 | The Broadway `v_e0d76377327e` | done 2026-12-20 | Accepted (genre round): 4/4 shows, every field right ([acceptance](venuesites/acceptance/v_e0d76377327e.md)) |
 | d-2 | Bowery Palace `v_243bc57fa4f4` | done 2026-12-20 | Accepted (genre round): event pages read; 35/35 shows, 11/11 rows right on every field ([acceptance](venuesites/acceptance/v_243bc57fa4f4.md)) |
+| d-13u | Union Hall `v_f19f4b8179a5` | done 2026-12-21 | Accepted with the eventbrite_music filter (description, category and tags; M2–M6): 47/47 Jan–Feb listings, none music ([acceptance](venuesites/acceptance/v_f19f4b8179a5.md)) |
+| d-13b | Brooklyn Art Haus `v_ad00b3f6578d` | done 2026-12-21 | Accepted with the eventbrite_music filter plus series expansion and its own room only: 65/65 Jan–Feb sessions, none music ([acceptance](venuesites/acceptance/v_ad00b3f6578d.md)) |
 | d-13p | Purgatory `v_a1179def54d7` | rejected 2026-12-20 | No source: its Eventbrite organizer lists no shows and the site lists none itself ([rejected.md](venuesites/rejected.md)) |
 | side-3843c6 | The Stephen Talkhouse `v_3843c614859c` | rejected 2026-12-21 | Outside the five boroughs (G6): 161 Main St, Amagansett, NY ([rejected.md](venuesites/rejected.md)) |
 | side-542a8f | The Klein Memorial Auditorium `v_542a8f4e97c9` | rejected 2026-12-21 | Outside the five boroughs (G6): 910 Fairfield Ave, Bridgeport, CT ([rejected.md](venuesites/rejected.md)) |

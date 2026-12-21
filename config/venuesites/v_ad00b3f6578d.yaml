@@ -2,7 +2,7 @@
 venue_id: v_ad00b3f6578d
 name: Brooklyn Art Haus
 config_version: 6
-status: deferred
+status: accepted
 min_interval: 2
 sources:
 - adapter: eventbrite_music
@@ -14,7 +14,6 @@ sources:
   music_filter: true
   venue_match: Brooklyn Art Haus
   series: true
-note: 'Eventbrite organizer behind the venue''s shows-events page. (round 2 phase 2 batch 3) Mixed programming (comedy, writing, dance, circus): music nights kept by title. Deferred: programming is mostly
-  theatre/comedy/dance with the same words as music nights; its Vinyl Night is at another venue; a reliable music filter needs event descriptions.'
+note: 'Eventbrite organizer behind the venue''s shows-events page. (round 2 phase 2 batch 3) Mixed programming (comedy, writing, dance, circus): music nights kept by title. Accepted 2026-12-21 with eventbrite_music (docs/venuesites/acceptance/v_ad00b3f6578d.md).'
 # 2026-12-21 (vet-venue-map-work): title filter replaced by eventbrite_music, which reads each listing's own description,
 # Eventbrite category and organizer tags (rules M2-M6); every decision in data/venuesites/musicfilter/<venue_id>.csv. Still deferred until accepted.
