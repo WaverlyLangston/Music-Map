@@ -1,45 +1,85 @@
 collector: v_e0d76377327e
 name: The Broadway
-checked_at: "2026-12-14T17:10Z"
-checked_by: claude-hand-check
+checked_at: "2026-12-20T22:30Z"
+checked_by: checker agent genre round
 pages:
   - https://www.thebroadway.nyc/showcalendar
-  - https://www.thebroadway.nyc/showcalendar/machinor-mia-peach-flag-day-the-notes
-  - https://www.thebroadway.nyc/showcalendar/stp-presents-fourfive
-notes: "Squarespace event list with Google Calendar/ICS links (UTC, match the shown local times at UTC-5). List shows title and time range only; detail pages give a Tickets button, a time line (e.g. '8PM'), age '21+' and price. Upcoming after Dec 14: Dec 18, 19, 20, 21, then nothing until Jan 20, 2027, so no event on/after Dec 27 in December. Dec 18 has a single listing."
+  - https://www.thebroadway.nyc/showcalendar/drummers-can-achieve-seedy-and-the-maybes-old-monk-the-planes
+  - https://www.thebroadway.nyc/showcalendar/qirl-eevie-echoes-the-locations-north-by-north-baby-got-backtalk
+  - https://www.thebroadway.nyc/showcalendar/dog-dilemma-w-for-lack-of-a-term-audrey-heartburn-suburban-dogs
+  - https://www.thebroadway.nyc/showcalendar/dosser-love-cry-pleasure-dome-new-vision
+notes: "Squarespace events list, no pagination; only 4 events dated Jan 1-Feb 28 2027 (Jan 17, Jan 20, Jan 23, Feb 5). Event pages show start-end time, a single time line (e.g. '8PM'), price 'adv // day of show', '21+', one ticket button. No separate doors time anywhere. Jan 20 slug says 'qirl' but title is 'Charity Run, ...'."
 nights:
-  - date: "2026-12-18"
+  - date: "2027-01-17"
+    room: null
+  - date: "2027-01-20"
+    room: null
+  - date: "2027-01-23"
+    room: null
+  - date: "2027-02-05"
     room: null
 events:
-  - date: "2026-12-18"
+  - date: "2027-01-17"
     starts: ["20:00"]
     room: null
-    page: https://www.thebroadway.nyc/showcalendar/machinor-mia-peach-flag-day-the-notes
-    event_url: https://www.thebroadway.nyc/showcalendar/machinor-mia-peach-flag-day-the-notes
-    title_raw: "Machinor, Mia Peach, Flag Day + The Notes"
-    event_name: "Machinor, Mia Peach, Flag Day + The Notes"
-    performers: [Machinor, Mia Peach, Flag Day, The Notes]
+    page: https://www.thebroadway.nyc/showcalendar/drummers-can-achieve-seedy-and-the-maybes-old-monk-the-planes
+    event_url: https://www.thebroadway.nyc/showcalendar/drummers-can-achieve-seedy-and-the-maybes-old-monk-the-planes
+    title_raw: "Drummers Can Achieve, Seedy and the Maybes, Old Monk + The Planes"
+    event_name: "Drummers Can Achieve, Seedy and the Maybes, Old Monk + The Planes"
+    performers: [Drummers Can Achieve, Seedy and the Maybes, Old Monk, The Planes]
     performers_from: title
     price: {free: false, min: 12, max: 15, text: "$12 in advance // $15 day of show"}
-    ticket_url: https://www.eventbrite.com/e/machinor-mia-peach-flag-day-the-notes-tickets-2004990487521?aff=oddtdtcreator&keep_tld=true
+    ticket_url: https://www.eventbrite.com/e/drummers-can-achieve-seedy-and-the-maybes-old-monk-the-planes-tickets-2006436992055?aff=oddtdtcreator&keep_tld=true
     doors: null
     status: scheduled
     age: "21+"
     unsure: []
-    note: "Event time 8:00 PM - 11:30 PM (GCal 01:00Z-04:30Z); body also says '8PM'. Body: 'Brainrot Radio presents: Machinor, Mia Peach, Flag Day and The Notes live at The Broadway'."
-  - date: "2026-12-21"
-    starts: ["20:00"]
+    note: "8:00 PM - 11:30 PM"
+  - date: "2027-01-20"
+    starts: ["19:00"]
     room: null
-    page: https://www.thebroadway.nyc/showcalendar/stp-presents-fourfive
-    event_url: https://www.thebroadway.nyc/showcalendar/stp-presents-fourfive
-    title_raw: "STP Presents: Fourfive"
-    event_name: "STP Presents: Fourfive"
-    performers: [Fourfive]
+    page: https://www.thebroadway.nyc/showcalendar/qirl-eevie-echoes-the-locations-north-by-north-baby-got-backtalk
+    event_url: https://www.thebroadway.nyc/showcalendar/qirl-eevie-echoes-the-locations-north-by-north-baby-got-backtalk
+    title_raw: "Charity Run, Eevie Echoes & the Locations, North by North + Baby Got Backtalk"
+    event_name: "Charity Run, Eevie Echoes & the Locations, North by North + Baby Got Backtalk"
+    performers: [Charity Run, Eevie Echoes & the Locations, North by North, Baby Got Backtalk]
     performers_from: title
-    price: {free: false, min: 15, max: 15, text: "$15"}
-    ticket_url: https://partiful.com/e/jHJBUnROUUrhAGLMyVQ9?
+    price: {free: false, min: 12, max: 15, text: "$12 in advance // $15 day of show"}
+    ticket_url: https://www.eventbrite.com/e/qirl-eevie-echoes-the-locations-north-by-north-baby-got-backtalk-tickets-2005170257217?aff=oddtdtcreator&keep_tld=true
     doors: null
     status: scheduled
     age: "21+"
-    unsure: [starts, doors, performers]
-    note: "Event time block says 7:00 PM - 11:00 PM (GCal 00:00Z-04:00Z) but body says '8PM'; 19:00 may be doors (not labeled). Body: 'SAVE THE PIT PRESENTS: FOURFIVE (LIVE) DJ SET BY HAIKO EXCLUSIVE MERCH + SPECIAL GUESTS' so Haiko may also count as a performer. Only event Dec 21."
+    unsure: []
+    note: "7:00 PM - 11:00 PM"
+  - date: "2027-01-23"
+    starts: ["20:00"]
+    room: null
+    page: https://www.thebroadway.nyc/showcalendar/dog-dilemma-w-for-lack-of-a-term-audrey-heartburn-suburban-dogs
+    event_url: https://www.thebroadway.nyc/showcalendar/dog-dilemma-w-for-lack-of-a-term-audrey-heartburn-suburban-dogs
+    title_raw: "Dog Dilemma w/ For Lack of a Term, Audrey Heartburn, + Suburban Dogs"
+    event_name: "Dog Dilemma w/ For Lack of a Term, Audrey Heartburn, + Suburban Dogs"
+    performers: [Dog Dilemma, For Lack of a Term, Audrey Heartburn, Suburban Dogs]
+    performers_from: title
+    price: {free: false, min: 12, max: 15, text: "$12 in advance // $15 day of show"}
+    ticket_url: https://www.eventbrite.com/e/dog-dilemma-w-for-lack-of-a-term-audrey-heartburn-suburban-dogs-tickets-2007017391044?aff=oddtdtcreator
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "8:00 PM - 11:00 PM"
+  - date: "2027-02-05"
+    starts: ["20:00"]
+    room: null
+    page: https://www.thebroadway.nyc/showcalendar/dosser-love-cry-pleasure-dome-new-vision
+    event_url: https://www.thebroadway.nyc/showcalendar/dosser-love-cry-pleasure-dome-new-vision
+    title_raw: "Dosser, Love Cry, Pleasure Dome, New Vision"
+    event_name: "Dosser, Love Cry, Pleasure Dome, New Vision"
+    performers: [Dosser, Love Cry, Pleasure Dome, New Vision]
+    performers_from: title
+    price: {free: false, min: 15, max: 20, text: "$15 in advance // $20 day of show"}
+    ticket_url: https://link.dice.fm/t65de6bb980a?dice_id=t65de6bb980a
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "subtitle 'Album Release Show'; 8:00 PM - 11:00 PM"

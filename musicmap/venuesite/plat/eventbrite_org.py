@@ -12,12 +12,13 @@ v4: with charge_from_page every in-window event page is read for the purchase mi
 v7 (genre round, opt-in `series: true`): a listing whose page says "isSeries":true stands for every date of the
 series; the dates come from the public series list /api/v3/series/<id>/events/ (one row per date, its own event
 url and price). Off for every other organizer until each is re-checked.
+v8 (opt-in `charge_days: true`): a page charge stated for named weekdays applies only on those days (holiday Sundays: price left blank).
 """
 from __future__ import annotations
 
 import re
 
-VERSION = 7
+VERSION = 8
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
 SERIES_API = "https://www.eventbrite.com/api/v3/series/{sid}/events/"
 
@@ -77,6 +78,24 @@ FREE_RX = re.compile(r"\bfree (?:with|w/) rsvp\b|\bfree admission\b|\bfree entry
                      r"\ba free (?:club night|show|party|event|concert|night)\b|\bfree to attend\b", re.I)
 DOORS_RX = re.compile(r"\b(\d{1,2}(?::\d\d)?\s*[ap]m)\s*doors\b|\bdoors(?:\s+open)?(?:\s+at)?\s*:?\s*(\d{1,2}(?::\d\d)?\s*[ap]m)",
                       re.I)
+
+
+DAYS = ["mondays", "tuesdays", "wednesdays", "thursdays", "fridays", "saturdays", "sundays"]
+HOLIDAY_EVE = {"2027-01-17", "2027-02-14", "2027-05-30", "2027-07-04", "2027-09-05", "2027-10-10", "2027-11-07"}  # Sundays before a Monday holiday
+
+
+def charge_applies(charge: str, date: str | None) -> bool | None:
+    """v8 (genre round): a charge stated for named days ("$10 music charge Fridays, Saturdays, and holiday Sundays")
+    applies only on those days. -> True / False, or None when it can't be told (a holiday Sunday)."""
+    low = (charge or "").lower()
+    named = [d for d in DAYS if re.search(rf"\b{d}\b", low)]
+    if not named or not date:
+        return True
+    from datetime import date as _d
+    wd = DAYS[_d.fromisoformat(date[:10]).weekday()]
+    if re.search(rf"\bholiday {wd}\b", low) and not re.search(rf"(?<!holiday )\b{wd}\b", low):
+        return None if date[:10] in HOLIDAY_EVE else False
+    return wd in named
 
 
 def page_charge(html: str) -> str | None:
@@ -159,6 +178,12 @@ def collect(ctx, cfg: dict) -> list[dict]:
             if not q.ok:
                 continue
             ch = page_charge(q.body)
+            ok = charge_applies(ch, it.get("date")) if ch and cfg.get("charge_days") else True
+            if ch and ok is False:
+                ch = None                           # v8: the charge is for other days of the week
+            if ch and ok is None:
+                it["_price_unsure"] = True          # a holiday Sunday: leave the price blank
+                ch = None
             if ch and not it.get("price_text"):
                 it["price_text"] = ch
             txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", q.body or ""))
@@ -167,7 +192,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 fm = FREE_RX.search(txt)
                 if fm:
                     it["price_text"], it["free"] = fm.group(0), True
-            if not it.get("price_text") and it.get("_listed_free"):
+            if not it.get("price_text") and it.get("_listed_free") and not it.get("_price_unsure"):
                 # v6: listed 'Free' and the page states no charge: free
                 it["price_text"], it["free"] = "Free", True
             dm = DOORS_RX.search(txt)
@@ -175,4 +200,5 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 it["doors_text"] = dm.group(1) or dm.group(2)
     for it in items:
         it.pop("_listed_free", None)
+        it.pop("_price_unsure", None)
     return items

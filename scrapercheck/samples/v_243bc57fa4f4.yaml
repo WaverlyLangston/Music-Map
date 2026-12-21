@@ -1,79 +1,123 @@
 collector: v_243bc57fa4f4
 name: Bowery Palace
-checked_at: "2026-12-14T00:10Z"
-checked_by: claude-hand-check
+checked_at: "2026-12-21T01:00Z"
+checked_by: checker agent genre round
 pages:
   - https://www.bowerypalace.com/calendar/
-  - https://www.bowerypalace.com/tm-event/nicole-yuengling-cloe-givelin-maddie/
-  - https://www.bowerypalace.com/tm-event/illustrator-the-meeks-jamie-frey/
-  - https://www.bowerypalace.com/tm-event/stoop-east/
-  - https://www.bowerypalace.com/tm-event/ny-grim-outernational-olive-john/
-notes: "TicketWeb month-grid calendar; clicking an event opens a dialog (date, doors, price, Buy Tickets, More Info); show time and age only on the /tm-event/ detail page. Cookie banner rejected. Times are venue local (Google Calendar link uses ctz=EST, not browser-converted). Every listing shows room 'Bowery Palace,' (with trailing comma in the dialog). Prices shown are single figures (look like advance + fees); flyers sometimes show different adv/door prices - recorded the page text only. Dec 16 had two events (both recorded)."
+  - https://www.bowerypalace.com/tm-event/huxley-kuhlmann-will-hassell-john-dorney/
+  - https://www.bowerypalace.com/tm-event/the-realm-of-possibility/
+  - https://www.bowerypalace.com/tm-event/happy-wife/
+  - https://www.bowerypalace.com/tm-event/d-generation-with-special-guests-the-minarets/
+  - https://www.bowerypalace.com/tm-event/ricanstruction-outernational-the-unbrok3n/
+  - https://www.bowerypalace.com/tm-event/ale-zander-presents-hopeless-romantic-concert/
+notes: "Calendar is a JS month grid (cloud browser, cookies rejected, Next month clicked): Jan 2027 shows 25 events, Feb 2027 shows 10. Event pages are server-rendered: title, optional 'with A, B' line, 'Day Month D @ h:mm PM', '(Doors: h:mm PM)', age line, single fee-inclusive price, Buy Tickets/Sold Out button -> ticketweb.com. Year is not printed on event pages; taken from the calendar month grid (Jan/Feb 2027)."
 nights:
-  - date: "2026-12-16"
-    room: "Bowery Palace,"
+  - date: "2027-01-02"
+    room: null
+  - date: "2027-01-05"
+    room: null
+  - date: "2027-01-08"
+    room: null
+  - date: "2027-01-28"
+    room: null
+  - date: "2027-02-05"
+    room: null
+  - date: "2027-02-21"
+    room: null
 events:
-  - date: "2026-12-16"
-    starts: ["18:30"]
-    room: "Bowery Palace,"
-    page: https://www.bowerypalace.com/tm-event/nicole-yuengling-cloe-givelin-maddie/
-    event_url: https://www.bowerypalace.com/tm-event/nicole-yuengling-cloe-givelin-maddie/
-    title_raw: "Nicole Yuengling | Cloe Givelin | Maddie"
-    event_name: "Nicole Yuengling | Cloe Givelin | Maddie"
-    performers: [Nicole Yuengling, Cloe Givelin, Maddie]
+  - date: "2027-01-02"
+    starts: ["20:00"]
+    room: null
+    page: https://www.bowerypalace.com/tm-event/huxley-kuhlmann-will-hassell-john-dorney/
+    event_url: https://www.bowerypalace.com/tm-event/huxley-kuhlmann-will-hassell-john-dorney/
+    title_raw: "John Dorney | Besche | Anneke Angstadt"
+    event_name: "John Dorney | Besche | Anneke Angstadt"
+    performers: [John Dorney, Besche, Anneke Angstadt]
+    performers_from: lineup
+    price: {free: false, min: 12.44, max: 12.44, text: "$12.44"}
+    ticket_url: https://www.ticketweb.com/event/john-dorney-besche-bowery-palace-tickets/15058783?pl=boweryelectric&REFID=clientsitewp
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "support line 'with Besche, Anneke Angstadt'; headliner from title"
+  - date: "2027-01-05"
+    starts: ["20:00"]
+    room: null
+    page: https://www.bowerypalace.com/tm-event/the-realm-of-possibility/
+    event_url: https://www.bowerypalace.com/tm-event/the-realm-of-possibility/
+    title_raw: "The Realm of Possibility"
+    event_name: "The Realm of Possibility"
+    performers: [Scarhaven]
+    performers_from: lineup
+    price: {free: false, min: 12.44, max: 12.44, text: "$12.44"}
+    ticket_url: https://www.ticketweb.com/event/the-realm-of-possibility-bowery-palace-tickets/15104113?pl=boweryelectric&REFID=clientsitewp
+    doors: "19:00"
+    status: scheduled
+    age: "21+"
+    unsure: []
+    note: "'with Scarhaven'; a second listing the same night is 'The Realm of Possibility (Residency Pass)' $36.06, 8 PM, doors 7 PM (residency pass, also on the calendar)"
+  - date: "2027-01-08"
+    starts: ["22:30"]
+    room: null
+    page: https://www.bowerypalace.com/tm-event/happy-wife/
+    event_url: https://www.bowerypalace.com/tm-event/happy-wife/
+    title_raw: "Happy Wife"
+    event_name: "Happy Wife"
+    performers: [Happy Wife]
     performers_from: title
     price: {free: false, min: 12.44, max: 12.44, text: "$12.44"}
-    ticket_url: "https://www.ticketweb.com/event/nicole-yuengling-cloe-givelin-bowery-palace-tickets/15095623?pl=boweryelectric&REFID=clientsitewp"
-    doors: "18:00"
+    ticket_url: https://www.ticketweb.com/event/happy-wife-bowery-palace-tickets/15081103?pl=boweryelectric&REFID=clientsitewp
+    doors: "22:30"
     status: scheduled
     age: "21+"
-    unsure: []
-    note: "Detail page: Wed December 16 @ 6:30 PM (Doors: 6:00 PM), 21 and up, $12.44. No 'with' support line. Flyer image says $10/$15 and 6-9PM (image only, not recorded)."
-  - date: "2026-12-16"
-    starts: ["21:30"]
-    room: "Bowery Palace,"
-    page: https://www.bowerypalace.com/tm-event/illustrator-the-meeks-jamie-frey/
-    event_url: https://www.bowerypalace.com/tm-event/illustrator-the-meeks-jamie-frey/
-    title_raw: "Illustrator | The Meeks | Jamie Frey"
-    event_name: "Illustrator | The Meeks | Jamie Frey"
-    performers: [Illustrator, The Meeks, Jamie Frey]
+    unsure: [performers]
+    note: "single-name title; contract does not split single names, so an empty performer list is acceptable. Same night also has 'Wacko | Mimicking Mars' 8 PM (doors 7 PM)."
+  - date: "2027-01-28"
+    starts: ["21:00"]
+    room: null
+    page: https://www.bowerypalace.com/tm-event/d-generation-with-special-guests-the-minarets/
+    event_url: https://www.bowerypalace.com/tm-event/d-generation-with-special-guests-the-minarets/
+    title_raw: "D Generation with special guests The Minarets"
+    event_name: "D Generation with special guests The Minarets"
+    performers: [D Generation, The Minarets]
     performers_from: lineup
-    price: {free: false, min: 18.78, max: 18.78, text: "$18.78"}
-    ticket_url: "https://www.ticketweb.com/event/illustrator-the-meeks-bowery-palace-tickets/14436704?pl=boweryelectric&REFID=clientsitewp"
-    doors: "21:00"
-    status: scheduled
+    price: {free: false, min: 64.03, max: 64.03, text: "$64.03"}
+    ticket_url: https://www.ticketweb.com/event/d-generation-with-special-guests-bowery-palace-tickets/15117273?pl=boweryelectric&REFID=clientsitewp
+    doors: "20:00"
+    status: sold_out
     age: "21+"
     unsure: []
-    note: "Detail page: @ 9:30 PM (Doors: 9:00 PM), 21 and up, $18.78; support line 'with The Meeks, Jamie Frey' (headliner Illustrator from title)."
-  - date: "2026-12-22"
+    note: "button reads 'Sold Out'"
+  - date: "2027-02-05"
     starts: ["20:00"]
-    room: "Bowery Palace,"
-    page: https://www.bowerypalace.com/tm-event/stoop-east/
-    event_url: https://www.bowerypalace.com/tm-event/stoop-east/
-    title_raw: "Stoop East"
-    event_name: "Stoop East"
-    performers: [Mark Saunders, Javi Darko, Rhakim Ali, Jireh, Nory]
+    room: null
+    page: https://www.bowerypalace.com/tm-event/ricanstruction-outernational-the-unbrok3n/
+    event_url: https://www.bowerypalace.com/tm-event/ricanstruction-outernational-the-unbrok3n/
+    title_raw: "Ricanstruction | Outernational | The Unbrok3n"
+    event_name: "Ricanstruction | Outernational | The Unbrok3n"
+    performers: [Ricanstruction, "Outernational!", The Unbrok3n]
     performers_from: lineup
     price: {free: false, min: 14.68, max: 14.68, text: "$14.68"}
-    ticket_url: "https://www.ticketweb.com/event/stoop-east-bowery-palace-tickets/15084533?pl=boweryelectric&REFID=clientsitewp"
-    doors: "19:00"
-    status: scheduled
-    age: "21+"
-    unsure: [performers, starts]
-    note: "Detail page: @ 8:00 PM (Doors: 7:00 PM), 21 and up, $14.68; support line 'with Mark Saunders, Javi Darko, Rhakim Ali, Jireh, Nory'. Flyer image also lists Moses The Marauder first and says 7PM (image only). Description: 'NAVYEAST X STOOP WORLD: STOOP EAST', hip-hop showcase."
-  - date: "2026-12-29"
-    starts: ["20:00"]
-    room: "Bowery Palace,"
-    page: https://www.bowerypalace.com/tm-event/ny-grim-outernational-olive-john/
-    event_url: https://www.bowerypalace.com/tm-event/ny-grim-outernational-olive-john/
-    title_raw: "NY Grim | Outernational | Olive & John"
-    event_name: "NY Grim | Outernational | Olive & John"
-    performers: [NY Grim, Outernational!, Olive & John]
-    performers_from: lineup
-    price: {free: false, min: 12.44, max: 12.44, text: "$12.44"}
-    ticket_url: "https://www.ticketweb.com/event/ny-grim-outernational-bowery-palace-tickets/15092163?pl=boweryelectric&REFID=clientsitewp"
+    ticket_url: https://www.ticketweb.com/event/ricanstruction-outernational-the-bowery-palace-tickets/15092203?pl=boweryelectric&REFID=clientsitewp
     doors: "19:00"
     status: scheduled
     age: "21+"
     unsure: []
-    note: "Detail page: @ 8:00 PM (Doors: 7:00 PM), 21 and up, $12.44; support line 'with Outernational!, Olive & John' (title spells Outernational without '!')."
+    note: "with-line spells 'Outernational!'; title spells 'Outernational'"
+  - date: "2027-02-21"
+    starts: ["20:00"]
+    room: null
+    page: https://www.bowerypalace.com/tm-event/ale-zander-presents-hopeless-romantic-concert/
+    event_url: https://www.bowerypalace.com/tm-event/ale-zander-presents-hopeless-romantic-concert/
+    title_raw: "Ale Zander presents: Hopeless Romantic Concert"
+    event_name: "Ale Zander presents: Hopeless Romantic Concert"
+    performers: []
+    performers_from: title
+    price: {free: false, min: 32.71, max: 32.71, text: "$32.71"}
+    ticket_url: https://www.ticketweb.com/event/ale-zander-presents-hopeless-romantic-bowery-palace-tickets/15131683?pl=boweryelectric&REFID=clientsitewp
+    doors: "19:00"
+    status: scheduled
+    age: "18+"
+    unsure: [performers]
+    note: "'18 and up'; 'X presents:' titles are not split by contract"

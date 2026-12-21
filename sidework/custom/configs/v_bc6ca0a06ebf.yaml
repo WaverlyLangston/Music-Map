@@ -2,7 +2,7 @@
 # draft, not vetted. Kept out of config/venuesites until vetted.
 venue_id: v_bc6ca0a06ebf
 name: Young Ethel's
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -21,7 +21,7 @@ sources:
   include_title: \(music\)\s*$
   exclude_title_all: ^tba\b|\btrivia\b|\bkaraoke\b|open mic
   title_performers:
-    patterns: ['^(?:.*?\bfeat\.?\s+)?(?P<headliner>.+?)\s*\(music\)\s*$']
+    patterns: ['^(?:.*?\bfeat\.?\s+)?(?P<headliner>.+?)\s*(?:\(music\))?\s*$']
     sep: \s*//\s*
     strip: \s*\(music\)\s*$   # v2: the event name drops the site's category tag
 note: 'Events page: one block per day ("FRI 12/18"), then time and "TITLE (Category)" lines. The bar books comedy,

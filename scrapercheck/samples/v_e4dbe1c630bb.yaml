@@ -1,79 +1,118 @@
 collector: v_e4dbe1c630bb
 name: Groove
-checked_at: "2026-12-14T00:50Z"
-checked_by: claude-hand-check
+checked_at: "2026-12-21T01:20Z"
+checked_by: checker agent genre round
 pages:
   - https://www.eventbrite.com/o/37068192633
-  - https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
-  - https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
-  - https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
-  - https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
-notes: "Eventbrite organizer page for Groove (125 MacDougal St). The default 'Upcoming' list shows each recurring series once; the page's date picker lists every occurrence with its own URL, so the picker was used. Picker day filter and 'Today/Yesterday' labels are UTC-based, but listed dates/times are New York local (detail pages agree, e.g. Prince tribute 'Sunday, December 27 - Starts at 7 PM', agenda Doors 06:00 PM / SHOW 07:00 PM). Late sets of the same act are separate listings with separate URLs (e.g. Dec 18 The Knockouts 9:30 PM and 11:30 PM). Descriptions state a two item minimum per attendee. Picker shows no events Dec 21, 22, 24. Ticket/RSVP is on the Eventbrite event page (ticket_url = event_url). URLs recorded without ?aff=."
+  - https://www.eventbrite.com/e/the-black-soul-experience-tickets-1424871532109
+  - https://www.eventbrite.com/e/the-black-soul-experience-tickets-2004684721968
+  - https://www.eventbrite.com/e/the-black-soul-experience-tickets-2004684701908
+  - https://www.eventbrite.com/e/the-sonic-bullet-tickets-2003626547941
+  - https://www.eventbrite.com/e/brass-queens-tae-the-neighborly-and-alysha-brilla-tickets-2006132870419
+  - https://www.eventbrite.com/e/seven-teller-phish-at-msg-pre-party-tickets-1999397885899
+  - https://www.eventbrite.com/e/siibii-tickets-2006360017823
+notes: "Club calendar widget mirrors Eventbrite organizer 37068192633. Series are Eventbrite 'Multiple dates' events: every child URL opens the same series page; dates/times read from the 'Check availability' date picker (cloud browser; nothing selected beyond date/time, no checkout). Groove reservations are tickets on Eventbrite; series descriptions add a door/music charge. Black Soul Experience has two series: Friday (2004684701908, $13.40; Dec 25 + Jan 1, 9:30/11:30 PM) and Sunday (1424871532109, Free; Jan 3/10/17/24/31, 9:00/11:00 PM; description: '$10 music charge at the door for Fridays, Saturdays, and holiday Sundays'). Age text is conditional ('21+ from 9PM onwards' / '21+ on Fridays and Saturdays after 9:00 PM'), so age is left unsure. WebFetch returned client_error for eventbrite.com pages; the cloud browser loaded them without any bot check."
 nights:
-  - date: "2026-12-16"
+  - date: "2027-01-03"
+    room: null
+  - date: "2027-01-14"
+    room: null
+  - date: "2027-01-16"
     room: null
 events:
-  - date: "2026-12-16"
-    starts: ["19:00"]
+  - date: "2027-01-01"
+    starts: ["21:30", "23:30"]
     room: null
-    page: https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
-    event_url: https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
-    title_raw: "Wayne Tucker & The Bad Motha's"
-    event_name: "Wayne Tucker & The Bad Motha's"
-    performers: [Wayne Tucker]
-    performers_from: lineup
-    price: {free: true, min: null, max: null, text: "Free"}
-    ticket_url: https://www.eventbrite.com/e/wayne-tucker-the-bad-mothas-tickets-2004724454810
-    doors: null
-    status: scheduled
-    age: null
-    unsure: []
-    note: "List: 'Wednesday - 7:00 PM', 'Free', 'Sales end soon'. Detail overview: 'Wayne Tucker & The Bad Motha's Live at Groove | No Cover'; Lineup section lists Wayne Tucker only (description also names band members Miles Tucker, Diego Joaquin Ramirez, Tamir Shmerling, Willerm Delisfort). 'Two item minimum per attendee'."
-  - date: "2026-12-16"
-    starts: ["21:00"]
-    room: null
-    page: https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
-    event_url: https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
-    title_raw: "The Bello Bash"
-    event_name: "The Bello Bash"
-    performers: [Augie Bello]
-    performers_from: lineup
-    price: {free: true, min: null, max: null, text: "Free with RSVP"}
-    ticket_url: https://www.eventbrite.com/e/the-bello-bash-tickets-2003976317110
-    doors: "20:00"
-    status: scheduled
-    age: null
-    unsure: []
-    note: "List shows 'From $0.00'; detail price box 'Free' and overview 'The Bello Bash Live at Groove | 8PM Doors, 9PM - 12:30AM Show | Free with RSVP'. Lineup: Augie Bello. 'All sales final, two item minimum per attendee'."
-  - date: "2026-12-23"
-    starts: ["19:00"]
-    room: null
-    page: https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
-    event_url: https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
-    title_raw: "1 Hit Summer"
-    event_name: "1 Hit Summer"
-    performers: [1 Hit Summer]
-    performers_from: title
-    price: {free: true, min: null, max: null, text: "Free"}
-    ticket_url: https://www.eventbrite.com/e/1-hit-summer-tickets-2006101612927
-    doors: null
-    status: scheduled
-    age: null
-    unsure: []
-    note: "First event on/after Dec 21 (no events Dec 21-22). List: 'Wed, Dec 23 - 7:00 PM', 'Free'. Detail overview '1 Hit Summer Live at Groove | No Cover'; no lineup section. Same night: The Bello Bash 9:00 PM From $0.00."
-  - date: "2026-12-27"
-    starts: ["19:00"]
-    room: null
-    page: https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
-    event_url: https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
-    title_raw: "The Music of Prince ft. The Black Soul Experience"
-    event_name: "The Music of Prince ft. The Black Soul Experience"
+    page: https://www.eventbrite.com/e/the-black-soul-experience-tickets-2004684701908
+    event_url: https://www.eventbrite.com/e/the-black-soul-experience-tickets-2004684701908
+    title_raw: "The Black Soul Experience"
+    event_name: "The Black Soul Experience"
     performers: [The Black Soul Experience]
     performers_from: title
-    price: {free: false, min: 25.95, max: null, text: "From $25.95"}
-    ticket_url: https://www.eventbrite.com/e/the-music-of-prince-ft-the-black-soul-experience-tickets-2004048618365
+    price: {free: false, min: 13.40, max: 13.40, text: "$13.40"}
+    ticket_url: https://www.eventbrite.com/e/the-black-soul-experience-tickets-2004684701908
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [age]
+    note: "Friday series; date picker shows Fri Dec 25 and Fri Jan 1 only; Jan 1 times 9:30 pm-11:00 pm and 11:30 pm-1:00 am"
+  - date: "2027-01-03"
+    starts: ["21:00", "23:00"]
+    room: null
+    page: https://www.eventbrite.com/e/the-black-soul-experience-tickets-1424871532109
+    event_url: https://www.eventbrite.com/e/the-black-soul-experience-tickets-2004684721968
+    title_raw: "The Black Soul Experience"
+    event_name: "The Black Soul Experience"
+    performers: [The Black Soul Experience]
+    performers_from: title
+    price: {free: true, min: 0, max: 0, text: "Free (reservation); '$10 music charge at the door for Fridays, Saturdays, and holiday Sundays'"}
+    ticket_url: https://www.eventbrite.com/e/the-black-soul-experience-tickets-2004684721968
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [age]
+    note: "Sunday series; picker dates in window: Jan 3, 10, 17, 24, 31 (no Feb dates); Jan 3 times 9:00 pm-10:30 pm and 11:00 pm-12:30 am. Jan 3 is not a holiday Sunday, so no $10 door charge applies."
+  - date: "2027-01-09"
+    starts: []
+    room: null
+    page: https://www.eventbrite.com/e/the-sonic-bullet-tickets-2003626547941
+    event_url: null
+    title_raw: "The Sonic Bullet"
+    event_name: "The Sonic Bullet"
+    performers: [The Sonic Bullet]
+    performers_from: title
+    price: {free: false, min: 10, max: 10, text: "There will be a $10 cover charge at the door."}
+    ticket_url: null
+    doors: null
+    status: scheduled
+    age: "21+"
+    unsure: [starts, event_url, ticket_url, age]
+    note: "Series picker dates in window: Sat Jan 2, Jan 9, Jan 30, Feb 6, Feb 20 (also Dec 29, Mar 27). Set times not read (picker time list did not load for the date I clicked). Ticket shows 'Free' (reservation) plus $10 door cover."
+  - date: "2027-01-14"
+    starts: ["19:00"]
+    room: null
+    page: https://www.eventbrite.com/e/siibii-tickets-2006360017823
+    event_url: https://www.eventbrite.com/e/siibii-tickets-2006360017823
+    title_raw: "Siibii"
+    event_name: "Siibii"
+    performers: [Siibii]
+    performers_from: lineup
+    price: {free: false, min: 19.67, max: 19.67, text: "From $19.67"}
+    ticket_url: https://www.eventbrite.com/e/siibii-tickets-2006360017823
+    doors: "18:00"
+    status: scheduled
+    age: null
+    unsure: [price.max]
+    note: "'6PM Doors, 7PM Show'; agenda Doors 06:00 PM / Show 07:00 PM. 'From' price: only the lowest tier shown."
+  - date: "2027-01-16"
+    starts: ["19:00"]
+    room: null
+    page: https://www.eventbrite.com/e/brass-queens-tae-the-neighborly-and-alysha-brilla-tickets-2006132870419
+    event_url: https://www.eventbrite.com/e/brass-queens-tae-the-neighborly-and-alysha-brilla-tickets-2006132870419
+    title_raw: "Brass Queens, TAE & the Neighborly, and Alysha Brilla"
+    event_name: "Brass Queens, TAE & the Neighborly, and Alysha Brilla"
+    performers: [Brass Queens, TAE & The Neighborly, Alysha Brilla]
+    performers_from: lineup
+    price: {free: false, min: 25.95, max: 25.95, text: "$25.95"}
+    ticket_url: https://www.eventbrite.com/e/brass-queens-tae-the-neighborly-and-alysha-brilla-tickets-2006132870419
     doors: "18:00"
     status: scheduled
     age: null
     unsure: []
-    note: "Detail: 'Sunday, December 27 - Starts at 7 PM'; overview '6PM Doors, 7PM Show'; agenda Doors 06:00 PM, SHOW 07:00 PM. 'All sales final, two item minimum per attendee'. No lineup section. Same night also listed: The Black Soul Experience 9:00 PM and 11:00 PM (separate listings, Free)."
+    note: "7 PM - 10 PM; '6PM Doors, 7PM Show'; Lineup section lists the three acts without roles"
+  - date: "2027-01-02"
+    starts: ["15:00"]
+    room: null
+    page: https://www.eventbrite.com/e/seven-teller-phish-at-msg-pre-party-tickets-1999397885899
+    event_url: https://www.eventbrite.com/e/seven-teller-phish-at-msg-pre-party-tickets-1999397885899
+    title_raw: "Seven Teller (Phish at MSG Pre-Party)"
+    event_name: "Seven Teller (Phish at MSG Pre-Party)"
+    performers: [Seven Teller]
+    performers_from: lineup
+    price: {free: false, min: 25.95, max: 25.95, text: "$25.95"}
+    ticket_url: https://www.eventbrite.com/e/seven-teller-phish-at-msg-pre-party-tickets-1999397885899
+    doors: "14:00"
+    status: scheduled
+    age: null
+    unsure: []
+    note: "'2:00 PM Doors, 3:00 PM Show'; Lineup section names Seven Teller"

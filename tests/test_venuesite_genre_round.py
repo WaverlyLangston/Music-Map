@@ -88,3 +88,10 @@ def test_livenation_drops_second_listing(monkeypatch):
     out = L.collect(ctx, {})
     assert [o["title"] for o in out] == ["Almost Queen: A tribute", "Other Show"]
     assert out[0]["start"] == "2026-12-15T20:00" and ctx.stats["second_listings_dropped"]
+
+
+def test_charge_applies_only_on_named_days():
+    c = eventbrite_org.charge_applies
+    t = "$10 Music Charge Fridays, Saturdays, and holiday Sundays"
+    assert c(t, "2027-01-08") is True and c(t, "2027-01-10") is False and c(t, "2027-01-17") is None
+    assert c("$15 music charge", "2027-01-10") is True
