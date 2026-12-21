@@ -1,0 +1,56 @@
+{
+ "run_id": "50740761309",
+ "venue_id": "v_ad00b3f6578d",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-21T06:15:33.153668+00:00",
+ "robots_disallowed_requests": 1,
+ "link_census": {
+  "pages": 26,
+  "pages_with_act_links": 11,
+  "act_link_kinds": {
+   "instagram.com": 22
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [
+  "https://www.eventbrite.com/api/v3/destination/events/?event_ids=2005722780830%2C1141133554179%2C2006860231977%2C1592135573359%2C1708658767369%2C2004976521749%2C2005947288338%2C2007175066656%2C2006837494970%2C2006139181295%2C2004497346523%2C2006838271292%2C2004460160298&page_size=50&include_parent_events=true"
+ ],
+ "observations": 3,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "eventbrite_music",
+   "items": 3,
+   "obs": 3,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 28,
+ "bytes": 2937338,
+ "seconds": 54.5,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 28
+ },
+ "errors": [],
+ "health_flags": [
+  "count_drop 2->0",
+  "no_in_window_events"
+ ]
+}
