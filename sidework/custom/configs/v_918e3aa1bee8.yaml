@@ -2,7 +2,7 @@
 # Kept out of config/venuesites until vetted.
 venue_id: v_918e3aa1bee8
 name: Kaufman Music Center
-config_version: 4
+config_version: 5
 status: building
 min_interval: 2
 sources:
@@ -19,6 +19,7 @@ sources:
     time_text: strong
     event_url: '@href'
   exclude_title_all: \bclosed\b|holiday break|^mentor sessions\b|^selected shorts\b|\bcomedy\b
+  retry_empty: 20
   offers:
     skip: subscription|/packages/
     age: for ages \d+\s*[-–]\s*\d+
@@ -28,4 +29,5 @@ note: 'Whole-building calendar (Merkin Hall and the school halls): month grid, o
   each event page read for price (JSON-LD only) and the single-event ticket link (not subscription packages). v3: the
   JSON-LD performer, which repeats the event title, is not taken. v4: price and ticket link from the event page''s JSON-LD
   offers with subscription/package offers skipped, ranges like "25-89" read, and "For ages 4-11" kept as age text (the
-  contract has no value for a children''s age range, so age_restriction stays blank).'
+  contract has no value for a children''s age range, so age_restriction stays blank). v5: a month page with no events (seen in 3 of 6 runs, a
+  short 12 KB answer) is fetched once more after 20 seconds.'

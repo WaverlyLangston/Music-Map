@@ -21,7 +21,7 @@ from bs4 import BeautifulSoup
 
 from .. import adapters as AD
 
-VERSION = 2
+VERSION = 3
 
 
 def _urls(cfg: dict) -> list[tuple[str, int, int]]:
@@ -43,6 +43,14 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if not p.ok:
             continue
         soup = BeautifulSoup(p.body, "lxml")
+        if cfg.get("retry_empty") and not soup.select(h["item"]):
+            # opt-in (Kaufman, 2026-12-21): the site sometimes answers 200 with a short page that has no events;
+            # wait and fetch the month once more, uncached (a 200 page, not a block)
+            import time
+            time.sleep(float(cfg["retry_empty"]))
+            p2 = ctx.get(url, max_age_h=0)
+            if p2.ok:
+                p, soup = p2, BeautifulSoup(p2.body, "lxml")
         skip = {id(x) for x in soup.select(h["skip_cell"])} if h.get("skip_cell") else set()
         for cell in soup.select(h["day_cell"]):
             if id(cell) in skip:
