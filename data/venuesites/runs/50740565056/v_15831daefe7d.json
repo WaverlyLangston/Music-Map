@@ -1,0 +1,63 @@
+{
+ "run_id": "50740565056",
+ "venue_id": "v_15831daefe7d",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-21",
+ "offline": false,
+ "finished_at": "2026-12-21T06:10:24.365768+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 27,
+  "pages_with_act_links": 5,
+  "act_link_kinds": {
+   "instagram.com": 4,
+   "spotify.com": 2
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 20,
+ "in_window": 20,
+ "per_source": [
+  {
+   "adapter": "squarespace_events",
+   "items": 20,
+   "obs": 20,
+   "in_window": 20,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.0,
+  "performers": 0.0,
+  "ticket_url": 0.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "squarespace",
+  "squarespace_events"
+ ],
+ "requests": 27,
+ "bytes": 10207315,
+ "seconds": 52.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 27
+ },
+ "errors": [],
+ "health_flags": []
+}
