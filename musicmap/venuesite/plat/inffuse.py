@@ -16,7 +16,7 @@ from datetime import datetime, time, timezone
 
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3
 BROKER = "https://broker.eventscalendar.co/api/{type}/next"
 
 
@@ -32,18 +32,22 @@ def items_from(evs: list[dict], src: str, fetched_at: str | None, price_from_des
               "event_url": e.get("event_link") or None, "ticket_url": e.get("tickets_link") or None,
               "room": None}
         if price_from_description:
-            pl = price_line([ln for ln in [it["title"]] if re.search(r"no cover|\$\d|\(free!?\)", ln, re.I)]
+            # v3 (2026-12-21): a title that ends '- FREE' / '| Free!' also states the price
+            free_rx = r"\bno cover\b|\(free!?\)|[-|]\s*free!?\s*$"
+            pl = price_line([ln for ln in [it["title"]] if re.search(r"no cover|\$\d|" + free_rx, ln, re.I)]
                             + html_lines(desc))
             if pl:
                 it["price_text"] = pl
-                if re.search(r"\bno cover\b|\(free!?\)", pl, re.I) and not re.search(r"\$\s?\d", pl):
+                if re.search(free_rx + r"|\bfree (?:show|to the public)\b", pl, re.I) and not re.search(r"\$\s?\d", pl):
                     it["free"] = True
         # v2 (round 2): an Eventbrite link given in the description ("Tix ... : https://X.eventbrite.com") is the
         # event's ticket link
         if not it["ticket_url"]:
             m = re.search(r"https?://[\w.-]*eventbrite\.com[^\s\"'<>]*", desc)
             if m:
-                it["ticket_url"] = m.group(0).rstrip(".,)")
+                # v3: a Google Calendar redirect ('google.com/url?q=<link>&sa=D&...') wraps the link; cut its tail
+                u = re.split(r"&(?:amp;)?(?:sa|source|usd|usg|ust)=", m.group(0))[0]
+                it["ticket_url"] = u.rstrip(".,)")
                 it["ticket_platform"] = "eventbrite"
         out.append(it)
     return out
