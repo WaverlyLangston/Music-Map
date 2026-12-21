@@ -16,6 +16,8 @@ Each listing then gets one decision with a reason code, following docs/events/mu
   M1  kept only with clear live-music evidence in the title, description or tags (band, concert, jam, songwriters,
       a genre, instruments, ...). Eventbrite's "Music" category alone is not enough (DJ parties use it too).
   none  no music evidence: out
+  M4  filed by the organizer as Theatre or Dance: out unless the title or tags themselves bill music (v2; songs
+      and a singer in a play's credits make a musical, not a concert)
 Dropped listings are not returned. Every decision, kept or dropped, is written to
 data/venuesites/musicfilter/<venue_id>.csv (title, url, Eventbrite category, decision, reason, the matched words with a
 few words around them), so a checker can confirm both sides. Descriptions themselves go to the private store only.
@@ -32,7 +34,7 @@ import re
 
 from . import eventbrite_org as EO
 
-VERSION = 1
+VERSION = 2
 DEST_API = "https://www.eventbrite.com/api/v3/destination/events/"
 SC_API = "https://www.eventbrite.com/api/v3/events/{eid}/structured_content/"
 
@@ -71,7 +73,8 @@ LIVE = re.compile(r"\b(live music|live band|live bands|band|bands|concert|concer
                   r"original music|original songs|songs|music by|musical guests?|live performances? (?:by|from)|"
                   r"performing (?:songs|music|originals)|plays? (?:music|songs|guitar|piano))\b", re.I)            # M1
 # performance words: someone plays or sings here (a genre name alone is not this)
-ACT = re.compile(r"\b(live music|live band|live bands|band|bands|concert|concerts|gig|jam|jams|jam session|open jam|"
+ACT = re.compile(r"\b(live music|live band|live bands|band|bands|concert|concerts|gig|jam session|open jam|jazz jam|"
+                 r"music jam|jam night|jam band|"
                  r"music open mic|songwriters?|singer[- ]songwriters?|singers?|vocalists?|choir|chorus|a cappella|"
                  r"orchestra|ensemble|quartet|quintet|big band|recital|musicians?|guitar\w*|bassist|drummers?|"
                  r"pianist|keyboardist|sax\w*|trumpet\w*|violin\w*|cellist|fiddle|banjo|mandolin|harp|"
@@ -133,6 +136,10 @@ def classify(title: str, desc: str, tags: dict) -> tuple[str, str, list[str]]:
         billed = len(acts) >= 1 and (len(acts) >= 2 or music_cat)
     else:
         billed = bool(acts) and (len(strong_live) >= 2 or music_cat)
+    # the organizer filed it as theatre or dance: songs or a singer in the credits make a musical, not a concert (M4);
+    # kept only when the title or the organizer's tags themselves bill music
+    if re.search(r"\b(theatre|theater|dance|musical|opera)\b", sub, re.I) and not ACT.search(f"{title} {otags}"):
+        return "drop", f"M4_filed_as_{sub.lower().replace(' ', '_')}", ev(THEATRE) + ev(DANCE) + ev(ACT)[:2]
     if other_head and not billed:
         return "drop", "M4_M6_not_music:" + (_words(THEATRE, head) + _words(DANCE, head) + _words(OTHER, head)
                                              + ([sub] if sub else []))[0], ev(THEATRE) + ev(DANCE) + ev(OTHER)
