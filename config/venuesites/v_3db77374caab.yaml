@@ -1,0 +1,13 @@
+# vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
+venue_id: v_3db77374caab
+name: Branded Saloon
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: ical
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://calendar.google.com/calendar/ical/brandedsaloon%40gmail.com/public/basic.ics
+note: "Public Google Calendar behind the site's Events link (embed src brandedsaloon@gmail.com). Mostly drag, karaoke, comedy and trivia; a few live-music nights."

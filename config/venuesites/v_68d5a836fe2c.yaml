@@ -1,0 +1,14 @@
+# vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
+venue_id: v_68d5a836fe2c
+name: Lucky 13 Saloon
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: eventbrite_org
+    tier: 2
+    url_role: third_party_listing
+    organizer_id: '115805969741'
+    organizer_url: https://www.eventbrite.com/o/115805969741
+    charge_from_page: true
+note: "Trial: the venue's own page is flyer images; some shows link to this organizer (Lucky 13 Saloon), others to promoters."

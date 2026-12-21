@@ -1,0 +1,12 @@
+# vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
+venue_id: v_3025de347868
+name: Jalopy Tavern
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: viewcy
+    tier: 2
+    url_role: venue_calendar
+    org: jalopytheatre
+note: "Jalopy's performances calendar (jalopytheatre.netlify.app/performances) is fed by Viewcy (org jalopytheatre), which also lists workshops and lessons."
