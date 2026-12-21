@@ -8,9 +8,9 @@ rooms: {"Dizzy's": v_1998562feca1, "Main Stage Performances": v_f58690b5041b}
 sources:
   - adapter: bespoke
     bespoke: jalc
-    adapter_version: 3     # 2026-12-16: every month in the window, not only the one on screen
+    adapter_version: 4     # 2026-12-21: Main Stage LINEUP: paragraph + bold title act (v3 2026-12-16: every month)
     tier: 4
     url_role: venue_calendar
     per_performance: true
     url: https://jazz.org/concerts-events/calendar/
-note: "calendar cells = performances (current month only, past days hidden); ticketing.jazz.org production pages add lineups. JSON-LD on /dizzys/ is one event per run (undercounts). v2: each performance page read for its seating price (Dizzy's) and Sold Out; Main Stage prices are JS-only (seat map), left empty. Dizzy's Club v_1998562feca1 is collected here (room map)."
+note: "calendar cells = performances (current month only, past days hidden); ticketing.jazz.org production pages add lineups. JSON-LD on /dizzys/ is one event per run (undercounts). v2: each performance page read for its seating price (Dizzy's) and Sold Out; Main Stage prices are JS-only (seat map), left empty: accepted blank with the ticket link (Waverly 2026-12-21, QUEUE w-5). v4: Main Stage 'LINEUP:' paragraphs and bold title acts. Dizzy's Club v_1998562feca1 is collected here (room map)."

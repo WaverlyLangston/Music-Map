@@ -9,7 +9,9 @@ Each production's ticketing page (once per production, robots allow it) adds the
 ("Name, instrument" lines) when it has one, plus a "With special guests:" block after it. v2: each performance's
 ticketing page is read (cfg `per_performance: true`) for its price — the server-rendered seating options
 ("Table Seating: $30.00 - $60.00"; Dizzy's) — and "Sold Out!". Main Stage seat maps render their prices in JS only,
-so Main Stage price stays empty. Crawl-delay 10 s.
+so Main Stage price stays empty (accepted blank with the ticket link, Waverly 2026-12-21). v4 (Main Stage only):
+a bold 'LINEUP:' paragraph is read, and a title that the page's description sets in bold is the headliner
+(`main_stage_lineup`, `title_act`); players named only in the prose are not guessed (VS13). Crawl-delay 10 s.
 """
 from __future__ import annotations
 
@@ -160,6 +162,49 @@ def parse_lineup(html: str) -> tuple[list[dict], str | None, str | None]:
     return perfs, title, desc
 
 
+MAIN_STAGE = "Main Stage Performances"
+
+
+def main_stage_lineup(html: str) -> tuple[list[dict], set[str]]:
+    """v4, Main Stage pages only (Dizzy's keeps parse_lineup): (a) a bold 'LINEUP:' heading inside a paragraph followed by
+    '<strong>Name</strong>, instrument' lines split by <br> (Elio Villafranca: Florentina); (b) the names the
+    description sets in bold (<strong>), used only to confirm that a title is an act (`main_stage_items`)."""
+    soup = BeautifulSoup(html, "lxml")
+    box = soup.select_one(".tn-event-detail__performance-details-container") or soup
+    bold = {re.sub(r"[\s\xa0]+", " ", _txt(b)).strip(" ,.") for b in soup.find_all("strong")} - {""}
+    h = next((x for x in box.find_all("strong") if re.fullmatch(r"line\s*-?\s*up:?", _txt(x), re.I)), None)
+    if h is None or h.parent is None or h.parent.name != "p":
+        return [], bold
+    par = BeautifulSoup(str(h.parent), "lxml").p
+    first = next(x for x in par.find_all("strong") if re.fullmatch(r"line\s*-?\s*up:?", _txt(x), re.I))
+    first.decompose()
+    for br in par.find_all("br"):
+        br.replace_with("\x00")
+    perfs = []
+    for line in par.get_text("").split("\x00"):
+        line = re.sub(r"[\s\xa0]+", " ", line).strip(" ,")
+        if not line:
+            continue
+        name, _, inst = (x.strip() for x in line.partition(","))
+        if re.fullmatch(r"(tbd|tba|tbc)\.?", name, re.I):
+            continue
+        if not inst or len(name.split()) > 9:          # a lineup line is 'Name, instrument'; prose ends the block
+            break
+        perfs.append({"name": name, "instrument": inst or None, "role": "unknown", "guest": False})
+    return perfs, bold
+
+
+ACT_TITLE_RX = re.compile(r"^(?P<act>[^:]+?)(?:\s+(?:and|&)\s+Friends)?(?::.*)?$", re.I)
+
+
+def title_act(title: str, bold: set[str]) -> str | None:
+    """Main Stage title as the headliner only when the page's description sets that same name in bold
+    ('Dianne Reeves', 'Emmet Cohen and Friends' -> Emmet Cohen, 'Eliane Elias: Jobim Centennial Celebration')."""
+    m = ACT_TITLE_RX.match(re.sub(r"\s+", " ", title or "").strip())
+    act = m.group("act").strip() if m else None
+    return act if act and act in bold else None
+
+
 ZONE_RX = re.compile(r"(?:Table|Bar|General|Reserved|Standing)[A-Za-z ]*:\s*\$\s?(\d+(?:\.\d\d)?)(?:\s*-\s*\$\s?(\d+(?:\.\d\d)?))?")
 
 
@@ -204,10 +249,15 @@ def title_spelling(name: str, title: str) -> str:
 
 
 def items_for(cells: list[dict], prods: dict[str, tuple], src: str, fetched_at: str | None,
-              prices: dict | None = None) -> list[dict]:
+              prices: dict | None = None, ms: dict | None = None) -> list[dict]:
     items = []
     for c in cells:
         perfs, _, desc = prods.get(c["production"], ([], None, None))
+        if c.get("room") == MAIN_STAGE and ms is not None:
+            mp, bold = ms.get(c["production"], ([], set()))
+            perfs = perfs or mp
+            if not perfs and not HOUSE_RX.search(c["title"]) and (act := title_act(c["title"], bold)):
+                perfs = [{"name": act, "role": "headliner", "instrument": None, "name_basis": "title_pattern"}]
         perfs = [{**p, "name": title_spelling(p["name"], c["title"])} for p in perfs]
         if perfs and (perfs[0]["name"].split(",")[0].lower() in c["title"].lower()):
             perfs = [{**p, "role": title_role(p["name"], i, perfs[0]["name"], c["title"])} for i, p in enumerate(perfs)]
@@ -245,6 +295,11 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 continue
             q = ctx.get(c["ticket_url"], max_age_h=24)
             prods[c["production"]] = parse_lineup(q.body) if q.ok else ([], None, None)
+    ms = {}                                                  # v4: Main Stage lineup reading
+    for c in cells:
+        if c.get("room") == MAIN_STAGE and c["production"] not in ms:
+            q = ctx.get(c["ticket_url"], max_age_h=24)
+            ms[c["production"]] = main_stage_lineup(q.body) if q.ok else ([], set())
     prices = {}
     if cfg.get("per_performance"):
         for c in cells:
@@ -253,4 +308,4 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 prices[c["ticket_url"]] = parse_price(q.body)
                 if c["production"] not in prods or not prods[c["production"]][0]:
                     prods[c["production"]] = parse_lineup(q.body)
-    return items_for(cells, prods, p.url, p.fetched_at, prices)
+    return items_for(cells, prods, p.url, p.fetched_at, prices, ms)
