@@ -1,0 +1,3 @@
+# Young Ethel's (v_bc6ca0a06ebf) — acceptance, 2026-12-20, checker agent (genre round)
+
+First check (side drafts batch) failed: performers blank on 4 "//" bills. Fixed (v3/v4: each act of a "//" bill; single show titles give no performers). Re-check: 7/7 January rows right on date, start, title and performers; price, ticket, doors and age are not on the page and stay blank; the page lists nothing after January 4. Runs 50709087738 / 50709263056 stable. Watch: a stand-up show tagged "(Music)" (Dec 30); v5 drops stand-up and comedy lines. Notes: [genre-round-recheck.md](genre-round-recheck.md), [genre-round-side-drafts.md](genre-round-side-drafts.md).

@@ -41,7 +41,6 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | d-5 | Hart Bar `v_351185187144` | duet | browser | open | ' X ' bills; Google Calendar embed needs a browser to check | same |
 | d-6 | Madame X `v_06877e8e18b6` | duet | browser | open | No music event in December; check when it lists one | [future-work.md](venuesites/future-work.md) 10 |
 | d-7 | Bar LunAtico `v_f2e9032588bb` | cloud | fetch | open | Lists no January–February night yet (run 2026-12-20: 0 in window). Re-run after it posts January, with jf-3; then doors on ticketed shows and "Group: members" roles; re-check | [acceptance](venuesites/acceptance/v_f2e9032588bb.md) |
-| d-8 | Groove `v_e4dbe1c630bb` | cloud | fetch | checked-out cloud genre-round, 2026-12-20 | Series dates added (77 shows, all real). Check 2026-12-20 failed on Sunday prices ($10 Fri/Sat charge applied) and two performer gaps; fixed (config v6); re-check pending | [decisions-log](venuesites/decisions-log.md) |
 | d-9 | Sour Mouse `v_30b93abfc57d` | duet | browser | open | Full-calendar count needs a browser | same |
 | d-10 | The Bitter End `v_2eb63c71f7e1` | cloud | fetch | open | One unparseable lineup line; re-check | [acceptance](venuesites/acceptance/v_2eb63c71f7e1.md) |
 | d-11 | JALC Main Stage (room of `v_f58690b5041b`) | cloud | fetch | open | Waits on w-5 | [acceptance](venuesites/acceptance/v_f58690b5041b.md) |
@@ -102,7 +101,6 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | side-b161cc | The Stone Pony `v_b161cc0a6ef7` (EventON (html)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
 | side-a4ac7c | The Urbane Arts Club `v_a4ac7ccf4ad2` (Wix (wix_warmup)) | cloud | fetch | checked-out vet-drafts session, 2026-12-16 | Hand check in progress on branch `vet-drafts`; then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
 | side-6e3b29 | Trinity Lutheran Church `v_6e3b29884ee3` (custom (text_lines)) | cloud | fetch | checked-out vet-drafts session, 2026-12-16 | Hand check in progress on branch `vet-drafts`; then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
-| side-bc6ca0 | Young Ethel's `v_bc6ca0a06ebf` (custom (wp_cards)) | cloud | fetch | checked-out cloud genre-round, 2026-12-20 | Genre check 2026-12-20 failed: performers blank on 4 "//" bills (the v2 name strip ran first); fixed in v3, re-check pending | [custom](../sidework/custom/) |
 | side-f52387 | Zürcher Gallery `v_f5238798bc2f` (custom (text_lines)) | cloud | fetch | checked-out vet-drafts session, 2026-12-16 | Hand check in progress on branch `vet-drafts`; then full acceptance; then move the config to `config/venuesites/` | [custom](../sidework/custom/) |
 ## 4. New venues
 ### On platforms with a collector (config only)
@@ -155,6 +153,8 @@ Venue lists per batch: [queue-batches.csv](queue-batches.csv). Checking a batch 
 ## Done
 | id | Item | Done | Result |
 |---|---|---|---|
+| d-8 | Groove `v_e4dbe1c630bb` | done 2026-12-20 | Accepted (genre round): every Eventbrite series date (77 shows); Sunday prices fixed ([acceptance](venuesites/acceptance/v_e4dbe1c630bb.md)) |
+| side-bc6ca0 | Young Ethel's `v_bc6ca0a06ebf` | done 2026-12-20 | Accepted (genre round) after the "//" bill fix; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_bc6ca0a06ebf.md)) |
 | d-1 | The Broadway `v_e0d76377327e` | done 2026-12-20 | Accepted (genre round): 4/4 shows, every field right ([acceptance](venuesites/acceptance/v_e0d76377327e.md)) |
 | d-2 | Bowery Palace `v_243bc57fa4f4` | done 2026-12-20 | Accepted (genre round): event pages read; 35/35 shows, 11/11 rows right on every field ([acceptance](venuesites/acceptance/v_243bc57fa4f4.md)) |
 | d-13p | Purgatory `v_a1179def54d7` | rejected 2026-12-20 | No source: its Eventbrite organizer lists no shows and the site lists none itself ([rejected.md](venuesites/rejected.md)) |

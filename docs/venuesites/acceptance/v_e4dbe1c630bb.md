@@ -56,3 +56,8 @@ No invented dates were found. Recall is ≥98% on everything I checked.
 - **N5. Free reservation pages as ticket_url.** On Free Groove series, the Eventbrite page is a general-admission reservation ("This is a general admission reservation…"). Under the rule that reservation links are not ticket links, this is arguable. I left it unscored because it is the venue's own booking channel and the contract accepted it in earlier rounds. The coordinator should decide.
 - **N6. Brass Queens, Jan 16.** All three acts are marked "headliner". The Lineup section lists them without roles, so co-headlining is acceptable.
 
+
+## Re-check 2026-12-20 (after config v6, eventbrite_org v8): accepted
+Fixes confirmed 3/3 (Sunday prices blank; Seven Teller and 1 Hit Summer performers); Friday Black Soul Experience,
+Sonic Bullet, Siibii, Michael Williams right on every field; UNLTD dates match its picker. Runs 50707675350 /
+50708353257 stable. Notes: [genre-round-recheck.md](genre-round-recheck.md).

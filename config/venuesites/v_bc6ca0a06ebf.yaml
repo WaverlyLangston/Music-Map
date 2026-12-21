@@ -1,9 +1,9 @@
 # Young Ethel's: side work (vet-venue-map-work), custom site (hand-built React page rendered on the server). Rough
-# draft, not vetted. Kept out of config/venuesites until vetted.
+# draft; accepted 2026-12-20 (genre round checker). v5: stand-up / comedy lines dropped even when tagged (Music).
 venue_id: v_bc6ca0a06ebf
 name: Young Ethel's
-config_version: 4
-status: building
+config_version: 5
+status: accepted
 min_interval: 2
 sources:
 - adapter: wp_cards
@@ -19,7 +19,7 @@ sources:
     date_in_ancestor: time.font-black
   range_ampm: true          # v2: '3-6pm' starts at 3pm
   include_title: \(music\)\s*$
-  exclude_title_all: ^tba\b|\btrivia\b|\bkaraoke\b|open mic
+  exclude_title_all: ^tba\b|\btrivia\b|\bkaraoke\b|open mic|\bstand-?up\b|\bcomedy\b
   title_performers:
     patterns: ['^(?:.*?\bfeat\.?\s+)?(?P<headliner>.+?//.+?)\s*(?:\(music\))?\s*$']
     sep: \s*//\s*
