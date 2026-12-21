@@ -21,7 +21,7 @@ from bs4 import BeautifulSoup
 
 from .. import adapters as AD
 
-VERSION = 3
+VERSION = 4
 
 
 def _urls(cfg: dict) -> list[tuple[str, int, int]]:
@@ -72,6 +72,12 @@ def collect(ctx, cfg: dict) -> list[dict]:
     return AD.detail_pass(ctx, cfg, items)
 
 
+_ROSTER = re.compile(r"^((?:[A-ZÀ-Ý][\w.'’-]+)(?:\s+(?:de|da|van|von|del|la|le|[A-ZÀ-Ý][\w.'’-]+)){1,4}),\s*"
+                     r"(piano|violin|viola|cello|double bass|bass|bassoon|trumpet|trombone|french horn|horn|flute|"
+                     r"oboe|clarinet|saxophones?|guitar|drums|percussion|harp|organ|harpsichord|mezzo-soprano|soprano|"
+                     r"alto|tenor|bass-baritone|baritone|countertenor|conductor|vocals?|voice|accordion|tuba|mandolin)\.?$")
+
+
 def _num(x) -> list[float]:
     return [float(v) for v in re.findall(r"\d+(?:\.\d+)?", str(x or ""))]
 
@@ -102,6 +108,22 @@ def _offers_pass(ctx, cfg: dict, items: list[dict]) -> list[dict]:
         tk = next((str(o["url"]).strip() for o in keep if o.get("url")), None)
         if tk and not it.get("ticket_url"):
             it["ticket_url"] = tk
+        if oc.get("roster") and not it.get("performers"):
+            soup = BeautifulSoup(p.body, "lxml")
+            box = soup.select_one(oc.get("roster_scope") or "#event .description")
+            if box is not None:
+                low = (it.get("title") or "").lower()
+                ppl = []
+                for ln in box.get_text("\n", strip=True).split("\n"):
+                    m = _ROSTER.match(ln.strip())
+                    if m:
+                        n = m.group(1).strip()
+                        ppl.append({"name": n, "role": "headliner" if n.lower() in low else "band",
+                                    "instrument": m.group(2).lower()})
+                if ppl and not any(x["role"] == "headliner" for x in ppl):
+                    for x in ppl:
+                        x["role"] = "headliner"
+                it["performers"] = ppl
         if oc.get("age"):
             m = re.search(oc["age"], str(n.get("description") or ""), re.I)
             if m:

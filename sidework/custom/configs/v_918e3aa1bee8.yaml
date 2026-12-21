@@ -2,7 +2,7 @@
 # Kept out of config/venuesites until vetted.
 venue_id: v_918e3aa1bee8
 name: Kaufman Music Center
-config_version: 5
+config_version: 6
 status: building
 min_interval: 2
 sources:
@@ -18,10 +18,11 @@ sources:
     title: span.title
     time_text: strong
     event_url: '@href'
-  exclude_title_all: \bclosed\b|holiday break|^mentor sessions\b|^selected shorts\b|\bcomedy\b
+  exclude_title_all: \bclosed\b|holiday break|^mentor sessions\b|^selected shorts\b|\bcomedy\b|\bfred astaire\b|\bballroom\b
   retry_empty: 20
   offers:
     skip: subscription|/packages/
+    roster: true
     age: for ages \d+\s*[-–]\s*\d+
 note: 'Whole-building calendar (Merkin Hall and the school halls): month grid, one link per event with its time and title;
   the day cell holds only the day number, so the month comes from the URL. No performers split from titles yet; prices are
@@ -30,4 +31,5 @@ note: 'Whole-building calendar (Merkin Hall and the school halls): month grid, o
   JSON-LD performer, which repeats the event title, is not taken. v4: price and ticket link from the event page''s JSON-LD
   offers with subscription/package offers skipped, ranges like "25-89" read, and "For ages 4-11" kept as age text (the
   contract has no value for a children''s age range, so age_restriction stays blank). v5: a month page with no events (seen in 3 of 6 runs, a
-  short 12 KB answer) is fetched once more after 20 seconds.'
+  short 12 KB answer) is fetched once more after 20 seconds. v6 (checker acc-recheck-2): the Fred Astaire ballroom dance showcase
+  is dropped; the event page''s "Name, instrument" roster lines are the performers.'

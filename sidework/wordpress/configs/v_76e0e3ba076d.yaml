@@ -1,6 +1,6 @@
 venue_id: v_76e0e3ba076d
 name: 54 Below
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -25,4 +25,5 @@ sources:
     artist_name: h4
 note: 'month grid, one li per performance; LIVESTREAM rows are the online stream of an in-room show; no performers split from titles yet (many but not all titles start with the performer and a colon). v2 (2026-12-21, checker acc-batch-2): each event page read once for the night''s doors (its showtime link), the
   main price line (fee notes are not prices), the food and drink minimum, and the Featuring names (a "(Jan 4 only)" artist
-  counts on that night only)'
+  counts on that night only). v3 (checker acc-recheck-2): producer, director and writer cards are not performers; a name written as a
+  line under Featuring is read; a double bills late show takes its own prices'

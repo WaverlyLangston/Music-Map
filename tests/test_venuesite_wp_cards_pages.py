@@ -19,3 +19,21 @@ def test_54below_page_fields():
     assert [p["name"] for p in out["performers"]] == ["David Yazbek", "Thom Sesma", "Eddie Cooper"]
     other = page_fields(PAGE, {"date": "2027-03-02", "ticket_url": "https://t.example/ticket/#/instances/B"}, PG)
     assert [p["name"] for p in other["performers"]] == ["David Yazbek", "Eddie Cooper"]
+
+
+PAGE2 = """<div class="pricing"><h3>Pricing</h3><p>7pm:</p><ul><li>$30.50 (includes $5.50 in fees) – $63.50 (includes
+$8.50 in fees)</li></ul><p>9:30pm:</p><ul><li>$19.50 (includes $4.50 in fees) – $52.50 (includes $7.50 in fees)</li>
+<li>$25 Food &amp; Beverage Minimum</li></ul></div>
+<div class="featured-artists"><div class="artist"><h4>Andy Delgado</h4><h5 class="role">Producer/Director</h5></div>
+<div class="artist"><h4>Sophia Leverett</h4></div>
+<div class="artist no-headshot"><p><a href="/artists/mia/">Mia Zottolo</a> Emcee/Prod/Dir</p></div>
+<div class="artist no-headshot"><p><a href="/artists/leo/">Leo Ash Evens</a> Producer/Director</p></div></div>"""
+
+
+def test_54below_late_show_prices_and_roles():
+    out = page_fields(PAGE2, {"date": "2027-02-09", "start_hhmm": "21:30"}, PG)
+    assert (out["price_min"], out["price_max"]) == (19.5, 52.5)
+    assert out["minimum_text"].startswith("$25")
+    assert [p["name"] for p in out["performers"]] == ["Sophia Leverett", "Mia Zottolo"]
+    early = page_fields(PAGE2, {"date": "2027-02-09", "start_hhmm": "19:00"}, PG)
+    assert (early["price_min"], early["price_max"]) == (30.5, 63.5)

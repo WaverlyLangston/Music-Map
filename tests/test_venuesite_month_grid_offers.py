@@ -29,3 +29,24 @@ def test_offers_skip_packages_and_ranges():
     assert (out["price_min"], out["price_max"]) == (25.0, 89.0)
     assert out["ticket_url"] == "https://t.example.org/6410/6412"
     assert out["age_text"] == "For ages 4-11"
+
+
+ROSTER = ('<div id="event"><div class="description"><p>Intro text, with a comma.</p><p>Benjamin Pawlak, piano<br>'
+          'Julian Gonzalez, bassoon<br>Hava Polinsky, violin</p><p>BENJAMIN PAWLAK – Sonata for Bassoon</p></div></div>'
+          '<script type="application/ld+json">{"@type":"MusicEvent","name":"Benjamin Pawlak Three Sonatas",'
+          '"startDate":"%sT19:30","offers":{"@type":"Offer","name":"Tickets","price":"35","url":"https://t/6565/6566"}}'
+          '</script>')
+
+
+class _CtxR:
+    def get(self, url):
+        return _P(ROSTER % AD.WINDOW_START.isoformat())
+
+
+def test_offers_roster_lines():
+    cfg = {"offers": {"roster": True}}
+    it = {"title": "Benjamin Pawlak Three Sonatas", "date": AD.WINDOW_START.isoformat(), "event_url": "https://e/1"}
+    out = MG._offers_pass(_CtxR(), cfg, [it])[0]
+    assert [(p["name"], p["role"]) for p in out["performers"]] == [
+        ("Benjamin Pawlak", "headliner"), ("Julian Gonzalez", "band"), ("Hava Polinsky", "band")]
+    assert out["price_min"] == 35
