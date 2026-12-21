@@ -1,0 +1,64 @@
+{
+ "run_id": "50707675350",
+ "venue_id": "v_e4dbe1c630bb",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-27",
+ "offline": false,
+ "finished_at": "2026-12-21T01:33:34.858106+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 112,
+  "pages_with_act_links": 30,
+  "act_link_kinds": {
+   "spotify.com": 28,
+   "instagram.com": 15,
+   "youtube.com": 5,
+   "linktr.ee": 3
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 122,
+ "in_window": 77,
+ "per_source": [
+  {
+   "adapter": "eventbrite_org",
+   "items": 122,
+   "obs": 122,
+   "in_window": 77,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.182,
+  "price_min": 0.844,
+  "performers": 0.974,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 134,
+ "bytes": 23325213,
+ "seconds": 269.0,
+ "cache_hits": 21,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 155
+ },
+ "errors": [],
+ "health_flags": []
+}
