@@ -48,8 +48,12 @@ def test_other_shapes():
 
 
 def test_non_lineups_give_nothing():
-    for t, s in [("Black Hole Organ Trio", "Album Release Show"), ("Sasha Dobson", "End of the year special w/ SPECIAL GUESTS!"),
+    assert _perf(_ev(12, "Black Hole Organ Trio", "Album Release Show")) == [("Black Hole Organ Trio", "headliner")]
+    for t, s in [("Richie Cannata's Monday Night Jam", "Holiday Edition"), ("Sasha Dobson", "End of the year special w/ SPECIAL GUESTS!"),
                  ("Strange Land", "for Mardis Gras & Fat Tuesday"), ("Love, Burt", "The Songs of Burt Bacharach")]:
+        if t in ("Sasha Dobson", "Strange Land"):
+            assert _perf(_ev(7, t, s)) == [(t, "headliner")]      # a title that reads as an act still leads
+            continue
         assert _perf(_ev(7, t, s)) == []
     assert title_act("Richie Cannata's Monday Night Jam") is None and title_act("Heroes For Ghosts Pink Floyd Tribute") is None
 
@@ -68,3 +72,9 @@ def test_unsplittable_line_is_one_bill_string():
 def test_other_venues_keep_v4_reading():
     cfg = {k: v for k, v in CFG.items() if k != "support_forms"}
     assert _perf(_ev(10, "Fredi Shehadi Live", "W/FW/Josh Dion,Tony Mason"), cfg) == []
+
+
+def test_two_act_title_with_one_announced():
+    assert _perf(_ev(13, "Natalie Wilson & Dennis", "Dennis Record Release Show", arts=["Natalie Wilson"])) == [
+        ("Natalie Wilson", "headliner"), ("Dennis", "headliner")]
+    assert _perf(_ev(14, "Jo Brook & Morgan Morse", None)) == []            # nothing announced: no split

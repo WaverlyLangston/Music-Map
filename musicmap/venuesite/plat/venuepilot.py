@@ -12,7 +12,8 @@ config: account_ids: [..]; display_time: start|door; event_url: 'https://site/#/
   'W/FW/A,B', 'W A & B', 'featuring A and B', 'HOLIDAY SHOW w/ A-B-C' (hyphens only when every part is a full name),
   'W/ Special Guest A'. The title is the headliner when it reads as an act (`title_act()`), support-line names are
   support; a line that opens with a with-marker but won't split into names becomes one performer string,
-  headliner first (Waverly, 2026-12-21). Venues without the key keep the v4 reading.
+  headliner first (Waverly, 2026-12-21). A support line that is no lineup ('Album Release Show') still marks the
+  title as the billed act; a two-act title ('A & B') with one side announced names the other (`co_bill()`). Venues without the key keep the v4 reading.
 """
 from __future__ import annotations
 
@@ -65,6 +66,24 @@ def _band_name(n: str) -> bool:
         _is_name(re.sub(r"\s+(?:and|&|of)\s+the\s+", " ", n, flags=re.I))
 
 
+def co_bill(title: str | None, arts: list[dict]) -> list[dict] | None:
+    """'Natalie Wilson & Dennis' with only Natalie Wilson announced: a two-act title whose one side is an announced
+    artist names the other act too; both lead, in title order (checker 2026-12-21)."""
+    from .squarespace_events import _is_name
+    parts = re.split(r"\s+&\s+", (title or "").strip())
+    if len(parts) != 2 or not arts:
+        return None
+    known = {_fold(a["name"]): a for a in arts}
+    if sum(_fold(x) in known for x in parts) != 1:
+        return None
+    other = next(x for x in parts if _fold(x) not in known)
+    if not _is_name(other) or NOT_ACT_RX.search(other):
+        return None
+    out = [{**known[_fold(x)], "role": "headliner"} if _fold(x) in known else
+           {"name": x, "role": "headliner", "name_basis": "title_pattern"} for x in parts]
+    return out + [{**a, "role": "support"} for a in arts if _fold(a["name"]) not in {_fold(x) for x in parts}]
+
+
 def bill_from(title: str | None, support: str | None) -> list[dict] | None:
     """v5 extended reading of a support line -> [{name, role}] in billing order, or None when the line is no lineup
     (no with-marker: 'Album Release Show', 'Winter Ball')."""
@@ -112,7 +131,9 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
                 for a in e.get("announceArtists") or [] if a.get("name")]
         bill = bill_from(e.get("name"), e.get("support"))
         if not bill:
-            return arts
+            return co_bill(e.get("name"), arts) or (
+                [{"name": h, "role": "headliner", "name_basis": "title_pattern"}]
+                if not arts and (e.get("support") or "").strip() and (h := title_act(e.get("name"))) else arts)
         if bill[0].get("name_basis") == "bill_string":
             return [*bill, *[{**a, "role": "support"} for a in arts if _fold(a["name"]) not in _fold(bill[0]["name"])]]
         by = {_fold(a["name"]): a for a in arts}
