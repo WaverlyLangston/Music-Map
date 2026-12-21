@@ -1,14 +1,19 @@
 # vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
 venue_id: v_4ace4cb0aefc
 name: New York Irish Center
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
-  - adapter: squarespace_events
-    tier: 2
-    url_role: venue_calendar
-    list_urls: [https://www.newyorkirishcenter.org/events]
-    detail: true
-    price_from: [excerpt, body]
-note: "Squarespace events collection on the venue's own site."
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.newyorkirishcenter.org/events
+  detail: true
+  price_from:
+  - excerpt
+  - body
+  include_category: \bconcerts\b
+note: 'Squarespace events collection /events. Kept: the site''s own ''CONCERTS'' category (Crossroads Concerts).
+  Social care, community, family and film listings are dropped.'

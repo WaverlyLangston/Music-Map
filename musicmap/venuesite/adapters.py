@@ -333,7 +333,19 @@ def ical_items(body_raw: str, src: str, fetched_at: str | None = None) -> list[d
         try:
             rule = rrulestr(rr, dtstart=d0)
         except (ValueError, TypeError):
-            continue
+            # Google Calendar: DTSTART;TZID=... (local, naive here) with a UTC UNTIL ("...Z") makes dateutil refuse
+            # the rule, which used to drop every instance (Branded Saloon, 2026-12-21). Read UNTIL as New York time.
+            m = re.search(r"UNTIL=(\d{8}T\d{6})Z", rr)
+            if not (m and d0.tzinfo is None):
+                continue
+            from datetime import timezone as _utc
+            from zoneinfo import ZoneInfo
+            u = datetime.strptime(m.group(1), "%Y%m%dT%H%M%S").replace(tzinfo=_utc.utc) \
+                .astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%dT%H%M%S")
+            try:
+                rule = rrulestr(rr.replace(m.group(0), f"UNTIL={u}"), dtstart=d0)
+            except (ValueError, TypeError):
+                continue
         lo = datetime.combine(WINDOW_START - timedelta(days=1), datetime.min.time())
         hi = datetime.combine(WINDOW_END + timedelta(days=2), datetime.min.time())
         if d0.tzinfo:

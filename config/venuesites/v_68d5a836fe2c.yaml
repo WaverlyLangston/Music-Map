@@ -2,13 +2,15 @@
 venue_id: v_68d5a836fe2c
 name: Lucky 13 Saloon
 config_version: 1
-status: building
+status: rejected
 min_interval: 2
 sources:
-  - adapter: eventbrite_org
-    tier: 2
-    url_role: third_party_listing
-    organizer_id: '115805969741'
-    organizer_url: https://www.eventbrite.com/o/115805969741
-    charge_from_page: true
-note: "Trial: the venue's own page is flyer images; some shows link to this organizer (Lucky 13 Saloon), others to promoters."
+- adapter: eventbrite_org
+  tier: 2
+  url_role: third_party_listing
+  organizer_id: '115805969741'
+  organizer_url: https://www.eventbrite.com/o/115805969741
+  charge_from_page: true
+note: 'Rejected 2026-12-21: the venue''s own events page is flyer images with no dates or acts in text; its shows
+  are sold by several Eventbrite organizers (this one, Revolution Booking and others), and this organizer''s titles
+  name no acts (''JAN 9 2027 LUCKY 13 PRESENTS''). See docs/venuesites/rejected.md.'

@@ -1,14 +1,20 @@
 # vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
 venue_id: v_8e392c919523
 name: Flower Cat
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
-  - adapter: squarespace_events
-    tier: 2
-    url_role: venue_calendar
-    list_urls: [https://flowercat.nyc/events]
-    detail: true
-    price_from: [excerpt, body]
-note: "Squarespace events collection on the venue's own site."
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://flowercat.nyc/events
+  detail: true
+  price_from:
+  - excerpt
+  - body
+  include_title: ^(?![\s\S]*\bkaraoke\b)[\s\S]*\b(?:jazz|bossa nova|live music|live band|band|trio|quartet|concert|songwriter|singer)\b
+  include_in_description: true
+note: Squarespace events collection /events. Mostly workshops, readings and social nights; only listings whose title
+  or text names live music are kept (live-band karaoke is karaoke, M2).

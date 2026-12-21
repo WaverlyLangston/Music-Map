@@ -1,14 +1,19 @@
 # vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
 venue_id: v_633db87e6a46
 name: Mama Tried
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
-  - adapter: squarespace_events
-    tier: 2
-    url_role: venue_calendar
-    list_urls: [https://mamatriedbk.com/upcoming-events]
-    detail: true
-    price_from: [excerpt, body]
-note: "Squarespace events collection on the venue's own site."
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://mamatriedbk.com/upcoming-events
+  detail: true
+  price_from:
+  - excerpt
+  - body
+  exclude_title_all: \bkaraoke\b|drink (?:and|&|n) draw|\bclosed\b|private event
+note: Squarespace events collection /upcoming-events ('No Tickets, No Cover, Tip the Bands'). Karaoke, drink-and-draw
+  and closures are dropped.

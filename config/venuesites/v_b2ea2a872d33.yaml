@@ -1,14 +1,20 @@
 # vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
 venue_id: v_b2ea2a872d33
 name: Soup and Sound
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
-  - adapter: squarespace_events
-    tier: 2
-    url_role: venue_calendar
-    list_urls: [https://www.soupandsound.org/upcoming-events]
-    detail: true
-    price_from: [excerpt, body]
-note: "Squarespace events collection on the venue's own site."
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.soupandsound.org/upcoming-events
+  detail: true
+  price_from:
+  - excerpt
+  - body
+  include_title: ^(?![\s\S]*(?:dimenna center|450 west 37th))
+  include_in_description: true
+note: 'Squarespace events collection /upcoming-events. Listings the page places at another venue are dropped (seen:
+  The DiMenna Center).'

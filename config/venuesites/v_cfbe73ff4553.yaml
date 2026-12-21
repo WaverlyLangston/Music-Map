@@ -2,11 +2,12 @@
 venue_id: v_cfbe73ff4553
 name: Gottscheer Hall
 config_version: 1
-status: building
+status: rejected
 min_interval: 2
 sources:
-  - adapter: tribe
-    tier: 2
-    url_role: venue_calendar
-    base: https://www.gottscheerhall.com
-note: "The Events Calendar REST API on the venue's WordPress site (trial)."
+- adapter: tribe
+  tier: 2
+  url_role: venue_calendar
+  base: https://www.gottscheerhall.com
+note: 'Rejected 2026-12-21: the site''s events page lists no events (it points to Instagram) and The Events Calendar
+  REST API answers 404 from Actions. See docs/venuesites/rejected.md.'

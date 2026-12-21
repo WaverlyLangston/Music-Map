@@ -1,14 +1,20 @@
 # vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
 venue_id: v_9977cb6c3fbe
 name: Talon Bar
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
-  - adapter: squarespace_events
-    tier: 2
-    url_role: venue_calendar
-    list_urls: [https://www.talonbar.com/events]
-    detail: true
-    price_from: [excerpt, body]
-note: "Squarespace events collection on the venue's own site."
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.talonbar.com/events
+  detail: true
+  price_from:
+  - excerpt
+  - body
+  include_title: \blive (?:music|band|bands|set|sets)\b|\bconcert\b|\bin concert\b
+  include_in_description: true
+note: 'Squarespace events collection /events. Mostly DJ dance parties (M5: out), with occasional live-music and
+  comedy nights; only listings whose title or text names live music are kept.'
