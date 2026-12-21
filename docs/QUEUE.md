@@ -150,6 +150,7 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 | c-2 | Rubulad `v_56fb5ac2ecf6`, ShapeShifter Lab and the other custom sites | cloud | fetch | open | In phase-2 rank order | [inventory](../inventory/README.md) |
 | c-3 | Wix Events: 38 venues, no accepted collector | cloud | fetch | open | `wix_warmup` draft exists in side work; vet it, then batch | [inventory](../inventory/platform_summary.csv) |
 | c-4 | Vetting-sheet tabs for The DL, 3 Dollar Bill and the 11 DICE venues | cloud | none | open | `python -m musicmap.venuesite.vetting build` | [future-work.md](venuesites/future-work.md) 9 |
+| c-5 | Run-summary alarm: a venue that drops to zero in-window shows, or below half of its previous run (Waverly, 2026-12-21) | cloud | none | checked-out vet-venue-map-work, 2026-12-21 | Add to collect health flags and the Actions job summary; summary only, nothing on the map | `musicmap/venuesite/collect.py` |
 | c-5 | Scholes Street Studio `v_de3dc7456657` | cloud | fetch | open | Hand-built page scholesstreetstudio.com/news-events (dates without years, lineups in text); not on Eventbrite as the inventory said | [inventory](../inventory/README.md) |
 
 ## Done
