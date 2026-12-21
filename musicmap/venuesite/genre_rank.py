@@ -103,7 +103,7 @@ def _statuses() -> dict:
     return st
 
 
-def build() -> pd.DataFrame:
+def build(include_accepted: bool = False) -> pd.DataFrame:
     fam_t, gwords, twords, prio, tags, srcs = _targets()
     V = pd.read_parquet(DATA.parent / "core/venues.parquet")
     V = V[V.site_status.isin(["live", "redirected", "unknown", "unchecked", "blocked"])]
@@ -180,7 +180,7 @@ def build() -> pd.DataFrame:
             fams["DIY"] = 0
         if not fams:
             continue
-        if st.get(vid) == "accepted":
+        if st.get(vid) == "accepted" and not include_accepted:
             continue                                  # already collected; coverage report counts it
         d = disc.loc[vid] if len(disc) and vid in disc.index else None
         coll = (d.collector if d is not None else None) or (qb.collector.get(vid) if vid in qb.index else None)
