@@ -26,6 +26,6 @@ note: 'Whole-building calendar (Merkin Hall and the school halls): month grid, o
   the day cell holds only the day number, so the month comes from the URL. No performers split from titles yet; prices are
   on the event pages. v2 (2026-12-21, checker acc-batch-2): Mentor Sessions workshops, Selected Shorts readings and comedy dropped;
   each event page read for price (JSON-LD only) and the single-event ticket link (not subscription packages). v3: the
-  JSON-LD performer, which repeats the event title, is not taken. v4: price and ticket link from the event page's JSON-LD
+  JSON-LD performer, which repeats the event title, is not taken. v4: price and ticket link from the event page''s JSON-LD
   offers with subscription/package offers skipped, ranges like "25-89" read, and "For ages 4-11" kept as age text (the
   contract has no value for a children's age range, so age_restriction stays blank).'
