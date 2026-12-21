@@ -3,7 +3,7 @@
 # second time in the ranking (same site); no second config was made.
 venue_id: v_3753665df3fe
 name: ISSUE Project Room
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -20,7 +20,7 @@ sources:
   ticket_link_rx: ticketspice\.com/
   event_link_rx: issueprojectroom\.org/event/
   exclude_card_rx: ^(?![\s\S]*\b22\s+Boerum)                 # v2: off-site shows (Brooklyn Music School, MITU580)
-  detail_price_rx: (\$\s?\d[\d.]*(?:\s*[-–/]\s*\$?\s?\d[\d.]*)?)
+  detail_price_rx: (\$\s?\d[\d.]*(?:\s*[-–/]\s*\$?\s?[1-9][\d.]*)?)   # v3: '$27 - 0' is $27
 note: 'Events page: upcoming shows ("Saturday, December 19, 2026 - 8:00 pm") and the season''s past shows ("Sat 12 Dec,
   2026, 6pm", one line per set) under the year links; the title is the line above the date. "Sold Out!" stays in the
   title for now. A few shows are off-site (MITU580, Brooklyn Music School); the location line is not checked yet.

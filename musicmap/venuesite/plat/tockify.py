@@ -115,7 +115,7 @@ def items_from(events: list[dict], cfg: dict, source_url: str, fetched_at: str |
             "ticket_platform": None,
             "performers": perfs, "performers_text": (desc if perfs else None),
             "billing_rule": False,
-            "age_text": (AGE_TEXT_RX.search(desc).group(1) if cfg.get("age_from_text") and desc and AGE_TEXT_RX.search(desc) else None),
+            "age_text": (re.sub(r"(?i)\band older\b", "and over", AGE_TEXT_RX.search(desc).group(1)) if cfg.get("age_from_text") and desc and AGE_TEXT_RX.search(desc) else None),
             "status_text": status if status and status != "scheduled" else None,
             "description": desc or None, "room": None,
             "source_url": source_url, "fetched_at": fetched_at,
