@@ -8,6 +8,9 @@ config: urls with {year} {mm} {month_name} {month_abbr}, expanded for each windo
   html.day_number: CSS, inside that cell, of the day number
   html.skip_cell: optional CSS; cells matching it are another month's days shown in grey (skipped)
 A card with no day number found is skipped (a blank beats a wrong date).
+  offers: optional (Kaufman, 2026-12-21): read each in-window event's own page and take price and ticket link from its
+          JSON-LD offers, skipping offers whose name or url matches offers.skip (subscriptions, packages); a price
+          "25-89" is a range. offers.age: regex over the JSON-LD description whose match is kept as age_text.
 """
 from __future__ import annotations
 
@@ -18,7 +21,7 @@ from bs4 import BeautifulSoup
 
 from .. import adapters as AD
 
-VERSION = 1
+VERSION = 2
 
 
 def _urls(cfg: dict) -> list[tuple[str, int, int]]:
@@ -56,4 +59,43 @@ def collect(ctx, cfg: dict) -> list[dict]:
                 it["date"] = day
                 it.update(source_url=p.url, fetched_at=p.fetched_at)
                 items.append(it)
+    if cfg.get("offers"):
+        return _offers_pass(ctx, cfg, items)
     return AD.detail_pass(ctx, cfg, items)
+
+
+def _num(x) -> list[float]:
+    return [float(v) for v in re.findall(r"\d+(?:\.\d+)?", str(x or ""))]
+
+
+def _offers_pass(ctx, cfg: dict, items: list[dict]) -> list[dict]:
+    from ...events import ld
+    oc = cfg["offers"]
+    skip = re.compile(oc.get("skip") or r"(?!x)x", re.I)
+    for it in items:
+        url = it.get("event_url")
+        if not url or not AD.in_window_guess(it):
+            continue
+        p = ctx.get(url)
+        if not p.ok:
+            continue
+        nodes = list(ld.events_in(p.body))
+        if not nodes:
+            continue
+        n = nodes[0]
+        offs = n.get("offers") or []
+        offs = offs if isinstance(offs, list) else [offs]
+        keep = [o for o in offs if isinstance(o, dict)
+                and not skip.search(f"{o.get('name') or ''} {o.get('url') or ''}")]
+        prices = [v for o in keep for k in ("price", "lowPrice", "highPrice") for v in _num(o.get(k))]
+        if prices:
+            it["price_min"], it["price_max"] = min(prices), max(prices)
+            it["currency"] = next((o.get("priceCurrency") for o in keep if o.get("priceCurrency")), "USD")
+        tk = next((str(o["url"]).strip() for o in keep if o.get("url")), None)
+        if tk and not it.get("ticket_url"):
+            it["ticket_url"] = tk
+        if oc.get("age"):
+            m = re.search(oc["age"], str(n.get("description") or ""), re.I)
+            if m:
+                it["age_text"] = m.group(0)
+    return items

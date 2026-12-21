@@ -1,0 +1,100 @@
+"""Calendar cards on a WordPress theme (`wp_cards`), then each event's own page for the fields the calendar lacks —
+written for 54 Below (side work, vet-venue-map-work, 2026-12-21; not used by any other venue).
+
+config: everything `wp_cards` takes, plus
+  event_page.showtimes: CSS of the showtime links on the event page ("Mon, Jan 4 :7:00 pm / 5:30 pm", legend
+                        "show / doors open"); the link whose href equals the card's ticket link gives that night's doors
+  event_page.pricing:   CSS of the pricing lines; the first line that starts with "$" is the price ("$36 (includes $3 in
+                        fees) – $80 (includes $10 in fees)": the "(includes …)" notes are not prices); a line with
+                        "Minimum" is the purchase minimum
+  event_page.artists:   CSS of each featured artist block; event_page.artist_name: CSS of the name inside it. A block
+                        whose text says "(Jan 4 only)" counts only on that date.
+Each event page is fetched once, however many nights it has.
+"""
+from __future__ import annotations
+
+import calendar
+import re
+from datetime import date
+
+from bs4 import BeautifulSoup
+
+from .. import adapters as AD
+from . import wp_cards
+
+VERSION = 1
+_MON = {m.lower(): i for i, m in enumerate(calendar.month_abbr) if m}
+_ONLY = re.compile(r"\(\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:\s*(?:&|and|,)\s*(\d{1,2}))*\s+only\s*\)", re.I)
+
+
+def _money(s: str) -> list[float]:
+    s = re.sub(r"\(\s*includes[^)]*\)", " ", s, flags=re.I)
+    return [float(v.replace(",", "")) for v in re.findall(r"\$\s?(\d[\d,]*(?:\.\d\d)?)", s)]
+
+
+def _only_dates(text: str, year: int) -> set[date] | None:
+    m = _ONLY.search(text or "")
+    if not m or m.group(1).lower()[:3] not in _MON:
+        return None
+    mo = _MON[m.group(1).lower()[:3]]
+    days = [int(d) for d in re.findall(r"\d{1,2}", m.group(0))]
+    return {date(year, mo, d) for d in days if 1 <= d <= 31}
+
+
+def page_fields(html: str, it: dict, pg: dict) -> dict:
+    soup = BeautifulSoup(html, "lxml")
+    out: dict = {}
+    tk = (it.get("ticket_url") or "").strip()
+    for a in soup.select(pg.get("showtimes") or "ul.showtimes li a"):
+        if tk and (a.get("href") or "").strip() == tk:
+            m = re.search(r"(\d{1,2}:\d{2}\s*[ap]\.?m\.?)\s*/\s*(\d{1,2}:\d{2}\s*[ap]\.?m\.?)", a.get_text(" ", strip=True), re.I)
+            if m:
+                out["doors_text"] = m.group(2)
+            break
+    lines = [li.get_text(" ", strip=True) for li in soup.select(pg.get("pricing") or "div.pricing li")]
+    main = next((x for x in lines if x.startswith("$")), None)
+    if main and _money(main):
+        v = _money(main)
+        out.update(price_min=min(v), price_max=max(v), currency="USD", price_text=main)
+    elif any(re.fullmatch(r"free(?: admission)?\.?", x, re.I) for x in lines):
+        out.update(free=True, price_text="Free")
+    mn = next((x for x in lines if re.search(r"\bminimum\b", x, re.I)), None)
+    if mn:
+        out["minimum_text"] = mn
+    d = it.get("date")
+    try:
+        day = date.fromisoformat(str(d)[:10])
+    except ValueError:
+        day = None
+    perfs = []
+    for blk in soup.select(pg.get("artists") or "div.featured-artists .artist"):
+        nm = blk.select_one(pg.get("artist_name") or "h4")
+        name = re.sub(r"\s+", " ", (nm.get_text(" ", strip=True) if nm else "")).strip()
+        name = _ONLY.sub("", name).strip(" ,;")
+        if not name:
+            continue
+        only = _only_dates(blk.get_text(" ", strip=True), day.year) if day else None
+        if only is not None and day not in only:
+            continue
+        perfs.append({"name": name, "role": "headliner"})
+    if perfs:
+        out["performers"] = perfs
+    return out
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    items = wp_cards.collect(ctx, cfg)
+    pg = cfg.get("event_page") or {}
+    pages: dict[str, str | None] = {}
+    for it in items:
+        url = it.get("event_url")
+        if not url or not AD.in_window_guess(it):
+            continue
+        if url not in pages:
+            p = ctx.get(url)
+            pages[url] = p.body if p.ok else None
+        if pages[url]:
+            for k, v in page_fields(pages[url], it, pg).items():
+                if v and not it.get(k):
+                    it[k] = v
+    return items
