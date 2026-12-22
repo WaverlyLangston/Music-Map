@@ -1,7 +1,7 @@
 # Night Club 101: genre round draft (rock / indie, DIY). Not vetted. Kept out of config/venuesites until checked.
 venue_id: v_f0f0bb97feed
 name: Night Club 101
-config_version: 1
+config_version: 2
 status: building
 min_interval: 3
 sources:
@@ -11,9 +11,12 @@ sources:
   exclude_title_all: \bprivate event\b
   urls:
   - https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683
+  drop_title_performer: true     # v2: TicketWeb repeats the show name as performer when there is no lineup
   detail:
-    fields: [performers, price, doors, age]
+    fields: [price]
     max: 120
+    html:
+      price_text: meta[name="description"]@content   # v2: "... Tickets starting at $32.87" (its JSON-LD uses "type", not "@type")
 note: 'The venue site (nightclub101.com, Squarespace) sells every show on TicketWeb; its TicketWeb venue page carries
   schema.org Event JSON-LD per show (name, start, event page). Event pages (the purchase page) add performers, price,
   doors and age where TicketWeb shows them. Genre round 2026-12-21.'

@@ -194,6 +194,11 @@ def jsonld(ctx: Ctx, cfg: dict) -> list[dict]:
                 break
     # two events on one night that share a page URL (rooms / series on one listing) are not one event:
     # key them by title too (checker p2b4: The DL's Reggaeton and Rooftop nights merged)
+    if cfg.get("drop_title_performer"):     # opt-in (genre round): a lone "performer" that is the show's own name
+        for it in items:                     # (TicketWeb fills it when there is no lineup) is dropped; blank beats wrong
+            ps = it.get("performers") or []
+            if len(ps) == 1 and (ps[0].get("name") or "").strip().lower() == (it.get("title") or "").strip().lower():
+                it["performers"] = []
     from collections import Counter
     c = Counter((it.get("event_url"), it.get("start")) for it in items)
     for it in items:
