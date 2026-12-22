@@ -1,0 +1,23 @@
+== venuesite side v_30b93abfc57d v_8516db36f2c9
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 308, in run
+    recs.append(run_one(v, offline))
+                ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 221, in run_one
+    cfg = load(vid)
+          ^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 57, in load
+    return yaml.safe_load((side_configs()[vid] if SIDE else CONFIG / f"{vid}.yaml").read_text())
+                           ~~~~~~~~~~~~~~^^^^^
+KeyError: 'v_30b93abfc57d'
+Traceback (most recent call last):
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 308, in run
+    recs.append(run_one(v, offline))
+                ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 221, in run_one
+    cfg = load(vid)
+          ^^^^^^^^^
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 57, in load
+    return yaml.safe_load((side_configs()[vid] if SIDE else CONFIG / f"{vid}.yaml").read_text())
+                           ~~~~~~~~~~~~~~^^^^^
+KeyError: 'v_8516db36f2c9'
