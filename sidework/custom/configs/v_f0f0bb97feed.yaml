@@ -1,7 +1,7 @@
 # Night Club 101: genre round draft (rock / indie, DIY). Not vetted. Kept out of config/venuesites until checked.
 venue_id: v_f0f0bb97feed
 name: Night Club 101
-config_version: 2
+config_version: 3
 status: building
 min_interval: 3
 sources:
@@ -15,6 +15,7 @@ sources:
   detail:
     fields: [price]
     max: 120
+    jsonld_keys: [price_min, price_max, currency, free]   # v3: the page's JSON-LD must not bring back a title-as-performer
     html:
       price_text: meta[name="description"]@content   # v2: "... Tickets starting at $32.87" (its JSON-LD uses "type", not "@type")
 note: 'The venue site (nightclub101.com, Squarespace) sells every show on TicketWeb; its TicketWeb venue page carries
