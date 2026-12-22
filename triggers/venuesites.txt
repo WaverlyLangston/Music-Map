@@ -1,2 +1,2 @@
-snap,sm_eb1|https://www.eventbrite.com/e/2006876521700/|raw:isSeries|raw:seriesId|raw:"startDate"|find:"childEvents?"|find:eventbrite\.com/e/[0-9]{6}[0-9]*
-(First line = jobs for the venuesites workflow. 2026-12-22T18:50:02Z)
+snap,sm_ser|https://www.eventbrite.com/api/v3/series/2006876521700/events/?time_filter=current_future&page_size=50|find:"local":"[0-9T:-]*"|find:"url":"[^"]*"|find:has_more_items":[a-z]*
+(First line = jobs for the venuesites workflow. 2026-12-22T18:53:07Z)
