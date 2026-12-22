@@ -1,0 +1,13 @@
+# The Gutter: genre round draft (rock / DIY). Not vetted; check in a browser that opens DICE (duet).
+venue_id: v_9bdde0a23d4c
+name: "The Gutter"
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: the-spare-room-at-the-gutter-ry7xw
+  detail: true
+note: 'DICE venue page dice.fm/venue/the-spare-room-at-the-gutter-ry7xw; events from the page''s Next.js data, lineup/doors/age/price from each event page. Genre round pre-build 2026-12-21 for a duet check.'

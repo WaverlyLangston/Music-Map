@@ -1,0 +1,13 @@
+# Nublu Classic: genre round draft (latin / jazz / world). Not vetted; check in a browser that opens DICE (duet).
+venue_id: v_b878cae5a990
+name: "Nublu Classic"
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: nublu-classic-2yn6
+  detail: true
+note: 'DICE venue page dice.fm/venue/nublu-classic-2yn6; events from the page''s Next.js data, lineup/doors/age/price from each event page. Genre round pre-build 2026-12-21 for a duet check.'

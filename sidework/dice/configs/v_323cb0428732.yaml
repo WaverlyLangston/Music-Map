@@ -1,0 +1,13 @@
+# Chelsea Table & Stage: genre round draft (latin / soul / DIY). Not vetted; check in a browser that opens DICE (duet).
+venue_id: v_323cb0428732
+name: "Chelsea Table & Stage"
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: chelsea-table--stage-q2kea
+  detail: true
+note: 'DICE venue page dice.fm/venue/chelsea-table--stage-q2kea; events from the page''s Next.js data, lineup/doors/age/price from each event page. Genre round pre-build 2026-12-21 for a duet check.'
