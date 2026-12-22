@@ -1,14 +1,19 @@
 {
  "venue_id": "v_c849c26e50fa",
  "venue_name": "Shrine",
- "probed_at": "2026-12-07T21:08:41+00:00",
+ "probed_at": "2026-12-22T03:11:08+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [],
+ "blocked": false,
+ "own_dec_events": 0,
  "pages": [
   {
    "url": "https://www.shrinenyc.com/calendar_main.php",
    "final_url": "https://www.shrinenyc.com/calendar_main.php",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 44077,
+   "bytes": 39074,
    "blocked": null,
    "title": "Shrine World Music Venue :: Calendar",
    "jsonld_types": {},
@@ -18,15 +23,15 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 85,
+    "total": 77,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 25329,
-   "dec_dates_in_text": 25,
-   "seconds": 1.18,
+   "text_len": 21616,
+   "dec_dates_in_text": 11,
+   "seconds": 0.56,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
@@ -34,6 +39,8 @@
    "api_hints": [],
    "skeleton": [],
    "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -41,7 +48,7 @@
    "final_url": "https://shrinenyc.com",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 22984,
+   "bytes": 18742,
    "blocked": null,
    "title": "Shrine World Music Venue",
    "jsonld_types": {},
@@ -54,50 +61,23 @@
     "total": 30,
     "eventish": 0,
     "eventish_sample": [],
-    "ical": [],
+    "ical": [
+     "http://https://linktr.ee/theatricalsongs"
+    ],
     "pagination": []
    },
-   "text_len": 8234,
+   "text_len": 5089,
    "dec_dates_in_text": 0,
-   "seconds": 0.55,
+   "seconds": 0.34,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
    "ticket_links": [],
    "api_hints": [],
-   "skeleton": [
-    {
-     "div[class=nowright]": [
-      {
-       "div[class=floatr]": [
-        {
-         "div[class=nowlink]": [
-          {
-           "a[href=http://https://open.spotify.com/artist/1UemSLX5USCYSGOx9Hm35Q?si=1HIdo]": [
-            "'website'"
-           ]
-          }
-         ]
-        },
-        "div[class=nowlink]",
-        "div[class=nowlink]"
-       ]
-      },
-      {
-       "h1": [
-        "'sunday, december 13, 2026 9:00pm'"
-       ]
-      },
-      {
-       "h2": [
-        "'9-11pm: Sam Scriven - R&B/Soul/Funk - $1'"
-       ]
-      },
-      "'Sam Scriven is a NYC-based, pianist, sin'"
-     ]
-    }
-   ],
+   "skeleton": [],
    "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -105,7 +85,7 @@
    "final_url": "https://www.shrinenyc.com/calendar_green.php",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 7749,
+   "bytes": 7738,
    "blocked": null,
    "title": "Shrine World Music Venue :: Calendar",
    "jsonld_types": {},
@@ -121,9 +101,9 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 895,
-   "dec_dates_in_text": 25,
-   "seconds": 0.85,
+   "text_len": 884,
+   "dec_dates_in_text": 11,
+   "seconds": 1.56,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
@@ -131,6 +111,8 @@
    "api_hints": [],
    "skeleton": [],
    "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
    "why": "linked from venue site ('show Green Room')"
   },
   {
@@ -138,7 +120,7 @@
    "final_url": "https://shrinenyc.com/calendar_main.php",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 44077,
+   "bytes": 39074,
    "blocked": null,
    "title": "Shrine World Music Venue :: Calendar",
    "jsonld_types": {},
@@ -148,15 +130,15 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 85,
+    "total": 77,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 25329,
-   "dec_dates_in_text": 25,
-   "seconds": 1.13,
+   "text_len": 21616,
+   "dec_dates_in_text": 11,
+   "seconds": 0.41,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
@@ -164,6 +146,8 @@
    "api_hints": [],
    "skeleton": [],
    "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
    "why": "linked from venue site ('MAIN ROOM')"
   },
   {
@@ -171,7 +155,7 @@
    "final_url": "https://shrinenyc.com/calendar_green.php",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 7749,
+   "bytes": 7738,
    "blocked": null,
    "title": "Shrine World Music Venue :: Calendar",
    "jsonld_types": {},
@@ -187,9 +171,9 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 895,
-   "dec_dates_in_text": 25,
-   "seconds": 1.95,
+   "text_len": 884,
+   "dec_dates_in_text": 11,
+   "seconds": 1.93,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
@@ -197,6 +181,8 @@
    "api_hints": [],
    "skeleton": [],
    "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
    "why": "linked from venue site ('GREEN ROOM')"
   }
  ]

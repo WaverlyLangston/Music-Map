@@ -1,7 +1,7 @@
 {
  "venue_id": "v_b2857b248dec",
  "venue_name": "Public Records",
- "probed_at": "2026-12-11T11:00:04+00:00",
+ "probed_at": "2026-12-22T03:11:08+00:00",
  "group": "A",
  "collector": "jsonld",
  "platforms": [
@@ -12,14 +12,14 @@
   "dice"
  ],
  "blocked": false,
- "own_dec_events": 18,
+ "own_dec_events": 26,
  "pages": [
   {
    "url": "https://publicrecords.nyc",
    "final_url": "https://publicrecords.nyc",
    "status": 200,
-   "content_type": "text/html; charset=utf-8",
-   "bytes": 85239,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 81652,
    "blocked": null,
    "title": "Public Records",
    "jsonld_types": {
@@ -44,7 +44,7 @@
    ],
    "feeds": [],
    "links": {
-    "total": 71,
+    "total": 61,
     "eventish": 1,
     "eventish_sample": [
      "https://ra.co/events/2605438"
@@ -52,30 +52,30 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 15529,
+   "text_len": 14104,
    "dec_dates_in_text": 0,
-   "seconds": 0.76,
+   "seconds": 0.28,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
    ],
    "iframes": [],
    "ticket_links": [
-    "https://link.dice.fm/A4a61c027fba",
-    "https://link.dice.fm/A8ba445468cc",
-    "https://link.dice.fm/Af1161846806",
-    "https://link.dice.fm/B9a6f08095d9",
+    "https://link.dice.fm/Bbd913b4b302",
     "https://link.dice.fm/Bd3266e56f72",
     "https://link.dice.fm/C09619a6740c",
     "https://link.dice.fm/C62afdf6b627",
-    "https://link.dice.fm/D38822662faa",
     "https://link.dice.fm/D6132ea3da0b",
     "https://link.dice.fm/Da4149f6b8bf",
     "https://link.dice.fm/Df4b3d639f7f",
     "https://link.dice.fm/Hbe59a2ed1db",
     "https://link.dice.fm/Kbf41beed760",
-    "https://link.dice.fm/L76e6d80d9f9",
-    "https://link.dice.fm/Md1413bcb182"
+    "https://link.dice.fm/Md1413bcb182",
+    "https://link.dice.fm/N9602496adeb",
+    "https://link.dice.fm/P43530fce303",
+    "https://link.dice.fm/P95da371bded",
+    "https://link.dice.fm/R5adb3e5f086",
+    "https://link.dice.fm/S2e762136e5a"
    ],
    "api_hints": [
     "https://publicrecords.nyc/comments/feed/",
@@ -129,7 +129,7 @@
    "final_url": "https://dice.fm/venue/public-records-w2qg",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 441900,
+   "bytes": 443358,
    "blocked": null,
    "title": "Public Records tickets and events - New York, United States of America",
    "jsonld_types": {
@@ -146,7 +146,7 @@
      "statusCode",
      "_nextI18Next"
     ],
-    "buildId": "2mgFk5M3VMD8dc3NM194i",
+    "buildId": "7Bui8L_Z2irtANZQNN1Ca",
     "eventish_dicts": 60,
     "shape": {
      "profile": {
@@ -205,7 +205,10 @@
         "phone": null,
         "email": "hello@publicrecords.nyc"
        },
-       "followers_count": 115330,
+       "faqs": [
+        0
+       ],
+       "followers_count": 116197,
        "branch_url": null,
        "slug": "public-records-w2qg",
        "cover_image": {
@@ -214,7 +217,7 @@
        "impression_id": null,
        "following_info": {
         "description": "3rd most followed venue in New York",
-        "followers_count": 115330
+        "followers_count": 116197
        },
        "first_event_image": null,
        "image_gallery": [
@@ -318,12 +321,16 @@
         "common": {
          "a11y_decrease_items": "Decrease number of items.",
          "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_event_details_close_share": "Close share options",
+         "a11y_event_details_headline": "Headliner",
+         "a11y_event_details_venue_map": "Map of %s",
          "a11y_extra_options_label": "This extra has different options",
          "a11y_image_gallery_counter_label": "Image %d of %d",
          "a11y_image_gallery_single_subject_label": "%s image",
          "a11y_image_gallery_subject_label": "%s image gallery",
          "a11y_increase_items": "Increase number of items.",
          "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_opens_in_new_tab": "Opens in new tab",
          "a11y_promoter_profiles": {
           "next_month": "str",
           "previous_month": "str"
@@ -339,11 +346,7 @@
          "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
          "addon_selection_single_variant_tooltip_title": "Max amount added",
          "addon_selection_variant_cart_quantity": "(%d in cart)",
-         "address_collection_prompt": "Add your address",
-         "address_collection_title": "Your address",
-         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-         "artists_hub_page_description": "Follow your favourites and never miss a show.",
-         "artist_bio_posted_by_dice": "Posted by DICE"
+         "address_collection_prompt": "Add your address"
         },
         "tags": {
          "tags_hierarchy": {
@@ -567,25 +570,25 @@
     "total": 132,
     "eventish": 30,
     "eventish_sample": [
-     "https://dice.fm/event/6a4f68fcd92026000147141f?lng=en-US",
-     "https://dice.fm/event/6a9f41c7204dde0001257f9c?lng=en-US",
-     "https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US",
-     "https://dice.fm/event/6ace63bb2f9e660001cbd03b?lng=en-US",
-     "https://dice.fm/event/6ae10a397a04100001a5b749?lng=en-US",
-     "https://dice.fm/event/6aea21458723ec000177c929?lng=en-US",
-     "https://dice.fm/event/6aed128c9180b800017015a0?lng=en-US",
-     "https://dice.fm/event/6aed13b21f4ae300010d9028?lng=en-US",
-     "https://dice.fm/event/6aed148d59b3330001abb925?lng=en-US",
-     "https://dice.fm/event/6aed15c5bc599a0001bf5d83?lng=en-US",
-     "https://dice.fm/event/6aed172363da270001e15518?lng=en-US",
-     "https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US"
+     "https://dice.fm/event/6acd035023cba70001e9cc0a?lng=en-US",
+     "https://dice.fm/event/6ae0c494050d7e000169511f?lng=en-US",
+     "https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US",
+     "https://dice.fm/event/6aed87a27e987b000186f6d4?lng=en-US",
+     "https://dice.fm/event/6af8d15ce03512000157080e?lng=en-US",
+     "https://dice.fm/event/6afc92463c94510001a22670?lng=en-US",
+     "https://dice.fm/event/6afdd9310c31f7000145a29e?lng=en-US",
+     "https://dice.fm/event/6b05c96ef119570001d630eb?lng=en-US",
+     "https://dice.fm/event/6b11c5297e037600014b7b63?lng=en-US",
+     "https://dice.fm/event/6b11d4edbdb8c500012560f7?lng=en-US",
+     "https://dice.fm/event/6b11db137e037600011fb874?lng=en-US",
+     "https://dice.fm/event/6b12f4d84af55c000197ff03?lng=en-US"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 4713,
-   "dec_dates_in_text": 18,
-   "seconds": 0.07,
+   "text_len": 4868,
+   "dec_dates_in_text": 4,
+   "seconds": 1.64,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -601,23 +604,650 @@
     "https://dice.fm/browse?lng=en-US",
     "https://dice.fm/diversity-equity-inclusion?lng=en-US",
     "https://dice.fm/download_the_app?lng=en-US",
-    "https://dice.fm/event/6a4f68fcd92026000147141f?lng=en-US",
-    "https://dice.fm/event/6a9f41c7204dde0001257f9c?lng=en-US",
-    "https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US",
-    "https://dice.fm/event/6ace63bb2f9e660001cbd03b?lng=en-US",
-    "https://dice.fm/event/6ae10a397a04100001a5b749?lng=en-US",
-    "https://dice.fm/event/6aea21458723ec000177c929?lng=en-US",
-    "https://dice.fm/event/6aed128c9180b800017015a0?lng=en-US",
-    "https://dice.fm/event/6aed13b21f4ae300010d9028?lng=en-US"
+    "https://dice.fm/event/6acd035023cba70001e9cc0a?lng=en-US",
+    "https://dice.fm/event/6ae0c494050d7e000169511f?lng=en-US",
+    "https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US",
+    "https://dice.fm/event/6aed87a27e987b000186f6d4?lng=en-US",
+    "https://dice.fm/event/6af8d15ce03512000157080e?lng=en-US",
+    "https://dice.fm/event/6afc92463c94510001a22670?lng=en-US",
+    "https://dice.fm/event/6afdd9310c31f7000145a29e?lng=en-US",
+    "https://dice.fm/event/6b05c96ef119570001d630eb?lng=en-US"
    ],
    "api_hints": [],
    "skeleton": [
+    {
+     "div[class=EventsListMultiColumn__EventsList-sc-7ac5a4b5-1 gtQlUP]": [
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b11d4edbdb8c500012560f7?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6b11d4edbdb8c500012560f7?lng=en-US]": [
+              "'10k Holiday Party'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Mon, Dec 21'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'$27.06'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6b11d4edbdb8c500012560f7?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US]": [
+              "'Oscar N\u00f1, Will Automagic & S4M23, HONEY '"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Sat, Dec 26'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'From $23.69'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6aed87a27e987b000186f6d4?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6aed87a27e987b000186f6d4?lng=en-US]": [
+              "'The Atrium: Eli Escobar Open To Close'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Sun, Dec 27'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'From $23.69'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6aed87a27e987b000186f6d4?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6afc92463c94510001a22670?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6afc92463c94510001a22670?lng=en-US]": [
+              "'NYE: Cinthie & Jeremy Sylvester, Fred P,'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Thu, Dec 31, 2026'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'From $57.68'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6afc92463c94510001a22670?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6afdd9310c31f7000145a29e?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6afdd9310c31f7000145a29e?lng=en-US]": [
+              "'NYD: Ritual: The Illustrious Blacks, Ana'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Fri, Jan 1, 2027'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'$57.68'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6afdd9310c31f7000145a29e?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b1af17bf2e2840001b76ab3?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6b1af17bf2e2840001b76ab3?lng=en-US]": [
+              "'Dance Practice: Ca\u00edn Lima, Yaz Lancaster'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Fri, Jan 1, 2027'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'From $26.78'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6b1af17bf2e2840001b76ab3?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b11c5297e037600014b7b63?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6b11c5297e037600014b7b63?lng=en-US]": [
+              "'DREAM ROOM: Sound Meditation with Samer '"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Sat, Jan 2, 2027'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'$26.78'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6b11c5297e037600014b7b63?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b172c9138a3270001f947d4?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6b172c9138a3270001f947d4?lng=en-US]": [
+              "'Lil Louis, BLKshine / Rich Medina, nyera'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Sat, Jan 2, 2027'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'From $21.63'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6b172c9138a3270001f947d4?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b20776c2ba5480001b480c9?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6b20776c2ba5480001b480c9?lng=en-US]": [
+              "'Kunal Merchant & Friends'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Thu, Jan 7, 2027'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'$26.78'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6b20776c2ba5480001b480c9?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b1735a4ac4bbd00017b196e?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6b1735a4ac4bbd00017b196e?lng=en-US]": [
+              "'CRAVO, K. Hardy / Nene H, Mesm\u00e9 / Yasmee'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Fri, Jan 8, 2027'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'From $21.63'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6b1735a4ac4bbd00017b196e?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b173756e14abe000112e0fb?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
+            {
+             "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6b173756e14abe000112e0fb?lng=en-US]": [
+              "'Scott Grooves, A lana / Karizma, Cosmo /'"
+             ]
+            },
+            {
+             "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
+              "'Sat, Jan 9, 2027'"
+             ]
+            },
+            {
+             "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
+              {
+               "div": [
+                {
+                 "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
+                  "'Public Records'"
+                 ]
+                },
+                {
+                 "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
+                  "'New York'"
+                 ]
+                }
+               ]
+              },
+              {
+               "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
+                "'From $21.63'"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6b173756e14abe000112e0fb?lng=en-US]"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=EventParts__EventBlock-sc-26a8d3d9-10 dLIBFc]": [
+        {
+         "div": [
+          {
+           "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
+            {
+             "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6b183eb8f9bd060001a26dce?lng=en-US]": [
+              "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
+             ]
+            }
+           ]
+          },
+          "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]"
+         ]
+        }
+       ]
+      }
+     ]
+    },
     {
      "div": [
       {
        "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
         {
-         "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]": [
+         "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US]": [
           "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
          ]
         }
@@ -626,13 +1256,13 @@
       {
        "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
         {
-         "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]": [
-          "'iiisa - \u2018tanto te he querido\u2019 Album Rele'"
+         "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US]": [
+          "'Oscar N\u00f1, Will Automagic & S4M23, HONEY '"
          ]
         },
         {
          "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
-          "'Fri, Dec 11'"
+          "'Sat, Dec 26'"
          ]
         },
         {
@@ -653,25 +1283,20 @@
           },
           {
            "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
-            "'$26.78'"
+            "'From $23.69'"
            ]
           }
          ]
         }
        ]
       },
-      "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]"
-     ]
-    },
-    {
-     "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]": [
-      "'iiisa - \u2018tanto te he querido\u2019 Album Rele'"
+      "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US]"
      ]
     }
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 18,
+   "own_dec_events": 26,
    "why": "registry/hint"
   },
   {
@@ -679,9 +1304,9 @@
    "final_url": "https://dice.fm/event/6af497237525ea0001d0c8e8",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 348871,
+   "bytes": 273837,
    "blocked": null,
-   "title": "Spencer Zahn and friends play Vince Guaraldi\u2019s 'A Charlie Brown Christmas' [Late Show] Tickets | Dec 18 | Public Records, New York | DICE",
+   "title": "Spencer Zahn and friends play Vince Guaraldi\u2019s 'A Charlie Brown Christmas' [Late Show] Tickets | Dec 18, 2026 | Public Records, New York | DICE",
    "jsonld_types": {
     "MusicEvent": 1,
     "Organization": 1,
@@ -720,8 +1345,8 @@
     "offers": {
      "@type": "AggregateOffer",
      "priceCurrency": "USD",
-     "lowPrice": "28.84",
-     "highPrice": "28.84"
+     "lowPrice": "0.00",
+     "highPrice": "0.00"
     },
     "doorTime": "2026-12-18T20:30:00-05:00",
     "performer": [
@@ -771,7 +1396,7 @@
      "_nextI18Next",
      "initialState"
     ],
-    "buildId": "2mgFk5M3VMD8dc3NM194i",
+    "buildId": "7Bui8L_Z2irtANZQNN1Ca",
     "eventish_dicts": 0,
     "shape": {
      "headerProps": {
@@ -836,12 +1461,16 @@
         "common": {
          "a11y_decrease_items": "Decrease number of items.",
          "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_event_details_close_share": "Close share options",
+         "a11y_event_details_headline": "Headliner",
+         "a11y_event_details_venue_map": "Map of %s",
          "a11y_extra_options_label": "This extra has different options",
          "a11y_image_gallery_counter_label": "Image %d of %d",
          "a11y_image_gallery_single_subject_label": "%s image",
          "a11y_image_gallery_subject_label": "%s image gallery",
          "a11y_increase_items": "Increase number of items.",
          "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_opens_in_new_tab": "Opens in new tab",
          "a11y_promoter_profiles": {
           "next_month": "str",
           "previous_month": "str"
@@ -857,11 +1486,7 @@
          "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
          "addon_selection_single_variant_tooltip_title": "Max amount added",
          "addon_selection_variant_cart_quantity": "(%d in cart)",
-         "address_collection_prompt": "Add your address",
-         "address_collection_title": "Your address",
-         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-         "artists_hub_page_description": "Follow your favourites and never miss a show.",
-         "artist_bio_posted_by_dice": "Posted by DICE"
+         "address_collection_prompt": "Add your address"
         },
         "tags": {
          "tags_hierarchy": {
@@ -1083,7 +1708,7 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 45,
+    "total": 38,
     "eventish": 8,
     "eventish_sample": [
      "https://dice.fm/event/g7oer5-spencer-zahn-and-friends-play-vince-guaraldis-a-charlie-brown-christmas-late-show-18th-dec-public-records-new-york-tickets",
@@ -1098,9 +1723,9 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 2055,
-   "dec_dates_in_text": 2,
-   "seconds": 2.23,
+   "text_len": 690,
+   "dec_dates_in_text": 1,
+   "seconds": 2.03,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -1176,7 +1801,7 @@
     "2026-12-18T20:30:00-05:00"
    ],
    "robots_disallowed": false,
-   "own_dec_events": 1,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -1184,9 +1809,9 @@
    "final_url": "https://dice.fm/browse?lng=en-US",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 434505,
+   "bytes": 322758,
    "blocked": null,
-   "title": "Popular Events in Auburn | DICE",
+   "title": "Popular Events in Lincoln | DICE",
    "jsonld_types": {
     "Organization": 1,
     "WebSite": 2
@@ -1207,22 +1832,22 @@
      "_nextI18Next",
      "initialState"
     ],
-    "buildId": "2mgFk5M3VMD8dc3NM194i",
-    "eventish_dicts": 30,
+    "buildId": "7Bui8L_Z2irtANZQNN1Ca",
+    "eventish_dicts": 0,
     "shape": {
      "currency": "USD",
      "city": {
-      "code": "auburn",
-      "id": "6b19b4b3f6bfbb000100b301",
-      "name": "Auburn",
+      "code": "lincoln",
+      "id": "67aec6b91f1b960e09779468",
+      "name": "Lincoln",
       "location": {
-       "lat": 47.3075369,
-       "lng": -122.2301808,
-       "place": "America/New_York"
+       "lat": 40.806197,
+       "lng": -96.660856,
+       "place": "America/Chicago"
       },
       "country_code": "US",
-      "perm_name": "auburn",
-      "state_code": null,
+      "perm_name": "lincoln",
+      "state_code": "NE",
       "country_id": "US",
       "country_name": "United States of America",
       "country_perm_name": "united-states-of-america",
@@ -1238,61 +1863,10 @@
       }
      },
      "events": [
-      30,
-      {
-       "id": "6b122746d47b990001e9e096",
-       "name": "OF THE TREES at Exit 206",
-       "status": "on-sale",
-       "images": {
-        "square": "https://dice-media.imgix.net/attachments/2026-12-04/9067f7a4"
-       },
-       "dates": {
-        "timezone": "America/Los_Angeles",
-        "announcement_date": "2026-12-04T12:00:00-08:00",
-        "sale_end_date": "2027-01-03T01:00:00-08:00",
-        "sale_start_date": "2026-12-04T12:00:00-08:00",
-        "event_start_date": "2027-01-02T21:00:00-08:00",
-        "event_end_date": "2027-01-03T02:00:00-08:00",
-        "pre_sale_start_date": null,
-        "is_multi_days_event": false
-       },
-       "venues": [
-        1,
-        {
-         "id": "19093",
-         "name": "The Shop",
-         "address": "2233 6th Avenue South, Seattle, Washington 98134, United Sta",
-         "city": {
-          "id": "str",
-          "name": "str",
-          "location": "dict",
-          "country_code": "str",
-          "country_id": "str",
-          "country_name": "str"
-         },
-         "space_name": null
-        }
-       ],
-       "price": {
-        "currency": "USD",
-        "amount": null,
-        "amount_from": 7666
-       },
-       "impression_id": "e3c0399f6f862737:0",
-       "reasoning": null,
-       "acquisition_type": "purchase",
-       "event_tag": null
-      }
+      0
      ],
      "primaryFilters": [
-      4,
-      {
-       "id": "music:gig",
-       "name": "Gigs",
-       "activateLink": "/browse/auburn-6b19b4b3f6bfbb000100b301/music/gig",
-       "clearLink": "/browse/auburn-6b19b4b3f6bfbb000100b301",
-       "active": false
-      }
+      0
      ],
      "secondaryFilters": null,
      "primaryFilterSlug": null,
@@ -1354,12 +1928,16 @@
         "common": {
          "a11y_decrease_items": "Decrease number of items.",
          "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_event_details_close_share": "Close share options",
+         "a11y_event_details_headline": "Headliner",
+         "a11y_event_details_venue_map": "Map of %s",
          "a11y_extra_options_label": "This extra has different options",
          "a11y_image_gallery_counter_label": "Image %d of %d",
          "a11y_image_gallery_single_subject_label": "%s image",
          "a11y_image_gallery_subject_label": "%s image gallery",
          "a11y_increase_items": "Increase number of items.",
          "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_opens_in_new_tab": "Opens in new tab",
          "a11y_promoter_profiles": {
           "next_month": "str",
           "previous_month": "str"
@@ -1375,11 +1953,7 @@
          "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
          "addon_selection_single_variant_tooltip_title": "Max amount added",
          "addon_selection_variant_cart_quantity": "(%d in cart)",
-         "address_collection_prompt": "Add your address",
-         "address_collection_title": "Your address",
-         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-         "artists_hub_page_description": "Follow your favourites and never miss a show.",
-         "artist_bio_posted_by_dice": "Posted by DICE"
+         "address_collection_prompt": "Add your address"
         },
         "tags": {
          "tags_hierarchy": {
@@ -1601,28 +2175,15 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 72,
-    "eventish": 30,
-    "eventish_sample": [
-     "https://dice.fm/event/6a57da973d4f6700018f0017?lng=en-US",
-     "https://dice.fm/event/6a737da22ae0be0001887499?lng=en-US",
-     "https://dice.fm/event/6ab6f1b48235fd0001e8d000?lng=en-US",
-     "https://dice.fm/event/6ac4468f7577c30001484ba9?lng=en-US",
-     "https://dice.fm/event/6ac6f39bb6d02f00017d0913?lng=en-US",
-     "https://dice.fm/event/6acea2c9cb03a70001137c0a?lng=en-US",
-     "https://dice.fm/event/6acfd544e5ae0c00017b1a39?lng=en-US",
-     "https://dice.fm/event/6ad1a08d07a54f0001d525aa?lng=en-US",
-     "https://dice.fm/event/6ad2809a849ebe00015684a1?lng=en-US",
-     "https://dice.fm/event/6ad6d7fcceb44f0001cb3465?lng=en-US",
-     "https://dice.fm/event/6ae53bba4c622000014edd3f?lng=en-US",
-     "https://dice.fm/event/6ae97bce8184de0001e69994?lng=en-US"
-    ],
+    "total": 38,
+    "eventish": 0,
+    "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 3028,
-   "dec_dates_in_text": 12,
-   "seconds": 1.93,
+   "text_len": 643,
+   "dec_dates_in_text": 0,
+   "seconds": 1.67,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -1634,90 +2195,23 @@
     "https://dice.fm/about?lng=en-US",
     "https://dice.fm/artists?lng=en-US",
     "https://dice.fm/blog?lng=en-US",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/culture/workshop?lng=en-US",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/dj?lng=en-US",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/gig?lng=en-US",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301/music/party?lng=en-US",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=ca",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=de",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=en-US",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=es",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=fr",
-    "https://dice.fm/browse/auburn-6b19b4b3f6bfbb000100b301?lng=it"
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468",
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468?lng=ca",
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468?lng=de",
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468?lng=en-US",
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468?lng=es",
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468?lng=fr",
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468?lng=it",
+    "https://dice.fm/browse/lincoln-67aec6b91f1b960e09779468?lng=pt",
+    "https://dice.fm/browse?lng=en-US",
+    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
+    "https://dice.fm/download_the_app?lng=en-US"
    ],
    "api_hints": [],
-   "skeleton": [
-    {
-     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6b122746d47b990001e9e096?lng=en-US]": [
-      {
-       "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-        "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-       ]
-      },
-      {
-       "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-        {
-         "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-          "'OF THE TREES at Exit 206'"
-         ]
-        },
-        {
-         "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-          "'Sat, Jan 2, 2027'"
-         ]
-        },
-        {
-         "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-          "'The Shop'"
-         ]
-        },
-        {
-         "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-          "'From $76.66'"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "a[class=styles__EventCardLink-sc-3896cb2-5 hdmapg href=/event/6afbcd341d61400001f1fadb?lng=en-US]": [
-      {
-       "div[class=styles__ImageWrapper-sc-3896cb2-2 byJFGm]": [
-        "img[class=styles__Image-sc-3896cb2-3 iYLZOP]"
-       ]
-      },
-      {
-       "div[class=styles__EventDetails-sc-3896cb2-4 gyOEyX]": [
-        {
-         "div[class=styles__Title-sc-3896cb2-6 Ebrko]": [
-          "'PISS'"
-         ]
-        },
-        {
-         "div[class=styles__DateText-sc-3896cb2-8 czhXUD]": [
-          "'Wed, Apr 7, 2027'"
-         ]
-        },
-        {
-         "div[class=styles__Venue-sc-3896cb2-7 igHzZI]": [
-          "'206 Zulu Ballroom at Washington Hall'"
-         ]
-        },
-        {
-         "div[class=styles__Price-sc-3896cb2-9 gCpsYf]": [
-          "'$27.04'"
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
+   "skeleton": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 12,
+   "own_dec_events": 0,
    "why": "linked from venue site ('Browse events')"
   },
   {
@@ -1725,7 +2219,7 @@
    "final_url": "https://dice.fm/partners?lng=en-US",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 320062,
+   "bytes": 320702,
    "blocked": null,
    "title": "Sell tickets on DICE \u2013 ticketing platform for promoters",
    "jsonld_types": {
@@ -1740,7 +2234,7 @@
      "type",
      "_nextI18Next"
     ],
-    "buildId": "2mgFk5M3VMD8dc3NM194i",
+    "buildId": "7Bui8L_Z2irtANZQNN1Ca",
     "eventish_dicts": 0,
     "shape": {
      "documents": [
@@ -1866,12 +2360,16 @@
         "common": {
          "a11y_decrease_items": "Decrease number of items.",
          "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_event_details_close_share": "Close share options",
+         "a11y_event_details_headline": "Headliner",
+         "a11y_event_details_venue_map": "Map of %s",
          "a11y_extra_options_label": "This extra has different options",
          "a11y_image_gallery_counter_label": "Image %d of %d",
          "a11y_image_gallery_single_subject_label": "%s image",
          "a11y_image_gallery_subject_label": "%s image gallery",
          "a11y_increase_items": "Increase number of items.",
          "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_opens_in_new_tab": "Opens in new tab",
          "a11y_promoter_profiles": {
           "next_month": "str",
           "previous_month": "str"
@@ -1887,11 +2385,7 @@
          "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
          "addon_selection_single_variant_tooltip_title": "Max amount added",
          "addon_selection_variant_cart_quantity": "(%d in cart)",
-         "address_collection_prompt": "Add your address",
-         "address_collection_title": "Your address",
-         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-         "artists_hub_page_description": "Follow your favourites and never miss a show.",
-         "artist_bio_posted_by_dice": "Posted by DICE"
+         "address_collection_prompt": "Add your address"
         },
         "tags": {
          "tags_hierarchy": {
@@ -2123,7 +2617,7 @@
    },
    "text_len": 4358,
    "dec_dates_in_text": 0,
-   "seconds": 1.93,
+   "seconds": 2.99,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -2148,7 +2642,7 @@
     "https://dice.fm/partners?lng=fr"
    ],
    "api_hints": [
-    "https://dicewebsite.cdn.prismic.io/api/v2/documents/search?ref=avRQzBEAACkA1jKN\\u0026q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atY3whEAAC0ATkIw%22%29+%5D%5D"
+    "https://dicewebsite.cdn.prismic.io/api/v2/documents/search?ref=ayQdwxEAAC8AZDdU\\u0026q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22atY3whEAAC0ATkIw%22%29+%5D%5D"
    ],
    "skeleton": [],
    "jsonld_dates": [],
@@ -2161,7 +2655,7 @@
    "final_url": "https://dice.fm/help/event_refund?lng=en-US",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 278434,
+   "bytes": 279074,
    "blocked": null,
    "title": "DICE | Tickets for your kind of shows",
    "jsonld_types": {
@@ -2177,7 +2671,7 @@
      "hideHeader",
      "_nextI18Next"
     ],
-    "buildId": "2mgFk5M3VMD8dc3NM194i",
+    "buildId": "7Bui8L_Z2irtANZQNN1Ca",
     "eventish_dicts": 0,
     "shape": {
      "inApp": false,
@@ -2238,12 +2732,16 @@
         "common": {
          "a11y_decrease_items": "Decrease number of items.",
          "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_event_details_close_share": "Close share options",
+         "a11y_event_details_headline": "Headliner",
+         "a11y_event_details_venue_map": "Map of %s",
          "a11y_extra_options_label": "This extra has different options",
          "a11y_image_gallery_counter_label": "Image %d of %d",
          "a11y_image_gallery_single_subject_label": "%s image",
          "a11y_image_gallery_subject_label": "%s image gallery",
          "a11y_increase_items": "Increase number of items.",
          "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_opens_in_new_tab": "Opens in new tab",
          "a11y_promoter_profiles": {
           "next_month": "str",
           "previous_month": "str"
@@ -2259,11 +2757,7 @@
          "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
          "addon_selection_single_variant_tooltip_title": "Max amount added",
          "addon_selection_variant_cart_quantity": "(%d in cart)",
-         "address_collection_prompt": "Add your address",
-         "address_collection_title": "Your address",
-         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-         "artists_hub_page_description": "Follow your favourites and never miss a show.",
-         "artist_bio_posted_by_dice": "Posted by DICE"
+         "address_collection_prompt": "Add your address"
         },
         "tags": {
          "tags_hierarchy": {
@@ -2492,7 +2986,7 @@
    },
    "text_len": 589,
    "dec_dates_in_text": 0,
-   "seconds": 1.17,
+   "seconds": 0.56,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -2524,554 +3018,31 @@
    "why": "linked from venue site ('Request a refund')"
   },
   {
-   "url": "https://dice.fm/venue/public-records-w2qg?lng=en-US",
-   "final_url": "https://dice.fm/venue/public-records-w2qg?lng=en-US",
-   "status": 200,
-   "content_type": "text/html; charset=utf-8",
-   "bytes": 441915,
-   "blocked": null,
-   "title": "Public Records tickets and events - New York, United States of America",
-   "jsonld_types": {
-    "Place": 1,
-    "Organization": 1,
-    "WebSite": 2
-   },
+   "url": "https://dice.fm/ticket_purchase_terms.html",
+   "final_url": "https://dice.fm/ticket_purchase_terms.html",
+   "status": 403,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 5784,
+   "blocked": "http_403",
+   "title": "Just a moment...",
+   "jsonld_types": {},
    "jsonld_events": 0,
    "jsonld_sample": [],
-   "next_data": {
-    "page": "/venue/[idOrSlug]",
-    "pageProps_keys": [
-     "profile",
-     "statusCode",
-     "_nextI18Next"
-    ],
-    "buildId": "2mgFk5M3VMD8dc3NM194i",
-    "eventish_dicts": 60,
-    "shape": {
-     "profile": {
-      "venue": {
-       "attributes": [
-        0
-       ],
-       "id": "2435",
-       "links": {
-        "facebook": "https://www.facebook.com/publicrecords.nyc/",
-        "instagram": "https://www.instagram.com/publicrecordsnyc",
-        "soundcloud": null,
-        "tiktok": null,
-        "twitter": null,
-        "website": "https://publicrecords.nyc/",
-        "youtube": null
-       },
-       "name": "Public Records",
-       "address": "233 Butler St, Brooklyn, NY 11217, USA",
-       "description": "Founded in 2017 as an inter-dimensional, ever-evolving cultu",
-       "location": {
-        "lat": 40.68226050000001,
-        "lng": -73.9863775
-       },
-       "image": {
-        "url": "https://dice-media.imgix.net/attachments/2024-09-12/da2a0b1e"
-       },
-       "capacity": null,
-       "city": {
-        "code": "NY",
-        "id": "5bbf4db0f06331478e9b2c59",
-        "name": "New York",
-        "location": {
-         "lat": 40.7127281,
-         "lng": -74.0060152,
-         "place": "America/New_York"
-        },
-        "country_code": "US",
-        "perm_name": "new_york",
-        "state_code": "NY",
-        "country_id": "US",
-        "country_name": "United States of America",
-        "country_perm_name": "united-states-of-america",
-        "viewport": {
-         "northeast": {
-          "lat": "float",
-          "lng": "float"
-         },
-         "southwest": {
-          "lat": "float",
-          "lng": "float"
-         }
-        }
-       },
-       "contacts": {
-        "phone": null,
-        "email": "hello@publicrecords.nyc"
-       },
-       "followers_count": 115252,
-       "branch_url": null,
-       "slug": "public-records-w2qg",
-       "cover_image": {
-        "url": "https://dice-media.imgix.net/attachments/2023-12-04/5e8905dd"
-       },
-       "impression_id": null,
-       "following_info": {
-        "description": "3rd most followed venue in New York",
-        "followers_count": 115252
-       },
-       "first_event_image": null,
-       "image_gallery": [
-        0
-       ]
-      },
-      "sections": [
-       1,
-       {
-        "title": "Upcoming events",
-        "items": [
-         30,
-         {
-          "type": "str",
-          "event": "dict"
-         }
-        ],
-        "image": null,
-        "key": "upcoming",
-        "action": null,
-        "subtitle": null,
-        "section_type": "polymorphic_vertical",
-        "suggestion_type": null,
-        "suggestion_name": null,
-        "load_more": true,
-        "section_hash": null,
-        "events": [
-         30,
-         {
-          "id": "str",
-          "name": "str",
-          "status": "str",
-          "images": "dict",
-          "dates": "dict",
-          "venues": "list",
-          "price": "dict",
-          "impression_id": "str",
-          "reasoning": "NoneType",
-          "acquisition_type": "str",
-          "event_tag": "NoneType"
-         }
-        ]
-       }
-      ],
-      "profile_has_events": true
-     },
-     "statusCode": 200,
-     "_nextI18Next": {
-      "initialI18nStore": {
-       "en-US": {
-        "bowie": {
-         "about": {
-          "sections": "dict"
-         },
-         "artists": {
-          "profile_meta_description": "str",
-          "profile_meta_title": "str"
-         },
-         "auth": {
-          "login": "dict"
-         },
-         "brand_partnerships": {
-          "testimonials": "list"
-         },
-         "browse": {
-          "seo_description_newyork_gigs": "str",
-          "seo_description_new_york": "str",
-          "seo_description_washingtondc_gigs": "str",
-          "seo_title_newyork_gigs": "str",
-          "seo_title_washingtondc_gigs": "str"
-         },
-         "common": {
-          "apply": "str",
-          "enter": "str",
-          "form": "dict",
-          "read_less": "str"
-         },
-         "countdown_sale_days_one": "On sale in %d day",
-         "countdown_sale_days_other": "On sale in %d days",
-         "countdown_sale_days_zero": "On sale in %d days",
-         "countdown_sale_hours_one": "On sale in %d hour",
-         "countdown_sale_hours_other": "On sale in %d hours",
-         "countdown_sale_hours_zero": "On sale in %d hours",
-         "countdown_sale_minutes_one": "On sale in %d minute",
-         "countdown_sale_minutes_other": "On sale in %d minutes",
-         "countdown_sale_minutes_zero": "On sale in %d minutes",
-         "countdown_sale_months_one": "On sale in %d month",
-         "countdown_sale_months_other": "On sale in %d months",
-         "countdown_sale_months_zero": "On sale in %d months",
-         "countdown_sale_seconds_one": "On sale in %d second",
-         "countdown_sale_seconds_other": "On sale in %d seconds",
-         "countdown_sale_seconds_zero": "On sale in %d seconds",
-         "countdown_sale_weeks_one": "On sale in %d week",
-         "countdown_sale_weeks_other": "On sale in %d weeks",
-         "countdown_sale_weeks_zero": "On sale in %d weeks",
-         "discover": {
-          "cta": "str",
-          "title": "str"
-         }
-        },
-        "common": {
-         "a11y_decrease_items": "Decrease number of items.",
-         "a11y_decrease_tickets": "Decrease number of tickets",
-         "a11y_extra_options_label": "This extra has different options",
-         "a11y_image_gallery_counter_label": "Image %d of %d",
-         "a11y_image_gallery_single_subject_label": "%s image",
-         "a11y_image_gallery_subject_label": "%s image gallery",
-         "a11y_increase_items": "Increase number of items.",
-         "a11y_increase_tickets": "Increase number of tickets",
-         "a11y_promoter_profiles": {
-          "next_month": "str",
-          "previous_month": "str"
-         },
-         "a11y_purchase_flow_step_title": "Step %d of %d",
-         "a11y_purchase_overview_remove_refund_protection": "Remove Refund Protection",
-         "account_legal_info_new": "By signing up you accept our **terms of use** and **privacy ",
-         "addon_selection_action_button_title_add": "Add",
-         "addon_selection_action_button_title_update": "Update",
-         "addon_selection_alert_sold_out_description": "This item is now sold out",
-         "addon_selection_date_title": "When:",
-         "addon_selection_location_title": "Where:",
-         "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
-         "addon_selection_single_variant_tooltip_title": "Max amount added",
-         "addon_selection_variant_cart_quantity": "(%d in cart)",
-         "address_collection_prompt": "Add your address",
-         "address_collection_title": "Your address",
-         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-         "artists_hub_page_description": "Follow your favourites and never miss a show.",
-         "artist_bio_posted_by_dice": "Posted by DICE"
-        },
-        "tags": {
-         "tags_hierarchy": {
-          "culture_art": "str",
-          "culture_comedy": "str",
-          "culture_film": "str",
-          "culture_podcast": "str",
-          "culture_social": "str",
-          "culture_sport": "str",
-          "culture_talks": "str",
-          "culture_theatre": "str",
-          "culture_wellbeing": "str",
-          "culture_workshop": "str",
-          "music_artistsigning": "str",
-          "music_dj": "str",
-          "music_gig": "str",
-          "music_party": "str",
-          "music_playback": "str"
-         }
-        }
-       },
-       "en": {
-        "bowie": {
-         "about": {
-          "addresses": "dict",
-          "contacts": "dict",
-          "get_in_touch_heading": "str",
-          "header": "str",
-          "inside_dice_heading": "str",
-          "inside_dice_links": "dict",
-          "page_title": "str",
-          "sections": "dict"
-         },
-         "all_cities": "all cities",
-         "app_store_badges": {
-          "apple": "str",
-          "google": "str"
-         },
-         "app_store_rating": "App Store Rating",
-         "artist": "Artist",
-         "artists": {
-          "follow": "dict",
-          "top_track": "str"
-         },
-         "auth": {
-          "login": "dict"
-         },
-         "b2b": {
-          "header": "dict",
-          "sso_form": "dict"
-         },
-         "before_search": "Your next amazing live experience is here. All you need to d",
-         "brand_partnerships": {
-          "brands_copy": "str",
-          "brand_stats": "dict",
-          "copy": "str",
-          "download_case_studies": "str",
-          "email_body": "str",
-          "email_placeholder": "str",
-          "email_title": "str",
-          "get_in_touch": "str",
-          "get_in_touch_ending": "dict",
-          "graph_body": "str",
-          "graph_link": "str",
-          "graph_title": "str",
-          "header": "str",
-          "page_title": "str",
-          "testimonials_copy": "str",
-          "testimonials_header": "str",
-          "testimonials_link": "str",
-          "title": "str",
-          "video_section": "dict"
-         },
-         "browse": {
-          "scan_library": "dict",
-          "seo_description_barcelona": "str",
-          "seo_description_birmingham_gigs": "str",
-          "seo_description_bristol": "str",
-          "seo_description_bristol_gigs": "str",
-          "seo_description_london": "str",
-          "seo_description_london_gigs": "str",
-          "seo_description_london_standup_comedy": "str",
-          "seo_description_manchester_gigs": "str",
-          "seo_description_milan": "str",
-          "seo_description_nottingham_gigs": "str",
-          "seo_description_paris": "str",
-          "seo_title_birmingham_gigs": "str",
-          "seo_title_bristol_gigs": "str",
-          "seo_title_london_gigs": "str",
-          "seo_title_london_standup_comedy": "str",
-          "seo_title_manchester_gigs": "str",
-          "seo_title_nottingham_gigs": "str"
-         },
-         "common": {
-          "address_line_other": "str",
-          "address_line_1": "str",
-          "address_line_2": "str",
-          "and_more": "str",
-          "close": "str",
-          "continue": "str",
-          "copy_to_clipboard": "str",
-          "country": "str",
-          "county_state": "str",
-          "days": "str",
-          "error_generic": "str",
-          "expires_in": "str",
-          "follow": "str",
-          "following": "str",
-          "form": "dict",
-          "hours": "str",
-          "load_more": "str",
-          "minutes": "str",
-          "months": "str",
-          "need_help": "str",
-          "next": "str",
-          "ok": "str",
-          "postcode_zipcode": "str",
-          "read_more": "str",
-          "remove": "str"
-         },
-         "continue": "Continue",
-         "cookie": {
-          "link_text": "str",
-          "message": "str"
-         },
-         "cookie_consent_settings": "Cookie Settings",
-         "corona": {
-          "back": "str",
-          "cancelled": "str",
-          "default_note": "str",
-          "going_ahead": "str",
-          "intro": "str",
-          "note_other": "str",
-          "note_1": "str",
-          "note_2": "str",
-          "postponed": "str",
-          "rescheduled": "str"
-         },
-         "covid": {
-          "alert": "dict",
-          "header": "str",
-          "more_info": "str",
-          "placeholder": "str"
-         },
-         "discover": {
-          "poster": "str",
-          "text": "str",
-          "video": "str"
-         },
-         "download_the_app": {
-          "button": "str",
-          "button_sending": "str",
-          "button_sent": "str",
-          "copy": "str",
-          "header": "str"
-         },
-         "empty_list_result": "Oops. Nothing to see here...",
-         "empty_search_result": "We can't find anything matching \u2018{{term}}\u2019.",
-         "ending": {
-          "alt": "str",
-          "lockup": "str"
-         },
-         "event": {
-          "cost": "dict",
-          "cta": "dict",
-          "date": "str",
-          "details": "dict",
-          "lineup": "str",
-          "purchase": "dict",
-          "status": "dict"
-         },
-         "events": "Events",
-         "flow": {
-          "success": "dict"
-         }
-        },
-        "common": {
-         "calendar_clear_filter": "Clear filter",
-         "countdown_sale_days_one": "On sale in %d day",
-         "countdown_sale_days_other": "On sale in %d days",
-         "countdown_sale_hours_one": "On sale in %d hour",
-         "countdown_sale_hours_other": "On sale in %d hours",
-         "countdown_sale_minutes_one": "On sale in %d minute",
-         "countdown_sale_minutes_other": "On sale in %d minutes",
-         "countdown_sale_months_one": "On sale in %d month\n",
-         "countdown_sale_months_other": "On sale in %d months",
-         "countdown_sale_seconds_one": "On sale in %d second",
-         "countdown_sale_seconds_other": "On sale in %d seconds",
-         "navigation_sign_in_to_mio": "Sign in to MIO",
-         "promoter_profiles": {
-          "followers_one": "str",
-          "followers_other": "str",
-          "followers_zero": "str"
-         },
-         "purchase_flow_tickets_in_vendor_app": "Tickets will be in the %s app",
-         "purchase_merch_delivery": "Item ships directly to you",
-         "purchase_merch_delivery_partner": "<strong>Your order will be shipped by our merch partner.</st",
-         "sign_in_button": "Log in / Sign up"
-        },
-        "tags": {}
-       }
-      },
-      "initialLocale": "en-US",
-      "ns": [
-       3,
-       "bowie"
-      ],
-      "userConfig": null
-     }
-    }
-   },
-   "markers": [
-    "__NEXT_DATA__",
-    "application/json",
-    "dice.fm",
-    "ld+json"
-   ],
+   "markers": [],
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 132,
-    "eventish": 30,
-    "eventish_sample": [
-     "https://dice.fm/event/6a4f68fcd92026000147141f?lng=en-US",
-     "https://dice.fm/event/6a9f41c7204dde0001257f9c?lng=en-US",
-     "https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US",
-     "https://dice.fm/event/6ace63bb2f9e660001cbd03b?lng=en-US",
-     "https://dice.fm/event/6ae10a397a04100001a5b749?lng=en-US",
-     "https://dice.fm/event/6aea21458723ec000177c929?lng=en-US",
-     "https://dice.fm/event/6aed128c9180b800017015a0?lng=en-US",
-     "https://dice.fm/event/6aed13b21f4ae300010d9028?lng=en-US",
-     "https://dice.fm/event/6aed148d59b3330001abb925?lng=en-US",
-     "https://dice.fm/event/6aed15c5bc599a0001bf5d83?lng=en-US",
-     "https://dice.fm/event/6aed172363da270001e15518?lng=en-US",
-     "https://dice.fm/event/6aed21ec81a9b700012e6e4f?lng=en-US"
-    ],
+    "total": 0,
+    "eventish": 0,
+    "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 4713,
-   "dec_dates_in_text": 18,
-   "seconds": 1.95,
+   "text_len": 58,
+   "dec_dates_in_text": 0,
+   "seconds": 1.9,
    "robots_blocked": false,
-   "platforms": [
-    "dice_widget",
-    "nextjs",
-    "jsonld_event"
-   ],
-   "iframes": [],
-   "ticket_links": [
-    "https://dice.fm/?lng=en-US",
-    "https://dice.fm/about?lng=en-US",
-    "https://dice.fm/artists?lng=en-US",
-    "https://dice.fm/blog?lng=en-US",
-    "https://dice.fm/browse?lng=en-US",
-    "https://dice.fm/diversity-equity-inclusion?lng=en-US",
-    "https://dice.fm/download_the_app?lng=en-US",
-    "https://dice.fm/event/6a4f68fcd92026000147141f?lng=en-US",
-    "https://dice.fm/event/6a9f41c7204dde0001257f9c?lng=en-US",
-    "https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US",
-    "https://dice.fm/event/6ace63bb2f9e660001cbd03b?lng=en-US",
-    "https://dice.fm/event/6ae10a397a04100001a5b749?lng=en-US",
-    "https://dice.fm/event/6aea21458723ec000177c929?lng=en-US",
-    "https://dice.fm/event/6aed128c9180b800017015a0?lng=en-US",
-    "https://dice.fm/event/6aed13b21f4ae300010d9028?lng=en-US"
-   ],
-   "api_hints": [],
-   "skeleton": [
-    {
-     "div": [
-      {
-       "div[class=EventCard__EventMediaWrapper-sc-98a70f5c-2 lihBWw]": [
-        {
-         "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventCard__SEventLink-sc-98a70f5c- href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]": [
-          "img[class=EventParts__EventImage-sc-26a8d3d9-6 TgkXw]"
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=EventCard__FullWidth-sc-98a70f5c-1 lrFpP]": [
-        {
-         "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]": [
-          "'iiisa - \u2018tanto te he querido\u2019 Album Rele'"
-         ]
-        },
-        {
-         "span[class=EventParts__EventDate-sc-26a8d3d9-1 kbVMGX]": [
-          "'Fri, Dec 11'"
-         ]
-        },
-        {
-         "div[class=EventParts__EventInfoBlock-sc-26a8d3d9-5 eJsrsp]": [
-          {
-           "div": [
-            {
-             "span[class=EventParts__EventVenue-sc-26a8d3d9-4 eWuZoP]": [
-              "'Public Records'"
-             ]
-            },
-            {
-             "span[class=EventParts__EventCity-sc-26a8d3d9-3 bBHBLS]": [
-              "'New York'"
-             ]
-            }
-           ]
-          },
-          {
-           "span[class=EventParts__EventPrice-sc-26a8d3d9-2 hFOQxX]": [
-            "'$26.78'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      "a[class=EventParts__EventLink-sc-26a8d3d9-8 EventParts__EventMobileIcon-sc-26a href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]"
-     ]
-    },
-    {
-     "a[class=EventParts__EventName-sc-26a8d3d9-0 bOIjRC href=https://dice.fm/event/6ace601e58973b0001aed249?lng=en-US]": [
-      "'iiisa - \u2018tanto te he querido\u2019 Album Rele'"
-     ]
-    }
-   ],
-   "jsonld_dates": [],
-   "robots_disallowed": false,
-   "own_dec_events": 18,
-   "why": "linked from venue site (dice venue/organizer page)"
+   "why": "linked from venue site ('Purchase Terms')"
   }
  ]
 }

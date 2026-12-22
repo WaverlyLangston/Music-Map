@@ -1,0 +1,276 @@
+{
+ "venue_id": "v_633db87e6a46",
+ "venue_name": "Mama Tried",
+ "probed_at": "2026-12-22T03:11:08+00:00",
+ "group": "A",
+ "collector": "squarespace_events",
+ "platforms": [
+  "squarespace_events",
+  "squarespace"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
+ "pages": [
+  {
+   "url": "https://mamatriedbk.com/calendar",
+   "final_url": "https://mamatriedbk.com/calendar",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 190068,
+   "blocked": null,
+   "title": "Calendar \u2014 Mama Tried \u2014 Sunset Park, Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 726,
+   "dec_dates_in_text": 0,
+   "seconds": 0.43,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://mamatriedbk.com",
+   "final_url": "https://mamatriedbk.com",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 110630,
+   "blocked": null,
+   "title": "Mama Tried \u2014 A Bar in Sunset Park, Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 724,
+   "dec_dates_in_text": 0,
+   "seconds": 1.63,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://mamatriedbk.com/upcoming-events",
+   "final_url": "https://mamatriedbk.com/upcoming-events",
+   "status": 200,
+   "content_type": "text/html;charset=utf-8",
+   "bytes": 355795,
+   "blocked": null,
+   "title": "Upcoming Events \u2014 Mama Tried \u2014 Sunset Park, Brooklyn",
+   "jsonld_types": {
+    "WebSite": 1,
+    "Organization": 1,
+    "LocalBusiness": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "definitions.sqspcdn.com",
+    "static1.squarespace.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 257,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [
+     "https://mamatriedbk.com/upcoming-events/9atamyytxcw36bw-kfpe5-gh4js-kmpke-nkjba?format=ical",
+     "https://mamatriedbk.com/upcoming-events/drink-and-draw-9nr8f-wcjhg-zw7th-ftxrr-x5fmb-6mkkl-7ff57-r4pyc-zj8cp-zxcnt-kasc8?format=ical",
+     "https://mamatriedbk.com/upcoming-events/holiday-spectacular-1?format=ical",
+     "https://mamatriedbk.com/upcoming-events/jr4ypc6c45zr5xs-esxpb-znbf9-a4shl?format=ical",
+     "https://mamatriedbk.com/upcoming-events/9atamyytxcw36bw-kfpe5-gh4js-kmpke?format=ical"
+    ],
+    "pagination": []
+   },
+   "text_len": 11136,
+   "dec_dates_in_text": 8,
+   "seconds": 1.97,
+   "robots_blocked": false,
+   "platforms": [
+    "squarespace_events",
+    "squarespace"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-26]": [
+          "'Saturday, December 26, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-localized]": [
+          {
+           "time[class=event-time-localized-start datetime=2026-12-26]": [
+            "'9:00\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-localized-end datetime=2026-12-26]": [
+            "'11:55\u202fPM'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Mama Tried'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=787 3rd Avenue Brooklyn NY 11232 United State]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Lonely%20Hea]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/upcoming-events/9atamyytxcw36bw-kfpe5-gh4js-kmpke-nkjba?format=ical]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ul[class=eventlist-meta event-meta]": [
+      {
+       "li[class=eventlist-meta-item eventlist-meta-date event-meta-item]": [
+        {
+         "time[class=event-date datetime=2026-12-29]": [
+          "'Tuesday, December 29, 2026'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-time event-meta-item]": [
+        {
+         "span[class=event-time-localized]": [
+          {
+           "time[class=event-time-localized-start datetime=2026-12-29]": [
+            "'7:30\u202fPM'"
+           ]
+          },
+          "span[class=event-datetime-divider]",
+          {
+           "time[class=event-time-localized-end datetime=2026-12-29]": [
+            "'10:00\u202fPM'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-address event-meta-item]": [
+        "'Mama Tried'",
+        {
+         "a[class=eventlist-meta-address-maplink href=http://maps.google.com?q=787 3rd Avenue Brooklyn NY 11232 United State]": [
+          "'(map)'"
+         ]
+        }
+       ]
+      },
+      {
+       "li[class=eventlist-meta-item eventlist-meta-export event-meta-item]": [
+        {
+         "a[class=eventlist-meta-export-google href=http://www.google.com/calendar/event?action=TEMPLATE&text=Drink%20and%]": [
+          "'Google Calendar'"
+         ]
+        },
+        "span[class=eventlist-meta-export-divider]",
+        {
+         "a[class=eventlist-meta-export-ical href=/upcoming-events/drink-and-draw-9nr8f-wcjhg-zw7th-ftxrr-x5fmb-6mkkl-7f]": [
+          "'ICS'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Upcoming Events')"
+  }
+ ]
+}

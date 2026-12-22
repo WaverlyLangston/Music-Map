@@ -1,0 +1,941 @@
+{
+ "venue_id": "v_1b68bef9d95c",
+ "venue_name": null,
+ "probed_at": "2026-12-22T03:11:08+00:00",
+ "group": "A",
+ "collector": "jsonld",
+ "platforms": [
+  "jsonld_event",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 4,
+ "pages": [
+  {
+   "url": "https://www.apollotheater.org/ticket-and-events",
+   "final_url": "https://www.apollotheater.org/ticket-and-events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 160839,
+   "blocked": null,
+   "title": "Upcoming Events & Tickets | Apollo Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.prod.website-files.com",
+    "d3e54v103j8qbb.cloudfront.net",
+    "static.tagboard.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 85,
+    "eventish": 6,
+    "eventish_sample": [
+     "https://www.apollotheater.org/event/apollo-comedy-club-february",
+     "https://www.apollotheater.org/event/apollo-comedy-club-march",
+     "https://www.apollotheater.org/event/best-of-the-apollo",
+     "https://www.apollotheater.org/event/mlk-young-changemakers",
+     "https://www.apollotheater.org/event/school-day-live-hero-the-boy-from-troy",
+     "https://www.apollotheater.org/event/the-fire-this-time-festival"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5077,
+   "dec_dates_in_text": 0,
+   "seconds": 0.19,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.ticketmaster.com/explore/18th-annual-fire-this-time-festival"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=nav_menu_submenu_list w-dropdown-list]": [
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/fall-winter-2026]": [
+        "'Fall/Winter 2026'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=/day-party]": [
+        "'Day Party'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=https://www.apollotheater.org/event/best-of-the-apollo]": [
+        "'Best of The Apollo'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/art-contest-2026]": [
+        "'Breaking Ground Art Contest'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=section_hero light]": [
+      {
+       "div[class=header-slider_component swiper no-max-width ec-component]": [
+        {
+         "div[class=header-slider_navigation]": [
+          {
+           "div[class=swiper-circle swiper-button-prev]": [
+            "div[class=arrow-icon w-embed]"
+           ]
+          },
+          {
+           "div[class=swiper-circle swiper-button-next is-demo5]": [
+            "div[class=arrow-icon w-embed]"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tickets-and-events w-dyn-list id=tickets-and-events]": [
+          {
+           "div[class=header-slider_wrapper swiper-wrapper tickets-and-events w-dyn-items]": [
+            {
+             "div[class=header-slider_slider swiper-slide events w-dyn-item]": [
+              "img[class=tickets-and-events-image]",
+              "div[class=header-slider_image-overlay amateur-night]",
+              {
+               "aside[class=header-slider_content-wrapper tickets-and-events]": [
+                {
+                 "div[class=header-slider_title tickets-and-events h-100]": [
+                  "'18th Annual Fire This Time Festival'"
+                 ]
+                },
+                "div[class=header-slider_sub-title tickets-and-events w-dyn-bind-empty]",
+                {
+                 "a[class=header_slider-button link tickets-and-events w-inline-block href=https://www.apollotheater.org/event/the-fire-this-time-festival]": [
+                  "div[class=text-block-52]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "div[class=slider-header-pagination event-calendar-page]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://apollotheater.org",
+   "final_url": "https://apollotheater.org",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 218297,
+   "blocked": null,
+   "title": "90 Years of the Soul of American Culture | Apollo Theater",
+   "jsonld_types": {
+    "Organization": 1,
+    "BreadcrumbList": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "ticketmaster",
+    "api/v2",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.prod.website-files.com",
+    "d3e54v103j8qbb.cloudfront.net",
+    "static.tagboard.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 127,
+    "eventish": 8,
+    "eventish_sample": [
+     "https://apollotheater.org/event/apollo-comedy-club-february",
+     "https://apollotheater.org/event/apollo-comedy-club-march",
+     "https://apollotheater.org/event/mlk-young-changemakers",
+     "https://apollotheater.org/event/school-day-live-hero-the-boy-from-troy",
+     "https://apollotheater.org/event/school-day-live-spirit-ensemble",
+     "https://apollotheater.org/event/the-fire-this-time-festival",
+     "https://www.apollotheater.org/event/best-of-the-apollo",
+     "https://www.apollotheater.org/event/the-fire-this-time-festival"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 12724,
+   "dec_dates_in_text": 3,
+   "seconds": 0.48,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [
+    "https://player.vimeo.com/video/1020033156?&background=1&autopause=0"
+   ],
+   "ticket_links": [
+    "https://www.ticketmaster.com/explore/18th-annual-fire-this-time-festival"
+   ],
+   "api_hints": [
+    "https://cdn5.editmysite.com/app/store/api/v28/editor/users/129615879/sites/952472765530457700/products?page=1&per_page=50&ids[]=1&ids[]=28&ids[]=103&ids[]=129&visibilities[]=visible&visibilities[]=hidden&include=images,category,media_files,discounts&excluded_fulfillment=dine_in"
+   ],
+   "skeleton": [
+    {
+     "nav[class=nav_menu_submenu_list w-dropdown-list]": [
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/fall-winter-2026]": [
+        "'Fall/Winter 2026'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=/day-party]": [
+        "'Day Party'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=https://www.apollotheater.org/event/best-of-the-apollo]": [
+        "'Best of The Apollo'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/art-contest-2026]": [
+        "'Breaking Ground Art Contest'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=left-alignment]": [
+      {
+       "div[class=presenter-info]": [
+        "'The Apollo x The Fire This Time Present'"
+       ]
+      },
+      {
+       "div[class=header-slider_title white left-alignment is-new]": [
+        "'18th Annual Fire This Time Festival'"
+       ]
+      },
+      "div[class=header-slider_sub-title pp-font w-dyn-bind-empty]",
+      "div[class=header-slider_sub-title w-condition-invisible w-dyn-bind-empty]",
+      {
+       "a[class=event-single-hero_button w-button href=https://www.apollotheater.org/event/the-fire-this-time-festival]": [
+        "'Learn More'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "registry/hint"
+  },
+  {
+   "url": "https://www.apollotheater.org/ticket-and-events?618dbbff_page=2",
+   "final_url": "https://www.apollotheater.org/ticket-and-events?618dbbff_page=2",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 148721,
+   "blocked": null,
+   "title": "Upcoming Events & Tickets | Apollo Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.prod.website-files.com",
+    "d3e54v103j8qbb.cloudfront.net",
+    "static.tagboard.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 77,
+    "eventish": 3,
+    "eventish_sample": [
+     "https://www.apollotheater.org/event/best-of-the-apollo",
+     "https://www.apollotheater.org/event/school-day-live-spirit-ensemble",
+     "https://www.apollotheater.org/event/the-fire-this-time-festival"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4203,
+   "dec_dates_in_text": 0,
+   "seconds": 1.23,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.ticketmaster.com/explore/18th-annual-fire-this-time-festival"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=nav_menu_submenu_list w-dropdown-list]": [
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/fall-winter-2026]": [
+        "'Fall/Winter 2026'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=/day-party]": [
+        "'Day Party'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=https://www.apollotheater.org/event/best-of-the-apollo]": [
+        "'Best of The Apollo'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/art-contest-2026]": [
+        "'Breaking Ground Art Contest'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=section_hero light]": [
+      {
+       "div[class=header-slider_component swiper no-max-width ec-component]": [
+        {
+         "div[class=header-slider_navigation]": [
+          {
+           "div[class=swiper-circle swiper-button-prev]": [
+            "div[class=arrow-icon w-embed]"
+           ]
+          },
+          {
+           "div[class=swiper-circle swiper-button-next is-demo5]": [
+            "div[class=arrow-icon w-embed]"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tickets-and-events w-dyn-list id=tickets-and-events]": [
+          {
+           "div[class=header-slider_wrapper swiper-wrapper tickets-and-events w-dyn-items]": [
+            {
+             "div[class=header-slider_slider swiper-slide events w-dyn-item]": [
+              "img[class=tickets-and-events-image]",
+              "div[class=header-slider_image-overlay amateur-night]",
+              {
+               "aside[class=header-slider_content-wrapper tickets-and-events]": [
+                {
+                 "div[class=header-slider_title tickets-and-events h-100]": [
+                  "'18th Annual Fire This Time Festival'"
+                 ]
+                },
+                "div[class=header-slider_sub-title tickets-and-events w-dyn-bind-empty]",
+                {
+                 "a[class=header_slider-button link tickets-and-events w-inline-block href=https://www.apollotheater.org/event/the-fire-this-time-festival]": [
+                  "div[class=text-block-52]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "div[class=slider-header-pagination event-calendar-page]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('See More')"
+  },
+  {
+   "url": "https://www.apollotheater.org/event/best-of-the-apollo",
+   "final_url": "https://www.apollotheater.org/event/best-of-the-apollo",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 288064,
+   "blocked": null,
+   "title": "Best of The Apollo | Apollo Theater",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Best of The Apollo",
+    "description": "Celebrate legendary talent at Best of the Apollo, a thrillin",
+    "image": "https://cdn.prod.website-files.com/66149f879619e045e04cf32a/",
+    "startDate": "Apr 26, 2026",
+    "doorTime": "6:00 PM ",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "name": "The Howard Theatre, Washington, D.C.",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10027",
+      "addressCountry": "US"
+     }
+    },
+    "offers": {
+     "@type": "Offer",
+     "name": "Admission",
+     "price": "Starting at $100",
+     "priceCurrency": "USD",
+     "validFrom": "Apr 26, 2026",
+     "url": "https://www.unionstagepresents.com/shows/the-apollo-x-the-ho"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Best of The Apollo",
+     "startDate": "Apr 26, 2026",
+     "doorTime": "6:00 PM ",
+     "venue": "The Howard Theatre, Washington, D.C.",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "doorTime",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "69ng99.csb.app",
+    "cdn.jsdelivr.net",
+    "cdn.prod.website-files.com",
+    "d3e54v103j8qbb.cloudfront.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 131,
+    "eventish": 10,
+    "eventish_sample": [
+     "https://www.apollotheater.org/event/apollo-comedy-club-february",
+     "https://www.apollotheater.org/event/apollo-comedy-club-march",
+     "https://www.apollotheater.org/event/best-of-the-apollo",
+     "https://www.apollotheater.org/event/best-of-the-apollo#box-office-accessibility",
+     "https://www.apollotheater.org/event/best-of-the-apollo#search-toggle",
+     "https://www.apollotheater.org/event/mlk-young-changemakers",
+     "https://www.apollotheater.org/event/school-day-live-hero-the-boy-from-troy",
+     "https://www.apollotheater.org/event/school-day-live-spirit-ensemble",
+     "https://www.apollotheater.org/event/the-fire-this-time-festival",
+     "https://www.unionstagepresents.com/shows/the-apollo-x-the-howard-theatre-present-best-of-the-apollo-26-apr-a73c0"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 25333,
+   "dec_dates_in_text": 0,
+   "seconds": 1.91,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.ticketmaster.com/",
+    "https://www.ticketmaster.com/explore/18th-annual-fire-this-time-festival"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=nav_menu_submenu_list w-dropdown-list]": [
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/fall-winter-2026]": [
+        "'Fall/Winter 2026'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=/day-party]": [
+        "'Day Party'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=https://www.apollotheater.org/event/best-of-the-apollo]": [
+        "'Best of The Apollo'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/art-contest-2026]": [
+        "'Breaking Ground Art Contest'"
+       ]
+      }
+     ]
+    },
+    {
+     "aside[class=event-hero-centre event-hero-centre]": [
+      {
+       "div[class=event-button-left event-button-centre]": [
+        {
+         "div[class=event-single-hero_sub-heading]": [
+          "'The Apollo and The Howard Theatre Presen'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-single-hero_title-wrap-left event-single-hero_title-wrap-centre]": [
+        {
+         "h1[class=event-single-hero_title-new]": [
+          "'Best of The Apollo'"
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=event-button-left event-button-centre]": [
+        {
+         "a[class=event-single-hero_button w-button href=https://www.unionstagepresents.com/shows/the-apollo-x-the-howard-theat]": [
+          "'Buy Tickets'"
+         ]
+        },
+        "a[class=event-single-hero_button w-condition-invisible w-dyn-bind-empty w-butt href=https://www.unionstagepresents.com/shows/the-apollo-x-the-howard-theat]"
+       ]
+      },
+      "div[class=header-slider_details_wrapper not-needed]"
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "Apr 26, 2026"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('Best of The Apollo')"
+  },
+  {
+   "url": "https://www.apollotheater.org/event/mlk-young-changemakers",
+   "final_url": "https://www.apollotheater.org/event/mlk-young-changemakers",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 268202,
+   "blocked": null,
+   "title": "MLK Young Changemakers: Reclaiming Our Spaces  | Apollo Theater",
+   "jsonld_types": {
+    "Event": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "MLK Young Changemakers: Reclaiming Our Spaces ",
+    "description": "MLK Young Changemakers: Reclaiming Our Spaces honors Dr. Kin",
+    "image": "https://cdn.prod.website-files.com/66149f879619e045e04cf32a/",
+    "startDate": "Jan 18, 2027",
+    "doorTime": "2:30 PM",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "name": "The Apollo Stages at The Victoria",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "233 W 125th St",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10027",
+      "addressCountry": "US"
+     }
+    },
+    "offers": {
+     "@type": "Offer",
+     "name": "Admission",
+     "price": "Free",
+     "priceCurrency": "USD",
+     "validFrom": "Jan 18, 2027",
+     "url": "https://www.apollotheater.org/mlk-young-changemakers"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "MLK Young Changemakers: Reclaiming Our Spaces ",
+     "startDate": "Jan 18, 2027",
+     "doorTime": "2:30 PM",
+     "venue": "The Apollo Stages at The Victoria",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@type",
+      "description",
+      "doorTime",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "startDate"
+     ]
+    }
+   ],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "69ng99.csb.app",
+    "cdn.jsdelivr.net",
+    "cdn.prod.website-files.com",
+    "d3e54v103j8qbb.cloudfront.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 123,
+    "eventish": 9,
+    "eventish_sample": [
+     "https://www.apollotheater.org/event/apollo-comedy-club-february",
+     "https://www.apollotheater.org/event/apollo-comedy-club-march",
+     "https://www.apollotheater.org/event/best-of-the-apollo",
+     "https://www.apollotheater.org/event/mlk-young-changemakers",
+     "https://www.apollotheater.org/event/mlk-young-changemakers#box-office-accessibility",
+     "https://www.apollotheater.org/event/mlk-young-changemakers#search-toggle",
+     "https://www.apollotheater.org/event/school-day-live-hero-the-boy-from-troy",
+     "https://www.apollotheater.org/event/school-day-live-spirit-ensemble",
+     "https://www.apollotheater.org/event/the-fire-this-time-festival"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 17629,
+   "dec_dates_in_text": 0,
+   "seconds": 1.8,
+   "robots_blocked": false,
+   "platforms": [
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.ticketmaster.com/",
+    "https://www.ticketmaster.com/explore/18th-annual-fire-this-time-festival"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=nav_menu_submenu_list w-dropdown-list]": [
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/fall-winter-2026]": [
+        "'Fall/Winter 2026'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=/day-party]": [
+        "'Day Party'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=https://www.apollotheater.org/event/best-of-the-apollo]": [
+        "'Best of The Apollo'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/art-contest-2026]": [
+        "'Breaking Ground Art Contest'"
+       ]
+      }
+     ]
+    },
+    {
+     "a[class=link-block_event w-inline-block w--current href=/event/mlk-young-changemakers]": [
+      {
+       "div[class=date-image-wrapper]": [
+        {
+         "div[class=date-info-red hide]": [
+          {
+           "div[class=start-date-info]": [
+            "'Jan 18'"
+           ]
+          },
+          {
+           "div[class=date-info-separator]": [
+            {
+             "div": [
+              "'-'"
+             ]
+            }
+           ]
+          },
+          {
+           "div[class=end-date-info]": [
+            "'Jan 18'"
+           ]
+          }
+         ]
+        },
+        "img[class=calendar-event_image]"
+       ]
+      },
+      {
+       "div[class=calendar_event-details-wrapper updated-events]": [
+        {
+         "div[class=calendar_event-sub-heading]": [
+          "'The Apollo Stages at The Victoria'"
+         ]
+        },
+        {
+         "div[class=calendar_event-title]": [
+          "'MLK Young Changemakers: Reclaiming Our S'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "Jan 18, 2027"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://apollotheater.org/tours",
+   "final_url": "https://apollotheater.org/tours",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 112581,
+   "blocked": null,
+   "title": "Historic Tours | Apollo Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.prod.website-files.com",
+    "d3e54v103j8qbb.cloudfront.net"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 71,
+    "eventish": 1,
+    "eventish_sample": [
+     "https://www.apollotheater.org/event/best-of-the-apollo"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 4121,
+   "dec_dates_in_text": 0,
+   "seconds": 0.23,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=nav_menu_submenu_list w-dropdown-list]": [
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/fall-winter-2026]": [
+        "'Fall/Winter 2026'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=/day-party]": [
+        "'Day Party'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=https://www.apollotheater.org/event/best-of-the-apollo]": [
+        "'Best of The Apollo'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/art-contest-2026]": [
+        "'Breaking Ground Art Contest'"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Schedule your Tour')"
+  },
+  {
+   "url": "https://apollotheater.org/ticket-and-events",
+   "final_url": "https://apollotheater.org/ticket-and-events",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 160839,
+   "blocked": null,
+   "title": "Upcoming Events & Tickets | Apollo Theater",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "ticketmaster",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "cdn.jsdelivr.net",
+    "cdn.prod.website-files.com",
+    "d3e54v103j8qbb.cloudfront.net",
+    "static.tagboard.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 85,
+    "eventish": 7,
+    "eventish_sample": [
+     "https://apollotheater.org/event/apollo-comedy-club-february",
+     "https://apollotheater.org/event/apollo-comedy-club-march",
+     "https://apollotheater.org/event/mlk-young-changemakers",
+     "https://apollotheater.org/event/school-day-live-hero-the-boy-from-troy",
+     "https://apollotheater.org/event/the-fire-this-time-festival",
+     "https://www.apollotheater.org/event/best-of-the-apollo",
+     "https://www.apollotheater.org/event/the-fire-this-time-festival"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 5077,
+   "dec_dates_in_text": 0,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [],
+   "iframes": [],
+   "ticket_links": [
+    "https://www.ticketmaster.com/explore/18th-annual-fire-this-time-festival"
+   ],
+   "api_hints": [],
+   "skeleton": [
+    {
+     "nav[class=nav_menu_submenu_list w-dropdown-list]": [
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/fall-winter-2026]": [
+        "'Fall/Winter 2026'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=/day-party]": [
+        "'Day Party'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link hide w-dropdown-link href=https://www.apollotheater.org/event/best-of-the-apollo]": [
+        "'Best of The Apollo'"
+       ]
+      },
+      {
+       "a[class=nav_menu_link w-dropdown-link href=/art-contest-2026]": [
+        "'Breaking Ground Art Contest'"
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=section_hero light]": [
+      {
+       "div[class=header-slider_component swiper no-max-width ec-component]": [
+        {
+         "div[class=header-slider_navigation]": [
+          {
+           "div[class=swiper-circle swiper-button-prev]": [
+            "div[class=arrow-icon w-embed]"
+           ]
+          },
+          {
+           "div[class=swiper-circle swiper-button-next is-demo5]": [
+            "div[class=arrow-icon w-embed]"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=tickets-and-events w-dyn-list id=tickets-and-events]": [
+          {
+           "div[class=header-slider_wrapper swiper-wrapper tickets-and-events w-dyn-items]": [
+            {
+             "div[class=header-slider_slider swiper-slide events w-dyn-item]": [
+              "img[class=tickets-and-events-image]",
+              "div[class=header-slider_image-overlay amateur-night]",
+              {
+               "aside[class=header-slider_content-wrapper tickets-and-events]": [
+                {
+                 "div[class=header-slider_title tickets-and-events h-100]": [
+                  "'18th Annual Fire This Time Festival'"
+                 ]
+                },
+                "div[class=header-slider_sub-title tickets-and-events w-dyn-bind-empty]",
+                {
+                 "a[class=header_slider-button link tickets-and-events w-inline-block href=https://www.apollotheater.org/event/the-fire-this-time-festival]": [
+                  "div[class=text-block-52]"
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "div[class=slider-header-pagination event-calendar-page]"
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 4,
+   "why": "linked from venue site ('Tickets and Events')"
+  }
+ ]
+}
