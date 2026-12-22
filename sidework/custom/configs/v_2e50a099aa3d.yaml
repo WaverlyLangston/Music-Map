@@ -1,0 +1,15 @@
+# Lehman Center for the Performing Arts: genre round draft (latin). Not vetted. Kept out of config/venuesites until checked.
+venue_id: v_2e50a099aa3d
+name: Lehman Center for the Performing Arts
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: wix_warmup
+  tier: 2
+  url_role: venue_calendar
+  mode: events
+  urls:
+  - https://www.lehmancenter.org/events
+note: 'Wix Events app on /events (warmup JSON); a Bronx hall with a large latin and Caribbean concert programme plus
+  comedy and family shows (music filter left for the check). Genre round 2026-12-21.'

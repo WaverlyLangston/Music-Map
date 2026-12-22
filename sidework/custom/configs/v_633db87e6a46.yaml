@@ -1,0 +1,14 @@
+# Mama Tried: genre round draft (avant-garde / DIY; all ages). Not vetted. Kept out of config/venuesites until checked.
+venue_id: v_633db87e6a46
+name: Mama Tried
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://mamatriedbk.com/upcoming-events
+note: 'Squarespace events collection (upcoming-events); listed by NYC Noise as an all-ages experimental room in Sunset
+  Park. Genre round 2026-12-21.'
