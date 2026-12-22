@@ -15,6 +15,7 @@ from __future__ import annotations
 import importlib
 import json
 import re
+import html as _html
 import time
 from datetime import datetime, timedelta
 from urllib.parse import urljoin, urlencode, urlsplit, parse_qsl, urlunsplit
@@ -239,6 +240,10 @@ def detail_pass(ctx: Ctx, cfg: dict, items: list[dict]) -> list[dict]:
                     it[k] = v
         if det.get("html"):
             it.update({k: v for k, v in html_fields(p.body, p.url, det["html"]).items() if v and not it.get(k)})
+        for k, rx in (det.get("regex") or {}).items():   # opt-in (genre round): field -> regex on the raw page, group 1
+            m = re.search(rx, p.body, re.I | re.S)
+            if m and m.group(1).strip() and not it.get(k):
+                it[k] = _html.unescape(m.group(1)).strip()
     return items
 
 
