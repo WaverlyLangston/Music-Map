@@ -1,19 +1,30 @@
 {
  "venue_id": "v_f0f0bb97feed",
  "venue_name": "Night Club 101",
- "probed_at": "2026-12-11T06:54:09+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
+ "group": "A",
+ "collector": "tw_list",
+ "platforms": [
+  "squarespace",
+  "ticketweb_widget",
+  "jsonld_event",
+  "wp_tw_ticketing",
+  "ticketweb",
+  "ticketmaster"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
  "pages": [
   {
    "url": "https://www.nightclub101.com/privateevents",
    "final_url": "https://www.nightclub101.com/privateevents",
    "status": 200,
    "content_type": "text/html;charset=utf-8",
-   "bytes": 176443,
+   "bytes": 290827,
    "blocked": null,
    "title": "Private Events \u2014 NIGHT CLUB \"101\"",
    "jsonld_types": {
-    "WebSite": 1,
-    "LocalBusiness": 1
+    "WebSite": 1
    },
    "jsonld_events": 0,
    "jsonld_sample": [],
@@ -35,7 +46,7 @@
    },
    "text_len": 1306,
    "dec_dates_in_text": 0,
-   "seconds": 0.24,
+   "seconds": 0.82,
    "robots_blocked": false,
    "platforms": [
     "squarespace"
@@ -54,7 +65,7 @@
    "final_url": "https://nightclub101.com",
    "status": 200,
    "content_type": "text/html;charset=utf-8",
-   "bytes": 138927,
+   "bytes": 486298,
    "blocked": null,
    "title": "NIGHT CLUB \"101\"",
    "jsonld_types": {
@@ -80,7 +91,7 @@
    },
    "text_len": 263,
    "dec_dates_in_text": 0,
-   "seconds": 0.39,
+   "seconds": 0.37,
    "robots_blocked": false,
    "platforms": [
     "ticketweb_widget",
@@ -192,7 +203,7 @@
    },
    "text_len": 2264,
    "dec_dates_in_text": 0,
-   "seconds": 0.84,
+   "seconds": 1.16,
    "robots_blocked": false,
    "platforms": [
     "ticketweb_widget",
@@ -278,7 +289,7 @@
     "2026-12-04T22:00"
    ],
    "robots_disallowed": false,
-   "own_dec_events": 1,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -286,12 +297,11 @@
    "final_url": "https://nightclub101.com/privateevents",
    "status": 200,
    "content_type": "text/html;charset=utf-8",
-   "bytes": 176443,
+   "bytes": 290827,
    "blocked": null,
    "title": "Private Events \u2014 NIGHT CLUB \"101\"",
    "jsonld_types": {
-    "WebSite": 1,
-    "LocalBusiness": 1
+    "WebSite": 1
    },
    "jsonld_events": 0,
    "jsonld_sample": [],
@@ -313,7 +323,7 @@
    },
    "text_len": 1306,
    "dec_dates_in_text": 0,
-   "seconds": 1.11,
+   "seconds": 0.7,
    "robots_blocked": false,
    "platforms": [
     "squarespace"
@@ -332,22 +342,21 @@
    "final_url": "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683",
    "status": 200,
    "content_type": "text/html;charset=UTF-8",
-   "bytes": 194858,
+   "bytes": 194482,
    "blocked": null,
    "title": "Night Club 101 New York, NY  Tickets | Night Club 101 Event Schedule at TicketWeb 11",
    "jsonld_types": {
-    "MusicEvent": 13,
-    "Event": 4,
-    "TheaterEvent": 3,
+    "MusicEvent": 18,
+    "Event": 2,
     "EventVenue": 1
    },
    "jsonld_first_shape": {
     "@context": "http://schema.org",
     "@type": "MusicEvent",
-    "name": "Chase Elodia, Anjoli Simone, Elora",
-    "image": "https://www.ticketweb.com//i/00/13/06/71/74_Listings.jpg?v=4",
-    "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
-    "startDate": "2026-12-10T19:00",
+    "name": "rocknite.ny: The Holiday Special",
+    "image": "https://www.ticketweb.com//i/00/13/72/01/03_Listings.jpg?v=3",
+    "url": "https://www.ticketweb.com/event/rockniteny-the-holiday-speci",
+    "startDate": "2026-12-28T19:30",
     "eventStatus": "",
     "location": {
      "@type": "Place",
@@ -363,26 +372,26 @@
      }
     },
     "performer": [
-     3,
+     2,
      {
-      "name": "Chase Elodia"
+      "name": "Gavin Sultan"
      }
     ],
     "offers": {
      "@type": "Offer",
-     "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
-     "availability": ""
+     "url": "https://www.ticketweb.com/event/rockniteny-the-holiday-speci",
+     "availability": "InStock"
     }
    },
    "jsonld_events": 20,
    "jsonld_sample": [
     {
-     "name": "Chase Elodia, Anjoli Simone, Elora",
-     "startDate": "2026-12-10T19:00",
+     "name": "rocknite.ny: The Holiday Special",
+     "startDate": "2026-12-28T19:30",
      "doorTime": null,
      "venue": "Night Club 101",
      "has_address": true,
-     "performers": 3,
+     "performers": 2,
      "has_offers": true,
      "has_description": false,
      "keys": [
@@ -399,8 +408,8 @@
      ]
     },
     {
-     "name": "Ethics Magazine",
-     "startDate": "2026-12-10T19:00",
+     "name": "High and Scared Fundraiser",
+     "startDate": "2026-12-30T19:00",
      "doorTime": null,
      "venue": "Night Club 101",
      "has_address": true,
@@ -421,8 +430,8 @@
      ]
     },
     {
-     "name": "$quib, .cutspace, June &amp; Her Band",
-     "startDate": "2026-12-10T22:00",
+     "name": "More Eaze, Maximilian Gordon, Zachary Mezzo",
+     "startDate": "2026-12-30T19:00",
      "doorTime": null,
      "venue": "Night Club 101",
      "has_address": true,
@@ -458,9 +467,9 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 5377,
-   "dec_dates_in_text": 40,
-   "seconds": 0.41,
+   "text_len": 5270,
+   "dec_dates_in_text": 10,
+   "seconds": 0.56,
    "robots_blocked": false,
    "platforms": [
     "wp_tw_ticketing",
@@ -491,12 +500,12 @@
    "api_hints": [],
    "skeleton": [],
    "jsonld_dates": [
-    "2026-12-10T19:00",
-    "2026-12-10T19:00",
-    "2026-12-10T22:00"
+    "2026-12-28T19:30",
+    "2026-12-30T19:00",
+    "2026-12-30T19:00"
    ],
    "robots_disallowed": false,
-   "own_dec_events": 3,
+   "own_dec_events": 0,
    "why": "linked from venue site (ticketweb venue/organizer page)"
   },
   {
@@ -527,7 +536,7 @@
    },
    "text_len": 522,
    "dec_dates_in_text": 0,
-   "seconds": 0.37,
+   "seconds": 0.74,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
@@ -556,22 +565,21 @@
    "final_url": "https://ticketweb.com/venue/night-club-101-new-york-ny/686683",
    "status": 200,
    "content_type": "text/html;charset=UTF-8",
-   "bytes": 194858,
+   "bytes": 194482,
    "blocked": null,
    "title": "Night Club 101 New York, NY  Tickets | Night Club 101 Event Schedule at TicketWeb 11",
    "jsonld_types": {
-    "MusicEvent": 13,
-    "Event": 4,
-    "TheaterEvent": 3,
+    "MusicEvent": 18,
+    "Event": 2,
     "EventVenue": 1
    },
    "jsonld_first_shape": {
     "@context": "http://schema.org",
     "@type": "MusicEvent",
-    "name": "Chase Elodia, Anjoli Simone, Elora",
-    "image": "https://www.ticketweb.com//i/00/13/06/71/74_Listings.jpg?v=4",
-    "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
-    "startDate": "2026-12-10T19:00",
+    "name": "rocknite.ny: The Holiday Special",
+    "image": "https://www.ticketweb.com//i/00/13/72/01/03_Listings.jpg?v=3",
+    "url": "https://www.ticketweb.com/event/rockniteny-the-holiday-speci",
+    "startDate": "2026-12-28T19:30",
     "eventStatus": "",
     "location": {
      "@type": "Place",
@@ -587,26 +595,26 @@
      }
     },
     "performer": [
-     3,
+     2,
      {
-      "name": "Chase Elodia"
+      "name": "Gavin Sultan"
      }
     ],
     "offers": {
      "@type": "Offer",
-     "url": "https://www.ticketweb.com/event/chase-elodia-anjoli-simone-e",
-     "availability": ""
+     "url": "https://www.ticketweb.com/event/rockniteny-the-holiday-speci",
+     "availability": "InStock"
     }
    },
    "jsonld_events": 20,
    "jsonld_sample": [
     {
-     "name": "Chase Elodia, Anjoli Simone, Elora",
-     "startDate": "2026-12-10T19:00",
+     "name": "rocknite.ny: The Holiday Special",
+     "startDate": "2026-12-28T19:30",
      "doorTime": null,
      "venue": "Night Club 101",
      "has_address": true,
-     "performers": 3,
+     "performers": 2,
      "has_offers": true,
      "has_description": false,
      "keys": [
@@ -623,8 +631,8 @@
      ]
     },
     {
-     "name": "Ethics Magazine",
-     "startDate": "2026-12-10T19:00",
+     "name": "High and Scared Fundraiser",
+     "startDate": "2026-12-30T19:00",
      "doorTime": null,
      "venue": "Night Club 101",
      "has_address": true,
@@ -645,8 +653,8 @@
      ]
     },
     {
-     "name": "$quib, .cutspace, June &amp; Her Band",
-     "startDate": "2026-12-10T22:00",
+     "name": "More Eaze, Maximilian Gordon, Zachary Mezzo",
+     "startDate": "2026-12-30T19:00",
      "doorTime": null,
      "venue": "Night Club 101",
      "has_address": true,
@@ -682,9 +690,9 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 5377,
-   "dec_dates_in_text": 40,
-   "seconds": 1.89,
+   "text_len": 5270,
+   "dec_dates_in_text": 10,
+   "seconds": 1.63,
    "robots_blocked": false,
    "platforms": [
     "wp_tw_ticketing",
@@ -715,25 +723,13 @@
    "api_hints": [],
    "skeleton": [],
    "jsonld_dates": [
-    "2026-12-10T19:00",
-    "2026-12-10T19:00",
-    "2026-12-10T22:00"
+    "2026-12-28T19:30",
+    "2026-12-30T19:00",
+    "2026-12-30T19:00"
    ],
    "robots_disallowed": false,
-   "own_dec_events": 3,
+   "own_dec_events": 0,
    "why": "linked from venue site (ticketweb venue/organizer page)"
   }
- ],
- "group": "A",
- "collector": "tw_list",
- "platforms": [
-  "squarespace",
-  "ticketweb_widget",
-  "jsonld_event",
-  "wp_tw_ticketing",
-  "ticketweb",
-  "ticketmaster"
- ],
- "blocked": false,
- "own_dec_events": 3
+ ]
 }

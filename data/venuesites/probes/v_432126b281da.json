@@ -1,14 +1,23 @@
 {
  "venue_id": "v_432126b281da",
  "venue_name": "(Le) Poisson Rouge",
- "probed_at": "2026-12-11T06:54:09+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "wordpress",
+  "eventbrite_widget",
+  "posh"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
  "pages": [
   {
    "url": "https://lpr.com/rentals-private-events/",
    "final_url": "https://lpr.com/rentals-private-events/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 51068,
+   "bytes": 51532,
    "blocked": null,
    "title": "Rentals - LPR",
    "jsonld_types": {
@@ -41,7 +50,7 @@
    },
    "text_len": 1939,
    "dec_dates_in_text": 0,
-   "seconds": 0.36,
+   "seconds": 0.49,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -71,7 +80,7 @@
    "final_url": "https://lpr.com/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 76537,
+   "bytes": 75936,
    "blocked": null,
    "title": "LPR - Eclectic and Independent Since 2008",
    "jsonld_types": {
@@ -86,7 +95,6 @@
     "application/json",
     "wp-json",
     "eventbrite",
-    "ticketmaster",
     "ld+json"
    ],
    "script_hosts": [
@@ -99,25 +107,18 @@
    "feeds": [],
    "links": {
     "total": 46,
-    "eventish": 5,
+    "eventish": 1,
     "eventish_sample": [
-     "https://wl.eventim.us/event/labiahead/705232?afflky=pappyandharriets",
-     "https://www.ticketmaster.com/event/09006528F419E915?brand=teragram&came_from=CFC_Teragram_web",
-     "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14320784?pl=independentsf",
-     "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf",
-     "https://www.tixr.com/groups/venturamusichall/events/labiahead-210267"
+     "https://posh.vip/e/lpr-new-years-eve-2027?t=venue"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 1836,
-   "dec_dates_in_text": 14,
-   "seconds": 1.97,
+   "text_len": 1950,
+   "dec_dates_in_text": 2,
+   "seconds": 1.98,
    "robots_blocked": false,
    "platforms": [
-    "ticketweb_widget",
-    "prekindle_widget",
-    "tixr_widget",
     "eventbrite_widget",
     "wordpress"
    ],
@@ -125,12 +126,7 @@
     "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
    ],
    "ticket_links": [
-    "https://wl.eventim.us/event/labiahead/705232?afflky=pappyandharriets",
-    "https://www.prekindle.com/promo/id/-2852527949014155370",
-    "https://www.ticketmaster.com/event/09006528F419E915?brand=teragram&came_from=CFC_Teragram_web",
-    "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14320784?pl=independentsf",
-    "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf",
-    "https://www.tixr.com/groups/venturamusichall/events/labiahead-210267"
+    "https://posh.vip/e/lpr-new-years-eve-2027?t=venue"
    ],
    "api_hints": [
     "https://lpr.com/comments/feed/",
@@ -141,37 +137,32 @@
    ],
    "skeleton": [
     {
-     "div[class=event event_off event_page_1 event_72096 event_small]": [
+     "div[class=event event_off event_page_1 event_72567 event_small]": [
       {
        "div[class=event_image_holder skewed_image]": [
         "div[class=adjustable event_image unskew bg_centered]",
         "'<div class=\"event_image unskew bg_center'",
-        "a[class=eventSingleLink href=https://lpr.com/lpr_events/labiahead26la/]"
+        "a[class=eventSingleLink href=https://lpr.com/lpr_events/nye27nyc/]"
        ]
       },
       {
        "div[class=buy_now_link]": [
-        "a[href=https://www.ticketmaster.com/event/09006528F419E915?brand=teragram&cam]",
-        "'<a href=\"https://www.ticketmaster.com/ev'"
+        "a[href=https://posh.vip/e/lpr-new-years-eve-2027?t=venue]",
+        "'<a href=\"https://posh.vip/e/lpr-new-year'"
        ]
       },
       {
        "div[class=event_content]": [
         {
-         "h4[class=presenters openers]": [
-          "'LPR Presents'"
-         ]
-        },
-        {
          "div[class=entry-title]": [
           {
            "span[class=black_hidden]": [
-            "'Labiahead (all women Radiohead)'"
+            "'Rose Gold Presents: New Year\u2019s Eve 2026'"
            ]
           },
           {
            "span[class=black_visible]": [
-            "'Labiahead (all women Radiohead)'"
+            "'Rose Gold Presents: New Year\u2019s Eve 2026'"
            ]
           }
          ]
@@ -185,102 +176,7 @@
              "p": [
               {
                "span[class=date]": [
-                "'Thu December 10th, 2026'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              {
-               "span[class=time]": [
-                "'7:00PM'"
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=event_space lpr_table]": [
-          "div[class=lpr_cell cell_align_middle placeIcon id=teragram-ballroom]",
-          {
-           "div[class=lpr_cell cell_align_middle spaceTitle]": [
-            {
-             "p": [
-              "'Teragram Ballroom'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=date_block]": [
-        {
-         "h5": [
-          "'Dec'"
-         ]
-        },
-        {
-         "h4": [
-          "'10'"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "div[class=event event_off event_page_1 event_72238 event_small]": [
-      {
-       "div[class=event_image_holder skewed_image]": [
-        "div[class=adjustable event_image unskew bg_centered]",
-        "'<div class=\"event_image unskew bg_center'",
-        "a[class=eventSingleLink href=https://lpr.com/lpr_events/ventura26/]"
-       ]
-      },
-      {
-       "div[class=buy_now_link]": [
-        "a[href=https://www.tixr.com/groups/venturamusichall/events/labiahead-210267]",
-        "'<a href=\"https://www.tixr.com/groups/ven'"
-       ]
-      },
-      {
-       "div[class=event_content]": [
-        {
-         "h4[class=presenters openers]": [
-          "'LPR Presents'"
-         ]
-        },
-        {
-         "div[class=entry-title]": [
-          {
-           "span[class=black_hidden]": [
-            "'Labiahead (all women Radiohead)'"
-           ]
-          },
-          {
-           "span[class=black_visible]": [
-            "'Labiahead (all women Radiohead)'"
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=date-time lpr_table]": [
-          "div[class=lpr_cell cell_align_middle time_icon clock_icon]",
-          {
-           "div[class=lpr_cell cell_align_middle time_info]": [
-            {
-             "p": [
-              {
-               "span[class=date]": [
-                "'Fri December 11th, 2026'"
+                "'Thu December 31st, 2026'"
                ]
               }
              ]
@@ -300,12 +196,12 @@
         },
         {
          "div[class=event_space lpr_table]": [
-          "div[class=lpr_cell cell_align_middle placeIcon id=ventura-music-hall]",
+          "div[class=lpr_cell cell_align_middle placeIcon id=main-space]",
           {
            "div[class=lpr_cell cell_align_middle spaceTitle]": [
             {
              "p": [
-              "'Ventura Music Hall'"
+              "'Main Space'"
              ]
             }
            ]
@@ -323,7 +219,7 @@
         },
         {
          "h4": [
-          "'11'"
+          "'31'"
          ]
         }
        ]
@@ -333,17 +229,17 @@
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 5,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
-   "url": "https://lpr.com/lpr_events/sf2602/",
-   "final_url": "https://lpr.com/lpr_events/sf2602/",
+   "url": "https://lpr.com/lpr_events/mc27nyc/",
+   "final_url": "https://lpr.com/lpr_events/mc27nyc/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 67532,
+   "bytes": 87429,
    "blocked": null,
-   "title": "Labiahead (all women Radiohead) - LPR",
+   "title": "Messer Chups - LPR",
    "jsonld_types": {
     "WebPage": 1,
     "ImageObject": 1,
@@ -367,43 +263,106 @@
    ],
    "feeds": [],
    "links": {
-    "total": 26,
+    "total": 35,
+    "eventish": 0,
+    "eventish_sample": [],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 3635,
+   "dec_dates_in_text": 1,
+   "seconds": 1.93,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
+   ],
+   "ticket_links": [],
+   "api_hints": [
+    "https://lpr.com/comments/feed/",
+    "https://lpr.com/feed/",
+    "https://lpr.com/wp-json/",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fmc27nyc%2F",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fmc27nyc%2F&#038;format=xml",
+    "https://lpr.com/wp-json/pys-facebook/v1/event",
+    "https://lpr.com/wp-json/pys/v1/events",
+    "https://lpr.com/wp-json/wp/v2/lpr_events/72341"
+   ],
+   "skeleton": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('')"
+  },
+  {
+   "url": "https://lpr.com/lpr_events/nye27nyc/",
+   "final_url": "https://lpr.com/lpr_events/nye27nyc/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 64825,
+   "blocked": null,
+   "title": "Rose Gold Presents: New Year's Eve 2026 - LPR",
+   "jsonld_types": {
+    "WebPage": 1,
+    "ImageObject": 1,
+    "BreadcrumbList": 1,
+    "WebSite": 1,
+    "None": 1
+   },
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "eventbrite",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "ajax.googleapis.com",
+    "cdnjs.cloudflare.com",
+    "lpr.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 25,
     "eventish": 1,
     "eventish_sample": [
-     "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf"
+     "https://posh.vip/e/lpr-new-years-eve-2027?t=venue"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 1711,
-   "dec_dates_in_text": 4,
-   "seconds": 1.93,
+   "text_len": 2728,
+   "dec_dates_in_text": 1,
+   "seconds": 1.91,
    "robots_blocked": false,
    "platforms": [
-    "ticketweb_widget",
     "wordpress"
    ],
    "iframes": [
     "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
    ],
    "ticket_links": [
-    "https://www.ticketweb.com/event/labiahead-california-tour-the-independent-tickets/14339454?pl=independentsf"
+    "https://posh.vip/e/lpr-new-years-eve-2027?t=venue"
    ],
    "api_hints": [
     "https://lpr.com/comments/feed/",
     "https://lpr.com/feed/",
     "https://lpr.com/wp-json/",
-    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fsf2602%2F",
-    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fsf2602%2F&#038;format=xml",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fnye27nyc%2F",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fnye27nyc%2F&#038;format=xml",
     "https://lpr.com/wp-json/pys-facebook/v1/event",
     "https://lpr.com/wp-json/pys/v1/events",
-    "https://lpr.com/wp-json/wp/v2/lpr_events/72236"
+    "https://lpr.com/wp-json/wp/v2/lpr_events/72567"
    ],
    "skeleton": [
     {
-     "div[class=single_event id=single_event_72236]": [
+     "div[class=single_event id=single_event_72567]": [
       {
-       "div[class=gallery inpage g_72236]": [
+       "div[class=gallery inpage g_72567]": [
         {
          "div": [
           {
@@ -412,10 +371,6 @@
              "div[class=unskew_events]": [
               {
                "div[class=galleryHolder]": [
-                "div[class=galleryImage]",
-                "'?>'",
-                "div[class=galleryImage]",
-                "'?>'",
                 "div[class=galleryImage]",
                 "'?>'"
                ]
@@ -428,9 +383,7 @@
         },
         {
          "div[class=galNavigation]": [
-          "div[class=galleryNavImage bg_centered active s_0]",
-          "div[class=galleryNavImage bg_centered s_1]",
-          "div[class=galleryNavImage bg_centered s_2]"
+          "div[class=galleryNavImage bg_centered active s_0]"
          ]
         }
        ]
@@ -439,18 +392,13 @@
        "div[class=buy_now_link]": [
         {
          "div[class=buy_now_link_hover]": [
-          "a[href=https://www.ticketweb.com/event/labiahead-california-tour-the-independ]"
+          "a[href=https://posh.vip/e/lpr-new-years-eve-2027?t=venue]"
          ]
         }
        ]
       },
       {
        "div[class=event_content]": [
-        {
-         "h4[class=presenters openers]": [
-          "'LPR Presents'"
-         ]
-        },
         {
          "div[class=date_block]": [
           {
@@ -460,7 +408,7 @@
           },
           {
            "h4": [
-            "'16'"
+            "'31'"
            ]
           }
          ]
@@ -469,21 +417,12 @@
          "div[class=entry-title]": [
           {
            "span[class=black_hidden]": [
-            "'Labiahead (all women Radiohead)'"
+            "'Rose Gold Presents: New Year\u2019s Eve 2026'"
            ]
           },
           {
            "span[class=black_visible]": [
-            "'Labiahead (all women Radiohead)'"
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=openers]": [
-          {
-           "h4": [
-            "'w/ Opening Sets from Lena Hall, Meg Tooh'"
+            "'Rose Gold Presents: New Year\u2019s Eve 2026'"
            ]
           }
          ]
@@ -504,7 +443,7 @@
              "p": [
               {
                "span": [
-                "'Wed December 16th, 2026'"
+                "'Thu December 31st, 2026'"
                ]
               }
              ]
@@ -513,7 +452,7 @@
              "p": [
               {
                "span": [
-                "'8:00PM'"
+                "'9:00PM'"
                ]
               }
              ]
@@ -524,12 +463,12 @@
         },
         {
          "div[class=event_space lpr_table]": [
-          "div[class=lpr_cell cell_align_middle placeIcon id=the-independent]",
+          "div[class=lpr_cell cell_align_middle placeIcon id=main-space]",
           {
            "div[class=lpr_cell cell_align_middle]": [
             {
              "p": [
-              "'The Independent'"
+              "'Main Space'"
              ]
             }
            ]
@@ -545,22 +484,22 @@
           },
           {
            "p": [
-            "'Doors Open: 7:30PM'"
+            "'Doors Open: 8:00PM'"
            ]
           },
           {
            "p": [
-            "'Show Time: 8:00PM'"
+            "'Show Time: 9:00PM'"
            ]
           },
           {
            "p": [
-            "'Event Ticket: $25'"
+            "'Event Ticket: $29.99-$2,249.99'"
            ]
           },
           {
            "p": [
-            "'Day of Show: $30'"
+            "'Day of Show: $29.99-$2,249.99'"
            ]
           }
          ]
@@ -574,19 +513,19 @@
            ]
           },
           {
-           "a[href=/?genres=alt-rock]": [
+           "a[href=/?genres=dj]": [
             {
              "h5[class=catTitle]": [
-              "'alt-rock'"
+              "'dj'"
              ]
             }
            ]
           },
           {
-           "a[href=/?genres=rock]": [
+           "a[href=/?genres=edm]": [
             {
              "h5[class=catTitle]": [
-              "'rock'"
+              "'edm'"
              ]
             }
            ]
@@ -606,9 +545,9 @@
          "div[class=inner_content_single content_header]": [
           "'LIVE LINK GOES HERE'",
           {
-           "div[class=single_event id=single_event_72236]": [
+           "div[class=single_event id=single_event_72567]": [
             {
-             "div[class=gallery inpage g_72236]": [
+             "div[class=gallery inpage g_72567]": [
               {
                "div": [
                 {
@@ -620,9 +559,7 @@
               },
               {
                "div[class=galNavigation]": [
-                "div[class=galleryNavImage bg_centered active s_0]",
-                "div[class=galleryNavImage bg_centered s_1]",
-                "div[class=galleryNavImage bg_centered s_2]"
+                "div[class=galleryNavImage bg_centered active s_0]"
                ]
               }
              ]
@@ -631,18 +568,13 @@
              "div[class=buy_now_link]": [
               {
                "div[class=buy_now_link_hover]": [
-                "a[href=https://www.ticketweb.com/event/labiahead-california-tour-the-independ]"
+                "a[href=https://posh.vip/e/lpr-new-years-eve-2027?t=venue]"
                ]
               }
              ]
             },
             {
              "div[class=event_content]": [
-              {
-               "h4[class=presenters openers]": [
-                "'LPR Presents'"
-               ]
-              },
               {
                "div[class=date_block]": [
                 {
@@ -652,7 +584,7 @@
                 },
                 {
                  "h4": [
-                  "'16'"
+                  "'31'"
                  ]
                 }
                ]
@@ -661,21 +593,12 @@
                "div[class=entry-title]": [
                 {
                  "span[class=black_hidden]": [
-                  "'Labiahead (all women Radiohead)'"
+                  "'Rose Gold Presents: New Year\u2019s Eve 2026'"
                  ]
                 },
                 {
                  "span[class=black_visible]": [
-                  "'Labiahead (all women Radiohead)'"
-                 ]
-                }
-               ]
-              },
-              {
-               "div[class=openers]": [
-                {
-                 "h4": [
-                  "'w/ Opening Sets from Lena Hall, Meg Tooh'"
+                  "'Rose Gold Presents: New Year\u2019s Eve 2026'"
                  ]
                 }
                ]
@@ -700,7 +623,7 @@
               },
               {
                "div[class=event_space lpr_table]": [
-                "div[class=lpr_cell cell_align_middle placeIcon id=the-independent]",
+                "div[class=lpr_cell cell_align_middle placeIcon id=main-space]",
                 {
                  "div[class=lpr_cell cell_align_middle]": [
                   "p"
@@ -717,22 +640,22 @@
                 },
                 {
                  "p": [
-                  "'Doors Open: 7:30PM'"
+                  "'Doors Open: 8:00PM'"
                  ]
                 },
                 {
                  "p": [
-                  "'Show Time: 8:00PM'"
+                  "'Show Time: 9:00PM'"
                  ]
                 },
                 {
                  "p": [
-                  "'Event Ticket: $25'"
+                  "'Event Ticket: $29.99-$2,249.99'"
                  ]
                 },
                 {
                  "p": [
-                  "'Day of Show: $30'"
+                  "'Day of Show: $29.99-$2,249.99'"
                  ]
                 }
                ]
@@ -746,12 +669,12 @@
                  ]
                 },
                 {
-                 "a[href=/?genres=alt-rock]": [
+                 "a[href=/?genres=dj]": [
                   "h5[class=catTitle]"
                  ]
                 },
                 {
-                 "a[href=/?genres=rock]": [
+                 "a[href=/?genres=edm]": [
                   "h5[class=catTitle]"
                  ]
                 }
@@ -760,6 +683,60 @@
              ]
             },
             "'- CLOSING DIV OF .event_content'"
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=inner_content_single]": [
+          {
+           "div[class=event_single_description]": [
+            {
+             "div[class=offset-title]": [
+              {
+               "span[class=red_hidden]": [
+                "'event description'"
+               ]
+              },
+              {
+               "span[class=red_visible]": [
+                "'event description'"
+               ]
+              }
+             ]
+            },
+            "div[class=clear]",
+            {
+             "p": [
+              "'Ring in the New Year inside one of NYC\u2019s'"
+             ]
+            },
+            {
+             "p": [
+              "'For one night only, LPR transforms into '"
+             ]
+            },
+            {
+             "p": [
+              "'Your ticket includes:'",
+              "br",
+              "'\u2022 5-hour premium open bar from 9PM\u20132AM'",
+              "br",
+              "'\u2022 Prosecco toast at midnight'",
+              "br",
+              "'\u2022 A countdown inside a space built for t'"
+             ]
+            },
+            {
+             "p": [
+              "'Get ready for a night to remember at one'"
+             ]
+            },
+            {
+             "p": [
+              "'This event features a live musical arts '"
+             ]
+            }
            ]
           }
          ]
@@ -780,6 +757,8 @@
                 },
                 {
                  "div[class=ticketPolicyHolder]": [
+                  "p",
+                  "p",
                   "p",
                   "p"
                  ]
@@ -812,44 +791,10 @@
         },
         {
          "div[class=wave_line]": [
-          {
-           "div[class=artistBoxes]": [
-            "div[class=artistBox bg_centered activeArtist a_0]"
-           ]
-          }
+          "div[class=artistBoxes]"
          ]
         },
-        {
-         "div[class=inner_content_single event_artists]": [
-          {
-           "div[class=artist_info artist_info_70215]": [
-            {
-             "div[class=lpr_table]": [
-              {
-               "div[class=lpr_cell]": [
-                {
-                 "h1": [
-                  "'Labiahead (all women Radiohead)'"
-                 ]
-                },
-                "img"
-               ]
-              },
-              {
-               "div[class=lpr_cell]": [
-                {
-                 "div[class=artist_info_content]": [
-                  "div[class=artist_info_inner]"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        },
+        "div[class=inner_content_single event_artists]",
         {
          "div[class=wave_line bigWave]": [
           {
@@ -862,7 +807,7 @@
         {
          "div[class=inner_content_single related_content]": [
           {
-           "div[class=event event_small event_72238 related_content_box]": [
+           "div[class=event event_small event_72541 related_content_box]": [
             {
              "div[class=event_image_holder skewed_image]": [
               "div[class=event_image unskew bg_centered]"
@@ -874,12 +819,12 @@
                "div[class=entry-title]": [
                 {
                  "span[class=black_hidden]": [
-                  "'Labiahead (all women Radiohead)'"
+                  "'Herbert Holler\u2019s Freedom\u2122 Party NYC'"
                  ]
                 },
                 {
                  "span[class=black_visible]": [
-                  "'Labiahead (all women Radiohead)'"
+                  "'Herbert Holler\u2019s Freedom\u2122 Party NYC'"
                  ]
                 }
                ]
@@ -896,7 +841,7 @@
               },
               {
                "div[class=event_space lpr_table]": [
-                "div[class=lpr_cell cell_align_middle placeIcon id=ventura-music-hall]",
+                "div[class=lpr_cell cell_align_middle placeIcon id=main-space]",
                 {
                  "div[class=lpr_cell cell_align_middle spaceTitle]": [
                   "p"
@@ -910,12 +855,12 @@
              "div[class=date_block]": [
               {
                "h5": [
-                "'Dec'"
+                "'Jan'"
                ]
               },
               {
                "h4": [
-                "'11'"
+                "'01'"
                ]
               }
              ]
@@ -923,7 +868,7 @@
            ]
           },
           {
-           "div[class=event event_small event_72098 related_content_box]": [
+           "div[class=event event_small event_72583 related_content_box]": [
             {
              "div[class=event_image_holder skewed_image]": [
               "div[class=event_image unskew bg_centered]"
@@ -935,12 +880,12 @@
                "div[class=entry-title]": [
                 {
                  "span[class=black_hidden]": [
-                  "'Labiahead (all women Radiohead)'"
+                  "'Jams'"
                  ]
                 },
                 {
                  "span[class=black_visible]": [
-                  "'Labiahead (all women Radiohead)'"
+                  "'Jams'"
                  ]
                 }
                ]
@@ -957,7 +902,7 @@
               },
               {
                "div[class=event_space lpr_table]": [
-                "div[class=lpr_cell cell_align_middle placeIcon id=pappy-harriets]",
+                "div[class=lpr_cell cell_align_middle placeIcon id=main-space]",
                 {
                  "div[class=lpr_cell cell_align_middle spaceTitle]": [
                   "p"
@@ -971,12 +916,12 @@
              "div[class=date_block]": [
               {
                "h5": [
-                "'Dec'"
+                "'Jan'"
                ]
               },
               {
                "h4": [
-                "'12'"
+                "'09'"
                ]
               }
              ]
@@ -984,7 +929,7 @@
            ]
           },
           {
-           "div[class=event event_small event_72102 related_content_box]": [
+           "div[class=event event_small event_72231 related_content_box]": [
             {
              "div[class=event_image_holder skewed_image]": [
               "div[class=event_image unskew bg_centered]"
@@ -996,12 +941,12 @@
                "div[class=entry-title]": [
                 {
                  "span[class=black_hidden]": [
-                  "'Labiahead (all women Radiohead)'"
+                  "'Yacht House'"
                  ]
                 },
                 {
                  "span[class=black_visible]": [
-                  "'Labiahead (all women Radiohead)'"
+                  "'Yacht House'"
                  ]
                 }
                ]
@@ -1018,7 +963,7 @@
               },
               {
                "div[class=event_space lpr_table]": [
-                "div[class=lpr_cell cell_align_middle placeIcon id=felton-music-hall]",
+                "div[class=lpr_cell cell_align_middle placeIcon id=main-space]",
                 {
                  "div[class=lpr_cell cell_align_middle spaceTitle]": [
                   "p"
@@ -1032,12 +977,12 @@
              "div[class=date_block]": [
               {
                "h5": [
-                "'Dec'"
+                "'Jan'"
                ]
               },
               {
                "h4": [
-                "'13'"
+                "'16'"
                ]
               }
              ]
@@ -1097,7 +1042,7 @@
       {
        "div[class=footer_buy_link]": [
         {
-         "a[href=https://www.ticketweb.com/event/labiahead-california-tour-the-independ]": [
+         "a[href=https://posh.vip/e/lpr-new-years-eve-2027?t=venue]": [
           "'purchase tickets'"
          ]
         }
@@ -1109,81 +1054,17 @@
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 1,
-   "why": "linked from venue site ('')"
-  },
-  {
-   "url": "https://lpr.com/lpr_events/kb26nyc/",
-   "final_url": "https://lpr.com/lpr_events/kb26nyc/",
-   "status": 200,
-   "content_type": "text/html; charset=UTF-8",
-   "bytes": 74229,
-   "blocked": null,
-   "title": "King Buffalo - LPR",
-   "jsonld_types": {
-    "WebPage": 1,
-    "ImageObject": 1,
-    "BreadcrumbList": 1,
-    "WebSite": 1,
-    "None": 1
-   },
-   "jsonld_events": 0,
-   "jsonld_sample": [],
-   "markers": [
-    "application/json",
-    "wp-json",
-    "eventbrite",
-    "ld+json"
-   ],
-   "script_hosts": [
-    "ajax.googleapis.com",
-    "cdnjs.cloudflare.com",
-    "lpr.com",
-    "www.googletagmanager.com"
-   ],
-   "feeds": [],
-   "links": {
-    "total": 29,
-    "eventish": 0,
-    "eventish_sample": [],
-    "ical": [],
-    "pagination": []
-   },
-   "text_len": 3368,
-   "dec_dates_in_text": 1,
-   "seconds": 1.96,
-   "robots_blocked": false,
-   "platforms": [
-    "wordpress"
-   ],
-   "iframes": [
-    "https://www.googletagmanager.com/ns.html?id=GTM-KHSJ98N"
-   ],
-   "ticket_links": [],
-   "api_hints": [
-    "https://lpr.com/comments/feed/",
-    "https://lpr.com/feed/",
-    "https://lpr.com/wp-json/",
-    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fkb26nyc%2F",
-    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fkb26nyc%2F&#038;format=xml",
-    "https://lpr.com/wp-json/pys-facebook/v1/event",
-    "https://lpr.com/wp-json/pys/v1/events",
-    "https://lpr.com/wp-json/wp/v2/lpr_events/71409"
-   ],
-   "skeleton": [],
-   "jsonld_dates": [],
-   "robots_disallowed": false,
    "own_dec_events": 0,
    "why": "linked from venue site ('')"
   },
   {
-   "url": "https://lpr.com/lpr_events/bl26nyc/",
-   "final_url": "https://lpr.com/lpr_events/bl26nyc/",
+   "url": "https://lpr.com/lpr_events/ggd12617/",
+   "final_url": "https://lpr.com/lpr_events/ggd12617/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 77365,
+   "bytes": 65013,
    "blocked": null,
-   "title": "Bettye LaVette - LPR",
+   "title": "Gimme Gimme Disco - LPR",
    "jsonld_types": {
     "WebPage": 1,
     "ImageObject": 1,
@@ -1207,14 +1088,14 @@
    ],
    "feeds": [],
    "links": {
-    "total": 31,
+    "total": 26,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 4000,
-   "dec_dates_in_text": 3,
+   "text_len": 2306,
+   "dec_dates_in_text": 0,
    "seconds": 1.96,
    "robots_blocked": false,
    "platforms": [
@@ -1228,11 +1109,11 @@
     "https://lpr.com/comments/feed/",
     "https://lpr.com/feed/",
     "https://lpr.com/wp-json/",
-    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fbl26nyc%2F",
-    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fbl26nyc%2F&#038;format=xml",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fggd12617%2F",
+    "https://lpr.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Flpr.com%2Flpr_events%2Fggd12617%2F&#038;format=xml",
     "https://lpr.com/wp-json/pys-facebook/v1/event",
     "https://lpr.com/wp-json/pys/v1/events",
-    "https://lpr.com/wp-json/wp/v2/lpr_events/72006"
+    "https://lpr.com/wp-json/wp/v2/lpr_events/72507"
    ],
    "skeleton": [],
    "jsonld_dates": [],
@@ -1240,21 +1121,5 @@
    "own_dec_events": 0,
    "why": "linked from venue site ('')"
   }
- ],
- "group": "A",
- "collector": "tw_list",
- "platforms": [
-  "wordpress",
-  "ticketweb_widget",
-  "prekindle_widget",
-  "tixr_widget",
-  "eventbrite_widget",
-  "eventim",
-  "prekindle",
-  "ticketmaster",
-  "ticketweb",
-  "tixr"
- ],
- "blocked": false,
- "own_dec_events": 5
+ ]
 }

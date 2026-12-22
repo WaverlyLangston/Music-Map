@@ -1,7 +1,14 @@
 {
  "venue_id": "v_f720f3353516",
  "venue_name": "Nowadays",
- "probed_at": "2026-12-11T06:54:06+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
+ "group": "C",
+ "collector": null,
+ "platforms": [
+  "wordpress"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
  "pages": [
   {
    "url": "https://nowadays.nyc/private-events/",
@@ -31,7 +38,7 @@
    },
    "text_len": 454,
    "dec_dates_in_text": 0,
-   "seconds": 2.12,
+   "seconds": 0.91,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -79,7 +86,7 @@
    },
    "text_len": 189,
    "dec_dates_in_text": 0,
-   "seconds": 2.02,
+   "seconds": 1.98,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -99,12 +106,5 @@
    "own_dec_events": 0,
    "why": "registry/hint"
   }
- ],
- "group": "C",
- "collector": null,
- "platforms": [
-  "wordpress"
- ],
- "blocked": false,
- "own_dec_events": 0
+ ]
 }

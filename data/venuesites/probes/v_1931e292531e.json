@@ -1,20 +1,32 @@
 {
  "venue_id": "v_1931e292531e",
  "venue_name": "SOB's",
- "probed_at": "2026-12-11T06:54:12+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "wordpress",
+  "eventbrite_widget",
+  "nextjs",
+  "jsonld_event",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 13,
  "pages": [
   {
    "url": "https://sobs.com/calendar/",
    "final_url": "https://sobs.com/calendar/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 133429,
+   "bytes": 123223,
    "blocked": null,
    "title": "NYC Concerts & Events Calendar | SOB\u2019s NYC",
    "jsonld_types": {
     "WebSite": 1,
     "WebPage": 1,
-    "None": 1
+    "None": 1,
+    "EntertainmentBusiness": 1
    },
    "jsonld_events": 0,
    "jsonld_sample": [],
@@ -29,28 +41,28 @@
    ],
    "feeds": [],
    "links": {
-    "total": 91,
-    "eventish": 30,
+    "total": 88,
+    "eventish": 35,
     "eventish_sample": [
      "https://sobs.com/events/2000s-emo-night-holiday-party-national-emo-day-dec-19-2026/",
      "https://sobs.com/events/a-little-motion-a-little-picture-bollywood-2000s-rb-global-sounds-dec-12-2026/",
      "https://sobs.com/events/back-that-sleigh-up/",
      "https://sobs.com/events/baila-bachata-holiday-party-dance-class-happy-hour-dec-26-2026/",
+     "https://sobs.com/events/bangers-mashups-jan2/",
      "https://sobs.com/events/between-jazz-rap-dec-3-2026/",
      "https://sobs.com/events/brazilian-sundays-samba-soulza-jam-dec-20-2026/",
      "https://sobs.com/events/brazilian-sundays-uma-tarde-na-bahia/",
      "https://sobs.com/events/caribbean-glow-rave-dancehall-vs-soca-dec-25-2026/",
+     "https://sobs.com/events/caribbean-new-years-eve-dec-31-2026-preparty-preparty/",
      "https://sobs.com/events/caribbean-new-years-eve/",
-     "https://sobs.com/events/detty-december-at-sobs-dec-4-2026/",
-     "https://sobs.com/events/errol-holden-dec-30-2026-2/",
-     "https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger-dec-11-2026/"
+     "https://sobs.com/events/detty-december-at-sobs-dec-4-2026/"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 5790,
-   "dec_dates_in_text": 45,
-   "seconds": 5.61,
+   "text_len": 4909,
+   "dec_dates_in_text": 19,
+   "seconds": 2.79,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -68,25 +80,25 @@
      "aside[class=ecard-col fixed-col vertical-top]": [
       {
        "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
-        "'Favela Fridays: Baile Funk Party w/ Mang'"
+        "'Home Alone: A Night of Christmas Jazz'"
        ]
       },
       {
        "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 11, 2026'"
+        "'Dec 23, 2026'"
        ]
       },
       {
        "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-time-line color-yellow]",
-        "'11:00 pm Doors'"
+        "'6:30 pm Doors'"
        ]
       },
       {
        "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/home-alone-a-night-of-christmas-jazz/]": [
           "'VIEW EVENT'"
          ]
         }
@@ -98,25 +110,25 @@
      "aside[class=ecard-col fixed-col vertical-top]": [
       {
        "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
-        "'A Little Motion, A Little Picture'"
+        "'\u00a1Baila Bachata! Holiday Party: Dance Cla'"
        ]
       },
       {
        "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 12, 2026'"
+        "'Dec 26, 2026'"
        ]
       },
       {
        "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-time-line color-yellow]",
-        "'11:00 pm Doors'"
+        "'6:00 pm Doors'"
        ]
       },
       {
        "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/a-little-motion-a-little-picture-bollywood-200]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/baila-bachata-holiday-party-dance-class-happy-]": [
           "'VIEW EVENT'"
          ]
         }
@@ -127,7 +139,7 @@
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 21,
+   "own_dec_events": 5,
    "why": "registry/hint"
   },
   {
@@ -135,14 +147,15 @@
    "final_url": "https://sobs.com/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 78846,
+   "bytes": 81202,
    "blocked": null,
    "title": "SOB\u2019s NYC | Nightclub & Live Music Venue",
    "jsonld_types": {
     "WebSite": 1,
     "WebPage": 1,
     "Organization": 1,
-    "None": 1
+    "None": 1,
+    "EntertainmentBusiness": 1
    },
    "jsonld_events": 0,
    "jsonld_sample": [],
@@ -161,19 +174,19 @@
     "total": 43,
     "eventish": 6,
     "eventish_sample": [
-     "https://sobs.com/events/a-little-motion-a-little-picture-bollywood-2000s-rb-global-sounds-dec-12-2026/",
-     "https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger-dec-11-2026/",
-     "https://sobs.com/events/fltbys-tidal-present-flight-night-music-fest/",
-     "https://sobs.com/events/luthers-so-amazing-christmas-show-dec-13-2026/",
-     "https://sobs.com/events/private-event-2/",
-     "https://sobs.com/events/rhythm-revue-felix-navidad-dec-12-2026/"
+     "https://sobs.com/events/baila-bachata-holiday-party-dance-class-happy-hour-dec-26-2026/",
+     "https://sobs.com/events/caribbean-glow-rave-dancehall-vs-soca-dec-25-2026/",
+     "https://sobs.com/events/errol-holden-dec-30-2026-2/",
+     "https://sobs.com/events/home-alone-a-night-of-christmas-jazz/",
+     "https://sobs.com/events/smash-bros-ultimate-tournament-holiday-party/",
+     "https://sobs.com/events/sounds-of-bollywood-desi-saturdays-dec-26-2026/"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 4919,
+   "text_len": 4939,
    "dec_dates_in_text": 6,
-   "seconds": 29.66,
+   "seconds": 1.73,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -191,25 +204,25 @@
      "aside[class=fixed-col vertical-top]": [
       {
        "h4[class=font-16 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-margin-b0]": [
-        "'FLTBYS + TIDAL Present Flight Night Musi'"
+        "'Home Alone: A Night of Christmas Jazz'"
        ]
       },
       {
        "div[class=font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 11, 2026'"
+        "'Dec 23, 2026'"
        ]
       },
       {
        "div[class=font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-time-line color-yellow]",
-        "'6:00 pm Doors'"
+        "'6:30 pm Doors'"
        ]
       },
       {
        "div[class=font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/fltbys-tidal-present-flight-night-music-fest/]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/home-alone-a-night-of-christmas-jazz/]": [
           "'VIEW EVENT'"
          ]
         }
@@ -221,13 +234,13 @@
      "aside[class=fixed-col vertical-top]": [
       {
        "h4[class=font-16 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-margin-b0]": [
-        "'Favela Fridays: Baile Funk Party w/ Mang'"
+        "'Caribbean Glow Rave: Dancehall vs Soca'"
        ]
       },
       {
        "div[class=font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 11, 2026'"
+        "'Dec 25, 2026'"
        ]
       },
       {
@@ -239,7 +252,7 @@
       {
        "div[class=font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/caribbean-glow-rave-dancehall-vs-soca-dec-25-2]": [
           "'VIEW EVENT'"
          ]
         }
@@ -250,7 +263,7 @@
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 6,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -258,7 +271,7 @@
    "final_url": "https://www.eventbrite.com/e/stacey-kutz-toni-menage-present-a-taste-of-harlem-tickets-2001777342919",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 184133,
+   "bytes": 184378,
    "blocked": null,
    "title": "Stacey Kutz & Toni Menage Present: A Taste of Harlem! Tickets, Wednesday, December 2 \u00a0\u2022\u00a0 7 PM - 11 PM | Eventbrite",
    "jsonld_types": {
@@ -350,7 +363,7 @@
      "stage",
      "serverUrl"
     ],
-    "buildId": "aed6f450b2a312d2b864a1d7eafda655e9e730fa",
+    "buildId": "224024921e4d2fcaae2ca29fb4070d388531d869",
     "eventish_dicts": 1,
     "shape": {
      "context": {
@@ -657,7 +670,7 @@
    },
    "text_len": 2677,
    "dec_dates_in_text": 3,
-   "seconds": 0.14,
+   "seconds": 0.15,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -1745,7 +1758,7 @@
     "2026-12-02T19:00:00-05:00"
    ],
    "robots_disallowed": false,
-   "own_dec_events": 1,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -1753,13 +1766,14 @@
    "final_url": "https://sobs.com/calendar/?dir=prev&view=grid&month=202611",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 100094,
+   "bytes": 102186,
    "blocked": null,
    "title": "NYC Concerts & Events Calendar | SOB\u2019s NYC",
    "jsonld_types": {
     "WebSite": 1,
     "WebPage": 1,
-    "None": 1
+    "None": 1,
+    "EntertainmentBusiness": 1
    },
    "jsonld_events": 0,
    "jsonld_sample": [],
@@ -1777,10 +1791,9 @@
     "total": 79,
     "eventish": 41,
     "eventish_sample": [
-     "https://sobs.com/events/2000s-emo-night-holiday-party-national-emo-day-dec-19-2026/",
-     "https://sobs.com/events/a-little-motion-a-little-picture-bollywood-2000s-rb-global-sounds-dec-12-2026/",
      "https://sobs.com/events/aaron-mclain/",
      "https://sobs.com/events/afro-dance-afrobeats-dance-class-happy-hour-nov-13-2026/",
+     "https://sobs.com/events/baila-bachata-holiday-party-dance-class-happy-hour-dec-26-2026/",
      "https://sobs.com/events/bangers-mashups-a-night-of-afrobeats-british-soul-nov-21-2026/",
      "https://sobs.com/events/battle-of-the-bands-september-27-2026/",
      "https://sobs.com/events/best-of-the-best-bollywood-dance-class-competition/",
@@ -1788,14 +1801,15 @@
      "https://sobs.com/events/caribbean-saturdays-w-sublimewire-killa-court-dj-ron/",
      "https://sobs.com/events/chai-room-ghar-wali-diwali/",
      "https://sobs.com/events/charles-hamilton/",
-     "https://sobs.com/events/detty-december-at-sobs-dec-4-2026/"
+     "https://sobs.com/events/detty-december-at-sobs-dec-4-2026/",
+     "https://sobs.com/events/election-night-watch-party-the-revolution-will-be-televised/"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 2783,
+   "text_len": 2789,
    "dec_dates_in_text": 3,
-   "seconds": 29.87,
+   "seconds": 1.82,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -1813,25 +1827,25 @@
      "aside[class=ecard-col fixed-col vertical-top]": [
       {
        "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
-        "'Favela Fridays: Baile Funk Party w/ Mang'"
+        "'Home Alone: A Night of Christmas Jazz'"
        ]
       },
       {
        "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 11, 2026'"
+        "'Dec 23, 2026'"
        ]
       },
       {
        "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-time-line color-yellow]",
-        "'11:00 pm Doors'"
+        "'6:30 pm Doors'"
        ]
       },
       {
        "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/home-alone-a-night-of-christmas-jazz/]": [
           "'VIEW EVENT'"
          ]
         }
@@ -1843,25 +1857,25 @@
      "aside[class=ecard-col fixed-col vertical-top]": [
       {
        "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
-        "'A Little Motion, A Little Picture'"
+        "'\u00a1Baila Bachata! Holiday Party: Dance Cla'"
        ]
       },
       {
        "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 12, 2026'"
+        "'Dec 26, 2026'"
        ]
       },
       {
        "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-time-line color-yellow]",
-        "'11:00 pm Doors'"
+        "'6:00 pm Doors'"
        ]
       },
       {
        "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/a-little-motion-a-little-picture-bollywood-200]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/baila-bachata-holiday-party-dance-class-happy-]": [
           "'VIEW EVENT'"
          ]
         }
@@ -1872,7 +1886,7 @@
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 3,
+   "own_dec_events": 0,
    "why": "linked from venue site ('')"
   },
   {
@@ -1880,13 +1894,14 @@
    "final_url": "https://sobs.com/calendar/?dir=next&view=grid&month=202701",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 93693,
+   "bytes": 113978,
    "blocked": null,
    "title": "NYC Concerts & Events Calendar | SOB\u2019s NYC",
    "jsonld_types": {
     "WebSite": 1,
     "WebPage": 1,
-    "None": 1
+    "None": 1,
+    "EntertainmentBusiness": 1
    },
    "jsonld_events": 0,
    "jsonld_sample": [],
@@ -1901,24 +1916,28 @@
    ],
    "feeds": [],
    "links": {
-    "total": 51,
-    "eventish": 8,
+    "total": 67,
+    "eventish": 16,
     "eventish_sample": [
      "https://sobs.com/events/2000-what-with-last-nite-a-live-band-experience/",
-     "https://sobs.com/events/2000s-emo-night-holiday-party-national-emo-day-dec-19-2026/",
-     "https://sobs.com/events/a-little-motion-a-little-picture-bollywood-2000s-rb-global-sounds-dec-12-2026/",
      "https://sobs.com/events/annisokay/",
      "https://sobs.com/events/bagfuel/",
-     "https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger-dec-11-2026/",
+     "https://sobs.com/events/baila-bachata-holiday-party-dance-class-happy-hour-dec-26-2026/",
+     "https://sobs.com/events/bangers-mashups-jan2/",
+     "https://sobs.com/events/caribbean-new-years-eve/",
+     "https://sobs.com/events/cece-peniston-finally-35/",
+     "https://sobs.com/events/home-alone-a-night-of-christmas-jazz/",
+     "https://sobs.com/events/kenny-sharp/",
      "https://sobs.com/events/kodie-shane/",
-     "https://sobs.com/events/the-g-simone-experience-birthday-celebration/"
+     "https://sobs.com/events/molly-junes-honky-tonk-jan-2027/",
+     "https://sobs.com/events/rb-karaoke-jan-9-2027/"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 1933,
+   "text_len": 3549,
    "dec_dates_in_text": 3,
-   "seconds": 29.66,
+   "seconds": 1.81,
    "robots_blocked": false,
    "platforms": [
     "wordpress"
@@ -1936,25 +1955,25 @@
      "aside[class=ecard-col fixed-col vertical-top]": [
       {
        "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
-        "'Favela Fridays: Baile Funk Party w/ Mang'"
+        "'Home Alone: A Night of Christmas Jazz'"
        ]
       },
       {
        "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 11, 2026'"
+        "'Dec 23, 2026'"
        ]
       },
       {
        "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-time-line color-yellow]",
-        "'11:00 pm Doors'"
+        "'6:30 pm Doors'"
        ]
       },
       {
        "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/home-alone-a-night-of-christmas-jazz/]": [
           "'VIEW EVENT'"
          ]
         }
@@ -1966,25 +1985,25 @@
      "aside[class=ecard-col fixed-col vertical-top]": [
       {
        "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
-        "'A Little Motion, A Little Picture'"
+        "'\u00a1Baila Bachata! Holiday Party: Dance Cla'"
        ]
       },
       {
        "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 12, 2026'"
+        "'Dec 26, 2026'"
        ]
       },
       {
        "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
         "i[class=ri-time-line color-yellow]",
-        "'11:00 pm Doors'"
+        "'6:00 pm Doors'"
        ]
       },
       {
        "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/a-little-motion-a-little-picture-bollywood-200]": [
+         "a[class=btn-line color-yellow href=https://sobs.com/events/baila-bachata-holiday-party-dance-class-happy-]": [
           "'VIEW EVENT'"
          ]
         }
@@ -1995,7 +2014,7 @@
    ],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 3,
+   "own_dec_events": 13,
    "why": "linked from venue site ('')"
   },
   {
@@ -2003,16 +2022,90 @@
    "final_url": "https://sobs.com/events/back-that-sleigh-up/",
    "status": 200,
    "content_type": "text/html; charset=UTF-8",
-   "bytes": 74514,
+   "bytes": 76070,
    "blocked": null,
    "title": "Back That Sleigh Up w/ Jeannel Briu & Friends | Dec 17, 2026 | SOB\u2019s NYC",
    "jsonld_types": {
     "WebSite": 1,
     "WebPage": 1,
-    "None": 1
+    "None": 1,
+    "Event": 1,
+    "EntertainmentBusiness": 1
    },
-   "jsonld_events": 0,
-   "jsonld_sample": [],
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://sobs.com/events/back-that-sleigh-up/#event",
+    "name": "Back That Sleigh Up",
+    "url": "https://sobs.com/events/back-that-sleigh-up/",
+    "description": "Tis the season to drop it low under the mistletoe. \u2728\ud83c\udf84 A nigh",
+    "startDate": "2026-12-17T21:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "@id": "https://sobs.com",
+     "name": "SOB\u2019s (Sounds of Brazil)",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "204 Varick St",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10014",
+      "addressCountry": "US"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "SOB\u2019s (Sounds of Brazil)",
+     "url": "https://sobs.com/"
+    },
+    "image": [
+     1,
+     "https://sobs.com/wp-content/uploads/2026/12/BACK-THAT-SLEIGH"
+    ],
+    "endDate": "2026-12-18T02:00:00-05:00",
+    "typicalAgeRange": "21-",
+    "offers": {
+     "@type": "AggregateOffer",
+     "lowPrice": 0,
+     "highPrice": 25,
+     "url": "https://sobs.com/events/back-that-sleigh-up/",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-12-07T20:27:16+00:00"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Back That Sleigh Up",
+     "startDate": "2026-12-17T21:00:00-05:00",
+     "doorTime": null,
+     "venue": "SOB\u2019s (Sounds of Brazil)",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "startDate",
+      "typicalAgeRange",
+      "url"
+     ]
+    }
+   ],
    "markers": [
     "application/json",
     "wp-json",
@@ -2024,24 +2117,23 @@
    ],
    "feeds": [],
    "links": {
-    "total": 73,
-    "eventish": 5,
+    "total": 69,
+    "eventish": 3,
     "eventish_sample": [
-     "https://sobs.com/events/a-little-motion-a-little-picture-bollywood-2000s-rb-global-sounds-dec-12-2026/",
-     "https://sobs.com/events/back-that-sleigh-up/",
-     "https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger-dec-11-2026/",
-     "https://sobs.com/events/see-c-for-colours-a-reading-conversation-signing-with-rashan-brown/",
-     "https://sobs.com/events/un-corito-navideno-a-caribbean-holiday-party/"
+     "https://sobs.com/events/caribbean-new-years-eve/",
+     "https://sobs.com/events/home-alone-a-night-of-christmas-jazz/",
+     "https://sobs.com/events/y2k-party-new-years-eve-dec-31-2026/"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 2203,
-   "dec_dates_in_text": 4,
-   "seconds": 29.9,
+   "text_len": 2169,
+   "dec_dates_in_text": 3,
+   "seconds": 1.81,
    "robots_blocked": false,
    "platforms": [
-    "wordpress"
+    "wordpress",
+    "jsonld_event"
    ],
    "iframes": [],
    "ticket_links": [],
@@ -2053,6 +2145,201 @@
    ],
    "skeleton": [
     {
+     "aside[class=ecard-col fixed-col vertical-top]": [
+      {
+       "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
+        "'Y2K Party: New Year's Eve'"
+       ]
+      },
+      {
+       "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+        "i[class=ri-calendar-event-line color-yellow]",
+        "'Dec 31, 2026'"
+       ]
+      },
+      {
+       "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+        "i[class=ri-time-line color-yellow]",
+        "'10:00 pm Doors'"
+       ]
+      },
+      {
+       "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
+        {
+         "a[class=btn-line color-yellow href=https://sobs.com/events/y2k-party-new-years-eve-dec-31-2026/]": [
+          "'VIEW EVENT'"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "aside[class=ecard-col fixed-col vertical-top]": [
+      {
+       "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
+        "'Caribbean New Year's Eve'"
+       ]
+      },
+      {
+       "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+        "i[class=ri-calendar-event-line color-yellow]",
+        "'Jan 01, 2027'"
+       ]
+      },
+      {
+       "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+        "i[class=ri-time-line color-yellow]",
+        "'1:30 am Doors'"
+       ]
+      },
+      {
+       "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
+        {
+         "a[class=btn-line color-yellow href=https://sobs.com/events/caribbean-new-years-eve/]": [
+          "'VIEW EVENT'"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "jsonld_dates": [
+    "2026-12-17T21:00:00-05:00"
+   ],
+   "robots_disallowed": false,
+   "own_dec_events": 1,
+   "why": "linked from venue site ('Back That Sleigh Up: Hip Hop, R&B, Dance')"
+  },
+  {
+   "url": "https://sobs.com/events/errol-holden-dec-30-2026-2/",
+   "final_url": "https://sobs.com/events/errol-holden-dec-30-2026-2/",
+   "status": 200,
+   "content_type": "text/html; charset=UTF-8",
+   "bytes": 76845,
+   "blocked": null,
+   "title": "Errol Holden Live in NYC | Dec 30, 2026 | SOB\u2019s NYC",
+   "jsonld_types": {
+    "WebSite": 1,
+    "WebPage": 1,
+    "None": 1,
+    "Event": 1,
+    "EntertainmentBusiness": 1
+   },
+   "jsonld_first_shape": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": "https://sobs.com/events/errol-holden-dec-30-2026-2/#event",
+    "name": "Errol Holden",
+    "url": "https://sobs.com/events/errol-holden-dec-30-2026-2/",
+    "description": "Live at SOB's NYC - one night only with Errol Holden. Suppor",
+    "startDate": "2026-12-30T19:00:00-05:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "@id": "https://sobs.com",
+     "name": "SOB\u2019s (Sounds of Brazil)",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "204 Varick St",
+      "addressLocality": "New York",
+      "addressRegion": "NY",
+      "postalCode": "10014",
+      "addressCountry": "US"
+     }
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "SOB\u2019s (Sounds of Brazil)",
+     "url": "https://sobs.com/"
+    },
+    "image": [
+     1,
+     "https://sobs.com/wp-content/uploads/2026/11/errol-holden-upd"
+    ],
+    "endDate": "2026-12-30T23:00:00-05:00",
+    "typicalAgeRange": "21-",
+    "offers": {
+     "@type": "Offer",
+     "price": 55,
+     "url": "https://sobs.com/events/errol-holden-dec-30-2026-2/",
+     "priceCurrency": "USD",
+     "availability": "https://schema.org/InStock",
+     "validFrom": "2026-11-12T20:00:56+00:00"
+    }
+   },
+   "jsonld_events": 1,
+   "jsonld_sample": [
+    {
+     "name": "Errol Holden",
+     "startDate": "2026-12-30T19:00:00-05:00",
+     "doorTime": null,
+     "venue": "SOB\u2019s (Sounds of Brazil)",
+     "has_address": true,
+     "performers": 0,
+     "has_offers": true,
+     "has_description": true,
+     "keys": [
+      "@context",
+      "@id",
+      "@type",
+      "description",
+      "endDate",
+      "eventAttendanceMode",
+      "eventStatus",
+      "image",
+      "location",
+      "name",
+      "offers",
+      "organizer",
+      "startDate",
+      "typicalAgeRange",
+      "url"
+     ]
+    }
+   ],
+   "markers": [
+    "application/json",
+    "wp-json",
+    "ld+json"
+   ],
+   "script_hosts": [
+    "sobs.com",
+    "www.googletagmanager.com"
+   ],
+   "feeds": [],
+   "links": {
+    "total": 65,
+    "eventish": 4,
+    "eventish_sample": [
+     "https://sobs.com/events/kodie-shane/",
+     "https://sobs.com/events/smash-bros-ultimate-tournament-holiday-party/",
+     "https://sobs.com/events/the-g-simone-experience-birthday-celebration/",
+     "https://sobs.com/events/y2k-party-new-years-eve-dec-31-2026/"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 2059,
+   "dec_dates_in_text": 2,
+   "seconds": 2.0,
+   "robots_blocked": false,
+   "platforms": [
+    "wordpress",
+    "jsonld_event"
+   ],
+   "iframes": [],
+   "ticket_links": [],
+   "api_hints": [
+    "https://sobs.com/wp-json/",
+    "https://sobs.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsobs.com%2Fevents%2Ferrol-holden-dec-30-2026-2%2F",
+    "https://sobs.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsobs.com%2Fevents%2Ferrol-holden-dec-30-2026-2%2F&#038;format=xml",
+    "https://sobs.com/wp-json/wp/v2/events/51955"
+   ],
+   "skeleton": [
+    {
      "section[class=content margin-t40 margin-b120 color-white id=event]": [
       {
        "div[class=event-nav relative margin-b60 mobi-margin-b20 padding-b30 border-b-dar]": [
@@ -2060,7 +2347,7 @@
          "div[class=nav-wrap align-center]": [
           {
            "div": [
-            "a[class=color-white href=https://sobs.com/events/see-c-for-colours-a-reading-conversation-signi]"
+            "a[class=color-white href=https://sobs.com/events/smash-bros-ultimate-tournament-holiday-party/]"
            ]
           },
           {
@@ -2075,7 +2362,7 @@
           },
           {
            "div": [
-            "a[class=color-white href=https://sobs.com/events/un-corito-navideno-a-caribbean-holiday-party/]"
+            "a[class=color-white href=https://sobs.com/events/y2k-party-new-years-eve-dec-31-2026/]"
            ]
           }
          ]
@@ -2091,7 +2378,7 @@
           {
            "div[class=margin-t20 margin-b40]": [
             {
-             "a[class=btn href=https://kyd.to/2wKR8mO3]": [
+             "a[class=btn href=https://kyd.to/qciCgPtt]": [
               "'Get Tickets'"
              ]
             }
@@ -2109,7 +2396,7 @@
              "div[class=date-box-bg text-center color-black padding-v10 mobi-padding-v5 margin]": [
               {
                "div[class=date-box-dw weight-400 font-32 line-h1.0 margin-b0 mobi-margin-0 mobi-]": [
-                "'THU'"
+                "'WED'"
                ]
               },
               {
@@ -2119,7 +2406,7 @@
               },
               {
                "div[class=date-box-dd weight-700 font-58 line-h1.0 mobi-font-40]": [
-                "'17'"
+                "'30'"
                ]
               }
              ]
@@ -2138,22 +2425,18 @@
           },
           {
            "h1[class=event-title font-h2 margin-t0 margin-b0 line-h1.4]": [
-            "'Back That Sleigh Up'"
+            "'Errol Holden'"
            ]
           },
-          {
-           "h4[class=event-subt margin-t0 margin-b0 line-h1.4]": [
-            "'Hip Hop, R&B, Dancehall, Throwbacks'"
-           ]
-          },
+          "h4[class=event-subt margin-t0 margin-b0 line-h1.4]",
           {
            "div[class=event-time font-22 line-h1.5 color-yellow margin-b5 padding-t30]": [
-            "'Doors: 9:00 pm'"
+            "'Doors: 7:00 pm'"
            ]
           },
           {
            "div[class=event-price font-22 line-h1.5 font-semi color-yellow margin-b5]": [
-            "'Tickets: $0-25 Online'"
+            "'Tickets: $55 Online'"
            ]
           },
           {
@@ -2164,15 +2447,10 @@
           {
            "div[class=mobile-buttons display-none mobi-display-block padding-10 bg-black wid]": [
             {
-             "a[class=btn btn-yellow href=https://kyd.to/2wKR8mO3]": [
+             "a[class=btn btn-yellow href=https://kyd.to/qciCgPtt]": [
               "'Get Tickets'"
              ]
             }
-           ]
-          },
-          {
-           "div[class=event-feat font-20 color-white margin-t20 margin-b20]": [
-            "'w/ Jeannel Briu, DJ Zoe, Lala Miyagi, & '"
            ]
           },
           {
@@ -2184,98 +2462,22 @@
            "div[class=event-text margin-t40 margin-b20]": [
             {
              "p": [
-              {
-               "span": [
-                "'Tis the season to drop it low under the '"
-               ]
-              }
+              "'Live at SOB\u2019s NYC \u2013 one night only with '"
              ]
             },
             {
              "p": [
-              {
-               "span": [
-                "'A night of club classics with Jeannel Br'"
-               ]
-              }
+              "'Take note of the name Errol Holden as on'"
              ]
             },
             {
              "p": [
-              {
-               "span": [
-                "'HIP HOP | R&B | DANCEHALL | THROWBACKS'"
-               ]
-              }
+              "'Join us for a night of immersive storyte'"
              ]
             },
             {
              "p": [
-              {
-               "span": [
-                "'Whether you\u2019ve been naughty or nice this'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              {
-               "span": [
-                "'Holiday-themed drinks & happy hour shots'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              "'Sounds by:'"
-             ]
-            },
-            {
-             "p": [
-              {
-               "a[class=editor-link href=https://www.instagram.com/jeannelbriu/]": [
-                "'Jeannel Briu'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              {
-               "a[class=editor-link href=https://www.instagram.com/djzoe777/?hl=en]": [
-                "'DJ Zoe'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              {
-               "a[class=editor-link href=https://www.instagram.com/lalamiyagi/]": [
-                "'Lala Miyagi'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              {
-               "a[href=https://www.instagram.com/yes2hvn/]": [
-                "'yes2hvn'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              "'Free entry w/ RSVP from 9-9:30pm (free e'"
-             ]
-            },
-            {
-             "p": [
-              "'\u00b7\u00b7\u00b7'"
+              "'\u2026'"
              ]
             },
             {
@@ -2318,29 +2520,135 @@
      ]
     },
     {
-     "aside[class=ecard-col fixed-col vertical-top]": [
+     "section[class=ecard-grid quick-board cards-3 tablet-cards-2 relative margin-b40]": [
       {
-       "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
-        "'Favela Fridays: Baile Funk Party w/ Mang'"
-       ]
-      },
-      {
-       "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
-        "i[class=ri-calendar-event-line color-yellow]",
-        "'Dec 11, 2026'"
-       ]
-      },
-      {
-       "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
-        "i[class=ri-time-line color-yellow]",
-        "'11:00 pm Doors'"
-       ]
-      },
-      {
-       "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
+       "article[class=ecard quick-card bg-black color-white]": [
         {
-         "a[class=btn-line color-yellow href=https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger]": [
-          "'VIEW EVENT'"
+         "div[class=ecard-row fixed-row]": [
+          {
+           "aside[class=ecard-col fixed-col mobi-width-30%]": [
+            "div[class=ecard-image bg-cover]"
+           ]
+          },
+          "div[class=ecard-gap fixed-gap]",
+          {
+           "aside[class=ecard-col fixed-col vertical-top]": [
+            {
+             "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
+              "'Kodie Shane'"
+             ]
+            },
+            {
+             "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+              "i[class=ri-calendar-event-line color-yellow]",
+              "'Jan 13, 2027'"
+             ]
+            },
+            {
+             "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+              "i[class=ri-time-line color-yellow]",
+              "'7:00 pm Doors'"
+             ]
+            },
+            {
+             "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
+              {
+               "a[class=btn-line color-yellow href=https://sobs.com/events/kodie-shane/]": [
+                "'VIEW EVENT'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "article[class=ecard quick-card bg-black color-white]": [
+        {
+         "div[class=ecard-row fixed-row]": [
+          {
+           "aside[class=ecard-col fixed-col mobi-width-30%]": [
+            "div[class=ecard-image bg-cover]"
+           ]
+          },
+          "div[class=ecard-gap fixed-gap]",
+          {
+           "aside[class=ecard-col fixed-col vertical-top]": [
+            {
+             "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
+              "'The G Simone Experience: Birthday Celebr'"
+             ]
+            },
+            {
+             "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+              "i[class=ri-calendar-event-line color-yellow]",
+              "'Jan 21, 2027'"
+             ]
+            },
+            {
+             "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+              "i[class=ri-time-line color-yellow]",
+              "'6:00 pm Doors'"
+             ]
+            },
+            {
+             "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
+              {
+               "a[class=btn-line color-yellow href=https://sobs.com/events/the-g-simone-experience-birthday-celebration/]": [
+                "'VIEW EVENT'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "article[class=ecard quick-card bg-black color-white]": [
+        {
+         "div[class=ecard-row fixed-row]": [
+          {
+           "aside[class=ecard-col fixed-col mobi-width-30%]": [
+            "div[class=ecard-image bg-cover]"
+           ]
+          },
+          "div[class=ecard-gap fixed-gap]",
+          {
+           "aside[class=ecard-col fixed-col vertical-top]": [
+            {
+             "h4[class=ecard_titu font-14 line-h1.4 margin-t0 margin-b10 mobi-font-14 mobi-ma]": [
+              "'Y2K Party: New Year's Eve'"
+             ]
+            },
+            {
+             "div[class=ecard_date font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+              "i[class=ri-calendar-event-line color-yellow]",
+              "'Dec 31, 2026'"
+             ]
+            },
+            {
+             "div[class=ecard_time font-14 line-h1.4 margin-0 weight-300 mobi-font-12]": [
+              "i[class=ri-time-line color-yellow]",
+              "'10:00 pm Doors'"
+             ]
+            },
+            {
+             "div[class=ecard_link font-12 line-h1.4 margin-t20 mobi-margin-t10]": [
+              {
+               "a[class=btn-line color-yellow href=https://sobs.com/events/y2k-party-new-years-eve-dec-31-2026/]": [
+                "'VIEW EVENT'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
          ]
         }
        ]
@@ -2348,427 +2656,12 @@
      ]
     }
    ],
-   "jsonld_dates": [],
+   "jsonld_dates": [
+    "2026-12-30T19:00:00-05:00"
+   ],
    "robots_disallowed": false,
-   "own_dec_events": 3,
-   "why": "linked from venue site ('Back That Sleigh Up: Hip Hop, R&B, Dance')"
-  },
-  {
-   "url": "https://sobs.com/events/rhythm-revue-felix-navidad-dec-12-2026/",
-   "final_url": "https://sobs.com/events/rhythm-revue-felix-navidad-dec-12-2026/",
-   "status": 200,
-   "content_type": "text/html; charset=UTF-8",
-   "bytes": 73844,
-   "blocked": null,
-   "title": "Rhythm Revue: Felix Navidad | Dec 12, 2026 | SOB\u2019s NYC",
-   "jsonld_types": {
-    "WebSite": 1,
-    "WebPage": 1,
-    "None": 1
-   },
-   "jsonld_events": 0,
-   "jsonld_sample": [],
-   "markers": [
-    "application/json",
-    "wp-json",
-    "ld+json"
-   ],
-   "script_hosts": [
-    "sobs.com",
-    "www.googletagmanager.com"
-   ],
-   "feeds": [],
-   "links": {
-    "total": 72,
-    "eventish": 4,
-    "eventish_sample": [
-     "https://sobs.com/events/a-little-motion-a-little-picture-bollywood-2000s-rb-global-sounds-dec-12-2026/",
-     "https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger-dec-11-2026/",
-     "https://sobs.com/events/un-corito-navideno-a-caribbean-holiday-party/",
-     "https://wl.eventim.us/event/dj-all-stars-felix-navidad/711421?afflky=SOBsSoundofBrazil"
-    ],
-    "ical": [],
-    "pagination": []
-   },
-   "text_len": 2043,
-   "dec_dates_in_text": 4,
-   "seconds": 29.89,
-   "robots_blocked": false,
-   "platforms": [
-    "wordpress"
-   ],
-   "iframes": [],
-   "ticket_links": [
-    "https://wl.eventim.us/event/dj-all-stars-felix-navidad/711421?afflky=SOBsSoundofBrazil"
-   ],
-   "api_hints": [
-    "https://sobs.com/wp-json/",
-    "https://sobs.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsobs.com%2Fevents%2Frhythm-revue-felix-navidad-dec-12-2026%2F",
-    "https://sobs.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsobs.com%2Fevents%2Frhythm-revue-felix-navidad-dec-12-2026%2F&#038;format=xml",
-    "https://sobs.com/wp-json/wp/v2/events/51983"
-   ],
-   "skeleton": [
-    {
-     "section[class=content margin-t40 margin-b120 color-white id=event]": [
-      {
-       "div[class=event-nav relative margin-b60 mobi-margin-b20 padding-b30 border-b-dar]": [
-        {
-         "div[class=nav-wrap align-center]": [
-          {
-           "div": [
-            "a[class=color-white href=https://sobs.com/events/favela-fridays-baile-funk-party-w-mango-ginger]"
-           ]
-          },
-          {
-           "div": [
-            {
-             "a[class=font-14 clean-link btn-line btn-line-yellow href=/calendar]": [
-              "i[class=ri-calendar-view color-yellow]",
-              "'VIEW FULL CALENDAR'"
-             ]
-            }
-           ]
-          },
-          {
-           "div": [
-            "a[class=color-white href=https://sobs.com/events/a-little-motion-a-little-picture-bollywood-200]"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=quick-row margin-b40]": [
-        {
-         "div[class=quick-col width-30% mobi-hide]": [
-          "'-  -  -  -  -  -  -  col 30% -  -  -  - '",
-          "img[class=width-100-auto]",
-          {
-           "div[class=margin-t20 margin-b40]": [
-            {
-             "a[class=btn href=https://wl.eventim.us/event/dj-all-stars-felix-navidad/711421?afflky=S]": [
-              "'Get Tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        },
-        "div[class=quick-gap]",
-        {
-         "div[class=quick-col]": [
-          "'-  -  -  -  -  -  -  -  -  -  -  -  -  -'",
-          {
-           "aside[class=date-box inblock width-120 mobi-width-90]": [
-            {
-             "div[class=date-box-bg text-center color-black padding-v10 mobi-padding-v5 margin]": [
-              {
-               "div[class=date-box-dw weight-400 font-32 line-h1.0 margin-b0 mobi-margin-0 mobi-]": [
-                "'SAT'"
-               ]
-              },
-              {
-               "div[class=date-box-mm weight-700 font-22 line-h1.0 mobi-font-16]": [
-                "'DEC'"
-               ]
-              },
-              {
-               "div[class=date-box-dd weight-700 font-58 line-h1.0 mobi-font-40]": [
-                "'12'"
-               ]
-              }
-             ]
-            },
-            {
-             "a[class=add-calendar inblock color-yellow btn-line clean-link block text-cente href=https://sobs.com/wp-content/themes/sobs26/assets/php/event-ics.php?dat]": [
-              "'ADD TO CALENDAR'"
-             ]
-            }
-           ]
-          },
-          {
-           "h1[class=event-title font-h2 margin-t0 margin-b0 line-h1.4]": [
-            "'Rhythm Revue: Felix Navidad'"
-           ]
-          },
-          {
-           "h4[class=event-subt margin-t0 margin-b0 line-h1.4]": [
-            "'DJ ALL STARS'"
-           ]
-          },
-          {
-           "div[class=event-time font-22 line-h1.5 color-yellow margin-b5 padding-t30]": [
-            "'Doors: 6:00 pm'"
-           ]
-          },
-          {
-           "div[class=event-price font-22 line-h1.5 font-semi color-yellow margin-b5]": [
-            "'Tickets: $20 Online'"
-           ]
-          },
-          {
-           "div[class=event-age font-22 line-h1.5 font-semi color-yellow margin-b5]": [
-            "'Age: 21+'"
-           ]
-          },
-          {
-           "div[class=mobile-buttons display-none mobi-display-block padding-10 bg-black wid]": [
-            {
-             "a[class=btn btn-yellow href=https://wl.eventim.us/event/dj-all-stars-felix-navidad/711421?afflky=S]": [
-              "'Get Tickets'"
-             ]
-            }
-           ]
-          },
-          {
-           "div[class=mobile-image margin-t30 margin-b20 display-none mobi-display-block]": [
-            "img[class=width-100-auto]"
-           ]
-          },
-          {
-           "div[class=event-text margin-t40 margin-b20]": [
-            {
-             "p": [
-              "'Felix Hernandez\u2019s legendary Rhythm Revue'"
-             ]
-            },
-            {
-             "p": [
-              "'DJ sets from Felix Hernandez, Jon Quick,'"
-             ]
-            },
-            {
-             "p": [
-              {
-               "em": [
-                "'Rhythm Revue Dance Party became official'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              "'Throw on your dancing shoes and be prepa'"
-             ]
-            },
-            {
-             "p": [
-              "'\u00b7\u00b7\u00b7'"
-             ]
-            },
-            {
-             "p": [
-              "'Have any questions?'"
-             ]
-            },
-            {
-             "p": [
-              "'Visit our'",
-              {
-               "a[class=editor-link href=https://www.sobs.com/faqs]": [
-                "'FAQ'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              "'Email:'",
-              {
-               "a[class=editor-link href=mailto:manager@sobs.com]": [
-                "'manager@sobs.com'"
-               ]
-              }
-             ]
-            },
-            {
-             "p": [
-              "'Call: 212-243-4940 (ext 102)'"
-             ]
-            }
-           ]
-          },
-          "div[class=event-extra margin-t40 margin-b20]"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "div[class=quick-row margin-b40]": [
-      {
-       "div[class=quick-col width-30% mobi-hide]": [
-        "'-  -  -  -  -  -  -  col 30% -  -  -  - '",
-        "img[class=width-100-auto]",
-        {
-         "div[class=margin-t20 margin-b40]": [
-          {
-           "a[class=btn href=https://wl.eventim.us/event/dj-all-stars-felix-navidad/711421?afflky=S]": [
-            "'Get Tickets'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      "div[class=quick-gap]",
-      {
-       "div[class=quick-col]": [
-        "'-  -  -  -  -  -  -  -  -  -  -  -  -  -'",
-        {
-         "aside[class=date-box inblock width-120 mobi-width-90]": [
-          {
-           "div[class=date-box-bg text-center color-black padding-v10 mobi-padding-v5 margin]": [
-            {
-             "div[class=date-box-dw weight-400 font-32 line-h1.0 margin-b0 mobi-margin-0 mobi-]": [
-              "'SAT'"
-             ]
-            },
-            {
-             "div[class=date-box-mm weight-700 font-22 line-h1.0 mobi-font-16]": [
-              "'DEC'"
-             ]
-            },
-            {
-             "div[class=date-box-dd weight-700 font-58 line-h1.0 mobi-font-40]": [
-              "'12'"
-             ]
-            }
-           ]
-          },
-          {
-           "a[class=add-calendar inblock color-yellow btn-line clean-link block text-cente href=https://sobs.com/wp-content/themes/sobs26/assets/php/event-ics.php?dat]": [
-            "'ADD TO CALENDAR'"
-           ]
-          }
-         ]
-        },
-        {
-         "h1[class=event-title font-h2 margin-t0 margin-b0 line-h1.4]": [
-          "'Rhythm Revue: Felix Navidad'"
-         ]
-        },
-        {
-         "h4[class=event-subt margin-t0 margin-b0 line-h1.4]": [
-          "'DJ ALL STARS'"
-         ]
-        },
-        {
-         "div[class=event-time font-22 line-h1.5 color-yellow margin-b5 padding-t30]": [
-          "'Doors: 6:00 pm'"
-         ]
-        },
-        {
-         "div[class=event-price font-22 line-h1.5 font-semi color-yellow margin-b5]": [
-          "'Tickets: $20 Online'"
-         ]
-        },
-        {
-         "div[class=event-age font-22 line-h1.5 font-semi color-yellow margin-b5]": [
-          "'Age: 21+'"
-         ]
-        },
-        {
-         "div[class=mobile-buttons display-none mobi-display-block padding-10 bg-black wid]": [
-          {
-           "a[class=btn btn-yellow href=https://wl.eventim.us/event/dj-all-stars-felix-navidad/711421?afflky=S]": [
-            "'Get Tickets'"
-           ]
-          }
-         ]
-        },
-        {
-         "div[class=mobile-image margin-t30 margin-b20 display-none mobi-display-block]": [
-          "img[class=width-100-auto]"
-         ]
-        },
-        {
-         "div[class=event-text margin-t40 margin-b20]": [
-          {
-           "p": [
-            "'Felix Hernandez\u2019s legendary Rhythm Revue'"
-           ]
-          },
-          {
-           "p": [
-            "'DJ sets from Felix Hernandez, Jon Quick,'"
-           ]
-          },
-          {
-           "p": [
-            {
-             "em": [
-              "'Rhythm Revue Dance Party became official'"
-             ]
-            }
-           ]
-          },
-          {
-           "p": [
-            "'Throw on your dancing shoes and be prepa'"
-           ]
-          },
-          {
-           "p": [
-            "'\u00b7\u00b7\u00b7'"
-           ]
-          },
-          {
-           "p": [
-            "'Have any questions?'"
-           ]
-          },
-          {
-           "p": [
-            "'Visit our'",
-            {
-             "a[class=editor-link href=https://www.sobs.com/faqs]": [
-              "'FAQ'"
-             ]
-            }
-           ]
-          },
-          {
-           "p": [
-            "'Email:'",
-            {
-             "a[class=editor-link href=mailto:manager@sobs.com]": [
-              "'manager@sobs.com'"
-             ]
-            }
-           ]
-          },
-          {
-           "p": [
-            "'Call: 212-243-4940 (ext 102)'"
-           ]
-          }
-         ]
-        },
-        "div[class=event-extra margin-t40 margin-b20]"
-       ]
-      }
-     ]
-    }
-   ],
-   "jsonld_dates": [],
-   "robots_disallowed": false,
-   "own_dec_events": 4,
+   "own_dec_events": 2,
    "why": "linked from venue site ('VIEW EVENT')"
   }
- ],
- "group": "A",
- "collector": "eventbrite_org",
- "platforms": [
-  "wordpress",
-  "eventbrite_widget",
-  "nextjs",
-  "jsonld_event",
-  "eventbrite",
-  "eventim"
- ],
- "blocked": false,
- "own_dec_events": 21
+ ]
 }

@@ -1,14 +1,27 @@
 {
  "venue_id": "v_5840e2cb3396",
  "venue_name": "Pete's Candy Store",
- "probed_at": "2026-12-11T06:54:15+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "squarespace",
+  "nextjs",
+  "jsonld_event",
+  "dice",
+  "partiful",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
  "pages": [
   {
    "url": "https://www.petescandystore.com/calendar",
    "final_url": "https://www.petescandystore.com/calendar",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 356883,
+   "bytes": 394066,
    "blocked": null,
    "title": "Pete's Candy Store",
    "jsonld_types": {},
@@ -16,708 +29,44 @@
    "jsonld_sample": [],
    "markers": [
     "self.__next_f",
-    "eventbrite"
+    "eventbrite",
+    "dice.fm"
    ],
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 195,
+    "total": 190,
     "eventish": 6,
     "eventish_sample": [
+     "https://dice.fm/partner/tickets/event/6d8lqq-hump-night-wednesday-dance-party-8th-jul-petes-candy-store-new-york-city-tickets?dice_id=9839139&dice_channel=web&dice_tags=organic&dice_campaign=The+709+Lorimer+Street+Restaurant+Corp+&dice_feature=mio_marketing&_branch_match_id=1146481735005409858&utm_source=web&utm_campaign=The+709+Lorimer+Street+Restaurant+Corp&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1c9PNLUwsTQxTbI0MbSvK0pNSy0qysxLj08qyi8vTi2ydc4oys9NBQC1T3HkOwAAAA%3D%3D",
      "https://docs.google.com/forms/d/e/1FAIpQLSdprs0UgmnsQjn12kDLqJpwxxoLVsSGmxcppUqQs7-MNJU8yA/viewform",
      "https://partiful.com/e/ii5PzIKClFNbR6IZrGlV",
-     "https://pools.events/event/rbAuzXlj/bright-five-2/?i=fqIfL0CC",
-     "https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167399616?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-     "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-     "https://www.eventbrite.com/e/sanvi-belwal-meital-natalie-kilic-tickets-2005093308060?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
+     "https://www.eventbrite.com/e/chestnut-storytelling-yes-chef-tickets-2002912151161?aff=oddtdtcreator&keep_tld=true",
+     "https://www.eventbrite.com/e/ivan-rene-helene-mallaigh-ashton-tickets-2005093860713?utm-term=listing&utm-content=attendeeshare&utm-campaign=social&utm-medium=discovery&aff=ebdsshcopyurl&utm-source=cp",
+     "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 16329,
+   "text_len": 22994,
    "dec_dates_in_text": 0,
-   "seconds": 1.9,
+   "seconds": 1.7,
    "robots_blocked": false,
    "platforms": [
-    "eventbrite_widget"
+    "eventbrite_widget",
+    "squarespace"
    ],
    "iframes": [
     "https://petescandystore.substack.com/embed"
    ],
    "ticket_links": [
+    "https://dice.fm/partner/tickets/event/6d8lqq-hump-night-wednesday-dance-party-8th-jul-petes-candy-store-new-york-city-tickets?dice_id=9839139&dice_channel=web&dice_tags=organic&dice_campaign=The+709+Lorimer+Street+Restaurant+Corp+&dice_feature=mio_marketing&_branch_match_id=1146481735005409858&utm_source=web&utm_campaign=The+709+Lorimer+Street+Restaurant+Corp&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1c9PNLUwsTQxTbI0MbSvK0pNSy0qysxLj08qyi8vTi2ydc4oys9NBQC1T3HkOwAAAA%3D%3D",
     "https://partiful.com/e/ii5PzIKClFNbR6IZrGlV",
-    "https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167399616?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-    "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-    "https://www.eventbrite.com/e/sanvi-belwal-meital-natalie-kilic-tickets-2005093308060?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
+    "https://www.eventbrite.com/e/chestnut-storytelling-yes-chef-tickets-2002912151161?aff=oddtdtcreator&keep_tld=true",
+    "https://www.eventbrite.com/e/ivan-rene-helene-mallaigh-ashton-tickets-2005093860713?utm-term=listing&utm-content=attendeeshare&utm-campaign=social&utm-medium=discovery&aff=ebdsshcopyurl&utm-source=cp",
+    "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
    ],
    "api_hints": [],
-   "skeleton": [
-    {
-     "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-      {
-       "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://docs.google.com/forms/d/e/1FAIpQLSdprs0UgmnsQjn12kDLqJpwxxoLVs]": [
-        {
-         "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-          "'I Hate My Phone I Love My Phone'"
-         ]
-        }
-       ]
-      },
-      {
-       "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-        "'6:00pm'"
-       ]
-      },
-      {
-       "div": [
-        "'IHATEMYPHONEILOVEMYPHONE is a performanc'"
-       ]
-      }
-     ]
-    },
-    {
-     "div[class=CalendarStyles-module__tmvpPa__wrapper]": [
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 11th (Friday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/numbskull_mic/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Numbskull'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'5:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Welcome to Numbskull! An open mic for st'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/priyo_at_petes/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Priyo at Pete's'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'7:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Imaginary Elegies is now Priyo at Pete\u2019s'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://taghkanic.bandcamp.com/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Taghkanic'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'9:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://taghkanic.bandcamp.com/]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/Brow.sings/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Browsing'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'10:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.instagram.com/Brow.sings/]": [
-              "'instagram'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://caterinajmusic.com]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Caterina J'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'11:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://caterinajmusic.com]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 12th (Saturday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/looselipscomedy/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Loose Lips Mic'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'3:30pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Loose Lips is a comedy open mic for the '"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://docs.google.com/forms/d/e/1FAIpQLSdprs0UgmnsQjn12kDLqJpwxxoLVs]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'I Hate My Phone I Love My Phone'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'6:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'IHATEMYPHONEILOVEMYPHONE is a performanc'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://cultureboy.substack.com]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Sam Z and the Sackler Family'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'8:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://cultureboy.substack.com]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Jak Lizard'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'9:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Leadpetal'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'10:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'LOBO'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'11:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 13th (Sunday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/raspygirls/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Raspy Girls Mic'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'3:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'NEW-ish comedy open mic RASPY GIRLS has '"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Open Mic'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'5:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'The Open Mic at Pete's has been running '"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://laurajanevincent.bandcamp.com/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Laura Jane Vincent'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'8:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://laurajanevincent.bandcamp.com/]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.ashleyvirginiamusic.com]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Ashley Virginia'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'9:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.ashleyvirginiamusic.com]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://linktr.ee/ritzderwitz?utm_source=ig&utm_medium=social&utm_cont]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Ritz Derwitz'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'10:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://linktr.ee/ritzderwitz?utm_source=ig&utm_medium=social&utm_cont]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 14th (Monday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://lorraineleckie.com/shows]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Lorraine Leckie & Friends ~ Xmas Show!'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'6:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Lorraine Leckie and Friends is a songwri'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Natalie Kili\u00e7'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'8:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/sanvi-belwal-meital-natalie-kilic-tickets]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/sanvi._.belwal?igsh=MTYyaHl0NmZiamF0dw%3D%3D]": [
-            "h3[class=CalendarStyles-module__tmvpPa__styledTitle]"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 0,
@@ -728,7 +77,7 @@
    "final_url": "https://petescandystore.com",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 28112,
+   "bytes": 27316,
    "blocked": null,
    "title": "Pete's Candy Store",
    "jsonld_types": {},
@@ -746,9 +95,9 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 465,
+   "text_len": 437,
    "dec_dates_in_text": 0,
-   "seconds": 0.92,
+   "seconds": 0.87,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [
@@ -759,7 +108,6 @@
    ],
    "ticket_links": [],
    "api_hints": [],
-   "skeleton": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 0,
@@ -770,7 +118,7 @@
    "final_url": "https://www.eventbrite.com/e/kate-short-the-long-haul-the-transitive-property-the-new-heights-tickets-2003162707582?aff=oddtdtcreator",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 179345,
+   "bytes": 179590,
    "blocked": null,
    "title": "Kate Short & The Long Haul / The Transitive Property / The New Heights Tickets, Friday, December 4 \u00a0\u2022\u00a0 9 PM - 11:30 PM | Eventbrite",
    "jsonld_types": {
@@ -853,7 +201,7 @@
      "stage",
      "serverUrl"
     ],
-    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "buildId": "224024921e4d2fcaae2ca29fb4070d388531d869",
     "eventish_dicts": 1,
     "shape": {
      "context": {
@@ -892,9 +240,9 @@
         "superOrganizer": false,
         "premiumOrganizer": false,
         "ultimateOrganizer": false,
-        "numEvents": 209,
+        "numEvents": 219,
         "hostingSince": 2,
-        "totalAttendees": 5957
+        "totalAttendees": 6099
        },
        "hideStartDate": false,
        "hideEndDate": false,
@@ -1130,7 +478,7 @@
    },
    "text_len": 2718,
    "dec_dates_in_text": 3,
-   "seconds": 1.21,
+   "seconds": 0.55,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -1156,1069 +504,11 @@
     "https://www.eventbrite.com/e/kate-short-the-long-haul-the-transitive-property-the-new-heights-tickets-2003162707582?aff=oddtdtcreator#location"
    ],
    "api_hints": [],
-   "skeleton": [
-    {
-     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
-          {
-           "span": [
-            {
-             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
-             ]
-            }
-           ]
-          },
-          {
-           "span": [
-            "'Find Events'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
-        {
-         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
-            {
-             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
-             ]
-            }
-           ]
-          },
-          {
-           "span": [
-            "'Create Events'"
-           ]
-          },
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-           ]
-          }
-         ]
-        },
-        {
-         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Solutions'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Industry'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Event Types'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Blog'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
-          {
-           "span": [
-            "'Organizer Resource Hub'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
-          {
-           "span": [
-            "'Create Events'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
-          {
-           "span": [
-            "'Contact Sales'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
-          {
-           "span": [
-            "'Get Started'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
-        {
-         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
-            {
-             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
-             ]
-            }
-           ]
-          },
-          {
-           "span": [
-            "'Help Center'"
-           ]
-          },
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-           ]
-          }
-         ]
-        },
-        {
-         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
-              {
-               "span": [
-                "'Help Center'"
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
-              {
-               "span": [
-                "'Find your tickets'"
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
-              "span"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "ul[class=Dropdown-module-scss-module__0Eqf1a__dropdown]": [
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/d/local/events/]": [
-          {
-           "span": [
-            {
-             "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
-             ]
-            }
-           ]
-          },
-          {
-           "span": [
-            "'Find Events'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
-        {
-         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
-            {
-             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
-             ]
-            }
-           ]
-          },
-          {
-           "span": [
-            "'Create Events'"
-           ]
-          },
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-           ]
-          }
-         ]
-        },
-        {
-         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Solutions'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/sell-tickets/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-marketing-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-ads/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/event-payment/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Industry'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/food-drink-event-ticketing/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/performing-arts/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/npo/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/host-retail-events/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Event Types'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/music-venues/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/create-a-workshop/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/festival-solutions/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/conferences/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/eventbrite-for-business/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/l/virtual-events-platform/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownTrigger]": [
-            {
-             "span[class=SecondaryDropdown-module-scss-module__0_dgJW__titleContainer]": [
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__leadingMobileAccordionIc]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__accordionArrowIcons]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__primaryLabel]": [
-                "'Blog'"
-               ]
-              },
-              {
-               "span[class=SecondaryDropdown-module-scss-module__0_dgJW__trailingDesktopChevron]": [
-                {
-                 "span[class=SecondaryDropdown-module-scss-module__0_dgJW__iconContainer]": [
-                  "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-                 ]
-                }
-               ]
-              }
-             ]
-            },
-            {
-             "ul[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdown]": [
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__secondaryDropdownBack]": [
-                {
-                 "button": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tips-and-guides/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/news-and-trends/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/community/]": [
-                  "span"
-                 ]
-                }
-               ]
-              },
-              {
-               "li[class=SecondaryDropdown-module-scss-module__0_dgJW__navLinkContainer]": [
-                {
-                 "a[class=NavLink-module-scss-module__iDLxoa__main SecondaryDropdown-module-scss href=https://www.eventbrite.com/blog/category/tools-and-features/]": [
-                  "span"
-                 ]
-                }
-               ]
-              }
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/resources/]": [
-          {
-           "span": [
-            "'Organizer Resource Hub'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/overview/]": [
-          {
-           "span": [
-            "'Create Events'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/organizer/contact-sales/]": [
-          {
-           "span": [
-            "'Contact Sales'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=Dropdown-module-scss-module__0Eqf1a__navLinkContainer]": [
-        {
-         "a[class=NavLink-module-scss-module__iDLxoa__main Dropdown-module-scss-module__ href=https://www.eventbrite.com/signin/signup/?referrer=/manage/events/crea]": [
-          {
-           "span": [
-            "'Get Started'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "li[class=NestedDropdownItem-module-scss-module__VDJa6q__nestedDropdownTrigger]": [
-        {
-         "span[class=NestedDropdownItem-module-scss-module__VDJa6q__titleContainer]": [
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__iconContainer]": [
-            {
-             "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]": [
-              "i[class=Icon_root__1qs3z Icon_icon-small__1qs3z]"
-             ]
-            }
-           ]
-          },
-          {
-           "span": [
-            "'Help Center'"
-           ]
-          },
-          {
-           "span[class=NestedDropdownItem-module-scss-module__VDJa6q__arrowIcons]": [
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]",
-            "i[class=VectorImage-module-scss-module__OXvSsW__root Icon-module-scss-module__]"
-           ]
-          }
-         ]
-        },
-        {
-         "ul[class=NestedDropdownItem-module-scss-module__VDJa6q__submenu]": [
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/]": [
-              {
-               "span": [
-                "'Help Center'"
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/319355/where-are-my-tic]": [
-              {
-               "span": [
-                "'Find your tickets'"
-               ]
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=NestedDropdownItem-module-scss-module__VDJa6q__navLinkContainer]": [
-            {
-             "a[class=NavLink-module-scss-module__iDLxoa__main NestedDropdownItem-module-scs href=https://www.eventbrite.com/help/en-us/articles/647151/how-to-contact-t]": [
-              "span"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
    "jsonld_dates": [
     "2026-12-04T21:00:00-05:00"
    ],
    "robots_disallowed": false,
-   "own_dec_events": 1,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -2246,7 +536,7 @@
    },
    "text_len": 4759,
    "dec_dates_in_text": 0,
-   "seconds": 0.15,
+   "seconds": 0.2,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [
@@ -2254,7 +544,6 @@
    ],
    "ticket_links": [],
    "api_hints": [],
-   "skeleton": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 0,
@@ -2265,7 +554,7 @@
    "final_url": "https://petescandystore.com/calendar",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 356859,
+   "bytes": 394066,
    "blocked": null,
    "title": "Pete's Candy Store",
    "jsonld_types": {},
@@ -2273,708 +562,44 @@
    "jsonld_sample": [],
    "markers": [
     "self.__next_f",
-    "eventbrite"
+    "eventbrite",
+    "dice.fm"
    ],
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 195,
+    "total": 190,
     "eventish": 6,
     "eventish_sample": [
+     "https://dice.fm/partner/tickets/event/6d8lqq-hump-night-wednesday-dance-party-8th-jul-petes-candy-store-new-york-city-tickets?dice_id=9839139&dice_channel=web&dice_tags=organic&dice_campaign=The+709+Lorimer+Street+Restaurant+Corp+&dice_feature=mio_marketing&_branch_match_id=1146481735005409858&utm_source=web&utm_campaign=The+709+Lorimer+Street+Restaurant+Corp&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1c9PNLUwsTQxTbI0MbSvK0pNSy0qysxLj08qyi8vTi2ydc4oys9NBQC1T3HkOwAAAA%3D%3D",
      "https://docs.google.com/forms/d/e/1FAIpQLSdprs0UgmnsQjn12kDLqJpwxxoLVsSGmxcppUqQs7-MNJU8yA/viewform",
      "https://partiful.com/e/ii5PzIKClFNbR6IZrGlV",
-     "https://pools.events/event/rbAuzXlj/bright-five-2/?i=fqIfL0CC",
-     "https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167399616?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-     "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-     "https://www.eventbrite.com/e/sanvi-belwal-meital-natalie-kilic-tickets-2005093308060?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
+     "https://www.eventbrite.com/e/chestnut-storytelling-yes-chef-tickets-2002912151161?aff=oddtdtcreator&keep_tld=true",
+     "https://www.eventbrite.com/e/ivan-rene-helene-mallaigh-ashton-tickets-2005093860713?utm-term=listing&utm-content=attendeeshare&utm-campaign=social&utm-medium=discovery&aff=ebdsshcopyurl&utm-source=cp",
+     "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 16329,
+   "text_len": 22994,
    "dec_dates_in_text": 0,
-   "seconds": 0.8,
+   "seconds": 1.5,
    "robots_blocked": false,
    "platforms": [
-    "eventbrite_widget"
+    "eventbrite_widget",
+    "squarespace"
    ],
    "iframes": [
     "https://petescandystore.substack.com/embed"
    ],
    "ticket_links": [
+    "https://dice.fm/partner/tickets/event/6d8lqq-hump-night-wednesday-dance-party-8th-jul-petes-candy-store-new-york-city-tickets?dice_id=9839139&dice_channel=web&dice_tags=organic&dice_campaign=The+709+Lorimer+Street+Restaurant+Corp+&dice_feature=mio_marketing&_branch_match_id=1146481735005409858&utm_source=web&utm_campaign=The+709+Lorimer+Street+Restaurant+Corp&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1c9PNLUwsTQxTbI0MbSvK0pNSy0qysxLj08qyi8vTi2ydc4oys9NBQC1T3HkOwAAAA%3D%3D",
     "https://partiful.com/e/ii5PzIKClFNbR6IZrGlV",
-    "https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167399616?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-    "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing",
-    "https://www.eventbrite.com/e/sanvi-belwal-meital-natalie-kilic-tickets-2005093308060?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
+    "https://www.eventbrite.com/e/chestnut-storytelling-yes-chef-tickets-2002912151161?aff=oddtdtcreator&keep_tld=true",
+    "https://www.eventbrite.com/e/ivan-rene-helene-mallaigh-ashton-tickets-2005093860713?utm-term=listing&utm-content=attendeeshare&utm-campaign=social&utm-medium=discovery&aff=ebdsshcopyurl&utm-source=cp",
+    "https://www.eventbrite.com/e/nikki-sorrentino-ivan-rene-helene-tickets-2005093860713?aff=ebdsshcopyurl&utm-campaign=social&utm-content=attendeeshare&utm-medium=discovery&utm-source=cp&utm-term=listing"
    ],
    "api_hints": [],
-   "skeleton": [
-    {
-     "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-      {
-       "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://docs.google.com/forms/d/e/1FAIpQLSdprs0UgmnsQjn12kDLqJpwxxoLVs]": [
-        {
-         "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-          "'I Hate My Phone I Love My Phone'"
-         ]
-        }
-       ]
-      },
-      {
-       "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-        "'6:00pm'"
-       ]
-      },
-      {
-       "div": [
-        "'IHATEMYPHONEILOVEMYPHONE is a performanc'"
-       ]
-      }
-     ]
-    },
-    {
-     "div[class=CalendarStyles-module__tmvpPa__wrapper]": [
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 11th (Friday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/numbskull_mic/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Numbskull'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'5:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Welcome to Numbskull! An open mic for st'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/priyo_at_petes/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Priyo at Pete's'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'7:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Imaginary Elegies is now Priyo at Pete\u2019s'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://taghkanic.bandcamp.com/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Taghkanic'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'9:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://taghkanic.bandcamp.com/]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/Brow.sings/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Browsing'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'10:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.instagram.com/Brow.sings/]": [
-              "'instagram'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://caterinajmusic.com]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Caterina J'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'11:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://caterinajmusic.com]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 12th (Saturday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/looselipscomedy/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Loose Lips Mic'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'3:30pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Loose Lips is a comedy open mic for the '"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://docs.google.com/forms/d/e/1FAIpQLSdprs0UgmnsQjn12kDLqJpwxxoLVs]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'I Hate My Phone I Love My Phone'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'6:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'IHATEMYPHONEILOVEMYPHONE is a performanc'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://cultureboy.substack.com]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Sam Z and the Sackler Family'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'8:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://cultureboy.substack.com]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Jak Lizard'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'9:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Leadpetal'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'10:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'LOBO'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'11:00pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/lobo-leadpetal-jak-lizard-tickets-2003167]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 13th (Sunday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/raspygirls/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Raspy Girls Mic'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'3:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'NEW-ish comedy open mic RASPY GIRLS has '"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Open Mic'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'5:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'The Open Mic at Pete's has been running '"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://laurajanevincent.bandcamp.com/]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Laura Jane Vincent'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'8:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://laurajanevincent.bandcamp.com/]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.ashleyvirginiamusic.com]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Ashley Virginia'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'9:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.ashleyvirginiamusic.com]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://linktr.ee/ritzderwitz?utm_source=ig&utm_medium=social&utm_cont]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Ritz Derwitz'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'10:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://linktr.ee/ritzderwitz?utm_source=ig&utm_medium=social&utm_cont]": [
-              "'website'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__styledDate]": [
-        "'December 14th (Monday)'"
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://lorraineleckie.com/shows]": [
-            {
-             "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-              "'Lorraine Leckie & Friends ~ Xmas Show!'"
-             ]
-            }
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'6:00pm'"
-           ]
-          },
-          {
-           "div": [
-            "'Lorraine Leckie and Friends is a songwri'"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "h3[class=CalendarStyles-module__tmvpPa__styledTitle]": [
-            "'Natalie Kili\u00e7'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            "'8:30pm'"
-           ]
-          },
-          {
-           "p[class=CalendarStyles-module__tmvpPa__styledContent]": [
-            {
-             "a[href=https://www.eventbrite.com/e/sanvi-belwal-meital-natalie-kilic-tickets]": [
-              "'tickets'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=CalendarStyles-module__tmvpPa__event]": [
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledImage]": [
-          "img"
-         ]
-        },
-        {
-         "div[class=CalendarStyles-module__tmvpPa__styledContentContainer]": [
-          {
-           "a[class=CalendarStyles-module__tmvpPa__styledLink href=https://www.instagram.com/sanvi._.belwal?igsh=MTYyaHl0NmZiamF0dw%3D%3D]": [
-            "h3[class=CalendarStyles-module__tmvpPa__styledTitle]"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 0,
@@ -3005,7 +630,7 @@
    },
    "text_len": 4759,
    "dec_dates_in_text": 0,
-   "seconds": 1.04,
+   "seconds": 1.08,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [
@@ -3013,7 +638,6 @@
    ],
    "ticket_links": [],
    "api_hints": [],
-   "skeleton": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 0,
@@ -3024,7 +648,7 @@
    "final_url": "https://www.eventbrite.com/",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 229890,
+   "bytes": 239211,
    "blocked": null,
    "title": "Eventbrite - Discover the Best Local Events & Things to Do",
    "jsonld_types": {},
@@ -3047,7 +671,7 @@
      "homepageIsLoggedIn",
      "location"
     ],
-    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "buildId": "224024921e4d2fcaae2ca29fb4070d388531d869",
     "eventish_dicts": 0,
     "shape": {
      "stage": "Prod",
@@ -3294,9 +918,9 @@
        "isOnline": null
       }
      },
-     "homepageArm": "consumer_focused",
-     "homepageArmSource": "orion",
-     "homepageLoggedInVariant": true,
+     "homepageArm": "control",
+     "homepageArmSource": "unavailable",
+     "homepageLoggedInVariant": false,
      "homepageIsLoggedIn": false,
      "location": {
       "slug": null,
@@ -3320,15 +944,15 @@
    ],
    "feeds": [],
    "links": {
-    "total": 180,
+    "total": 226,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 3502,
+   "text_len": 3775,
    "dec_dates_in_text": 0,
-   "seconds": 0.5,
+   "seconds": 0.12,
    "robots_blocked": false,
    "platforms": [
     "nextjs"
@@ -3342,167 +966,20 @@
     "https://www.eventbrite.com/b/co--denver/hobbies/",
     "https://www.eventbrite.com/b/ga--atlanta/music/pop/",
     "https://www.eventbrite.com/b/la--new-orleans/food-and-drink/",
-    "https://www.eventbrite.com/b/mexico--tulum/music/",
-    "https://www.eventbrite.com/blog/",
-    "https://www.eventbrite.com/blog/press/",
-    "https://www.eventbrite.com/corporate/accessibility/",
-    "https://www.eventbrite.com/corporate/legal/legalterms/",
-    "https://www.eventbrite.com/d/ca--los-angeles/events/",
-    "https://www.eventbrite.com/d/ca--oakland/events/",
-    "https://www.eventbrite.com/d/ca--sacramento/events/"
+    "https://www.eventbrite.com/b/local/arts",
+    "https://www.eventbrite.com/b/local/business",
+    "https://www.eventbrite.com/b/local/food-and-drink",
+    "https://www.eventbrite.com/b/local/hobbies",
+    "https://www.eventbrite.com/b/local/holiday",
+    "https://www.eventbrite.com/b/local/home-and-lifestyle/dating",
+    "https://www.eventbrite.com/b/local/music",
+    "https://www.eventbrite.com/b/local/nightlife"
    ],
    "api_hints": [],
-   "skeleton": [
-    {
-     "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerCopy]": [
-      {
-       "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerContent]": [
-        {
-         "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerHeading]": [
-          {
-           "p[class=ConsumerHomepage-module-scss-module__6arI5G__organizerEyebrow]": [
-            "'BECOME AN ORGANIZER'"
-           ]
-          },
-          {
-           "h2[class=ConsumerHomepage-module-scss-module__6arI5G__organizerTitle id=_R_2lej5m_]": [
-            "'Sell Tickets Where Millions Already Buy '"
-           ]
-          }
-         ]
-        },
-        {
-         "ul[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullets]": [
-          {
-           "li[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullet]": [
-            {
-             "span": [
-              "'List your event to reach new audiences'"
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullet]": [
-            {
-             "span": [
-              "'Promote your event and grow a following'"
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullet]": [
-            {
-             "span": [
-              "'Manage your event & get paid effortlessl'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerActions]": [
-        {
-         "a[class=ConsumerHomepage-module-scss-module__6arI5G__buttonPrimary href=/signin/signup/?referrer=/manage/events/create/]": [
-          "'Create your event'"
-         ]
-        },
-        {
-         "a[class=ConsumerHomepage-module-scss-module__6arI5G__buttonSecondary href=/organizer/contact-sales]": [
-          "'Talk with sales'"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerCopy]": [
-      {
-       "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerContent]": [
-        {
-         "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerHeading]": [
-          {
-           "p[class=ConsumerHomepage-module-scss-module__6arI5G__organizerEyebrow]": [
-            "'BECOME AN ORGANIZER'"
-           ]
-          },
-          {
-           "h2[class=ConsumerHomepage-module-scss-module__6arI5G__organizerTitle id=_R_55ej5m_]": [
-            "'Sell Tickets Where Millions Already Buy '"
-           ]
-          }
-         ]
-        },
-        {
-         "ul[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullets]": [
-          {
-           "li[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullet]": [
-            {
-             "span": [
-              "'List your event to reach new audiences'"
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullet]": [
-            {
-             "span": [
-              "'Promote your event and grow a following'"
-             ]
-            }
-           ]
-          },
-          {
-           "li[class=ConsumerHomepage-module-scss-module__6arI5G__organizerBullet]": [
-            {
-             "span": [
-              "'Manage your event & get paid effortlessl'"
-             ]
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "div[class=ConsumerHomepage-module-scss-module__6arI5G__organizerActions]": [
-        {
-         "a[class=ConsumerHomepage-module-scss-module__6arI5G__buttonPrimary href=/signin/signup/?referrer=/manage/events/create/]": [
-          "'Create your event'"
-         ]
-        },
-        {
-         "a[class=ConsumerHomepage-module-scss-module__6arI5G__buttonSecondary href=/organizer/contact-sales]": [
-          "'Talk with sales'"
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ],
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 0,
    "why": "linked from venue site ('Eventbrite')"
   }
- ],
- "group": "A",
- "collector": "eventbrite_org",
- "platforms": [
-  "eventbrite_widget",
-  "nextjs",
-  "jsonld_event",
-  "partiful",
-  "eventbrite"
- ],
- "blocked": false,
- "own_dec_events": 1
+ ]
 }

@@ -1,14 +1,26 @@
 {
  "venue_id": "v_b878cae5a990",
  "venue_name": "Nublu Classic",
- "probed_at": "2026-12-11T06:54:13+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
+ "group": "B",
+ "collector": "dice_widget",
+ "platforms": [
+  "dice_widget",
+  "nextjs",
+  "shotgun",
+  "dice",
+  "posh",
+  "withfriends"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
  "pages": [
   {
    "url": "https://nublu.net/",
    "final_url": "https://nublu.net/",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 66927,
+   "bytes": 64686,
    "blocked": null,
    "title": "| Nublu",
    "jsonld_types": {},
@@ -20,21 +32,16 @@
    ],
    "feeds": [],
    "links": {
-    "total": 112,
-    "eventish": 13,
+    "total": 106,
+    "eventish": 7,
     "eventish_sample": [
-     "https://shotgun.live/events/angelconcepcion-yna-jo-reilly-friends",
-     "https://shotgun.live/events/anna-siciliono-julieta-iris-ft-margaux",
-     "https://shotgun.live/events/ari-hoenig-and-igs-7",
-     "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-14",
-     "https://shotgun.live/events/latin-wednesdays-11",
+     "https://shotgun.live/events/nazir-ebo-with-vittorio",
      "https://shotgun.live/events/new-years-eve-at-nublu-3",
-     "https://shotgun.live/events/no-licence-presents-fine-print",
-     "https://shotgun.live/events/noches-de-familia-5",
-     "https://shotgun.live/events/nublu-clubbing-6",
-     "https://shotgun.live/events/producer-mondays-21",
-     "https://shotgun.live/events/rhymers-at-new-york-city",
-     "https://shotgun.live/events/se-te-van-los-pies-2"
+     "https://shotgun.live/events/noches-de-familia-6",
+     "https://shotgun.live/events/producer-mondays-22",
+     "https://shotgun.live/events/simaroni-the-finale",
+     "https://shotgun.live/events/tess-elena-s-tis-the-season",
+     "https://shotgun.live/events/tribute-to-the-legends-james-brown-maceo-parker"
     ],
     "ical": [],
     "pagination": [
@@ -43,28 +50,22 @@
      "https://nublu.net/frontpage?page=1"
     ]
    },
-   "text_len": 3280,
-   "dec_dates_in_text": 1,
-   "seconds": 17.2,
+   "text_len": 2617,
+   "dec_dates_in_text": 0,
+   "seconds": 3.19,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [
     "https://withfriends.co/nublu/embed/raw:kind=Join"
    ],
    "ticket_links": [
-    "https://shotgun.live/events/angelconcepcion-yna-jo-reilly-friends",
-    "https://shotgun.live/events/anna-siciliono-julieta-iris-ft-margaux",
-    "https://shotgun.live/events/ari-hoenig-and-igs-7",
-    "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-14",
-    "https://shotgun.live/events/latin-wednesdays-11",
+    "https://shotgun.live/events/nazir-ebo-with-vittorio",
     "https://shotgun.live/events/new-years-eve-at-nublu-3",
-    "https://shotgun.live/events/no-licence-presents-fine-print",
-    "https://shotgun.live/events/noches-de-familia-5",
-    "https://shotgun.live/events/nublu-clubbing-6",
-    "https://shotgun.live/events/producer-mondays-21",
-    "https://shotgun.live/events/rhymers-at-new-york-city",
-    "https://shotgun.live/events/se-te-van-los-pies-2",
-    "https://shotgun.live/events/wayne-shorter-ensemble-and-future-funk"
+    "https://shotgun.live/events/noches-de-familia-6",
+    "https://shotgun.live/events/producer-mondays-22",
+    "https://shotgun.live/events/simaroni-the-finale",
+    "https://shotgun.live/events/tess-elena-s-tis-the-season",
+    "https://shotgun.live/events/tribute-to-the-legends-james-brown-maceo-parker"
    ],
    "api_hints": [],
    "skeleton": [
@@ -72,23 +73,23 @@
      "p": [
       "'7pm-'",
       "br",
-      "'Anna Siciliano & Julieta Iris ft. Margau'",
+      "'Nazir Ebo with Vittorio'",
       "br",
       {
-       "a[href=https://shotgun.live/events/anna-siciliono-julieta-iris-ft-margaux]": [
+       "a[href=https://shotgun.live/events/nazir-ebo-with-vittorio]": [
         "'Tickets'"
        ]
       },
       "br",
       "br",
-      "'10pm-'",
+      "'10pm & Midnight-'",
       "br",
-      "'Rhymers at NYC'",
+      "'Producer Mondays with Ray Angry & The Co'",
       "br",
-      "'Sounds by THIS IS INANC'",
+      "'Spinning Frei Speech and Co.'",
       "br",
       {
-       "a[href=https://shotgun.live/events/rhymers-at-new-york-city]": [
+       "a[href=https://shotgun.live/events/producer-mondays-22]": [
         "'Tickets'"
        ]
       }
@@ -96,26 +97,14 @@
     },
     {
      "p": [
-      "'7:30pm-'",
+      "'7pm-'",
       "br",
-      "'ARI HOENIG and IGS 7'",
+      "'Tess Elena's Tis the Season'",
       "br",
-      "'with MAX LIGHT, EDEN LADIN, NOAM TANZER '",
-      {
-       "a[href=https://shotgun.live/events/ari-hoenig-and-igs-7]": [
-        "'Tickets'"
-       ]
-      },
-      "br",
-      "br",
-      "'10pm-4am Nublu Clubbing'",
-      "br",
-      "'w/ Ilhan ersahin, Yusuke Yamamoto, Ginta'",
-      "br",
-      "'Live music 12:30am & 2am'",
+      "'Special Guests YAELY, THE CORDUBOYS & GO'",
       "br",
       {
-       "a[href=https://shotgun.live/events/nublu-clubbing-6]": [
+       "a[href=https://shotgun.live/events/tess-elena-s-tis-the-season]": [
         "'Tickets'"
        ]
       }
@@ -132,7 +121,7 @@
    "final_url": "https://dice.fm/venue/nublu-classic-2yn6",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 276001,
+   "bytes": 277078,
    "blocked": null,
    "title": "Nublu Classic tickets and events - New York, United States of America",
    "jsonld_types": {
@@ -149,7 +138,7 @@
      "statusCode",
      "_nextI18Next"
     ],
-    "buildId": "2mgFk5M3VMD8dc3NM194i",
+    "buildId": "7Bui8L_Z2irtANZQNN1Ca",
     "eventish_dicts": 0,
     "shape": {
      "profile": {
@@ -204,7 +193,10 @@
         "phone": null,
         "email": null
        },
-       "followers_count": 53,
+       "faqs": [
+        0
+       ],
+       "followers_count": 57,
        "branch_url": null,
        "slug": "nublu-classic-2yn6",
        "cover_image": {
@@ -279,12 +271,16 @@
         "common": {
          "a11y_decrease_items": "Decrease number of items.",
          "a11y_decrease_tickets": "Decrease number of tickets",
+         "a11y_event_details_close_share": "Close share options",
+         "a11y_event_details_headline": "Headliner",
+         "a11y_event_details_venue_map": "Map of %s",
          "a11y_extra_options_label": "This extra has different options",
          "a11y_image_gallery_counter_label": "Image %d of %d",
          "a11y_image_gallery_single_subject_label": "%s image",
          "a11y_image_gallery_subject_label": "%s image gallery",
          "a11y_increase_items": "Increase number of items.",
          "a11y_increase_tickets": "Increase number of tickets",
+         "a11y_opens_in_new_tab": "Opens in new tab",
          "a11y_promoter_profiles": {
           "next_month": "str",
           "previous_month": "str"
@@ -300,11 +296,7 @@
          "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
          "addon_selection_single_variant_tooltip_title": "Max amount added",
          "addon_selection_variant_cart_quantity": "(%d in cart)",
-         "address_collection_prompt": "Add your address",
-         "address_collection_title": "Your address",
-         "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-         "artists_hub_page_description": "Follow your favourites and never miss a show.",
-         "artist_bio_posted_by_dice": "Posted by DICE"
+         "address_collection_prompt": "Add your address"
         },
         "tags": {
          "tags_hierarchy": {
@@ -533,7 +525,7 @@
    },
    "text_len": 839,
    "dec_dates_in_text": 0,
-   "seconds": 0.33,
+   "seconds": 0.64,
    "robots_blocked": false,
    "platforms": [
     "dice_widget",
@@ -569,7 +561,7 @@
    "final_url": "https://nublu.net/pastshows",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 67218,
+   "bytes": 67226,
    "blocked": null,
    "title": "PAST SHOWS | Nublu",
    "jsonld_types": {},
@@ -589,9 +581,9 @@
      "https://nublu.net/pastshows?page=1"
     ]
    },
-   "text_len": 3021,
-   "dec_dates_in_text": 7,
-   "seconds": 12.01,
+   "text_len": 3053,
+   "dec_dates_in_text": 8,
+   "seconds": 11.79,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
@@ -608,36 +600,35 @@
    "final_url": "https://nublu.net/pastshows151",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 85957,
+   "bytes": 84579,
    "blocked": null,
    "title": "NUBLU 151 PAST SHOWS | Nublu",
    "jsonld_types": {},
    "jsonld_events": 0,
    "jsonld_sample": [],
    "markers": [
-    "eventbrite",
-    "dice.fm"
+    "eventbrite"
    ],
    "script_hosts": [
     "nublu.net"
    ],
    "feeds": [],
    "links": {
-    "total": 108,
-    "eventish": 48,
+    "total": 107,
+    "eventish": 46,
     "eventish_sample": [
-     "https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-new-york-tickets?dice_id=10768214&dice_channel=web&dice_tags=organic&dice_campaign=DICE&dice_feature=mio_marketing&_branch_match_id=1646616224271107679&utm_source=web&utm_campaign=DICE&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1Xc0NUw1MzCzMDcxTrOvK0pNSy0qysxLj08qyi8vTi2yDU5MSyzKBABt12ZaOwAAAA%3D%3D&lng=en-US",
      "https://posh.vip/e/1st-gen-blackout-wednesday-nyc",
-     "https://posh.vip/e/555-babyptiii",
-     "https://shotgun.live/events/a-fleeting-night",
+     "https://shotgun.live/events/alpaca-ege-dai",
+     "https://shotgun.live/events/angelconcepcion-yna-jo-reilly-friends",
+     "https://shotgun.live/events/anna-siciliono-julieta-iris-ft-margaux",
      "https://shotgun.live/events/annual-friends-giving-at-nublu",
-     "https://shotgun.live/events/bia-ferreira-presented-by-world-music-institute",
-     "https://shotgun.live/events/caju-at-nublu",
-     "https://shotgun.live/events/destani-wolf",
+     "https://shotgun.live/events/ari-hoenig-and-igs-7",
+     "https://shotgun.live/events/arthur-ingram-ahk-sair-y-2-kay-one-lovers",
+     "https://shotgun.live/events/cosmic-disco-with-dj-go-kiryu",
      "https://shotgun.live/events/dj-greg-caz-hits-all-night",
      "https://shotgun.live/events/dj-greg-caz-hits-all-night-2",
-     "https://shotgun.live/events/dlr-kalahari-pva",
-     "https://shotgun.live/events/evenson-live-in-nyc"
+     "https://shotgun.live/events/evenson-live-in-nyc",
+     "https://shotgun.live/events/filippo-bubbico-twin-brother-selfie"
     ],
     "ical": [],
     "pagination": [
@@ -645,53 +636,88 @@
      "https://nublu.net/pastshows151?page=1"
     ]
    },
-   "text_len": 4965,
-   "dec_dates_in_text": 10,
-   "seconds": 11.38,
+   "text_len": 5039,
+   "dec_dates_in_text": 20,
+   "seconds": 9.43,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [
     "https://withfriends.co/nublu/embed/raw:kind=Join"
    ],
    "ticket_links": [
-    "https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-new-york-tickets?dice_id=10768214&dice_channel=web&dice_tags=organic&dice_campaign=DICE&dice_feature=mio_marketing&_branch_match_id=1646616224271107679&utm_source=web&utm_campaign=DICE&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1Xc0NUw1MzCzMDcxTrOvK0pNSy0qysxLj08qyi8vTi2yDU5MSyzKBABt12ZaOwAAAA%3D%3D&lng=en-US",
     "https://posh.vip/e/1st-gen-blackout-wednesday-nyc",
-    "https://posh.vip/e/555-babyptiii",
-    "https://shotgun.live/events/a-fleeting-night",
+    "https://shotgun.live/events/alpaca-ege-dai",
+    "https://shotgun.live/events/angelconcepcion-yna-jo-reilly-friends",
+    "https://shotgun.live/events/anna-siciliono-julieta-iris-ft-margaux",
     "https://shotgun.live/events/annual-friends-giving-at-nublu",
-    "https://shotgun.live/events/bia-ferreira-presented-by-world-music-institute",
-    "https://shotgun.live/events/caju-at-nublu",
-    "https://shotgun.live/events/destani-wolf",
+    "https://shotgun.live/events/ari-hoenig-and-igs-7",
+    "https://shotgun.live/events/arthur-ingram-ahk-sair-y-2-kay-one-lovers",
+    "https://shotgun.live/events/cosmic-disco-with-dj-go-kiryu",
     "https://shotgun.live/events/dj-greg-caz-hits-all-night",
     "https://shotgun.live/events/dj-greg-caz-hits-all-night-2",
-    "https://shotgun.live/events/dlr-kalahari-pva",
     "https://shotgun.live/events/evenson-live-in-nyc",
     "https://shotgun.live/events/filippo-bubbico-twin-brother-selfie",
-    "https://shotgun.live/events/fox-frazier-strawberry-sun",
-    "https://shotgun.live/events/igor-lumpert-quartet-resistance-of-the-earth"
+    "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-11",
+    "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-12",
+    "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-13"
    ],
    "api_hints": [],
    "skeleton": [
+    {
+     "p": [
+      "'7pm-'",
+      "br",
+      "'Nico Jin Electric & Pau Jorba'",
+      "br",
+      {
+       "a[href=https://shotgun.live/events/nico-jin-electric-kiw-trio]": [
+        "'Tickets'"
+       ]
+      },
+      "br",
+      "br",
+      "'10pm & Midnight-'",
+      "br",
+      "'Producer Mondays with Ray Angry & The Co'",
+      "br",
+      "'Spinning Frei Speech and Co.'",
+      "br",
+      {
+       "a[href=https://shotgun.live/events/producer-mondays-19]": [
+        "'Tickets'"
+       ]
+      }
+     ]
+    },
     {
      "div[class=view-content]": [
       {
        "div[class=views-row views-row-1 views-row-odd views-row-first sch-box151]": [
         {
-         "div[class=scheduler151 id=01795064400]": [
+         "div[class=scheduler151 id=01796014800]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'MOVE FORWARD PRESENTS'",
-              "br",
-              "'R2R Moe'",
-              "br",
-              "'Boyz 2 Men'",
+              "'Nico Jin Electric & Pau Jorba'",
               "br",
               {
-               "a[href=https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-ne]": [
+               "a[href=https://shotgun.live/events/nico-jin-electric-kiw-trio]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm & Midnight-'",
+              "br",
+              "'Producer Mondays with Ray Angry & The Co'",
+              "br",
+              "'Spinning Frei Speech and Co.'",
+              "br",
+              {
+               "a[href=https://shotgun.live/events/producer-mondays-19]": [
                 "'Tickets'"
                ]
               }
@@ -712,28 +738,17 @@
       {
        "div[class=views-row views-row-2 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795150800]": [
+         "div[class=scheduler151 id=01796101200]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Fox Frazier, Strawberry Sun'",
+              "'EVENSON LIVE IN NYC'",
               "br",
               {
-               "a[href=https://shotgun.live/events/fox-frazier-strawberry-sun]": [
-                "'Tickets'"
-               ]
-              },
-              "br",
-              "br",
-              "'10pm-'",
-              "br",
-              "'DLR, Kalahari, PVA'",
-              "br",
-              {
-               "a[href=https://shotgun.live/events/dlr-kalahari-pva]": [
+               "a[href=https://shotgun.live/events/evenson-live-in-nyc]": [
                 "'Tickets'"
                ]
               }
@@ -754,28 +769,32 @@
       {
        "div[class=views-row views-row-3 views-row-odd sch-box151]": [
         {
-         "div[class=scheduler151 id=01795237200]": [
+         "div[class=scheduler151 id=01796187600]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Marwa Morgan & El Arkitekt'",
+              "'Anthony Ramos'",
+              "br",
+              "'Noches de Familia'",
               "br",
               {
-               "a[href=https://shotgun.live/events/marwa-morgan-el-arkitekt]": [
+               "a[href=https://shotgun.live/events/noches-de-familia-2]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10:30pm-'",
+              "'10pm-'",
               "br",
-              "'Dj Greg Caz - Hits All Night'",
+              "'Latin Wednesdays'",
+              "br",
+              "'-Live band and Great Latin Dj\u2019s'",
               "br",
               {
-               "a[href=https://shotgun.live/events/dj-greg-caz-hits-all-night]": [
+               "a[href=https://shotgun.live/events/latin-wednesdays-10]": [
                 "'Tickets'"
                ]
               }
@@ -796,17 +815,28 @@
       {
        "div[class=views-row views-row-4 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795323600]": [
+         "div[class=scheduler151 id=01796274000]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Filippo Bubbico, Twin Brother, Selfie'",
+              "'Jerry / Jeff at Nublu'",
               "br",
               {
-               "a[href=https://shotgun.live/events/filippo-bubbico-twin-brother-selfie]": [
+               "a[href=https://shotgun.live/events/jerry-jeff-at-nublu]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm-'",
+              "br",
+              "'Voodoo Baby Aliens & Ciara Moser'",
+              "br",
+              {
+               "a[href=https://shotgun.live/events/voodoo-baby-aliens-ciara-moser]": [
                 "'Tickets'"
                ]
               }
@@ -827,32 +857,25 @@
       {
        "div[class=views-row views-row-5 views-row-odd sch-box151]": [
         {
-         "div[class=scheduler151 id=01795410000]": [
+         "div[class=scheduler151 id=01796360400]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'THE POET TREE - OPEN MIC -'",
+              "'THAT GOOD TERRACE FESTIVAL'",
+              "br",
               {
-               "a[href=https://shotgun.live/events/the-poet-tree-open-mic]": [
+               "a[href=https://tgs.itm.studio/m/that-good-terrace-festival]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10pm & Midnight-'",
+              "'10:30pm-'",
               "br",
-              "'Producer Mondays with Ray Angry & The Co'",
-              "br",
-              "'Spinning Frei Speech and Co.'",
-              "br",
-              {
-               "a[href=https://shotgun.live/events/producer-mondays-18]": [
-                "'Tickets'"
-               ]
-              }
+              "'Private Event'"
              ]
             }
            ]
@@ -870,21 +893,30 @@
       {
        "div[class=views-row views-row-6 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795496400]": [
+         "div[class=scheduler151 id=01796446800]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Nick Gianni w/ Ronnie Burrage, Alexis Ma'",
+              "'Sam Sample & Friends feats.'",
               "br",
-              "'Dawn Drake & Zapote!'",
-              "br",
-              "'Indeterminate Orchestra'",
+              "'Sofia D'Angelo, The Chunch, Silvie'",
               "br",
               {
-               "a[href=https://shotgun.live/events/nick-gianni-dawn-drake-indeterminate-orche]": [
+               "a[href=https://shotgun.live/events/welcome-to-the-sa-mily]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm-'",
+              "br",
+              "'DISCOLYPSO NYC - RIGOPOLAR LIVE'",
+              "br",
+              {
+               "a[href=https://www.eventbrite.co.uk/e/discolypso-nyc-rigopolar-live-tickets-2]": [
                 "'Tickets'"
                ]
               }
@@ -905,30 +937,30 @@
       {
        "div[class=views-row views-row-7 views-row-odd views-row-last sch-box151]": [
         {
-         "div[class=scheduler151 id=01795582800]": [
+         "div[class=scheduler151 id=01796533200]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Anthony Ramos'",
+              "'Subak Presents: Casiopea Jam Night Vol 5'",
               "br",
-              "'Noches de Familia'",
+              "'w/ Garden Variety Herbs'",
               "br",
               {
-               "a[href=https://shotgun.live/events/noches-de-familia]": [
+               "a[href=https://shotgun.live/events/subak-presents-casiopea-jam-night-vol]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10:30pm-'",
+              "'11pm & 12:30am'",
               "br",
-              "'1st Gen: BLACKOUT WEDNESDAY'",
+              "'Ilhan Ersahin, Yusuke Yamamoto, Gintas J'",
               "br",
               {
-               "a[href=https://posh.vip/e/1st-gen-blackout-wednesday-nyc]": [
+               "a[href=https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janus]": [
                 "'Tickets'"
                ]
               }
@@ -944,30 +976,6 @@
           "div[class=full]"
          ]
         }
-       ]
-      }
-     ]
-    },
-    {
-     "p": [
-      "'7pm-'",
-      "br",
-      "'Fox Frazier, Strawberry Sun'",
-      "br",
-      {
-       "a[href=https://shotgun.live/events/fox-frazier-strawberry-sun]": [
-        "'Tickets'"
-       ]
-      },
-      "br",
-      "br",
-      "'10pm-'",
-      "br",
-      "'DLR, Kalahari, PVA'",
-      "br",
-      {
-       "a[href=https://shotgun.live/events/dlr-kalahari-pva]": [
-        "'Tickets'"
        ]
       }
      ]
@@ -983,83 +991,117 @@
    "final_url": "https://nublu.net/article/6996",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 46063,
+   "bytes": 45184,
    "blocked": null,
    "title": "Nublu \"The Music of Now!\" festival March-April 2026 | Nublu",
    "jsonld_types": {},
    "jsonld_events": 0,
    "jsonld_sample": [],
    "markers": [
-    "dice.fm"
+    "eventbrite"
    ],
    "script_hosts": [
     "nublu.net"
    ],
    "feeds": [],
    "links": {
-    "total": 61,
+    "total": 62,
     "eventish": 11,
     "eventish_sample": [
-     "https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-new-york-tickets?dice_id=10768214&dice_channel=web&dice_tags=organic&dice_campaign=DICE&dice_feature=mio_marketing&_branch_match_id=1646616224271107679&utm_source=web&utm_campaign=DICE&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1Xc0NUw1MzCzMDcxTrOvK0pNSy0qysxLj08qyi8vTi2yDU5MSyzKBABt12ZaOwAAAA%3D%3D&lng=en-US",
-     "https://posh.vip/e/1st-gen-blackout-wednesday-nyc",
-     "https://shotgun.live/events/dj-greg-caz-hits-all-night",
-     "https://shotgun.live/events/dlr-kalahari-pva",
-     "https://shotgun.live/events/filippo-bubbico-twin-brother-selfie",
-     "https://shotgun.live/events/fox-frazier-strawberry-sun",
-     "https://shotgun.live/events/marwa-morgan-el-arkitekt",
-     "https://shotgun.live/events/nick-gianni-dawn-drake-indeterminate-orchestra",
-     "https://shotgun.live/events/noches-de-familia",
-     "https://shotgun.live/events/producer-mondays-18",
-     "https://shotgun.live/events/the-poet-tree-open-mic"
+     "https://shotgun.live/events/evenson-live-in-nyc",
+     "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-13",
+     "https://shotgun.live/events/jerry-jeff-at-nublu",
+     "https://shotgun.live/events/latin-wednesdays-10",
+     "https://shotgun.live/events/nico-jin-electric-kiw-trio",
+     "https://shotgun.live/events/noches-de-familia-2",
+     "https://shotgun.live/events/producer-mondays-19",
+     "https://shotgun.live/events/subak-presents-casiopea-jam-night-vol",
+     "https://shotgun.live/events/voodoo-baby-aliens-ciara-moser",
+     "https://shotgun.live/events/welcome-to-the-sa-mily",
+     "https://www.eventbrite.co.uk/e/discolypso-nyc-rigopolar-live-tickets-2004795450159?aff="
     ],
     "ical": [],
     "pagination": [
      "https://nublu.net/article/6996?page=1"
     ]
    },
-   "text_len": 1350,
-   "dec_dates_in_text": 1,
-   "seconds": 10.57,
+   "text_len": 1415,
+   "dec_dates_in_text": 0,
+   "seconds": 9.74,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [
     "https://withfriends.co/nublu/embed/raw:kind=Join"
    ],
    "ticket_links": [
-    "https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-new-york-tickets?dice_id=10768214&dice_channel=web&dice_tags=organic&dice_campaign=DICE&dice_feature=mio_marketing&_branch_match_id=1646616224271107679&utm_source=web&utm_campaign=DICE&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1Xc0NUw1MzCzMDcxTrOvK0pNSy0qysxLj08qyi8vTi2yDU5MSyzKBABt12ZaOwAAAA%3D%3D&lng=en-US",
-    "https://posh.vip/e/1st-gen-blackout-wednesday-nyc",
-    "https://shotgun.live/events/dj-greg-caz-hits-all-night",
-    "https://shotgun.live/events/dlr-kalahari-pva",
-    "https://shotgun.live/events/filippo-bubbico-twin-brother-selfie",
-    "https://shotgun.live/events/fox-frazier-strawberry-sun",
-    "https://shotgun.live/events/marwa-morgan-el-arkitekt",
-    "https://shotgun.live/events/nick-gianni-dawn-drake-indeterminate-orchestra",
-    "https://shotgun.live/events/noches-de-familia",
-    "https://shotgun.live/events/producer-mondays-18",
-    "https://shotgun.live/events/the-poet-tree-open-mic"
+    "https://shotgun.live/events/evenson-live-in-nyc",
+    "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-13",
+    "https://shotgun.live/events/jerry-jeff-at-nublu",
+    "https://shotgun.live/events/latin-wednesdays-10",
+    "https://shotgun.live/events/nico-jin-electric-kiw-trio",
+    "https://shotgun.live/events/noches-de-familia-2",
+    "https://shotgun.live/events/producer-mondays-19",
+    "https://shotgun.live/events/subak-presents-casiopea-jam-night-vol",
+    "https://shotgun.live/events/voodoo-baby-aliens-ciara-moser",
+    "https://shotgun.live/events/welcome-to-the-sa-mily"
    ],
    "api_hints": [],
    "skeleton": [
+    {
+     "p": [
+      "'7pm-'",
+      "br",
+      "'Nico Jin Electric & Pau Jorba'",
+      "br",
+      {
+       "a[href=https://shotgun.live/events/nico-jin-electric-kiw-trio]": [
+        "'Tickets'"
+       ]
+      },
+      "br",
+      "br",
+      "'10pm & Midnight-'",
+      "br",
+      "'Producer Mondays with Ray Angry & The Co'",
+      "br",
+      "'Spinning Frei Speech and Co.'",
+      "br",
+      {
+       "a[href=https://shotgun.live/events/producer-mondays-19]": [
+        "'Tickets'"
+       ]
+      }
+     ]
+    },
     {
      "div[class=view-content]": [
       {
        "div[class=views-row views-row-1 views-row-odd views-row-first sch-box151]": [
         {
-         "div[class=scheduler151 id=01795064400]": [
+         "div[class=scheduler151 id=01796014800]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'MOVE FORWARD PRESENTS'",
-              "br",
-              "'R2R Moe'",
-              "br",
-              "'Boyz 2 Men'",
+              "'Nico Jin Electric & Pau Jorba'",
               "br",
               {
-               "a[href=https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-ne]": [
+               "a[href=https://shotgun.live/events/nico-jin-electric-kiw-trio]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm & Midnight-'",
+              "br",
+              "'Producer Mondays with Ray Angry & The Co'",
+              "br",
+              "'Spinning Frei Speech and Co.'",
+              "br",
+              {
+               "a[href=https://shotgun.live/events/producer-mondays-19]": [
                 "'Tickets'"
                ]
               }
@@ -1080,28 +1122,17 @@
       {
        "div[class=views-row views-row-2 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795150800]": [
+         "div[class=scheduler151 id=01796101200]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Fox Frazier, Strawberry Sun'",
+              "'EVENSON LIVE IN NYC'",
               "br",
               {
-               "a[href=https://shotgun.live/events/fox-frazier-strawberry-sun]": [
-                "'Tickets'"
-               ]
-              },
-              "br",
-              "br",
-              "'10pm-'",
-              "br",
-              "'DLR, Kalahari, PVA'",
-              "br",
-              {
-               "a[href=https://shotgun.live/events/dlr-kalahari-pva]": [
+               "a[href=https://shotgun.live/events/evenson-live-in-nyc]": [
                 "'Tickets'"
                ]
               }
@@ -1122,28 +1153,32 @@
       {
        "div[class=views-row views-row-3 views-row-odd sch-box151]": [
         {
-         "div[class=scheduler151 id=01795237200]": [
+         "div[class=scheduler151 id=01796187600]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Marwa Morgan & El Arkitekt'",
+              "'Anthony Ramos'",
+              "br",
+              "'Noches de Familia'",
               "br",
               {
-               "a[href=https://shotgun.live/events/marwa-morgan-el-arkitekt]": [
+               "a[href=https://shotgun.live/events/noches-de-familia-2]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10:30pm-'",
+              "'10pm-'",
               "br",
-              "'Dj Greg Caz - Hits All Night'",
+              "'Latin Wednesdays'",
+              "br",
+              "'-Live band and Great Latin Dj\u2019s'",
               "br",
               {
-               "a[href=https://shotgun.live/events/dj-greg-caz-hits-all-night]": [
+               "a[href=https://shotgun.live/events/latin-wednesdays-10]": [
                 "'Tickets'"
                ]
               }
@@ -1164,17 +1199,28 @@
       {
        "div[class=views-row views-row-4 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795323600]": [
+         "div[class=scheduler151 id=01796274000]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Filippo Bubbico, Twin Brother, Selfie'",
+              "'Jerry / Jeff at Nublu'",
               "br",
               {
-               "a[href=https://shotgun.live/events/filippo-bubbico-twin-brother-selfie]": [
+               "a[href=https://shotgun.live/events/jerry-jeff-at-nublu]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm-'",
+              "br",
+              "'Voodoo Baby Aliens & Ciara Moser'",
+              "br",
+              {
+               "a[href=https://shotgun.live/events/voodoo-baby-aliens-ciara-moser]": [
                 "'Tickets'"
                ]
               }
@@ -1195,32 +1241,25 @@
       {
        "div[class=views-row views-row-5 views-row-odd sch-box151]": [
         {
-         "div[class=scheduler151 id=01795410000]": [
+         "div[class=scheduler151 id=01796360400]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'THE POET TREE - OPEN MIC -'",
+              "'THAT GOOD TERRACE FESTIVAL'",
+              "br",
               {
-               "a[href=https://shotgun.live/events/the-poet-tree-open-mic]": [
+               "a[href=https://tgs.itm.studio/m/that-good-terrace-festival]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10pm & Midnight-'",
+              "'10:30pm-'",
               "br",
-              "'Producer Mondays with Ray Angry & The Co'",
-              "br",
-              "'Spinning Frei Speech and Co.'",
-              "br",
-              {
-               "a[href=https://shotgun.live/events/producer-mondays-18]": [
-                "'Tickets'"
-               ]
-              }
+              "'Private Event'"
              ]
             }
            ]
@@ -1238,21 +1277,30 @@
       {
        "div[class=views-row views-row-6 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795496400]": [
+         "div[class=scheduler151 id=01796446800]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Nick Gianni w/ Ronnie Burrage, Alexis Ma'",
+              "'Sam Sample & Friends feats.'",
               "br",
-              "'Dawn Drake & Zapote!'",
-              "br",
-              "'Indeterminate Orchestra'",
+              "'Sofia D'Angelo, The Chunch, Silvie'",
               "br",
               {
-               "a[href=https://shotgun.live/events/nick-gianni-dawn-drake-indeterminate-orche]": [
+               "a[href=https://shotgun.live/events/welcome-to-the-sa-mily]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm-'",
+              "br",
+              "'DISCOLYPSO NYC - RIGOPOLAR LIVE'",
+              "br",
+              {
+               "a[href=https://www.eventbrite.co.uk/e/discolypso-nyc-rigopolar-live-tickets-2]": [
                 "'Tickets'"
                ]
               }
@@ -1273,30 +1321,30 @@
       {
        "div[class=views-row views-row-7 views-row-odd views-row-last sch-box151]": [
         {
-         "div[class=scheduler151 id=01795582800]": [
+         "div[class=scheduler151 id=01796533200]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Anthony Ramos'",
+              "'Subak Presents: Casiopea Jam Night Vol 5'",
               "br",
-              "'Noches de Familia'",
+              "'w/ Garden Variety Herbs'",
               "br",
               {
-               "a[href=https://shotgun.live/events/noches-de-familia]": [
+               "a[href=https://shotgun.live/events/subak-presents-casiopea-jam-night-vol]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10:30pm-'",
+              "'11pm & 12:30am'",
               "br",
-              "'1st Gen: BLACKOUT WEDNESDAY'",
+              "'Ilhan Ersahin, Yusuke Yamamoto, Gintas J'",
               "br",
               {
-               "a[href=https://posh.vip/e/1st-gen-blackout-wednesday-nyc]": [
+               "a[href=https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janus]": [
                 "'Tickets'"
                ]
               }
@@ -1312,30 +1360,6 @@
           "div[class=full]"
          ]
         }
-       ]
-      }
-     ]
-    },
-    {
-     "p": [
-      "'7pm-'",
-      "br",
-      "'Fox Frazier, Strawberry Sun'",
-      "br",
-      {
-       "a[href=https://shotgun.live/events/fox-frazier-strawberry-sun]": [
-        "'Tickets'"
-       ]
-      },
-      "br",
-      "br",
-      "'10pm-'",
-      "br",
-      "'DLR, Kalahari, PVA'",
-      "br",
-      {
-       "a[href=https://shotgun.live/events/dlr-kalahari-pva]": [
-        "'Tickets'"
        ]
       }
      ]
@@ -1351,83 +1375,117 @@
    "final_url": "https://nublu.net/article/6781",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 45142,
+   "bytes": 44967,
    "blocked": null,
    "title": "The Music of Now! | Nublu",
    "jsonld_types": {},
    "jsonld_events": 0,
    "jsonld_sample": [],
    "markers": [
-    "dice.fm"
+    "eventbrite"
    ],
    "script_hosts": [
     "nublu.net"
    ],
    "feeds": [],
    "links": {
-    "total": 61,
+    "total": 62,
     "eventish": 11,
     "eventish_sample": [
-     "https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-new-york-tickets?dice_id=10768214&dice_channel=web&dice_tags=organic&dice_campaign=DICE&dice_feature=mio_marketing&_branch_match_id=1646616224271107679&utm_source=web&utm_campaign=DICE&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1Xc0NUw1MzCzMDcxTrOvK0pNSy0qysxLj08qyi8vTi2yDU5MSyzKBABt12ZaOwAAAA%3D%3D&lng=en-US",
-     "https://posh.vip/e/1st-gen-blackout-wednesday-nyc",
-     "https://shotgun.live/events/dj-greg-caz-hits-all-night",
-     "https://shotgun.live/events/dlr-kalahari-pva",
-     "https://shotgun.live/events/filippo-bubbico-twin-brother-selfie",
-     "https://shotgun.live/events/fox-frazier-strawberry-sun",
-     "https://shotgun.live/events/marwa-morgan-el-arkitekt",
-     "https://shotgun.live/events/nick-gianni-dawn-drake-indeterminate-orchestra",
-     "https://shotgun.live/events/noches-de-familia",
-     "https://shotgun.live/events/producer-mondays-18",
-     "https://shotgun.live/events/the-poet-tree-open-mic"
+     "https://shotgun.live/events/evenson-live-in-nyc",
+     "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-13",
+     "https://shotgun.live/events/jerry-jeff-at-nublu",
+     "https://shotgun.live/events/latin-wednesdays-10",
+     "https://shotgun.live/events/nico-jin-electric-kiw-trio",
+     "https://shotgun.live/events/noches-de-familia-2",
+     "https://shotgun.live/events/producer-mondays-19",
+     "https://shotgun.live/events/subak-presents-casiopea-jam-night-vol",
+     "https://shotgun.live/events/voodoo-baby-aliens-ciara-moser",
+     "https://shotgun.live/events/welcome-to-the-sa-mily",
+     "https://www.eventbrite.co.uk/e/discolypso-nyc-rigopolar-live-tickets-2004795450159?aff="
     ],
     "ical": [],
     "pagination": [
      "https://nublu.net/article/6781?page=1"
     ]
    },
-   "text_len": 1261,
+   "text_len": 1347,
    "dec_dates_in_text": 0,
-   "seconds": 8.73,
+   "seconds": 8.1,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [
     "https://withfriends.co/nublu/embed/raw:kind=Join"
    ],
    "ticket_links": [
-    "https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-new-york-tickets?dice_id=10768214&dice_channel=web&dice_tags=organic&dice_campaign=DICE&dice_feature=mio_marketing&_branch_match_id=1646616224271107679&utm_source=web&utm_campaign=DICE&utm_medium=mio_marketing&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXz8nMy9ZLyUxO1UvL1Xc0NUw1MzCzMDcxTrOvK0pNSy0qysxLj08qyi8vTi2yDU5MSyzKBABt12ZaOwAAAA%3D%3D&lng=en-US",
-    "https://posh.vip/e/1st-gen-blackout-wednesday-nyc",
-    "https://shotgun.live/events/dj-greg-caz-hits-all-night",
-    "https://shotgun.live/events/dlr-kalahari-pva",
-    "https://shotgun.live/events/filippo-bubbico-twin-brother-selfie",
-    "https://shotgun.live/events/fox-frazier-strawberry-sun",
-    "https://shotgun.live/events/marwa-morgan-el-arkitekt",
-    "https://shotgun.live/events/nick-gianni-dawn-drake-indeterminate-orchestra",
-    "https://shotgun.live/events/noches-de-familia",
-    "https://shotgun.live/events/producer-mondays-18",
-    "https://shotgun.live/events/the-poet-tree-open-mic"
+    "https://shotgun.live/events/evenson-live-in-nyc",
+    "https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janusonis-13",
+    "https://shotgun.live/events/jerry-jeff-at-nublu",
+    "https://shotgun.live/events/latin-wednesdays-10",
+    "https://shotgun.live/events/nico-jin-electric-kiw-trio",
+    "https://shotgun.live/events/noches-de-familia-2",
+    "https://shotgun.live/events/producer-mondays-19",
+    "https://shotgun.live/events/subak-presents-casiopea-jam-night-vol",
+    "https://shotgun.live/events/voodoo-baby-aliens-ciara-moser",
+    "https://shotgun.live/events/welcome-to-the-sa-mily"
    ],
    "api_hints": [],
    "skeleton": [
+    {
+     "p": [
+      "'7pm-'",
+      "br",
+      "'Nico Jin Electric & Pau Jorba'",
+      "br",
+      {
+       "a[href=https://shotgun.live/events/nico-jin-electric-kiw-trio]": [
+        "'Tickets'"
+       ]
+      },
+      "br",
+      "br",
+      "'10pm & Midnight-'",
+      "br",
+      "'Producer Mondays with Ray Angry & The Co'",
+      "br",
+      "'Spinning Frei Speech and Co.'",
+      "br",
+      {
+       "a[href=https://shotgun.live/events/producer-mondays-19]": [
+        "'Tickets'"
+       ]
+      }
+     ]
+    },
     {
      "div[class=view-content]": [
       {
        "div[class=views-row views-row-1 views-row-odd views-row-first sch-box151]": [
         {
-         "div[class=scheduler151 id=01795064400]": [
+         "div[class=scheduler151 id=01796014800]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'MOVE FORWARD PRESENTS'",
-              "br",
-              "'R2R Moe'",
-              "br",
-              "'Boyz 2 Men'",
+              "'Nico Jin Electric & Pau Jorba'",
               "br",
               {
-               "a[href=https://dice.fm/partner/tickets/event/2wnmg7-r2r-moe-19th-nov-nublu-ne]": [
+               "a[href=https://shotgun.live/events/nico-jin-electric-kiw-trio]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm & Midnight-'",
+              "br",
+              "'Producer Mondays with Ray Angry & The Co'",
+              "br",
+              "'Spinning Frei Speech and Co.'",
+              "br",
+              {
+               "a[href=https://shotgun.live/events/producer-mondays-19]": [
                 "'Tickets'"
                ]
               }
@@ -1448,28 +1506,17 @@
       {
        "div[class=views-row views-row-2 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795150800]": [
+         "div[class=scheduler151 id=01796101200]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Fox Frazier, Strawberry Sun'",
+              "'EVENSON LIVE IN NYC'",
               "br",
               {
-               "a[href=https://shotgun.live/events/fox-frazier-strawberry-sun]": [
-                "'Tickets'"
-               ]
-              },
-              "br",
-              "br",
-              "'10pm-'",
-              "br",
-              "'DLR, Kalahari, PVA'",
-              "br",
-              {
-               "a[href=https://shotgun.live/events/dlr-kalahari-pva]": [
+               "a[href=https://shotgun.live/events/evenson-live-in-nyc]": [
                 "'Tickets'"
                ]
               }
@@ -1490,28 +1537,32 @@
       {
        "div[class=views-row views-row-3 views-row-odd sch-box151]": [
         {
-         "div[class=scheduler151 id=01795237200]": [
+         "div[class=scheduler151 id=01796187600]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Marwa Morgan & El Arkitekt'",
+              "'Anthony Ramos'",
+              "br",
+              "'Noches de Familia'",
               "br",
               {
-               "a[href=https://shotgun.live/events/marwa-morgan-el-arkitekt]": [
+               "a[href=https://shotgun.live/events/noches-de-familia-2]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10:30pm-'",
+              "'10pm-'",
               "br",
-              "'Dj Greg Caz - Hits All Night'",
+              "'Latin Wednesdays'",
+              "br",
+              "'-Live band and Great Latin Dj\u2019s'",
               "br",
               {
-               "a[href=https://shotgun.live/events/dj-greg-caz-hits-all-night]": [
+               "a[href=https://shotgun.live/events/latin-wednesdays-10]": [
                 "'Tickets'"
                ]
               }
@@ -1532,17 +1583,28 @@
       {
        "div[class=views-row views-row-4 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795323600]": [
+         "div[class=scheduler151 id=01796274000]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Filippo Bubbico, Twin Brother, Selfie'",
+              "'Jerry / Jeff at Nublu'",
               "br",
               {
-               "a[href=https://shotgun.live/events/filippo-bubbico-twin-brother-selfie]": [
+               "a[href=https://shotgun.live/events/jerry-jeff-at-nublu]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm-'",
+              "br",
+              "'Voodoo Baby Aliens & Ciara Moser'",
+              "br",
+              {
+               "a[href=https://shotgun.live/events/voodoo-baby-aliens-ciara-moser]": [
                 "'Tickets'"
                ]
               }
@@ -1563,32 +1625,25 @@
       {
        "div[class=views-row views-row-5 views-row-odd sch-box151]": [
         {
-         "div[class=scheduler151 id=01795410000]": [
+         "div[class=scheduler151 id=01796360400]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'THE POET TREE - OPEN MIC -'",
+              "'THAT GOOD TERRACE FESTIVAL'",
+              "br",
               {
-               "a[href=https://shotgun.live/events/the-poet-tree-open-mic]": [
+               "a[href=https://tgs.itm.studio/m/that-good-terrace-festival]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10pm & Midnight-'",
+              "'10:30pm-'",
               "br",
-              "'Producer Mondays with Ray Angry & The Co'",
-              "br",
-              "'Spinning Frei Speech and Co.'",
-              "br",
-              {
-               "a[href=https://shotgun.live/events/producer-mondays-18]": [
-                "'Tickets'"
-               ]
-              }
+              "'Private Event'"
              ]
             }
            ]
@@ -1606,21 +1661,30 @@
       {
        "div[class=views-row views-row-6 views-row-even sch-box151]": [
         {
-         "div[class=scheduler151 id=01795496400]": [
+         "div[class=scheduler151 id=01796446800]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Nick Gianni w/ Ronnie Burrage, Alexis Ma'",
+              "'Sam Sample & Friends feats.'",
               "br",
-              "'Dawn Drake & Zapote!'",
-              "br",
-              "'Indeterminate Orchestra'",
+              "'Sofia D'Angelo, The Chunch, Silvie'",
               "br",
               {
-               "a[href=https://shotgun.live/events/nick-gianni-dawn-drake-indeterminate-orche]": [
+               "a[href=https://shotgun.live/events/welcome-to-the-sa-mily]": [
+                "'Tickets'"
+               ]
+              },
+              "br",
+              "br",
+              "'10pm-'",
+              "br",
+              "'DISCOLYPSO NYC - RIGOPOLAR LIVE'",
+              "br",
+              {
+               "a[href=https://www.eventbrite.co.uk/e/discolypso-nyc-rigopolar-live-tickets-2]": [
                 "'Tickets'"
                ]
               }
@@ -1641,30 +1705,30 @@
       {
        "div[class=views-row views-row-7 views-row-odd views-row-last sch-box151]": [
         {
-         "div[class=scheduler151 id=01795582800]": [
+         "div[class=scheduler151 id=01796533200]": [
           {
            "div[class=sch-body151]": [
             {
              "p": [
               "'7pm-'",
               "br",
-              "'Anthony Ramos'",
+              "'Subak Presents: Casiopea Jam Night Vol 5'",
               "br",
-              "'Noches de Familia'",
+              "'w/ Garden Variety Herbs'",
               "br",
               {
-               "a[href=https://shotgun.live/events/noches-de-familia]": [
+               "a[href=https://shotgun.live/events/subak-presents-casiopea-jam-night-vol]": [
                 "'Tickets'"
                ]
               },
               "br",
               "br",
-              "'10:30pm-'",
+              "'11pm & 12:30am'",
               "br",
-              "'1st Gen: BLACKOUT WEDNESDAY'",
+              "'Ilhan Ersahin, Yusuke Yamamoto, Gintas J'",
               "br",
               {
-               "a[href=https://posh.vip/e/1st-gen-blackout-wednesday-nyc]": [
+               "a[href=https://shotgun.live/events/ilhan-ersahin-yusuke-yamamoto-gintas-janus]": [
                 "'Tickets'"
                ]
               }
@@ -1680,30 +1744,6 @@
           "div[class=full]"
          ]
         }
-       ]
-      }
-     ]
-    },
-    {
-     "p": [
-      "'7pm-'",
-      "br",
-      "'Fox Frazier, Strawberry Sun'",
-      "br",
-      {
-       "a[href=https://shotgun.live/events/fox-frazier-strawberry-sun]": [
-        "'Tickets'"
-       ]
-      },
-      "br",
-      "br",
-      "'10pm-'",
-      "br",
-      "'DLR, Kalahari, PVA'",
-      "br",
-      {
-       "a[href=https://shotgun.live/events/dlr-kalahari-pva]": [
-        "'Tickets'"
        ]
       }
      ]
@@ -1740,7 +1780,7 @@
    },
    "text_len": 194,
    "dec_dates_in_text": 0,
-   "seconds": 0.22,
+   "seconds": 0.19,
    "robots_blocked": false,
    "platforms": [],
    "iframes": [],
@@ -1756,17 +1796,5 @@
    "own_dec_events": 0,
    "why": "embedded on venue site (iframe)"
   }
- ],
- "group": "B",
- "collector": "dice_widget",
- "platforms": [
-  "dice_widget",
-  "nextjs",
-  "shotgun",
-  "dice",
-  "posh",
-  "withfriends"
- ],
- "blocked": false,
- "own_dec_events": 0
+ ]
 }

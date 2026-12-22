@@ -1,7 +1,7 @@
 {
  "venue_id": "v_eb0c184e86fe",
  "venue_name": "Elsewhere",
- "probed_at": "2026-12-11T11:00:04+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
  "group": "A",
  "collector": "eventbrite_org",
  "platforms": [
@@ -11,14 +11,14 @@
   "eventbrite"
  ],
  "blocked": false,
- "own_dec_events": 19,
+ "own_dec_events": 39,
  "pages": [
   {
    "url": "https://www.elsewhere.club/events",
    "final_url": "https://www.elsewhere.club/events",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 216140,
+   "bytes": 212839,
    "blocked": null,
    "title": "Calendar | Elsewhere",
    "jsonld_types": {},
@@ -40,7 +40,7 @@
      "_sentryTraceData",
      "_sentryBaggage"
     ],
-    "buildId": "idwFotW-w4zE1fCWfMGRY",
+    "buildId": "_Avfjxpnwq-ImKGmMmJvp",
     "eventish_dicts": 36,
     "shape": {
      "programme": {
@@ -95,35 +95,35 @@
       "events": [
        36,
        {
-        "id": 2003988300954,
+        "id": 2003976487620,
         "data": null,
         "status": "visible",
-        "slug": "2003988300954",
+        "slug": "2003976487620",
         "provider": "eventbrite",
-        "start_date": "2026-12-12T00:00:00+00:00",
-        "end_date": "2026-12-12T03:30:00+00:00",
-        "announcement_date": "2026-10-28T14:00:21+00:00",
-        "sale_start_date": "2026-08-16T14:00:00+00:00",
-        "name": "Scenic Route Presents: Mark William Lewis, Slauson Malone 1,",
-        "description": "Scenic Route Presents: Mark William Lewis and more in The Ha",
+        "start_date": "2026-12-27T03:30:00+00:00",
+        "end_date": "2026-12-27T09:00:00+00:00",
+        "announcement_date": "2026-10-27T16:46:06+00:00",
+        "sale_start_date": "2026-10-27T14:00:00+00:00",
+        "name": "Disco Tehran - End of Year Party",
+        "description": "A club night w/ Disco Tehran @ Elsewhere in Bushwick on 12.2",
         "presented_by": null,
-        "age_restriction": "16+",
+        "age_restriction": "21+",
         "address": "599 Johnson Avenue, Brooklyn, NY 11237",
-        "ticket_url": "https://www.eventbrite.com/e/scenic-route-presents-mark-will",
+        "ticket_url": "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-",
         "sold_out": false,
-        "representative_ticket_price": 3359,
+        "representative_ticket_price": 3044,
         "track_url": null,
         "track_preview_url": null,
-        "type": "live",
+        "type": "club",
         "elsewhere_presents": false,
         "highlight": false,
         "artists": [
-         7,
-         "mark william lewis"
+         4,
+         "Matias Aguayo"
         ],
         "venues": [
          1,
-         "The Hall"
+         "Full Venue"
         ],
         "tickets": [
          0
@@ -411,8 +411,8 @@
       }
      },
      "isDraftMode": false,
-     "_sentryTraceData": "73f44cfd3c544d09bf292141dfd7dc26-b8f813e2b7b25856-0",
-     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+     "_sentryTraceData": "7b1be75ad9f14f04a8bc25802f553855-89bd0d68fe5826a7-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=f83844d9"
     }
    },
    "markers": [
@@ -424,29 +424,29 @@
    "feeds": [],
    "links": {
     "total": 105,
-    "eventish": 69,
+    "eventish": 67,
     "eventish_sample": [
-     "https://www.elsewhere.club/events/1996809683516",
+     "https://www.elsewhere.club/events/1993710318231",
      "https://www.elsewhere.club/events/2000289873859",
+     "https://www.elsewhere.club/events/2002089160574",
      "https://www.elsewhere.club/events/2002092482510",
-     "https://www.elsewhere.club/events/2002591068795",
-     "https://www.elsewhere.club/events/2002958858865",
+     "https://www.elsewhere.club/events/2002174570036",
+     "https://www.elsewhere.club/events/2002812534204",
      "https://www.elsewhere.club/events/2003006283714",
-     "https://www.elsewhere.club/events/2003012533407",
      "https://www.elsewhere.club/events/2003460691861",
      "https://www.elsewhere.club/events/2003461149229",
      "https://www.elsewhere.club/events/2003466515279",
-     "https://www.elsewhere.club/events/2003473419931",
-     "https://www.elsewhere.club/events/2003976487620"
+     "https://www.elsewhere.club/events/2003976487620",
+     "https://www.elsewhere.club/events/2004130252535"
     ],
     "ical": [],
     "pagination": [
      "https://www.elsewhere.club/events?page=2#filter"
     ]
    },
-   "text_len": 4073,
-   "dec_dates_in_text": 18,
-   "seconds": 0.68,
+   "text_len": 3991,
+   "dec_dates_in_text": 4,
+   "seconds": 0.84,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -458,24 +458,24 @@
    "ticket_links": [
     "https://www.eventbrite.com/e/4-year-anniversary-bias-cam-girl-ka-wai-nari-oomfcon-tickets-2004599791940",
     "https://www.eventbrite.com/e/60-juno-stare-away-tickets-2004448712056",
+    "https://www.eventbrite.com/e/aname-tickets-2004130252535",
     "https://www.eventbrite.com/e/armana-khan-friends-tickets-2003466515279",
-    "https://www.eventbrite.com/e/bad-habit-by-harder-tickets-2004136287586",
     "https://www.eventbrite.com/e/boolymon-perubaby-tickets-2005704335660",
+    "https://www.eventbrite.com/e/bree-runway-in-the-round-tickets-2002174570036",
     "https://www.eventbrite.com/e/club-paraiso-rave-del-mundo-tickets-2005050995502",
-    "https://www.eventbrite.com/e/combo-chimbita-10-year-anniversary-w-yasser-tejeda-discolocas-tickets-2004442030070",
-    "https://www.eventbrite.com/e/descendants-tickets-2004662919757",
+    "https://www.eventbrite.com/e/conrad-taylor-flash-gea-bkg-sangarang-diantoro-jaxx-b2b-miles-grey-tickets-2005039334624",
+    "https://www.eventbrite.com/e/cooper-moore-laura-elliott-globe-tickets-2006344150363",
     "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620",
-    "https://www.eventbrite.com/e/dylan-brady-nick-leon-tickets-2004655022135",
+    "https://www.eventbrite.com/e/dylan-brady-nick-leon-monicacom-tickets-2004655022135",
+    "https://www.eventbrite.com/e/eli-escobar-open-to-close-cutback-tickets-2002812534204",
     "https://www.eventbrite.com/e/elsewhere-new-years-eve-san-pacho-ben-miller-marta-soraya-more-tickets-2002092482510",
     "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-1712180019529",
-    "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-2003515702399",
-    "https://www.eventbrite.com/e/elsewhere-presents-new-years-eve-at-99-scott-tinzo-jojo-dj-minx-tickets-2003616626265",
-    "https://www.eventbrite.com/e/flurry-small-pond-boris-the-mess-tickets-2004976836691"
+    "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-2003515702399"
    ],
    "api_hints": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 19,
+   "own_dec_events": 39,
    "why": "registry/hint"
   },
   {
@@ -483,7 +483,7 @@
    "final_url": "https://elsewhere.club",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 140262,
+   "bytes": 171693,
    "blocked": null,
    "title": "Live Music Concert Venue in Brooklyn, NYC | Elsewhere",
    "jsonld_types": {},
@@ -499,11 +499,10 @@
      "navigation",
      "footer",
      "isDraftMode",
-     "_sentryTraceData",
-     "_sentryBaggage"
+     "_sentryTraceData"
     ],
-    "buildId": "idwFotW-w4zE1fCWfMGRY",
-    "eventish_dicts": 18,
+    "buildId": "_Avfjxpnwq-ImKGmMmJvp",
+    "eventish_dicts": 24,
     "shape": {
      "page": {
       "__typename": "HomePageRecord",
@@ -625,40 +624,46 @@
       "labelTicketFeeDisclaimer": "Exclusive of service fees"
      },
      "justAnnouncedEvents": [
-      18,
+      24,
       {
-       "id": 2006341990904,
+       "id": 2006940739778,
        "data": null,
        "status": "visible",
-       "slug": "2006341990904",
+       "slug": "2006940739778",
        "provider": "eventbrite",
-       "start_date": "2027-03-14T03:30:00+00:00",
-       "end_date": "2027-03-14T08:00:00+00:00",
-       "announcement_date": "2026-12-10T17:00:26+00:00",
-       "sale_start_date": "2026-12-11T17:00:00+00:00",
-       "name": "Eli & Fur (Live Hybrid)",
-       "description": "Club night w/ Eli & Fur @ Elsewhere in Brooklyn on 3.13! Tic",
+       "start_date": "2027-01-24T00:00:00+00:00",
+       "end_date": "2027-01-24T03:00:00+00:00",
+       "announcement_date": "2026-12-18T17:00:20+00:00",
+       "sale_start_date": "2026-12-11T15:00:00+00:00",
+       "name": "Partygirl, Boyscoutmarie, Weathergirl",
+       "description": "A concert w/ Partygirl in Zone One @ Elsewhere in Bushwick o",
        "presented_by": null,
-       "age_restriction": "21+",
-       "address": "599 Johnson Avenue ##1, Brooklyn, NY 11237",
-       "ticket_url": "https://www.eventbrite.com/e/eli-fur-live-hybrid-tickets-200",
+       "age_restriction": "16+",
+       "address": "599 Johnson Avenue, Brooklyn, NY 11237",
+       "ticket_url": "https://www.eventbrite.com/e/partygirl-boyscoutmarie-weather",
        "sold_out": false,
-       "representative_ticket_price": 3359,
+       "representative_ticket_price": 1500,
        "track_url": null,
        "track_preview_url": null,
-       "type": "club",
+       "type": "live",
        "elsewhere_presents": false,
        "highlight": false,
        "artists": [
-        1,
-        "Eli & Fur"
+        3,
+        "partygirl"
        ],
        "venues": [
         1,
-        "Full Venue"
+        "Zone One"
        ],
        "tickets": [
-        0
+        1,
+        {
+         "fees": 587,
+         "name": "General Admission",
+         "total": 2087,
+         "face_value": 1500
+        }
        ]
       }
      ],
@@ -939,8 +944,7 @@
       }
      },
      "isDraftMode": false,
-     "_sentryTraceData": "386834fc4adf4c5f8877632fbc4ada0d-8c548ce63b2fdbfb-0",
-     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+     "_sentryTraceData": "d9c046f6d7995cde96b312367ea4a125-89d69ef09ef0aba6-0"
     }
    },
    "markers": [
@@ -951,28 +955,28 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 55,
-    "eventish": 18,
+    "total": 61,
+    "eventish": 24,
     "eventish_sample": [
      "https://elsewhere.club/events/2005309472614",
-     "https://elsewhere.club/events/2005420390372",
      "https://elsewhere.club/events/2005421849737",
      "https://elsewhere.club/events/2005653070324",
-     "https://elsewhere.club/events/2005653752364",
-     "https://elsewhere.club/events/2005704335660",
      "https://elsewhere.club/events/2005720911238",
      "https://elsewhere.club/events/2005721555164",
-     "https://elsewhere.club/events/2005818327613",
      "https://elsewhere.club/events/2005910834303",
      "https://elsewhere.club/events/2005987416362",
-     "https://elsewhere.club/events/2005991117432"
+     "https://elsewhere.club/events/2005988506623",
+     "https://elsewhere.club/events/2005991117432",
+     "https://elsewhere.club/events/2005992977997",
+     "https://elsewhere.club/events/2006077959178",
+     "https://elsewhere.club/events/2006307796628"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 2294,
-   "dec_dates_in_text": 1,
-   "seconds": 0.2,
+   "text_len": 2668,
+   "dec_dates_in_text": 0,
+   "seconds": 0.19,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -986,7 +990,7 @@
    "api_hints": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 0,
+   "own_dec_events": 6,
    "why": "registry/hint"
   },
   {
@@ -994,7 +998,7 @@
    "final_url": "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 225041,
+   "bytes": 191147,
    "blocked": null,
    "title": "SosMula - TILL THE LAST STAR DIES TOUR 2026 w/ Ricky Hil Tickets, Friday, December 18 \u00a0\u2022\u00a0 7 PM - 10 PM | Eventbrite",
    "jsonld_types": {
@@ -1039,20 +1043,6 @@
       "name": "SosMula",
       "url": "https://open.spotify.com/artist/7fFfPSHnrplQpezV79CFYc"
      }
-    ],
-    "offers": [
-     1,
-     {
-      "@type": "AggregateOffer",
-      "lowPrice": "33.59",
-      "highPrice": "40.2",
-      "url": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
-      "availability": "InStock",
-      "availabilityStarts": "2026-10-02T14:00:00Z",
-      "availabilityEnds": "2026-12-19T02:30:00Z",
-      "validFrom": "2026-10-02T14:00:00Z",
-      "priceCurrency": "USD"
-     }
     ]
    },
    "jsonld_events": 1,
@@ -1064,7 +1054,7 @@
      "venue": "Elsewhere - Zone One",
      "has_address": true,
      "performers": 2,
-     "has_offers": true,
+     "has_offers": false,
      "has_description": true,
      "keys": [
       "@context",
@@ -1077,7 +1067,6 @@
       "inLanguage",
       "location",
       "name",
-      "offers",
       "organizer",
       "performer",
       "startDate",
@@ -1103,7 +1092,7 @@
      "stage",
      "serverUrl"
     ],
-    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "buildId": "224024921e4d2fcaae2ca29fb4070d388531d869",
     "eventish_dicts": 1,
     "shape": {
      "context": {
@@ -1130,7 +1119,7 @@
        "isParentEvent": false,
        "ticketsBy": "Eventbrite",
        "url": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
-       "status": "live",
+       "status": "completed",
        "organizer": {
         "id": "105655500371",
         "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2",
@@ -1142,9 +1131,9 @@
         "superOrganizer": true,
         "premiumOrganizer": false,
         "ultimateOrganizer": false,
-        "numEvents": 1076,
+        "numEvents": 1092,
         "hostingSince": 1,
-        "totalAttendees": 481890
+        "totalAttendees": 488507
        },
        "hideStartDate": false,
        "hideEndDate": false,
@@ -1267,15 +1256,11 @@
        0
       ],
       "salesStatus": {
-       "salesStatus": "on_sale",
-       "startSalesDate": {
-        "timezone": "America/New_York",
-        "local": "2026-10-02T10:00:00",
-        "utc": "2026-10-02T14:00:00Z"
-       },
-       "messageCode": null,
-       "messageType": null,
-       "message": null
+       "salesStatus": "sales_ended",
+       "startSalesDate": null,
+       "messageCode": "tickets_with_sales_ended",
+       "messageType": "default",
+       "message": "Sales Ended"
       },
       "salesEndedMessageData": null,
       "goodToKnow": {
@@ -1297,18 +1282,7 @@
       "seo": {
        "isIndexable": true,
        "offersSchema": [
-        1,
-        {
-         "schemaType": "AggregateOffer",
-         "priceCurrency": "USD",
-         "lowPrice": "33.59",
-         "highPrice": "40.2",
-         "url": "https://www.eventbrite.com/e/sosmula-till-the-last-star-dies",
-         "availability": "InStock",
-         "availabilityStarts": "2026-10-02T14:00:00Z",
-         "availabilityEnds": "2026-12-19T02:30:00Z",
-         "validFrom": "2026-10-02T14:00:00Z"
-        }
+        0
        ]
       }
      },
@@ -1417,7 +1391,7 @@
    ],
    "feeds": [],
    "links": {
-    "total": 109,
+    "total": 101,
     "eventish": 3,
     "eventish_sample": [
      "https://eventbrite.com/e/sosmula-till-the-last-star-dies-tour-2026-tickets-2002591068795?aff=donyc",
@@ -1427,9 +1401,9 @@
     "ical": [],
     "pagination": []
    },
-   "text_len": 4714,
-   "dec_dates_in_text": 2,
-   "seconds": 0.78,
+   "text_len": 2678,
+   "dec_dates_in_text": 3,
+   "seconds": 1.59,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -1459,7 +1433,7 @@
     "2026-12-18T19:00:00-05:00"
    ],
    "robots_disallowed": false,
-   "own_dec_events": 1,
+   "own_dec_events": 0,
    "why": "registry/hint"
   },
   {
@@ -1467,7 +1441,7 @@
    "final_url": "https://www.elsewhere.club/events?page=2",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 210235,
+   "bytes": 209887,
    "blocked": null,
    "title": "Calendar | Elsewhere",
    "jsonld_types": {},
@@ -1489,7 +1463,7 @@
      "_sentryTraceData",
      "_sentryBaggage"
     ],
-    "buildId": "idwFotW-w4zE1fCWfMGRY",
+    "buildId": "_Avfjxpnwq-ImKGmMmJvp",
     "eventish_dicts": 36,
     "shape": {
      "programme": {
@@ -1544,37 +1518,44 @@
       "events": [
        36,
        {
-        "id": 2006307796628,
+        "id": 2000481742744,
         "data": null,
         "status": "visible",
-        "slug": "2006307796628",
+        "slug": "2000481742744",
         "provider": "eventbrite",
-        "start_date": "2027-01-23T02:00:00+00:00",
-        "end_date": "2027-01-23T09:00:00+00:00",
-        "announcement_date": "2026-12-09T18:42:11+00:00",
-        "sale_start_date": "2026-11-09T18:30:00+00:00",
-        "name": "Laylit",
-        "description": "Club night w/ Laylit @ Elsewhere in Bushwick on 1.22! Ticket",
+        "start_date": "2027-02-06T00:00:00+00:00",
+        "end_date": "2027-02-06T03:30:00+00:00",
+        "announcement_date": "2026-09-16T17:00:12+00:00",
+        "sale_start_date": "2026-09-18T14:00:00+00:00",
+        "name": "Marian Hill ACT TWO: THE TOUR, Terror Jr",
+        "description": "A concert w/ Melt-Banana in The Hall @ Elsewhere in Bushwick",
         "presented_by": null,
-        "age_restriction": "21+",
+        "age_restriction": "16+",
         "address": "599 Johnson Avenue, Brooklyn, NY 11237",
-        "ticket_url": "https://www.eventbrite.com/e/laylit-tickets-2006307796628",
+        "ticket_url": "https://www.eventbrite.com/e/marian-hill-act-two-the-tour-te",
         "sold_out": false,
-        "representative_ticket_price": 2784,
+        "representative_ticket_price": 3000,
         "track_url": null,
         "track_preview_url": null,
-        "type": "club",
+        "type": "live",
         "elsewhere_presents": false,
         "highlight": false,
         "artists": [
-         0
+         2,
+         "Marian Hill"
         ],
         "venues": [
          1,
-         "Full Venue"
+         "The Hall"
         ],
         "tickets": [
-         0
+         1,
+         {
+          "fees": "int",
+          "name": "str",
+          "total": "int",
+          "face_value": "int"
+         }
         ]
        }
       ],
@@ -1859,8 +1840,8 @@
       }
      },
      "isDraftMode": false,
-     "_sentryTraceData": "911b4c8cabe349bab40c49d1843f347f-b055501d4e29dc36-0",
-     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+     "_sentryTraceData": "ce23d2112316481aaff43d0f283dd249-972794b72dbd52e3-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=f83844d9"
     }
    },
    "markers": [
@@ -1872,20 +1853,20 @@
    "feeds": [],
    "links": {
     "total": 106,
-    "eventish": 69,
+    "eventish": 70,
     "eventish_sample": [
-     "https://www.elsewhere.club/events/1993710318231",
      "https://www.elsewhere.club/events/1994883101056",
      "https://www.elsewhere.club/events/1998990194483",
+     "https://www.elsewhere.club/events/1999799576366",
      "https://www.elsewhere.club/events/2000481742744",
      "https://www.elsewhere.club/events/2001022137078",
      "https://www.elsewhere.club/events/2002081708284",
-     "https://www.elsewhere.club/events/2002089160574",
-     "https://www.elsewhere.club/events/2002174570036",
-     "https://www.elsewhere.club/events/2002812534204",
      "https://www.elsewhere.club/events/2003072668272",
-     "https://www.elsewhere.club/events/2003462722936",
-     "https://www.elsewhere.club/events/2003618250122"
+     "https://www.elsewhere.club/events/2003461576507",
+     "https://www.elsewhere.club/events/2003618250122",
+     "https://www.elsewhere.club/events/2003618653328",
+     "https://www.elsewhere.club/events/2003620055522",
+     "https://www.elsewhere.club/events/2004084784539"
     ],
     "ical": [],
     "pagination": [
@@ -1893,7 +1874,7 @@
      "https://www.elsewhere.club/events?page=3#filter"
     ]
    },
-   "text_len": 3586,
+   "text_len": 3487,
    "dec_dates_in_text": 0,
    "seconds": 0.49,
    "robots_blocked": false,
@@ -1905,36 +1886,36 @@
     "https://www.googletagmanager.com/ns.html?id=GTM-NM8DS9VL"
    ],
    "ticket_links": [
-    "https://www.eventbrite.com/e/aname-tickets-2004130252535",
-    "https://www.eventbrite.com/e/armlock-tickets-2004456923617",
+    "https://www.eventbrite.com/e/armlock-zachshots-tickets-2004456923617",
     "https://www.eventbrite.com/e/baugruppe90-faster-horses-tickets-2005653070324",
     "https://www.eventbrite.com/e/beach-vacation-makeout-city-dead-love-triangle-tickets-2002081708284",
+    "https://www.eventbrite.com/e/bed-tickets-1999799576366",
     "https://www.eventbrite.com/e/bess-atwell-tickets-2003072668272",
-    "https://www.eventbrite.com/e/bree-runway-in-the-round-tickets-2002174570036",
-    "https://www.eventbrite.com/e/conrad-taylor-flash-gea-bkg-sangarang-diantoro-jaxx-b2b-miles-grey-tickets-2005039334624",
-    "https://www.eventbrite.com/e/eli-escobar-open-to-close-tickets-2002812534204",
-    "https://www.eventbrite.com/e/elsewhere-presents-camoufly-99-scott-tickets-2004446146382",
-    "https://www.eventbrite.com/e/elsewhere-presents-camoufly-99-scott-tickets-2005927489118",
+    "https://www.eventbrite.com/e/dahi-tickets-2006741033451",
+    "https://www.eventbrite.com/e/doom-gong-realm-of-possibility-tickets-2005992977997",
+    "https://www.eventbrite.com/e/eli-fur-live-hybrid-tickets-2006341990904",
+    "https://www.eventbrite.com/e/elsewhere-presents-1tbsp-big-soaps-tour-99-scott-tickets-2004330737190",
     "https://www.eventbrite.com/e/elsewhere-presents-girl-ultra-el-tour-de-rrromeo-good-room-tickets-2002815006599",
     "https://www.eventbrite.com/e/elsewhere-x-h0l0-jacques-greene-h0l0-tickets-2004252800078",
     "https://www.eventbrite.com/e/fake-names-95-bulls-tickets-1998990194483",
+    "https://www.eventbrite.com/e/golden-cats-tickets-2005721555164",
     "https://www.eventbrite.com/e/good-boy-daisy-lake-drive-tickets-2003618653328",
     "https://www.eventbrite.com/e/horse-vision-tickets-2004897553553"
    ],
    "api_hints": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 0,
+   "own_dec_events": 29,
    "why": "linked from venue site ('Next')"
   },
   {
-   "url": "https://www.elsewhere.club/events/2003988300954",
-   "final_url": "https://www.elsewhere.club/events/2003988300954",
+   "url": "https://www.elsewhere.club/events/2003976487620",
+   "final_url": "https://www.elsewhere.club/events/2003976487620",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 64007,
+   "bytes": 58046,
    "blocked": null,
-   "title": "Scenic Route Presents: Mark William Lewis, Slauson Malone 1, Operelly +more",
+   "title": "Disco Tehran - End of Year Party",
    "jsonld_types": {},
    "jsonld_events": 0,
    "jsonld_sample": [],
@@ -1952,7 +1933,7 @@
      "_sentryTraceData",
      "_sentryBaggage"
     ],
-    "buildId": "idwFotW-w4zE1fCWfMGRY",
+    "buildId": "_Avfjxpnwq-ImKGmMmJvp",
     "eventish_dicts": 4,
     "shape": {
      "programme": {
@@ -1976,529 +1957,35 @@
       "labelTicketFeeDisclaimer": "Exclusive of service fees"
      },
      "event": {
-      "id": 2003988300954,
+      "id": 2003976487620,
       "data": null,
       "status": "visible",
-      "slug": "2003988300954",
+      "slug": "2003976487620",
       "provider": "eventbrite",
-      "start_date": "2026-12-12T00:00:00+00:00",
-      "end_date": "2026-12-12T03:30:00+00:00",
-      "announcement_date": "2026-10-28T14:00:21+00:00",
-      "sale_start_date": "2026-08-16T14:00:00+00:00",
-      "name": "Scenic Route Presents: Mark William Lewis, Slauson Malone 1,",
-      "description": "Scenic Route Presents: Mark William Lewis and more in The Ha",
-      "presented_by": null,
-      "age_restriction": "16+",
-      "address": "599 Johnson Avenue, Brooklyn, NY 11237",
-      "ticket_url": "https://www.eventbrite.com/e/scenic-route-presents-mark-will",
-      "sold_out": false,
-      "representative_ticket_price": 3359,
-      "track_url": null,
-      "track_preview_url": null,
-      "type": "live",
-      "elsewhere_presents": false,
-      "highlight": false,
-      "artists": [
-       7,
-       "mark william lewis"
-      ],
-      "venues": [
-       1,
-       "The Hall"
-      ],
-      "tickets": [
-       0
-      ]
-     },
-     "relatedEvents": [
-      3,
-      {
-       "id": 2003988300954,
-       "data": null,
-       "status": "visible",
-       "slug": "2003988300954",
-       "provider": "eventbrite",
-       "start_date": "2026-12-12T00:00:00+00:00",
-       "end_date": "2026-12-12T03:30:00+00:00",
-       "announcement_date": "2026-10-28T14:00:21+00:00",
-       "sale_start_date": "2026-08-16T14:00:00+00:00",
-       "name": "Scenic Route Presents: Mark William Lewis, Slauson Malone 1,",
-       "description": "Scenic Route Presents: Mark William Lewis and more in The Ha",
-       "presented_by": null,
-       "age_restriction": "16+",
-       "address": "599 Johnson Avenue, Brooklyn, NY 11237",
-       "ticket_url": "https://www.eventbrite.com/e/scenic-route-presents-mark-will",
-       "sold_out": false,
-       "representative_ticket_price": 3359,
-       "track_url": null,
-       "track_preview_url": null,
-       "type": "live",
-       "elsewhere_presents": false,
-       "highlight": false,
-       "artists": [
-        7,
-        "mark william lewis"
-       ],
-       "venues": [
-        1,
-        "The Hall"
-       ],
-       "tickets": [
-        0
-       ]
-      }
-     ],
-     "space": {
-      "__typename": "SpaceRecord",
-      "id": "74194383",
-      "title": "The Hall",
-      "slug": "the-hall",
-      "previewImage": {
-       "__typename": "ClippedImageRecord",
-       "image": {
-        "__typename": "FileField",
-        "id": "BA36umnHRAy9j4XG5mSUIA",
-        "title": null,
-        "alt": null,
-        "height": 1000,
-        "width": 1500,
-        "url": "https://www.datocms-assets.com/46309/1708535301-favhall2.jpg",
-        "responsiveImage": {
-         "src": "https://www.datocms-assets.com/46309/1708535301-favhall2.jpg",
-         "srcSet": "https://www.datocms-assets.com/46309/1708535301-favhall2.jpg",
-         "sizes": "(max-width: 1500px) 100vw, 1500px",
-         "height": 1000,
-         "width": 1500,
-         "aspectRatio": 1.5
-        },
-        "video": null
-       },
-       "clipPath": "polygon(0 0, 100% 0, 100% 53%, 83% 53%, 83% 100%, 0 100%)"
-      },
-      "previewDescription": "The Hall is the largest stage at Elsewhere, built to present",
-      "previewLinkLabel": "Explore The Hall",
-      "rentalsPreviewImage": {
-       "__typename": "ClippedImageRecord",
-       "image": {
-        "__typename": "FileField",
-        "id": "BA36umnHRAy9j4XG5mSUIA",
-        "title": null,
-        "alt": null,
-        "height": 1000,
-        "width": 1500,
-        "url": "https://www.datocms-assets.com/46309/1708535301-favhall2.jpg",
-        "responsiveImage": {
-         "src": "https://www.datocms-assets.com/46309/1708535301-favhall2.jpg",
-         "srcSet": "https://www.datocms-assets.com/46309/1708535301-favhall2.jpg",
-         "sizes": "(max-width: 1500px) 100vw, 1500px",
-         "height": 1000,
-         "width": 1500,
-         "aspectRatio": 1.5
-        },
-        "video": null
-       },
-       "clipPath": "polygon(0 0, 100% 0, 100% 53%, 83% 53%, 83% 100%, 0 100%)"
-      },
-      "rentalsPreviewDescription": "The Hall is the largest performance stage at Elsewhere, feat"
-     },
-     "site": {
-      "__typename": "Site",
-      "faviconMetaTags": [
-       13,
-       {
-        "__typename": "Tag",
-        "tag": "link",
-        "attributes": {
-         "sizes": "16x16",
-         "type": "image/png",
-         "rel": "icon",
-         "href": "https://www.datocms-assets.com/46309/1618496759-favicon.png?"
-        },
-        "content": null
-       }
-      ],
-      "globalSeo": {
-       "__typename": "GlobalSeoField",
-       "titleSuffix": " | Elsewhere"
-      }
-     },
-     "navigation": {
-      "__typename": "NavigationRecord",
-      "primary": {
-       "__typename": "LinkGroupRecord",
-       "id": "74194296",
-       "title": "Primary navigation",
-       "links": [
-        3,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "74194294",
-         "title": "Calendar",
-         "url": "/events",
-         "backgroundColor": {
-          "hex": "str",
-          "red": "int",
-          "green": "int",
-          "blue": "int"
-         }
-        }
-       ]
-      },
-      "newsletterSection": {
-       "__typename": "NewsletterSectionRecord",
-       "id": "74194487",
-       "title": "Subscribe",
-       "text": "Sign up for our newsletter for early access to tickets, give",
-       "backgroundColor": null,
-       "textColor": null,
-       "clippedImage": null,
-       "isAlternate": null,
-       "form": {
-        "__typename": "NewsletterFormRecord",
-        "id": "74194486",
-        "klaviyoFormId": "VmxAKU",
-        "emailInputLabel": "Enter your email",
-        "mailchimpListId": "9a98280aa4",
-        "mailchimpFormLocationFieldTag": "MMERGE13",
-        "mailchimpTags": "",
-        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
-        "thankYouMessage": {
-         "__typename": "ThankYouMessageRecord",
-         "identifier": "newsletter",
-         "title": "Thanks!",
-         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
-        }
-       }
-      },
-      "location": {
-       "__typename": "LocationRecord",
-       "title": "Find us",
-       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
-       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
-       "mapLinkLabel": "Show on map"
-      },
-      "eventLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "IQLGFVAMRL2a84TgeL89zw",
-       "title": "Events",
-       "links": [
-        4,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "HE1-9DKnRqycCu3bVtZCUA",
-         "title": "Calendar",
-         "url": "/events",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "exploreLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "159252952",
-       "title": "Explore",
-       "links": [
-        7,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "159252945",
-         "title": "Zone One",
-         "url": "/spaces/zone-one",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "aboutLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "159252987",
-       "title": "About",
-       "links": [
-        4,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "159252985",
-         "title": "About Elsewhere",
-         "url": "/about",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "mapDrawing": {
-       "__typename": "MapDrawingSectionRecord",
-       "highlightColor": {
-        "hex": "#FF6454",
-        "red": 255,
-        "green": 100,
-        "blue": 84
-       }
-      },
-      "socialLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "74194370",
-       "title": "Follow",
-       "links": [
-        4,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "74194365",
-         "title": "Instagram",
-         "url": "https://www.instagram.com/elsewherespace/",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "infoPages": [
-       2,
-       {
-        "__typename": "InfoPageRecord",
-        "id": "74194510",
-        "slug": "terms-of-use",
-        "title": "Terms of Use"
-       }
-      ]
-     },
-     "footer": {
-      "__typename": "FooterRecord",
-      "id": "74194264",
-      "location": {
-       "__typename": "LocationRecord",
-       "title": "Find us",
-       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
-       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
-       "mapLinkLabel": "Show on map"
-      },
-      "socialLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "74194370",
-       "title": "Follow",
-       "links": [
-        4,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "74194365",
-         "title": "Instagram",
-         "url": "https://www.instagram.com/elsewherespace/",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "newsletterSection": {
-       "__typename": "NewsletterSectionRecord",
-       "id": "74194487",
-       "title": "Subscribe",
-       "text": "Sign up for our newsletter for early access to tickets, give",
-       "backgroundColor": null,
-       "textColor": null,
-       "clippedImage": null,
-       "isAlternate": null,
-       "form": {
-        "__typename": "NewsletterFormRecord",
-        "id": "74194486",
-        "klaviyoFormId": "VmxAKU",
-        "emailInputLabel": "Enter your email",
-        "mailchimpListId": "9a98280aa4",
-        "mailchimpFormLocationFieldTag": "MMERGE13",
-        "mailchimpTags": "",
-        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
-        "thankYouMessage": {
-         "__typename": "ThankYouMessageRecord",
-         "identifier": "newsletter",
-         "title": "Thanks!",
-         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
-        }
-       }
-      },
-      "infoPages": [
-       2,
-       {
-        "__typename": "InfoPageRecord",
-        "id": "74194510",
-        "slug": "terms-of-use",
-        "title": "Terms of Use"
-       }
-      ],
-      "latestLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "159252914",
-       "title": "Latest",
-       "links": [
-        2,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "159252923",
-         "title": "Calendar",
-         "url": "/events",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "exploreLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "159252952",
-       "title": "Explore",
-       "links": [
-        7,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "159252945",
-         "title": "Zone One",
-         "url": "/spaces/zone-one",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "communityLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "159252973",
-       "title": "Community",
-       "links": [
-        4,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "159252970",
-         "title": "Membership",
-         "url": "https://web.elsewhere.club/pages/memberships",
-         "backgroundColor": null
-        }
-       ]
-      },
-      "aboutLinks": {
-       "__typename": "LinkGroupRecord",
-       "id": "159252987",
-       "title": "About",
-       "links": [
-        4,
-        {
-         "__typename": "NavLinkRecord",
-         "id": "159252985",
-         "title": "About Elsewhere",
-         "url": "/about",
-         "backgroundColor": null
-        }
-       ]
-      }
-     },
-     "isDraftMode": false,
-     "_sentryTraceData": "9e0cd87c16924927a847b712bc6b3d12-a6c107911781897e-0",
-     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
-    }
-   },
-   "markers": [
-    "__NEXT_DATA__",
-    "application/json",
-    "eventbrite"
-   ],
-   "script_hosts": [],
-   "feeds": [],
-   "links": {
-    "total": 39,
-    "eventish": 5,
-    "eventish_sample": [
-     "https://www.elsewhere.club/events/1996809683516",
-     "https://www.elsewhere.club/events/2003473419931",
-     "https://www.elsewhere.club/events/2003988300954",
-     "https://www.elsewhere.club/events/rooftop-2026",
-     "https://www.eventbrite.com/e/scenic-route-presents-mark-william-lewis-slauson-malone-1-operelly-more-tickets-2003988300954"
-    ],
-    "ical": [],
-    "pagination": []
-   },
-   "text_len": 2126,
-   "dec_dates_in_text": 2,
-   "seconds": 1.63,
-   "robots_blocked": false,
-   "platforms": [
-    "eventbrite_widget",
-    "nextjs"
-   ],
-   "iframes": [
-    "https://www.googletagmanager.com/ns.html?id=GTM-NM8DS9VL"
-   ],
-   "ticket_links": [
-    "https://www.eventbrite.com/e/scenic-route-presents-mark-william-lewis-slauson-malone-1-operelly-more-tickets-2003988300954"
-   ],
-   "api_hints": [],
-   "jsonld_dates": [],
-   "robots_disallowed": false,
-   "own_dec_events": 0,
-   "why": "linked from venue site ('Scenic Route Presents: Mark William Lewi')"
-  },
-  {
-   "url": "https://www.elsewhere.club/events/2006399408642",
-   "final_url": "https://www.elsewhere.club/events/2006399408642",
-   "status": 200,
-   "content_type": "text/html; charset=utf-8",
-   "bytes": 60772,
-   "blocked": null,
-   "title": "Scenic Route After Party DJ sets by: Deer Park b2b Waxse,  Windy500 + more",
-   "jsonld_types": {},
-   "jsonld_events": 0,
-   "jsonld_sample": [],
-   "next_data": {
-    "page": "/events/[slug]",
-    "pageProps_keys": [
-     "programme",
-     "event",
-     "relatedEvents",
-     "space",
-     "site",
-     "navigation",
-     "footer",
-     "isDraftMode",
-     "_sentryTraceData",
-     "_sentryBaggage"
-    ],
-    "buildId": "idwFotW-w4zE1fCWfMGRY",
-    "eventish_dicts": 4,
-    "shape": {
-     "programme": {
-      "__typename": "ProgrammeRecord",
-      "primaryInfoBlocks": [
-       0
-      ],
-      "secondaryInfoBlocks": [
-       2,
-       {
-        "__typename": "InfoBlockRecord",
-        "id": "74194300",
-        "heading": "How to get to Elsewhere",
-        "text": "Elsewhere is located in Bushwick, Brooklyn at 599 Johnson Av"
-       }
-      ],
-      "labelTicket": "Buy tickets",
-      "labelTicketSoldOut": "Sold out",
-      "labelTicketOffSale": "Off sale",
-      "labelTicketWaitlist": "Join the waitlist",
-      "labelTicketFeeDisclaimer": "Exclusive of service fees"
-     },
-     "event": {
-      "id": 2006399408642,
-      "data": null,
-      "status": "visible",
-      "slug": "2006399408642",
-      "provider": "eventbrite",
-      "start_date": "2026-12-12T03:30:00+00:00",
-      "end_date": "2026-12-12T07:00:00+00:00",
-      "announcement_date": "2026-12-10T16:01:43+00:00",
-      "sale_start_date": "2026-12-10T15:30:00+00:00",
-      "name": "Scenic Route After Party DJ sets by: Deer Park b2b Waxse,  W",
-      "description": "A night of vinyl w/ Scenic Route After Party in Chatroom @ E",
+      "start_date": "2026-12-27T03:30:00+00:00",
+      "end_date": "2026-12-27T09:00:00+00:00",
+      "announcement_date": "2026-10-27T16:46:06+00:00",
+      "sale_start_date": "2026-10-27T14:00:00+00:00",
+      "name": "Disco Tehran - End of Year Party",
+      "description": "A club night w/ Disco Tehran @ Elsewhere in Bushwick on 12.2",
       "presented_by": null,
       "age_restriction": "21+",
       "address": "599 Johnson Avenue, Brooklyn, NY 11237",
-      "ticket_url": "https://www.eventbrite.com/e/scenic-route-after-party-dj-set",
+      "ticket_url": "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-",
       "sold_out": false,
-      "representative_ticket_price": 0,
+      "representative_ticket_price": 3044,
       "track_url": null,
       "track_preview_url": null,
       "type": "club",
       "elsewhere_presents": false,
       "highlight": false,
       "artists": [
-       0
+       4,
+       "Matias Aguayo"
       ],
       "venues": [
        1,
-       "Chatroom"
+       "Full Venue"
       ],
       "tickets": [
        0
@@ -2507,21 +1994,21 @@
      "relatedEvents": [
       3,
       {
-       "id": 2002958858865,
+       "id": 2003976487620,
        "data": null,
        "status": "visible",
-       "slug": "2002958858865",
+       "slug": "2003976487620",
        "provider": "eventbrite",
-       "start_date": "2026-12-12T03:30:00+00:00",
-       "end_date": "2026-12-12T09:00:00+00:00",
-       "announcement_date": "2026-10-14T16:01:21+00:00",
-       "sale_start_date": "2026-10-08T16:00:00+00:00",
-       "name": "Only Fire, Reysha Rami (Live), Angel Money (DJ Set), flirty8",
-       "description": "Club night w/ Only Fire + friends  @ Elsewhere in Bushwick o",
+       "start_date": "2026-12-27T03:30:00+00:00",
+       "end_date": "2026-12-27T09:00:00+00:00",
+       "announcement_date": "2026-10-27T16:46:06+00:00",
+       "sale_start_date": "2026-10-27T14:00:00+00:00",
+       "name": "Disco Tehran - End of Year Party",
+       "description": "A club night w/ Disco Tehran @ Elsewhere in Bushwick on 12.2",
        "presented_by": null,
        "age_restriction": "21+",
        "address": "599 Johnson Avenue, Brooklyn, NY 11237",
-       "ticket_url": "https://www.eventbrite.com/e/only-fire-reysha-rami-live-ange",
+       "ticket_url": "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-",
        "sold_out": false,
        "representative_ticket_price": 3044,
        "track_url": null,
@@ -2531,7 +2018,7 @@
        "highlight": false,
        "artists": [
         4,
-        "Only Fire"
+        "Matias Aguayo"
        ],
        "venues": [
         1,
@@ -2542,59 +2029,7 @@
        ]
       }
      ],
-     "space": {
-      "__typename": "SpaceRecord",
-      "id": "O8L5od3aSb-XAWaxZRgFEw",
-      "title": "Chatroom",
-      "slug": "chatroom",
-      "previewImage": {
-       "__typename": "ClippedImageRecord",
-       "image": {
-        "__typename": "FileField",
-        "id": "QMLrK-ByQXeIYFKaJCbehQ",
-        "title": null,
-        "alt": null,
-        "height": 667,
-        "width": 1000,
-        "url": "https://www.datocms-assets.com/46309/1707934562-chatroom-els",
-        "responsiveImage": {
-         "src": "https://www.datocms-assets.com/46309/1707934562-chatroom-els",
-         "srcSet": "https://www.datocms-assets.com/46309/1707934562-chatroom-els",
-         "sizes": "(max-width: 1000px) 100vw, 1000px",
-         "height": 667,
-         "width": 1000,
-         "aspectRatio": 1.4992503748125936
-        },
-        "video": null
-       },
-       "clipPath": "none"
-      },
-      "previewDescription": "Chatroom is a modular event and activation space featuring a",
-      "previewLinkLabel": "Learn More",
-      "rentalsPreviewImage": {
-       "__typename": "ClippedImageRecord",
-       "image": {
-        "__typename": "FileField",
-        "id": "QMLrK-ByQXeIYFKaJCbehQ",
-        "title": null,
-        "alt": null,
-        "height": 667,
-        "width": 1000,
-        "url": "https://www.datocms-assets.com/46309/1707934562-chatroom-els",
-        "responsiveImage": {
-         "src": "https://www.datocms-assets.com/46309/1707934562-chatroom-els",
-         "srcSet": "https://www.datocms-assets.com/46309/1707934562-chatroom-els",
-         "sizes": "(max-width: 1000px) 100vw, 1000px",
-         "height": 667,
-         "width": 1000,
-         "aspectRatio": 1.4992503748125936
-        },
-        "video": null
-       },
-       "clipPath": "none"
-      },
-      "rentalsPreviewDescription": "Chatroom is a modular event and activation space featuring a"
-     },
+     "space": null,
      "site": {
       "__typename": "Site",
       "faviconMetaTags": [
@@ -2872,8 +2307,8 @@
       }
      },
      "isDraftMode": false,
-     "_sentryTraceData": "98b03b09cc32492eb705a604ff175a65-bffdf47cf2b68e12-0",
-     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+     "_sentryTraceData": "715e788039e7436aa6fbbbedeb6841c0-acc71f3d508594ed-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=f83844d9"
     }
    },
    "markers": [
@@ -2884,21 +2319,21 @@
    "script_hosts": [],
    "feeds": [],
    "links": {
-    "total": 39,
+    "total": 38,
     "eventish": 5,
     "eventish_sample": [
-     "https://www.elsewhere.club/events/2002958858865",
-     "https://www.elsewhere.club/events/2004662919757",
-     "https://www.elsewhere.club/events/2006399408642",
+     "https://www.elsewhere.club/events/2002092482510",
+     "https://www.elsewhere.club/events/2003976487620",
+     "https://www.elsewhere.club/events/2004655022135",
      "https://www.elsewhere.club/events/rooftop-2026",
-     "https://www.eventbrite.com/e/scenic-route-after-party-dj-sets-by-deer-park-b2b-waxse-windy500-more-tickets-2006399408642"
+     "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620"
     ],
     "ical": [],
     "pagination": []
    },
-   "text_len": 2288,
-   "dec_dates_in_text": 1,
-   "seconds": 1.97,
+   "text_len": 1726,
+   "dec_dates_in_text": 4,
+   "seconds": 1.75,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -2908,20 +2343,463 @@
     "https://www.googletagmanager.com/ns.html?id=GTM-NM8DS9VL"
    ],
    "ticket_links": [
-    "https://www.eventbrite.com/e/scenic-route-after-party-dj-sets-by-deer-park-b2b-waxse-windy500-more-tickets-2006399408642"
+    "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620"
    ],
    "api_hints": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
    "own_dec_events": 0,
-   "why": "linked from venue site ('Scenic Route After Party DJ sets by: Dee')"
+   "why": "linked from venue site ('Disco Tehran - End of Year Party')"
+  },
+  {
+   "url": "https://www.elsewhere.club/events/2004655022135",
+   "final_url": "https://www.elsewhere.club/events/2004655022135",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 57960,
+   "blocked": null,
+   "title": "Dylan Brady, Nick Le\u00f3n, monica.com",
+   "jsonld_types": {},
+   "jsonld_events": 0,
+   "jsonld_sample": [],
+   "next_data": {
+    "page": "/events/[slug]",
+    "pageProps_keys": [
+     "programme",
+     "event",
+     "relatedEvents",
+     "space",
+     "site",
+     "navigation",
+     "footer",
+     "isDraftMode",
+     "_sentryTraceData",
+     "_sentryBaggage"
+    ],
+    "buildId": "_Avfjxpnwq-ImKGmMmJvp",
+    "eventish_dicts": 4,
+    "shape": {
+     "programme": {
+      "__typename": "ProgrammeRecord",
+      "primaryInfoBlocks": [
+       0
+      ],
+      "secondaryInfoBlocks": [
+       2,
+       {
+        "__typename": "InfoBlockRecord",
+        "id": "74194300",
+        "heading": "How to get to Elsewhere",
+        "text": "Elsewhere is located in Bushwick, Brooklyn at 599 Johnson Av"
+       }
+      ],
+      "labelTicket": "Buy tickets",
+      "labelTicketSoldOut": "Sold out",
+      "labelTicketOffSale": "Off sale",
+      "labelTicketWaitlist": "Join the waitlist",
+      "labelTicketFeeDisclaimer": "Exclusive of service fees"
+     },
+     "event": {
+      "id": 2004655022135,
+      "data": null,
+      "status": "visible",
+      "slug": "2004655022135",
+      "provider": "eventbrite",
+      "start_date": "2026-12-31T03:30:00+00:00",
+      "end_date": "2026-12-31T07:00:00+00:00",
+      "announcement_date": "2026-11-16T17:00:18+00:00",
+      "sale_start_date": "2026-11-18T15:00:00+00:00",
+      "name": "Dylan Brady, Nick Le\u00f3n, monica.com",
+      "description": "Club night w/ Dylan Brady (DJ Set) + Nick Le\u00f3n @ Elsewhere i",
+      "presented_by": null,
+      "age_restriction": "21+",
+      "address": "599 Johnson Avenue ##1, Brooklyn, NY 11237",
+      "ticket_url": "https://www.eventbrite.com/e/dylan-brady-nick-leon-monicacom",
+      "sold_out": false,
+      "representative_ticket_price": 3359,
+      "track_url": null,
+      "track_preview_url": null,
+      "type": "club",
+      "elsewhere_presents": false,
+      "highlight": false,
+      "artists": [
+       3,
+       "Dylan Brady"
+      ],
+      "venues": [
+       1,
+       "Full Venue"
+      ],
+      "tickets": [
+       0
+      ]
+     },
+     "relatedEvents": [
+      3,
+      {
+       "id": 2003976487620,
+       "data": null,
+       "status": "visible",
+       "slug": "2003976487620",
+       "provider": "eventbrite",
+       "start_date": "2026-12-27T03:30:00+00:00",
+       "end_date": "2026-12-27T09:00:00+00:00",
+       "announcement_date": "2026-10-27T16:46:06+00:00",
+       "sale_start_date": "2026-10-27T14:00:00+00:00",
+       "name": "Disco Tehran - End of Year Party",
+       "description": "A club night w/ Disco Tehran @ Elsewhere in Bushwick on 12.2",
+       "presented_by": null,
+       "age_restriction": "21+",
+       "address": "599 Johnson Avenue, Brooklyn, NY 11237",
+       "ticket_url": "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-",
+       "sold_out": false,
+       "representative_ticket_price": 3044,
+       "track_url": null,
+       "track_preview_url": null,
+       "type": "club",
+       "elsewhere_presents": false,
+       "highlight": false,
+       "artists": [
+        4,
+        "Matias Aguayo"
+       ],
+       "venues": [
+        1,
+        "Full Venue"
+       ],
+       "tickets": [
+        0
+       ]
+      }
+     ],
+     "space": null,
+     "site": {
+      "__typename": "Site",
+      "faviconMetaTags": [
+       13,
+       {
+        "__typename": "Tag",
+        "tag": "link",
+        "attributes": {
+         "sizes": "16x16",
+         "type": "image/png",
+         "rel": "icon",
+         "href": "https://www.datocms-assets.com/46309/1618496759-favicon.png?"
+        },
+        "content": null
+       }
+      ],
+      "globalSeo": {
+       "__typename": "GlobalSeoField",
+       "titleSuffix": " | Elsewhere"
+      }
+     },
+     "navigation": {
+      "__typename": "NavigationRecord",
+      "primary": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194296",
+       "title": "Primary navigation",
+       "links": [
+        3,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194294",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": {
+          "hex": "str",
+          "red": "int",
+          "green": "int",
+          "blue": "int"
+         }
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "eventLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "IQLGFVAMRL2a84TgeL89zw",
+       "title": "Events",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "HE1-9DKnRqycCu3bVtZCUA",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "mapDrawing": {
+       "__typename": "MapDrawingSectionRecord",
+       "highlightColor": {
+        "hex": "#FF6454",
+        "red": 255,
+        "green": 100,
+        "blue": 84
+       }
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ]
+     },
+     "footer": {
+      "__typename": "FooterRecord",
+      "id": "74194264",
+      "location": {
+       "__typename": "LocationRecord",
+       "title": "Find us",
+       "address": "599 Johnson Ave\nBrooklyn, NY 11237",
+       "mapLinkUrl": "https://goo.gl/maps/tsfXznWjMeNhtqho8",
+       "mapLinkLabel": "Show on map"
+      },
+      "socialLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "74194370",
+       "title": "Follow",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "74194365",
+         "title": "Instagram",
+         "url": "https://www.instagram.com/elsewherespace/",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "newsletterSection": {
+       "__typename": "NewsletterSectionRecord",
+       "id": "74194487",
+       "title": "Subscribe",
+       "text": "Sign up for our newsletter for early access to tickets, give",
+       "backgroundColor": null,
+       "textColor": null,
+       "clippedImage": null,
+       "isAlternate": null,
+       "form": {
+        "__typename": "NewsletterFormRecord",
+        "id": "74194486",
+        "klaviyoFormId": "VmxAKU",
+        "emailInputLabel": "Enter your email",
+        "mailchimpListId": "9a98280aa4",
+        "mailchimpFormLocationFieldTag": "MMERGE13",
+        "mailchimpTags": "",
+        "previouslyUnsubscribedMessage": "We\u2019re sorry, but you previously unsubscribed from this list.",
+        "thankYouMessage": {
+         "__typename": "ThankYouMessageRecord",
+         "identifier": "newsletter",
+         "title": "Thanks!",
+         "text": "Your are now subscribed to the Elsewhere mailing list. Each "
+        }
+       }
+      },
+      "infoPages": [
+       2,
+       {
+        "__typename": "InfoPageRecord",
+        "id": "74194510",
+        "slug": "terms-of-use",
+        "title": "Terms of Use"
+       }
+      ],
+      "latestLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252914",
+       "title": "Latest",
+       "links": [
+        2,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252923",
+         "title": "Calendar",
+         "url": "/events",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "exploreLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252952",
+       "title": "Explore",
+       "links": [
+        7,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252945",
+         "title": "Zone One",
+         "url": "/spaces/zone-one",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "communityLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252973",
+       "title": "Community",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252970",
+         "title": "Membership",
+         "url": "https://web.elsewhere.club/pages/memberships",
+         "backgroundColor": null
+        }
+       ]
+      },
+      "aboutLinks": {
+       "__typename": "LinkGroupRecord",
+       "id": "159252987",
+       "title": "About",
+       "links": [
+        4,
+        {
+         "__typename": "NavLinkRecord",
+         "id": "159252985",
+         "title": "About Elsewhere",
+         "url": "/about",
+         "backgroundColor": null
+        }
+       ]
+      }
+     },
+     "isDraftMode": false,
+     "_sentryTraceData": "2843ed18aed4400b933382ed15be8817-92033e857c9eb35d-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=f83844d9"
+    }
+   },
+   "markers": [
+    "__NEXT_DATA__",
+    "application/json",
+    "eventbrite"
+   ],
+   "script_hosts": [],
+   "feeds": [],
+   "links": {
+    "total": 38,
+    "eventish": 5,
+    "eventish_sample": [
+     "https://www.elsewhere.club/events/2002092482510",
+     "https://www.elsewhere.club/events/2003976487620",
+     "https://www.elsewhere.club/events/2004655022135",
+     "https://www.elsewhere.club/events/rooftop-2026",
+     "https://www.eventbrite.com/e/dylan-brady-nick-leon-monicacom-tickets-2004655022135"
+    ],
+    "ical": [],
+    "pagination": []
+   },
+   "text_len": 1723,
+   "dec_dates_in_text": 4,
+   "seconds": 1.94,
+   "robots_blocked": false,
+   "platforms": [
+    "eventbrite_widget",
+    "nextjs"
+   ],
+   "iframes": [
+    "https://www.googletagmanager.com/ns.html?id=GTM-NM8DS9VL"
+   ],
+   "ticket_links": [
+    "https://www.eventbrite.com/e/dylan-brady-nick-leon-monicacom-tickets-2004655022135"
+   ],
+   "api_hints": [],
+   "jsonld_dates": [],
+   "robots_disallowed": false,
+   "own_dec_events": 0,
+   "why": "linked from venue site ('Dylan Brady, Nick Le\u00f3n, monica.com')"
   },
   {
    "url": "https://elsewhere.club/events",
    "final_url": "https://elsewhere.club/events",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 216140,
+   "bytes": 212839,
    "blocked": null,
    "title": "Calendar | Elsewhere",
    "jsonld_types": {},
@@ -2943,7 +2821,7 @@
      "_sentryTraceData",
      "_sentryBaggage"
     ],
-    "buildId": "idwFotW-w4zE1fCWfMGRY",
+    "buildId": "_Avfjxpnwq-ImKGmMmJvp",
     "eventish_dicts": 36,
     "shape": {
      "programme": {
@@ -2998,35 +2876,35 @@
       "events": [
        36,
        {
-        "id": 2003988300954,
+        "id": 2003976487620,
         "data": null,
         "status": "visible",
-        "slug": "2003988300954",
+        "slug": "2003976487620",
         "provider": "eventbrite",
-        "start_date": "2026-12-12T00:00:00+00:00",
-        "end_date": "2026-12-12T03:30:00+00:00",
-        "announcement_date": "2026-10-28T14:00:21+00:00",
-        "sale_start_date": "2026-08-16T14:00:00+00:00",
-        "name": "Scenic Route Presents: Mark William Lewis, Slauson Malone 1,",
-        "description": "Scenic Route Presents: Mark William Lewis and more in The Ha",
+        "start_date": "2026-12-27T03:30:00+00:00",
+        "end_date": "2026-12-27T09:00:00+00:00",
+        "announcement_date": "2026-10-27T16:46:06+00:00",
+        "sale_start_date": "2026-10-27T14:00:00+00:00",
+        "name": "Disco Tehran - End of Year Party",
+        "description": "A club night w/ Disco Tehran @ Elsewhere in Bushwick on 12.2",
         "presented_by": null,
-        "age_restriction": "16+",
+        "age_restriction": "21+",
         "address": "599 Johnson Avenue, Brooklyn, NY 11237",
-        "ticket_url": "https://www.eventbrite.com/e/scenic-route-presents-mark-will",
+        "ticket_url": "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-",
         "sold_out": false,
-        "representative_ticket_price": 3359,
+        "representative_ticket_price": 3044,
         "track_url": null,
         "track_preview_url": null,
-        "type": "live",
+        "type": "club",
         "elsewhere_presents": false,
         "highlight": false,
         "artists": [
-         7,
-         "mark william lewis"
+         4,
+         "Matias Aguayo"
         ],
         "venues": [
          1,
-         "The Hall"
+         "Full Venue"
         ],
         "tickets": [
          0
@@ -3314,8 +3192,8 @@
       }
      },
      "isDraftMode": false,
-     "_sentryTraceData": "a97676146ac94ea7914466aa5e81024f-a6436e07f36e47c6-0",
-     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=796fcfbf"
+     "_sentryTraceData": "6bb00761efbd4e1ab07fbed304d3502f-aaad273a220af8c8-0",
+     "_sentryBaggage": "sentry-environment=vercel-production,sentry-release=f83844d9"
     }
    },
    "markers": [
@@ -3327,29 +3205,29 @@
    "feeds": [],
    "links": {
     "total": 105,
-    "eventish": 69,
+    "eventish": 67,
     "eventish_sample": [
-     "https://elsewhere.club/events/1996809683516",
+     "https://elsewhere.club/events/1993710318231",
      "https://elsewhere.club/events/2000289873859",
+     "https://elsewhere.club/events/2002089160574",
      "https://elsewhere.club/events/2002092482510",
-     "https://elsewhere.club/events/2002591068795",
-     "https://elsewhere.club/events/2002958858865",
+     "https://elsewhere.club/events/2002174570036",
+     "https://elsewhere.club/events/2002812534204",
      "https://elsewhere.club/events/2003006283714",
-     "https://elsewhere.club/events/2003012533407",
      "https://elsewhere.club/events/2003460691861",
      "https://elsewhere.club/events/2003461149229",
      "https://elsewhere.club/events/2003466515279",
-     "https://elsewhere.club/events/2003473419931",
-     "https://elsewhere.club/events/2003976487620"
+     "https://elsewhere.club/events/2003976487620",
+     "https://elsewhere.club/events/2004130252535"
     ],
     "ical": [],
     "pagination": [
      "https://elsewhere.club/events?page=2#filter"
     ]
    },
-   "text_len": 4073,
-   "dec_dates_in_text": 18,
-   "seconds": 0.49,
+   "text_len": 3991,
+   "dec_dates_in_text": 4,
+   "seconds": 0.56,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -3361,24 +3239,24 @@
    "ticket_links": [
     "https://www.eventbrite.com/e/4-year-anniversary-bias-cam-girl-ka-wai-nari-oomfcon-tickets-2004599791940",
     "https://www.eventbrite.com/e/60-juno-stare-away-tickets-2004448712056",
+    "https://www.eventbrite.com/e/aname-tickets-2004130252535",
     "https://www.eventbrite.com/e/armana-khan-friends-tickets-2003466515279",
-    "https://www.eventbrite.com/e/bad-habit-by-harder-tickets-2004136287586",
     "https://www.eventbrite.com/e/boolymon-perubaby-tickets-2005704335660",
+    "https://www.eventbrite.com/e/bree-runway-in-the-round-tickets-2002174570036",
     "https://www.eventbrite.com/e/club-paraiso-rave-del-mundo-tickets-2005050995502",
-    "https://www.eventbrite.com/e/combo-chimbita-10-year-anniversary-w-yasser-tejeda-discolocas-tickets-2004442030070",
-    "https://www.eventbrite.com/e/descendants-tickets-2004662919757",
+    "https://www.eventbrite.com/e/conrad-taylor-flash-gea-bkg-sangarang-diantoro-jaxx-b2b-miles-grey-tickets-2005039334624",
+    "https://www.eventbrite.com/e/cooper-moore-laura-elliott-globe-tickets-2006344150363",
     "https://www.eventbrite.com/e/disco-tehran-end-of-year-party-tickets-2003976487620",
-    "https://www.eventbrite.com/e/dylan-brady-nick-leon-tickets-2004655022135",
+    "https://www.eventbrite.com/e/dylan-brady-nick-leon-monicacom-tickets-2004655022135",
+    "https://www.eventbrite.com/e/eli-escobar-open-to-close-cutback-tickets-2002812534204",
     "https://www.eventbrite.com/e/elsewhere-new-years-eve-san-pacho-ben-miller-marta-soraya-more-tickets-2002092482510",
     "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-1712180019529",
-    "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-2003515702399",
-    "https://www.eventbrite.com/e/elsewhere-presents-new-years-eve-at-99-scott-tinzo-jojo-dj-minx-tickets-2003616626265",
-    "https://www.eventbrite.com/e/flurry-small-pond-boris-the-mess-tickets-2004976836691"
+    "https://www.eventbrite.com/e/elsewhere-presents-anna-von-hausswolff-knockdown-center-tickets-2003515702399"
    ],
    "api_hints": [],
    "jsonld_dates": [],
    "robots_disallowed": false,
-   "own_dec_events": 19,
+   "own_dec_events": 39,
    "why": "linked from venue site ('Calendar')"
   }
  ]

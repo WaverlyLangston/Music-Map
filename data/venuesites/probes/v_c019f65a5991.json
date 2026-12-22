@@ -1,14 +1,23 @@
 {
  "venue_id": "v_c019f65a5991",
  "venue_name": "Pioneer Works",
- "probed_at": "2026-12-11T06:54:04+00:00",
+ "probed_at": "2026-12-22T02:41:55+00:00",
+ "group": "A",
+ "collector": "eventbrite_org",
+ "platforms": [
+  "eventbrite_widget",
+  "nextjs",
+  "eventbrite"
+ ],
+ "blocked": false,
+ "own_dec_events": 0,
  "pages": [
   {
    "url": "https://pioneerworks.org/calendar",
    "final_url": "https://pioneerworks.org/calendar",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 698354,
+   "bytes": 690489,
    "blocked": null,
    "title": "Pioneer Works Calendar",
    "jsonld_types": {
@@ -25,7 +34,7 @@
      "exhibitions",
      "opengraph"
     ],
-    "buildId": "nd5YMsiEnpy0yDUSuoRBO",
+    "buildId": "nj4sP1YE_ozmChgGLQSeo",
     "eventish_dicts": 0,
     "shape": {
      "ctaSettings": {
@@ -110,7 +119,7 @@
       }
      ],
      "events": [
-      1315,
+      1313,
       {
        "_id": "legacy-3382",
        "_type": "program",
@@ -128,24 +137,7 @@
       }
      ],
      "exhibitions": [
-      3,
-      {
-       "_id": "3d0d6a6a-bd4f-4125-a059-bd04255a8311",
-       "_type": "exhibition",
-       "calendar": {
-        "_type": "calendarSettings",
-        "endDate": "2026-12-20",
-        "startDate": "2026-09-12"
-       },
-       "hideFromPage": null,
-       "image": "https://cdn.sanity.io/images/vgvol637/production/9757139189a",
-       "slug": {
-        "_type": "slug",
-        "current": "finnegan-shannon-there-is-no-me-without-you"
-       },
-       "title": "There's no me without you",
-       "video": null
-      }
+      0
      ],
      "opengraph": {
       "title": "Pioneer Works | Calendar"
@@ -163,15 +155,15 @@
    ],
    "feeds": [],
    "links": {
-    "total": 62,
+    "total": 38,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 1549,
+   "text_len": 834,
    "dec_dates_in_text": 0,
-   "seconds": 1.43,
+   "seconds": 2.64,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -191,7 +183,7 @@
    "final_url": "https://pioneerworks.org",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 58696,
+   "bytes": 61034,
    "blocked": null,
    "title": "Pioneer Works",
    "jsonld_types": {},
@@ -204,7 +196,7 @@
      "ctas",
      "data"
     ],
-    "buildId": "nd5YMsiEnpy0yDUSuoRBO",
+    "buildId": "nj4sP1YE_ozmChgGLQSeo",
     "eventish_dicts": 0,
     "shape": {
      "ctaSettings": {
@@ -290,11 +282,11 @@
      ],
      "data": {
       "cards": [
-       5,
+       6,
        {
-        "_key": "36d03c141575",
+        "_key": "56b1f0a1cd16",
         "_type": "card",
-        "heading": "Pioneer Works on YouTube",
+        "heading": "A Message from Pioneer Works Leadership",
         "image": {
          "_type": "image",
          "asset": {
@@ -302,15 +294,14 @@
           "_type": "str"
          }
         },
-        "imgUrl": "https://cdn.sanity.io/images/vgvol637/production/a9111406ac8",
+        "imgUrl": "https://cdn.sanity.io/images/vgvol637/production/c29182b4a5e",
         "lqip": "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJC",
         "mp4Url": null,
         "object": null,
         "schedule": null,
-        "slug": null,
-        "subheading": "Science, art, literature, and music.\u00a0Subscribe today.\u00a0",
-        "url": "https://www.youtube.com/@PioneerWorksVideo",
-        "priority": true
+        "slug": "December 10, 2026",
+        "subheading": "A note on where things stand, and what we're doing next. ",
+        "url": "https://pioneerworks.org/news/a-statement-from-pioneer-works"
        }
       ]
      }
@@ -326,15 +317,15 @@
    ],
    "feeds": [],
    "links": {
-    "total": 37,
+    "total": 38,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 715,
-   "dec_dates_in_text": 0,
-   "seconds": 1.24,
+   "text_len": 879,
+   "dec_dates_in_text": 1,
+   "seconds": 0.18,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -354,7 +345,7 @@
    "final_url": "https://eventbrite.com/e/son-lux-night-1-tickets-1989843845507?aff=donyc",
    "status": 404,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 199623,
+   "bytes": 199811,
    "blocked": null,
    "title": "Something went wrong",
    "jsonld_types": {},
@@ -373,7 +364,7 @@
      "stage",
      "serverUrl"
     ],
-    "buildId": "fc57fea5a2a0dd82c30197ec862e407c70a25634",
+    "buildId": "224024921e4d2fcaae2ca29fb4070d388531d869",
     "eventish_dicts": 0,
     "shape": {
      "error": {
@@ -488,7 +479,7 @@
    },
    "text_len": 1947,
    "dec_dates_in_text": 0,
-   "seconds": 0.5,
+   "seconds": 0.37,
    "robots_blocked": false,
    "why": "registry/hint"
   },
@@ -497,7 +488,7 @@
    "final_url": "https://pioneerworks.org/music",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 469421,
+   "bytes": 739141,
    "blocked": null,
    "title": "Music at Pioneer Works",
    "jsonld_types": {
@@ -516,7 +507,7 @@
      "residency",
      "opengraph"
     ],
-    "buildId": "nd5YMsiEnpy0yDUSuoRBO",
+    "buildId": "nj4sP1YE_ozmChgGLQSeo",
     "eventish_dicts": 0,
     "shape": {
      "classes": [
@@ -678,9 +669,15 @@
       "residencyDepartment": {
        "_createdAt": "2021-02-23T18:44:29Z",
        "_id": "dab7f005-341f-4bb5-bab4-592c49cfd175",
-       "_rev": "mfch9PTxi7Jdzqefzw5Ovw",
+       "_rev": "OYIlUYVdEU4buvtpcNmhai",
+       "_system": {
+        "base": {
+         "id": "dab7f005-341f-4bb5-bab4-592c49cfd175",
+         "rev": "mfch9PTxi7Jdzqefzw5Ovw"
+        }
+       },
        "_type": "residencyDepartment",
-       "_updatedAt": "2026-09-15T22:27:00Z",
+       "_updatedAt": "2026-12-17T21:59:45Z",
        "applicationsEnabled": false,
        "body": [
         4,
@@ -699,6 +696,7 @@
        ],
        "departmentRef": "music",
        "departmentRefSlugOverride": "music",
+       "isActive": true,
        "mainImage": {
         "_type": "image",
         "alt": "Music Residency",
@@ -721,7 +719,7 @@
       "title": "Music"
      },
      "programs": [
-      368,
+      366,
       {
        "_id": "008d482c-67a3-4d9e-8eae-c5dcef119287",
        "_rev": "NujQIx0H2xgSDEw8YN08kb",
@@ -811,15 +809,15 @@
    ],
    "feeds": [],
    "links": {
-    "total": 63,
+    "total": 301,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 1774,
+   "text_len": 4567,
    "dec_dates_in_text": 3,
-   "seconds": 1.66,
+   "seconds": 2.42,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -839,7 +837,7 @@
    "final_url": "https://pioneerworks.org/residency",
    "status": 200,
    "content_type": "text/html; charset=utf-8",
-   "bytes": 405426,
+   "bytes": 381461,
    "blocked": null,
    "title": "Pioneer Works Residency",
    "jsonld_types": {
@@ -857,7 +855,7 @@
      "residencies",
      "opengraph"
     ],
-    "buildId": "nd5YMsiEnpy0yDUSuoRBO",
+    "buildId": "nj4sP1YE_ozmChgGLQSeo",
     "eventish_dicts": 0,
     "shape": {
      "config": {
@@ -922,9 +920,15 @@
        {
         "_createdAt": "2021-02-23T19:03:34Z",
         "_id": "af472908-b310-499d-8670-c9b564609be2",
-        "_rev": "mfch9PTxi7Jdzqefzw5OaU",
+        "_rev": "BpifAh5XWEJSeXqsHiEw6p",
+        "_system": {
+         "base": {
+          "id": "str",
+          "rev": "str"
+         }
+        },
         "_type": "residencyDepartment",
-        "_updatedAt": "2026-09-15T22:26:47Z",
+        "_updatedAt": "2026-12-17T22:11:44Z",
         "body": [
          9,
          {
@@ -937,6 +941,7 @@
         ],
         "departmentRef": "visual",
         "departmentRefSlugOverride": "visual",
+        "isActive": true,
         "mainImage": {
          "_type": "image",
          "alt": "Visual Arts Residency.",
@@ -954,7 +959,7 @@
          "_type": "slug",
          "current": "visual-arts"
         },
-        "title": "Visual Arts Residency"
+        "title": "Visual Arts Residency "
        }
       ],
       "headerGallery": {
@@ -1093,7 +1098,7 @@
       }
      ],
      "residencies": [
-      459,
+      458,
       {
        "_id": "legacy-7405",
        "_type": "residency",
@@ -1135,15 +1140,15 @@
    ],
    "feeds": [],
    "links": {
-    "total": 90,
+    "total": 72,
     "eventish": 0,
     "eventish_sample": [],
     "ical": [],
     "pagination": []
    },
-   "text_len": 3590,
+   "text_len": 3153,
    "dec_dates_in_text": 0,
-   "seconds": 1.81,
+   "seconds": 1.48,
    "robots_blocked": false,
    "platforms": [
     "eventbrite_widget",
@@ -1158,14 +1163,5 @@
    "own_dec_events": 0,
    "why": "linked from venue site ('Residency')"
   }
- ],
- "group": "A",
- "collector": "eventbrite_org",
- "platforms": [
-  "eventbrite_widget",
-  "nextjs",
-  "eventbrite"
- ],
- "blocked": false,
- "own_dec_events": 0
+ ]
 }
