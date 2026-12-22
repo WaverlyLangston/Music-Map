@@ -1,0 +1,14 @@
+# Arlene's Grocery: genre round draft (rock / indie, latin, hip hop). Not vetted. Kept out of config/venuesites until checked.
+venue_id: v_e9a9c44fdfb3
+name: "Arlene's Grocery"
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.arlenesgrocerynyc.com/upcoming-events
+  detail: true
+note: 'Squarespace events collection (genre round 2026-12-21, templated draft).'
