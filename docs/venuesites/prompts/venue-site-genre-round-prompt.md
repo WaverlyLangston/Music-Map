@@ -127,3 +127,10 @@ decision is needed.
   Finding: many genre venues sit outside `data/core/venues` (status unknown or wrongly closed, no address or pin);
   list in `data/venuesites/genre_noncore_listed.csv`. Map 2,590 Jan–Feb shows (other sessions' acceptances
   included), app 4,548. Next: Step 1 research (genre listings, venue status fixes), Check-in 1, duet rows.
+- **2026-12-22 ~00:00 ET — map deployed, batch 3 under way.** Rebuild deployed (2,659 Jan–Feb shows, app 4,611).
+  Cassette and Bossa Nova Civic Club set open (closed-venue review, curated vf024–vf025). Research per family: the
+  african / latin / avant-garde / hip-hop venues found (Drom, Shrine, Silvana, Lehman Center, Mama Tried, Knockdown
+  Center, Public Records, Umbra, Apollo) are already in core; their platforms are mostly DICE (duet) or custom (gr-c1).
+  Night Club 101 draft (TicketWeb JSON-LD + event-page price and doors) checker pending. DICE pre-builds for duet:
+  SILO Brooklyn, Knockdown Center, Xanadu (gr-d1). New opt-in code: jsonld `drop_title_performer`, detail-pass
+  `regex` fields. Next: Night Club 101 verdict; then custom collectors in gr-c1, biggest first (Drom, Shrine, LPR).
