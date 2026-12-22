@@ -15,7 +15,8 @@ Eventbrite series page (the page says "isSeries":true, "seriesId") shares one li
 check reads it as "another date". Each such night takes instead the link of the series date that falls on its own
 day, from the public series list /api/v3/series/<id>/events/ (one row per date, its own event page). A short
 organizer link (https://<name>.eventbrite.com) that opens a series page is read the same way. A night with no
-series date on its day, or more than one, keeps its link.
+series date on its own day drops the link (the series page is for other dates, e.g. a series that ended
+before that night); a night with more than one series date that day keeps its link.
 """
 from __future__ import annotations
 
@@ -109,6 +110,10 @@ def series_links(ctx, items: list[dict]) -> list[dict]:
             it["ticket_platform"] = "eventbrite"
             it.setdefault("extras", {})["series_id"] = sid
             stats["resolved"] += 1
+        elif not hits:
+            it["ticket_url"] = None
+            it.pop("ticket_platform", None)
+            stats["dropped"] = stats.get("dropped", 0) + 1
         else:
             stats["kept"] += 1
     return items

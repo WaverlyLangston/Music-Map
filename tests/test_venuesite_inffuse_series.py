@@ -33,13 +33,13 @@ def test_each_night_takes_its_own_series_date():
                "222": {"events": [_kid("2027-01-03", 9)], "pagination": {}}})
     items = [{"start": "2027-01-04T20:30:00-05:00", "ticket_url": PARENT},
              {"start": "2027-01-11T20:30:00-05:00", "ticket_url": PARENT},
-             {"start": "2027-01-18T20:30:00-05:00", "ticket_url": PARENT},       # no series date that day: kept
+             {"start": "2027-01-18T20:30:00-05:00", "ticket_url": PARENT},       # no series date that day: dropped
              {"start": "2027-01-03T20:00:00-05:00", "ticket_url": VANITY},
              {"start": "2027-01-05T20:00:00-05:00", "ticket_url": "https://www.eventbrite.com/e/333"},
              {"start": "2027-01-06T20:00:00-05:00", "ticket_url": None}]
     out = inffuse.series_links(ctx, items)
     assert [o["ticket_url"] for o in out] == ["https://www.eventbrite.com/e/jam-1", "https://www.eventbrite.com/e/jam-2",
-                                             PARENT, "https://www.eventbrite.com/e/jam-9",
+                                             None, "https://www.eventbrite.com/e/jam-9",
                                              "https://www.eventbrite.com/e/333", None]
-    assert ctx.stats["series_links"] == {"resolved": 3, "kept": 1}
+    assert ctx.stats["series_links"] == {"resolved": 3, "kept": 0, "dropped": 1}
     assert ctx.calls.count(PARENT) == 1          # each link page read once
