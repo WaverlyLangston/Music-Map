@@ -197,7 +197,8 @@ def jsonld(ctx: Ctx, cfg: dict) -> list[dict]:
     if cfg.get("drop_title_performer"):     # opt-in (genre round): a lone "performer" that is the show's own name
         for it in items:                     # (TicketWeb fills it when there is no lineup) is dropped; blank beats wrong
             ps = it.get("performers") or []
-            if len(ps) == 1 and (ps[0].get("name") or "").strip().lower() == (it.get("title") or "").strip().lower():
+            _k = lambda t: re.sub(r"\W+", "", (t or "").lower())
+            if len(ps) == 1 and _k(ps[0].get("name")) and _k(ps[0].get("name")) in _k(it.get("title")):
                 it["performers"] = []
     from collections import Counter
     c = Counter((it.get("event_url"), it.get("start")) for it in items)
