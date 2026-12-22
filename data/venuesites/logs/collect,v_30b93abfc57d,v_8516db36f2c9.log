@@ -11,5 +11,5 @@ However, if you want to parse some data that happens to look like a URL, then no
     warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
     
   el = BeautifulSoup(el, "lxml")
-v_30b93abfc57d Sour Mouse {'observations': 47, 'in_window': 47, 'requests': 25, 'bytes': 3834136, 'seconds': 39.9, 'health_flags': ["fingerprint_change ['eventbrite_widget']->['eventbrite_widget', 'jsonld_event', 'nextjs']", 'http_non200 1']}
-v_8516db36f2c9 Lincoln Center Presents {'observations': 42, 'in_window': 27, 'requests': 47, 'bytes': 191119430, 'seconds': 108.3, 'health_flags': []}
+v_30b93abfc57d Sour Mouse {'observations': 47, 'in_window': 47, 'requests': 25, 'bytes': 3833534, 'seconds': 38.1, 'health_flags': ['http_non200 1']}
+v_8516db36f2c9 Lincoln Center Presents {'observations': 42, 'in_window': 27, 'requests': 47, 'bytes': 191119523, 'seconds': 122.5, 'health_flags': []}
