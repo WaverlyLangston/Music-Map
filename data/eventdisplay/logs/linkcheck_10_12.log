@@ -1,5 +1,5 @@
-shard 10/12: 303 URLs to check (522 done)
-  100/303 [('live', 486), ('redirected', 92), ('blocked', 29), ('dead', 15)]
-  200/303 [('live', 524), ('redirected', 96), ('blocked', 55), ('dead', 47)]
-  300/303 [('live', 536), ('dead', 103), ('redirected', 96), ('blocked', 56), ('skipped_host_blocked', 31)]
-done [('live', 536), ('dead', 106), ('redirected', 96), ('blocked', 56), ('skipped_host_blocked', 31)] blocked hosts: {'eventim.us': 18, 'juilliard.edu': 25}
+shard 10/12: 472 URLs to check (825 done)
+  100/472 [('live', 565), ('redirected', 133), ('dead', 109), ('blocked', 85), ('skipped_host_blocked', 31), ('error', 2)]
+  200/472 [('live', 608), ('redirected', 164), ('dead', 111), ('blocked', 101), ('skipped_host_blocked', 39), ('error', 2)]
+  400/472 [('live', 743), ('redirected', 164), ('dead', 111), ('skipped_host_blocked', 104), ('blocked', 101), ('error', 2)]
+done [('live', 815), ('redirected', 164), ('dead', 111), ('skipped_host_blocked', 104), ('blocked', 101), ('error', 2)] blocked hosts: {'axs.com': 25, 'engage.metmuseum.org': 6, 'shotgun.live': 14}
