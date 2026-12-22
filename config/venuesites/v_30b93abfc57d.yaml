@@ -3,7 +3,7 @@
 # Eventbrite organizer (31282224397, empty in December). Read from the Google Calendar's public iCal feed.
 venue_id: v_30b93abfc57d
 name: Sour Mouse
-config_version: 7
+config_version: 8
 status: accepted
 min_interval: 2
 sources:
@@ -16,10 +16,12 @@ sources:
       - {type: google, calendar: "4f9ai9hf6b57datt4i9hma5e3s@group.calendar.google.com"}
       - {type: eventbrite, calendar: "31282224397"}
     price_from_description: true
+    # v8 (2026-12-22): weekly nights sharing an Eventbrite series link take the link of their own date (inffuse v4)
+    eventbrite_series: true
     # the calendar also lists speed dating, foosball, comedy, meetups: keep the music nights only (the venue's own
     # labels 'LIVE MUSIC:' / 'Live:' and jazz / jam / band words)
     include_title: '\b(?:live(?:\s+music)?\s*:|live music|live at sour mouse|jazz|jam|band|blues|concert|open mic|dj)\b'
-note: "v7 (2026-12-21): 'X Cover Band' titles name the act X (Scaries). v6 (2026-12-21, browser check): titles ending '- FREE' / '| Free!' are free and the word leaves the act name; house jam host pattern takes Trio or Quartet (the Wednesday title changed); Eventbrite links inside Google redirect links are cut clean. v3 (round 2): the Inffuse widget's own feeds via its broker (the Google Calendar's public iCal returns 404). Recurring nights come expanded. Titles carry the lineup ('LIVE MUSIC: A, B, C'); performers not split (no checker-verified pattern yet). Price from the title / description ('$10 advance; $15 day of show', 'No Cover')."
+note: "v8 (2026-12-22): a weekly night whose ticket link is an Eventbrite series page takes the link of the series date on its own day, so the link check confirms the date. v7 (2026-12-21): 'X Cover Band' titles name the act X (Scaries). v6 (2026-12-21, browser check): titles ending '- FREE' / '| Free!' are free and the word leaves the act name; house jam host pattern takes Trio or Quartet (the Wednesday title changed); Eventbrite links inside Google redirect links are cut clean. v3 (round 2): the Inffuse widget's own feeds via its broker (the Google Calendar's public iCal returns 404). Recurring nights come expanded. Titles carry the lineup ('LIVE MUSIC: A, B, C'); performers not split (no checker-verified pattern yet). Price from the title / description ('$10 advance; $15 day of show', 'No Cover')."
 # contract v1.2 title pattern (exception to 'never split names from titles'; checker-verified): Sour Mouse titles: 'LIVE MUSIC: A, B, C' / 'Live: Act - No Cover' (first act headliner, the rest support), 'X Presents A + B + C', 'Jazz Trio and Jam with Host', 'NYE Party with DJ'; house jazz/jam nights not split.
 title_performers:
   prefix: '^(?:live music|live)\s*:\s*'

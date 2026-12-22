@@ -1,7 +1,10 @@
 # Lincoln Center Presents: series page (html). Accepted 2026-12-21 (checkers acc-recheck-2/3, vet-venue-map-work), v4.
+# v5 (2026-12-22, Waverly: halls are separate venues): each show is filed under its own hall (rooms map); a hall
+# label not in the map stays under Lincoln Center Presents.
 venue_id: v_8516db36f2c9
 name: Lincoln Center Presents
-config_version: 4
+config_version: 5
+rooms: {"David Rubenstein Atrium": v_60a1d2cf8e4f, "Clark Studio Theater": v_98479531bc64, "David Geffen Hall": v_9f79f78b0c71, "Wu Tsai Theater, David Geffen Hall": v_9f79f78b0c71, "Alice Tully Hall": v_798694fe6eaa}
 status: accepted
 min_interval: 2.0
 sources:

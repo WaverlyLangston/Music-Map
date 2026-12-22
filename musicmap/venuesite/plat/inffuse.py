@@ -7,7 +7,15 @@ The Wix widget is a mirror: its data calls name the feeds it shows. The broker s
 end_time (ISO with offset), event_link / tickets_link, allday. A plain Eventbrite organizer is better read with
 `eventbrite_org` (prices, sold out); this module is for feeds only the widget exposes (e.g. a Google Calendar whose
 public iCal is closed).
-config: user, project, feeds: [{type: google|eventbrite, calendar: <id>}], price_from_description (bool)
+config: user, project, feeds: [{type: google|eventbrite, calendar: <id>}], price_from_description (bool),
+eventbrite_series (bool, v4)
+
+v4 (2026-12-22, vet-venue-map-work, opt-in `eventbrite_series: true`): a weekly night whose ticket link is an
+Eventbrite series page (the page says "isSeries":true, "seriesId") shares one link across every date, so the link
+check reads it as "another date". Each such night takes instead the link of the series date that falls on its own
+day, from the public series list /api/v3/series/<id>/events/ (one row per date, its own event page). A short
+organizer link (https://<name>.eventbrite.com) that opens a series page is read the same way. A night with no
+series date on its day, or more than one, keeps its link.
 """
 from __future__ import annotations
 
@@ -16,7 +24,7 @@ from datetime import datetime, time, timezone
 
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 3
+VERSION = 4
 BROKER = "https://broker.eventscalendar.co/api/{type}/next"
 
 
@@ -53,6 +61,59 @@ def items_from(evs: list[dict], src: str, fetched_at: str | None, price_from_des
     return out
 
 
+SERIES_API = "https://www.eventbrite.com/api/v3/series/{sid}/events/"
+_EB_LINK = re.compile(r"^https?://(?:[\w-]+\.)?eventbrite\.com(?:[/?]|$)", re.I)
+
+
+def _series_dates(ctx, sid: str) -> dict[str, list[str]]:
+    """date (YYYY-MM-DD, local) -> event urls of that series' dates."""
+    out, cont = {}, None
+    for _ in range(10):
+        params = {"time_filter": "current_future", "page_size": 50}
+        if cont:
+            params["continuation"] = cont
+        j, _p = ctx.get_json(SERIES_API.format(sid=sid), params=params)
+        if not isinstance(j, dict):
+            break
+        for e in j.get("events") or []:
+            st = ((e.get("start") or {}).get("local") or "")[:10]
+            if st and e.get("url") and (e.get("status") or "") not in ("canceled", "cancelled"):
+                out.setdefault(st, []).append(e["url"])
+        pg = j.get("pagination") or {}
+        cont = pg.get("continuation")
+        if not (pg.get("has_more_items") and cont):
+            break
+    return out
+
+
+def series_links(ctx, items: list[dict]) -> list[dict]:
+    page_sid, sid_dates = {}, {}
+    stats = ctx.stats.setdefault("series_links", {"resolved": 0, "kept": 0})
+    for it in items:
+        u = it.get("ticket_url")
+        if not u or not _EB_LINK.match(u) or not it.get("start"):
+            continue
+        if u not in page_sid:
+            q = ctx.get(u, max_age_h=24)
+            body = q.body if q is not None and q.ok else ""
+            m = re.search(r'"seriesId":"(\d+)"', body) if re.search(r'"isSeries":true', body) else None
+            page_sid[u] = m.group(1) if m else None
+        sid = page_sid[u]
+        if not sid:
+            continue
+        if sid not in sid_dates:
+            sid_dates[sid] = _series_dates(ctx, sid)
+        hits = sid_dates[sid].get(it["start"][:10]) or []
+        if len(hits) == 1:
+            it["ticket_url"] = hits[0]
+            it["ticket_platform"] = "eventbrite"
+            it.setdefault("extras", {})["series_id"] = sid
+            stats["resolved"] += 1
+        else:
+            stats["kept"] += 1
+    return items
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     frm = int(datetime.combine(WINDOW_START, time(0), tzinfo=timezone.utc).timestamp() * 1000)
     items = []
@@ -63,4 +124,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if not isinstance(j, dict):
             continue
         items += items_from(j.get("events") or [], p.url, p.fetched_at, bool(cfg.get("price_from_description")))
-    return [it for it in items if it["start"] and WINDOW_START.isoformat() <= it["start"][:10] <= WINDOW_END.isoformat()]
+    items = [it for it in items if it["start"] and WINDOW_START.isoformat() <= it["start"][:10] <= WINDOW_END.isoformat()]
+    if cfg.get("eventbrite_series"):
+        items = series_links(ctx, items)
+    return items
