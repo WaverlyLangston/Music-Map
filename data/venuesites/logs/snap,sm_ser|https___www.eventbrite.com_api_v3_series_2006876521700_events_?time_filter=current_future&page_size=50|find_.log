@@ -1,0 +1,1 @@
+== venuesite snap sm_ser|https://www.eventbrite.com/api/v3/series/2006876521700/events/?time_filter=current_future&page_size=50|find:"local":"[0-9T:-]*"|find:"url":"[^"]*"|find:has_more_items":[a-z]*
