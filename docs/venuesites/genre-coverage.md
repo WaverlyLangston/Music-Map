@@ -35,3 +35,20 @@ Before = `data/core/events.parquet` at `fe3afa7`; after = this rebuild. Families
 
 Top-5 venues' share: events 37.8% (before 39.6%), venue-nights 20.6% (before 21.8%).
 
+
+## 2026-12-21 — map update 2026-12-21 night (other session's venues, Cassette and Bossa Nova Civic Club re-opened)
+
+Before = `data/core/events.parquet` at `515b814`; after = this rebuild. Families overlap.
+
+| family | shows before | shows after | venue-nights before | venue-nights after |
+|---|---|---|---|---|
+| DIY | 221 | 224 | 210 | 212 |
+| african | 0 | 0 | 0 | 0 |
+| all | 2528 | 2591 | 1333 | 1370 |
+| avant-garde | 16 | 17 | 15 | 16 |
+| hip hop / soul / r&b | 312 | 293 | 203 | 184 |
+| latin / caribbean | 62 | 62 | 48 | 48 |
+| rock / indie | 792 | 794 | 646 | 647 |
+
+Top-5 venues' share: events 36.9% (before 37.8%), venue-nights 20.2% (before 20.6%).
+
