@@ -33,3 +33,14 @@ Sample: `scrapercheck/samples/v_30b93abfc57d.yaml` (all 47 nights as read on the
 The broker is an undocumented API behind a third-party widget (user/project ids from the widget's own calls). If
 Inffuse changes it, or the venue swaps or re-creates the widget, the collector returns 0 rows without an error. A
 re-check after any run where Sour Mouse falls to 0 in-window rows is the safeguard.
+
+## v8 re-check (2026-12-22, vet-venue-map-work)
+Change: weekly nights whose ticket link was one Eventbrite series page now take the link of the series date on their
+own day (inffuse v4, `eventbrite_series: true`), so the link check confirms each night's date. Runs 51172142727 and
+51172574661, 47 rows each, identical.
+- Independent checker read each link page (fetched in Actions as snaps): 34/34 series-date links match the night's
+  date and start time; all at Sour Mouse, 110 Delancey.
+- Three links pointed at series with no date on that night and are now dropped: Feb 5 Brass Meets World (series
+  Oct 3 2025–Jan 2 2027), Jan 8 Zan Harrold (series Sep 11–Nov 14 2026), Feb 28 Jorei Jazz and Jam (series ends Feb 21).
+  The nights stay (they are on the venue's own calendar).
+- All other fields unchanged from the v7 check. Verdict: accepted.
