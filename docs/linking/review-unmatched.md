@@ -1,13 +1,13 @@
-# Unmatched displayable performances — review list (2026-12-21)
+# Unmatched displayable performances — review list (2026-12-22)
 
-60 of 2651 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+59 of 2668 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
 | venue_ineligible | 30 |
-| constraint_conflict | 14 |
+| constraint_conflict | 13 |
 | one_signal_only | 13 |
 | no_candidate | 2 |
 | ambiguous | 1 |
@@ -17,7 +17,7 @@
 | event-side venue | events | reason(s) | top candidate | eligible | candidate signals |
 |---|---|---|---|---|---|
 | Chamber Music Society of Lincoln Center | 10 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
-| David Rubenstein Atrium at Lincoln Center | 9 | constraint_conflict | Lincoln Center Presents | True | name,location,platform |
+| David Rubenstein Atrium | 9 | constraint_conflict | David Rubenstein Atrium | True | name,location,platform,website |
 | Jazz at Lincoln Center | 8 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | judgy baby | 5 | one_signal_only | Judgy Baby | False | name |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
@@ -25,10 +25,10 @@
 | The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,platform |
 | the laundromat | 2 | one_signal_only | The Laundromat | False | name |
 | Jamaica Performing Arts Center | 2 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
-| David Geffen Hall, Lincoln Center | 2 | ambiguous, constraint_conflict | New York Philharmonic | False | name,location,platform |
+| 314 Scholes | 1 | venue_ineligible | 314 Scholes | False | name,location,platform |
+| David Geffen Hall, Lincoln Center | 1 | ambiguous | New York Philharmonic | False | name,location,platform |
 | Christ Church, Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
 | Bowery Ballroom | 1 | constraint_conflict | Bowery Ballroom | True | name,location,platform,phone |
-| 314 Scholes | 1 | venue_ineligible | 314 Scholes | False | name,location,platform |
 | Michiko Studios | 1 | constraint_conflict | Michiko Studios | True | name,location,platform |
 | The Sultan Room | 1 | constraint_conflict | The Sultan Room | True | name,location,platform,website |
 | Stern Auditorium, Carnegie Hall | 1 | one_signal_only | Carnegie Hall | True | name |
@@ -46,17 +46,16 @@
 | 2027-01-22 | Gražinytė-Tyla Conducts Shostakovich, Elgar & Britten | David Geffen Hall, Lincoln Center | ambiguous | next v_7f5e08a03cc8 name,location,platform score 10.0 | New York Philharmonic |
 | 2027-01-17 | Lew Tabackin | Michiko Studios | constraint_conflict | event sources disagree on venue: dice:Michiko Studios @ 15 West 39th Street, New York City, New York 10018, United State | Michiko Studios |
 | 2027-01-17 | Tribute to Pablo Casals feat. ESPRESSIVO! PIano Quartet | Peoples' Symphony Concerts | constraint_conflict | another source names a different venue: donyc:Peoples' Symphony Concerts | The Town Hall |
-| 2027-01-22 | Joe Bataan | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
-| 2027-01-23 | Nina Lee | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
-| 2027-01-24 | An Evening with Patti Smith | David Geffen Hall, Lincoln Center | constraint_conflict | sources name two venues: v_9f79f78b0c71 (name,location,website) also matches by its shown name | Lincoln Center Presents |
-| 2027-01-28 | Noah Pope | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
-| 2027-01-29 | Samantha Crain | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; songkick:David | Lincoln Center Presents |
-| 2027-01-30 | Daisy the Great | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
-| 2027-02-04 | Nour Harkati | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
-| 2027-02-05 | Victoria Canal | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
-| 2027-02-06 | River Whyless | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
+| 2027-01-22 | Joe Bataan | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
+| 2027-01-23 | Nina Lee | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
+| 2027-01-28 | Noah Pope | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
+| 2027-01-29 | Samantha Crain | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; songkick:David | David Rubenstein Atrium |
+| 2027-01-30 | Daisy the Great | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
+| 2027-02-04 | Nour Harkati | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
+| 2027-02-05 | Victoria Canal | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
+| 2027-02-06 | River Whyless | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
 | 2027-02-15 | Nemzzz | Bowery Ballroom | constraint_conflict | event sources disagree on venue: allevents:Mercury Lounge - NY @ 217 East Houston Street, New York, NY / donyc:Bowery Ba | Bowery Ballroom |
-| 2027-02-18 | Burnt Sugar The Arkestra Chamber | David Rubenstein Atrium at Lincoln Center | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Lin | Lincoln Center Presents |
+| 2027-02-18 | Burnt Sugar The Arkestra Chamber | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
 | 2027-02-25 | Dame Atlas | The Sultan Room | constraint_conflict | sources name two venues: v_90013d986e92 (name,location,platform) also matches by its shown name | The Sultan Room |
 | 2027-01-02 | Perfect Nails, Noise Nomads, Charmaine Lee | p.i.t. (property is theft) | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-13 | Aaron Pond, Nick Dunston, Sunjay Jayaram & Jeremiah Cossa | bellcave | no_candidate | no venue shares a key or sits nearby | nan |

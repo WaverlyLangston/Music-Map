@@ -1,4 +1,4 @@
-# Event-source venue ids — accuracy ledger (2026-12-21)
+# Event-source venue ids — accuracy ledger (2026-12-22)
 
 Built only from high-confidence matches (mapped events). `agree`: the venue dataset already carries the id for the same venue; `unlinked`: the venue dataset doesn't carry it (confidence comes from matches alone); `disagree`: the venue dataset carries it for another venue. Tiers by distinct events: 1 single, 2 probable, 3 very likely, 4+ highly certain; an id seen with two venues is `conflict` and never counts.
 
@@ -7,22 +7,22 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 | platform | ids | events | agree | unlinked | disagree | highly certain | conflict |
 |---|---|---|---|---|---|---|---|
 | dice | 33 | 289 | 289 | 0 | 0 | 18 | 0 |
-| donyc | 97 | 1472 | 1420 | 1 | 51 | 59 | 2 |
-| ebv | 205 | 264 | 2 | 262 | 0 | 10 | 0 |
-| omr | 68 | 701 | 701 | 0 | 0 | 42 | 0 |
+| donyc | 98 | 1473 | 1420 | 1 | 52 | 59 | 3 |
+| ebv | 205 | 265 | 3 | 262 | 0 | 10 | 0 |
+| omr | 69 | 702 | 701 | 0 | 1 | 42 | 1 |
 | ra | 12 | 20 | 1 | 19 | 0 | 1 | 0 |
-| vs | 63 | 3495 | 3495 | 0 | 0 | 46 | 0 |
+| vs | 65 | 3511 | 3511 | 0 | 0 | 47 | 0 |
 
-## Which signals carried this run's 2591 high-confidence matches
+## Which signals carried this run's 2609 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
 | platform | 98.6% |
-| website | 72.5% |
-| phone | 10.5% |
-| ledger | 89.3% |
+| website | 72.9% |
+| phone | 10.4% |
+| ledger | 99.5% |
 
 ## Conflict ids (never used as a signal)
 
@@ -30,3 +30,5 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 |---|---|---|
 | donyc:freddys-bar | 1 | 1 |
 | donyc:jazz-at-lincoln-center | 1 | 50 |
+| donyc:lincoln-center | 1 | 1 |
+| omr:lincoln-center-david-geffen-hall | 1 | 1 |
