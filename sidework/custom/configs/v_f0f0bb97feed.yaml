@@ -1,7 +1,7 @@
 # Night Club 101: genre round draft (rock / indie, DIY). Not vetted. Kept out of config/venuesites until checked.
 venue_id: v_f0f0bb97feed
 name: Night Club 101
-config_version: 4
+config_version: 5
 status: building
 min_interval: 3
 sources:
@@ -11,15 +11,18 @@ sources:
   exclude_title_all: \bprivate event\b
   urls:
   - https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683
+  - https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683?page=2   # v5: the list is paged (20 a page)
+  - https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683?page=3
+  - https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683?page=4
   drop_title_performer: true     # v2: TicketWeb repeats the show name as performer when there is no lineup
   detail:
-    fields: [price, doors_text]
+    fields: [price, doors_text, age_text]
     max: 120
     regex:
+      price_text: Tickets starting at (\$\d[\d.,]*)   # v5: only the price (fee-inclusive, as TicketWeb shows it)
+      age_text: Age Limit</span>\s*<div[^>]*>\s*<div[^>]*>([^<]+)</div>   # v5: 'Age Limit' / '21+'
       doors_text: Doors open</div>\s*<div[^>]*>([^<]+)</div>   # v4: 'Doors open' / '6:30 PM EST'
     jsonld_keys: [price_min, price_max, currency, free]   # v3: the page's JSON-LD must not bring back a title-as-performer
-    html:
-      price_text: meta[name="description"]@content   # v2: "... Tickets starting at $32.87" (its JSON-LD uses "type", not "@type")
 note: 'The venue site (nightclub101.com, Squarespace) sells every show on TicketWeb; its TicketWeb venue page carries
   schema.org Event JSON-LD per show (name, start, event page). Event pages (the purchase page) add performers, price,
   doors and age where TicketWeb shows them. Genre round 2026-12-21.'
