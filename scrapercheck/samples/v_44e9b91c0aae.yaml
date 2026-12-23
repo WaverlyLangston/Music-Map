@@ -1,0 +1,231 @@
+collector: v_44e9b91c0aae
+name: Sony Hall
+checked_at: '2026-12-23T10:45:00Z'
+checked_by: checker agent genre round (Sony Hall)
+pages:
+- https://sonyhall.com/shows/  (WebFetch first page + cloud browser, scrolled until "March 2027" header appeared)
+- https://sonyhall.com/shows/?eid=TWL8026917
+- https://sonyhall.com/shows/?eid=TWL1484845
+- https://sonyhall.com/shows/?eid=TWL1512379
+- https://sonyhall.com/shows/?eid=TWL5632676
+- https://sonyhall.com/shows/?eid=TWL5773807
+- https://sonyhall.com/shows/?eid=TWL5122176
+- https://sonyhall.com/shows/?eid=TWL2324281
+- https://sonyhall.com/shows/?eid=TWL3993585
+- https://sonyhall.com/shows/?eid=TWL1340232
+- https://sonyhall.com/shows/?eid=TWL3024888
+- https://sonyhall.com/shows/?eid=TWL1706082
+- https://sonyhall.com/shows/?eid=TWL1261003
+- https://sonyhall.com/shows/?eid=TWL9075616
+- https://sonyhall.com/shows/?eid=TWL1989790  (read in cloud browser on v2 recheck)
+- https://sonyhall.com/shows/?eid=TWL4099741
+- https://sonyhall.com/shows/?eid=TWL1269992
+- https://sonyhall.com/shows/?eid=TWL1622035
+- https://sonyhall.com/shows/?eid=TWL9901776
+notes: 'Single room. List page shows "DOORS x | SHOW y" for single-time events and "MULTIPLE SHOW TIMES" (ticket link = the eid page itself) for multi-time/multi-date events; the real times and Ticketmaster/Fever links are only on the eid page. Multi-time events in window: Jazz Room Jan 24 (18:30 + 21:00, one Fever link), Covers for Lovers Jan 31 (19:00 + 21:30, two TM links), Sergio Mendes Feb 3 (19:00 + 21:30, two TM links), New York Voices Feb 18 AND Feb 19 (20:00 each, two TM links; list shows "Feb 18 - 19"). Candlelight shows use feverup.com ticket links, shown on the list page. Jane Eugene Jan 29 is labelled POSTPONED / Awaiting New Date (excluded from nights). Non-music: Candace Bushnell Jan 14 (Sex & The City one-woman show), The Glam Awards Feb 8 (award ceremony). Title on list page is the h2 only; presenters/subtitles sit in separate lines. Prices and ages appear only on eid pages (not list page); Fever (Candlelight/Jazz Room) pages list none. Bob Marley eid page did not render via WebFetch; read in cloud browser on v2 recheck (VIP $58 / SRO $38 advance, 18+). price_min = lowest stated ticket price (advance/early-bird tier), never the "$20 Minimum Per Person at Tables". Several eid fetches were served from a cache dated Nov–Dec 2026; list page (live) was used for status.'
+nights:
+- {date: '2027-01-02', room: null}
+- {date: '2027-01-08', room: null}
+- {date: '2027-01-10', room: null}
+- {date: '2027-01-12', room: null}
+- {date: '2027-01-15', room: null}
+- {date: '2027-01-16', room: null}
+- {date: '2027-01-17', room: null}
+- {date: '2027-01-18', room: null}
+- {date: '2027-01-20', room: null}
+- {date: '2027-01-21', room: null}
+- {date: '2027-01-22', room: null}
+- {date: '2027-01-23', room: null}
+- {date: '2027-01-24', room: null}
+- {date: '2027-01-26', room: null}
+- {date: '2027-01-28', room: null}
+- {date: '2027-01-30', room: null}
+- {date: '2027-01-31', room: null}
+- {date: '2027-02-03', room: null}
+- {date: '2027-02-04', room: null}
+- {date: '2027-02-05', room: null}
+- {date: '2027-02-06', room: null}
+- {date: '2027-02-07', room: null}
+- {date: '2027-02-15', room: null}
+- {date: '2027-02-16', room: null}
+- {date: '2027-02-18', room: null}
+- {date: '2027-02-19', room: null}
+- {date: '2027-02-27', room: null}
+- {date: '2027-02-28', room: null}
+events:
+- date: '2027-01-02'
+  title: 'Elton Vs. Billy'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/000064BAF928A9DE?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270102site&REFID=270102site
+  price_min: 29.5
+  age: 'All Ages for Entry'
+- date: '2027-01-08'
+  title: 'Candlelight: Tribute to Dua Lipa'
+  start: '18:30'
+  doors: '17:30'
+  status: scheduled
+  ticket_url: https://feverup.com/m/853369?REFID=270108site
+  price_min: null
+  age: null
+- date: '2027-01-14'
+  title: 'Candace Bushnell'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006530E3599F22?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270114&REFID=270114site
+  price_min: 37
+  age: 'All Ages for Entry'
+- date: '2027-01-18'
+  title: 'Harlem Gospel Choir'
+  start: '13:30'
+  doors: '12:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/0000654EF44072BE?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270118&REFID=270118site
+  price_min: 28
+  age: 'All Ages for Entry'
+- date: '2027-01-24'
+  title: 'The Jazz Room: A Tribute to Frank Sinatra and Louis Armstrong'
+  start: '18:30'
+  doors: '17:30'
+  status: scheduled
+  ticket_url: https://feverup.com/m/604199?REFID=270124site
+  price_min: null
+  age: null
+- date: '2027-01-24'
+  title: 'The Jazz Room: A Tribute to Frank Sinatra and Louis Armstrong'
+  start: '21:00'
+  doors: '20:00'
+  status: scheduled
+  ticket_url: https://feverup.com/m/604199?REFID=270124site
+  price_min: null
+  age: null
+- date: '2027-01-26'
+  title: 'Kinda Kinks'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/0000654EDB8824B1?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270126&REFID=270126site
+  price_min: 25
+  age: 'All Ages for Entry'
+- date: '2027-01-29'
+  title: 'Jane Eugene'
+  start: '20:00'
+  doors: '18:00'
+  status: postponed
+  ticket_url: https://www.ticketmaster.com/event/000064D0DF2E9F7E?brand=sonyhall&CAMEFROM=CFC_SONYHALL_260815site&REFID=270129site
+  price_min: 45
+  age: 'All Ages for Entry'
+- date: '2027-01-31'
+  title: 'Covers for Lovers'
+  start: '19:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006583CFE6FC57?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270131&REFID=270131site
+  price_min: 65
+  age: 'All Ages for Entry'
+- date: '2027-01-31'
+  title: 'Covers for Lovers'
+  start: '21:30'
+  doors: '21:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006583CFE8FC5B?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270131a&REFID=270131site
+  price_min: 65
+  age: 'All Ages for Entry'
+- date: '2027-02-03'
+  title: 'The Sergio Mendes Band'
+  start: '19:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/0000653DA5448865?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270203&REFID=270203site
+  price_min: 39.5
+  age: 'All Ages for Entry'
+- date: '2027-02-03'
+  title: 'The Sergio Mendes Band'
+  start: '21:30'
+  doors: '21:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/0000653DA84990B2?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270203A&REFID=270203site
+  price_min: 39.5
+  age: 'All Ages for Entry'
+- date: '2027-02-05'
+  title: 'Bob Marley Birthday Tribute'
+  start: '19:30'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006564B920A89F?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270205site&REFID=270205site
+  price_min: 38
+  age: '18+ for Entry'
+- date: '2027-02-08'
+  title: 'The Glam Awards'
+  start: '21:00'
+  doors: '19:30'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/0000658AD93718AC?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270208&REFID=270208site
+  price_min: 35
+  age: '18+ for Entry'
+- date: '2027-02-18'
+  title: 'New York Voices'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/0000657E8A9D33E3?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270218&REFID=270218site
+  price_min: 39.5
+  age: 'All Ages for Entry'
+- date: '2027-02-19'
+  title: 'New York Voices'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/000064FEFA8CAD35?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270219&REFID=270219site
+  price_min: 39.5
+  age: 'All Ages for Entry'
+- date: '2027-02-27'
+  title: 'I Love R&B Party'
+  start: '21:00'
+  doors: '20:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006581A2FB767C?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270227&REFID=270227site
+  price_min: 10
+  age: '21+ for Entry'
+- date: '2027-02-28'
+  title: 'Candlelight: Tribute to Bad Bunny'
+  start: '20:30'
+  doors: '19:30'
+  status: scheduled
+  ticket_url: https://feverup.com/m/323767?REFID=260802site&REFID=270228site
+  price_min: null
+  age: null
+- date: '2027-01-12'
+  title: 'Late Development Live'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006563D116BD49?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270112&REFID=270112site
+  price_min: 65
+  age: 'All Ages for Entry'
+- date: '2027-01-17'
+  title: 'Tributes to Country Music, Elvis, Boston & Styx, Sting & The Police + Lady Gaga'
+  start: '20:00'
+  doors: '18:30'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006579E239D331?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270117&REFID=270117site
+  price_min: 20
+  age: 'All Ages for Entry'
+- date: '2027-02-07'
+  title: 'R&B Sundays with Kool DJ Red Alert'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/00006581B8CBA0BC?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270207&REFID=270207site
+  price_min: 50
+  age: 'All Ages for Entry'
+- date: '2027-02-15'
+  title: 'All You Need Is John - A Celebration of the Music, Vision & Legacy of John Lennon'
+  start: '20:00'
+  doors: '18:00'
+  status: scheduled
+  ticket_url: https://www.ticketmaster.com/event/0000653CE32A200A?brand=sonyhall&CAMEFROM=CFC_SONYHALL_270215&REFID=270215site
+  price_min: 57
+  age: 'All Ages for Entry'
