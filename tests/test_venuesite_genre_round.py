@@ -153,3 +153,15 @@ def test_date_lines_cards():
     out = date_lines.collect(Ctx({"https://bronxmusichall.org/": page}), cfg)
     assert [(o["title"], o["ticket_url"][-1], o.get("doors_text")) for o in out] == [
         ("Salsa Night", "1", "6:30 pm"), ("Jazz Trio", "2", None)]
+
+
+def test_dice_v7_page_order_and_free():
+    from musicmap.venuesite.plat import dice_venue as dv
+    ev = {"_lineup_list": [{"name": "Eli", "is_headliner": True}, {"name": "Mateo"}, {"name": "Ana"}]}
+    assert [p["name"] for p in dv._lineup(ev, "")] == ["Eli", "Mateo", "Ana"]
+    e = {"id": "1", "name": "Free Night", "perm_name": "x", "dates": {"event_start_date": f"{dv.WINDOW_START.isoformat()}T20:00:00-05:00"},
+         "price": {"amount_from": 0, "currency": "USD"}}
+    it = dv.item_of(e, None, "u", None)
+    assert it["free"] is True and it["price_min"] is None
+    e2 = {**e, "price": {"amount_from": 0, "amount_to": 2000}}
+    assert dv.item_of(e2, None, "u", None)["free"] is None

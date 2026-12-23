@@ -17,7 +17,7 @@ import re
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 6
+VERSION = 7
 MUSIC_TAGS = {"Gigs", "Gig", "Party", "Parties", "DJ", "Club", "Clubbing", "Festival", "Music"}
 NON_MUSIC_TAGS = {"Comedy", "Film", "Food & drink", "Social", "Theatre", "Theater", "Talks", "Talk", "Wellness",
                   "Art", "Arts", "Workshop", "Sport", "Gaming", "Trivia", "Literature", "Dance class"}
@@ -89,8 +89,8 @@ def _when(e: dict):
 
 def _lineup(ev: dict, title: str = "") -> list[dict]:
     """The event page's own lineup (DICE's artist list), never names split out of the event title. DICE lists the
-    acts in playing order with an `is_headliner` flag: headliners first (as flagged), then the others from the last
-    to play to the first (billing order). The summary list (top names only) is used when the full one is empty."""
+    acts with an `is_headliner` flag: headliners first (as flagged), then the others in the order the page lists them
+    (v7, Waverly 2026-12-23: page order, not reversed). The summary list (top names only) is used when the full one is empty."""
     cands = []
     for key in ("_lineup_list", "summary_lineup", "lineup", "artists"):
         v = ev.get(key)
@@ -113,7 +113,7 @@ def _lineup(ev: dict, title: str = "") -> list[dict]:
     best = max(cands, key=len)
     flagged = [p for p in best if p.get("headliner_flag")]
     if flagged:
-        rest = [p for p in best if not p.get("headliner_flag")][::-1]
+        rest = [p for p in best if not p.get("headliner_flag")]        # v7: page order
         order = [(p, "headliner") for p in flagged] + [(p, "support") for p in rest]
     else:
         # no flag (v5, checker pd2): DICE's list order is not reliably billing or playing order. The event's own name
@@ -187,17 +187,21 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
     if hl and not age:
         am = re.search(r"(\d{1,2})\s*\+|all ages", hl[0], re.I)
         age = (am.group(1) + "+") if am and am.group(1) else ("all ages" if am else None)
-    if lo == 0:      # a $0 DICE ticket (RSVP / 'From free'): no price shown as such; never 'free' admission
+    free = None
+    if lo == 0:      # a $0 DICE ticket (RSVP / 'From free')
         lo = None
         hi = hi if hi else None
+        if not hi:   # v7 (Waverly 2026-12-23, replaces checker rule pd1): the page says 'Free' -> free: true
+            free = True
     return {"title": (ev.get("name") or "").strip(), "start": s, "date": d0.isoformat(),
             "end": None, "doors": doors, "event_url": url, "ticket_url": url, "ticket_platform": "dice",
             "source_event_id": str(ev.get("id")),
             "price_min": lo, "price_max": hi if hi is not None else lo,
-            # DICE shows all-in prices (fees included); a 0 price is a free DICE ticket (often an RSVP), not free
-            # admission (Union Pool NYE: $0 RSVP, $20 at the door) -> free stays empty (checker pd1)
+            # DICE shows all-in prices (fees included). v7: a $0-only DICE ticket is marked free (the page says 'Free');
+            # 'From free' with paid tiers keeps free empty. Start: DICE shows only doors, so start = the doors time
+            # (Waverly 2026-12-23)
             "price_text": ((f"${lo:.2f}" + (f" - ${hi:.2f}" if hi and hi != lo else "")) + " (DICE, fees included)") if lo else None,
-            "free": None, "currency": (pr.get("currency") if isinstance(pr, dict) else None) or "USD",
+            "free": free, "currency": (pr.get("currency") if isinstance(pr, dict) else None) or "USD",
             "status_text": "sold out" if "sold" in status else ("cancelled" if "cancel" in status else None),
             "age_text": str(age) if age else None,
             "performers": _lineup(ev, ev.get("name") or ""),

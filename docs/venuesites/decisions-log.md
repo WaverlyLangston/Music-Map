@@ -90,3 +90,5 @@
 - **Sour Mouse (2026-12-21):** Waverly asked for the cloud browser to read the script-drawn calendar so the collector could be checked and finished; accepted the same day (47/47 nights).
 - **Run-summary alarm (2026-12-21):** Waverly approved a warning in each collect run's summary when a venue drops to zero shows or below half of its previous run; summary only, nothing on the map changes.
 - **Festival passes (Waverly, 2026-12-21):** the map wants events at venues, not categories or festival groupings. A multi-venue festival pass a venue's page lists but sells elsewhere (NYC Winter Jazzfest at Williamsburg Music Center, VenuePilot) is out of scope for a collector's recall.
+
+- 2026-12-23 (Waverly): DICE rules: other acts follow the page order after flagged headliners; DICE tickets that are only $0 (RSVP) are marked free (replaces checker rule pd1; 'From free' with paid tiers stays unmarked); when DICE shows only doors, start = the doors time. `dice_venue` v7.
