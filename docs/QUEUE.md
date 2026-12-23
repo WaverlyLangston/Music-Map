@@ -4,8 +4,14 @@
 done, set `done <date>` with a one-line result (move done rows to the bottom table). Never work on a venue whose row, or
 whose batch, is checked out. New work gets a row here and nowhere else.
 
-- **Owner:** `cloud` (shell, Actions, WebFetch, checker agents) · `duet` (Waverly's desktop, built-in browser) · `waverly` (a decision or label)
-- **Access:** `fetch` = WebFetch can open the site · `browser` = needs the built-in browser · `none` = scripts only
+- **Shared work (Waverly, 2026-12-22):** cloud and duet sessions work toward the same goal and either may take **any open
+  row**, including rows whose owner column names the other; the owner column is only a hint of who can do it most
+  easily. Rows stay exclusive only while checked out, or when Waverly assigns them. Before taking a row: pull, check
+  the row and its batch aren't checked out, set `checked-out <session>, <date>`, commit and push, then work. Don't edit
+  files another checked-out row is changing; shared code changes are opt-in (config options) so accepted collectors
+  keep their output. Waverly's permissions, questions and decisions follow each program's own rules.
+- **Owner (hint):** `cloud` (shell, Actions, WebFetch, cloud browser, checker agents) · `duet` (Waverly's desktop, built-in browser) · `waverly` (a decision or label — only Waverly)
+- **Access:** `fetch` = WebFetch can open the site · `browser` = needs a real browser to check (the built-in browser, or the cloud browser where it opens the site; DICE pages open in the cloud browser) · `none` = scripts only
 - **Status:** `open` · `checked-out <who, date>` · `done <date>` · `rejected <date>` (tried and not good enough to accept; reason and what would change it in the row and in `docs/venuesites/rejected.md`; move to the Done table's Rejected list)
 
 Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is Waverly's.
@@ -85,7 +91,7 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | side-a4ac7c | The Urbane Arts Club `v_a4ac7ccf4ad2` (Wix (wix_warmup)) | cloud | fetch | open | Checked 2026-12-21: both rows are non-music (salon, dating talk); ticket links blank; Jazz & Gin only on Dec 11. Music filter; re-run later | [custom](../sidework/custom/) |
 | side-6e3b29 | Trinity Lutheran Church `v_6e3b29884ee3` (custom (text_lines)) | cloud | fetch | open | Checked 2026-12-21: missed Sun Feb 7, 4 pm New Amsterdam String Band ($15) listed under "Other great music opportunities"; dates without a year read as 2027. Read that section; re-check | [custom](../sidework/custom/) |
 | side-f52387 | Zürcher Gallery `v_f5238798bc2f` (custom (text_lines)) | cloud | fetch | open | Checked 2026-12-21: nothing to check; only Dec 10 is upcoming (the rest are past concerts back to 2011). Re-run later | [custom](../sidework/custom/) |
-| gr-d1 | DICE drafts pre-built in the genre round (two stable runs each): SILO Brooklyn `v_f58ae78c050f` (21 shows), Knockdown Center `v_d342460d09d7` (13), Xanadu `v_90013d986e92` (12); configs in `sidework/dice/configs/` | duet | browser | open | Check only (browser that opens DICE); accept → move config to `config/venuesites/`. Folds these three out of D1/D2 |
+| gr-d1 | DICE drafts pre-built in the genre round (two stable runs each): SILO Brooklyn `v_f58ae78c050f` (21 shows), Knockdown Center `v_d342460d09d7` (13), Xanadu `v_90013d986e92` (12); configs in `sidework/dice/configs/` | duet | browser | checked-out cloud genre-round, 2026-12-22 | Check only (browser that opens DICE); accept → move config to `config/venuesites/`. Folds these three out of D1/D2 |
 | gr-c1 | Genre venues needing custom collectors (no existing reader fits): Drom (world; events load by script, tickets on DICE), Shrine (african / caribbean; PHP month calendar `calendar_main.php?cYear&cMonth`), Lehman Center (latin; Wix repeater, dates in text), (Le) Poisson Rouge (rock / world; WordPress `lpr_events` without dates in REST: read event pages), Apollo Theater (hip hop / soul; event pages carry JSON-LD, list is Webflow paged), Pete's Candy Store and Arlene's Grocery (Squarespace pages that embed ticket widgets), Mama Tried (avant-garde; Squarespace, not a standard collection) | cloud | fetch | open | Group C: one at a time, biggest first; SOB's now answers 403 (blocked) |
 
 ## 4. New venues
@@ -94,9 +100,9 @@ Venue lists per batch: [queue-batches.csv](queue-batches.csv). Checking a batch 
 
 | id | Batch | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
-| D1 | DICE venue pages, 10 venues: TV Eye, C'mon Everybody, Skinny Dennis… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| D2 | DICE venue pages, 10 venues: ArtSpace, Knockdown Center, Guggenheim Museum… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
-| D3 | DICE venue pages, 10 venues: Jolene Sound Room, Empire Stage, 5th&Mad… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D1 | DICE venue pages, 10 venues: TV Eye, C'mon Everybody, Skinny Dennis… | duet | browser | checked-out cloud genre-round, 2026-12-22 | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D2 | DICE venue pages, 10 venues: ArtSpace, Knockdown Center, Guggenheim Museum… | duet | browser | checked-out cloud genre-round, 2026-12-22 | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
+| D3 | DICE venue pages, 10 venues: Jolene Sound Room, Empire Stage, 5th&Mad… | duet | browser | checked-out cloud genre-round, 2026-12-22 | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
 | D4 | DICE venue pages, 10 venues: The Sheen Center for Thought & Culture, Virgo, Don't Tell Mama… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
 | D5 | DICE venue pages, 10 venues: House of Yes, 1 Hotel Brooklyn Bridge, Music For A While… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |
 | D6 | DICE venue pages, 10 venues: Ernest Records, Nexo, UNRULY Collective… | duet | browser | open | Configs on the existing collector; confirm each venue's own calendar first; two runs; one checker | [queue-batches.csv](queue-batches.csv) |

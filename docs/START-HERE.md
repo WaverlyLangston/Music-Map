@@ -16,6 +16,9 @@ order: **accuracy**, **little Claude usage**, **more coverage**.
   [genre-coverage.md](venuesites/genre-coverage.md). Four link-check slices from run 50713156541 were still running
   at the rebuild; rebuild display once they land.
 
+- **Shared work (Waverly, 2026-12-22):** cloud and duet sessions may take any open row in `docs/QUEUE.md`, whatever
+  its owner hint; check it out first and never touch a checked-out row. See the queue header.
+
 ## Where things live
 | Need | Place |
 |---|---|
