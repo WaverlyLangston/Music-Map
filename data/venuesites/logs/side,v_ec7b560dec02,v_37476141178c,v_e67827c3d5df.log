@@ -1,4 +1,5 @@
 == venuesite side v_ec7b560dec02 v_37476141178c v_e67827c3d5df
-v_ec7b560dec02 Baby's All Right {'observations': 40, 'in_window': 40, 'requests': 45, 'bytes': 3610054, 'seconds': 93.4, 'health_flags': []}
-v_37476141178c TV Eye {'observations': 16, 'in_window': 16, 'requests': 18, 'bytes': 1206300, 'seconds': 34.8, 'health_flags': []}
-v_e67827c3d5df Crown Hill Theatre {'observations': 2, 'in_window': 2, 'requests': 6, 'bytes': 426850, 'seconds': 11.0, 'health_flags': []}
+v_ec7b560dec02 Baby's All Right {'observations': 36, 'in_window': 36, 'requests': 45, 'bytes': 3610062, 'seconds': 89.1, 'health_flags': []}
+v_37476141178c TV Eye {'observations': 15, 'in_window': 15, 'requests': 18, 'bytes': 1206300, 'seconds': 39.9, 'health_flags': []}
+v_e67827c3d5df Crown Hill Theatre {'observations': 0, 'in_window': 0, 'requests': 6, 'bytes': 426850, 'seconds': 10.9, 'health_flags': ['count_drop 2->0', 'alarm_zero 2->0', 'no_in_window_events']}
+::warning title=Venue collector alarm::v_e67827c3d5df Crown Hill Theatre dropped to zero (2->0 in-window shows vs its previous run)
