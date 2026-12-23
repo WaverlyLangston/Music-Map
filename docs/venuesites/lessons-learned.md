@@ -104,3 +104,4 @@
   host no music (Pine Box: Boom Calendar of comedy; Scholes: hand-built page; Lucky 13: flyers). Look at the live calendar first.
 - Event-pipeline scope: 'improv' counts as a comedy word (M3), so a free-improvisation concert whose text has no other
   live-music word is dropped at emit (Soup and Sound, 2026-12-21).
+- 2026-12-23: a commit to seetickets_wl was pushed with a syntax error because the commit ran after a failing pytest in the same command; chain commits with && after pytest (or check its exit code) so a failing suite stops the push.

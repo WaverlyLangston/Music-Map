@@ -151,7 +151,14 @@ def _pp_keys(body: str) -> str:
     nd = dv.next_data(body) or {}
     pp = (nd.get("props") or {}).get("pageProps") or {}
     st = pp.get("initialState")
-    return (str(sorted(pp.keys())) + " initialState:" + (str(sorted(st.keys())) if isinstance(st, dict) else type(st).__name__))[:400]
+    if isinstance(st, str):
+        try:
+            st = json.loads(st)
+        except ValueError:
+            pass
+    sub = st.get("event") if isinstance(st, dict) else None
+    return (str(sorted(pp.keys())) + " initialState:" + (str(sorted(st.keys())) if isinstance(st, dict) else type(st).__name__)
+            + " event:" + (str(sorted(sub.keys()))[:300] if isinstance(sub, dict) else type(sub).__name__))[:900]
 
 
 def _find_perm(o, perm: str, depth: int = 0):
@@ -188,7 +195,7 @@ def _dice(q, card: dict) -> dict | None:
     ev = pp.get("event") or pp.get("eventData") or ((st or {}).get("event") if isinstance(st, dict) else None)
     if not isinstance(ev, dict):
         m = re.search(r'rel="canonical" href="https://dice\.fm/event/([^"?]+)', q.body or "")
-        ev = _find_perm(pp, m.group(1)) if m else None
+        ev = (_find_perm(st, m.group(1)) or _find_perm(pp, m.group(1))) if m else None
     if not isinstance(ev, dict):
         return None
     if isinstance(st, dict) and isinstance((st.get("event") or {}).get("lineup"), list):
