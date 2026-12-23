@@ -98,6 +98,8 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | gr-d3 | Knockdown Center `v_d342460d09d7` (DICE) | cloud | browser | done 2026-12-23 | Accepted after re-run + v7 lineup order |
 | w-dice-order | DICE rules settled by Waverly 2026-12-23: non-headliners in page order; $0-only (RSVP) tickets marked free; start = the doors time when DICE shows only doors | Waverly | — | done 2026-12-23 | `dice_venue` v7 (replaces checker rule pd1); checkers score DICE this way from now on |
 | lock-rebuild | Map rebuild lock (see header) | any | — | open | Last: cloud genre-round 2026-12-23 (DICE v7 + Knockdown), deployed |
+| gr-c2 | Genre round custom collectors: The Stone `v_fe70cabdecdf` (avant-garde, `stone_calendar`), Sony Hall `v_44e9b91c0aae` (hip hop / soul, `p13_shows`) | cloud | fetch | checked-out cloud genre-round, 2026-12-23 | Drafts in `sidework/custom/configs/`; two runs, checker, accept |
+| w-arlenes | Arlene's Grocery `v_e9a9c44fdfb3`: its listed website (arlenesgrocery.net) now serves a casino spam page (2026-12-23 snap). The venue website field should not be shown or used as a source | Waverly | — | open | Find the venue's real site or ticket page, or drop the website; not a collector until then |
 
 ## 4. New venues
 ### On platforms with a collector (config only)

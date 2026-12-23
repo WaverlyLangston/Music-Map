@@ -165,3 +165,28 @@ def test_dice_v7_page_order_and_free():
     assert it["free"] is True and it["price_min"] is None
     e2 = {**e, "price": {"amount_from": 0, "amount_to": 2000}}
     assert dv.item_of(e2, None, "u", None)["free"] is None
+
+
+def test_stone_calendar_parse():
+    from musicmap.venuesite.plat import stone_calendar as sc
+    h = ('<span class="date">1/6 Wednesday <span class="volunteer"></span></span><br> <span class="time">8:30 pm<br></span>'
+         '<span class="calendarname">SOLO<br></span> <span class="text">Shelley Hirsch (voice)<br></span>'
+         '<span class="description"></span><br><span class="date">1/7 Thursday</span><span class="time">8:30 pm</span>'
+         '<span class="calendarname">TRIO</span><span class="text">Shelley Hirsch (voice) Hans Tammen (guitar) Ken Filiano (bass)</span>'
+         '<span class="date">2/1 Monday</span><span class="time">8:30 pm</span><span class="calendarname">X</span>')
+    it = sc.parse(h, 2027, 1, "u", None)
+    assert [i["date"] for i in it] == ["2027-01-06", "2027-01-07"]
+    assert [p["name"] for p in it[1]["performers"]] == ["Shelley Hirsch", "Hans Tammen", "Ken Filiano"]
+    assert it[0]["time_text"] == "8:30 pm" and it[0]["title"] == "SOLO"
+
+
+def test_p13_shows_parse():
+    from musicmap.venuesite.plat import p13_shows as ps
+    h = ("<ul class='the-shows'><li class='show-group mover show-2' data-eid='TWL6843876'><div class='listing-title'><h2>"
+         "<a href='https://sonyhall.com/shows/?eid=TWL6843876'>Harlem Gospel Choir - Christmas Day Show </a></h2></div>"
+         "<div class='date-display'><time datetime='2026-12-25'>Dec 25</time></div>"
+         "<div class='tod'>DOORS 6:00pm <span>|</span> SHOW 8:00pm</div>"
+         "<a href='https://www.ticketmaster.com/event/0000652ECFC2E245?brand=sonyhall'>get tickets</a></li></ul>")
+    it = ps.parse_items(h, "u", None)[0]
+    assert it["date"] == "2026-12-25" and it["time_text"] == "8:00pm" and it["doors_text"] == "6:00pm"
+    assert it["ticket_url"].startswith("https://www.ticketmaster.com/event/") and it["source_event_id"] == "TWL6843876"

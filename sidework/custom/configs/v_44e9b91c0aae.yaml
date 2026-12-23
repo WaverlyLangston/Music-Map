@@ -1,0 +1,12 @@
+# Sony Hall: genre round 2026-12-23 (hip hop / soul / r&b, volume 20). Not vetted yet.
+venue_id: v_44e9b91c0aae
+name: Sony Hall
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: p13_shows
+    tier: 2
+    url_role: venue_calendar
+    shows_url: https://sonyhall.com/shows/
+    note: Shows list plus the theme's load-more call; doors and show times from the list; tickets on Ticketmaster.

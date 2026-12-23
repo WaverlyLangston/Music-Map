@@ -1,0 +1,12 @@
+# The Stone: genre round 2026-12-23 (avant-garde, biggest unbuilt). Not vetted yet.
+venue_id: v_fe70cabdecdf
+name: The Stone
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: stone_calendar
+    tier: 2
+    url_role: venue_calendar
+    base_url: http://www.thestonenyc.com/calendar.php
+    note: Month pages (month=N from now). Players with instruments in parentheses become the lineup; no prices on the page.
