@@ -1,0 +1,20 @@
+{
+ "url": "https://sonyhall.com/wp-content/themes/sony-hall/build/index.js",
+ "status": 200,
+ "final_url": "https://sonyhall.com/wp-content/themes/sony-hall/build/index.js",
+ "robots_disallowed": false,
+ "raw": {
+  "admin-ajax": [],
+  "infinite": [
+   "unction(){e.classList.add(\"in-viewport\")}),1300):e.classList.add(\"in-viewport\")))})),t.classList.contains(\"template-shows\")&&document.querySelector(\".infinite-shows\")){let e=!!t.querySelector(\"ul.the-shows\"),i=!t.querySelector(\"input#no-more-shows\");e&&i&&parseFloat(t.querySelector(\"ul.the-shows\").getBoundingClientRect().bottom)<parseFloat(window.outerHeight-100)&&setTimeout((()=>{!function(){if(!O){J++,O=!0;const i=n.dataset.site_id,o=document.querySelector(\"ul.the-shows\"),s=o.dataset.venues,a=document.querySelector(\".shows-wrap\"),r=o.dataset.ppp,l=J*r,c=document.querySelector(\"input#shows-list-type\"),d=document.querySelector(\"input#buy-tickets-verbiage\").value,u=document.querySelector(\"input#current-month\").value;var e={};e.type=c.value,e.start=c.dataset.start,e.end=c.dataset.end,\"searched\"==c.value&&(e[\"search-term\"]=c.dataset.searchTerm),\"filtered\"==c.value&&(e.tags=c.dataset.tags,e.announced=c.dataset.announced,e.venue=c.dataset.venues),X&&(a.style.height=o.clientHeight+\"px\",o.style.position=\"absolute\",X=!1),a.classList.add(\"shows-loadin"
+  ]
+ },
+ "find": {
+  "action.{2}[a-z_]*": [
+   "action:\"p"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

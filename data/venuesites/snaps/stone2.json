@@ -1,0 +1,22 @@
+{
+ "url": "http://www.thestonenyc.com/",
+ "status": 200,
+ "final_url": "http://www.thestonenyc.com/",
+ "robots_disallowed": false,
+ "find": {
+  "href=.[^>]*": [
+   "href=\"stonestyle.css\" rel=\"stylesheet\" type=\"text/css\"",
+   "href=\"index.html\"",
+   "href=\"calendar.php\"",
+   "href=\"support.html\""
+  ]
+ },
+ "matches": {
+  "Jan": [],
+  "Jan :: text": []
+ },
+ "external_links": [
+  "goo.gl/maps/YbxxweEh8L72"
+ ],
+ "iframes": []
+}
