@@ -1,0 +1,196 @@
+collector: v_432126b281da
+name: (Le) Poisson Rouge
+checked_at: '2026-12-23T20:23:54Z'
+checked_by: checker agent genre round (LPR)
+pages:
+- https://lpr.com/
+- https://lpr.com/wp-json/wp/v2/lpr_events?per_page=100&page=1&_fields=slug
+- https://lpr.com/wp-json/wp/v2/lpr_events?per_page=100&page=2&_fields=slug
+- https://lpr.com/lpr_events/odezenne26nyc/
+- https://lpr.com/lpr_events/hhjan27nyc/
+- https://lpr.com/lpr_events/breaks27nyc/
+- https://lpr.com/lpr_events/jmb27nyc/
+- https://lpr.com/lpr_events/wjfm27nyc/
+- https://lpr.com/lpr_events/yh01e27nyc/
+- https://lpr.com/lpr_events/ollabelle27nyc/
+- https://lpr.com/lpr_events/svjan27nyc/
+- https://lpr.com/lpr_events/pearl27nyc/
+- https://lpr.com/lpr_events/cn27nyc/
+- https://lpr.com/lpr_events/vday27nyc/
+- https://lpr.com/lpr_events/grg27nyc/
+- https://lpr.com/lpr_events/bnet12661/
+- https://lpr.com/lpr_events/sw27nyc/
+notes: 'Homepage list (cloud browser, infinite scroll) shows 39 events in LPR Main Space Jan 1-Feb 28 2027, plus 6 at other venues (Messer Chups 1/12 Littlefield; Dan and Peggy Reeder 2/19 Town Hall; Holy Ghost 2/24 Holy Trinity Lutheran Church; Conor Oberst 2/27 Miami Beach Bandshell; JODOKCELLO 2/27 Town Hall; Jungle Brothers 2/28 Littlefield). Homepage card time = doors, event-page clock box = show time. Each event page has its own ticket link (kyd.to/<code>, or nycwjf.com for Winter Jazzfest); the kydlabs.com/b/BUa85947... link is the site-wide LPR Presents nav link, not an event ticket link. Event page heading can differ from listing title (grg27nyc: galdive & rum.gold: A Friend Tour; sw27nyc: Leap Life Tour - In The Round). No event marked sold out/cancelled on homepage or pages; FAQ waitlist text is generic. Odezenne (odezenne26nyc, Jan 28) is on homepage and its page but missing from CSV; its slug is not on feed pages 1-2.'
+nights:
+- {date: '2027-01-01', room: 'Main Space'}
+- {date: '2027-01-02', room: 'Main Space'}
+- {date: '2027-01-08', room: 'Main Space'}
+- {date: '2027-01-09', room: 'Main Space'}
+- {date: '2027-01-12', room: 'Main Space'}
+- {date: '2027-01-14', room: 'Main Space'}
+- {date: '2027-01-15', room: 'Main Space'}
+- {date: '2027-01-16', room: 'Main Space'}
+- {date: '2027-01-17', room: 'Main Space'}
+- {date: '2027-01-18', room: 'Main Space'}
+- {date: '2027-01-21', room: 'Main Space'}
+- {date: '2027-01-22', room: 'Main Space'}
+- {date: '2027-01-23', room: 'Main Space'}
+- {date: '2027-01-24', room: 'Main Space'}
+- {date: '2027-01-28', room: 'Main Space'}
+- {date: '2027-01-29', room: 'Main Space'}
+- {date: '2027-01-30', room: 'Main Space'}
+- {date: '2027-01-31', room: 'Main Space'}
+- {date: '2027-02-06', room: 'Main Space'}
+- {date: '2027-02-07', room: 'Main Space'}
+- {date: '2027-02-11', room: 'Main Space'}
+- {date: '2027-02-12', room: 'Main Space'}
+- {date: '2027-02-13', room: 'Main Space'}
+- {date: '2027-02-14', room: 'Main Space'}
+- {date: '2027-02-17', room: 'Main Space'}
+- {date: '2027-02-18', room: 'Main Space'}
+- {date: '2027-02-20', room: 'Main Space'}
+- {date: '2027-02-25', room: 'Main Space'}
+- {date: '2027-02-26', room: 'Main Space'}
+- {date: '2027-02-27', room: 'Main Space'}
+- {date: '2027-02-28', room: 'Main Space'}
+events:
+- date: '2027-01-01'
+  title: 'Herbert Holler’s Freedom™ Party NYC'
+  start: '18:00'
+  doors: '18:00'
+  room: 'Main Space'
+  price_min: 10
+  price_max: 15
+  age: '21+'
+  ticket_url: https://kyd.to/EQbxTtGd
+  status: scheduled
+- date: '2027-01-02'
+  title: 'The Breaks'
+  start: '23:59'
+  doors: '23:30'
+  room: 'Main Space'
+  price_min: 35
+  price_max: 75
+  age: '21+'
+  ticket_url: https://kyd.to/sXBYQm8W
+  status: scheduled
+- date: '2027-01-12'
+  title: 'Jean-Michel Blais'
+  start: '20:00'
+  doors: '19:00'
+  room: 'Main Space'
+  price_min: 30
+  price_max: 42.5
+  age: '16+'
+  ticket_url: https://kyd.to/zncRIijd
+  status: scheduled
+- date: '2027-01-15'
+  title: 'Winter Jazzfest Manhattan Marathon'
+  start: '18:00'
+  doors: '17:30'
+  room: 'Main Space'
+  price_min: 95
+  price_max: 586
+  age: '18+'
+  ticket_url: https://nycwjf.com/uuKN1
+  status: scheduled
+- date: '2027-01-16'
+  title: 'Yacht House – Day Show'
+  start: '14:00'
+  doors: '13:30'
+  room: 'Main Space'
+  price_min: 18
+  price_max: 160
+  age: '21+'
+  ticket_url: https://kyd.to/ryfSA2Zy
+  status: scheduled
+- date: '2027-01-21'
+  title: 'Ollabelle'
+  start: '20:00'
+  doors: '19:00'
+  room: 'Main Space'
+  price_min: 25
+  price_max: 35
+  age: 'All Ages'
+  ticket_url: https://kyd.to/mSoYsc58
+  status: scheduled
+- date: '2027-01-24'
+  title: 'Sasha Velour’s NightGowns'
+  start: '21:00'
+  doors: '20:00'
+  room: 'Main Space'
+  price_min: 30
+  price_max: 70
+  age: '18+'
+  ticket_url: https://kyd.to/01iJBsXN
+  status: scheduled
+- date: '2027-01-28'
+  title: 'Odezenne'
+  start: '20:00'
+  doors: '19:00'
+  room: 'Main Space'
+  price_min: 20
+  price_max: 20
+  age: '16+'
+  ticket_url: https://kyd.to/5SkBVBZv
+  status: scheduled
+- date: '2027-02-06'
+  title: 'Pearl and the Beard'
+  start: '20:00'
+  doors: '19:00'
+  room: 'Main Space'
+  price_min: 45
+  price_max: 145
+  age: '16+'
+  ticket_url: https://kyd.to/Q2BDQ2NA
+  status: scheduled
+- date: '2027-02-11'
+  title: 'Cloud Nothings'
+  start: '20:30'
+  doors: '19:30'
+  room: 'Main Space'
+  price_min: 25
+  price_max: 25
+  age: '16+'
+  ticket_url: https://kyd.to/MkFHR31L
+  status: scheduled
+- date: '2027-02-14'
+  title: 'Filthy Gorgeous Burlesque Valentine’s Day Spectacular!'
+  start: '20:00'
+  doors: '19:00'
+  room: 'Main Space'
+  price_min: 25
+  price_max: 75
+  age: '18+'
+  ticket_url: https://kyd.to/LAu9vzkb
+  status: scheduled
+- date: '2027-02-25'
+  title: 'galdive & rum.gold:'
+  start: '19:30'
+  doors: '18:30'
+  room: 'Main Space'
+  price_min: 32.5
+  price_max: 32.5
+  age: '16+'
+  ticket_url: https://kyd.to/zMjs0nyx
+  status: scheduled
+- date: '2027-02-26'
+  title: 'HEATED DANCE PARTY'
+  start: '23:15'
+  doors: '23:00'
+  room: 'Main Space'
+  price_min: 15
+  price_max: 110
+  age: '21+'
+  ticket_url: https://kyd.to/7mwAhpYz
+  status: scheduled
+- date: '2027-02-28'
+  title: 'Saul Williams'
+  start: '20:00'
+  doors: '19:00'
+  room: 'Main Space'
+  price_min: 25
+  price_max: 25
+  age: '16+'
+  ticket_url: https://kyd.to/Fot3nXwo
+  status: scheduled

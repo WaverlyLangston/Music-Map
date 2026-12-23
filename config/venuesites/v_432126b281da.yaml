@@ -1,12 +1,13 @@
-# (Le) Poisson Rouge: genre round 2026-12-23 (rock / world / classical). Not vetted yet.
+# (Le) Poisson Rouge: genre round 2026-12-23 (rock / world / classical). Accepted 2026-12-23 (checker, 39/39).
 venue_id: v_432126b281da
 name: (Le) Poisson Rouge
-config_version: 2
-status: building
+config_version: 3
+status: accepted
 min_interval: 2.0
 sources:
   - adapter: lpr_events
     tier: 2
     url_role: venue_calendar
+    exclude_title_all: '\bNightGowns\b|\bburlesque\b|\bvaudeville\b'   # checker: drag revue, burlesque, variety — not music
     rooms: '^(?:Main Space|Gallery|Lobby|Le Poisson Rouge|LPR)'   # LPR's own rooms; it also presents at other venues
     note: "WordPress feed of event pages, then each page (date and show time, room, age, doors, prices, genres, KYD ticket link)."
