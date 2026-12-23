@@ -1,0 +1,34 @@
+{
+ "url": "https://www.apollotheater.org/events",
+ "status": 404,
+ "final_url": "https://www.apollotheater.org/events",
+ "robots_disallowed": false,
+ "find": {
+  "apollotheater.org/events/[a-z0-9-]*": [],
+  "ld.json": [],
+  "page=[0-9]*": [
+   "page="
+  ],
+  "[a-z]*ticket[a-z]*\\.[a-z.]*/[a-zA-Z0-9/_?=-]*": [],
+  "href=.[^>]*events[^>]*": [
+   "href=\"/ticket-and-events\" class=\"no-underline\"",
+   "href=\"/ticket-and-events\" class=\"nav_menu_link hide w-nav-link\"",
+   "href=\"/ticket-and-events\" class=\"footer_main-link text-size-medium\"",
+   "href=\"/ticket-and-events\" class=\"check-out-more-events\""
+  ]
+ },
+ "matches": {
+  "Jan": [],
+  "Jan :: text": []
+ },
+ "external_links": [
+  "apollotheater.shop/",
+  "www.apollotheater.shop/",
+  "x.com/ApolloTheater",
+  "www.instagram.com/apollotheater/",
+  "www.facebook.com/ApolloTheater/",
+  "www.youtube.com/user/apollotheater",
+  "www.tiktok.com/@apollotheater"
+ ],
+ "iframes": []
+}
