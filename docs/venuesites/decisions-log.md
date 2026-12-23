@@ -92,3 +92,11 @@
 - **Festival passes (Waverly, 2026-12-21):** the map wants events at venues, not categories or festival groupings. A multi-venue festival pass a venue's page lists but sells elsewhere (NYC Winter Jazzfest at Williamsburg Music Center, VenuePilot) is out of scope for a collector's recall.
 
 - 2026-12-23 (Waverly): DICE rules: other acts follow the page order after flagged headliners; DICE tickets that are only $0 (RSVP) are marked free (replaces checker rule pd1; 'From free' with paid tiers stays unmarked); when DICE shows only doors, start = the doors time. `dice_venue` v7.
+
+- 2026-12-23 (Waverly, vet-venue-map-work, QUEUE jf-6): NYC Jazz Record calendar lines written `"Event name" with Act` gave
+  the performer "with Act" (54 Below, The Pocket, The Red Pavilion, Dizzy's Club in December). `njr_items()` now drops a
+  "with" that comes right after a quoted event name; a name starting "With" on an unquoted line is kept (rule E-NJR3,
+  tests in `tests/test_price_and_njr.py`). The fixed December copy was cleaned by hand in `app/app.json` (9 events) and
+  `linking/event_points.geojson` (8 points); its parquet files and `run_carried.csv` still hold the old names, so
+  `scripts/rebuild_december.sh` would bring them back.
+

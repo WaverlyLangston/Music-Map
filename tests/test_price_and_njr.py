@@ -61,3 +61,20 @@ def test_ticketweb_title_cleaned():
     from musicmap.events.collectors import clean_platform_title
     assert clean_platform_title("Tickets for Chris Botti | TicketWeb - Blue Note Jazz Club in New York, US") == "Chris Botti"
     assert clean_platform_title("Chris Botti") == "Chris Botti"
+
+
+def test_njr_quoted_name_then_with_drops_the_joining_word():
+    (_, perfs), = njr_items('"Christmas" with Jane Monheit', "7, 9 pm", None, "2026-12-19")
+    assert [p["name"] for p in perfs] == ["Jane Monheit"]
+    (item, perfs), = njr_items('"Under the Mistletoe: A Late-Night Christmas in New York" with Corinne', "9:30 pm",
+                               None, "2026-12-23")
+    assert item["ev"]["title"] == "Under the Mistletoe: A Late-Night Christmas in New York"
+    assert [p["name"] for p in perfs] == ["Corinne"]
+    (_, perfs), = njr_items('"Ugly Holiday Sweater Party" with Marcus Printup Group + Riza Printup', "7 pm", None,
+                            "2026-12-23")
+    assert [p["name"] for p in perfs] == ["Marcus Printup Group + Riza Printup"]
+
+
+def test_njr_unquoted_name_starting_with_with_is_kept():
+    (_, perfs), = njr_items("With Others Trio", "8 pm", None, "2026-12-01")
+    assert [p["name"] for p in perfs] == ["With Others Trio"]

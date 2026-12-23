@@ -478,6 +478,8 @@ def njr_items(who: str, times_text: str, price: str | None, date: str):
     for i, (act, ts) in enumerate(plan):
         m = NJR_QUOTED.match(act)
         title, ptext = (m.group(1), m.group(2) or "") if m else (act, act)
+        if m:   # '"Event" with A, B': the "with" only joins the names to the event name (E-NJR3)
+            ptext = re.sub(r"^with\s+", "", ptext, flags=re.I)
         names = njr_performers(ptext) if ptext else []
         start = None
         if ts:   # a first set after midnight is on the next calendar day (the listing date stays the night)

@@ -23,7 +23,6 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 | jf-2 | Check Blue Note, Wonderville, Freddy's Bar and Barbès after their 2026-12-17 repairs; look at Mercury Lounge's two fixed shows (January 2 Two Headed Girl, January 29 Danz CM), and check a small sample per other platform | cloud | fetch | open | The seven changed collectors are checked; save samples in `scrapercheck/samples/` | [report](janfeb-2027-report.md) |
 | jf-3 | Early January re-run of late listers: the venues and sources named in the report, NYC Jazz Record first, and Eventbrite (new lineup reading, 2026-12-17); then rebuild | cloud | none | open | After January 2 | [report](janfeb-2027-report.md) |
 | jf-5 | amNY and Brooklyn Paper calendars read only the first days of a month (13 and 9 rows, same in December) | cloud | none | open | Page through the rest of the calendar | [report](janfeb-2027-report.md) |
-| jf-6 | NYC Jazz Record calendar: a name after a quoted event name keeps a leading "with" ("with Corinne" at 54 Below, The Pocket, The Red Pavilion, Dizzy's Club in December) | cloud | none | checked-out cloud (vet-venue-map-work), 2026-12-23 | Waverly approved 2026-12-23: fix `njr_items()`, add a test, clean the December archive names; then ready for a rebuild | [decisions](venuesites/decisions-log.md) |
 
 ## 2. Waiting on Waverly
 | id | Item | Owner | Access | Status | Next step | Links |
@@ -163,6 +162,7 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 ## Done
 | id | Item | Done | Result |
 |---|---|---|---|
+| jf-6 | NYC Jazz Record calendar: leading "with" in names after a quoted event name | done 2026-12-23 | Fixed in `njr_items()` with tests (vet-venue-map-work, Waverly approved); December copy cleaned by hand (9 events); shows on the next rebuild; the January calendar (jf-3) reads clean ([decisions](venuesites/decisions-log.md)) |
 | side-76e0e3 | 54 Below `v_76e0e3ba076d` | done 2026-12-21 | Accepted (vet-venue-map-work) after reading event pages: 115/115 shows, every sampled field right, stable; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_76e0e3ba076d.md)) |
 | side-8516db | Lincoln Center Presents `v_8516db36f2c9` | done 2026-12-21 | Accepted (vet-venue-map-work) after moving to the series page: 26/26 music events, 27/27 rows right, stable; moved to `config/venuesites/`. v5 2026-12-22: shows filed under their own hall (Atrium, Clark Studio, Geffen accepted as rooms; Alice Tully waits for a checkable show) ([acceptance](venuesites/acceptance/v_8516db36f2c9.md)) |
 | d-10 | The Bitter End `v_2eb63c71f7e1` | done 2026-12-21 | Accepted (vet-venue-map-work): venuepilot v5 reads "W/FW/", hyphen and featuring support lines in billing order, title act leads (Waverly 2026-12-21); 48/48 shows, 25/25 sampled rows right on every field after one fix, stable ([acceptance](venuesites/acceptance/v_2eb63c71f7e1.md)) |
