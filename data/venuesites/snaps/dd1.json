@@ -1,0 +1,22 @@
+{
+ "url": "https://dice.fm/_next/static/chunks/0_jt2uem843mw.js",
+ "status": 200,
+ "final_url": "https://dice.fm/_next/static/chunks/0_jt2uem843mw.js",
+ "robots_disallowed": false,
+ "raw": {
+  "loadMore": [
+   "rgin-top: 64px; } } `;e.s([\"default\",0,({events:e,hasMore:a,eventDates:{allEvents:i,eventsByDate:u,hasAllEvents:l,loadAllEvents:d,hasMorePast:C,loadMorePast:P,...k},renderEventList:T,calendarTestIdPrefix:j})=>{let{t:O}=(0,n.useTranslation)(),{tc:S}=(0,f.default)(),[D,E]=(0,r.useState)(null),[U,A]=(0,r.useState)(!1),[N,W]=(0,r.useState)({upcoming:!1,past:!1}),Y=(0,r.useRef)({upcoming:!1,past:!1}),q={upcoming:k.loading||N.upcoming,past:N.past},H=c(i.past,{pageSize:6,hasMoreRemote:C}),L={upcoming:U?i.upcoming:e.upcoming,past:H.visible},z={upcoming:a.upcoming&&!U,past:H.hasMore},I=async e=>{if(Y.current[e])return;let t=\"upcoming\"===e?()=>A(!0):H.showMore;if(l&&\"upcoming\"===e||\"past\"===e&&H.visible.length<i.past.length)return void t();Y.current[e]=!0;try{W(t=>({...t,[e]:!0})),await (\"past\"===e?P:d)()&&t()}catch(e){console.error(e)}finally{Y.current[e]=!1,W(t=>({...t,[e]:!1}))}},F=(0,r.useMemo)(()=>{var e;return e=u.upcoming,Object.entries(u.past).reduce((e,[t,r])=>({...e,[t]:[...e[t]||[],...r]}),e)},[u]),R={upcoming:O(L.past.length>0?\"venue_",
+   "nally{p.current===e&&(p.current=null)}},[a,b,e]);return{allEvents:y,eventsByDate:x,loading:w,hasAllEvents:v,loadAllEvents:M,hasMorePast:b.hasMorePast,loadMorePast:_}},\"pastBatchFrom\",0,function(e){return a(e)??{lists:{upcoming:[],past:[]},hasMorePast:!1}},\"profileEventListsFrom\",0,a],1783),e.s([\"default\",0,function(e){return(0,t.useMemo)(()=>{let t=e?.find(({key:e})=>\"upcoming\"===e),r=a(e??[]);return{upcomingSection:t,firstPageEvents:r?.lists??{upcoming:[],past:[]},hasMore:{upcoming:!!t?.load_more,past:r?.hasMorePast??!1}}},[e])}],588079);var i=e.i(968946),o=e.i(36119),u=e.i(152691),l=e.i(52265),s=e.i(560936),d=e.i(71145),f=e.i(842999),c=e.i(158061);e.i(280992);var m=e.i(965864);e.i(412573);var h=e.i(417299),p=e.i(569991),g=e.i(202201),v=e.i(908390),w=e.i(391488),b=e.i(959880),y=e.i(234971);let x=(0,t.memo)(({event:e,trackPreviewProps:r,fade:a})=>{let{i18n:n}=(0,h.useTranslation)(),o=(0,t.useMemo)(()=>r&&(0,b.createTrackEventImpression)(r),[r]),u=(0,t.useCallback)(e=>{(0,b.track)({key:\"event_clicked\",props:{...r,event_id:e.id,impression_id:e."
+  ]
+ },
+ "find": {
+  "./api/[a-zA-Z0-9/_.-]*": [],
+  "loadMore[a-zA-Z]*": [
+   "loadMorePast"
+  ],
+  "page.size.": []
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
