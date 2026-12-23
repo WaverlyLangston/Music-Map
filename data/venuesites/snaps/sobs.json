@@ -1,0 +1,32 @@
+{
+ "url": "https://sobs.com/",
+ "status": 200,
+ "final_url": "https://sobs.com/",
+ "robots_disallowed": false,
+ "find": {
+  "eventbrite[a-z0-9./_-]*": [],
+  "dice.fm[a-z0-9./_-]*": [],
+  "ticket[a-z0-9./_-]*": [],
+  "/events?/[a-z0-9-]*": [
+   "/events/home-alone-a-night-of-christmas-jazz",
+   "/events/caribbean-glow-rave-dancehall-vs-soca-dec-25-2026",
+   "/events/baila-bachata-holiday-party-dance-class-happy-hour-dec-26-2026",
+   "/events/sounds-of-bollywood-desi-saturdays-dec-26-2026",
+   "/events/smash-bros-ultimate-tournament-holiday-party",
+   "/events/errol-holden-dec-30-2026-2"
+  ],
+  "calendar[a-z0-9/-]*": [
+   "calendar/",
+   "calendar-event-line"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "www.google.com/maps",
+  "www.instagram.com/sobsnyc/",
+  "www.facebook.com/SobsNYC/",
+  "www.tiktok.com/@sobsnyc",
+  "www.youtube.com/@SOBsNYC"
+ ],
+ "iframes": []
+}
