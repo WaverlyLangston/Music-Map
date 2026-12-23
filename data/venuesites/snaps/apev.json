@@ -1,0 +1,42 @@
+{
+ "url": "https://www.apollotheater.org/event/best-of-the-apollo",
+ "status": 200,
+ "final_url": "https://www.apollotheater.org/event/best-of-the-apollo",
+ "robots_disallowed": false,
+ "raw": {
+  "ld.json": [
+   "Break).join(' '); const line2 = words.slice(bestBreak).join(' '); el.innerHTML = line1 + '<br>' + line2; }); </script> <script type=\"application/ld+json\"> { \"@context\": \"https://schema.org\", \"@type\": \"Event\", \"name\": \"Best of The Apollo\", \"description\": \"Celebrate legendary talent at Best of the Apollo, a thrilling showcase of standout performers from Amateur Night, honoring rising stars and Apollo\u2019s iconic legacy.\", \"image\": \"https://cdn.prod.website-files.com/66149f879619e045e04cf32a/69a85b06fe3e46d9c6ace3f5_BOTA_Web.avif\", \"startDate\": \"Apr 26, 2026\", \"doorTime\": \"6:00 PM \", \"eventStatus\": \"https://schema.org/EventScheduled\", \"eventAttendanceMode\": \"https://schema.org/OfflineEventAttendanceMode\", \"location\": { \"@type\": \"Place\", \"name\": \"The Howard Theatre, Washington, D.C.\", \"address\" : { \"@type\": \"PostalAddress\", \"streetAddress\": \"\", \"addressLocality\": \"New York\", \"addressRegion\": \"NY\", \"postalCode\": \"10027\", \"addressCountry\": \"US\" } }, \"offers\": { \"@t"
+  ],
+  "startDate": [
+   "e(slideContent); } // Add a new slide with the \"See More\" link //addSlide(); $.each($(\".date-info-red\"), function (i, dateinfo) { const startDate = $(\"div.start-date-info\", dateinfo).text(); const endDate = $(\"div.end-date-info\", dateinfo).text(); if (startDate == endDate) { $(dateinfo).hide(); } }); $.each($(\".event-description-content\"), function (i, event) { const eventDescription = $(this).text(); var result = eventDescription.replace(/(<([^>]+)>)/gi, \"\"); $(this).text(result.substring(0, 165) + \"...\"); }); }//end of class check }); // end of slider event </script> <script> $( \".w-button\" ).wrapInner( \"<span></span>\"); $( document ).ready(() => { $(\".nav_menu_submenu\").removeAttr( \"role\" ); $(\".nav_menu_submenu\").removeAttr( \"tabindex\" ); $(\".nav_menu_submenu\").removeAttr( \"aria-expanded\" ); $('[data-analytics=\"buy-ticket\"]').click(function() { dataLayer.push({ event: 'Buy Tickets Clicked', event_name: $(this).data('eventName'), ",
+   "i, dateinfo) { const startDate = $(\"div.start-date-info\", dateinfo).text(); const endDate = $(\"div.end-date-info\", dateinfo).text(); if (startDate == endDate) { $(dateinfo).hide(); } }); $.each($(\".event-description-content\"), function (i, event) { const eventDescription = $(this).text(); var result = eventDescription.replace(/(<([^>]+)>)/gi, \"\"); $(this).text(result.substring(0, 165) + \"...\"); }); }//end of class check }); // end of slider event </script> <script> $( \".w-button\" ).wrapInner( \"<span></span>\"); $( document ).ready(() => { $(\".nav_menu_submenu\").removeAttr( \"role\" ); $(\".nav_menu_submenu\").removeAttr( \"tabindex\" ); $(\".nav_menu_submenu\").removeAttr( \"aria-expanded\" ); $('[data-analytics=\"buy-ticket\"]').click(function() { dataLayer.push({ event: 'Buy Tickets Clicked', event_name: $(this).data('eventName'), event_date: $(this).data('eventDate') }) }) $('form').submit(function(evt) { if ($(this).a"
+  ],
+  "Doors": [
+   "etails_left-content body-text-25-white text-weight-medium no-max-w\"><div class=\"event-details_container\"><div class=\"event-details_list-details\"><div>Doors Open<br/></div><div>6:00 PM </div></div><div class=\"event-details_list-details\"><div>Show Starts</div><div>7:00 PM </div></div><div class=\"event-details_list-details w-condition-invisible\"><div>Ages<br/></div><div class=\"w-dyn-bind-empty\"></div></div><div class=\"event-details_list-details\"><div>Where<br/></div><div>The Howard Theatre, Washington, D.C.</div></div><div class=\"event-details_list-details\"><div>Price<br/></div><div><div>Starting at $100</div><div class=\"text-size-1rem w-condition-invisible w-dyn-bind-empty\"></div><div class=\"w-condition-invisible w-dyn-bind-empty\"></div></div></div><div class=\"event-details_list-details\"><div>Share<br/></div><div class=\"event-details_social-links\"><a data-platform=\"twitter\" href=\"#\" class=\"social-links w-inline-block\"><div id=\"XshareButton\" class=\"w-embed\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 17 17\" fill=\"none\" xmlns=\"http://www.w3.org/2",
+   "etails_left-content body-text-25-white text-weight-medium no-max-w\"><div class=\"event-details_container\"><div class=\"event-details_list-details\"><div>Doors Open<br/></div><div>6:00 PM </div></div><div class=\"event-details_list-details\"><div>Show Starts</div><div>7:00 PM </div></div><div class=\"event-details_list-details w-condition-invisible\"><div>Ages<br/></div><div class=\"w-dyn-bind-empty\"></div></div><div class=\"event-details_list-details\"><div>Where<br/></div><div>The Howard Theatre, Washington, D.C.</div></div></div><div class=\"event-details_container w-condition-invisible\"><div class=\"event-details_list-details\"><div>Event Date<br/></div><div>April 26, 2026</div></div><div class=\"event-details_list-details\"><div>Event Time<br/></div><div>7:00 PM </div></div><div class=\"event-details_list-details w-condition-invisible\"><div>Awards Presentation &amp; Concert<br/></div><div class=\"w-dyn-bind-empty\"></div></div><div class=\"event-details_list-details\"><div>Dinner &amp; Dancing<br/></div><div class=\"w-dyn-bind-empty\"></div></div><div class"
+  ]
+ },
+ "find": {
+  "ticketmaster.com/[a-zA-Z0-9/_?=-]*": [
+   "ticketmaster.com/explore/18th-annual-fire-this-time-festival",
+   "ticketmaster.com/"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "apollotheater.shop/",
+  "www.unionstagepresents.com/shows/the-apollo-x-the-howard-theatre-present-best-of-the-apollo-26-apr-a73c0",
+  "www.instagram.com/apollotheater/",
+  "www.youtube.com/user/apollotheater",
+  "share.google/AUGABthc3Dbzc0BKY",
+  "www.apollotheater.shop/",
+  "apollo.formstack.com/forms/halfoffharlem24form",
+  "www.ticketmaster.com/explore/18th-annual-fire-this-time-festival",
+  "apollo.ungerboeck.com/prod/emc00/PublicSignIn.aspx",
+  "www.ticketmaster.com/",
+  "x.com/ApolloTheater",
+  "www.facebook.com/ApolloTheater/",
+  "www.tiktok.com/@apollotheater"
+ ],
+ "iframes": []
+}
