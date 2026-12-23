@@ -1,2 +1,2 @@
-snap,lprhome|https://lpr.com/|find:lpr_events/[a-z0-9-]*|raw:odezenne+snap,lprodz|https://lpr.com/lpr_events/odezenne26nyc/|raw:urchase|find:href=.https://kyd[a-z.]*/[a-zA-Z0-9/_-]*
-(First line = jobs for the venuesites workflow. 2026-12-23T20:24:38Z)
+snap,lprkeys|https://lpr.com/wp-json/wp/v2/lpr_events?per_page=1|find:.[a-zA-Z_]*.:.{0}[\[{"0-9tfn]|raw:.meta.:|raw:.acf.:+snap,lprodzf|https://lpr.com/wp-json/wp/v2/lpr_events?slug=odezenne26nyc|raw:.date.:|raw:.modified.:
+(First line = jobs for the venuesites workflow. 2026-12-23T20:26:29Z)
