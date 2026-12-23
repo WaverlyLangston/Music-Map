@@ -100,3 +100,5 @@
   `linking/event_points.geojson` (8 points); its parquet files and `run_carried.csv` still hold the old names, so
   `scripts/rebuild_december.sh` would bring them back.
 
+
+- 2026-12-23 (Waverly): a show's start is the time presented to ticket buyers, or the time most of the event's sources give. A doors time is not a start. (Drom's Fanoos Ensemble, Jan 18: 18:00 from dromnyc.com and DICE's event data; the DICE page shows only doors 17:30.)
