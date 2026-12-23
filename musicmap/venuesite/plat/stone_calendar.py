@@ -7,6 +7,8 @@ Config: `base_url` (default http://www.thestonenyc.com/calendar.php), optional `
 window's months worked out from today). A night with two times gives one event per time.
 v2: the page is Windows-1252, read as bytes and decoded so (accented names); times like '8:30 & 10 pm' share
 the last am/pm.
+v3: each span.time starts a new set on the same night (a night with two sets, each with its own name and players,
+is two events, never one merged row).
 """
 from __future__ import annotations
 
@@ -17,7 +19,7 @@ from bs4 import BeautifulSoup
 
 from .. import adapters as AD
 
-VERSION = 2
+VERSION = 3
 PLAYER = re.compile(r"\s*([^()]+?)\s*\(([^)]*)\)")
 
 
@@ -51,9 +53,13 @@ def parse(html: str, year: int, month: int, page_url: str, fetched_at: str | Non
         if cls == "date":
             m = re.match(r"(\d{1,2})/(\d{1,2})", txt)
             cur = None
-            if m and int(m.group(1)) == month:
-                cur = {"date": date(year, month, int(m.group(2))).isoformat(), "times": "", "title": "", "text": "", "desc": ""}
+            day = date(year, month, int(m.group(2))).isoformat() if m and int(m.group(1)) == month else None
+            if day:
+                cur = {"date": day, "times": "", "title": "", "text": "", "desc": ""}
                 out.append(cur)
+        elif cls == "time" and cur is not None and (cur["times"] or cur["title"] or cur["text"]):
+            cur = {"date": cur["date"], "times": txt, "title": "", "text": "", "desc": ""}   # a second set that night
+            out.append(cur)
         elif cur is not None:
             key = {"time": "times", "calendarname": "title", "text": "text", "description": "desc"}[cls]
             cur[key] = (cur[key] + " " + txt).strip()

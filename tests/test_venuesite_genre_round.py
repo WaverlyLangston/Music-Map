@@ -211,3 +211,12 @@ def test_stone_split_times():
     assert sc.split_times("8:30 pm") == ["8:30 pm"]
     assert sc.split_times("8:30 & 10 pm") == ["8:30 pm", "10 pm"]
     assert sc.split_times("") == []
+
+
+def test_stone_two_sets_one_night():
+    from musicmap.venuesite.plat import stone_calendar as sc
+    h = ('<span class="date">1/27 Wednesday</span><span class="time">8:30 pm</span><span class="calendarname">SOLO</span>'
+         '<span class="text">Ned Rothenberg (reeds)</span><span class="time">10 pm</span><span class="calendarname">TRIO</span>'
+         '<span class="text">Ned Rothenberg (reeds) Billy Martin (drums) Shahzad Ismaily (bass)</span>')
+    it = sc.parse(h, 2027, 1, "u", None)
+    assert [(i["title"], i["time_text"], len(i["performers"])) for i in it] == [("SOLO", "8:30 pm", 1), ("TRIO", "10 pm", 3)]
