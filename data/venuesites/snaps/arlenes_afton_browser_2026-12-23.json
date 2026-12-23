@@ -1,0 +1,286 @@
+{
+ "url": "https://aftontickets.com/api/get-events?key=7ef789c3602916d884a0b4d41896d674",
+ "checked_at": "2026-12-23T15:50:00Z",
+ "checked_by": "vet-venue-map-work (cloud browser), QUEUE w-arlenes",
+ "how": "Opened the API address directly in the cloud browser. The first load ran a silent browser check (no box or puzzle), then the page showed the JSON. The embedded widget on arlenesgrocerynyc.com/upcoming-events still showed 'Events are not onsale yet!' in the same browser, even after the API had opened.",
+ "response_meta": {
+  "total_records": 29,
+  "per_page": 50,
+  "current_page": 1,
+  "next_page_url": null,
+  "venue_name": "Arlene's Grocery",
+  "time_zone_short_code": "EST",
+  "ticket_type": "GA",
+  "all_sold_out_false": true
+ },
+ "notes": [
+  "Times are local New York times (EST) with no offset.",
+  "Jan 11 (1g9gl1qwx8) has door_time 00:00 while start is 19:00; treat that door time as missing.",
+  "Dec 29 is live band karaoke (already ruled out as karaoke from DoNYC).",
+  "Some lineups end in 'TBD'; some titles are 'X Presents: ...' or 'NYE EVE! w/ ...'.",
+  "Fields per event in the API: event_type, event_id, event_name, event_date, start_time, end_time, door_time, time_zone_short_code, hide_start_time, display_door_start_time, entry_type, show_end_time, venue_name, event_img_url, buy_ticket_url, group_id, city, state_abbreviation, ticket_type, sold_out, min_price, max_price."
+ ],
+ "events": [
+  {
+   "event_id": "8qj4d208jm",
+   "start_time": "2026-12-23 19:00",
+   "door_time": "2026-12-23 18:30",
+   "event_name": "Gabi Wednesday / Naeemah Maddox / Catherine Berdie",
+   "min_price": 15,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/8qj4d208jm"
+  },
+  {
+   "event_id": "3px8go21j1",
+   "start_time": "2026-12-27 19:00",
+   "door_time": "2026-12-27 18:30",
+   "event_name": "Sons of Mercury / Starry Eyes / Devon Braxton",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/3px8go21j1"
+  },
+  {
+   "event_id": "1o91nr3yje",
+   "start_time": "2026-12-28 19:00",
+   "door_time": "2026-12-28 18:30",
+   "event_name": "Gwale / Harlee Torres / lionheart5000 / Sea Gloss",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/1o91nr3yje"
+  },
+  {
+   "event_id": "27x0338oxd",
+   "start_time": "2026-12-29 20:00",
+   "door_time": "2026-12-29 19:00",
+   "event_name": "Live Band Karaoke with The Nakatomi5 - 3 YEAR ANNIVERSARY!",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/27x0338oxd"
+  },
+  {
+   "event_id": "57jml1o89v",
+   "start_time": "2026-12-30 18:30",
+   "door_time": "2026-12-30 18:00",
+   "event_name": "NYE EVE! w/ Something Blue/Hey Again/Rescue Pets/Jessica Woodlee",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/57jml1o89v"
+  },
+  {
+   "event_id": "3px8go3nj1",
+   "start_time": "2026-12-31 21:30",
+   "door_time": "2026-12-31 20:00",
+   "event_name": "NEW YEAR'S EVE w/ Summer Fling",
+   "min_price": 15,
+   "max_price": 75,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/3px8go3nj1"
+  },
+  {
+   "event_id": "3rx7547r91",
+   "start_time": "2027-01-04 19:00",
+   "door_time": "2027-01-04 18:30",
+   "event_name": "Alex Van Tassel / Fiona Magee / Sofia Devitt / TBD",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/3rx7547r91"
+  },
+  {
+   "event_id": "68x2nrzyxg",
+   "start_time": "2027-01-05 19:00",
+   "door_time": "2027-01-05 18:30",
+   "event_name": "Solid Copy / The Blanket Forts / Mūlghī / Jeff Petesica",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/68x2nrzyxg"
+  },
+  {
+   "event_id": "qpxvngo29e",
+   "start_time": "2027-01-06 19:00",
+   "door_time": "2027-01-06 18:30",
+   "event_name": "Sie Canela / Madi Task / Gentle Men / Sarah Cowan",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/qpxvngo29e"
+  },
+  {
+   "event_id": "nvjq31eoxo",
+   "start_time": "2027-01-07 19:00",
+   "door_time": "2027-01-07 18:30",
+   "event_name": "Sarah Orloff Birthday Show ft. King Tyrant, Turbo Goth, & Tara Vino",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/nvjq31eoxo"
+  },
+  {
+   "event_id": "gl9e7pn1x5",
+   "start_time": "2027-01-08 19:00",
+   "door_time": "2027-01-08 18:30",
+   "event_name": "Jonnie Rockit, BATES, Alright Junior",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/gl9e7pn1x5"
+  },
+  {
+   "event_id": "8qj4d4l7jm",
+   "start_time": "2027-01-09 19:00",
+   "door_time": "2027-01-09 18:30",
+   "event_name": "softspill, Interzone, Lexi & The Losers, The Breaks",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/8qj4d4l7jm"
+  },
+  {
+   "event_id": "27x03zroxd",
+   "start_time": "2027-01-10 19:00",
+   "door_time": "2027-01-10 18:30",
+   "event_name": "Early Days / Blevins / SUNSKIP / christa guzmán",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/27x03zroxd"
+  },
+  {
+   "event_id": "1g9gl1qwx8",
+   "start_time": "2027-01-11 19:00",
+   "door_time": "2027-01-11 00:00",
+   "event_name": "Blue Cows / Friend Crush / MARIMACHA / Studio G",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/1g9gl1qwx8"
+  },
+  {
+   "event_id": "lwxzg6z1jp",
+   "start_time": "2027-01-12 19:00",
+   "door_time": "2027-01-12 18:30",
+   "event_name": "Grace Lionato / Nora Baier / Natalie Nicole / Grace Blue",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/lwxzg6z1jp"
+  },
+  {
+   "event_id": "27x03zn5xd",
+   "start_time": "2027-01-13 19:00",
+   "door_time": "2027-01-13 18:30",
+   "event_name": "Last Second Dropout / DAZIES / An Ugly Death / Zoe August",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/27x03zn5xd"
+  },
+  {
+   "event_id": "1qjwwrvyj7",
+   "start_time": "2027-01-15 19:00",
+   "door_time": "2027-01-15 18:30",
+   "event_name": "Killcode, David Shaw & The Round Trip, Newborn Kings, Love & Murder",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/1qjwwrvyj7"
+  },
+  {
+   "event_id": "27x037g8xd",
+   "start_time": "2027-01-16 19:00",
+   "door_time": "2027-01-16 18:30",
+   "event_name": "Dr. Boat, Emi Sora, Izzy Maher, Kate Barlow",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/27x037g8xd"
+  },
+  {
+   "event_id": "8qj4d2g8jm",
+   "start_time": "2027-01-17 20:00",
+   "door_time": "2027-01-17 19:30",
+   "event_name": "Michael T Presents: Bowie 80th Birthday Floor Show",
+   "min_price": 25,
+   "max_price": 30,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/8qj4d2g8jm"
+  },
+  {
+   "event_id": "k3xded3m9w",
+   "start_time": "2027-01-19 19:00",
+   "door_time": "2027-01-19 18:30",
+   "event_name": "Arrlo / Calling Margaret / Frances Willow / TBD",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/k3xded3m9w"
+  },
+  {
+   "event_id": "3rx75ep091",
+   "start_time": "2027-01-24 19:00",
+   "door_time": "2027-01-24 18:30",
+   "event_name": "Danny Singh / King Fear / Old Father Eternity / TBD",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/3rx75ep091"
+  },
+  {
+   "event_id": "el950g23j2",
+   "start_time": "2027-01-25 19:00",
+   "door_time": "2027-01-25 18:30",
+   "event_name": "Village Pickers / Food Court People / TBD",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/el950g23j2"
+  },
+  {
+   "event_id": "lwxzg6kojp",
+   "start_time": "2027-01-26 19:00",
+   "door_time": "2027-01-26 18:30",
+   "event_name": "Anaïs & The Hoops / Ella Blankenship / Nathan Mattingly / NOUR",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/lwxzg6kojp"
+  },
+  {
+   "event_id": "1o91nrw2je",
+   "start_time": "2027-01-27 19:00",
+   "door_time": "2027-01-27 18:30",
+   "event_name": "PUNK NIGHT: Luvr Girl / Mars & The Other Planets / RETROSEX / WARHEAD",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/1o91nrw2je"
+  },
+  {
+   "event_id": "p79pp3559k",
+   "start_time": "2027-02-02 19:00",
+   "door_time": "2027-02-02 18:30",
+   "event_name": "Lost Children & Other Problems / Lawns / TBD",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/p79pp3559k"
+  },
+  {
+   "event_id": "57jml1mr9v",
+   "start_time": "2027-02-10 19:00",
+   "door_time": "2027-02-10 18:30",
+   "event_name": "Cheap Steak / Yocto & Yotta / Alligator Noise / Bottlerocket",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+  },
+  {
+   "event_id": "el950gq8j2",
+   "start_time": "2027-02-27 19:00",
+   "door_time": "2027-02-27 18:30",
+   "event_name": "Mouthy Baby, Sans Patrie, Daisymaker, Union Sound",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/el950gq8j2"
+  },
+  {
+   "event_id": "68x2nrmyxg",
+   "start_time": "2027-04-07 20:00",
+   "door_time": "2027-04-07 19:30",
+   "event_name": "Cristina Noujaim Presents: Goddess of Spring Tour",
+   "min_price": 20,
+   "max_price": 20,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/68x2nrmyxg"
+  },
+  {
+   "event_id": "lwxzglm2jp",
+   "start_time": "2027-04-30 19:00",
+   "door_time": "2027-04-30 18:30",
+   "event_name": "Blink180Who?, Paper Lanterns, Red Hot Chili Jam, Serve the Servants",
+   "min_price": 10,
+   "max_price": 15,
+   "buy_ticket_url": "https://aftontickets.com/event/buyticket/lwxzglm2jp"
+  }
+ ]
+}
