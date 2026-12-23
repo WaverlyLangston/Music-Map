@@ -146,6 +146,25 @@ def title_lineup(title: str) -> list[str]:
     return out
 
 
+def _find_perm(o, perm: str, depth: int = 0):
+    """The dict in a DICE page's data whose perm_name (or url) is this event's."""
+    if depth > 12:
+        return None
+    if isinstance(o, dict):
+        if (o.get("perm_name") == perm or str(o.get("url") or "").endswith(perm)) and (o.get("dates") or o.get("date")):
+            return o
+        for v in o.values():
+            r = _find_perm(v, perm, depth + 1)
+            if r:
+                return r
+    elif isinstance(o, list):
+        for v in o:
+            r = _find_perm(v, perm, depth + 1)
+            if r:
+                return r
+    return None
+
+
 def _dice(q, card: dict) -> dict | None:
     """A See Tickets link that serves a DICE event page: read it as `dice_venue` reads DICE event pages."""
     import json as _json
@@ -159,6 +178,9 @@ def _dice(q, card: dict) -> dict | None:
         except ValueError:
             st = None
     ev = pp.get("event") or pp.get("eventData") or ((st or {}).get("event") if isinstance(st, dict) else None)
+    if not isinstance(ev, dict):
+        m = re.search(r'rel="canonical" href="https://dice\.fm/event/([^"?]+)', q.body or "")
+        ev = _find_perm(pp, m.group(1)) if m else None
     if not isinstance(ev, dict):
         return None
     if isinstance(st, dict) and isinstance((st.get("event") or {}).get("lineup"), list):
@@ -199,6 +221,11 @@ def collect(ctx, cfg: dict) -> list[dict]:
         q = ctx.get(c["url"])
         if q.ok and ("dice.fm" in (q.url or "") or _is_dice(q.body)):
             it = _dice(q, c)
+            if it is None:     # DICE data not found: keep the show from the list, with no time
+                ctx.stats.setdefault("notes", []).append("seetickets_wl: dice page keys " + str(list(((((__import__("musicmap.venuesite.plat.dice_venue", fromlist=["x"]).next_data(q.body) or {}).get("props") or {}).get("pageProps") or {}).keys()))[:300])
+                it = {"title": c.get("title") or "", "date": c["date"], "start": None, "event_url": c["url"].split("?")[0],
+                      "ticket_url": c["url"].split("?")[0], "ticket_platform": "dice", "source_event_id": c.get("id"),
+                      "source_url": c["url"], "fetched_at": q.fetched_at, "performers": [], "extras": {"seetickets_list_only": True}}
         else:
             it = event(q.body, c, c["url"], q.fetched_at) if q.ok else None
         if it and cfg.get("exclude_ticket_rx") and q.ok:
