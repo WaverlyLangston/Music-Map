@@ -146,6 +146,14 @@ def title_lineup(title: str) -> list[str]:
     return out
 
 
+def _pp_keys(body: str) -> str:
+    from . import dice_venue as dv
+    nd = dv.next_data(body) or {}
+    pp = (nd.get("props") or {}).get("pageProps") or {}
+    st = pp.get("initialState")
+    return (str(sorted(pp.keys())) + " initialState:" + (str(sorted(st.keys())) if isinstance(st, dict) else type(st).__name__))[:400]
+
+
 def _find_perm(o, perm: str, depth: int = 0):
     """The dict in a DICE page's data whose perm_name (or url) is this event's."""
     if depth > 12:
@@ -222,7 +230,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if q.ok and ("dice.fm" in (q.url or "") or _is_dice(q.body)):
             it = _dice(q, c)
             if it is None:     # DICE data not found: keep the show from the list, with no time
-                ctx.stats.setdefault("notes", []).append("seetickets_wl: dice page keys " + str(list(((((__import__("musicmap.venuesite.plat.dice_venue", fromlist=["x"]).next_data(q.body) or {}).get("props") or {}).get("pageProps") or {}).keys()))[:300])
+                ctx.stats.setdefault("notes", []).append("seetickets_wl: dice page keys " + _pp_keys(q.body))
                 it = {"title": c.get("title") or "", "date": c["date"], "start": None, "event_url": c["url"].split("?")[0],
                       "ticket_url": c["url"].split("?")[0], "ticket_platform": "dice", "source_event_id": c.get("id"),
                       "source_url": c["url"], "fetched_at": q.fetched_at, "performers": [], "extras": {"seetickets_list_only": True}}
