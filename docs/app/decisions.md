@@ -246,3 +246,8 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   `compose` and `selectVenue` have separate tokens, so the first routes are worked out behind a tapped venue and return on
   close. `searchVenue` = the venue a search opened, kept through night changes. A venue label that ends up under its own
   card moves out from under it, and labels avoid the "you" dot. e2e `search.spec.ts`.
+- 2026-12-23 (night) — **Waverly: searches are independent (route from the user); two venues in one building: show both; a
+  small "next show" line and "directions" link on the card; closed / silent venues say "no upcoming events listed".**
+  Only two pairs share a pin (Sony Hall / Paramount Times Square, DiMenna / Baryshnikov). `quiet` list: 276 venues; the
+  other ~4,800 core venues rest on one weak music signal (mostly their own site) and would turn ordinary address searches
+  into venue cards, so they stay out (rule A11).

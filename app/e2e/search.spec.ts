@@ -71,7 +71,10 @@ test('a venue without an event: route, and the card says so; the chosen night co
   await input(page).fill(v.address);
   await input(page).press('Enter');
   const card = await shown(page, v);
-  await expect(card.locator('.dcard-none')).toHaveText('No event today');
+  await expect(card.locator('.dcard-none')).toContainText('No event today');
+  await expect(card.locator('.dcard-next')).toContainText('next: ');
+  const box = (await card.boundingBox())!;
+  expect(box.height, 'a small card').toBeLessThan(170);
   await expect(card.locator('.dcard-ev')).toHaveCount(0);
   await shot(page, info, 'search-no-event');
   // the night changes: the searched venue stays, with that night's shows
@@ -110,4 +113,55 @@ test('a neighbourhood that a venue is named after: the place, not the venue', as
   await page.waitForFunction((n) => { const x = (window as any).__tunedin.snapshot(); return x.layoutSeq > n && x.items.length === 3; }, seq, { timeout: 30_000 });
   await expect(page.locator('.search-pin')).toBeVisible();
   await expect(page.locator('#page-map .dcard')).toHaveCount(0);
+});
+
+test('no event today: the next show turns the map to its night; directions link', async ({ page }, info) => {
+  const v = byName('Pangea');
+  await input(page).fill(v.name);
+  await page.locator('.map-suggest-venue', { hasText: v.name }).first().click();
+  const card = await shown(page, v);
+  await expect(card.locator('.dcard-dir')).toHaveAttribute('href', /maps/);
+  const text = (await card.locator('.dcard-next').textContent())!;
+  const day = /next: (\w+ \w+ \d+)/.exec(text)![1];
+  const seq = (await snapshot(page)).layoutSeq;
+  await card.locator('.dcard-next').click();
+  await page.waitForFunction((n) => (window as any).__tunedin.snapshot().layoutSeq > n, seq);
+  await shown(page, v);
+  await expect(page.locator('.night-date span')).toHaveText(day);
+  await expect(card.locator('.dcard-ev').first()).toBeVisible();
+  await shot(page, info, 'search-next');
+});
+
+test('two venues at one address: both on the card, by address and by tap', async ({ page }, info) => {
+  const [a, b] = [byName('Sony Hall'), byName('Paramount Times Square in Generator Hotel')];
+  await geocode(page, '235 WEST 46 STREET, New York, NY', a.lon, a.lat);
+  await input(page).fill('235 W 46 St');
+  await input(page).press('Enter');
+  const card = page.locator('#page-map .dcard');
+  await expect(card.locator('h2')).toHaveCount(2, { timeout: 30_000 });
+  expect(await card.locator('h2').allTextContents(), 'the sooner next show first').toEqual([a.name, b.name]);
+  await settle(page);
+  await shot(page, info, 'search-two-venues');
+  // a night when both have a show: either dot shows both
+  const nights = (id: string) => new Set(EVENTS.filter((e) => e.v === id && e.date > '2026-12-12').map((e) => e.date));
+  const both = [...nights(a.id)].filter((d) => nights(b.id).has(d)).sort()[0];
+  if (!both) return;
+  await page.getByLabel('Choose a night').fill(both);
+  await settle(page);
+  await page.waitForTimeout(1500);
+  await page.evaluate((id) => (window as any).__tunedin.engine.o.onTapVenue(id), a.id);
+  await expect(card.locator('h2')).toHaveCount(2);
+  await expect(card.locator('.dcard-none')).toHaveCount(0);
+  await settle(page);
+  await shot(page, info, 'tap-two-venues');
+});
+
+test('a known venue without listed events', async ({ page }, info) => {
+  await input(page).fill('Café Carlyle');
+  await page.locator('.map-suggest-venue', { hasText: 'Café Carlyle' }).first().click();
+  const card = page.locator('#page-map .dcard');
+  await expect(card.locator('.dcard-none')).toHaveText('No upcoming events listed', { timeout: 30_000 });
+  await page.waitForFunction(() => (window as any).__tunedin.snapshot().routes.length === 1);
+  await settle(page);
+  await shot(page, info, 'search-quiet-venue');
 });

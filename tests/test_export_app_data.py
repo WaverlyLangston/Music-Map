@@ -75,3 +75,14 @@ def test_show_block_is_ready_to_display():
     assert a["link"] == {"href": "https://dice.fm/x", "label": "tickets"}
     assert b["name"] == "Holiday Jam" and b["performers"] == "A, B, C + 1 more" and b["card"] == "A, B"
     assert b["time"] == "time not listed" and b["price"] == "price not listed" and b["link"] is None
+
+
+def test_quiet_venues_need_two_music_listings_and_a_live_site():
+    import pandas as pd
+
+    row = dict(address="1 A St, New York, NY 10001", borough="Manhattan", lat=40.7, lon=-73.9, website=None, site_status="live")
+    core = pd.DataFrame([dict(row, venue_id=i, name=i.upper()) for i in ("a", "b", "c", "d", "e")])
+    core.loc[core.venue_id == "d", "site_status"] = "dead"
+    src = {"a": '["songkick", "donyc"]', "b": '["venue_sites", "songkick"]', "c": '["donyc", "donyc_sitemap"]',
+           "d": '["songkick", "dice"]', "e": '["songkick", "dice"]'}
+    assert [v["id"] for v in ex.quiet_venues(core, src, {"e"})] == ["a"]

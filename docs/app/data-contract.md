@@ -16,6 +16,8 @@ sizes and decisions: [data-pipeline.md](data-pipeline.md).
 All JSON is compact (no whitespace), UTF-8, no NaN.
 
 ## `app/app.json`
+
+`quiet` (2026-12-23): same shape as `venues`; known music venues without a listed event (rule A11), for map search only.
 ```json
 { "generated_at": "2026-12-07T05:00:00Z", "tz": "America/New_York",
   "range": { "from": "2026-12-01", "to": "2026-12-31" },

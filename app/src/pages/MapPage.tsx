@@ -10,7 +10,7 @@ import { Page } from './Page';
 import { SearchBar } from '../components/SearchBar';
 import { NightPicker } from '../components/NightPicker';
 import { VenueSheet } from '../components/EventSheet';
-import { DetailCard, type DetailInfo } from '../components/DetailCard';
+import { DetailCard, type DetailInfo, type VenueShows } from '../components/DetailCard';
 import { detailsInCard } from '../state/details';
 import { session, updatePage, setScroll, type Origin } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
@@ -396,11 +396,19 @@ export function MapPage({ visible }: { visible: boolean }) {
 
   /** Draw the tapped venue's card into its element (before the engine measures and places it). */
   function drawCard(v: Venue, eventId: string | null, info: DetailInfo) {
-    const night = chosenNight(session.value.map.date);
     render(
-      <DetailCard venue={v} events={eventsAt(v, eventId)} info={info} emptyNote={emptyNote(v, night)} onClose={() => closeLayer('map')} />,
+      <DetailCard venues={[v, ...sameBuilding(v)].map((x, k) => showsAt(x, k ? null : eventId))} info={info} onNight={(id, night) => keepVenueOn(id, night)} onClose={() => closeLayer('map')} />,
       getCardHost(),
     );
+  }
+
+  /** Other venues at the same address (Waverly, 2026-12-23: show both): those with a show that night, or all of them
+   * when the address itself was searched. Their dots lie on top of each other, so one tap has to show them all. */
+  function sameBuilding(v: Venue): Venue[] {
+    const d = appData.value;
+    if (!d) return [];
+    const all = session.value.map.searchBuilding && session.value.map.searchVenue === v.id;
+    return venuesAt(d.venues, v.address, lonlat(v)).filter((x) => x.id !== v.id && (all || today.current?.byVenue.has(x.id)));
   }
 
   /** What the card says in place of shows. */
@@ -408,6 +416,21 @@ export function MapPage({ visible }: { visible: boolean }) {
     if (night) return `No event on ${formatDate(night)}`;
     const had = appData.value?.events.events.some((e) => e.v === v.id && nightOf(e) === todayDate());
     return had ? 'No more events today' : 'No event today';
+  }
+
+  function showsAt(v: Venue, eventId: string | null): VenueShows {
+    const events = eventsAt(v, eventId);
+    const next = events.length ? null : nextShow(v);
+    const night = chosenNight(session.value.map.date);
+    return { venue: v, events, note: !events.length && !next ? 'No upcoming events listed' : emptyNote(v, night), next };
+  }
+
+  /** The venue's next night with a show: after the night shown, else the first one coming up. */
+  function nextShow(v: Venue): VenueShows['next'] {
+    const shown = chosenNight(session.value.map.date) ?? todayDate();
+    const own = (appData.value?.events.events ?? []).filter((e) => e.v === v.id && nightOf(e) > todayDate()).sort((a, b) => (nightOf(a) < nightOf(b) ? -1 : nightOf(a) > nightOf(b) ? 1 : compareByStart(a, b)));
+    const e = own.find((x) => nightOf(x) > shown) ?? own[0];
+    return e ? { night: nightOf(e), text: `${formatDate(nightOf(e))}${e.startAt ? `, ${e.show.cardTime}` : ''}` } : null;
   }
 
   /** Free area for a tapped venue's route: room for its card is kept beyond the venue, on the side away from the origin. */
@@ -471,10 +494,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const st = session.value.map;
     if (!d || chosenNight(date) === chosenNight(st.date)) return;
     if (st.searchVenue && st.searchVenue === st.selectedVenue) {
-      updatePage('map', { date: chosenNight(date) });
-      today.current = tonightOr(d);
-      void selectVenue(st.searchVenue, { fit: true });
-      void compose('first', { keepCamera: true });
+      keepVenueOn(st.searchVenue, date);
       return;
     }
     token.current++;
@@ -482,6 +502,17 @@ export function MapPage({ visible }: { visible: boolean }) {
     updatePage('map', { date: chosenNight(date), selectedVenue: null, mode: 'composition', camera: null });
     today.current = tonightOr(d);
     void compose(st.origin?.kind === 'search' ? 'search' : 'first');
+  }
+
+  /** Turn the map to another night and stay with a venue: its card shows that night. */
+  function keepVenueOn(id: string, date: string | null) {
+    const d = appData.value;
+    if (!d) return;
+    const same = session.value.map.searchVenue === id;
+    updatePage('map', { date: chosenNight(date), searchVenue: id, searchBuilding: same && session.value.map.searchBuilding });
+    today.current = tonightOr(d);
+    void selectVenue(id, { fit: true });
+    void compose('first', { keepCamera: true });
   }
 
   function reset() {
@@ -507,7 +538,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     updatePage('map', { searchText: text });
     setMessage(null);
     const d = appData.value;
-    const venues = d ? [...new Set([...addressMatches(d.venues, text), ...venueMatches(d.venues, text)])].slice(0, 5) : [];
+    const venues = d ? [...new Set([...addressMatches(d.venues, text), ...venueMatches(d.venues, text), ...addressMatches(d.quiet, text), ...venueMatches(d.quiet, text)])].slice(0, 5) : [];
     const vs: Suggestion[] = venues.map((v) => ({ kind: 'venue', label: v.name, sub: v.address, lon: v.lon, lat: v.lat, venueId: v.id }));
     setSuggest(vs);
     setSuggestOpen(!!text.trim());
@@ -540,7 +571,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     setMessage(null);
     (document.activeElement as HTMLElement | null)?.blur?.();
     const venue = sg.venueId ? appData.value?.venueById.get(sg.venueId) : venueAtPlace(sg);
-    if (venue) return goToVenue(venue, sg.label);
+    if (venue) return goToVenue(venue, sg.label, !sg.venueId);
     token.current++;
     clearTapped();
     updatePage('map', {
@@ -553,25 +584,28 @@ export function MapPage({ visible }: { visible: boolean }) {
     await compose('search');
   }
 
-  /** The venue at a geocoded address or place name. Two in one building: the one with a show that night, soonest first. */
+  /** The venue at a geocoded address or place name. Of two in one building, the one with the soonest show leads. */
   function venueAtPlace(p: { label: string; lon: number; lat: number }): Venue | null {
     const d = appData.value;
     if (!d) return null;
-    const at = venuesAt(d.venues, p.label, [p.lon, p.lat]);
+    const live = venuesAt(d.venues, p.label, [p.lon, p.lat]);
+    const at = live.length ? live : venuesAt(d.quiet, p.label, [p.lon, p.lat]);
     if (!at.length) {
-      const named = exactVenue(d.venues, p.label.split(',')[0]);
+      const name = p.label.split(',')[0];
+      const named = exactVenue(d.venues, name) ?? exactVenue(d.quiet, name);
       return named && meters([p.lon, p.lat], lonlat(named)) < 400 ? named : null;
     }
     const first = (v: Venue) => today.current?.byVenue.get(v.id)?.[0];
     return at.sort((a, b) => {
       const x = first(a), y = first(b);
-      return x && y ? compareByStart(x, y) : x ? -1 : y ? 1 : 0;
+      if (x || y) return x && y ? compareByStart(x, y) : x ? -1 : 1;
+      return (nextShow(a)?.night ?? '9') < (nextShow(b)?.night ?? '9') ? -1 : 1;
     })[0];
   }
 
-  function goToVenue(v: Venue, label: string) {
+  function goToVenue(v: Venue, label: string, building: boolean) {
     const st = session.value.map;
-    updatePage('map', { searchText: label, searchVenue: v.id });
+    updatePage('map', { searchText: label, searchVenue: v.id, searchBuilding: building });
     if (!st.home || !engine) { requestMapFocus(v.id); return; } // still finding the user: shown once that is known
     const moved = st.origin?.kind === 'search';
     if (moved) {
@@ -589,7 +623,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     if (!q) return;
     const d = appData.value;
     const pick = (v: Venue) => goToSearch({ kind: 'venue', label: v.name, lon: v.lon, lat: v.lat, venueId: v.id });
-    const exact = d ? exactVenue(d.venues, q) : null;
+    const exact = d ? exactVenue(d.venues, q) ?? exactVenue(d.quiet, q) : null;
     if (exact) return pick(exact);
     // the start of a venue's name counts as that venue, unless it is a place of its own ("Williamsburg")
     const top = suggest[0];
@@ -599,7 +633,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       place = await lookup(q);
     } catch {
       if (started) return pick(started);
-      const at = d ? addressMatches(d.venues, q) : [];
+      const at = d ? addressMatches([...d.venues, ...d.quiet], q) : [];
       if (at.length === 1) return pick(at[0]);
       setSuggestOpen(false);
       return say("Address search isn't reachable right now — try a venue name.");
@@ -684,7 +718,7 @@ export function MapPage({ visible }: { visible: boolean }) {
         onScroll={(y) => setScroll('sheet:map', y)}
         venue={selected}
         events={sheetEvents}
-        emptyNote={selected ? emptyNote(selected, night) : undefined}
+        emptyNote={selected ? showsAt(selected, focusEvent).note : undefined}
       />
     </Page>
   );

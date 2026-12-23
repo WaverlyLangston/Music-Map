@@ -101,6 +101,13 @@ origin, closes the dot sheet and redraws the composition with that night's shows
     its dot was tapped. With no event on the night shown, the route is drawn the same and the card reads "No event today"
     ("No event on Sat Jan 9"; "No more events today" once that day's shows have started). The searched venue stays when
     the night is changed.
+  - Searches are independent of each other: the route always starts at the user (Waverly, 2026-12-23).
+  - **Two venues at one address:** both on one card, the sooner show first. An address search shows every venue there; a tap
+    or a name search adds the others that have a show that night.
+  - **Without a show that night** the card has one small extra line, "next: Sat Jan 9, 8:00 PM ›", which turns the map to
+    that night. **Known venues without any listed event** (`quiet` in app.json, rule A11) are found too: route and "No
+    upcoming events listed".
+  - Every detail card has a small "directions ↗" link after the address (Apple Maps on iPhone, else Google Maps).
   - **Any other address or place:** the origin moves there (search pin; the "you" dot stays) and the three nearest shows
     are drawn, entire routes in view.
   - The start of a venue's name counts as the venue unless it is a place of its own ("Williamsburg"). Typed addresses

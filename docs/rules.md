@@ -194,6 +194,7 @@ no choosing: it places each string in its slot, and a null value means the slot 
 | A8 | F | Cancelled and postponed events are left out; sold-out events stay with a sold-out tag. Events from the 1st of the current month on are exported, including archived nights before the live window (no gap while a new window is gathered). | export `build()` | 2026-12-06 |
 | A9 | S | Search text = venue name, venue aliases, event name (even when not shown) and performers, folded (lower case, accents removed, "&" → "and"). | export | 2026-12-06 |
 | A10 | S | **Map card = one per venue per night:** venue name; one line per show not yet started, in start order (time + first two performers); a later set of the same act gets its own faint line ("2nd set"); at most three lines, then "+ N more tonight"; the walk/train lines once at the bottom. The lines come from each event's `show` block; the app only drops started shows. **Decided, not built yet:** today a card shows only the venue's first show still to start; tapping the venue lists them all. | export (planned `show.cardLines`), `map/engine.ts` | 2026-12-10 |
+| A11 | F | **Venues without events** the app can still name in map search (`quiet`): core venues with no exported event, known to at least two independent music listings (Oh My Rockness, DoNYC, Dice, Songkick, NYC Jazz Record, Big Apple Jazz, MusicBrainz, DoDIY) and whose website is not dead. Shown as "No upcoming events listed", never as a dot. | export `quiet_venues()` | 2026-12-23 |
 
 ## MAP — What the map and search draw ([docs/app/spec.md](app/spec.md))
 

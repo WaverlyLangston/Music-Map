@@ -54,6 +54,8 @@ export interface MapPageState {
   date: string | null;
   /** The venue shown by a search (kept, with its card, when the night changes); null once closed or another is tapped. */
   searchVenue: string | null;
+  /** The search was for the building's address: every venue in it is on the card, with or without shows. */
+  searchBuilding?: boolean;
 }
 
 export interface MapFocusRequest {

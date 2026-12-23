@@ -304,6 +304,28 @@ def build(points, performers_df, aliases_df, date_from: str | None) -> dict:
     }
 
 
+# Sources that list music venues or shows; two of them must know a place before the app names it without shows (A11).
+MUSIC_LISTINGS = {"ohmyrockness", "donyc", "dice", "songkick", "nycjazzrecord", "bigapplejazz", "musicbrainz", "dodiy"}
+SAME_LISTING = {"donyc_sitemap": "donyc", "dice_browse": "dice"}
+
+
+def quiet_venues(core_df, sources: dict[str, str], have: set[str]) -> list[dict]:
+    """A11: core venues without a listed event that at least two independent music listings know (and whose website is
+    not dead), so a search can answer 'No upcoming events listed'. `sources`: venue_id -> JSON list of music sources."""
+    out = []
+    for r in core_df.to_dict("records"):
+        vid = r["venue_id"]
+        if vid in have or clean(r.get("site_status")) == "dead" or not clean(r.get("address")) or not clean(r.get("name")):
+            continue
+        known = {SAME_LISTING.get(s, s) for s in json.loads(sources.get(vid) or "[]")} & MUSIC_LISTINGS
+        if len(known) < 2:
+            continue
+        out.append({"id": vid, "name": clean(r["name"]), "address": clean(r["address"]), "borough": clean(r.get("borough")),
+                    "lat": round(float(r["lat"]), 6), "lon": round(float(r["lon"]), 6),
+                    "website": url(r.get("website")), "aliases": []})
+    return sorted(out, key=lambda v: v["id"])
+
+
 def add_archived(live: dict, archived: list[dict], date_from: str | None, live_start: str) -> int:
     """Add the nights of earlier, archived months (data/archive/<month>/app/app.json) that fall before the live window
     starts and are not older than date_from, so the app has no gap while a new window is being gathered. Live rows win."""
@@ -355,6 +377,10 @@ def main(argv=None) -> int:
         arch = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "data/archive").glob("*/app/app.json"))]
         n_arch = add_archived(out, arch, date_from, window.START.isoformat())
 
+    src = pd.read_parquet(ROOT / "data/dedupe/venues.parquet", columns=["venue_id", "music_sources"])
+    out["quiet"] = quiet_venues(pd.read_parquet(ROOT / "data/core/venues.parquet"),
+                                dict(zip(src.venue_id, src.music_sources)), {v["id"] for v in out["venues"]})
+
     od = Path(a.out)
     od.mkdir(parents=True, exist_ok=True)
     for old in ("events", "venues", "performers", "search"):   # the four files this one replaced
@@ -363,7 +389,7 @@ def main(argv=None) -> int:
                                  encoding="utf-8")
     ev = out["events"]
     sh = [e["show"] for e in ev]
-    print(f"app data: {len(ev)} events ({out['range']['from']} .. {out['range']['to']}), {len(out['venues'])} venues, "
+    print(f"app data: {len(ev)} events ({out['range']['from']} .. {out['range']['to']}), {len(out['venues'])} venues (+{len(out['quiet'])} without events), "
           f"{len(out['performers'])} performers; name shown {sum(bool(x['name']) for x in sh)}, "
           f"time listed {sum(x['time'] != 'time not listed' for x in sh)}, "
           f"price listed {sum(x['price'] != 'price not listed' for x in sh)}; "

@@ -10,6 +10,8 @@ import { SaveControls } from './EventSheet';
 import { viewOf } from '../logic/events';
 import type { AppEvent, Venue } from '../data/load';
 import type { TrainOption } from '../routing/train';
+import { detectPlatform } from '../logic/calendar';
+import { directionsUrl } from '../logic/directions';
 import './detailcard.css';
 
 export interface DetailInfo {
@@ -18,11 +20,20 @@ export interface DetailInfo {
   train: TrainOption | null;
 }
 
-interface Props {
+/** One venue's part of the card. */
+export interface VenueShows {
   venue: Venue;
   events: AppEvent[];
+  /** What stands in place of shows, and the next night with one. */
+  note: string;
+  next: { night: string; text: string } | null;
+}
+
+interface Props {
+  /** The tapped or searched venue, then any other venue at the same address. */
+  venues: VenueShows[];
   info: DetailInfo;
-  emptyNote?: string;
+  onNight: (venueId: string, night: string) => void;
   onClose: () => void;
 }
 
@@ -41,7 +52,14 @@ function TrainLine({ train }: { train: TrainOption }) {
   );
 }
 
-export function DetailCard({ venue, events, info, emptyNote, onClose }: Props) {
+const Out = () => (
+  <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M4.5 2.5h5v5M9.5 2.5L3 9" stroke-linecap="round" />
+  </svg>
+);
+
+export function DetailCard({ venues, info, onNight, onClose }: Props) {
+  const { venue } = venues[0];
   const walk = info.walkMin != null ? `${Math.max(1, Math.round(info.walkMin))} min walk` : null;
   return (
     <section
@@ -57,7 +75,16 @@ export function DetailCard({ venue, events, info, emptyNote, onClose }: Props) {
       <header class="dcard-head">
         <div class="dcard-headtext">
           <h2 class="dcard-name">{venue.name}</h2>
-          {venue.address && <p class="dcard-addr">{venue.address}</p>}
+          {venue.address && (
+            <p class="dcard-addr">
+              {venue.address}{' '}
+              <a class="dcard-dir" href={directionsUrl(venue, detectPlatform(navigator.userAgent, navigator.maxTouchPoints))} target="_blank" rel="noopener noreferrer">
+                directions
+                <span class="sr-only"> to {venue.name} (opens your maps app)</span>
+                <Out />
+              </a>
+            </p>
+          )}
           {(walk || info.train) && (
             <p class="dcard-way">
               {walk && <span>{walk}</span>}
@@ -71,36 +98,50 @@ export function DetailCard({ venue, events, info, emptyNote, onClose }: Props) {
           </svg>
         </button>
       </header>
-      <ol class="dcard-list" aria-label={`Shows at ${venue.name}`}>
-        {events.map((e) => {
-          const ev = viewOf(e, venue);
-          const sh = ev.show;
-          return (
-            <li key={e.id} class="dcard-ev">
-              <article class="dcard-ev-main" aria-label={sh.label}>
-                {sh.name && <h3 class="dcard-title">{sh.name}</h3>}
-                {sh.performers && <p class={sh.name ? 'dcard-perf' : 'dcard-perf is-lead'}>{sh.performers}</p>}
-                <p class="dcard-meta">
-                  <span>{sh.time}</span>
-                  {sh.price && <span class="dim">{sh.price}</span>}
-                  {e.soldOut && <span class="tag sold-out">sold out</span>}
-                  {sh.link && (
-                    <a class="dcard-link" href={sh.link.href} target="_blank" rel="noopener noreferrer">
-                      {sh.link.label}
-                      <span class="sr-only"> for {sh.label} (opens in a new tab)</span>
-                      <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
-                        <path d="M4.5 2.5h5v5M9.5 2.5L3 9" stroke-linecap="round" />
-                      </svg>
-                    </a>
+      <div class="dcard-list">
+        {venues.map((x, k) => (
+          <section key={x.venue.id} class="dcard-venue">
+            {k > 0 && <h2 class="dcard-name dcard-also">{x.venue.name}</h2>}
+            <ol aria-label={`Shows at ${x.venue.name}`}>
+              {x.events.map((e) => {
+                const ev = viewOf(e, x.venue);
+                const sh = ev.show;
+                return (
+                  <li key={e.id} class="dcard-ev">
+                    <article class="dcard-ev-main" aria-label={sh.label}>
+                      {sh.name && <h3 class="dcard-title">{sh.name}</h3>}
+                      {sh.performers && <p class={sh.name ? 'dcard-perf' : 'dcard-perf is-lead'}>{sh.performers}</p>}
+                      <p class="dcard-meta">
+                        <span>{sh.time}</span>
+                        {sh.price && <span class="dim">{sh.price}</span>}
+                        {e.soldOut && <span class="tag sold-out">sold out</span>}
+                        {sh.link && (
+                          <a class="dcard-link" href={sh.link.href} target="_blank" rel="noopener noreferrer">
+                            {sh.link.label}
+                            <span class="sr-only"> for {sh.label} (opens in a new tab)</span>
+                            <Out />
+                          </a>
+                        )}
+                      </p>
+                    </article>
+                    <SaveControls event={ev} compact />
+                  </li>
+                );
+              })}
+              {!x.events.length && (
+                <li class="dcard-none">
+                  <span class="faint">{x.note}</span>
+                  {x.next && (
+                    <button type="button" class="dcard-next" onClick={() => onNight(x.venue.id, x.next!.night)}>
+                      next: {x.next.text} ›
+                    </button>
                   )}
-                </p>
-              </article>
-              <SaveControls event={ev} compact />
-            </li>
-          );
-        })}
-        {!events.length && <li class="faint dcard-none">{emptyNote ?? 'No event today'}</li>}
-      </ol>
+                </li>
+              )}
+            </ol>
+          </section>
+        ))}
+      </div>
     </section>
   );
 }

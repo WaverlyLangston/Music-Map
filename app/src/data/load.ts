@@ -64,6 +64,9 @@ export interface SearchEntry {
 export interface AppData {
   events: EventsFile;
   venues: Venue[];
+  /** Known music venues without a listed event: found by the map search only. */
+  quiet: Venue[];
+  /** Both kinds. */
   venueById: Map<string, Venue>;
   performers: PerformersFile;
   search: SearchEntry[];
@@ -80,6 +83,7 @@ export interface AppFile {
   tz: string;
   range: { from: string; to: string };
   venues: Venue[];
+  quiet?: Venue[];
   performers: PerformersFile;
   events: AppEvent[];
 }
@@ -97,7 +101,8 @@ export function loadAppData(): Promise<AppData> {
       .then((f) => ({
         events: { generated_at: f.generated_at, tz: f.tz, range: f.range, events: f.events },
         venues: f.venues,
-        venueById: new Map(f.venues.map((v) => [v.id, v])),
+        quiet: f.quiet ?? [],
+        venueById: new Map([...(f.quiet ?? []), ...f.venues].map((v) => [v.id, v])),
         performers: f.performers,
         search: f.events.map((e) => ({ id: e.id, t: e.show.search })),
       }));
