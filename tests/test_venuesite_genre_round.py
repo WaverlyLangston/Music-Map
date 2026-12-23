@@ -314,3 +314,10 @@ def test_shrine_calendar_parse():
     assert [(i["date"], i["time_text"], i["performers"][0]["name"]) for i in it] == [
         ("2027-01-01", "10pm", "DJ Dakar"), ("2027-01-02", "8pm", "RADIO EXP"), ("2027-01-02", "10pm", "Brother X")]
     assert it[0]["artist_url"] == "https://soundcloud.com/dj-dakar-nyc" and it[1]["description"].startswith("RADIO EXP")
+
+
+def test_shrine_midnight_set_next_day():
+    from musicmap.venuesite.plat import shrine_calendar as sc
+    h = '<table><tr><td><span class="dy">January 1</span><p><a id="t1">12am: Dj Birane - Afro Fusion</a></p></td></tr></table>'
+    it = sc.parse(h, 2027, 1, "u")[0]
+    assert it["date"] == "2027-01-02" and it["time_text"] == "12am"
