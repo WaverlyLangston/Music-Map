@@ -17,6 +17,7 @@ import type { TubesLayer, TubeSpec } from './tubes';
 import { meters, offset, type LonLat } from '../logic/geo';
 import type { TrainOption } from '../routing/train';
 import type { Street } from '../routing/astar';
+import type { VenueStreet } from '../routing/venueStreet';
 import './map.css';
 
 export const PITCH = 52;
@@ -36,7 +37,7 @@ export interface CompItem {
   walkMin: number | null;
   /** the searched venue itself (origin is here) */
   here?: boolean;
-  route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][] } | null;
+  route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][]; venueStreet?: VenueStreet | null } | null;
   train: TrainOption | null;
   /** A card element made by the page (the tapped venue's detail card), used instead of the small flat card. */
   card?: HTMLElement;
@@ -97,7 +98,7 @@ const LABEL_STYLE = (() => {
   return v === 'ticket' || v === 'liner' ? v : 'setlist';
 })();
 
-interface PlacedSign { el: HTMLElement; at: LonLat; along: LonLat; w: number; lift: number }
+interface PlacedSign { el: HTMLElement; at: LonLat; along: LonLat; w: number; lift: number; flat?: boolean }
 /** Text-only labels sit just beside their street (CSS px between the line and the text); the ticket sits on it. */
 const LABEL_LIFT = LABEL_STYLE === 'ticket' ? 0 : 3;
 
@@ -413,10 +414,9 @@ export class MapEngine {
 
   /**
    * Centre a tapped venue's route: everything drawn for it (origin, venue, `extra` route vertices, `deep` tube slices)
-   * is centred in the screen minus `insets`, as close as it fits up to `maxZoom` but never further out than `minZoom`
-   * (the zoom the user was at). A route too long for that zoom is centred as far as keeps the venue on screen.
+   * is centred in the screen minus `insets`, as close as the entire route fits, up to `maxZoom` (Waverly, 2026-12-23).
    */
-  focus(origin: LonLat, venue: LonLat, insets: Insets, opts: { minZoom: number; maxZoom: number; extra?: LonLat[]; deep?: LonLat[][] }): void {
+  focus(origin: LonLat, venue: LonLat, insets: Insets, opts: { maxZoom: number; extra?: LonLat[]; deep?: LonLat[][] }): void {
     const map = this.map;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     const rect = { l: insets.left, t: insets.top, r: W - insets.right, b: H - insets.bottom };
@@ -447,10 +447,9 @@ export class MapEngine {
       }
       return w <= rect.r - rect.l && h <= rect.b - rect.t;
     };
-    let lo = Math.min(opts.minZoom, opts.maxZoom), hi = opts.maxZoom;
-    if (opts.minZoom >= opts.maxZoom) lo = hi = opts.minZoom;
+    let lo = map.getMinZoom(), hi = opts.maxZoom;
     if (place(lo)) {
-      for (let i = 0; i < 9 && hi - lo > 0.01; i++) {
+      for (let i = 0; i < 11 && hi - lo > 0.005; i++) {
         const mid = (lo + hi) / 2;
         if (place(mid)) lo = mid; else hi = mid;
       }
@@ -732,10 +731,12 @@ export class MapEngine {
       this.tubeNudges.push(j >= 0 ? this.tubeNudges[j] : this.bestNudge(t, depth, routeOcc));
     });
     this.circles = [];
+    const tubeScr: Pt[][] = [];
     this.tubeSpecs.forEach((t, i) => {
       const [dx, dy] = this.tubeNudges[i];
       const pts = t.coords.map((p) => offset(p, dx, dy));
       const deep = pts.map((p) => this.projectDeep(p, depth));
+      tubeScr.push(deep);
       occ.markLine(deep, 11, FIRM); // tubes: cards avoid them strongly (Dusk brief)
       signOcc.markLine(deep, 6);
       for (const end of [pts[0], pts[pts.length - 1]]) {
@@ -766,8 +767,20 @@ export class MapEngine {
       signOcc.markCircle(s[0], s[1], 12, 2);
     }
 
-    // signs: each destination's two longest named stretches; a street shared by several routes signed once
+    // signs: first the street each venue is on, with its building number (always drawn); then each destination's two
+    // longest named stretches, a street shared by several routes signed once
     const signed = new Set<string>();
+    for (const it of this.items) {
+      const vs = it.route?.venueStreet;
+      if (!vs) continue;
+      // these stand beside their street, so they also keep clear of the walking routes, tubes and the venue's ring
+      const clear = signOcc.clone();
+      for (const l of routeScr) clear.markLine(l, 2, FIRM);
+      for (const l of tubeScr) clear.markLine(l, 5, FIRM);
+      for (const x of this.items) { const p = this.project([x.lon, x.lat]); clear.markCircle(p[0], p[1], 14, 2); }
+      this.placeVenueSign(vs, [it.lon, it.lat], clear, signOcc, occ);
+      if (vs.sign) signed.add(vs.sign);
+    }
     for (const it of this.items) {
       const streets = (it.route?.streets ?? []).filter((s) => s.sign && s.meters >= 45 && s.coords.length > 1);
       const top = [...streets].sort((a, b) => b.meters - a.meters).slice(0, 2);
@@ -955,6 +968,50 @@ export class MapEngine {
     return true;
   }
 
+  /** The label of a venue's street: along the street, as near the dot as it fits, on either side; never left out. */
+  private placeVenueSign(vs: VenueStreet, venue: LonLat, clear: Occupancy, signOcc: Occupancy, occ: Occupancy): void {
+    const el = document.createElement('div');
+    el.className = `msign msign-${LABEL_STYLE} is-venue`;
+    el.textContent = vs.label;
+    this.overlay.appendChild(el);
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const v = this.project(venue);
+    const others = this.items.map((x) => this.project([x.lon, x.lat])).filter((o) => Math.hypot(o[0] - v[0], o[1] - v[1]) > 1);
+    const half = h / 2 + 3;
+    const flat = vs.coords.length < 2; // the street is not on the map: level text at the dot
+    let best: { p: LonLat; q: LonLat; c: number; s: Pt; ang: number; lift: number } | null = null;
+    const consider = (p: LonLat, q: LonLat, lifts: number[]) => {
+      const s = this.project(p);
+      const ang = flat ? 0 : this.screenAngle(p, q);
+      for (const lift of lifts) {
+        const c0: Pt = [s[0] + Math.sin(ang) * lift, s[1] - Math.cos(ang) * lift];
+        const c = clear.costRotRect(c0[0], c0[1], w + 4, h + 4, ang) + Math.hypot(c0[0] - v[0], c0[1] - v[1]) * 0.5 + (Math.abs(lift) - half) * 1.5
+          + (others.some((o) => Math.hypot(c0[0] - o[0], c0[1] - o[1]) < Math.hypot(c0[0] - v[0], c0[1] - v[1])) ? 150 : 0); // not nearer another venue
+        if (!best || c < best.c) best = { p, q, c, s: c0, ang, lift };
+      }
+    };
+    if (flat) consider(venue, venue, [half + 16, -(half + 16)]);
+    else {
+      // every ~10 px of the street within reach of the dot
+      const L = vs.coords.map((p) => this.project(p));
+      for (let i = 1; i < L.length; i++) {
+        const n = Math.max(1, Math.ceil(Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]) / 10));
+        if (n > 400) continue;
+        for (let k = 0; k < n; k++) {
+          const f = k / n, a = vs.coords[i - 1], b = vs.coords[i];
+          const x = L[i - 1][0] + (L[i][0] - L[i - 1][0]) * f, y = L[i - 1][1] + (L[i][1] - L[i - 1][1]) * f;
+          if (Math.hypot(x - v[0], y - v[1]) > 170) continue;
+          consider([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], b, LABEL_LIFT ? [half, -half, half + 6, -half - 6, half + 12, -half - 12] : [0]);
+        }
+      }
+      if (!best) consider(vs.coords[0], vs.coords[1], [half]);
+    }
+    const g = best!;
+    signOcc.markRotRect(g.s[0], g.s[1], w + 6, h + 6, g.ang, 2);
+    occ.markRotRect(g.s[0], g.s[1], w + 6, h + 6, g.ang, 2);
+    this.signs.push({ el, at: g.p, along: g.q, w, lift: g.lift, flat });
+  }
+
   /** On-screen angle of the street from p towards q, kept readable (−90°..90°). */
   private screenAngle(p: LonLat, q: LonLat): number {
     const a = this.project(p);
@@ -1032,7 +1089,7 @@ export class MapEngine {
     });
     for (const s of this.signs) {
       const p = this.project(s.at);
-      const ang = this.screenAngle(s.at, s.along);
+      const ang = s.flat ? 0 : this.screenAngle(s.at, s.along);
       s.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) rotate(${((ang * 180) / Math.PI).toFixed(2)}deg) translate(-50%, calc(-50% - ${s.lift.toFixed(1)}px))`;
     }
   }
@@ -1089,7 +1146,7 @@ export class MapEngine {
       tubes,
       tubePx: this.tubes?.diameterPx ?? 0,
       cards: this.cards.map((c) => ({ id: c.id, ...rect(c.el) })),
-      signs: this.signs.map((s) => ({ text: s.el.textContent, ...rect(s.el), center: this.project(s.at), angle: this.screenAngle(s.at, s.along), sw: s.el.offsetWidth, sh: s.el.offsetHeight })),
+      signs: this.signs.map((s) => ({ text: s.el.textContent, ...rect(s.el), center: this.project(s.at), angle: s.flat ? 0 : this.screenAngle(s.at, s.along), sw: s.el.offsetWidth, sh: s.el.offsetHeight })),
     };
   }
 

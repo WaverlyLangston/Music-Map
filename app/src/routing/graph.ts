@@ -264,6 +264,22 @@ export class WalkGraph {
     return best;
   }
 
+  /** Nearest point on an edge that passes `ok`, within `maxM` metres. */
+  nearestEdge(lon: number, lat: number, ok: (e: number) => boolean, maxM: number): Snap | null {
+    const cx = Math.floor(lon / CELL), cy = Math.floor(lat / CELL);
+    const k = Math.cos(lat * RAD);
+    const r = Math.ceil(maxM / (CELL * 111320 * k));
+    let best: Snap | null = null;
+    for (let x = cx - r; x <= cx + r; x++) for (let y = cy - r; y <= cy + r; y++) {
+      for (const e of this.grid.get(key(x, y)) ?? []) {
+        if (!ok(e)) continue;
+        const c = this.projectOnEdge(e, lon, lat, k);
+        if (c.dist <= maxM && (!best || c.dist < best.dist)) best = c;
+      }
+    }
+    return best;
+  }
+
   private projectOnEdge(e: number, lon: number, lat: number, k: number): Snap {
     const pts = this.edgePoints(e);
     let bestD = Infinity, bestP: LonLat = pts[0], bestAlong = 0, acc = 0;
