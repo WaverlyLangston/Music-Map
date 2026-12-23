@@ -1,12 +1,2 @@
 == venuesite side v_e29c290a6778
-Traceback (most recent call last):
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 308, in run
-    recs.append(run_one(v, offline))
-                ^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 221, in run_one
-    cfg = load(vid)
-          ^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 57, in load
-    return yaml.safe_load((side_configs()[vid] if SIDE else CONFIG / f"{vid}.yaml").read_text())
-                           ~~~~~~~~~~~~~~^^^^^
-KeyError: 'v_e29c290a6778'
+v_e29c290a6778 Drom {'observations': 25, 'in_window': 25, 'requests': 26, 'bytes': 7198225, 'seconds': 51.0, 'health_flags': []}
