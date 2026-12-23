@@ -1,8 +1,8 @@
 /**
  * A tapped venue (Waverly, 2026-12-23): its card on the map grows to show the details (no bottom sheet), the camera
- * centres the route without ever zooming out, and the highlighted route stays while the user pans and zooms.
+ * centres and fits the entire route, the venue's own street is labelled with its number, and the highlighted route stays while the user pans and zooms.
  */
-import { test, expect, useLocation, url, waitComposed, settle, snapshot, toPage, tapAt, shot, cardOverlaps, chromeRects, rectsIntersect, VENUE, type Snapshot } from './helpers';
+import { test, expect, useLocation, url, waitComposed, settle, snapshot, toPage, tapAt, shot, cardOverlaps, chromeRects, rectsIntersect, metersBetween, todayIds, ASTOR, EVENTS, VENUE, type Snapshot } from './helpers';
 
 const NOW = '2026-12-12T19:00';
 type P = import('@playwright/test').Page;
@@ -36,9 +36,30 @@ async function drag(page: P, dx: number, dy: number) {
   await page.waitForTimeout(900);
 }
 
+/** Every highlighted route is on screen, clear of the search bar and the bottom bar. */
+function wholeRoutes(t: Snapshot, what: string) {
+  for (const r of t.routes) {
+    const out = r.line.filter((p) => p[0] < 0 || p[0] > t.W || p[1] < 90 || p[1] > t.H);
+    expect.soft(out.length, `${what}: the entire route to ${VENUE.get(r.id)!.name} is shown`).toBe(0);
+  }
+}
+/** Each highlighted route's venue has its street labelled with the building number, on screen. */
+function venueLabels(t: Snapshot) {
+  for (const r of t.routes) {
+    const v = VENUE.get(r.id)!, no = v.address.split(' ')[0];
+    const g = t.signs.find((x) => x.text.startsWith(`${no} `));
+    expect.soft(g, `${v.name}: street label with number ${no}`).toBeTruthy();
+    if (g) {
+      expect.soft(g.x >= -1 && g.x + g.w <= t.W + 1, `${v.name}: label "${g.text}" on screen`).toBe(true);
+      const at = t.items.find((i) => i.id === r.id)!.at;
+      expect.soft(Math.hypot(g.center[0] - at[0], g.center[1] - at[1]), `${v.name}: label near the dot`).toBeLessThan(190);
+    }
+  }
+}
+
 const routeOpacity = (page: P) => page.evaluate(() => (window as any).__tunedin.engine.map.getPaintProperty('route', 'line-opacity'));
 
-test('tap a dot: details on the map card, no sheet, route centred, never zoomed out', async ({ page, isMobile }, info) => {
+test('tap a dot: details on the map card, no sheet, entire route in view, venue street labelled', async ({ page, isMobile }, info) => {
   const s0 = await snapshot(page);
   await shot(page, info, 'card-composition');
   const ids = s0.items.filter((i) => !i.here).map((i) => i.id);
@@ -55,7 +76,8 @@ test('tap a dot: details on the map card, no sheet, route centred, never zoomed 
     const name = VENUE.get(id)!.name;
     await expect(page.locator('#page-map .sheet'), 'no bottom sheet').toHaveCount(0);
     const t = await snapshot(page);
-    expect(t.camera.zoom, `${name}: not zoomed out`).toBeGreaterThanOrEqual(s.camera.zoom - 0.01);
+    wholeRoutes(t, name);
+    venueLabels(t);
     const c = t.cards[0];
     expect.soft(c.x >= 0 && c.y >= 0 && c.x + c.w <= t.W && c.y + c.h <= t.H, `${name}: card on screen`).toBe(true);
     expect.soft(c.w * c.h, `${name}: card under a quarter of the map`).toBeLessThan(t.W * t.H * 0.25);
@@ -114,4 +136,61 @@ test('the highlighted route stays while the map is panned and zoomed', async ({ 
   await page.getByRole('button', { name: 'Reset view' }).click();
   await waitComposed(page, seq);
   await expect(page.locator('#page-map .dcard')).toHaveCount(0);
+});
+
+test('subway tubes keep their size on screen while zooming', async ({ page }, info) => {
+  const s = await snapshot(page);
+  // a venue far enough away for a train
+  const far = VENUE.get([...new Set(EVENTS.filter((e) => todayIds(NOW).has(e.id)).map((e) => e.v))]
+    .map((id) => ({ id, d: metersBetween([VENUE.get(id)!.lon, VENUE.get(id)!.lat], [ASTOR.longitude, ASTOR.latitude]) }))
+    .filter((x) => x.d > 1800 && x.d < 3500).sort((a, b) => a.d - b.d)[0].id)!;
+  await page.evaluate((id) => (window as any).__tunedin.engine.o.onTapVenue(id), far.id);
+  await page.waitForFunction(([id, seq]) => { const t = (window as any).__tunedin.snapshot(); return t.layoutSeq > seq && t.items[0].id === id && t.tubes.length > 0 && t.tubePx > 0; }, [far.id, s.layoutSeq] as const, { timeout: 30_000 });
+  await settle(page);
+  await shot(page, info, 'tubes-0');
+  const mid = await page.evaluate(() => { const e = (window as any).__tunedin.engine; const c = e.tubeSpecs[0].coords; return { c: c[Math.floor(c.length / 2)], n: JSON.stringify(e.tubeNudges), z: e.map.getZoom() }; });
+  for (const dz of [0.2, 0.9, 2, -1, -2]) {
+    const px = await page.evaluate(async ({ c, z }) => {
+      const m = (window as any).__tunedin.engine.map;
+      const seen: number[] = [];
+      const on = () => seen.push((window as any).__tunedin.snapshot().tubePx);
+      m.on('render', on);
+      m.easeTo({ center: c, zoom: z, duration: 500 }, { originalEvent: new Event('wheel') });
+      await new Promise((r) => m.once('moveend', () => setTimeout(r, 1200)));
+      m.off('render', on);
+      return [Math.min(...seen), Math.max(...seen), seen.length];
+    }, { c: mid.c, z: mid.z + dz });
+    expect(px[0], `zoom ${dz}: thinnest`).toBeGreaterThan(8.9);
+    expect(px[1], `zoom ${dz}: thickest`).toBeLessThan(9.1);
+    expect(await page.evaluate(() => JSON.stringify((window as any).__tunedin.engine.tubeNudges)), 'the tube does not shift').toBe(mid.n);
+    await shot(page, info, `tubes-${dz}`);
+  }
+});
+
+test('far venues and searches show entire routes with the venue streets labelled', async ({ page }, info) => {
+  test.setTimeout(240_000);
+  const at = (id: string) => metersBetween([VENUE.get(id)!.lon, VENUE.get(id)!.lat], [ASTOR.longitude, ASTOR.latitude]);
+  const ids = [...new Set(EVENTS.filter((e) => todayIds(NOW).has(e.id)).map((e) => e.v))].sort((a, b) => at(a) - at(b));
+  for (const [k, f] of [0.3, 0.6, 0.97].entries()) {
+    const id = ids[Math.floor(ids.length * f)];
+    const seq = (await snapshot(page)).layoutSeq;
+    await page.evaluate((id) => (window as any).__tunedin.engine.o.onTapVenue(id), id);
+    await page.waitForFunction(([id, seq]) => { const t = (window as any).__tunedin; const x = t.snapshot(); return x.layoutSeq > seq && x.items[0]?.id === id && x.routes.length === 1 && !t.engine.map.isMoving(); }, [id, seq] as const, { timeout: 30_000 });
+    await settle(page);
+    const t = await snapshot(page);
+    wholeRoutes(t, 'tap'); venueLabels(t);
+    await shot(page, info, `route-far-${k}`);
+  }
+  const input = page.getByRole('searchbox', { name: 'Search venues or NYC addresses' });
+  for (const [k, q] of ['Williamsburg', VENUE.get(ids[Math.floor(ids.length * 0.6)])!.name].entries()) {
+    const seq = (await snapshot(page)).layoutSeq;
+    await input.fill(q);
+    await page.locator('.map-suggest-item', { hasText: k ? q : 'Bedford Avenue' }).first().click();
+    await page.waitForTimeout(1500);
+    await waitComposed(page, seq);
+    await page.waitForTimeout(1500);
+    const t = await snapshot(page);
+    wholeRoutes(t, `search ${q}`); venueLabels(t);
+    await shot(page, info, `route-search-${k}`);
+  }
 });

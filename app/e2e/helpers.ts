@@ -139,6 +139,7 @@ export interface Snapshot {
   items: { id: string; name: string; acts: string; time: string; walkMin: number | null; here: boolean; train: { ref: string; minutes: number } | null; at: Pt }[];
   dots: { id: string; at: Pt; r: number; comp: boolean }[];
   routes: { id: string; line: Pt[]; stubs: Pt[][] }[];
+  tubePx: number;
   tubes: { ref: string; pipe: Pt[]; shafts: [Pt, Pt][] }[];
   cards: (Rect & { id: string })[];
   signs: (Rect & { text: string; center: Pt; angle: number; sw: number; sh: number })[];

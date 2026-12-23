@@ -222,3 +222,15 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   `?details=card` card are gone on phone and the provisional desktop layout: `DetailCard` is drawn by MapPage into one
   element (`CompItem.card`) that the engine places like any map card. (3) `MapEngine.focus` centres the route with the
   zoom at the tap as its lower limit (cap 16.2), keeping room for the card beyond the venue. e2e `card.spec.ts`.
+- 2026-12-23 (later) — **Waverly: the pipes don't change size with zoom; the size they first have when a venue is tapped
+  is the right one.** The composition's first layout fixes the scale (`MapEngine.tubeScale`); the tube shaders scale
+  thickness and depth to the current zoom every frame (`uK`), so 9 px / 48 px hold during and after a zoom. Geometry is
+  rebuilt only past a 1.3× zoom change (bend shape). Side nudges are kept when the same composition is laid out again,
+  so a zoom doesn't shift a tube. When the origin is off screen the scale is taken at the screen centre. e2e in
+  `card.spec.ts` samples the drawn diameter on every frame.
+- 2026-12-23 (later) — **Waverly: show the entire route on a tap or search; always label the venue's street with its
+  number.** (1) `MapEngine.focus` no longer has the tap's zoom as its lower limit: it fits the whole route and tube with
+  room for the card (cap 16.2); framing uses every route vertex. (2) `routing/venueStreet.ts` finds the address's street on
+  the walk graph (spelling normalised, Sixth/Lenox aliases, within 200 m; 196 of 202 venues, the rest get a level label);
+  `placeVenueSign` always places it, avoiding routes, tubes, dots and other labels, and never nearer another venue. The
+  plain label of the same street is dropped. (3) **Map design changes are published without asking each time.**

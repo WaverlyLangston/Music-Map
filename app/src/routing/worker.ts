@@ -7,9 +7,10 @@ import { WalkGraph, type LonLat, type WalkMeta } from './graph';
 import { route, routeMany, type ManyOptions, type Route } from './astar';
 import { planTrain, type SubwayData, type TrainOption } from './train';
 import { crossStubs } from './stubs';
+import { venueStreet, type VenueStreet } from './venueStreet';
 
-export interface RouteRequest { from: LonLat; to: LonLat; train?: boolean; /** also return cross-street stubs */ stubs?: boolean }
-export interface RouteResult extends Route { train: TrainOption | null; stubs?: LonLat[][] }
+export interface RouteRequest { from: LonLat; to: LonLat; train?: boolean; /** also return cross-street stubs */ stubs?: boolean; /** the venue's address: also return its street for the label */ address?: string | null }
+export interface RouteResult extends Route { train: TrainOption | null; stubs?: LonLat[][]; venueStreet?: VenueStreet | null }
 export interface ManyRequest extends ManyOptions { from: LonLat; targets: LonLat[] }
 
 export class Router {
@@ -26,6 +27,7 @@ export class Router {
     }
     const out: RouteResult = { ...r, train };
     if (req.stubs) out.stubs = crossStubs(this.graph, r.coords);
+    if (req.address) out.venueStreet = venueStreet(this.graph, req.to, req.address);
     return out;
   }
 

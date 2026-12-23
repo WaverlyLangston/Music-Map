@@ -4,6 +4,10 @@
  * of the same diameter (one swept tube, no ball joints). Deeper still: a faint grid floor and a soft glow of the
  * line colour.
  *
+ * The pipes keep one size on screen: the thickness and depth they are first drawn with (Waverly, 2026-12-23). The
+ * vertex shaders scale both to the current zoom on every frame; the geometry is only built again when the zoom has
+ * moved far enough for the bends to look stretched.
+ *
  * Geometry is built in local metres around the composition centre (x east, y north, z up) and mapped to MapLibre's
  * mercator world with one model matrix, so float precision stays good. Lazy-loaded (three.js is a separate chunk).
  */
@@ -19,21 +23,29 @@ export interface TubeSpec {
 
 export interface TubeFrame {
   center: LonLat;
-  /** apparent tube diameter / depth are given in CSS px at the composition zoom; this converts them to metres */
+  /** apparent tube diameter / depth are given in CSS px; this converts them to metres at `zoom` */
   mPerPx: number;
+  /** the zoom the composition was first laid out at */
+  zoom: number;
 }
 
 /** 2026-12-20 (Waverly): a bit smaller and much closer to street level (were 12 px and 150 px). */
 export const TUBE_DIAMETER_PX = 9;
 export const TUBE_DEPTH_PX = 48;
+/** Zoom change (as a scale) after which the geometry is built again. */
+const REBUILD = 1.3;
 
+// uK: metres per px now / when built. uR: the built radius (0 for flat pieces); the centreline is position − normal·uR.
 const tubeVS = `
+uniform float uK;
+uniform float uR;
 varying vec3 vN;
 varying vec3 vP;
 void main() {
   vN = normal;
-  vP = position;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  vec3 c = position - normal * uR;
+  vP = vec3(c.xy, c.z * uK) + normal * uR * uK;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(vP, 1.0);
 }`;
 
 // Glossy shading along the tube: wrapped diffuse from a high north-west key light, a tight specular streak toward
@@ -68,8 +80,10 @@ void main() {
 }`;
 
 const ribbonVS = `
+uniform float uK;
+attribute vec2 side;
 varying vec2 vUv;
-void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.xy + side * uK, position.z * uK, 1.0); }`;
 
 const ribbonFS = `
 uniform vec3 uColor;
@@ -84,10 +98,11 @@ void main() {
 
 const gridVS = `
 uniform float uRadius;
+uniform float uK;
 varying float vFade;
 void main() {
   vFade = 1.0 - smoothstep(uRadius * 0.35, uRadius, length(position.xy));
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position.xy, position.z * uK, 1.0);
 }`;
 
 const gridFS = `
@@ -182,6 +197,12 @@ export class TubesLayer implements CustomLayerInterface {
   private group = new THREE.Group();
   private mats: THREE.ShaderMaterial[] = [];
   private frame: TubeFrame | null = null;
+  private specs: TubeSpec[] = [];
+  private nudges: [number, number][] = [];
+  /** metres per px the geometry was built for */
+  private built = 0;
+  /** replaced geometry and materials, freed after the next draw (so three.js keeps the compiled shaders) */
+  private stale: { dispose(): void }[] = [];
   private opacity = 0;
   private target = 0;
   private fadeMs = 300;
@@ -191,11 +212,15 @@ export class TubesLayer implements CustomLayerInterface {
     this.scene.add(this.group);
   }
 
-  get depthM(): number {
-    return this.frame ? TUBE_DEPTH_PX * this.frame.mPerPx : 0;
+  /** Metres per CSS px now: the first layout's scale carried to the current zoom. */
+  private mPerPxNow(): number {
+    return this.frame ? this.frame.mPerPx * 2 ** (this.frame.zoom - this.map.getZoom()) : 0;
   }
-  get radiusM(): number {
-    return this.frame ? (TUBE_DIAMETER_PX / 2) * this.frame.mPerPx : 0;
+  /** Drawn diameter in CSS px, from the geometry and the shader scale (for tests). */
+  get diameterPx(): number {
+    if (!this.frame || !this.built) return 0;
+    const k = this.mats[0]?.uniforms.uK.value as number ?? 1;
+    return (TUBE_DIAMETER_PX * this.built * k) / this.mPerPxNow();
   }
 
   onAdd(map: MLMap, gl: WebGL2RenderingContext): void {
@@ -206,6 +231,7 @@ export class TubesLayer implements CustomLayerInterface {
 
   onRemove(): void {
     this.clear();
+    this.free();
     this.renderer?.dispose();
   }
 
@@ -221,18 +247,22 @@ export class TubesLayer implements CustomLayerInterface {
   private clear(): void {
     for (const o of [...this.group.children]) {
       this.group.remove(o);
-      const m = o as THREE.Mesh;
-      m.geometry?.dispose();
+      this.stale.push((o as THREE.Mesh).geometry);
     }
-    for (const m of this.mats) m.dispose();
+    this.stale.push(...this.mats);
     this.mats = [];
+  }
+
+  private free(): void {
+    for (const x of this.stale) x.dispose();
+    this.stale = [];
   }
 
   private mat(fs: string, vs: string, uniforms: Record<string, THREE.IUniform>, extra: Partial<THREE.ShaderMaterialParameters> = {}) {
     const m = new THREE.ShaderMaterial({
       vertexShader: vs,
       fragmentShader: fs,
-      uniforms: { uOpacity: { value: this.opacity }, ...uniforms },
+      uniforms: { uOpacity: { value: this.opacity }, uK: { value: 1 }, uR: { value: 0 }, ...uniforms },
       transparent: true,
       ...premulBlend,
       ...extra,
@@ -243,10 +273,19 @@ export class TubesLayer implements CustomLayerInterface {
 
   /** Build the scene for `tubes` (each with an optional [dx, dy] metre nudge). */
   setTubes(frame: TubeFrame, tubes: TubeSpec[], nudges: [number, number][] = []): void {
-    this.clear();
     this.frame = frame;
-    if (!tubes.length) { this.map?.triggerRepaint(); return; }
-    const D = this.depthM, R = this.radiusM;
+    this.specs = tubes;
+    this.nudges = nudges;
+    this.build();
+    this.map?.triggerRepaint();
+  }
+
+  private build(): void {
+    this.clear();
+    const { frame, specs: tubes, nudges } = this;
+    if (!frame || !tubes.length) return;
+    this.built = this.mPerPxNow();
+    const D = TUBE_DEPTH_PX * this.built, R = (TUBE_DIAMETER_PX / 2) * this.built;
     let extent = 600;
     tubes.forEach((t, i) => {
       const [dx, dy] = nudges[i] ?? [0, 0];
@@ -256,11 +295,11 @@ export class TubesLayer implements CustomLayerInterface {
       const path = tubePath(pts, D, R);
       const len = path.getLength();
       const segs = Math.min(900, Math.max(64, Math.round(len / (R * 0.8))));
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(path, segs, R, 18, false), this.mat(tubeFS, tubeVS, { uColor: { value: color } }, { depthWrite: true, depthTest: true }));
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(path, segs, R, 18, false), this.mat(tubeFS, tubeVS, { uColor: { value: color }, uR: { value: R } }, { depthWrite: true, depthTest: true }));
       tube.renderOrder = 5;
       const halo = new THREE.Mesh(
         new THREE.TubeGeometry(path, segs, R * 1.9, 14, false),
-        this.mat(haloFS, tubeVS, { uColor: { value: color } }, { side: THREE.BackSide, depthWrite: false, depthTest: true }),
+        this.mat(haloFS, tubeVS, { uColor: { value: color }, uR: { value: R * 1.9 } }, { side: THREE.BackSide, depthWrite: false, depthTest: true }),
       );
       halo.renderOrder = 6;
       // the colour glow on the floor beneath the line (softer since 2026-12-20, so the shallow tube is less focal)
@@ -270,7 +309,9 @@ export class TubesLayer implements CustomLayerInterface {
     });
     // grid floor
     const gz = -D * 1.75;
-    const step = Math.max(60, Math.round((R * 14) / 10) * 10);
+    // the grid belongs to the map, so its spacing comes from the first layout (doubled when zoomed far out)
+    let step = Math.max(60, Math.round((TUBE_DIAMETER_PX * 7 * frame.mPerPx) / 10) * 10);
+    while (step < R * 5) step *= 2;
     const n = Math.ceil(extent / step);
     const verts: number[] = [];
     for (let k = -n; k <= n; k++) {
@@ -284,12 +325,11 @@ export class TubesLayer implements CustomLayerInterface {
     // (no dark veil: drawn above the streets and static now, it would dim them, and it greyed the tube unevenly)
     this.group.add(grid);
     for (const o of this.group.children) o.frustumCulled = false;
-    this.map?.triggerRepaint();
   }
 
   private ribbon(pts: [number, number][], z: number, width: number, color: THREE.Color, strength: number): THREE.Mesh {
     const p = simplify(pts, 6);
-    const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+    const pos: number[] = [], side: number[] = [], uv: number[] = [], idx: number[] = [];
     let acc = 0;
     for (let i = 0; i < p.length; i++) {
       const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)];
@@ -298,12 +338,14 @@ export class TubesLayer implements CustomLayerInterface {
       tx /= L; ty /= L;
       if (i > 0) acc += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
       const nx = -ty * width / 2, ny = tx * width / 2;
-      pos.push(p[i][0] + nx, p[i][1] + ny, z, p[i][0] - nx, p[i][1] - ny, z);
+      pos.push(p[i][0], p[i][1], z, p[i][0], p[i][1], z);
+      side.push(nx, ny, -nx, -ny);
       uv.push(acc, 0, acc, 1);
       if (i > 0) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('side', new THREE.Float32BufferAttribute(side, 2));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx);
     const m = new THREE.Mesh(g, this.mat(ribbonFS, ribbonVS, { uColor: { value: color }, uStrength: { value: strength } }, { depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
@@ -321,7 +363,9 @@ export class TubesLayer implements CustomLayerInterface {
     }
     this.last = now;
     if (this.opacity <= 0.001) return;
-    for (const m of this.mats) m.uniforms.uOpacity.value = this.opacity;
+    let k = this.mPerPxNow() / this.built;
+    if (k > REBUILD || k < 1 / REBUILD) { this.build(); k = 1; }
+    for (const m of this.mats) { m.uniforms.uOpacity.value = this.opacity; m.uniforms.uK.value = k; }
     const mc = MercatorCoordinate.fromLngLat({ lng: this.frame.center[0], lat: this.frame.center[1] });
     const s = mc.meterInMercatorCoordinateUnits();
     const model = new THREE.Matrix4().makeTranslation(mc.x, mc.y, 0).scale(new THREE.Vector3(s, -s, s));
@@ -333,6 +377,7 @@ export class TubesLayer implements CustomLayerInterface {
     gl.clear(gl.DEPTH_BUFFER_BIT);
     this.renderer.resetState();
     this.renderer.render(this.scene, this.camera);
+    this.free();
     gl.depthMask(true);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     this.renderer.resetState();

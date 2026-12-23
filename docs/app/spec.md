@@ -49,7 +49,11 @@ When a decision changes, update this file (and the Project doc) before building 
      small spaced capitals (DM Mono) after a small coral dot, set just beside the street, like a printed setlist.
      Vertical streets read bottom to top. Two alternatives can be compared with a test-only switch:
      `?labels=ticket` (an outlined ticket stub on the street) and `?labels=liner` (Instrument Serif italic).
-   - **Tubes:** 12 px across (was 16); drawn above water, parks and the static so each line keeps its colour along
+   - **Venue street (Waverly, 2026-12-23):** the street each highlighted venue is on is always labelled, in the same style
+     with the building number ("125 E 11 ST"), beside the street near the dot. Addresses that are not on a mapped street
+     (Lincoln Center Plaza) get a level label at the dot.
+   - **Tubes:** one size on screen at every zoom, the size they first have when the routes are drawn (Waverly, 2026-12-23).
+     12 px across (was 16); drawn above water, parks and the static so each line keeps its colour along
      its whole length (it used to turn grey under rivers, parks and dense static).
    - **Tubes closer to the street (Waverly, 2026-12-20):** 9 px across and 48 px below the street (were 12 and 150), still
      three-dimensional with their bends up into the shafts; the floor glow, halo and grid are softer, so the tube is
@@ -79,9 +83,9 @@ origin, closes the dot sheet and redraws the composition with that night's shows
   away when another venue is tapped, a place is searched, the night changes, the view is reset or the card is closed.
 - **Tap a dot:** draw that venue's walking route and the subway option (changing lines when needed) when it is not
   slower than walking (Waverly, 2026-12-11) from the current origin, clear the static along it and open its detail card
-  (below). The camera centres the route and **never zooms out**; it zooms in when there is room. A route too long for
-  the current zoom is centred as far as keeps the venue on screen. ("Show on map" from another page may zoom out to fit
-  the whole route.) Tapping empty map closes the card; a double tap only zooms.
+  (below). The camera centres and fits **the entire route** (walk and train), with room for the card, zooming in or out as
+  needed (Waverly, 2026-12-23; replaces "never zooms out"). A search fits the entire routes it draws too.
+  Tapping empty map closes the card; a double tap only zooms.
 - **Reset button:** small, lower right above the nav bar. Returns to the first-load view: origin back to the user's
   location (or fallback point), search cleared, full composition redrawn.
 

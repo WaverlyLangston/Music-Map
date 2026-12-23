@@ -276,7 +276,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       time: cardTime(e),
       walkMin: opts.here ? 0 : r ? r.minutes : opts.estimate ?? null,
       here: opts.here,
-      route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs } : null,
+      route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs, venueStreet: r.venueStreet } : null,
       // the subway only when it is not slower than walking (Waverly, 2026-12-11; changes of line allowed)
       train: !opts.here && r?.train && !r.train.slower ? r.train : null,
       card: opts.card,
@@ -337,7 +337,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const routes = await Promise.all(view.ids.map((id) => {
       if (id === searchVenue) return Promise.resolve(null);
       const v = d.venueById.get(id)!;
-      return walk ? r.route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null) : Promise.resolve(null);
+      return walk ? r.route({ from: o, to: [v.lon, v.lat], stubs: true, address: v.address }).catch(() => null) : Promise.resolve(null);
     }));
     if (my !== token.current) return;
     const items = view.ids.map((id, i) => {
@@ -372,8 +372,6 @@ export function MapPage({ visible }: { visible: boolean }) {
     const estimate = meters(o, [v.lon, v.lat]) * 1.25 / 80;
     const inCard = detailsInCard();
     const shownEvent = event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined;
-    // a tap never zooms the map out; "show on map" comes from another page, so the whole route is brought into view
-    const minZoom = opts.eventId ? 10.5 : eng.camera().zoom;
     eng.setGlow(session.value.map.mode === 'browse');
 
     const show = async (r: RouteResult | null) => {
@@ -381,13 +379,13 @@ export function MapPage({ visible }: { visible: boolean }) {
       if (inCard) {
         drawCard(v, opts.eventId ?? null, { walkMin: item.walkMin, here, train: item.train });
         eng.setDestination(here ? null : [v.lon, v.lat]);
-        if (opts.fit) eng.focus(here ? [v.lon, v.lat] : o, [v.lon, v.lat], focusInsets(o, v), { minZoom, maxZoom: Math.max(minZoom, FOCUS_ZOOM), ...drawnExtent([item], 1) });
+        if (opts.fit) eng.focus(here ? [v.lon, v.lat] : o, [v.lon, v.lat], focusInsets(o, v), { maxZoom: FOCUS_ZOOM, ...drawnExtent([item]) });
       } else if (opts.fit) eng.frame(o, [[v.lon, v.lat]], insets(true), { animate: true, maxZoom: FOCUS_ZOOM, minSpan: 500, ...drawnExtent([item]) });
       await eng.setComposition([item], inCard);
     };
 
     if (inCard) focusCard.current = id;
-    const route = here ? Promise.resolve(null) : getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
+    const route = here ? Promise.resolve(null) : getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true, address: v.address }).catch(() => null);
     // usually the route is ready at once; while the walking network still loads, the card comes first
     const wait = setTimeout(() => { if (my === token.current) void show(null); }, ROUTE_WAIT_MS);
     const r = await route;
@@ -415,12 +413,12 @@ export function MapPage({ visible }: { visible: boolean }) {
     return v.lat >= o[1] ? { ...ins, top: ins.top + room } : { ...ins, bottom: ins.bottom + room };
   }
 
-  /** Route vertices (thinned) and tube slices of composition items, for framing. */
-  function drawnExtent(items: CompItem[], step = 4): { extra: LonLat[]; deep: LonLat[][] } {
+  /** Route vertices and tube slices of composition items, for framing. */
+  function drawnExtent(items: CompItem[]): { extra: LonLat[]; deep: LonLat[][] } {
     const extra: LonLat[] = [];
     for (const it of items) {
       const c = it.route?.coords ?? [];
-      for (let i = 0; i < c.length; i += step) extra.push(c[i]);
+      for (let i = 0; i < c.length; i++) extra.push(c[i]);
       if (c.length) extra.push(c[c.length - 1]);
     }
     return { extra, deep: items.flatMap((i) => (i.train?.legs ?? []).map((l) => l.tube).filter((t) => t.length > 1)) };
