@@ -50,8 +50,10 @@ void main() {
 
 // Glossy shading along the tube: wrapped diffuse from a high north-west key light, a tight specular streak toward
 // the tilted camera, a soft rim in the line colour.
+// uColor: the colour at the middle of the tube; uEdge: at its silhouette, see `tone`.
 const tubeFS = `
 uniform vec3 uColor;
+uniform vec3 uEdge;
 uniform float uOpacity;
 varying vec3 vN;
 varying vec3 vP;
@@ -64,18 +66,20 @@ void main() {
   float spec = pow(max(dot(N, H), 0.0), 48.0);
   float spec2 = pow(max(dot(N, H), 0.0), 8.0) * 0.18;
   float rim = pow(1.0 - max(dot(N, V), 0.0), 2.2);
-  vec3 c = uColor * diff * 0.95 + vec3(1.0, 0.97, 0.94) * (spec * 0.85 + spec2) + uColor * rim * 0.35;
+  vec3 body = mix(uEdge, uColor, smoothstep(0.15, 0.9, dot(N, V)));
+  vec3 c = body * diff * 0.95 + vec3(1.0, 0.97, 0.94) * (spec * 0.85 + spec2) + body * rim * 0.35;
   gl_FragColor = vec4(c * uOpacity, uOpacity);
 }`;
 
 const haloFS = `
 uniform vec3 uColor;
+uniform float uGain;
 uniform float uOpacity;
 varying vec3 vN;
 void main() {
   vec3 V = normalize(vec3(0.0, -0.79, 0.62));
   float f = abs(dot(normalize(vN), V));
-  float a = pow(f, 2.4) * 0.30 * uOpacity;
+  float a = pow(f, 2.4) * 0.30 * uGain * uOpacity;
   gl_FragColor = vec4(uColor * a, a);
 }`;
 
@@ -113,6 +117,28 @@ void main() {
   float a = 0.12 * vFade * uOpacity;
   gl_FragColor = vec4(uColor * a, a);
 }`;
+
+/** Apparent brightness of a line colour (linear rgb): half luminance, half strongest channel. */
+const brightness = (c: THREE.Color) => 0.5 * (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) + 0.5 * Math.max(c.r, c.g, c.b);
+/** The A/C/E blue: the pipe that looks best (Waverly, 2026-12-23), so the others are toned to it. */
+const REFERENCE = brightness(new THREE.Color('#5F79AF'));
+
+/**
+ * All pipes are equally wide, but a bright colour's edges and glow stand out from the dark map, so it looks
+ * thicker and its highlight washes out. Such colours get darker, richer edges and less glow, by how much brighter than
+ * the blue they are, and keep their own colour in the middle. The blue itself is left as it is.
+ */
+export function tone(color: string): { core: THREE.Color; edge: THREE.Color; glow: number } {
+  const c = new THREE.Color(color);
+  const q = Math.min(1, REFERENCE / brightness(c));
+  // the edge is a richer shade (a plain darker yellow would turn olive)
+  const p = 1 + (1 - q) * 0.6;
+  const edge = new THREE.Color(c.r ** p, c.g ** p, c.b ** p);
+  edge.multiplyScalar((brightness(c) * q ** EDGE) / brightness(edge));
+  return { core: c.clone().multiplyScalar(q ** CORE), edge, glow: q ** GLOW };
+}
+/** How strongly the edge, the middle and the glow follow the brightness ratio. */
+const EDGE = 2.6, CORE = 0.1, GLOW = 1.3;
 
 const premulBlend = {
   blending: THREE.CustomBlending,
@@ -292,19 +318,20 @@ export class TubesLayer implements CustomLayerInterface {
       const pts = t.coords.map((p) => { const [x, y] = local(frame.center, p); return [x + dx, y + dy] as [number, number]; });
       for (const [x, y] of pts) extent = Math.max(extent, Math.hypot(x, y) + 500);
       const color = new THREE.Color(t.color);
+      const { edge, core, glow } = tone(t.color);
       const path = tubePath(pts, D, R);
       const len = path.getLength();
       const segs = Math.min(900, Math.max(64, Math.round(len / (R * 0.8))));
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(path, segs, R, 18, false), this.mat(tubeFS, tubeVS, { uColor: { value: color }, uR: { value: R } }, { depthWrite: true, depthTest: true }));
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(path, segs, R, 18, false), this.mat(tubeFS, tubeVS, { uColor: { value: core }, uEdge: { value: edge }, uR: { value: R } }, { depthWrite: true, depthTest: true }));
       tube.renderOrder = 5;
       const halo = new THREE.Mesh(
         new THREE.TubeGeometry(path, segs, R * 1.9, 14, false),
-        this.mat(haloFS, tubeVS, { uColor: { value: color }, uR: { value: R * 1.9 } }, { side: THREE.BackSide, depthWrite: false, depthTest: true }),
+        this.mat(haloFS, tubeVS, { uColor: { value: color }, uGain: { value: glow }, uR: { value: R * 1.9 } }, { side: THREE.BackSide, depthWrite: false, depthTest: true }),
       );
       halo.renderOrder = 6;
       // the colour glow on the floor beneath the line (softer since 2026-12-20, so the shallow tube is less focal)
-      const ribbon = this.ribbon(pts, -D * 1.75, R * 9, color, 0.3);
-      const ribbonNear = this.ribbon(pts, -D - R * 1.4, R * 4, color, 0.25);
+      const ribbon = this.ribbon(pts, -D * 1.75, R * 9, color, 0.3 * glow);
+      const ribbonNear = this.ribbon(pts, -D - R * 1.4, R * 4, color, 0.25 * glow);
       this.group.add(ribbon, ribbonNear, tube, halo);
     });
     // grid floor

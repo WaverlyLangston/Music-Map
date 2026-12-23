@@ -234,3 +234,9 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   the walk graph (spelling normalised, Sixth/Lenox aliases, within 200 m; 196 of 202 venues, the rest get a level label);
   `placeVenueSign` always places it, avoiding routes, tubes, dots and other labels, and never nearer another venue. The
   plain label of the same street is dropped. (3) **Map design changes are published without asking each time.**
+- 2026-12-23 (evening) — **Waverly: the blue pipe looks best; make the others look as good.** Same geometry for every line,
+  so the difference was colour: measured on one pipe, blue read as 8 px across and red / orange / yellow / purple as
+  12–12.5 (bright silhouettes and glow bleed into the dark map; a bright body also hides the highlight). `tone()` in
+  `tubes.ts` compares each colour's brightness with the A/C/E blue: brighter ones get a darker, richer edge
+  (`EDGE`), less halo and floor glow (`GLOW`), and all but keep their middle (`CORE`). Blue is unchanged. Now 8–9.5 px
+  for those; greens, brown and greys 6–7.5. Badges and station openings keep their colours.
