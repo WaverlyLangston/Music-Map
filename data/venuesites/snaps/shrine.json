@@ -1,0 +1,1193 @@
+{
+ "url": "https://shrinenyc.com/calendar_main.php?cYear=2027&cMonth=1",
+ "status": 200,
+ "final_url": "https://shrinenyc.com/calendar_main.php?cYear=2027&cMonth=1",
+ "robots_disallowed": false,
+ "raw": {
+  "class=.?day": []
+ },
+ "find": {
+  "href=.[^>]*event[^>]*": [],
+  "[0-9]?[0-9]:[0-9][0-9]": [
+   "3:45"
+  ]
+ },
+ "matches": {
+  "Jan": [
+   {
+    "div[class=calendar]": [
+     {
+      "h1": [
+       "'Calendar: Main Room'",
+       {
+        "a[href=calendar_green.php]": [
+         "'show Green Room'"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=gwt]": [
+       {
+        "form": [
+         "input",
+         {
+          "select": [
+           {
+            "option": [
+             "'--Select--'"
+            ]
+           },
+           {
+            "option": [
+             "'2007'"
+            ]
+           },
+           {
+            "option": [
+             "'2008'"
+            ]
+           },
+           {
+            "option": [
+             "'2009'"
+            ]
+           },
+           {
+            "option": [
+             "'2010'"
+            ]
+           },
+           {
+            "option": [
+             "'2011'"
+            ]
+           },
+           {
+            "option": [
+             "'2012'"
+            ]
+           },
+           {
+            "option": [
+             "'2013'"
+            ]
+           },
+           {
+            "option": [
+             "'2014'"
+            ]
+           },
+           {
+            "option": [
+             "'2015'"
+            ]
+           },
+           {
+            "option": [
+             "'2016'"
+            ]
+           },
+           {
+            "option": [
+             "'2017'"
+            ]
+           },
+           {
+            "option": [
+             "'2018'"
+            ]
+           },
+           {
+            "option": [
+             "'2019'"
+            ]
+           },
+           {
+            "option": [
+             "'2020'"
+            ]
+           },
+           {
+            "option": [
+             "'2021'"
+            ]
+           },
+           {
+            "option": [
+             "'2022'"
+            ]
+           },
+           {
+            "option": [
+             "'2023'"
+            ]
+           },
+           {
+            "option": [
+             "'2024'"
+            ]
+           },
+           {
+            "option": [
+             "'2025'"
+            ]
+           },
+           {
+            "option": [
+             "'2026'"
+            ]
+           },
+           {
+            "option": [
+             "'2027'"
+            ]
+           }
+          ]
+         },
+         {
+          "select": [
+           {
+            "option": [
+             "'--Select--'"
+            ]
+           },
+           {
+            "option": [
+             "'January'"
+            ]
+           },
+           {
+            "option": [
+             "'February'"
+            ]
+           },
+           {
+            "option": [
+             "'March'"
+            ]
+           },
+           {
+            "option": [
+             "'April'"
+            ]
+           },
+           {
+            "option": [
+             "'May'"
+            ]
+           },
+           {
+            "option": [
+             "'June'"
+            ]
+           },
+           {
+            "option": [
+             "'July'"
+            ]
+           },
+           {
+            "option": [
+             "'August'"
+            ]
+           },
+           {
+            "option": [
+             "'September'"
+            ]
+           },
+           {
+            "option": [
+             "'October'"
+            ]
+           },
+           {
+            "option": [
+             "'November'"
+            ]
+           },
+           {
+            "option": [
+             "'December'"
+            ]
+           }
+          ]
+         },
+         {
+          "select": [
+           {
+            "option": [
+             "'--Select--'"
+            ]
+           },
+           {
+            "option": [
+             "'1'"
+            ]
+           },
+           {
+            "option": [
+             "'2'"
+            ]
+           },
+           {
+            "option": [
+             "'3'"
+            ]
+           },
+           {
+            "option": [
+             "'4'"
+            ]
+           },
+           {
+            "option": [
+             "'5'"
+            ]
+           },
+           {
+            "option": [
+             "'6'"
+            ]
+           },
+           {
+            "option": [
+             "'7'"
+            ]
+           },
+           {
+            "option": [
+             "'8'"
+            ]
+           },
+           {
+            "option": [
+             "'9'"
+            ]
+           },
+           {
+            "option": [
+             "'10'"
+            ]
+           },
+           {
+            "option": [
+             "'11'"
+            ]
+           },
+           {
+            "option": [
+             "'12'"
+            ]
+           },
+           {
+            "option": [
+             "'13'"
+            ]
+           },
+           {
+            "option": [
+             "'14'"
+            ]
+           },
+           {
+            "option": [
+             "'15'"
+            ]
+           },
+           {
+            "option": [
+             "'16'"
+            ]
+           },
+           {
+            "option": [
+             "'17'"
+            ]
+           },
+           {
+            "option": [
+             "'18'"
+            ]
+           },
+           {
+            "option": [
+             "'19'"
+            ]
+           },
+           {
+            "option": [
+             "'20'"
+            ]
+           },
+           {
+            "option": [
+             "'21'"
+            ]
+           },
+           {
+            "option": [
+             "'22'"
+            ]
+           },
+           {
+            "option": [
+             "'23'"
+            ]
+           },
+           {
+            "option": [
+             "'24'"
+            ]
+           },
+           {
+            "option": [
+             "'25'"
+            ]
+           },
+           {
+            "option": [
+             "'26'"
+            ]
+           },
+           {
+            "option": [
+             "'27'"
+            ]
+           },
+           {
+            "option": [
+             "'28'"
+            ]
+           },
+           {
+            "option": [
+             "'29'"
+            ]
+           },
+           {
+            "option": [
+             "'30'"
+            ]
+           },
+           {
+            "option": [
+             "'31'"
+            ]
+           }
+          ]
+         },
+         "input",
+         "p"
+        ]
+       }
+      ]
+     },
+     {
+      "table": [
+       {
+        "tr[class=rev]": [
+         {
+          "td": [
+           "'SUN'"
+          ]
+         },
+         {
+          "td": [
+           "'MON'"
+          ]
+         },
+         {
+          "td": [
+           "'TUE'"
+          ]
+         },
+         {
+          "td": [
+           "'WED'"
+          ]
+         },
+         {
+          "td": [
+           "'THU'"
+          ]
+         },
+         {
+          "td": [
+           "'FRI'"
+          ]
+         },
+         {
+          "td": [
+           "'SAT'"
+          ]
+         }
+        ]
+       },
+       {
+        "tr": [
+         "td",
+         "td",
+         "td",
+         {
+          "td": [
+           {
+            "span[class=dy]": [
+             "'December 23'"
+            ]
+           },
+           "p",
+           {
+            "p": [
+             {
+              "a[id=t2 href=#]": [
+               "'7pm-8pm - Christopher Pannella'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g2]": [
+             "'images/2026/12/33943.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u2]": [
+             "'https://www.youtube.com/watch?v=AkM-EQqy'"
+            ]
+           },
+           {
+            "div[class=hid id=x2]": [
+             "'Chris Pannella is a solo blues, soul, an'"
+            ]
+           },
+           {
+            "p": [
+             {
+              "a[id=t3 href=#]": [
+               "'8pm-9pm - Joseph Gunnar - Singer Songwri'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g3]": [
+             "'images/2026/12/33964.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u3]": [
+             "'https://linktr.ee/theatricalsongs'"
+            ]
+           },
+           {
+            "div[class=hid id=x3]": [
+             "'An amateur classical pianist with a pro''"
+            ]
+           },
+           {
+            "p": [
+             {
+              "a[id=t4 href=#]": [
+               "'10pm-12am: The Prophecy Band - Funk R&B '"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g4]": [
+             "'images/2026/11/33796.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u4]": [
+             "'https://www.instagram.com/thereal_zay136'"
+            ]
+           },
+           {
+            "div[class=hid id=x4]": [
+             "'The prophecy band is a New York based co'"
+            ]
+           },
+           {
+            "p": [
+             {
+              "a[id=t5 href=#]": [
+               "'12am: DJ Awesome'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g5]": [
+             "'images/2026/04/32725.jpg'"
+            ]
+           },
+           "div[class=hid id=u5]",
+           {
+            "div[class=hid id=x5]": [
+             "'One of the greats, mixing old school wit'"
+            ]
+           }
+          ]
+         },
+         {
+          "td": [
+           {
+            "span[class=dy]": [
+             "'December 24'"
+            ]
+           },
+           "p",
+           {
+            "p": [
+             {
+              "a[id=t7 href=#]": [
+               "'7-8pm: Gil Schwartz - Solo Jazz Guitaris'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g7]": [
+             "'images/2018/01/18689.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u7]": [
+             "'www.youtube.com/watch?v=7UoIWXAkygE'"
+            ]
+           },
+           {
+            "div[class=hid id=x7]": [
+             "'Gil Schwartz plays warm Swingin Jazz fro'"
+            ]
+           },
+           {
+            "p": [
+             {
+              "a[id=t8 href=#]": [
+               "'10pm-3:45am: DJ Alino'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g8]": [
+             "'images/2021/06/24285.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u8]": [
+             "'instagram.com/gnankadyalain/?hl=en'"
+            ]
+           },
+           {
+            "div[class=hid id=x8]": [
+             "'One of the best DJs in town, playing Afr'"
+            ]
+           }
+          ]
+         },
+         {
+          "td": [
+           {
+            "span[class=dy]": [
+             "'December 25'"
+            ]
+           },
+           "p",
+           {
+            "p": [
+             {
+              "a[id=t10 href=#]": [
+               "'10pm: DJ Dakar - REGGAE CHRISTMAS'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g10]": [
+             "'images/2023/12/27883.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u10]": [
+             "'soundcloud.com/dj-dakar-nyc'"
+            ]
+           },
+           "div[class=hid id=x10]"
+          ]
+         },
+         {
+          "td": [
+           {
+            "span[class=dy]": [
+             "'December 26'"
+            ]
+           },
+           "p",
+           {
+            "p": [
+             {
+              "a[id=t12 href=#]": [
+               "'8pm-10pm - Queen Koleurz Koluchi Band - '"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g12]": [
+             "'images/2026/12/33927.png'"
+            ]
+           },
+           {
+            "div[class=hid id=u12]": [
+             "'Www.blazethemicny.com'"
+            ]
+           },
+           {
+            "div[class=hid id=x12]": [
+             "'Queen Koleurz was mentored by Kaleta of '"
+            ]
+           },
+           {
+            "p": [
+             {
+              "a[id=t13 href=#]": [
+               "'10pm-12am: Ismael Kouyate - Afro Funk'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g13]": [
+             "'images/2025/06/31462.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u13]": [
+             "'ismaelbonfils407.wixsite.com/ballet-wara'"
+            ]
+           },
+           {
+            "div[class=hid id=x13]": [
+             "'Born in Conakry, Guinea, Ismael Kouyate '"
+            ]
+           },
+           {
+            "p": [
+             {
+              "a[id=t14 href=#]": [
+               "'12am-3:45am: Dj Birane - Afro Fusion'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g14]": [
+             "'images/2023/06/27245.jpg'"
+            ]
+           },
+           {
+            "div[class=hid id=u14]": [
+             "'instagram.com/bblamour'"
+            ]
+           },
+           {
+            "div[class=hid id=x14]": [
+             "'Come enjoy our dance party Saturday with'"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tr[class=shad]": [
+         {
+          "td": [
+           {
+            "span[class=dy]": [
+             "'December 27'"
+            ]
+           },
+           "p",
+           {
+            "p": [
+             {
+              "a[id=t16 href=#]": [
+               "'9pm-10pm - Falling Into Light'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=hid id=g16]": [
+             "'images/2026/12/33966.jpg'"
+            ]
+           },
+           "div[class=hid id=u16]"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tr[class=shad]": [
+     {
+      "td": [
+       {
+        "span[class=dy]": [
+         "'December 27'"
+        ]
+       },
+       "p",
+       {
+        "p": [
+         {
+          "a[id=t16 href=#]": [
+           "'9pm-10pm - Falling Into Light'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g16]": [
+         "'images/2026/12/33966.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u16]": [
+         "'https://www.instagram.com/fallingintolig'"
+        ]
+       },
+       {
+        "div[class=hid id=x16]": [
+         "'Falling Into Light is a New Jersey-based'"
+        ]
+       },
+       {
+        "p": [
+         {
+          "a[id=t17 href=#]": [
+           "'10pm-12am: Mo Kubbara's Indeterminate Or'"
+          ]
+         }
+        ]
+       },
+       "div[class=hid id=g17]",
+       {
+        "div[class=hid id=u17]": [
+         "'instagram.com/mokubbara'"
+        ]
+       },
+       {
+        "div[class=hid id=x17]": [
+         "'Improvisational Orchestra exploring the '"
+        ]
+       },
+       {
+        "p": [
+         {
+          "a[id=t18 href=#]": [
+           "'12am: DJ Dakar - REGGAE SUNDAYS'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g18]": [
+         "'images/2023/12/27883.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u18]": [
+         "'soundcloud.com/dj-dakar-nyc'"
+        ]
+       },
+       {
+        "div[class=hid id=x18]": [
+         "'Reggae music every Sunday.'"
+        ]
+       }
+      ]
+     },
+     {
+      "td": [
+       {
+        "span[class=dy]": [
+         "'December 28'"
+        ]
+       },
+       "p",
+       {
+        "p": [
+         {
+          "a[id=t20 href=#]": [
+           "'12am: Profit the DJ - R&B  /  Hip Hop  /'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g20]": [
+         "'images/2024/04/28754.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u20]": [
+         "'instagram.com/iam_profit_the_dj'"
+        ]
+       },
+       {
+        "div[class=hid id=x20]": [
+         "'Born and raised from the Bronx, New York'"
+        ]
+       }
+      ]
+     },
+     {
+      "td": [
+       {
+        "span[class=dy]": [
+         "'December 29'"
+        ]
+       },
+       "p",
+       {
+        "p": [
+         {
+          "a[id=t22 href=#]": [
+           "'8pm-9pm - J Stew Groove - Jazz Funk'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g22]": [
+         "'images/2026/12/33920.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u22]": [
+         "'www.jstewgroove.com'"
+        ]
+       },
+       {
+        "div[class=hid id=x22]": [
+         "'J Stew Groove is a four-piece instrument'"
+        ]
+       },
+       {
+        "p": [
+         {
+          "a[id=t23 href=#]": [
+           "'12am: DJ Awesome'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g23]": [
+         "'images/2026/04/32725.jpg'"
+        ]
+       },
+       "div[class=hid id=u23]",
+       {
+        "div[class=hid id=x23]": [
+         "'One of the greats, mixing old school wit'"
+        ]
+       }
+      ]
+     },
+     {
+      "td": [
+       {
+        "span[class=dy]": [
+         "'December 30'"
+        ]
+       },
+       "p",
+       {
+        "p": [
+         {
+          "a[id=t25 href=#]": [
+           "'9pm-12am - Farafina Grooves'"
+          ]
+         }
+        ]
+       },
+       "div[class=hid id=g25]",
+       "div[class=hid id=u25]",
+       {
+        "div[class=hid id=x25]": [
+         "'Shrine mainstay Farafina Grooves play We'"
+        ]
+       },
+       {
+        "p": [
+         {
+          "a[id=t26 href=#]": [
+           "'12am: DJ Awesome'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g26]": [
+         "'images/2026/04/32725.jpg'"
+        ]
+       },
+       "div[class=hid id=u26]",
+       {
+        "div[class=hid id=x26]": [
+         "'One of the greats, mixing old school wit'"
+        ]
+       }
+      ]
+     },
+     {
+      "td": [
+       {
+        "span[class=dy]": [
+         "'December 31'"
+        ]
+       },
+       "p",
+       {
+        "p": [
+         {
+          "a[id=t28 href=#]": [
+           "'12am-3:45am: DJ Alino'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g28]": [
+         "'images/2021/06/24285.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u28]": [
+         "'instagram.com/gnankadyalain/?hl=en'"
+        ]
+       },
+       {
+        "div[class=hid id=x28]": [
+         "'One of the best DJs in town, playing Afr'"
+        ]
+       }
+      ]
+     },
+     {
+      "td": [
+       {
+        "span[class=dy]": [
+         "'January 1'"
+        ]
+       },
+       "p",
+       {
+        "p": [
+         {
+          "a[id=t30 href=#]": [
+           "'10pm: DJ Dakar - REGGAE NEW YEAR'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g30]": [
+         "'images/2023/12/27883.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u30]": [
+         "'soundcloud.com/dj-dakar-nyc'"
+        ]
+       },
+       "div[class=hid id=x30]"
+      ]
+     },
+     {
+      "td": [
+       {
+        "span[class=dy]": [
+         "'January 2'"
+        ]
+       },
+       "p",
+       {
+        "p": [
+         {
+          "a[id=t32 href=#]": [
+           "'8pm-10pm: RADIO EXP - Blues  /  Raggae  '"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g32]": [
+         "'images/2026/08/33310.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u32]": [
+         "'www.shortmemory.org/touque/'"
+        ]
+       },
+       {
+        "div[class=hid id=x32]": [
+         "'RADIO EXP is a high-energy blend of rock'"
+        ]
+       },
+       {
+        "p": [
+         {
+          "a[id=t33 href=#]": [
+           "'10pm-12am: Bruff Da Crowd Pleaser - R&B '"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g33]": [
+         "'images/2026/12/32259.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u33]": [
+         "'instagram.com/bruffdacrowdpleaser'"
+        ]
+       },
+       {
+        "div[class=hid id=x33]": [
+         "'DaCrowdPleaSeR is here! If you want ente'"
+        ]
+       },
+       {
+        "p": [
+         {
+          "a[id=t34 href=#]": [
+           "'12am-3:45am: Dj Birane - Afro Fusion'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=hid id=g34]": [
+         "'images/2023/06/27245.jpg'"
+        ]
+       },
+       {
+        "div[class=hid id=u34]": [
+         "'instagram.com/bblamour'"
+        ]
+       },
+       {
+        "div[class=hid id=x34]": [
+         "'Come enjoy our dance party Saturday with'"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "td": [
+     {
+      "span[class=dy]": [
+       "'January 2'"
+      ]
+     },
+     "p",
+     {
+      "p": [
+       {
+        "a[id=t32 href=#]": [
+         "'8pm-10pm: RADIO EXP - Blues  /  Raggae  '"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=hid id=g32]": [
+       "'images/2026/08/33310.jpg'"
+      ]
+     },
+     {
+      "div[class=hid id=u32]": [
+       "'www.shortmemory.org/touque/'"
+      ]
+     },
+     {
+      "div[class=hid id=x32]": [
+       "'RADIO EXP is a high-energy blend of rock'"
+      ]
+     },
+     {
+      "p": [
+       {
+        "a[id=t33 href=#]": [
+         "'10pm-12am: Bruff Da Crowd Pleaser - R&B '"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=hid id=g33]": [
+       "'images/2026/12/32259.jpg'"
+      ]
+     },
+     {
+      "div[class=hid id=u33]": [
+       "'instagram.com/bruffdacrowdpleaser'"
+      ]
+     },
+     {
+      "div[class=hid id=x33]": [
+       "'DaCrowdPleaSeR is here! If you want ente'"
+      ]
+     },
+     {
+      "p": [
+       {
+        "a[id=t34 href=#]": [
+         "'12am-3:45am: Dj Birane - Afro Fusion'"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=hid id=g34]": [
+       "'images/2023/06/27245.jpg'"
+      ]
+     },
+     {
+      "div[class=hid id=u34]": [
+       "'instagram.com/bblamour'"
+      ]
+     },
+     {
+      "div[class=hid id=x34]": [
+       "'Come enjoy our dance party Saturday with'"
+      ]
+     }
+    ]
+   }
+  ],
+  "Jan :: text": [
+   "January",
+   "January 1",
+   "January 2"
+  ]
+ },
+ "external_links": [],
+ "iframes": []
+}
