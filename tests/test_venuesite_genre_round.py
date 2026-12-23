@@ -351,3 +351,14 @@ def test_dice_v8_named_section_headers_stay_acts():
     ev = {"_lineup_list": [{"type": "section_header", "title": "Sayward", "time": "x"},
                            {"type": "section_header", "title": "Maddie Pizzarelli"}, {"type": "section_header", "title": "Performance"}]}
     assert [p["name"] for p in dv._lineup(ev, "Sayward, Maddie Pizzarelli")] == ["Sayward", "Maddie Pizzarelli"]
+
+
+
+def test_dice_v8_doors_close_is_not_start():
+    from musicmap.venuesite.plat import dice_venue as dv
+    d = dv.WINDOW_START.isoformat()
+    ev = {"id": "3", "name": "NYMS NEW YEAR 2027", "perm_name": "z", "dates": {"event_start_date": f"{d}T19:00:00-05:00"},
+          "_lineup_list": [{"type": "artist", "name": "Nicky Bagels"},
+                           {"type": "section_header", "title": "Doors Close", "time": f"{d}T22:00:00-05:00"}]}
+    it = dv.item_of(ev, ev, "u", None)
+    assert it["start"].startswith(f"{d}T19:00") and [p["name"] for p in it["performers"]] == ["Nicky Bagels"]

@@ -103,7 +103,7 @@ def _lineup(ev: dict, title: str = "") -> list[dict]:
             nm = (a.get("name") or a.get("details") or a.get("title")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
             # v8: a generic slot label ('Performance', 'Show') is a time, not an act; a section header that names an
             # act (many venues list each act as a timed header) stays an act
-            if nm and re.fullmatch(r"\s*(?:performances?|shows?|sets?|live music|music|dj sets?|support|headliners?|lineup)\s*", nm, re.I):
+            if nm and re.fullmatch(r"\s*(?:performances?|shows?|sets?|live music|music|dj sets?|support|headliners?|lineup|doors? clos(?:e|es|ing)|curfew|ends?|close)\s*", nm, re.I):
                 continue
             if not nm or re.search(r"\b(?:doors?|tba|special guests?|start|starts|begins?|signing|set times?|curfew|ends?)\b", nm, re.I):
                 continue
@@ -187,9 +187,20 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
                 doors, s = s, f"{d0.isoformat()}T{st}:00"
     # v8 (checker, Drom 2026-12-23): DICE's lineup can carry timed section headers ('Performance 7:00 PM', 'Show') and
     # timed artists; the earliest such time later than DICE's own time is the start, and DICE's time is then doors.
-    lt = sorted(t for x in (ev.get("_lineup_list") or []) if isinstance(x, dict)
-                for t in [x.get("time") or x.get("performing_time")]
-                if isinstance(t, str) and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", t))   # headers' time, artists' performing_time
+    # only an act's set time or a header that announces the music ('Performance', 'Show', 'Set') is a start; a timed
+    # 'Doors Close' / 'Curfew' / 'End' row is when the night ends (spot check, The Sultan Room 2026-12-23)
+    def _start_time(x):
+        if not isinstance(x, dict):
+            return None
+        if x.get("type") == "section_header":
+            lab = str(x.get("title") or x.get("name") or "")
+            if not re.fullmatch(r"\s*(?:performances?|shows?|sets?|live music|music|showtime|show starts?|music starts?)\s*", lab, re.I):
+                return None
+            t = x.get("time")
+        else:
+            t = x.get("performing_time") or x.get("time")
+        return t if isinstance(t, str) and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", t) else None
+    lt = sorted(t for t in (_start_time(x) for x in (ev.get("_lineup_list") or [])) if t)
     if lt and t0:
         ld, lh = parse_start(lt[0])
         if ld == d0 and lh and lh > t0:
