@@ -321,3 +321,16 @@ def test_shrine_midnight_set_next_day():
     h = '<table><tr><td><span class="dy">January 1</span><p><a id="t1">12am: Dj Birane - Afro Fusion</a></p></td></tr></table>'
     it = sc.parse(h, 2027, 1, "u")[0]
     assert it["date"] == "2027-01-02" and it["time_text"] == "12am"
+
+
+def test_dice_v8_section_header_time():
+    from musicmap.venuesite.plat import dice_venue as dv
+    d = dv.WINDOW_START.isoformat()
+    ev = {"id": "1", "name": "Brooklyn Music Lab Winterfest", "perm_name": "x",
+          "dates": {"event_start_date": f"{d}T18:00:00-05:00"}, "price": {"amount_from": 2000},
+          "_lineup_list": [{"type": "section_header", "time": f"{d}T19:00:00-05:00", "title": "Performance"},
+                           {"type": "artist", "name": "Janis Siegel", "is_headliner": True}]}
+    it = dv.item_of(ev, ev, "u", None)
+    assert it["start"].startswith(f"{d}T19:00") and it["doors"].startswith(f"{d}T18:00")
+    assert [p["name"] for p in it["performers"]] == ["Janis Siegel"]
+    assert dv._lineup({"summary_lineup": {"top_artists": [{"name": "Show"}]}}, "") == []

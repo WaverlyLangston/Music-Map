@@ -17,7 +17,7 @@ import re
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 7
+VERSION = 8
 MUSIC_TAGS = {"Gigs", "Gig", "Party", "Parties", "DJ", "Club", "Clubbing", "Festival", "Music"}
 NON_MUSIC_TAGS = {"Comedy", "Film", "Food & drink", "Social", "Theatre", "Theater", "Talks", "Talk", "Wellness",
                   "Art", "Arts", "Workshop", "Sport", "Gaming", "Trivia", "Literature", "Dance class"}
@@ -100,7 +100,11 @@ def _lineup(ev: dict, title: str = "") -> list[dict]:
             continue
         out = []
         for a in v:
+            if isinstance(a, dict) and a.get("type") == "section_header":
+                continue            # v8: 'Performance' / 'Show' headers are time slots, not acts
             nm = (a.get("name") or a.get("details") or a.get("title")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
+            if nm and re.fullmatch(r"\s*(?:performances?|shows?|sets?|live music|music|dj sets?)\s*", nm, re.I):
+                continue
             if not nm or re.search(r"\b(?:doors?|tba|special guests?|start|starts|begins?|signing|set times?|curfew|ends?)\b", nm, re.I):
                 continue
             out.append({"name": nm.strip(), "name_basis": "platform_lineup",
@@ -181,6 +185,14 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
             st = f"{h:02d}:{sm.group(2) or '00'}"
             if st > t0:
                 doors, s = s, f"{d0.isoformat()}T{st}:00"
+    # v8 (checker, Drom 2026-12-23): DICE's lineup can carry timed section headers ('Performance 7:00 PM', 'Show') and
+    # timed artists; the earliest such time later than DICE's own time is the start, and DICE's time is then doors.
+    lt = sorted(x["time"] for x in (ev.get("_lineup_list") or []) if isinstance(x, dict) and isinstance(x.get("time"), str)
+                and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", x["time"]))
+    if lt and t0:
+        ld, lh = parse_start(lt[0])
+        if ld == d0 and lh and lh > t0:
+            doors, s = s, lt[0]
     tax = _money((pr or {}).get("sales_tax")) if isinstance(pr, dict) else None
     hl = [h.get("title") for h in ((ev.get("about") or {}).get("highlights") or []) if isinstance(h, dict)
           and h.get("type") == "age_restriction" and h.get("title")]
