@@ -1,0 +1,46 @@
+{
+ "run_id": "51384660561",
+ "venue_id": "v_c849c26e50fa",
+ "name": "Shrine",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-23T16:42:40.617640+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "shrine_calendar",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 1,
+ "bytes": 12086,
+ "seconds": 0.5,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [
+  "shrine_calendar: page for 2026-12-31 starts at None"
+ ],
+ "health_flags": [
+  "count_drop 79->0",
+  "alarm_zero 79->0",
+  "no_in_window_events"
+ ]
+}

@@ -1,3 +1,4 @@
 == venuesite side v_c849c26e50fa v_e29c290a6778
-v_c849c26e50fa Shrine {'observations': 80, 'in_window': 79, 'requests': 2, 'bytes': 54053, 'seconds': 2.7, 'health_flags': []}
-v_e29c290a6778 Drom {'observations': 25, 'in_window': 25, 'requests': 26, 'bytes': 7198223, 'seconds': 51.8, 'health_flags': []}
+v_c849c26e50fa Shrine {'observations': 0, 'in_window': 0, 'requests': 1, 'bytes': 12086, 'seconds': 0.5, 'health_flags': ['count_drop 79->0', 'alarm_zero 79->0', 'no_in_window_events']}
+v_e29c290a6778 Drom {'observations': 25, 'in_window': 25, 'requests': 26, 'bytes': 7198223, 'seconds': 51.0, 'health_flags': []}
+::warning title=Venue collector alarm::v_c849c26e50fa Shrine dropped to zero (79->0 in-window shows vs its previous run)
