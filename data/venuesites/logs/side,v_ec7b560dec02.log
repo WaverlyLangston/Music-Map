@@ -1,25 +1,2 @@
 == venuesite side v_ec7b560dec02
-Traceback (most recent call last):
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/collect.py", line 230, in run_one
-    fn, ver = AD.resolve(name)
-              ^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/adapters.py", line 668, in resolve
-    mod = importlib.import_module(f".plat.{name}", __package__)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py", line 90, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1133, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1063, in source_to_code
-  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/seetickets_wl.py", line 225
-    ctx.stats.setdefault("notes", []).append("seetickets_wl: dice page keys " + str(list(((((__import__("musicmap.venuesite.plat.dice_venue", fromlist=["x"]).next_data(q.body) or {}).get("props") or {}).get("pageProps") or {}).keys()))[:300])
-                                            ^
-SyntaxError: '(' was never closed
-v_ec7b560dec02 Baby's All Right {'observations': 0, 'in_window': 0, 'requests': 0, 'bytes': 0, 'seconds': 0.0, 'health_flags': ['count_drop 34->0', 'alarm_zero 34->0', 'no_in_window_events']}
-::warning title=Venue collector alarm::v_ec7b560dec02 Baby's All Right dropped to zero (34->0 in-window shows vs its previous run)
+v_ec7b560dec02 Baby's All Right {'observations': 36, 'in_window': 36, 'requests': 45, 'bytes': 3610053, 'seconds': 89.0, 'health_flags': []}
