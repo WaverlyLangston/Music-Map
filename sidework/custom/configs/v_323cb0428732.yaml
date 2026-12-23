@@ -1,0 +1,15 @@
+# Chelsea Table & Stage: genre round 2026-12-23 (jazz / soul cabaret, Hotel Henri, volume 22). Not vetted yet.
+venue_id: v_323cb0428732
+name: Chelsea Table & Stage
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: eventbrite_org
+    tier: 2
+    url_role: ticketing
+    organizer_id: "37080538453"
+    organizer_url: https://www.eventbrite.com/o/chelsea-table-stage-37080538453
+    venue_match: chelsea table
+    charge_from_page: true
+    note: "The venue's own Eventbrite organizer (its DICE page lists nothing for Jan-Feb); minimum price from each event page."
