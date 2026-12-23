@@ -16,6 +16,8 @@ drops events whose ticket types match (film passes at event spaces).
 v4: a DICE page is known by its __NEXT_DATA__ event (the redirect does not show in the final URL); the ticket-type
 filter reads the whole page text; opt-in `lineup_from_title: true` splits a title like 'A, B & C' or 'Series #2 - A,
 B + More' into names when the page gives no lineup ('special guest(s)', 'more', 'surprise headliner' left out).
+v5: such a DICE page is known by its canonical dice.fm/event link, and its event is read from pageProps.event or
+the page's initialState.event (with its lineup), as `dice_venue` does.
 Config: `wl_key` (e.g. BabysAllRightBrooklyn); optional `max_pages` (default 12).
 """
 from __future__ import annotations
@@ -29,7 +31,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 4
+VERSION = 5
 BASE = "https://wl.seetickets.us"
 
 
@@ -128,10 +130,7 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
 
 
 def _is_dice(body: str) -> bool:
-    from . import dice_venue as dv
-    nd = dv.next_data(body) or {}
-    pp = (nd.get("props") or {}).get("pageProps") or {}
-    return isinstance(pp.get("event") or pp.get("eventData"), dict)
+    return bool(re.search(r'rel="canonical" href="https://dice\.fm/event/', body or ""))
 
 
 SKIP_NAME = re.compile(r"^(?:\+\s*)?(?:more|special guests?|surprise (?:headliner|guests?)|tba|tbd|and more|\+ more|friends)$", re.I)
@@ -148,13 +147,22 @@ def title_lineup(title: str) -> list[str]:
 
 
 def _dice(q, card: dict) -> dict | None:
-    """An event link that lands on dice.fm: read it as a DICE event page (start = doors, as for every DICE venue)."""
+    """A See Tickets link that serves a DICE event page: read it as `dice_venue` reads DICE event pages."""
+    import json as _json
     from . import dice_venue as dv
     nd = dv.next_data(q.body) or {}
     pp = (nd.get("props") or {}).get("pageProps") or {}
-    ev = pp.get("event") or pp.get("eventData")
+    st = pp.get("initialState")
+    if isinstance(st, str):
+        try:
+            st = _json.loads(st)
+        except ValueError:
+            st = None
+    ev = pp.get("event") or pp.get("eventData") or ((st or {}).get("event") if isinstance(st, dict) else None)
     if not isinstance(ev, dict):
         return None
+    if isinstance(st, dict) and isinstance((st.get("event") or {}).get("lineup"), list):
+        ev = {**ev, "_lineup_list": st["event"]["lineup"]}
     it = dv.item_of(ev, ev, q.url, q.fetched_at)
     if it:
         it["source_event_id"] = card.get("id")
