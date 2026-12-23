@@ -1,2 +1,2 @@
-snap,shrine|https://shrinenyc.com/calendar_main.php?cYear=2027&cMonth=1|Jan|raw:class=.?day|find:href=.[^>]*event[^>]*|find:[0-9]?[0-9]:[0-9][0-9] ?[apAP][mM]+snap,lprwp|https://lpr.com/wp-json/wp/v2/lpr_events?per_page=5|raw:.link.|find:"[a-z_]*":+snap,drom|https://dromnyc.com/|find:dice\.fm/[a-zA-Z0-9/_-]*|find:src=.[^>]*js[^>]*|find:wp-json[a-z0-9/_-]*|find:/events?/[a-z0-9-]*
-(First line = jobs for the venuesites workflow. 2026-12-23T15:35:15Z)
+snap,shrine2|https://shrinenyc.com/calendar_main.php?cYear=2027&cMonth=1|raw:January 2[^0-9]|raw:<td|find:<a [^>]*>|find:class=.[a-zA-Z_-]*.+snap,lprwp|https://lpr.com/wp-json/wp/v2/lpr_events?per_page=3|raw:link|raw:title+side,v_e29c290a6778
+(First line = jobs for the venuesites workflow. 2026-12-23T15:37:06Z)
