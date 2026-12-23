@@ -1,0 +1,216 @@
+collector: v_e29c290a6778
+name: Drom
+checked_at: '2026-12-23T16:45Z'
+checked_by: checker agent genre round (Drom/Shrine) v2
+pages: ['https://dice.fm/venue/drom-megw', 'https://dice.fm/event/<12 event pages listed under events[].page>', 'https://dromnyc.com/events/']
+notes: 'DICE venue page lists all events in one list (no Load more needed): 25 events Jan 8-Feb 21 2027 (Dec 31 NYE events and Mar events outside window). Event pages show ''Doors open'' plus often a Lineup slot that is a generic label with a time (''Performance 7:00 PM'', ''Show 7:00 PM'', ''SHOW 8:00 PM'') - that label is not a performer and its time is the start; only when no lineup time is shown does start = doors. Free events show ''Free'' (RSVP) -> free true, price_min 0. All 21+. Only 12 rows field-checked (start/doors/performers keys present); other rows carry list-page date/title/price only. dromnyc.com/events lists ~8 public Jan-Feb shows not on DICE (see report).'
+nights:
+- {date: '2027-01-08', room: null}
+- {date: '2027-01-10', room: null}
+- {date: '2027-01-12', room: null}
+- {date: '2027-01-13', room: null}
+- {date: '2027-01-16', room: null}
+- {date: '2027-01-17', room: null}
+- {date: '2027-01-18', room: null}
+- {date: '2027-01-19', room: null}
+- {date: '2027-01-26', room: null}
+- {date: '2027-01-27', room: null}
+- {date: '2027-01-28', room: null}
+- {date: '2027-01-29', room: null}
+- {date: '2027-01-30', room: null}
+- {date: '2027-02-02', room: null}
+- {date: '2027-02-04', room: null}
+- {date: '2027-02-06', room: null}
+- {date: '2027-02-11', room: null}
+- {date: '2027-02-12', room: null}
+- {date: '2027-02-13', room: null}
+- {date: '2027-02-16', room: null}
+- {date: '2027-02-21', room: null}
+events:
+- date: '2027-01-08'
+  title: 'LET IT HAPPEN (Tame Impala Dance Party)'
+  start: '23:00'
+  doors: '23:00'
+  end: null
+  performers: []
+  price_min: 17
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-01-10'
+  title: 'Brooklyn Music Lab Winterfest'
+  start: '19:00'
+  doors: '18:00'
+  end: null
+  performers: []
+  price_min: 17.62
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-01-12'
+  title: 'Silver Arrow Band'
+  start: '19:30'
+  doors: '19:00'
+  end: null
+  performers: []
+  price_min: 0
+  free: true
+  age: '21+'
+  status: scheduled
+- date: '2027-01-13'
+  title: 'Ara Dinkjian & The New York Gypsy All-Stars'
+  start: '19:00'
+  doors: '18:30'
+  end: null
+  performers: []
+  price_min: 35.23
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-01-16'
+  title: 'SECRET PLANET'
+  price_min: 23.49
+  free: false
+  status: scheduled
+- date: '2027-01-17'
+  title: 'Mediterranean Jazz Fest 2027'
+  start: '16:30'
+  doors: '16:30'
+  end: null
+  performers: []
+  price_min: 41.1
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-01-18'
+  title: 'Fanoos Ensemble APAP Showcase'
+  unsure: [start]
+  note: 'Rendered DICE page (re-opened v2, incl. expanded description) shows only Doors open 5:30 PM; header shows date only, no 6:00 PM anywhere. Per convention start=17:30. Collector 18:00 comes from DICE structured data (startDate), corroborated by dromnyc.com (6:00 PM). Owner ruling needed.'
+  start: '17:30'
+  doors: '17:30'
+  end: null
+  performers: []
+  price_min: 23.49
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-01-18'
+  title: 'Kiran Ahluwalia - APAP Showcase'
+  price_min: 23.49
+  free: false
+  status: scheduled
+- date: '2027-01-18'
+  title: 'APAP Showcase - Mireya Ramos'
+  start: '21:30'
+  doors: '21:00'
+  end: null
+  performers: ['Mireya Ramos']
+  price_min: 17.62
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-01-19'
+  title: 'APAP Showcase: Afro-Andean Funk'
+  price_min: 29.36
+  free: false
+  status: scheduled
+- date: '2027-01-26'
+  title: 'Vilnius JJAZZ Ensemble,'
+  start: '19:00'
+  doors: '18:30'
+  end: null
+  performers: []
+  price_min: 0
+  free: true
+  age: '21+'
+  status: scheduled
+- date: '2027-01-27'
+  title: 'Erika Matsuo Birthday Concert'
+  price_min: 29.36
+  free: false
+  status: scheduled
+- date: '2027-01-28'
+  title: 'The LHR Project - Celebrating Lambert, Hendricks, and Ross and the Art of Vocalese'
+  start: '19:00'
+  doors: '18:30'
+  end: null
+  performers: ['Janis Siegel']
+  price_min: 41.1
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-01-29'
+  title: 'Levels ''N'' Stuff [Golden Era EDM Rave]'
+  price_min: 11.33
+  free: false
+  status: scheduled
+- date: '2027-01-30'
+  title: 'DJ ProleteR NYC Debut'
+  price_min: 23.49
+  free: false
+  status: scheduled
+- date: '2027-01-30'
+  title: 'CLUB CRANK [CHARLI vs. SLAYYYTER NITE]'
+  price_min: 11.33
+  free: false
+  status: scheduled
+- date: '2027-02-02'
+  title: 'Silver Arrow Band'
+  price_min: 0
+  free: true
+  status: scheduled
+- date: '2027-02-04'
+  title: 'DIRTY FUN'
+  start: '20:00'
+  doors: '19:00'
+  end: null
+  performers: []
+  price_min: 14.1
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-02-06'
+  title: 'The Petty Toms'
+  price_min: 0
+  free: true
+  status: scheduled
+- date: '2027-02-06'
+  title: 'ALTOS DJ Set'
+  start: '22:00'
+  doors: '22:00'
+  end: null
+  performers: []
+  price_min: 11.75
+  free: false
+  age: '21+'
+  status: scheduled
+- date: '2027-02-11'
+  title: 'Flamenco Jazz Jam'
+  price_min: 29.36
+  free: false
+  status: scheduled
+- date: '2027-02-12'
+  title: 'SLEEPYHEADS (EARLY INDIE DANCE PARTY)'
+  price_min: 11.33
+  free: false
+  status: scheduled
+- date: '2027-02-13'
+  title: 'CRIMEWAVE: A GOTH, POST-PUNK & DARKWAVE PARTY'
+  price_min: 11.33
+  free: false
+  status: scheduled
+- date: '2027-02-16'
+  title: 'Silver Arrow Band'
+  price_min: 0
+  free: true
+  status: scheduled
+- date: '2027-02-21'
+  title: 'New York School of Burlesque'
+  start: '20:00'
+  doors: '19:00'
+  end: null
+  performers: []
+  price_min: 17.62
+  free: false
+  age: '21+'
+  status: scheduled
