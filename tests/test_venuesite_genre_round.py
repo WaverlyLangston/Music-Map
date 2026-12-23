@@ -286,3 +286,11 @@ def test_seetickets_wl_v3_talent_and_details_age():
     assert [p["name"] for p in it["performers"]] == ["Ruth B.", "Syd Hudson"] and it["age_text"] == "18+"
     h2 = '<div id="talent"><h5 class="talent-list">Thangorodrim / Hoarfrost / Naginah </h5></div><time datetime="2027-01-29T19:30">x</time>'
     assert [p["name"] for p in st.event(h2, c, c["url"], None)["performers"]] == ["Thangorodrim", "Hoarfrost", "Naginah"]
+
+
+def test_seetickets_title_lineup():
+    from musicmap.venuesite.plat import seetickets_wl as st
+    assert st.title_lineup("VENUS X, MIKEQ & SPECIAL GUESTS") == ["VENUS X", "MIKEQ"]
+    assert st.title_lineup("C86'd #26 - Alyvia, Wellness, Silk, Elegy For Lenore + More") == ["Alyvia", "Wellness", "Silk", "Elegy For Lenore"]
+    assert st.title_lineup("PÚBLICA, KANAL NULA, SATURNISM, SPECIAL GUEST") == ["PÚBLICA", "KANAL NULA", "SATURNISM"]
+    assert st.title_lineup("Surprise Headliner + Josephine Network + Kurt Baker & The 3 A.M's") == ["Josephine Network", "Kurt Baker & The 3 A.M's"]

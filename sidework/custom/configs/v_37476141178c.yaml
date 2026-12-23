@@ -1,7 +1,7 @@
 # TV Eye: genre round 2026-12-23 (DIY (volume 15); its own site refuses our requests (w-4)). Not vetted yet.
 venue_id: v_37476141178c
 name: TV Eye
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2.0
 sources:
@@ -9,5 +9,6 @@ sources:
     tier: 2
     url_role: ticketing
     wl_key: TVEye
+    lineup_from_title: true   # many TV Eye bills are only in the title ('A, B, C')
     exclude_title_all: '\bgame show\b'   # checker: a web-series game show premiere, not music
     note: See Tickets white-label list, then each event page (JSON-LD show time, lineup, price with fees; doors; age).

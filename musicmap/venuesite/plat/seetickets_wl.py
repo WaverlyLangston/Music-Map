@@ -13,6 +13,9 @@ v3 (checkers 2026-12-23): age from the page's Details text first (then the meta 
 the lineup falls back to the Talent section (h5/p.talent-list, split on ' / ') when the JSON-LD has none; an event
 link that lands on dice.fm is read as a DICE event (`dice_venue` rules: start = doors); opt-in `exclude_ticket_rx`
 drops events whose ticket types match (film passes at event spaces).
+v4: a DICE page is known by its __NEXT_DATA__ event (the redirect does not show in the final URL); the ticket-type
+filter reads the whole page text; opt-in `lineup_from_title: true` splits a title like 'A, B & C' or 'Series #2 - A,
+B + More' into names when the page gives no lineup ('special guest(s)', 'more', 'surprise headliner' left out).
 Config: `wl_key` (e.g. BabysAllRightBrooklyn); optional `max_pages` (default 12).
 """
 from __future__ import annotations
@@ -26,7 +29,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 3
+VERSION = 4
 BASE = "https://wl.seetickets.us"
 
 
@@ -124,6 +127,26 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
             "description": mtxt or None}
 
 
+def _is_dice(body: str) -> bool:
+    from . import dice_venue as dv
+    nd = dv.next_data(body) or {}
+    pp = (nd.get("props") or {}).get("pageProps") or {}
+    return isinstance(pp.get("event") or pp.get("eventData"), dict)
+
+
+SKIP_NAME = re.compile(r"^(?:\+\s*)?(?:more|special guests?|surprise (?:headliner|guests?)|tba|tbd|and more|\+ more|friends)$", re.I)
+
+
+def title_lineup(title: str) -> list[str]:
+    t = re.split(r"\s+-\s+", title, maxsplit=1)[-1] if re.search(r"#\d+\s+-\s+", title) else title
+    out = []
+    for nm in re.split(r"\s*,\s*|\s+\+\s+|\s+&\s+(?=special|more\b)|\s+&\s+(?=[A-Z][A-Z])", t):
+        nm = nm.strip(" +")
+        if nm and not SKIP_NAME.match(nm) and len(nm) < 60:
+            out.append(nm)
+    return out
+
+
 def _dice(q, card: dict) -> dict | None:
     """An event link that lands on dice.fm: read it as a DICE event page (start = doors, as for every DICE venue)."""
     from . import dice_venue as dv
@@ -166,12 +189,12 @@ def collect(ctx, cfg: dict) -> list[dict]:
             continue
         seen.add(c["id"])
         q = ctx.get(c["url"])
-        if q.ok and "dice.fm" in (q.url or ""):
+        if q.ok and ("dice.fm" in (q.url or "") or _is_dice(q.body)):
             it = _dice(q, c)
         else:
             it = event(q.body, c, c["url"], q.fetched_at) if q.ok else None
         if it and cfg.get("exclude_ticket_rx") and q.ok:
-            tt = " ".join(x.get_text(" ", strip=True) for x in BeautifulSoup(q.body, "lxml").select(".ticket-type, .ticket-name, .grouping-list"))
+            tt = BeautifulSoup(q.body, "lxml").get_text(" ", strip=True)
             if re.search(cfg["exclude_ticket_rx"], tt, re.I):
                 ctx.stats.setdefault("notes", []).append(f"seetickets_wl: dropped by ticket types {c['url'][:90]}")
                 continue
@@ -181,5 +204,8 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if it.get("skip"):
             ctx.stats.setdefault("notes", []).append(f"seetickets_wl: skipped ({it['skip']}) {c['url'][:90]}")
             continue
+        if (cfg.get("lineup_from_title") and not it.get("performers") and it.get("title")
+                and re.search(r",|\s\+\s", it["title"])):     # a one-name title (a party, a series) gives no lineup
+            it["performers"] = [{"name": n, "name_basis": "title_split", "role": "unknown"} for n in title_lineup(it["title"])]
         items.append(it)
     return items
