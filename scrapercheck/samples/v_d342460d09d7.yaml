@@ -1,0 +1,138 @@
+collector: v_d342460d09d7
+name: Knockdown Center
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/knockdown-center-e776
+- https://dice.fm/event/69a9e8b941042b0001a45d7d
+- https://dice.fm/event/6a5e3dea126db80001e4de01
+- https://dice.fm/event/6acd1cbde6cc530001f8d641
+- https://dice.fm/event/6b09f2f8a5c4db0001f0130b
+- https://dice.fm/event/6b2532b52e76d8000145918a
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report.'
+nights:
+- date: '2027-01-22'
+  room: null
+- date: '2027-01-29'
+  room: null
+- date: '2027-01-30'
+  room: null
+- date: '2027-02-13'
+  room: null
+- date: '2027-02-19'
+  room: null
+events:
+- date: '2027-01-22'
+  room: null
+  page: https://dice.fm/event/69a9e8b941042b0001a45d7d
+  event_url: https://dice.fm/event/69a9e8b941042b0001a45d7d
+  title_raw: Anna Von Hausswolff
+  event_name: Anna Von Hausswolff
+  performers:
+  - Anna Von Hausswolff
+  - Colle
+  - LEYA
+  performers_from: lineup
+  price:
+    free: false
+    min: 40.17
+    max: 40.17
+    text: $40.17
+  ticket_url: https://dice.fm/event/69a9e8b941042b0001a45d7d
+  doors: '19:00'
+  status: scheduled
+  age: 18+
+  unsure: []
+- date: '2027-01-29'
+  room: null
+  page: https://dice.fm/event/6acd1cbde6cc530001f8d641
+  event_url: https://dice.fm/event/6acd1cbde6cc530001f8d641
+  title_raw: 'AKUMANDRA: Colyn b2b Sainte Vie, Mateo, Eli'
+  event_name: 'AKUMANDRA: Colyn b2b Sainte Vie, Mateo, Eli'
+  performers:
+  - Colyn
+  - Sainte Vie
+  - Mateo
+  - Eli
+  performers_from: lineup
+  price:
+    free: false
+    min: 34.05
+    max: null
+    text: From $34.05
+  ticket_url: https://dice.fm/event/6acd1cbde6cc530001f8d641
+  doors: '22:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: Colyn and Sainte Vie flagged 'Headliner' on the page
+- date: '2027-01-30'
+  room: null
+  page: https://dice.fm/event/6a5e3dea126db80001e4de01
+  event_url: https://dice.fm/event/6a5e3dea126db80001e4de01
+  title_raw: OMAR+ with KinAhau
+  event_name: OMAR+ with KinAhau
+  performers:
+  - Omar+
+  - KinAhau
+  performers_from: lineup
+  price:
+    free: false
+    min: 63.1
+    max: null
+    text: From $63.10 - Join the wait list
+  ticket_url: https://dice.fm/event/6a5e3dea126db80001e4de01
+  doors: '22:00'
+  status: sold_out
+  age: 21+
+  unsure: []
+- date: '2027-02-13'
+  room: null
+  page: https://dice.fm/event/6b2532b52e76d8000145918a
+  event_url: https://dice.fm/event/6b2532b52e76d8000145918a
+  title_raw: Horse Meat Disco New York February
+  event_name: Horse Meat Disco New York February
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 49.44
+    max: 49.44
+    text: On sale Wed, Dec 23, 5:00 PM UTC - $49.44
+  ticket_url: https://dice.fm/event/6b2532b52e76d8000145918a
+  doors: '22:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: Not yet on sale at read time; listed on venue page; absent from collector output
+- date: '2027-02-19'
+  room: null
+  page: https://dice.fm/event/6b09f2f8a5c4db0001f0130b
+  event_url: https://dice.fm/event/6b09f2f8a5c4db0001f0130b
+  title_raw: DVS1 Wall of Sound - Friday
+  event_name: DVS1 Wall of Sound - Friday
+  performers:
+  - DVS1
+  - Sandrien
+  - Kangding Ray
+  - Holden Federico
+  - Bryan Kasenic
+  - Amelia Holt
+  - Patrick Russell
+  - Relaxer
+  - D.Dan
+  performers_from: lineup
+  price:
+    free: false
+    min: 74.22
+    max: 74.22
+    text: General Admission (Third Release) $74.22
+  ticket_url: https://dice.fm/event/6b09f2f8a5c4db0001f0130b
+  doors: '20:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: page lists Holden Federico twice (deduped here)
