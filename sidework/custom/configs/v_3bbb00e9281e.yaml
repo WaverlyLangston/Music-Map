@@ -1,0 +1,12 @@
+# Barclays Center: genre round 2026-12-23 (hip hop / soul / r&b, volume 22). Not vetted yet.
+venue_id: v_3bbb00e9281e
+name: Barclays Center
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: arena_events
+    tier: 2
+    url_role: venue_calendar
+    list_url: https://www.barclayscenter.com/events/category/concerts
+    note: Concerts category only (sports, comedy and family shows are other categories); every showing from the detail pages.

@@ -250,3 +250,18 @@ def test_seetickets_wl_v2_soldout_musicevent_listonly():
     assert st.event(me, c, c["url"], None)["start"] == "2027-02-10T19:30"
     assert st.event("<div>app</div>", c, c["url"], None)["start"] is None
     assert st.event("<p>Tue, Jan 12, 2027 - Tue, Jan 19, 2027</p>", c, c["url"], None) == {"skip": "runs over several days"}
+
+
+def test_arena_events_detail():
+    from musicmap.venuesite.plat import arena_events as ae
+    h = ('<li class="date"><span class="m-date__singleDate"><span class="m-date__month">January </span><span class="m-date__day">03</span>'
+         '<span class="m-date__year">, 2027</span></span><span class="time"> 2:00PM</span></li>'
+         '<li class="sale"><a class="tickets" href="http://www.ticketmaster.com/event/3000650BFC6E6E41">On Sale Now</a></li>'
+         '<span class="doors-open"> 60 minutes prior</span><div class="event_header"><h1>Harlem Globetrotters</h1><h2>Rivalry Tour</h2></div>'
+         '<div class="showings"><ul><li class="entry"><span class="m-date__month">January </span><span class="m-date__day"> 03</span>'
+         '<span class="time">2:00PM</span></li><li class="entry"><span class="m-date__month">January </span><span class="m-date__day"> 03</span>'
+         '<span class="time">7:00PM</span></li></ul></div>')
+    r = ae.detail(h, "u", None)
+    assert [(x["date"], x["time_text"]) for x in r] == [("2027-01-03", "2:00PM"), ("2027-01-03", "7:00PM")]
+    assert r[0]["title"] == "Harlem Globetrotters" and r[0]["ticket_url"].startswith("http://www.ticketmaster.com/event/")
+    assert ae.detail_links('<a href=\\"https:\\/\\/www.barclayscenter.com\\/events\\/detail\\/x-2027 \\">', "https://www.barclayscenter.com/events") == ["https://www.barclayscenter.com/events/detail/x-2027"]
