@@ -8,7 +8,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 
 | Site | Source | Used in | Fields pulled | Venues: obs · venues (music/core) · shown | Events: obs · events (multi) · displayable · map · shown | Performers | Linking ids |
 |---|---|---|---|---|---|---|---|
-| allevents | `allevents` | events | E: name, date, venue, performers, venue address, ticket link, price |  | 933 · 837 (54%) · 284 · 281 · 2,689 |  |  |
+| allevents | `allevents` | events | E: name, date, venue, performers, venue address, ticket link, price |  | 933 · 837 (54%) · 282 · 279 · 2,693 |  |  |
 | amny.com | `amny_events` | events | E: name, date, venue, start, venue id, venue address, ticket link, price, description |  | 13 · 12 (8%) · 0 · 0 · 23 |  |  |
 | Bandcamp | `bandcamp` | performers | P: identity link, name styling, platform id |  |  | 57 anchors · 55 cards |  |
 | bigapplejazz.com | `bigapplejazz` | venues | V: name, address+pin, BIN, phone, website, music evidence | 97 · 81 (81/39) · 208 |  |  |  |
@@ -16,12 +16,12 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | cityparksfoundation.org | `cityparks_foundation` | venues | V: name, address+pin, BIN, music evidence | 8 · 2 (2/0) · 2 |  |  |  |
 | classicalvoiceamerica.org | `classicalvoice` | events | E: name, date, venue, description |  | 5 · 5 (0%) · 0 · 0 · 15 |  |  |
 | clubfreetime.com | `clubfreetime` | events | E: name, date, venue, start, venue address, price, description |  | 71 · 71 (0%) · 0 · 0 · 281 |  |  |
-| Dice | `dice` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, doors, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id | 674 · 628 (628/312) · 1,043 | 503 · 475 (75%) · 159 · 154 · 4,297 | 1,148 sightings | 37 (19/0) |
+| Dice | `dice` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, doors, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id | 674 · 628 (628/312) · 1,043 | 503 · 475 (76%) · 161 · 156 · 4,265 | 1,148 sightings | 37 (19/0) |
 | Dice | `dice_browse` | venues | V: name, address+pin, BIN, music evidence | 5 · 5 (5/5) · 15 |  |  |  |
 | dodiy.org | `dodiy` | venues | V: name, website, music evidence | 9 · 8 (8/1) · 4 |  |  |  |
-| DoNYC | `donyc` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, genre, description; P: performer names, performer links; L: venue id | 735 · 679 (608/416) · 1,525 | 1,873 · 1,845 (61%) · 838 · 798 · 10,727 | 5,862 sightings | 100 (59/3) |
+| DoNYC | `donyc` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, genre, description; P: performer names, performer links; L: venue id | 735 · 679 (608/416) · 1,525 | 1,873 · 1,845 (61%) · 840 · 800 · 10,720 | 5,862 sightings | 100 (59/3) |
 | DoNYC | `donyc_sitemap` | venues | V: name, address+pin, BIN, phone, website, music evidence | 908 · 874 (496/334) · 1,172 |  |  |  |
-| Eventbrite | `eventbrite` | events,linking,performers | E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id |  | 448 · 440 (94%) · 147 · 144 · 3,452 | 173 sightings | 207 (10/0) |
+| Eventbrite | `eventbrite` | events,linking,performers | E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id |  | 448 · 440 (94%) · 147 · 144 · 3,449 | 173 sightings | 207 (10/0) |
 | Eventbrite | `eventbrite_api` | events | E: name, date, venue, start, doors, performers, venue id, venue address, ticket link, price, description |  | 2,821 · 2,695 (25%) · 222 · 219 · 21,462 |  |  |
 | Humanitix | `humanitix_events` | events | E: name, date, venue, start, venue address, ticket link, price, description |  | 1 · 1 (0%) · 0 · 0 · 8 |  |  |
 | IRS | `irs_eo_bmf` | venues | V: name, address+pin, BIN, music evidence | 4,261 · 3,737 (1,629/0) · 1,534 |  |  |  |
@@ -53,12 +53,12 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NYC Open Data | `parks_structures` | venues | V: name, BIN, music evidence | 91 · 82 (25/3) · 6 |  |  |  |
 | NYC Open Data | `queens_library` | venues | V: name, address+pin, BIN, phone | 66 · 65 (5/0) · 1 |  |  |  |
 | NYC Open Data | `sidewalk_cafe_hist` | venues | V: name, address+pin, BIN | 324 · 320 (16/12) · 34 |  |  |  |
-| Oh My Rockness | `ohmyrockness` | events,linking,venues | V: name, address+pin, BIN, music evidence; E: name, date, venue, start, performers, venue id, venue address, ticket link; L: venue id | 2,312 · 2,254 (2,254/509) · 1,007 | 560 · 559 (86%) · 383 · 365 · 3,144 |  | 70 (42/1) |
+| Oh My Rockness | `ohmyrockness` | events,linking,venues | V: name, address+pin, BIN, music evidence; E: name, date, venue, start, performers, venue id, venue address, ticket link; L: venue id | 2,312 · 2,254 (2,254/509) · 1,007 | 560 · 559 (86%) · 385 · 367 · 3,143 |  | 70 (42/1) |
 | OpenStreetMap | `osm` | venues | V: name, address+pin, BIN, phone, website, music evidence | 8,711 · 8,592 (2,045/1,535) · 5,496 |  |  |  |
 | Overture Maps | `overture` | venues | V: name, address+pin, BIN, phone, website, music evidence | 74,620 · 71,503 (15,849/4,942) · 28,697 |  |  |  |
 | Performer websites | `performer_websites` | performers | P: identity link, name styling, bio pointer |  |  | 161 anchors · 163 cards |  |
 | Resident Advisor | `resident_advisor` | events,linking,performers | E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, genre, description; P: performer names, performer links; L: venue id |  | 276 · 275 (67%) · 14 · 13 · 1,776 | 3,075 sightings | 12 (1/0) |
-| Songkick | `songkick` | events,performers,venues | V: name, address+pin, BIN, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue address, ticket link, description; P: performer names, performer links | 193 · 167 (167/127) · 370 | 1,428 · 1,419 (76%) · 934 · 914 · 7,099 | 8,006 sightings |  |
+| Songkick | `songkick` | events,performers,venues | V: name, address+pin, BIN, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue address, ticket link, description; P: performer names, performer links | 193 · 167 (167/127) · 370 | 1,428 · 1,419 (76%) · 934 · 914 · 7,098 | 8,006 sightings |  |
 | SoundCloud | `soundcloud` | performers | P: identity link, name styling, platform id |  |  | 1 anchors · 1 cards |  |
 | Spotify | `spotify` | performers | P: identity link, name styling, platform id |  |  | 14 anchors · 14 cards |  |
 | TicketWeb | `ticketweb_events` | events | E: name, date, venue, start, performers, venue id, venue address, ticket link, price, description |  | 38 · 37 (100%) · 33 · 33 · 278 |  |  |
@@ -67,7 +67,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | Venue websites (accepted collectors, docs/venuesites) | `venue_site` | performers | P: performer names, performer links |  |  | 90 sightings |  |
 | Wikipedia | `wikipedia` | venues | V: name, address+pin, BIN, website, music evidence | 1,047 · 496 (496/102) · 484 |  |  |  |
 | YouTube | `youtube` | performers | P: identity link, name styling, platform id |  |  | 126 anchors · 116 cards |  |
-| nan | `nan` | linking | L: venue id |  |  |  | 75 (51/0) |
+| nan | `nan` | linking | L: venue id |  |  |  | 77 (52/0) |
 
 ## Tried, not contributing
 
