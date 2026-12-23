@@ -1,0 +1,100 @@
+collector: v_32942cf30a23
+name: C'mon Everybody
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/cmon-everybody-ad2x
+- https://dice.fm/event/6b0484d2c3b3c00001ee42bc
+- https://dice.fm/event/6b0f4a79e8b81d0001d4d3fa
+- https://dice.fm/event/6b293e68d440f20001a4ee82
+- https://dice.fm/event/6b29409a576753000100ba7d
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report. KISS KISS Jan 1 listed ''Free'' on venue page (event page not opened).'
+nights:
+- date: '2027-01-03'
+  room: null
+- date: '2027-01-08'
+  room: null
+- date: '2027-01-26'
+  room: null
+events:
+- date: '2027-01-08'
+  room: null
+  page: https://dice.fm/event/6b0484d2c3b3c00001ee42bc
+  event_url: https://dice.fm/event/6b0484d2c3b3c00001ee42bc
+  title_raw: VERY
+  event_name: VERY
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 32.06
+    max: 32.06
+    text: General Admission (Final release) $32.06 - Wait list
+  ticket_url: https://dice.fm/event/6b0484d2c3b3c00001ee42bc
+  doors: '22:30'
+  status: sold_out
+  age: 21+
+  unsure: []
+- date: '2027-01-26'
+  room: null
+  page: https://dice.fm/event/6b293e68d440f20001a4ee82
+  event_url: https://dice.fm/event/6b293e68d440f20001a4ee82
+  title_raw: HEADFIRST SLIDE INTO A DRAG SHOW ON A BAD BET
+  event_name: HEADFIRST SLIDE INTO A DRAG SHOW ON A BAD BET
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 13.39
+    max: 13.39
+    text: $13.39
+  ticket_url: https://dice.fm/event/6b293e68d440f20001a4ee82
+  doors: '19:30'
+  status: scheduled
+  age: 21+
+  unsure: []
+  music: false
+  note: drag tribute performing a Fall Out Boy album; judged non-music/unsure
+- date: '2027-01-03'
+  room: null
+  page: https://dice.fm/event/6b0f4a79e8b81d0001d4d3fa
+  event_url: https://dice.fm/event/6b0f4a79e8b81d0001d4d3fa
+  title_raw: FREAK OF THE WEEK
+  event_name: FREAK OF THE WEEK
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 8.04
+    max: 8.04
+    text: $8.04
+  ticket_url: https://dice.fm/event/6b0f4a79e8b81d0001d4d3fa
+  doors: '22:30'
+  status: scheduled
+  age: 21+
+  unsure: []
+  music: false
+  note: '''A Bizarre Performance Competition'' - non-music'
+- date: '2027-01-03'
+  room: null
+  page: https://dice.fm/event/6b29409a576753000100ba7d
+  event_url: https://dice.fm/event/6b29409a576753000100ba7d
+  title_raw: FANG CLUB
+  event_name: FANG CLUB
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 13.39
+    max: 13.39
+    text: $13.39
+  ticket_url: https://dice.fm/event/6b29409a576753000100ba7d
+  doors: '20:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+  music: false
+  note: drag fundraiser - non-music

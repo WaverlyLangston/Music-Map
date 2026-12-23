@@ -1,0 +1,34 @@
+collector: v_f4f7e49f9b90
+name: Empire Stage
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/empire-stage-xerbk
+- https://dice.fm/event/6b21cd2b89ab210001b83305
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report.'
+nights:
+- date: '2027-01-21'
+  room: null
+events:
+- date: '2027-01-21'
+  room: null
+  page: https://dice.fm/event/6b21cd2b89ab210001b83305
+  event_url: https://dice.fm/event/6b21cd2b89ab210001b83305
+  title_raw: Benno Marmur Live At Empire Stage
+  event_name: Benno Marmur Live At Empire Stage
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 33.99
+    max: 33.99
+    text: General Admission $33.99
+  ticket_url: https://dice.fm/event/6b21cd2b89ab210001b83305
+  doors: '20:30'
+  status: scheduled
+  age: 18+
+  unsure: []
+  note: no lineup list; description names quartet Sam Dillon, Paul Gill, Jason Tiemann

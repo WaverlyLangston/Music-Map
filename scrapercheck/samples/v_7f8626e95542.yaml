@@ -1,0 +1,48 @@
+collector: v_7f8626e95542
+name: Marquee New York
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/marquee-new-york-qqwy
+- https://dice.fm/event/6af4908c9c5edb0001b2666f
+- https://dice.fm/event/6aff40ac1ec5b20001586b82
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report.'
+nights:
+- date: '2027-01-02'
+  room: null
+events:
+- date: '2027-01-02'
+  room: null
+  page: https://dice.fm/event/6af4908c9c5edb0001b2666f
+  event_url: https://dice.fm/event/6af4908c9c5edb0001b2666f
+  title_raw: Oliver Heldens
+  event_name: Oliver Heldens
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 74.78
+    max: 74.78
+    text: General Admission $74.78
+  ticket_url: https://dice.fm/event/6af4908c9c5edb0001b2666f
+  doors: '23:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+- date: '2027-02-13'
+  room: null
+  page: https://dice.fm/event/6aff40ac1ec5b20001586b82
+  event_url: https://dice.fm/event/6aff40ac1ec5b20001586b82
+  title_raw: Laszewo
+  event_name: Laszewo
+  price:
+    free: false
+    min: 99.71
+    max: 99.71
+    text: $99.71
+  ticket_url: https://dice.fm/event/6aff40ac1ec5b20001586b82
+  unsure: []
+  note: listing only

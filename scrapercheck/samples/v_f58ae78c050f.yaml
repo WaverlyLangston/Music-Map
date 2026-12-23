@@ -1,0 +1,131 @@
+collector: v_f58ae78c050f
+name: SILO Brooklyn
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/silo-brooklyn-eb72
+- https://dice.fm/event/6a8b9b4dc398370001756076
+- https://dice.fm/event/6abb2b3e1465b70001f7b495
+- https://dice.fm/event/6af22e4565b1550001fa5fd5
+- https://dice.fm/event/6b18b5a3f9bd060001a0e99e
+- https://dice.fm/event/6b2073035c48c10001726f01
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report. New Year''s Afters: Melé (Fri Jan 1, doors 4:00 AM) belongs to the night of Dec 31 -> outside window. Also read: The Drop Jan 21
+  (From $12.47, doors 18:30, no lineup).'
+nights:
+- date: '2027-01-02'
+  room: null
+- date: '2027-01-07'
+  room: null
+- date: '2027-01-14'
+  room: null
+- date: '2027-01-23'
+  room: null
+- date: '2027-02-26'
+  room: null
+events:
+- date: '2027-01-02'
+  room: null
+  page: https://dice.fm/event/6abb2b3e1465b70001f7b495
+  event_url: https://dice.fm/event/6abb2b3e1465b70001f7b495
+  title_raw: Zomboy
+  event_name: Zomboy
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 55.11
+    max: 55.11
+    text: $55.11
+  ticket_url: https://dice.fm/event/6abb2b3e1465b70001f7b495
+  doors: '22:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+- date: '2027-01-07'
+  room: null
+  page: https://dice.fm/event/6b18b5a3f9bd060001a0e99e
+  event_url: https://dice.fm/event/6b18b5a3f9bd060001a0e99e
+  title_raw: Lounge Sessions
+  event_name: Lounge Sessions
+  performers:
+  - Anthony Romano
+  - Lefti
+  - JØ
+  performers_from: lineup
+  price:
+    free: true
+    min: 0
+    max: 0
+    text: Free w/ RSVP - Free
+  ticket_url: https://dice.fm/event/6b18b5a3f9bd060001a0e99e
+  doors: '22:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+- date: '2027-01-14'
+  room: null
+  page: https://dice.fm/event/6b2073035c48c10001726f01
+  event_url: https://dice.fm/event/6b2073035c48c10001726f01
+  title_raw: Techno Thursday [Melodic2Hard]
+  event_name: Techno Thursday [Melodic2Hard]
+  performers:
+  - Bruce Wayne (US)
+  - Asa
+  - Maria Peace
+  - JØ
+  - Krave
+  - SNE
+  - ABNRML
+  performers_from: lineup
+  price:
+    free: true
+    min: 0
+    max: 0
+    text: Free w/ RSVP - Free
+  ticket_url: https://dice.fm/event/6b2073035c48c10001726f01
+  doors: '21:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+- date: '2027-01-23'
+  room: null
+  page: https://dice.fm/event/6a8b9b4dc398370001756076
+  event_url: https://dice.fm/event/6a8b9b4dc398370001756076
+  title_raw: TeeDee presents Hyperactive - All Night Long
+  event_name: TeeDee presents Hyperactive - All Night Long
+  performers:
+  - TeeDee
+  performers_from: lineup
+  price:
+    free: false
+    min: 43.01
+    max: 43.01
+    text: General Admission (Tier 1) $43.01 - Wait list
+  ticket_url: https://dice.fm/event/6a8b9b4dc398370001756076
+  doors: '22:00'
+  status: sold_out
+  age: 21+
+  unsure: []
+- date: '2027-02-26'
+  room: null
+  page: https://dice.fm/event/6af22e4565b1550001fa5fd5
+  event_url: https://dice.fm/event/6af22e4565b1550001fa5fd5
+  title_raw: YDG - Lucid Dreams Tour
+  event_name: YDG - Lucid Dreams Tour
+  performers:
+  - YDG
+  - Warlord
+  performers_from: lineup
+  price:
+    free: false
+    min: 43.78
+    max: null
+    text: From $43.78
+  ticket_url: https://dice.fm/event/6af22e4565b1550001fa5fd5
+  doors: '22:00'
+  status: scheduled
+  age: 21+
+  unsure: []

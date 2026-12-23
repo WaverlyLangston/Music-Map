@@ -1,0 +1,52 @@
+collector: v_fb1fe71d8058
+name: The Gin Mill
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/the-gin-mill-speakeasy-l8exr
+- https://dice.fm/event/6afc936c2134100001fbed93
+- https://dice.fm/event/6b10e0bce9be3a0001246990
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report.'
+nights:
+- date: '2027-01-15'
+  room: null
+events:
+- date: '2027-01-15'
+  room: null
+  page: https://dice.fm/event/6afc936c2134100001fbed93
+  event_url: https://dice.fm/event/6afc936c2134100001fbed93
+  title_raw: Breaking Sound NYC at The Speakeasy 01/15
+  event_name: Breaking Sound NYC at The Speakeasy 01/15
+  performers:
+  - Sapphie
+  - James Blaise and Kitt FC
+  - NATAN
+  - Alex Ciardullo
+  performers_from: lineup
+  price:
+    free: false
+    min: 24.95
+    max: null
+    text: From $24.95
+  ticket_url: https://dice.fm/event/6afc936c2134100001fbed93
+  doors: '19:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+- date: '2027-01-07'
+  room: null
+  page: https://dice.fm/event/6b10e0bce9be3a0001246990
+  event_url: https://dice.fm/event/6b10e0bce9be3a0001246990
+  title_raw: Breaking Sound NYC at The Speakeasy 01/07
+  event_name: Breaking Sound NYC at The Speakeasy 01/07
+  price:
+    free: false
+    min: 24.95
+    max: null
+    text: From $24.95
+  ticket_url: https://dice.fm/event/6b10e0bce9be3a0001246990
+  unsure: []
+  note: listing only

@@ -1,0 +1,56 @@
+collector: v_6b9222332dac
+name: Paragon
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/paragon-n958
+- https://dice.fm/event/6b199363e86975000148290a
+- https://dice.fm/event/6b199411a979d7000107fdab
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report.'
+nights:
+- date: '2027-01-22'
+  room: null
+events:
+- date: '2027-01-22'
+  room: null
+  page: https://dice.fm/event/6b199411a979d7000107fdab
+  event_url: https://dice.fm/event/6b199411a979d7000107fdab
+  title_raw: DJ Slugo, Dj Sliink, bossy boots + Starry Records
+  event_name: DJ Slugo, Dj Sliink, bossy boots + Starry Records
+  performers:
+  - DJ Slugo
+  - DJ Sliink
+  - bossy boots
+  - Jess XO
+  - WTCHCRFT
+  - nextdimensional
+  - KOOXLA
+  - Honey B.
+  performers_from: lineup
+  price:
+    free: false
+    min: 28.33
+    max: 28.33
+    text: General Admission $28.33
+  ticket_url: https://dice.fm/event/6b199411a979d7000107fdab
+  doors: '21:30'
+  status: scheduled
+  age: 21+
+  unsure: []
+- date: '2027-01-08'
+  room: null
+  page: https://dice.fm/event/6b199363e86975000148290a
+  event_url: https://dice.fm/event/6b199363e86975000148290a
+  title_raw: Galcher Lustwerk, DJ SWISHA b2b JEWELSSEA, DAY/DEM
+  event_name: Galcher Lustwerk, DJ SWISHA b2b JEWELSSEA, DAY/DEM
+  price:
+    free: false
+    min: 28.33
+    max: 28.33
+    text: $28.33
+  ticket_url: https://dice.fm/event/6b199363e86975000148290a
+  unsure: []
+  note: listing only

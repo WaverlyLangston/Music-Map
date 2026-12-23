@@ -1,0 +1,50 @@
+collector: v_66134220e205
+name: Nebula
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/nebula-amw2
+- https://dice.fm/event/6b22cd559e20e40001028d2a
+- https://dice.fm/event/w8wepg-rich-dietz-22nd-jan-nebula-new-york-tickets
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report. Venue page lists 5 Jan-Feb events; all in collector output.'
+nights:
+- date: '2027-01-22'
+  room: null
+events:
+- date: '2027-01-22'
+  room: null
+  page: https://dice.fm/event/w8wepg-rich-dietz-22nd-jan-nebula-new-york-tickets
+  event_url: https://dice.fm/event/w8wepg-rich-dietz-22nd-jan-nebula-new-york-tickets
+  title_raw: Rich DietZ
+  event_name: Rich DietZ
+  performers:
+  - Rich Dietz
+  performers_from: lineup
+  price:
+    free: false
+    min: 27.56
+    max: 27.56
+    text: General Admission (Tier 1) $27.56
+  ticket_url: https://dice.fm/event/w8wepg-rich-dietz-22nd-jan-nebula-new-york-tickets
+  doors: '23:00'
+  status: scheduled
+  age: 21+
+  unsure: []
+  note: NOT on the venue page list at read time, but its event page is live and on sale
+- date: '2027-01-09'
+  room: null
+  page: https://dice.fm/event/6b22cd559e20e40001028d2a
+  event_url: https://dice.fm/event/6b22cd559e20e40001028d2a
+  title_raw: Bassjackers
+  event_name: Bassjackers
+  price:
+    free: false
+    min: 33.07
+    max: 33.07
+    text: $33.07
+  ticket_url: https://dice.fm/event/6b22cd559e20e40001028d2a
+  unsure: []
+  note: listing only

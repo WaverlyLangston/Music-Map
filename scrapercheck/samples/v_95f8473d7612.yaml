@@ -1,0 +1,54 @@
+collector: v_95f8473d7612
+name: ArtSpace (Public Hotel)
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/artspace-26xm
+- https://dice.fm/event/6aecb12232ec5b00015c3264
+- https://dice.fm/event/6b26f8f798cc49000187d5f7
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report.'
+nights:
+- date: '2027-01-02'
+  room: null
+- date: '2027-01-22'
+  room: null
+events:
+- date: '2027-01-02'
+  room: null
+  page: https://dice.fm/event/6b26f8f798cc49000187d5f7
+  event_url: https://dice.fm/event/6b26f8f798cc49000187d5f7
+  title_raw: Off The Record at PUBLIC Hotel
+  event_name: Off The Record at PUBLIC Hotel
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 33.99
+    max: 33.99
+    text: General Admission (Early bird) $33.99
+  ticket_url: https://dice.fm/event/6b26f8f798cc49000187d5f7
+  doors: '22:30'
+  status: scheduled
+  age: 21+
+  unsure: []
+- date: '2027-01-22'
+  room: null
+  page: https://dice.fm/event/6aecb12232ec5b00015c3264
+  event_url: https://dice.fm/event/6aecb12232ec5b00015c3264
+  title_raw: Satin Jackets at Public Hotel
+  event_name: Satin Jackets at Public Hotel
+  performers: []
+  performers_from: lineup
+  price:
+    free: false
+    min: 30.0
+    max: null
+    text: From $30
+  ticket_url: https://dice.fm/event/6aecb12232ec5b00015c3264
+  doors: '22:00'
+  status: scheduled
+  age: 21+
+  unsure: []

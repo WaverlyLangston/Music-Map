@@ -1,0 +1,59 @@
+collector: v_02b2a753826d
+name: Paramount Times Square in Generator Hotel
+checked_at: 2026-12-23T01:20Z
+checked_by: checker agent genre round (DICE)
+pages:
+- https://dice.fm/venue/paramount-times-square-in-generator-hotel-g5eq6
+- https://dice.fm/event/6b135cb4f545240001e6d356
+- https://dice.fm/event/6b248969c26bea0001b21b73
+notes: 'DICE event pages show the date without a time and only ''Doors open H:MM'' -> starts not recorded (key omitted, not scored); doors recorded.
+  Prices are DICE all-in (''The price you''ll pay''), i.e. fees included. ''From $X'' = lowest tier; max unknown -> null. ''Free'' tiers (RSVP)
+  recorded as free: true per SAMPLE_FORMAT; collector v6 deliberately leaves free empty for $0 DICE tickets (checker pd1 convention) - flagged
+  in report.'
+nights:
+- date: '2027-01-14'
+  room: null
+- date: '2027-01-28'
+  room: null
+events:
+- date: '2027-01-14'
+  room: null
+  page: https://dice.fm/event/6b135cb4f545240001e6d356
+  event_url: https://dice.fm/event/6b135cb4f545240001e6d356
+  title_raw: Breaking Sound NYC at Paramount Hotel 01/14
+  event_name: Breaking Sound NYC at Paramount Hotel 01/14
+  performers:
+  - Kyra India
+  - Audivox
+  - Trinity
+  performers_from: lineup
+  price:
+    free: false
+    min: 24.95
+    max: null
+    text: From $24.95
+  ticket_url: https://dice.fm/event/6b135cb4f545240001e6d356
+  doors: '19:00'
+  status: scheduled
+  age: all ages
+  unsure: []
+- date: '2027-01-28'
+  room: null
+  page: https://dice.fm/event/6b248969c26bea0001b21b73
+  event_url: https://dice.fm/event/6b248969c26bea0001b21b73
+  title_raw: Breaking Sound NYC at Paramount Hotel 01/28
+  event_name: Breaking Sound NYC at Paramount Hotel 01/28
+  performers:
+  - Liara Neja
+  - Nate the Great
+  performers_from: lineup
+  price:
+    free: false
+    min: 24.95
+    max: null
+    text: From $24.95
+  ticket_url: https://dice.fm/event/6b248969c26bea0001b21b73
+  doors: '19:00'
+  status: scheduled
+  age: all ages
+  unsure: []
