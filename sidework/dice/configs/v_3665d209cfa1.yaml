@@ -1,0 +1,13 @@
+# Honey Moon Coffee Shop: DICE draft (batch D6, genre round 2026-12-22). Not vetted.
+venue_id: v_3665d209cfa1
+name: "Honey Moon Coffee Shop"
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: honey-moon-coffee-shop-av6q7
+  detail: true
+note: 'DICE venue page dice.fm/venue/honey-moon-coffee-shop-av6q7; events from the page''s Next.js data, lineup/doors/age/price from each event page. Batch D6.'

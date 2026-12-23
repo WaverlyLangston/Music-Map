@@ -1,0 +1,13 @@
+# Brooklyn Hangar: DICE draft (batch D6, genre round 2026-12-22). Not vetted.
+venue_id: v_ecfd7f342651
+name: "Brooklyn Hangar"
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: the-brooklyn-hangar-pmny
+  detail: true
+note: 'DICE venue page dice.fm/venue/the-brooklyn-hangar-pmny; events from the page''s Next.js data, lineup/doors/age/price from each event page. Batch D6.'
