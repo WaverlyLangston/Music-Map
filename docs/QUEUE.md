@@ -5,6 +5,7 @@ done, set `done <date>` with a one-line result (move done rows to the bottom tab
 whose batch, is checked out. New work gets a row here and nowhere else.
 
 - **Shared work (Waverly, 2026-12-22):** cloud and duet sessions work toward the same goal and either may take **any open
+- **Rebuild lock (2026-12-23):** only one session rebuilds at a time (emit → dedupe → display → linking → app push). Before rebuilding, pull, set row `lock-rebuild` (section 4) to `checked-out <session>, <UTC time>` and push that first; if it is already checked out (and less than 3 hours old), don't rebuild — your accepted configs will be picked up by the holder's next rebuild or yours later. Set it back to `open` after the Pages deploy. Two rebuilds pushed together conflict on every generated file.
   row**, including rows whose owner column names the other; the owner column is only a hint of who can do it most
   easily. Rows stay exclusive only while checked out, or when Waverly assigns them. Before taking a row: pull, check
   the row and its batch aren't checked out, set `checked-out <session>, <date>`, commit and push, then work. Don't edit
@@ -95,6 +96,7 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | gr-d2 | DICE drafts that need the venue list's "Load more": Xanadu `v_90013d986e92` (12 of 44 Jan–Feb shows read), Somewhere Nowhere `v_f083a72427a5` (20 of 25). The collector reads only the first 30 events of a DICE venue page | cloud | browser | open | Find DICE's load-more request (watch the browser's network calls), add it as an opt-in `dice_venue` option, two runs, re-check. Also affects any accepted DICE venue with >30 upcoming events (the run logs 'list cut at 30') |
 | gr-d3 | Knockdown Center `v_d342460d09d7` (DICE) | cloud | browser | done 2026-12-23 | Accepted after re-run + v7 lineup order |
 | w-dice-order | DICE rules settled by Waverly 2026-12-23: non-headliners in page order; $0-only (RSVP) tickets marked free; start = the doors time when DICE shows only doors | Waverly | — | done 2026-12-23 | `dice_venue` v7 (replaces checker rule pd1); checkers score DICE this way from now on |
+| lock-rebuild | Map rebuild lock (see header) | any | — | checked-out cloud genre-round, 2026-12-23 08:00 UTC | DICE v7 + Knockdown rebuild |
 
 ## 4. New venues
 ### On platforms with a collector (config only)
