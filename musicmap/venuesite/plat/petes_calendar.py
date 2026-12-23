@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                       "september", "october", "november", "december"], 1)}
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -51,7 +51,12 @@ def parse(body: str, url: str, fetched_at: str | None) -> list[dict]:
         if not h:
             continue
         t = next((p for p in ps if re.fullmatch(r"\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?", p, re.I)), None)
-        desc = " ".join(p for p in ps if p != t) or None
+        full = el.get_text(" ", strip=True)                     # v2: descriptions sit in plain divs too
+        title_t = h.get_text(" ", strip=True)
+        rest = full.replace(title_t, "", 1)
+        if t:
+            rest = rest.replace(t, "", 1)
+        desc = re.sub(r"\s+", " ", re.sub(r"\bwebsite\b", "", rest)).strip() or None
         link = h.find_parent("a")
         eb = next((a["href"] for a in el.select("a[href]") if "eventbrite." in a["href"]), None)
         out.append({"title": h.get_text(" ", strip=True), "date": cur.isoformat(), "time_text": t,
