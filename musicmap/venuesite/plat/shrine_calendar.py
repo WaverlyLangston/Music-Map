@@ -1,11 +1,13 @@
-"""Shrine (shrinenyc.com/calendar_main.php?cYear=YYYY&cMonth=M) — genre round 2026-12-23, african / caribbean.
+"""Shrine (shrinenyc.com/calendar_main.php) — genre round 2026-12-23, african / caribbean.
 
-The month page is a table: each day cell has span.dy ('January 2'), then one <p><a id="tN"> per set, its text
-'8pm-10pm: RADIO EXP - Blues / Raggae / Rock' or '10pm: DJ Dakar - REGGAE NEW YEAR', and hidden divs gN (image),
-uN (the act's link) and xN (description). Time range -> start (and end); the text after the time is the title; the
-part before ' - ' is the act. Shrine is free entry (no ticket links on the calendar).
-v2: a set listed in a day's cell at 12am-5am is that night's late set: it is dated the next calendar day, so the
-pipeline's night rule (a start before 06:00 belongs to the previous night) files it under the cell's day.
+v3 (checker 2026-12-23): the page ignores cYear/cMonth in the URL and shows a rolling month from today; other dates
+come from its form (POST room, cYear, cMonth, cDay: 'Start Date'). The reader posts from the day before the window
+(a late set on Dec 31 belongs to Jan 1 00:00) and again from the day after the last day shown, until the window ends.
+Each day cell has span.dy ('January 2') and one <p> per set, a link or plain text, written '8pm-10pm: ACT - genre',
+'7pm-8pm - ACT', '10-12am ACT' or '10pm: ACT'. Start = the first time (its am/pm, else the end's, else pm; a range
+ending '12am' starts pm); end = the second time; a start before 06:00 is that night's late set and is dated the next
+calendar day (the pipeline files it under the night). Title = the text after the times; act = the part before ' - '.
+Shrine is free entry: no prices or ticket links on the calendar.
 """
 from __future__ import annotations
 
@@ -14,59 +16,105 @@ from datetime import date, timedelta
 
 from bs4 import BeautifulSoup
 
-from .. import adapters as AD
+from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3
+URL = "https://shrinenyc.com/calendar_main.php"
 MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                       "september", "october", "november", "december"], 1)}
-ENTRY = re.compile(r"^\s*(\d{1,2}(?::\d\d)?\s*(?:[ap]m)?)(?:\s*-\s*(\d{1,2}(?::\d\d)?\s*[ap]m))?\s*:\s*(.+)$", re.I)
+SET = re.compile(r"^(\d{1,2}(?::\d\d)?)\s*(am|pm)?(?:\s*-\s*(\d{1,2}(?::\d\d)?)\s*(am|pm)?)?\s*(?::\s*|\s+-\s+|\s+)(.+)$", re.I)
 
 
-def parse(html: str, year: int, month: int, page_url: str) -> list[dict]:
+def _hm(t: str, ap: str) -> str:
+    h, m = (t.split(":") + ["0"])[:2]
+    h, m = int(h), int(m)
+    h = (0 if h == 12 else h) if ap == "am" else (12 if h == 12 else h + 12)
+    return f"{h:02d}:{m:02d}"
+
+
+def one_set(cell: date, txt: str) -> dict | None:
+    m = SET.match(re.sub(r"\s+", " ", txt).strip())
+    if not m:
+        return None
+    a, ap1, b, ap2, title = m.groups()
+    ap1, ap2 = (ap1 or "").lower() or None, (ap2 or "").lower() or None
+    if ap1:
+        sap = ap1
+    elif b and ap2 == "am" and b.startswith("12"):
+        sap = "pm"
+    else:
+        sap = ap2 or "pm"
+    st = _hm(a, sap)
+    end = _hm(b, ap2 or "pm") if b else None
+    d = cell + timedelta(days=1) if int(st[:2]) < 6 else cell
+    title = title.strip()
+    act = re.split(r"\s+-\s+", title, maxsplit=1)[0].strip()
+    return {"title": title, "start": f"{d.isoformat()}T{st}", "date": d.isoformat(),
+            "end": (f"{(d + timedelta(days=1) if end < st else d).isoformat()}T{end}") if end else None,
+            "performers": [{"name": act, "name_basis": "title_split", "role": "headliner"}] if act else [],
+            "night_text": cell.isoformat(), "date_raw": txt}
+
+
+def cells(html: str, start: date) -> list[tuple[date, list[tuple[str, str | None, str | None]]]]:
+    """[(cell date, [(set text, act link, description)])]; years run on from the start date."""
     soup = BeautifulSoup(html, "lxml")
-    out = []
+    out, prev = [], start
     for td in soup.find_all("td"):
         dy = td.find("span", class_="dy")
         if not dy:
             continue
         m = re.match(r"([A-Za-z]+)\s+(\d{1,2})", dy.get_text(" ", strip=True))
-        if not m or MONTHS.get(m.group(1).lower()) != month:
+        if not m or m.group(1).lower() not in MONTHS:
             continue
-        d = date(year, month, int(m.group(2))).isoformat()
-        for a in td.select("a[id^=t]"):
-            txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            e = ENTRY.match(txt)
-            if not e:
+        mo, da = MONTHS[m.group(1).lower()], int(m.group(2))
+        y = prev.year + (1 if mo < prev.month else 0)
+        d = date(y, mo, da)
+        prev = d
+        sets = []
+        for p in td.find_all("p"):
+            t = p.get_text(" ", strip=True)
+            if not t:
                 continue
-            st, en, title = e.group(1), e.group(2), e.group(3).strip()
-            if not re.search(r"[ap]m", st, re.I):
-                st += " " + (re.search(r"[ap]m", en or "pm", re.I).group(0))
-            hm = re.match(r"(\d{1,2})(?::\d\d)?\s*([ap])m", st, re.I)
-            h24 = (int(hm.group(1)) % 12) + (12 if hm.group(2).lower() == "p" else 0) if hm else 20
-            day = (date.fromisoformat(d) + timedelta(days=1)).isoformat() if h24 < 6 else d
-            n = a["id"][1:]
-            link = td.find(id=f"u{n}")
-            desc = td.find(id=f"x{n}")
-            act = re.split(r"\s+-\s+", title, maxsplit=1)[0].strip()
-            out.append({"title": title, "date": day, "time_text": st, "end_text": en,
-                        "performers": [{"name": act, "name_basis": "title_split", "role": "headliner"}] if act else [],
-                        "description": desc.get_text(" ", strip=True) if desc and desc.get_text(strip=True) else None,
-                        "artist_url": ("https://" + link.get_text(strip=True)) if link and link.get_text(strip=True) and not link.get_text(strip=True).startswith("http") else (link.get_text(strip=True) if link else None),
-                        "event_url": page_url, "source_url": page_url, "date_raw": dy.get_text(" ", strip=True), "night_text": d})
+            a = p.find("a", id=re.compile(r"^t\d+"))
+            n = a["id"][1:] if a else None
+            u = td.find(id=f"u{n}") if n else None
+            x = td.find(id=f"x{n}") if n else None
+            ut = u.get_text(strip=True) if u else ""
+            sets.append((t, ("https://" + ut if ut and not ut.startswith("http") else ut) or None,
+                         (x.get_text(" ", strip=True) or None) if x else None))
+        out.append((d, sets))
     return out
 
 
 def collect(ctx, cfg: dict) -> list[dict]:
-    base = cfg.get("base_url") or "https://shrinenyc.com/calendar_main.php"
-    items = []
-    for y, m in AD.months_in_window():
-        u = f"{base}?cYear={y}&cMonth={m}"
-        p = ctx.get(u)
-        if not p.ok:
-            ctx.stats["errors"].append(f"shrine_calendar: {p.status} {u}")
-            continue
-        got = parse(p.body, y, m, u)
-        if not got:
-            ctx.stats["errors"].append(f"shrine_calendar: nothing read for {y}-{m:02d}")
-        items += got
+    url = cfg.get("base_url") or URL
+    room = cfg.get("room", "")
+    day = WINDOW_START - timedelta(days=1)
+    items, seen_days = [], set()
+    for _ in range(int(cfg.get("max_pages", 6))):
+        r = ctx.post_form(url, {"room": room, "cYear": f"{day.year}", "cMonth": f"{day.month:02d}", "cDay": f"{day.day:02d}"})
+        if not r.ok:
+            ctx.stats["errors"].append(f"shrine_calendar: {r.status} start {day}")
+            break
+        got = cells(r.body, day)
+        if not got or got[0][0] != day:
+            ctx.stats["errors"].append(f"shrine_calendar: page for {day} starts at {got[0][0] if got else None}")
+            if not got:
+                break
+        for d, sets in got:
+            if d in seen_days:
+                continue
+            seen_days.add(d)
+            for t, link, desc in sets:
+                it = one_set(d, t)
+                if it is None:
+                    ctx.stats.setdefault("notes", []).append(f"shrine_calendar: set not read {d} {t[:60]}")
+                    continue
+                if WINDOW_START.isoformat() <= it["date"] <= (WINDOW_END + timedelta(days=1)).isoformat():
+                    items.append({**it, "artist_url": link, "description": desc, "event_url": url, "source_url": url,
+                                  "fetched_at": r.fetched_at})
+        last = got[-1][0]
+        if last >= WINDOW_END:
+            break
+        day = last + timedelta(days=1)
     return items

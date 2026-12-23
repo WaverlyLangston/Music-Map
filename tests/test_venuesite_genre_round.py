@@ -303,26 +303,6 @@ def test_seetickets_location_kept():
     assert st.event(h, c, "u", None)["extras"]["seetickets_location"] == "Woodhaven House"
 
 
-def test_shrine_calendar_parse():
-    from musicmap.venuesite.plat import shrine_calendar as sc
-    h = ('<table><tr><td><span class="dy">January 1</span><p><a href="#" id="t30">10pm: DJ Dakar - REGGAE NEW YEAR</a></p>'
-         '<div class="hid" id="u30">soundcloud.com/dj-dakar-nyc</div><div class="hid" id="x30"></div></td>'
-         '<td><span class="dy">January 2</span><p><a href="#" id="t32">8pm-10pm: RADIO EXP - Blues / Raggae / Rock</a></p>'
-         '<div class="hid" id="x32">RADIO EXP is a high-energy blend</div><p><a href="#" id="t33">10pm-12am: Brother X</a></p></td>'
-         '<td><span class="dy">February 1</span><p><a id="t40">9pm: X</a></p></td></tr></table>')
-    it = sc.parse(h, 2027, 1, "u")
-    assert [(i["date"], i["time_text"], i["performers"][0]["name"]) for i in it] == [
-        ("2027-01-01", "10pm", "DJ Dakar"), ("2027-01-02", "8pm", "RADIO EXP"), ("2027-01-02", "10pm", "Brother X")]
-    assert it[0]["artist_url"] == "https://soundcloud.com/dj-dakar-nyc" and it[1]["description"].startswith("RADIO EXP")
-
-
-def test_shrine_midnight_set_next_day():
-    from musicmap.venuesite.plat import shrine_calendar as sc
-    h = '<table><tr><td><span class="dy">January 1</span><p><a id="t1">12am: Dj Birane - Afro Fusion</a></p></td></tr></table>'
-    it = sc.parse(h, 2027, 1, "u")[0]
-    assert it["date"] == "2027-01-02" and it["time_text"] == "12am"
-
-
 def test_dice_v8_section_header_time():
     from musicmap.venuesite.plat import dice_venue as dv
     d = dv.WINDOW_START.isoformat()
@@ -334,3 +314,19 @@ def test_dice_v8_section_header_time():
     assert it["start"].startswith(f"{d}T19:00") and it["doors"].startswith(f"{d}T18:00")
     assert [p["name"] for p in it["performers"]] == ["Janis Siegel"]
     assert dv._lineup({"summary_lineup": {"top_artists": [{"name": "Show"}]}}, "") == []
+
+
+
+def test_shrine_v3_sets_and_cells():
+    from datetime import date
+    from musicmap.venuesite.plat import shrine_calendar as sc
+    a = sc.one_set(date(2027, 1, 2), "12am-3:45am: Dj Birane - Afro Fusion")
+    assert a["date"] == "2027-01-03" and a["start"].endswith("T00:00") and a["end"] == "2027-01-03T03:45"
+    b = sc.one_set(date(2026, 12, 23), "7pm-8pm - Christopher Pannella")
+    assert b["start"] == "2026-12-23T19:00" and b["title"] == "Christopher Pannella"
+    c = sc.one_set(date(2027, 1, 23), "10-12am LIC Groove")
+    assert c["start"] == "2027-01-23T22:00" and c["end"] == "2027-01-24T00:00"
+    h = ('<table><tr><td><span class="dy">December 31</span><p><a id="t1">12am: DJ Alino</a></p></td>'
+         '<td><span class="dy">January 1</span><p>9pm: Thomas Milovac</p></td></tr></table>')
+    cs = sc.cells(h, date(2026, 12, 31))
+    assert [d.isoformat() for d, _ in cs] == ["2026-12-31", "2027-01-01"] and cs[1][1][0][0] == "9pm: Thomas Milovac"
