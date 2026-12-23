@@ -190,3 +190,17 @@ def test_p13_shows_parse():
     it = ps.parse_items(h, "u", None)[0]
     assert it["date"] == "2026-12-25" and it["time_text"] == "8:00pm" and it["doors_text"] == "6:00pm"
     assert it["ticket_url"].startswith("https://www.ticketmaster.com/event/") and it["source_event_id"] == "TWL6843876"
+
+
+def test_p13_show_page_two_times():
+    from musicmap.venuesite.plat import p13_shows as ps
+    h = ("<div class='date-display'><span class='day'>Feb 3</span><span class='tod'>DOORS 6:00pm <span>|</span> SHOW 7:00pm</span>"
+         "<div class='tickets-desktop'><a href='https://www.ticketmaster.com/event/A1'>get tickets</a></div></div>"
+         "<div class='date-display'><span class='day'>Feb 3</span><span class='tod'>DOORS 9:00pm <span>|</span> SHOW 9:30pm</span></div>"
+         "<div class='tickets-desktop'><a href='https://www.ticketmaster.com/event/A2'>get tickets</a></div>"
+         "<p>Standing Room Only $39.50<br>$20 Minimum Per Person at Tables<br>All Ages for Entry</p>"
+         "<ul class='attractions'><li><h2>The Sergio Mendes Band</h2></li></ul>")
+    rows = ps.parse_show_page(h, {"date": "2027-02-03", "title": "X", "event_url": "u", "ticket_url": None})
+    assert [(r["date"], r["time_text"], r["ticket_url"][-2:]) for r in rows] == [("2027-02-03", "7:00pm", "A1"), ("2027-02-03", "9:30pm", "A2")]
+    assert rows[0]["price_min"] == 39.5 and rows[0]["age_text"] == "all ages" and rows[0]["performers"][0]["name"] == "The Sergio Mendes Band"
+    assert ps._plat("https://feverup.com/m/1") == "fever"
