@@ -343,3 +343,11 @@ def test_dice_v8_performing_time():
           "_lineup_list": [{"name": "Mireya Ramos", "is_headliner": False, "performing_time": f"{d}T21:30:00-05:00"}]}
     it = dv.item_of(ev, ev, "u", None)
     assert it["start"].startswith(f"{d}T21:30") and it["doors"].startswith(f"{d}T21:00")
+
+
+
+def test_dice_v8_named_section_headers_stay_acts():
+    from musicmap.venuesite.plat import dice_venue as dv
+    ev = {"_lineup_list": [{"type": "section_header", "title": "Sayward", "time": "x"},
+                           {"type": "section_header", "title": "Maddie Pizzarelli"}, {"type": "section_header", "title": "Performance"}]}
+    assert [p["name"] for p in dv._lineup(ev, "Sayward, Maddie Pizzarelli")] == ["Sayward", "Maddie Pizzarelli"]

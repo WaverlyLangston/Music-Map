@@ -100,10 +100,10 @@ def _lineup(ev: dict, title: str = "") -> list[dict]:
             continue
         out = []
         for a in v:
-            if isinstance(a, dict) and a.get("type") == "section_header":
-                continue            # v8: 'Performance' / 'Show' headers are time slots, not acts
             nm = (a.get("name") or a.get("details") or a.get("title")) if isinstance(a, dict) else (a if isinstance(a, str) else None)
-            if nm and re.fullmatch(r"\s*(?:performances?|shows?|sets?|live music|music|dj sets?)\s*", nm, re.I):
+            # v8: a generic slot label ('Performance', 'Show') is a time, not an act; a section header that names an
+            # act (many venues list each act as a timed header) stays an act
+            if nm and re.fullmatch(r"\s*(?:performances?|shows?|sets?|live music|music|dj sets?|support|headliners?|lineup)\s*", nm, re.I):
                 continue
             if not nm or re.search(r"\b(?:doors?|tba|special guests?|start|starts|begins?|signing|set times?|curfew|ends?)\b", nm, re.I):
                 continue
