@@ -1,6 +1,6 @@
 # Unmatched displayable performances — review list (2026-12-23)
 
-59 of 2669 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+59 of 2693 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
