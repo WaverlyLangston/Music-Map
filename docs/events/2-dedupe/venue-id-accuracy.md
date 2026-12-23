@@ -1,4 +1,4 @@
-# Event-source venue ids — accuracy ledger (2026-12-22)
+# Event-source venue ids — accuracy ledger (2026-12-23)
 
 Built only from high-confidence matches (mapped events). `agree`: the venue dataset already carries the id for the same venue; `unlinked`: the venue dataset doesn't carry it (confidence comes from matches alone); `disagree`: the venue dataset carries it for another venue. Tiers by distinct events: 1 single, 2 probable, 3 very likely, 4+ highly certain; an id seen with two venues is `conflict` and never counts.
 
@@ -7,20 +7,20 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 | platform | ids | events | agree | unlinked | disagree | highly certain | conflict |
 |---|---|---|---|---|---|---|---|
 | dice | 33 | 289 | 289 | 0 | 0 | 18 | 0 |
-| donyc | 98 | 1473 | 1420 | 1 | 52 | 59 | 3 |
+| donyc | 98 | 1474 | 1420 | 2 | 52 | 59 | 3 |
 | ebv | 205 | 265 | 3 | 262 | 0 | 10 | 0 |
-| omr | 69 | 702 | 701 | 0 | 1 | 42 | 1 |
+| omr | 70 | 703 | 701 | 1 | 1 | 42 | 1 |
 | ra | 12 | 20 | 1 | 19 | 0 | 1 | 0 |
 | vs | 65 | 3511 | 3511 | 0 | 0 | 47 | 0 |
 
-## Which signals carried this run's 2609 high-confidence matches
+## Which signals carried this run's 2610 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
 | platform | 98.6% |
-| website | 72.9% |
+| website | 72.8% |
 | phone | 10.4% |
 | ledger | 99.5% |
 

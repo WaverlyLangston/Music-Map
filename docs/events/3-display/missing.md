@@ -7,27 +7,27 @@ Generated from `data/eventdisplay/event_display.parquet` (8,233 events). Shown =
 | field | shown | hidden (stored) | missing | shown % |
 |---|---|---|---|---|
 | name | 6839 | 949 | 445 | 83.1% |
-| performers | 4257 | 359 | 3617 | 51.7% |
+| performers | 4258 | 358 | 3617 | 51.7% |
 | date | 7735 | 55 | 443 | 94.0% |
 | start | 7511 | 169 | 553 | 91.2% |
 | doors | 1646 | 8 | 6579 | 20.0% |
-| end | 2747 | 1980 | 3506 | 33.4% |
+| end | 2747 | 2013 | 3473 | 33.4% |
 | venue_name | 7403 | 380 | 450 | 89.9% |
 | room | 1219 | 0 | 7014 | 14.8% |
-| ticket_url | 5958 | 1070 | 1205 | 72.4% |
+| ticket_url | 5953 | 1075 | 1205 | 72.3% |
 | info_url | 7336 | 452 | 445 | 89.1% |
 | price | 4766 | 21 | 3446 | 57.9% |
-| age_policy | 2106 | 368 | 5759 | 25.6% |
+| age_policy | 2106 | 385 | 5742 | 25.6% |
 | status | 72 | 1 | 8160 | 0.9% |
 
 ## Events by combination of missing display-rule fields (date, venue, name, performers)
 
 | req_missing | events |
 |---|---|
-| none | 3831 |
-| performers | 2779 |
+| none | 3833 |
+| performers | 2778 |
 | name + performers + date + venue_name | 448 |
-| name | 372 |
+| name | 371 |
 | name + performers | 371 |
 | name + performers + venue_name | 176 |
 | performers + venue_name | 150 |
@@ -43,14 +43,14 @@ Generated from `data/eventdisplay/event_display.parquet` (8,233 events). Shown =
 |---|---|
 | performers + doors + room + age_policy + status | 1012 |
 | performers + doors + room + status | 678 |
-| doors + end + room + price + age_policy + status | 656 |
+| doors + end + room + price + age_policy + status | 657 |
 | name + performers + date + start + doors + end + venue_name + room + ticket_url + info_url + price + age_policy + status | 443 |
 | end + status | 404 |
 | performers + doors + end + room + age_policy + status | 369 |
 | doors + end + room + ticket_url + price + age_policy + status | 361 |
 | doors + end + price + age_policy + status | 262 |
-| name + doors + end + room + ticket_url + price + age_policy + status | 250 |
-| room + status | 227 |
+| name + doors + end + room + ticket_url + price + age_policy + status | 252 |
+| room + status | 228 |
 | doors + end + room + age_policy + status | 215 |
 | name + performers + doors + end + room + ticket_url + price + age_policy + status | 195 |
 | doors + end + age_policy + status | 194 |
@@ -89,16 +89,16 @@ Out / unlikely_fit by category:
 
 | why | events |
 |---|---|
-| displayable | 2676 |
-| fit | 1188 |
-| missing fields | 373 |
-| missing fields + fit | 3996 |
+| displayable | 2677 |
+| fit | 1189 |
+| missing fields | 372 |
+| missing fields + fit | 3995 |
 
 ### By event kind
 
 | event_kind | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| performance | 7667 | 2674 | 1170 | 369 | 3454 |
+| performance | 7667 | 2675 | 1171 | 368 | 3453 |
 | parent_series | 443 | 0 | 0 | 0 | 443 |
 | parent_festival | 73 | 2 | 18 | 4 | 49 |
 | listing_only | 50 | 0 | 0 | 0 | 50 |
@@ -117,7 +117,7 @@ Fit class by event kind:
 | multi | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
 | single-source | 6029 | 1280 | 813 | 268 | 3668 |
-| multi-source | 2204 | 1396 | 375 | 105 | 328 |
+| multi-source | 2204 | 1397 | 376 | 104 | 327 |
 
 Fit class by source mix:
 
@@ -133,7 +133,7 @@ Fit class by source mix:
 | eventbrite_api | 2232 | 65 | 96 | 12 | 2059 |
 | venue_site | 1563 | 1194 | 53 | 89 | 227 |
 | donyc | 1401 | 585 | 592 | 49 | 175 |
-| allevents | 837 | 275 | 69 | 79 | 414 |
+| allevents | 837 | 276 | 70 | 78 | 413 |
 | songkick | 686 | 344 | 15 | 52 | 275 |
 | dice | 451 | 143 | 157 | 24 | 127 |
 | eventbrite | 237 | 7 | 80 | 3 | 147 |
@@ -172,8 +172,8 @@ Fit class by first source:
 
 | borough | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| Manhattan | 5187 | 2297 | 705 | 217 | 1968 |
-| Brooklyn | 1911 | 347 | 402 | 115 | 1047 |
+| Manhattan | 5187 | 2298 | 705 | 216 | 1968 |
+| Brooklyn | 1911 | 347 | 403 | 115 | 1046 |
 | Queens | 501 | 31 | 72 | 27 | 371 |
 | unknown | 453 | 0 | 2 | 6 | 445 |
 | Bronx | 106 | 1 | 2 | 7 | 96 |
@@ -185,11 +185,11 @@ Fit class by first source:
 |---|---|---|---|---|---|
 | W02 | 1259 | 394 | 212 | 79 | 574 |
 | W01 | 1117 | 365 | 180 | 41 | 531 |
-| W03 | 1112 | 414 | 143 | 54 | 501 |
+| W03 | 1112 | 415 | 143 | 53 | 501 |
 | W04 | 1019 | 368 | 152 | 52 | 447 |
 | W06 | 715 | 248 | 108 | 35 | 324 |
 | W05 | 689 | 257 | 116 | 31 | 285 |
 | W07 | 642 | 227 | 100 | 38 | 277 |
 | W08 | 626 | 225 | 89 | 21 | 291 |
-| W53 | 611 | 178 | 88 | 22 | 323 |
+| W53 | 611 | 178 | 89 | 22 | 322 |
 | no date | 443 | 0 | 0 | 0 | 443 |

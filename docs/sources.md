@@ -8,7 +8,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 
 | Site | Source | Used in | Fields pulled | Venues: obs · venues (music/core) · shown | Events: obs · events (multi) · displayable · map · shown | Performers | Linking ids |
 |---|---|---|---|---|---|---|---|
-| allevents | `allevents` | events | E: name, date, venue, performers, venue address, ticket link, price |  | 933 · 837 (53%) · 275 · 272 · 2,695 |  |  |
+| allevents | `allevents` | events | E: name, date, venue, performers, venue address, ticket link, price |  | 933 · 837 (53%) · 276 · 273 · 2,694 |  |  |
 | amny.com | `amny_events` | events | E: name, date, venue, start, venue id, venue address, ticket link, price, description |  | 13 · 12 (8%) · 0 · 0 · 23 |  |  |
 | Bandcamp | `bandcamp` | performers | P: identity link, name styling, platform id |  |  | 57 anchors · 55 cards |  |
 | bigapplejazz.com | `bigapplejazz` | venues | V: name, address+pin, BIN, phone, website, music evidence | 97 · 81 (81/39) · 208 |  |  |  |
@@ -19,7 +19,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | Dice | `dice` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, doors, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id | 674 · 628 (628/312) · 1,043 | 503 · 475 (73%) · 147 · 142 · 4,369 | 1,148 sightings | 33 (18/0) |
 | Dice | `dice_browse` | venues | V: name, address+pin, BIN, music evidence | 5 · 5 (5/5) · 15 |  |  |  |
 | dodiy.org | `dodiy` | venues | V: name, website, music evidence | 9 · 8 (8/1) · 4 |  |  |  |
-| DoNYC | `donyc` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, genre, description; P: performer names, performer links; L: venue id | 735 · 679 (608/416) · 1,525 | 1,873 · 1,845 (60%) · 831 · 791 · 10,740 | 5,862 sightings | 98 (59/3) |
+| DoNYC | `donyc` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, genre, description; P: performer names, performer links; L: venue id | 735 · 679 (608/416) · 1,525 | 1,873 · 1,845 (60%) · 832 · 792 · 10,704 | 5,862 sightings | 98 (59/3) |
 | DoNYC | `donyc_sitemap` | venues | V: name, address+pin, BIN, phone, website, music evidence | 908 · 874 (496/334) · 1,172 |  |  |  |
 | Eventbrite | `eventbrite` | events,linking,performers | E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id |  | 448 · 440 (94%) · 147 · 144 · 3,452 | 173 sightings | 205 (10/0) |
 | Eventbrite | `eventbrite_api` | events | E: name, date, venue, start, doors, performers, venue id, venue address, ticket link, price, description |  | 2,821 · 2,695 (25%) · 220 · 217 · 21,462 |  |  |
@@ -34,7 +34,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NY State Open Data | `nysla_pending` | venues | V: name, address+pin, BIN, music evidence | 1,727 · 1,680 (60/30) · 102 |  |  |  |
 | ny.com | `nycom` | venues | V: name, address+pin, BIN, phone, website, music evidence | 51 · 51 (51/29) · 119 |  |  |  |
 | NYC Jazz Record | `nycjazzrecord` | venues | V: name, address+pin, BIN, phone, website, music evidence | 126 · 124 (124/106) · 432 |  |  |  |
-| NYC Noise | `nycnoise` | events | E: name, date, venue, start, performers, ticket link, description |  | 70 · 70 (41%) · 21 · 7 · 391 |  |  |
+| NYC Noise | `nycnoise` | events | E: name, date, venue, start, performers, ticket link, description |  | 70 · 70 (41%) · 21 · 7 · 390 |  |  |
 | NYC Open Data | `dcla_cig` | venues | V: name, music evidence | 414 · 13 (1/0) · 20 |  |  |  |
 | NYC Open Data | `dcla_orgs` | venues | V: name, address+pin, BIN, phone, music evidence | 2,535 · 1,752 (641/0) · 1,949 |  |  |  |
 | NYC Open Data | `dcla_programs` | venues | V: name, music evidence | 14,473 · 1,174 (144/0) · 357 |  |  |  |
@@ -53,7 +53,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NYC Open Data | `parks_structures` | venues | V: name, BIN, music evidence | 91 · 82 (25/3) · 6 |  |  |  |
 | NYC Open Data | `queens_library` | venues | V: name, address+pin, BIN, phone | 66 · 65 (5/0) · 1 |  |  |  |
 | NYC Open Data | `sidewalk_cafe_hist` | venues | V: name, address+pin, BIN | 324 · 320 (16/12) · 34 |  |  |  |
-| Oh My Rockness | `ohmyrockness` | events,linking,venues | V: name, address+pin, BIN, music evidence; E: name, date, venue, start, performers, venue id, venue address, ticket link; L: venue id | 2,312 · 2,254 (2,254/509) · 1,007 | 560 · 559 (86%) · 384 · 366 · 3,160 |  | 69 (42/1) |
+| Oh My Rockness | `ohmyrockness` | events,linking,venues | V: name, address+pin, BIN, music evidence; E: name, date, venue, start, performers, venue id, venue address, ticket link; L: venue id | 2,312 · 2,254 (2,254/509) · 1,007 | 560 · 559 (86%) · 385 · 367 · 3,191 |  | 70 (42/1) |
 | OpenStreetMap | `osm` | venues | V: name, address+pin, BIN, phone, website, music evidence | 8,711 · 8,592 (2,045/1,535) · 5,496 |  |  |  |
 | Overture Maps | `overture` | venues | V: name, address+pin, BIN, phone, website, music evidence | 74,620 · 71,503 (15,849/4,942) · 28,697 |  |  |  |
 | Performer websites | `performer_websites` | performers | P: identity link, name styling, bio pointer |  |  | 161 anchors · 163 cards |  |
