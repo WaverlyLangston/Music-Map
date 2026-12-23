@@ -9,4 +9,5 @@ sources:
     tier: 2
     url_role: ticketing
     wl_key: CrownHillTheatre
+    exclude_title_all: '\bpop up\b|\bwatch party\b|\bservice social\b|\bcomedy\b|\bgrandslam\b'   # event space: socials, story slams and comedy are not music (as in the earlier draft)
     note: See Tickets white-label list, then each event page (JSON-LD show time, lineup, price with fees; doors; age).

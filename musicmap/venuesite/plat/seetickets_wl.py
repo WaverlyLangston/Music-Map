@@ -6,6 +6,9 @@ List: div.search-event cards ('Buy tickets for <name> on January 02 2027' gives 
 cards pass the window. Event page: its JSON-LD Event (startDate = show time, offers.lowPrice / highPrice with
 fees, performer[] in billing order), the hero's 'Doors:' time, the age from the page's description or ticket
 type ('21+', 'All Ages'), 'sold out' in the hero.
+v2: JSON-LD of any *Event type (TV Eye pages say MusicEvent); a sold-out page ('Tickets are not available' with a
+waitlist) has no JSON-LD: its hero gives the time and the row is marked sold out; a page in See Tickets' newer app
+layout gives a list-only row (card date and title, no time) unless it runs over several days (a festival pass).
 Config: `wl_key` (e.g. BabysAllRightBrooklyn); optional `max_pages` (default 12).
 """
 from __future__ import annotations
@@ -19,7 +22,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 BASE = "https://wl.seetickets.us"
 
 
@@ -54,7 +57,7 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
             j = json.loads(s.string or "")
         except Exception:   # noqa: BLE001
             continue
-        if isinstance(j, dict) and j.get("@type") == "Event":
+        if isinstance(j, dict) and str(j.get("@type") or "").endswith("Event"):
             ev = j
             break
     hero = soup.select_one("section.event-hero")
@@ -64,8 +67,17 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
     if not start:
         t = soup.select_one("time[datetime]")
         start = t["datetime"] if t else None
+    soldout = bool(re.search(r"tickets are not available", body, re.I) and re.search(r"join waitlist", body, re.I))
     if not start:
-        return None
+        m = re.search(r'"startDate"\s*:\s*"(\d{4}-\d\d-\d\dT\d\d:\d\d)', body)
+        start = m.group(1) if m else None
+    if not start:
+        if re.search(r"\d{4}\s*-\s*[A-Z][a-z]{2},\s*[A-Z][a-z]{2}\s+\d{1,2},\s*\d{4}", soup.get_text(" ", strip=True)):
+            return {"skip": "runs over several days"}
+        return {"title": card.get("title") or "", "date": card["date"], "start": None, "event_url": url.split("?")[0],
+                "ticket_url": url.split("?")[0], "ticket_platform": "seetickets", "source_event_id": card.get("id"),
+                "status_text": "sold out" if soldout else None, "source_url": url, "fetched_at": fetched_at,
+                "performers": [], "extras": {"seetickets_list_only": True}}
     off = (ev or {}).get("offers") or {}
     lo, hi = _money(off.get("lowPrice")), _money(off.get("highPrice"))
     dm = re.search(r"Doors:\s*(\d{1,2}(?::\d\d)?\s*[AP]M)", htxt, re.I)
@@ -80,7 +92,7 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
             "price_min": lo, "price_max": hi if hi is not None else lo,
             "price_text": (f"${lo:.2f}" + (f" - ${hi:.2f}" if hi and hi != lo else "") + " (See Tickets, fees included)") if lo else None,
             "currency": off.get("priceCurrency") or "USD",
-            "age_text": age, "status_text": "sold out" if re.search(r"\bsold\s*out\b", htxt, re.I) else None,
+            "age_text": age, "status_text": "sold out" if (soldout or re.search(r"\bsold\s*out\b", htxt, re.I)) else None,
             "performers": [{"name": _html.unescape(n), "name_basis": "platform_lineup", "role": "headliner" if i == 0 else "support"}
                            for i, n in enumerate(perfs)],
             "event_url": url.split("?")[0], "ticket_url": url.split("?")[0], "ticket_platform": "seetickets",
@@ -118,6 +130,9 @@ def collect(ctx, cfg: dict) -> list[dict]:
         it = event(q.body, c, c["url"], q.fetched_at) if q.ok else None
         if it is None:
             ctx.stats["errors"].append(f"seetickets_wl: event page not read {c['url'][:90]}")
+            continue
+        if it.get("skip"):
+            ctx.stats.setdefault("notes", []).append(f"seetickets_wl: skipped ({it['skip']}) {c['url'][:90]}")
             continue
         items.append(it)
     return items

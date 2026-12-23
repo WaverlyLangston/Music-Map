@@ -237,3 +237,16 @@ def test_seetickets_wl_parse():
     it = st.event(ev, c, c["url"], None)
     assert it["start"] == "2027-01-08T19:00" and it["doors_text"] == "6:30PM" and it["price_min"] == 21.22
     assert it["age_text"] == "21+" and [p["name"] for p in it["performers"]] == ["Kiwi Jr.", "Lightheaded", "Guyscrapers"]
+
+
+def test_seetickets_wl_v2_soldout_musicevent_listonly():
+    from musicmap.venuesite.plat import seetickets_wl as st
+    c = {"date": "2027-01-20", "url": "https://wl.seetickets.us/event/ruth-b/702997", "title": "Ruth B.", "id": "702997"}
+    so = ('<section class="event-hero"><div class="event-hero__title">Ruth B.</div><time datetime="2027-01-20T19:00">x</time>'
+          '<span class="doortime-label"> Doors: </span>6:30PM</section><p>Tickets are not available.</p><a>JOIN WAITLIST</a>')
+    it = st.event(so, c, c["url"], None)
+    assert it["start"] == "2027-01-20T19:00" and it["status_text"] == "sold out"
+    me = '<script type="application/ld+json">{"@type":"MusicEvent","name":"Adult DVD","startDate":"2027-02-10T19:30"}</script>'
+    assert st.event(me, c, c["url"], None)["start"] == "2027-02-10T19:30"
+    assert st.event("<div>app</div>", c, c["url"], None)["start"] is None
+    assert st.event("<p>Tue, Jan 12, 2027 - Tue, Jan 19, 2027</p>", c, c["url"], None) == {"skip": "runs over several days"}
