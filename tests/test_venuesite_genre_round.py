@@ -384,3 +384,20 @@ def test_lpr_faq_is_not_sold_out():
          '<p>If you are looking for a ticket to a sold out show, add your info to the Waitlist.</p>')
     assert le.page_rows(h, "The David Bowie Engagement", "u", None)[0]["status_text"] is None
     assert le.page_rows(h, "SOLD OUT: Cloud Nothings", "u", None)[0]["status_text"] == "sold out"
+
+
+def test_apollo_cards_and_details():
+    from musicmap.venuesite.plat import apollo_events as ap
+    lst = ('<div role="listitem"><h3>MLK Young Changemakers</h3>'
+           '<div fs-cmsfilter-type="date" fs-cmsfilter-field="dateFilter" fs-cmsfilter-range="from">2027-01-18</div>'
+           '<div fs-cmsfilter-field="dateFilter" fs-cmsfilter-range="to">2027-01-18</div>'
+           '<div fs-cmsfilter-field="categories">Free Events</div><a href="/event/mlk-young-changemakers" class="event-calendar_button">View Event</a></div>')
+    c = ap.cards(lst, "https://www.apollotheater.org/ticket-and-events")[0]
+    assert c["from"] == c["to"] == "2027-01-18" and c["url"].endswith("/event/mlk-young-changemakers") and c["categories"] == ["Free Events"]
+    ev = ('<h1>Best of The Apollo</h1><div class="event-details_container"><div class="event-details_list-details"><div>Doors Open<br/></div><div>6:00 PM </div></div>'
+          '<div class="event-details_list-details"><div>Show Starts</div><div>7:00 PM </div></div>'
+          '<div class="event-details_list-details w-condition-invisible"><div>Ages</div><div></div></div>'
+          '<div class="event-details_list-details"><div>Where</div><div>The Howard Theatre, Washington, D.C.</div></div></div>'
+          '<a data-analytics="buy-ticket" href="https://www.ticketmaster.com/event/1">Buy</a>')
+    d = ap.details(ev)
+    assert d["doors open"] == "6:00 PM" and d["show starts"] == "7:00 PM" and "ages" not in d and d["where"].startswith("The Howard")

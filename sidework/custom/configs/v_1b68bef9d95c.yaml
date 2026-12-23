@@ -1,0 +1,12 @@
+# Apollo Theater: genre round 2026-12-23 (hip hop / soul / jazz, Harlem). Not vetted yet.
+venue_id: v_1b68bef9d95c
+name: Apollo Theater
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: apollo_events
+    tier: 2
+    url_role: venue_calendar
+    list_url: https://www.apollotheater.org/ticket-and-events
+    note: "Webflow event list (paged), then each event page's details box (doors, show starts, ages, where, price) and buy link."
