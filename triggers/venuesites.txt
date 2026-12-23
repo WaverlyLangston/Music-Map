@@ -1,2 +1,2 @@
-snap,babysst|https://wl.seetickets.us/BabysAllRightBrooklyn|Jan|find:ld.json|find:/event/[a-zA-Z0-9/_-]*|find:page=[0-9]*|raw:ld.json+snap,barclays2|https://www.barclayscenter.com/events|raw:events_ajax|raw:load.more|find:events/detail/[a-z0-9-]*|find:events/ical/[a-z0-9/-]*|find:per_page[^&]*
-(First line = jobs for the venuesites workflow. 2026-12-23T10:18:18Z)
+snap,sonyev|https://sonyhall.com/shows/?eid=TWL1340232|raw:class=.tod|raw:All Ages|raw:\$[0-9]|find:ticketmaster.com/event/[A-Z0-9]*|find:feverup[a-z./-]*|find:class=.[a-z-]*(time|date|price|age)[a-z-]*.+snap,sonyev2|https://sonyhall.com/shows/?eid=TWL8026917|raw:class=.tod|raw:All Ages|raw:\$[0-9]
+(First line = jobs for the venuesites workflow. 2026-12-23T10:20:37Z)
