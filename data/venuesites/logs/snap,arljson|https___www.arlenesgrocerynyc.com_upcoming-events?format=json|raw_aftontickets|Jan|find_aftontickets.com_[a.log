@@ -1,0 +1,3 @@
+== venuesite snap arljson|https://www.arlenesgrocerynyc.com/upcoming-events?format=json|raw:aftontickets|Jan|find:aftontickets.com/[a-zA-Z0-9/_?=-]*|find:startDate
+== venuesite snap stsearch|https://www.seetickets.us/search?q=Brooklyn|find:afflky=[A-Za-z0-9]*|find:/event/[a-z0-9-]*/[0-9]*|find:venue[^>]*Brooklyn[^<]*
+== venuesite snap stsearch2|https://wl.eventim.us/search?q=New%20York|find:afflky=[A-Za-z0-9]*|find:/event/[a-z0-9-]*/[0-9]*
