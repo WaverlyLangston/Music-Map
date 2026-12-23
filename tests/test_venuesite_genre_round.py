@@ -220,3 +220,20 @@ def test_stone_two_sets_one_night():
          '<span class="text">Ned Rothenberg (reeds) Billy Martin (drums) Shahzad Ismaily (bass)</span>')
     it = sc.parse(h, 2027, 1, "u", None)
     assert [(i["title"], i["time_text"], len(i["performers"])) for i in it] == [("SOLO", "8:30 pm", 1), ("TRIO", "10 pm", 3)]
+
+
+def test_seetickets_wl_parse():
+    from musicmap.venuesite.plat import seetickets_wl as st
+    lst = ('<div id="li701691" class="search-event"><div class="get-tickets-overlay"><a href="/event/kiwi-jr/701691?afflky=B" '
+           'aria-label="Buy tickets for Kiwi Jr. on January 08 2027">GET TICKETS</a></div><div class="event-name">Kiwi Jr.</div></div>')
+    c = st.cards(lst)[0]
+    assert c["date"] == "2027-01-08" and c["id"] == "701691"
+    ev = ('<meta name="description" content="Baby\'s Presents: Kiwi Jr.+ Doors @630pm~+ Show @7pm~~+ 21+~"/>'
+          '<script type="application/ld+json">{"@type":"Event","name":"Kiwi Jr.","startDate":"2027-01-08T19:00",'
+          '"offers":{"lowPrice":"$21.22","highPrice":"$21.22","priceCurrency":"USD"},'
+          '"performer":[{"name":"Kiwi Jr."},{"name":"Lightheaded"},{"name":"Guyscrapers"}]}</script>'
+          '<section class="event-hero"><div class="event-hero__title">Kiwi Jr.</div>'
+          '<span><span class="doortime-label"> Doors: </span>6:30PM | </span></section>')
+    it = st.event(ev, c, c["url"], None)
+    assert it["start"] == "2027-01-08T19:00" and it["doors_text"] == "6:30PM" and it["price_min"] == 21.22
+    assert it["age_text"] == "21+" and [p["name"] for p in it["performers"]] == ["Kiwi Jr.", "Lightheaded", "Guyscrapers"]

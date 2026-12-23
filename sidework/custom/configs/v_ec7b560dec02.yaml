@@ -1,0 +1,12 @@
+# Baby's All Right: genre round 2026-12-23 (rock / indie, DIY (volume 29)). Not vetted yet.
+venue_id: v_ec7b560dec02
+name: Baby's All Right
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: seetickets_wl
+    tier: 2
+    url_role: ticketing
+    wl_key: BabysAllRightBrooklyn
+    note: See Tickets white-label list, then each event page (JSON-LD show time, lineup, price with fees; doors; age).
