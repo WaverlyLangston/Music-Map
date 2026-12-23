@@ -1,2 +1,2 @@
-snap,lprwp|https://lpr.com/wp-json/wp/v2/lpr_events?per_page=100|find:lpr.com..events..[a-z0-9-]*|find:.link.:.[^"]*|raw:.date.:
-(First line = jobs for the venuesites workflow. 2026-12-23T16:16:04Z)
+snap,lprev|https://lpr.com/lpr_events/bowie27nyc/|raw:ld.json|raw:2027|raw:Doors|find:[a-z]*ticket[a-z]*\.[a-z.]*/[a-zA-Z0-9/_?=-]*|find:dice\.fm/[a-zA-Z0-9/_-]*|find:eventbrite[a-z.]*/[a-zA-Z0-9/_-]*|find:class=.[a-z_-]*(date|time|price|age)[a-z_-]*.
+(First line = jobs for the venuesites workflow. 2026-12-23T16:18:19Z)
