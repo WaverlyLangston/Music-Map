@@ -14,13 +14,14 @@ import { DetailCard, type DetailInfo } from '../components/DetailCard';
 import { detailsInCard } from '../state/details';
 import { session, updatePage, setScroll, type Origin } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
-import { consumeMapFocus } from '../state/mapFocus';
+import { consumeMapFocus, requestMapFocus } from '../state/mapFocus';
 import { appData, appDataError, ensureAppData } from '../data/store';
 import { dataUrl, type AppEvent, type Venue } from '../data/load';
 import { compareByStart, formatDate, nightOf, todayDate } from '../logic/time';
 import { firstView, searchView, spanOf, type ZoomCandidate } from '../logic/zoom';
 import { fallbackPoint } from '../logic/fallback';
 import { inNYC, meters, type LonLat } from '../logic/geo';
+import { addressMatches, venuesAt } from '../logic/address';
 import { todayIndex, chosenNight, nightMoment, stepNight, cardActs, cardTime, venueMatches, exactVenue, type TodayIndex } from '../logic/mapdata';
 import { createRoutingClient, type RoutingClient } from '../routing/client';
 import type { RouteResult } from '../routing/worker';
@@ -109,7 +110,9 @@ export function MapPage({ visible }: { visible: boolean }) {
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [focusEvent, setFocusEvent] = useState<string | null>(null);
+  /** the running composition, and the running tap: a newer one of its kind cancels the older */
   const token = useRef(0);
+  const tapToken = useRef(0);
   const baseItems = useRef<CompItem[]>([]);
   const today = useRef<TodayIndex | null>(null);
   const msgTimer = useRef<ReturnType<typeof setTimeout>>();
@@ -131,7 +134,7 @@ export function MapPage({ visible }: { visible: boolean }) {
         container: root,
         dataBase: new URL(dataUrl(''), location.href).href,
         camera: session.value.map.camera,
-        onTapVenue: (id) => void selectVenue(id, { fit: true }),
+        onTapVenue: (id) => { updatePage('map', { searchVenue: null }); void selectVenue(id, { fit: true }); },
         onTapEmpty: () => deselect(true),
         onUserMove: onUserMove,
         onCardPlaced: (id) => {
@@ -213,7 +216,8 @@ export function MapPage({ visible }: { visible: boolean }) {
       // a show on another night: the map turns to that night first
       updatePage('map', { date: chosenNight(nightOf(ev)) });
       today.current = tonightOr(data);
-      void compose('first', { keepCamera: true }).then(() => selectVenue(req.venueId, { fit: true, eventId: req.eventId }));
+      void selectVenue(req.venueId, { fit: true, eventId: req.eventId });
+      void compose('first', { keepCamera: true });
     } else void selectVenue(req.venueId, { fit: true, eventId: req.eventId });
   }, [focusSeq, ready, data, homeReady]);
 
@@ -264,7 +268,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     return list.sort(compareByStart);
   }
 
-  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number; card?: HTMLElement } = {}): CompItem {
+  function itemFor(v: Venue, r: RouteResult | null, opts: { event?: AppEvent; estimate?: number; card?: HTMLElement } = {}): CompItem {
     const events = today.current?.byVenue.get(v.id) ?? [];
     const e = opts.event ?? events[0];
     return {
@@ -274,11 +278,10 @@ export function MapPage({ visible }: { visible: boolean }) {
       name: v.name,
       acts: cardActs(e),
       time: cardTime(e),
-      walkMin: opts.here ? 0 : r ? r.minutes : opts.estimate ?? null,
-      here: opts.here,
-      route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs, venueStreet: r.venueStreet } : null,
+      walkMin: r ? r.minutes : opts.estimate ?? null,
+      route: r ? { coords: r.coords, streets: r.streets, stubs: r.stubs, venueStreet: r.venueStreet } : null,
       // the subway only when it is not slower than walking (Waverly, 2026-12-11; changes of line allowed)
-      train: !opts.here && r?.train && !r.train.slower ? r.train : null,
+      train: r?.train && !r.train.slower ? r.train : null,
       card: opts.card,
     };
   }
@@ -296,15 +299,18 @@ export function MapPage({ visible }: { visible: boolean }) {
     const o = lonlat(origin);
     const home = st.home ? lonlat(st.home) : o;
     eng.setMarkers(home, origin.kind === 'search' ? o : null, o);
+    // with a tapped venue showing, only what its closing returns to is worked out: no camera moves, nothing drawn
+    const tapped = () => !!session.value.map.selectedVenue;
     void eng.setTodayVenues(idx.venues.map((v) => ({ id: v.id, lon: v.lon, lat: v.lat })));
     eng.setGlow(st.mode === 'browse');
 
     if (!idx.venues.length) {
       const night = chosenNight(st.date);
+      baseItems.current = [];
+      if (tapped()) return;
       eng.showQuiet(night ? `no shows ${formatDate(night)}|try another night` : 'no shows tonight|try another night');
       if (DEBUG) lastView = { kind, origin: o, ids: [], meters: [], all: [], todayVenues: 0, todayEvents: [] };
       if (!opts.keepCamera) eng.frame(o, [], insets(false), { minSpan: 1400 });
-      baseItems.current = [];
       await eng.setComposition([]);
       return;
     }
@@ -317,7 +323,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const estCands: ZoomCandidate[] = idx.venues.map((v) => ({ id: v.id, lon: v.lon, lat: v.lat, meters: estimate(v) }));
     let view = choose(estCands);
     const framePts = (ids: string[]) => ids.map((id) => d.venueById.get(id)!).map((v) => [v.lon, v.lat] as LonLat);
-    if (!opts.keepCamera) eng.frame(o, framePts(view.ids), insets(false));
+    if (!opts.keepCamera && !tapped()) eng.frame(o, framePts(view.ids), insets(false));
 
     const r = getRouter();
     let walk: (number | null)[] | null = null;
@@ -329,27 +335,21 @@ export function MapPage({ visible }: { visible: boolean }) {
     const cands: ZoomCandidate[] = idx.venues.map((v, i) => ({ id: v.id, lon: v.lon, lat: v.lat, meters: walk ? walk[i] : estimate(v) }));
     const v2 = choose(cands);
     if (kind === 'first' && origin.kind !== 'search') updatePage('map', { homeSpan: spanOf(v2.bounds) });
-    if (!opts.keepCamera && v2.ids.join() !== view.ids.join()) eng.frame(o, framePts(v2.ids), insets(false), { animate: true });
+    if (!opts.keepCamera && !tapped() && v2.ids.join() !== view.ids.join()) eng.frame(o, framePts(v2.ids), insets(false), { animate: true });
     view = v2;
     if (DEBUG) lastView = { kind, origin: o, ids: v2.ids, meters: v2.ids.map((id) => cands.find((c) => c.id === id)!.meters), all: cands.map((c) => [c.id, c.meters]), todayVenues: idx.venues.length, todayEvents: [...idx.byVenue.values()].flat().map((e) => e.id) };
 
-    const searchVenue = st.searchVenue;
     const routes = await Promise.all(view.ids.map((id) => {
-      if (id === searchVenue) return Promise.resolve(null);
       const v = d.venueById.get(id)!;
       return walk ? r.route({ from: o, to: [v.lon, v.lat], stubs: true, address: v.address }).catch(() => null) : Promise.resolve(null);
     }));
     if (my !== token.current) return;
     const items = view.ids.map((id, i) => {
       const v = d.venueById.get(id)!;
-      return itemFor(v, routes[i], { here: id === searchVenue, estimate: estimate(v) / 80 });
+      return itemFor(v, routes[i], { estimate: estimate(v) / 80 });
     });
-    if (searchVenue && !view.ids.includes(searchVenue)) {
-      const sv = d.venueById.get(searchVenue);
-      if (sv && idx.byVenue.has(searchVenue)) items.unshift(itemFor(sv, null, { here: true }));
-    }
     baseItems.current = items;
-    if (session.value.map.selectedVenue) return; // a tapped venue's route is showing; base returns on deselect
+    if (tapped()) return; // a tapped venue's route is showing; base returns on deselect
     // Reframe with what will actually be drawn: walking routes and tube slices (with their shafts) on screen too.
     if (!opts.keepCamera) eng.frame(o, items.map((i) => [i.lon, i.lat] as LonLat), insets(false), { animate: true, ...drawnExtent(items) });
     await eng.setComposition(items);
@@ -362,35 +362,35 @@ export function MapPage({ visible }: { visible: boolean }) {
     const st = session.value.map;
     const v = d?.venueById.get(id);
     if (!eng || !d || !v || !st.origin) return;
-    const my = ++token.current;
+    const my = ++tapToken.current;
     setFocusEvent(opts.eventId ?? null);
     updatePage('map', { selectedVenue: id });
     openLayer({ kind: 'sheet', id: `dot:${id}` }, 'map');
     const o = lonlat(st.origin);
-    const here = st.searchVenue === id;
     const event = opts.eventId ? d.eventById.get(opts.eventId) : undefined;
     const estimate = meters(o, [v.lon, v.lat]) * 1.25 / 80;
     const inCard = detailsInCard();
     const shownEvent = event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined;
+    eng.showQuiet(null);
     eng.setGlow(session.value.map.mode === 'browse');
 
     const show = async (r: RouteResult | null) => {
-      const item = itemFor(v, r, { here, event: shownEvent, estimate, card: inCard ? getCardHost() : undefined });
+      const item = itemFor(v, r, { event: shownEvent, estimate, card: inCard ? getCardHost() : undefined });
       if (inCard) {
-        drawCard(v, opts.eventId ?? null, { walkMin: item.walkMin, here, train: item.train });
-        eng.setDestination(here ? null : [v.lon, v.lat]);
-        if (opts.fit) eng.focus(here ? [v.lon, v.lat] : o, [v.lon, v.lat], focusInsets(o, v), { maxZoom: FOCUS_ZOOM, ...drawnExtent([item]) });
+        drawCard(v, opts.eventId ?? null, { walkMin: item.walkMin, train: item.train });
+        eng.setDestination([v.lon, v.lat]);
+        if (opts.fit) eng.focus(o, [v.lon, v.lat], focusInsets(o, v), { maxZoom: FOCUS_ZOOM, ...drawnExtent([item]) });
       } else if (opts.fit) eng.frame(o, [[v.lon, v.lat]], insets(true), { animate: true, maxZoom: FOCUS_ZOOM, minSpan: 500, ...drawnExtent([item]) });
       await eng.setComposition([item], inCard);
     };
 
     if (inCard) focusCard.current = id;
-    const route = here ? Promise.resolve(null) : getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true, address: v.address }).catch(() => null);
+    const route = getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true, address: v.address }).catch(() => null);
     // usually the route is ready at once; while the walking network still loads, the card comes first
-    const wait = setTimeout(() => { if (my === token.current) void show(null); }, ROUTE_WAIT_MS);
+    const wait = setTimeout(() => { if (my === tapToken.current) void show(null); }, ROUTE_WAIT_MS);
     const r = await route;
     clearTimeout(wait);
-    if (my !== token.current) return;
+    if (my !== tapToken.current) return;
     await show(r);
   }
 
@@ -398,9 +398,16 @@ export function MapPage({ visible }: { visible: boolean }) {
   function drawCard(v: Venue, eventId: string | null, info: DetailInfo) {
     const night = chosenNight(session.value.map.date);
     render(
-      <DetailCard venue={v} events={eventsAt(v, eventId)} info={info} emptyNote={night ? `No shows here ${formatDate(night)}.` : undefined} onClose={() => closeLayer('map')} />,
+      <DetailCard venue={v} events={eventsAt(v, eventId)} info={info} emptyNote={emptyNote(v, night)} onClose={() => closeLayer('map')} />,
       getCardHost(),
     );
+  }
+
+  /** What the card says in place of shows. */
+  function emptyNote(v: Venue, night: string | null): string {
+    if (night) return `No event on ${formatDate(night)}`;
+    const had = appData.value?.events.events.some((e) => e.v === v.id && nightOf(e) === todayDate());
+    return had ? 'No more events today' : 'No event today';
   }
 
   /** Free area for a tapped venue's route: room for its card is kept beyond the venue, on the side away from the origin. */
@@ -427,11 +434,12 @@ export function MapPage({ visible }: { visible: boolean }) {
   function deselect(closeSheet: boolean) {
     const st = session.value.map;
     if (!st.selectedVenue) return;
-    token.current++;
-    updatePage('map', { selectedVenue: null });
+    tapToken.current++;
+    updatePage('map', { selectedVenue: null, searchVenue: null });
     if (closeSheet && session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
     const eng = engine;
     if (!eng) return;
+    if (!today.current?.venues.length) { void compose('first'); return; } // back to the "no shows" note
     if (st.mode === 'browse') {
       // the user has moved the map: the first routes come back, the camera stays where it is
       void eng.setComposition(baseItems.current, true);
@@ -452,15 +460,23 @@ export function MapPage({ visible }: { visible: boolean }) {
 
   /** A new search, night or reset replaces the tapped venue: its card and route go at once. */
   function clearTapped() {
+    tapToken.current++;
     if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
     if (session.value.map.selectedVenue) void engine?.setComposition([]);
   }
 
-  /** Show another night: same origin, new composition. */
+  /** Show another night: same origin, new composition. A searched venue stays, with that night's shows. */
   function showNight(date: string | null) {
     const d = appData.value;
     const st = session.value.map;
     if (!d || chosenNight(date) === chosenNight(st.date)) return;
+    if (st.searchVenue && st.searchVenue === st.selectedVenue) {
+      updatePage('map', { date: chosenNight(date) });
+      today.current = tonightOr(d);
+      void selectVenue(st.searchVenue, { fit: true });
+      void compose('first', { keepCamera: true });
+      return;
+    }
     token.current++;
     clearTapped();
     updatePage('map', { date: chosenNight(date), selectedVenue: null, mode: 'composition', camera: null });
@@ -491,7 +507,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     updatePage('map', { searchText: text });
     setMessage(null);
     const d = appData.value;
-    const venues = d ? venueMatches(d.venues, text) : [];
+    const venues = d ? [...new Set([...addressMatches(d.venues, text), ...venueMatches(d.venues, text)])].slice(0, 5) : [];
     const vs: Suggestion[] = venues.map((v) => ({ kind: 'venue', label: v.name, sub: v.address, lon: v.lon, lat: v.lat, venueId: v.id }));
     setSuggest(vs);
     setSuggestOpen(!!text.trim());
@@ -512,37 +528,83 @@ export function MapPage({ visible }: { visible: boolean }) {
     }, 250);
   }
 
+  /**
+   * Go to a search result (Waverly, 2026-12-23). A venue, or an address where a venue is: its card and the route to it
+   * from the user, as if its dot was tapped (the card says so when it has no event that night). Any other address: the
+   * nearest shows from there.
+   */
   async function goToSearch(sg: Suggestion) {
-    token.current++;
     geoAbort.current?.abort();
     clearTimeout(geoTimer.current);
     setSuggestOpen(false);
     setMessage(null);
-    clearTapped();
     (document.activeElement as HTMLElement | null)?.blur?.();
+    const venue = sg.venueId ? appData.value?.venueById.get(sg.venueId) : venueAtPlace(sg);
+    if (venue) return goToVenue(venue, sg.label);
+    token.current++;
+    clearTapped();
     updatePage('map', {
       origin: { lon: sg.lon, lat: sg.lat, kind: 'search', label: sg.label },
       searchText: sg.label,
-      searchVenue: sg.venueId ?? null,
+      searchVenue: null,
       selectedVenue: null,
       mode: 'composition',
     });
     await compose('search');
   }
 
+  /** The venue at a geocoded address or place name. Two in one building: the one with a show that night, soonest first. */
+  function venueAtPlace(p: { label: string; lon: number; lat: number }): Venue | null {
+    const d = appData.value;
+    if (!d) return null;
+    const at = venuesAt(d.venues, p.label, [p.lon, p.lat]);
+    if (!at.length) {
+      const named = exactVenue(d.venues, p.label.split(',')[0]);
+      return named && meters([p.lon, p.lat], lonlat(named)) < 400 ? named : null;
+    }
+    const first = (v: Venue) => today.current?.byVenue.get(v.id)?.[0];
+    return at.sort((a, b) => {
+      const x = first(a), y = first(b);
+      return x && y ? compareByStart(x, y) : x ? -1 : y ? 1 : 0;
+    })[0];
+  }
+
+  function goToVenue(v: Venue, label: string) {
+    const st = session.value.map;
+    updatePage('map', { searchText: label, searchVenue: v.id });
+    if (!st.home || !engine) { requestMapFocus(v.id); return; } // still finding the user: shown once that is known
+    const moved = st.origin?.kind === 'search';
+    if (moved) {
+      // back from a searched address: the route starts at the user again
+      updatePage('map', { origin: st.home });
+      engine.setMarkers(lonlat(st.home), null, lonlat(st.home));
+    }
+    updatePage('map', { mode: 'composition' });
+    void selectVenue(v.id, { fit: true });
+    if (moved) void compose('first', { keepCamera: true });
+  }
+
   async function onSearchSubmit(text: string) {
     const q = text.trim();
     if (!q) return;
     const d = appData.value;
-    const v = d ? exactVenue(d.venues, q) ?? (suggest[0]?.kind === 'venue' && suggest[0].label.toLowerCase().startsWith(q.toLowerCase()) ? d.venueById.get(suggest[0].venueId!) : null) : null;
-    if (v) return goToSearch({ kind: 'venue', label: v.name, lon: v.lon, lat: v.lat, venueId: v.id });
+    const pick = (v: Venue) => goToSearch({ kind: 'venue', label: v.name, lon: v.lon, lat: v.lat, venueId: v.id });
+    const exact = d ? exactVenue(d.venues, q) : null;
+    if (exact) return pick(exact);
+    // the start of a venue's name counts as that venue, unless it is a place of its own ("Williamsburg")
+    const top = suggest[0];
+    const started = top?.kind === 'venue' && top.label.toLowerCase().startsWith(q.toLowerCase()) ? d?.venueById.get(top.venueId!) : undefined;
     let place: Place | null = null;
     try {
       place = await lookup(q);
     } catch {
+      if (started) return pick(started);
+      const at = d ? addressMatches(d.venues, q) : [];
+      if (at.length === 1) return pick(at[0]);
       setSuggestOpen(false);
       return say("Address search isn't reachable right now — try a venue name.");
     }
+    if (started && place?.label.split(',')[0].trim().toLowerCase() !== q.toLowerCase()) return pick(started);
     if (!place) {
       setSuggestOpen(false);
       return say("Couldn't find that in New York City — try a venue or a street address.");
@@ -622,7 +684,7 @@ export function MapPage({ visible }: { visible: boolean }) {
         onScroll={(y) => setScroll('sheet:map', y)}
         venue={selected}
         events={sheetEvents}
-        emptyNote={night ? `No shows here ${formatDate(night)}.` : undefined}
+        emptyNote={selected ? emptyNote(selected, night) : undefined}
       />
     </Page>
   );

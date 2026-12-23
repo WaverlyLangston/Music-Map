@@ -35,8 +35,6 @@ export interface CompItem {
   /** '8:00 PM' | 'time not listed' */
   time: string;
   walkMin: number | null;
-  /** the searched venue itself (origin is here) */
-  here?: boolean;
   route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][]; venueStreet?: VenueStreet | null } | null;
   train: TrainOption | null;
   /** A card element made by the page (the tapped venue's detail card), used instead of the small flat card. */
@@ -770,6 +768,7 @@ export class MapEngine {
     // signs: first the street each venue is on, with its building number (always drawn); then each destination's two
     // longest named stretches, a street shared by several routes signed once
     const signed = new Set<string>();
+    let tapped: { vs: VenueStreet; sign: PlacedSign; clear: Occupancy } | null = null;
     for (const it of this.items) {
       const vs = it.route?.venueStreet;
       if (!vs) continue;
@@ -778,7 +777,9 @@ export class MapEngine {
       for (const l of routeScr) clear.markLine(l, 2, FIRM);
       for (const l of tubeScr) clear.markLine(l, 5, FIRM);
       for (const x of this.items) { const p = this.project([x.lon, x.lat]); clear.markCircle(p[0], p[1], 14, 2); }
-      this.placeVenueSign(vs, [it.lon, it.lat], clear, signOcc, occ);
+      if (this.youMarker.getElement().isConnected) { const y = this.youMarker.getLngLat(), p = this.project([y.lng, y.lat]); clear.markCircle(p[0], p[1], 12, 2); }
+      const sign = this.placeVenueSign(vs, [it.lon, it.lat], clear, signOcc, occ);
+      if (it.card) tapped = { vs, sign, clear };
       if (vs.sign) signed.add(vs.sign);
     }
     for (const it of this.items) {
@@ -793,7 +794,7 @@ export class MapEngine {
 
     // cards (several placement orders tried; the cheapest set wins). A venue off screen keeps its card where it was
     // relative to the dot (above it at first), so it is there when the user moves back.
-    const dotR = (it: CompItem) => (it.here || it.card ? 14 : 9);
+    const dotR = (it: CompItem) => (it.card ? 14 : 9);
     const els = this.items.map((it) => {
       const el = it.card ?? this.cardEl(it);
       if (el.parentNode !== this.overlay) this.overlay.appendChild(el);
@@ -808,6 +809,24 @@ export class MapEngine {
       const d: Pt = k >= 0 ? [placed[k].x - anchors[i][0], placed[k].y - anchors[i][1]] : old ? [old.dx, old.dy] : [-w / 2, -h - dotR(it) - 12];
       this.cards.push({ id: it.id, el: els[i], w, h, dx: d[0], dy: d[1], dotR: dotR(it), at: [it.lon, it.lat] });
     });
+    // the detail card is large and may have had to cover its venue's label: the label then moves out from under it
+    const t = tapped as { vs: VenueStreet; sign: PlacedSign; clear: Occupancy } | null;
+    const c = this.cards.find((x) => x.el === this.items.find((i) => i.card)?.card);
+    if (t && c) {
+      const a = this.project(c.at), g = t.sign, q = this.project(g.at);
+      const ang = g.flat ? 0 : this.screenAngle(g.at, g.along);
+      const m: Pt = [q[0] + Math.sin(ang) * g.lift, q[1] - Math.cos(ang) * g.lift];
+      const under = [-0.5, -0.25, 0, 0.25, 0.5].some((f) => {
+        const x = m[0] + Math.cos(ang) * g.w * f, y = m[1] + Math.sin(ang) * g.w * f;
+        return x > a[0] + c.dx - 4 && x < a[0] + c.dx + c.w + 4 && y > a[1] + c.dy - 4 && y < a[1] + c.dy + c.h + 4;
+      });
+      if (under) {
+        g.el.remove();
+        this.signs.splice(this.signs.indexOf(g), 1);
+        t.clear.markRect(a[0] + c.dx - 4, a[1] + c.dy - 4, a[0] + c.dx + c.w + 4, a[1] + c.dy + c.h + 4, 2);
+        this.placeVenueSign(t.vs, [c.at[0], c.at[1]], t.clear, signOcc, occ);
+      }
+    }
     for (let i = 0; i < this.cards.length; i++) {
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       this.svg.appendChild(l);
@@ -969,7 +988,7 @@ export class MapEngine {
   }
 
   /** The label of a venue's street: along the street, as near the dot as it fits, on either side; never left out. */
-  private placeVenueSign(vs: VenueStreet, venue: LonLat, clear: Occupancy, signOcc: Occupancy, occ: Occupancy): void {
+  private placeVenueSign(vs: VenueStreet, venue: LonLat, clear: Occupancy, signOcc: Occupancy, occ: Occupancy): PlacedSign {
     const el = document.createElement('div');
     el.className = `msign msign-${LABEL_STYLE} is-venue`;
     el.textContent = vs.label;
@@ -1009,7 +1028,9 @@ export class MapEngine {
     const g = best!;
     signOcc.markRotRect(g.s[0], g.s[1], w + 6, h + 6, g.ang, 2);
     occ.markRotRect(g.s[0], g.s[1], w + 6, h + 6, g.ang, 2);
-    this.signs.push({ el, at: g.p, along: g.q, w, lift: g.lift, flat });
+    const sign: PlacedSign = { el, at: g.p, along: g.q, w, lift: g.lift, flat };
+    this.signs.push(sign);
+    return sign;
   }
 
   /** On-screen angle of the street from p towards q, kept readable (−90°..90°). */
@@ -1046,7 +1067,7 @@ export class MapEngine {
     }
     const meta = document.createElement('div');
     meta.className = 'mcard-meta';
-    const walk = it.here ? 'here' : it.walkMin != null ? `${Math.max(1, Math.round(it.walkMin))} min walk` : '';
+    const walk = it.walkMin != null ? `${Math.max(1, Math.round(it.walkMin))} min walk` : '';
     meta.textContent = walk ? `${it.time} | ${walk}` : it.time;
     el.appendChild(meta);
     if (it.train) {
@@ -1139,7 +1160,7 @@ export class MapEngine {
       layoutSeq: this.layoutSeq,
       camera: this.camera(),
       origin: this.origin ? this.project(this.origin) : null,
-      items: this.items.map((i) => ({ id: i.id, name: i.name, acts: i.acts, time: i.time, walkMin: i.walkMin, here: !!i.here, train: i.train ? { ref: i.train.ref, refs: (i.train.legs ?? []).map((l) => l.ref), minutes: i.train.minutes } : null, at: this.project([i.lon, i.lat]) })),
+      items: this.items.map((i) => ({ id: i.id, name: i.name, acts: i.acts, time: i.time, walkMin: i.walkMin, train: i.train ? { ref: i.train.ref, refs: (i.train.legs ?? []).map((l) => l.ref), minutes: i.train.minutes } : null, at: this.project([i.lon, i.lat]) })),
       dots: this.todayDots.map((v) => ({ id: v.id, at: this.project([v.lon, v.lat]), r: this.compIds.has(v.id) ? 3.6 : 2.6, comp: this.compIds.has(v.id) }))
         .filter((d) => d.at[0] >= 0 && d.at[1] >= 0 && d.at[0] <= W && d.at[1] <= H),
       routes: this.items.filter((i) => i.route).map((i) => ({ id: i.id, line: pts(i.route!.coords), stubs: (i.route!.stubs ?? []).map(pts) })),

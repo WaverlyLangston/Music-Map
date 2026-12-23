@@ -117,7 +117,7 @@ test('choosing a night: its shows on the map and in the sheet; back to tonight',
 test('search an address: pin, origin moves, 3 venues, you-dot stays', async ({ page }, info) => {
   const seq = await layoutSeq(page);
   const input = page.getByRole('searchbox', { name: 'Search venues or NYC addresses' });
-  await input.fill('Williamsburg');
+  await input.fill('Bedford Avenue');
   await expect(page.locator('.map-suggest-place').first()).toContainText('Bedford Avenue');
   await input.press('Enter');
   await waitComposed(page, seq);
@@ -138,25 +138,6 @@ test('search an address: pin, origin moves, 3 venues, you-dot stays', async ({ p
   await input.fill('Boston');
   await input.press('Enter');
   await expect(page.getByRole('status').filter({ hasText: /New York City/ })).toBeVisible();
-});
-
-test('search a venue: its card reads "here"', async ({ page }, info) => {
-  const v0 = (await view(page))!;
-  // a venue with shows today, away from the first-load set
-  const far = v0.all.filter(([id]) => !v0.ids.includes(id)).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0]?.[0] ?? v0.ids[0];
-  const name = VENUE.get(far)!.name;
-  const seq = await layoutSeq(page);
-  const input = page.getByRole('searchbox', { name: 'Search venues or NYC addresses' });
-  await input.fill(name);
-  await page.locator('.map-suggest-venue', { hasText: name }).first().click();
-  await waitComposed(page, seq);
-  const v = (await view(page))!;
-  expect(v.kind).toBe('search');
-  const card = page.locator(`.mcard[data-id="${far}"] .mcard-meta`);
-  await expect(card).toContainText('here');
-  if (v.todayVenues >= 3) expect(v.ids.length).toBeGreaterThanOrEqual(3);
-  expect(v.ids.length).toBeLessThanOrEqual(6);
-  await shot(page, info, 'search-venue');
 });
 
 test('show on map from the search page', async ({ page }) => {

@@ -15,8 +15,6 @@ import './detailcard.css';
 export interface DetailInfo {
   /** walking minutes (null while unknown) */
   walkMin: number | null;
-  /** the searched venue itself */
-  here?: boolean;
   train: TrainOption | null;
 }
 
@@ -44,7 +42,7 @@ function TrainLine({ train }: { train: TrainOption }) {
 }
 
 export function DetailCard({ venue, events, info, emptyNote, onClose }: Props) {
-  const walk = info.here ? 'you are here' : info.walkMin != null ? `${Math.max(1, Math.round(info.walkMin))} min walk` : null;
+  const walk = info.walkMin != null ? `${Math.max(1, Math.round(info.walkMin))} min walk` : null;
   return (
     <section
       class="dcard"
@@ -60,10 +58,10 @@ export function DetailCard({ venue, events, info, emptyNote, onClose }: Props) {
         <div class="dcard-headtext">
           <h2 class="dcard-name">{venue.name}</h2>
           {venue.address && <p class="dcard-addr">{venue.address}</p>}
-          {(walk || (info.train && !info.here)) && (
+          {(walk || info.train) && (
             <p class="dcard-way">
               {walk && <span>{walk}</span>}
-              {info.train && !info.here && <TrainLine train={info.train} />}
+              {info.train && <TrainLine train={info.train} />}
             </p>
           )}
         </div>
@@ -101,7 +99,7 @@ export function DetailCard({ venue, events, info, emptyNote, onClose }: Props) {
             </li>
           );
         })}
-        {!events.length && <li class="faint dcard-none">{emptyNote ?? 'No more shows here today.'}</li>}
+        {!events.length && <li class="faint dcard-none">{emptyNote ?? 'No event today'}</li>}
       </ol>
     </section>
   );

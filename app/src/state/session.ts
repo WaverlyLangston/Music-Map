@@ -52,7 +52,7 @@ export interface MapPageState {
   homeSpan: [number, number] | null;
   /** The night shown ('2027-01-09'); null = tonight. */
   date: string | null;
-  /** The searched venue (its own card reads "here"), when the origin is a searched venue. */
+  /** The venue shown by a search (kept, with its card, when the night changes); null once closed or another is tapped. */
   searchVenue: string | null;
 }
 

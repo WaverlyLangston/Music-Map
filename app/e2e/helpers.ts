@@ -136,7 +136,7 @@ export interface Snapshot {
   W: number; H: number; shown: boolean; layoutSeq: number;
   camera: { center: Pt; zoom: number; pitch: number; bearing: number };
   origin: Pt | null;
-  items: { id: string; name: string; acts: string; time: string; walkMin: number | null; here: boolean; train: { ref: string; minutes: number } | null; at: Pt }[];
+  items: { id: string; name: string; acts: string; time: string; walkMin: number | null; train: { ref: string; minutes: number } | null; at: Pt }[];
   dots: { id: string; at: Pt; r: number; comp: boolean }[];
   routes: { id: string; line: Pt[]; stubs: Pt[][] }[];
   tubePx: number;

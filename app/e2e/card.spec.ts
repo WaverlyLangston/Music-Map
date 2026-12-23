@@ -62,7 +62,7 @@ const routeOpacity = (page: P) => page.evaluate(() => (window as any).__tunedin.
 test('tap a dot: details on the map card, no sheet, entire route in view, venue street labelled', async ({ page, isMobile }, info) => {
   const s0 = await snapshot(page);
   await shot(page, info, 'card-composition');
-  const ids = s0.items.filter((i) => !i.here).map((i) => i.id);
+  const ids = s0.items.map((i) => i.id);
   const more = s0.dots.filter((d) => !d.comp && d.at[1] > 160 && d.at[1] < s0.H - 90 && d.at[0] > 10 && d.at[0] < s0.W - 10
     && !s0.cards.some((c) => d.at[0] > c.x - 24 && d.at[0] < c.x + c.w + 24 && d.at[1] > c.y - 24 && d.at[1] < c.y + c.h + 24)).slice(0, 1).map((d) => d.id);
   for (const [k, id] of [...more, ...ids].entries()) {
@@ -99,7 +99,7 @@ test('tap a dot: details on the map card, no sheet, entire route in view, venue 
 
 test('the highlighted route stays while the map is panned and zoomed', async ({ page, isMobile }, info) => {
   const s = await snapshot(page);
-  const id = s.items.find((i) => !i.here)!.id;
+  const id = s.items[0].id;
   await tapVenue(page, s, id, isMobile);
   const same = async (what: string) => {
     const t = await snapshot(page);
@@ -182,10 +182,10 @@ test('far venues and searches show entire routes with the venue streets labelled
     await shot(page, info, `route-far-${k}`);
   }
   const input = page.getByRole('searchbox', { name: 'Search venues or NYC addresses' });
-  for (const [k, q] of ['Williamsburg', VENUE.get(ids[Math.floor(ids.length * 0.6)])!.name].entries()) {
+  for (const [k, q] of ['Williamsburg'].entries()) {
     const seq = (await snapshot(page)).layoutSeq;
     await input.fill(q);
-    await page.locator('.map-suggest-item', { hasText: k ? q : 'Bedford Avenue' }).first().click();
+    await page.locator('.map-suggest-item', { hasText: 'Bedford Avenue' }).first().click();
     await page.waitForTimeout(1500);
     await waitComposed(page, seq);
     await page.waitForTimeout(1500);

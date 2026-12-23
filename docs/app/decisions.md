@@ -240,3 +240,9 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   `tubes.ts` compares each colour's brightness with the A/C/E blue: brighter ones get a darker, richer edge
   (`EDGE`), less halo and floor glow (`GLOW`), and all but keep their middle (`CORE`). Blue is unchanged. Now 8–9.5 px
   for those; greens, brown and greys 6–7.5. Badges and station openings keep their colours.
+- 2026-12-23 (evening) — **Waverly: a searched venue acts like a tapped dot; an address with a venue is that venue; other
+  addresses show the 3 nearest; a venue without an event that night still gets its route and says so.** Replaces "the
+  origin moves to the searched venue / here". Address text in `logic/address.ts` (shared with the venue street label).
+  `compose` and `selectVenue` have separate tokens, so the first routes are worked out behind a tapped venue and return on
+  close. `searchVenue` = the venue a search opened, kept through night changes. A venue label that ends up under its own
+  card moves out from under it, and labels avoid the "you" dot. e2e `search.spec.ts`.

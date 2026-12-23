@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { WalkGraph, haversine } from './graph';
-import { splitAddress, streetKey, venueStreet } from './venueStreet';
+import { splitAddress, streetKey } from '../logic/address';
+import { venueStreet } from './venueStreet';
 
 describe('venue street names', () => {
   it('matches address and map spellings', () => {

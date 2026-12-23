@@ -1,6 +1,7 @@
 // The street a venue is on, for its map label (Waverly, 2026-12-23: always labelled, with the building number):
 // the stretch of the address's street nearest the venue, found on the walk graph by name.
 import { haversine, type LonLat, type WalkGraph } from './graph';
+import { splitAddress, streetKey } from '../logic/address';
 
 export interface VenueStreet {
   /** what the label says: '125 E 11 St' */
@@ -9,27 +10,6 @@ export interface VenueStreet {
   sign: string | null;
   /** the street around the venue; a single point (the venue) when the street is not on the graph */
   coords: LonLat[];
-}
-
-const WORDS: Record<string, string> = {
-  street: 'st', avenue: 'ave', av: 'ave', boulevard: 'blvd', place: 'pl', road: 'rd', drive: 'dr', lane: 'ln', parkway: 'pkwy',
-  square: 'sq', terrace: 'ter', court: 'ct', plaza: 'plz', highway: 'hwy', bridge: 'br', center: 'ctr',
-  east: 'e', west: 'w', north: 'n', south: 's', saint: 'st', fort: 'ft', junior: 'jr',
-};
-const ALIAS: Record<string, string> = {
-  'ave of the americas': '6 ave', 'malcolm x blvd': 'lenox ave', 'dr martin luther king jr blvd': 'w 125 st',
-};
-
-/** One spelling per street: 'East 11th Street', 'E 11 St' and 'E 11th St' are the same. */
-export function streetKey(s: string): string {
-  const k = s.toLowerCase().replace(/[.,'’]/g, '').replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').split(/\s+/).filter(Boolean).map((w) => WORDS[w] ?? w).join(' ');
-  return ALIAS[k] ?? k;
-}
-
-/** '125 E 11th St, New York, NY 10003' → number '125', street 'E 11th St'. */
-export function splitAddress(address: string): { number: string; street: string } | null {
-  const m = /^\s*(\d[\d-]*[A-Za-z]?)\s+([^,]+)/.exec(address);
-  return m ? { number: m[1], street: m[2].replace(/\s+(#|apt|fl|floor|suite|ste|unit|bsmt)\b.*$/i, '').trim() } : null;
 }
 
 /** An address street written like the other labels: 'E 11th St' → 'E 11 St', '3rd Ave' → '3 Av'. */

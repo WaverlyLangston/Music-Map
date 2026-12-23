@@ -95,9 +95,16 @@ origin, closes the dot sheet and redraws the composition with that night's shows
   keyboards show a search key on the web too).
 - Suggestions while typing: venue names (and confirmed aliases) from the dataset first, then NYC addresses from
   NYC GeoSearch. Unknown or outside-NYC input gets a short, friendly message.
-- **On submit:** the origin moves to the venue or address (marked with a small search pin; the "you" dot stays where
-  it is). The view keeps the same span as the first-load view. Exception: if that span would contain more than 3
-  events, zoom in to the nearest 3 (the first-load rule). Redraw the full composition from the new origin.
+- **On submit (Waverly, 2026-12-23):**
+  - **A venue** (by name or alias), or **an address where a venue is** (same number and street, within 400 m; two venues in
+    one building: the one with a show that night, soonest first): its detail card and the route to it from the user, as if
+    its dot was tapped. With no event on the night shown, the route is drawn the same and the card reads "No event today"
+    ("No event on Sat Jan 9"; "No more events today" once that day's shows have started). The searched venue stays when
+    the night is changed.
+  - **Any other address or place:** the origin moves there (search pin; the "you" dot stays) and the three nearest shows
+    are drawn, entire routes in view.
+  - The start of a venue's name counts as the venue unless it is a place of its own ("Williamsburg"). Typed addresses
+    suggest the venue there.
 
 ### Detail card (Waverly, 2026-12-23; replaces the bottom sheet and the docked `?details=card` test)
 There is no bottom sheet on the map. The tapped venue's own map card grows to show the details, beside its dot: about
