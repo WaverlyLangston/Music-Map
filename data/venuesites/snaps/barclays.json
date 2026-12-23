@@ -1,0 +1,399 @@
+{
+ "url": "https://www.barclayscenter.com/events",
+ "status": 200,
+ "final_url": "https://www.barclayscenter.com/events",
+ "robots_disallowed": false,
+ "find": {
+  "ld.json": [],
+  "dice\\.fm/[a-zA-Z0-9/_-]*": [],
+  "eventbrite[a-z.]*/[a-zA-Z0-9/_-]*": [],
+  "[a-z]*ticket[a-z]*\\.[a-z.]*/[a-zA-Z0-9/_?=-]*": [
+   "ticketmaster.com/barclays-center-tickets-brooklyn/venue/393376?wt",
+   "ticketmaster.com/event/300064FBC4F74AFC?brand=nets",
+   "ticketmaster.com/event/300064FBC4FC4AFE?brand=nets",
+   "ticketmaster.com/reggae-fest-presents-popcaan-no-borders-brooklyn-new-york-12-27-2026/event/30006569AC3A3084?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE1_REGGAEFESTPRESENTSPOPCAAN",
+   "ticketmaster.com/event/300065787A2B15BB?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE2_REGGAEFESTPRESENTSPOPCAAN",
+   "ticketmaster.com/event/3000654DA47B5A70?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE_HOT97WINTERFEST",
+   "ticketmaster.com/event/3000650BFC6E6E41?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE_HARLEMGLOBETROTTERS",
+   "ticketmaster.com/event/300064FBC5024B05?brand=nets",
+   "ticketmaster.com/event/300064FBC5074B14?brand=nets",
+   "ticketmaster.com/event/300064FBC50C4B1A?brand=nets",
+   "ticketmaster.com/artist/803710?venueId=393376",
+   "ticketmaster.com/event/300064FBC5124B1D?brand=nets",
+   "ticketmaster.com/event/300064FBC5184B22?brand=nets",
+   "ticketmaster.com/event/30006515E12CC95F?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE_UNRIVALED",
+   "ticketmaster.com/event/300064FBC51D4B29?brand=nets",
+   "ticketmaster.com/event/300064FBC5234B2F?brand=nets",
+   "ticketmaster.com/event/300064FBC5284B36?brand=nets"
+  ],
+  "events_ajax[^>]*": [],
+  "wp-json[a-z0-9/_-]*": [],
+  "seetickets[a-z./]*/[a-zA-Z0-9/_-]*": [],
+  "tixr[a-z./]*/[a-zA-Z0-9/_-]*": []
+ },
+ "matches": {
+  "Jan": [
+   {
+    "div[class=entry alt home featured group clearfix]": [
+     {
+      "div[class=thumb grid-only]": [
+       {
+        "a[href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+         "img"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=thumb list-only is-tall]": [
+       {
+        "a[href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+         "img"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=info clearfix]": [
+       {
+        "div[class=date list-only btn btn-gradient]": [
+         {
+          "span[class=m-date__singleDate]": [
+           {
+            "span[class=m-date__month]": [
+             "'January'"
+            ]
+           },
+           {
+            "span[class=m-date__day]": [
+             "'03'"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "a[class=title-container href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+         {
+          "div[class=date grid-only btn btn-gradient]": [
+           {
+            "span[class=m-date__singleDate]": [
+             {
+              "span[class=m-date__month]": [
+               "'January'"
+              ]
+             },
+             {
+              "span[class=m-date__day]": [
+               "'03'"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "h3": [
+           "'Harlem Globetrotters'"
+          ]
+         },
+         {
+          "h4": [
+           "'Rivalry Tour'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=group-text]": [
+         {
+          "p": [
+           "'For group ticket information, visit our'",
+           {
+            "a[href=https://www.barclayscenter.com/events/group-tickets]": [
+             "'Group Tickets'"
+            ]
+           },
+           "'page or email'",
+           {
+            "a[href=mailto:groups@bkse.com]": [
+             "'groups@bkse.com'"
+            ]
+           },
+           "'.'"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=buttons event_buttons list-only show-on-hover button_count_2]": [
+       {
+        "a[class=tickets href=http://www.ticketmaster.com/event/3000650BFC6E6E41?CAMEFROM=CFC_BARCLA]": [
+         "'Buy Tickets'"
+        ]
+       },
+       {
+        "a[class=more href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+         "'Info'"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=info info-absolute grid-only]": [
+       {
+        "a[href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+         {
+          "div[class=date btn btn-gradient]": [
+           {
+            "span[class=m-date__singleDate]": [
+             {
+              "span[class=m-date__month]": [
+               "'January'"
+              ]
+             },
+             {
+              "span[class=m-date__day]": [
+               "'03'"
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=info-center]": [
+           {
+            "h3": [
+             "'Harlem Globetrotters'"
+            ]
+           },
+           {
+            "h4": [
+             "'Rivalry Tour'"
+            ]
+           },
+           {
+            "div[class=info-body show-on-hover]": [
+             "'The\u00a0Harlem Globetrotters\u00a0bring the Rival'"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=buttons event_buttons show-on-hover]": [
+         {
+          "a[class=tickets href=http://www.ticketmaster.com/event/3000650BFC6E6E41?CAMEFROM=CFC_BARCLA]": [
+           "'Buy Tickets'"
+          ]
+         },
+         {
+          "a[class=more href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+           "'Info'"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "div[class=info clearfix]": [
+     {
+      "div[class=date list-only btn btn-gradient]": [
+       {
+        "span[class=m-date__singleDate]": [
+         {
+          "span[class=m-date__month]": [
+           "'January'"
+          ]
+         },
+         {
+          "span[class=m-date__day]": [
+           "'03'"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "a[class=title-container href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+       {
+        "div[class=date grid-only btn btn-gradient]": [
+         {
+          "span[class=m-date__singleDate]": [
+           {
+            "span[class=m-date__month]": [
+             "'January'"
+            ]
+           },
+           {
+            "span[class=m-date__day]": [
+             "'03'"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "h3": [
+         "'Harlem Globetrotters'"
+        ]
+       },
+       {
+        "h4": [
+         "'Rivalry Tour'"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=group-text]": [
+       {
+        "p": [
+         "'For group ticket information, visit our'",
+         {
+          "a[href=https://www.barclayscenter.com/events/group-tickets]": [
+           "'Group Tickets'"
+          ]
+         },
+         "'page or email'",
+         {
+          "a[href=mailto:groups@bkse.com]": [
+           "'groups@bkse.com'"
+          ]
+         },
+         "'.'"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "div[class=info info-absolute grid-only]": [
+     {
+      "a[href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+       {
+        "div[class=date btn btn-gradient]": [
+         {
+          "span[class=m-date__singleDate]": [
+           {
+            "span[class=m-date__month]": [
+             "'January'"
+            ]
+           },
+           {
+            "span[class=m-date__day]": [
+             "'03'"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=info-center]": [
+         {
+          "h3": [
+           "'Harlem Globetrotters'"
+          ]
+         },
+         {
+          "h4": [
+           "'Rivalry Tour'"
+          ]
+         },
+         {
+          "div[class=info-body show-on-hover]": [
+           "'The\u00a0Harlem Globetrotters\u00a0bring the Rival'"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=buttons event_buttons show-on-hover]": [
+       {
+        "a[class=tickets href=http://www.ticketmaster.com/event/3000650BFC6E6E41?CAMEFROM=CFC_BARCLA]": [
+         "'Buy Tickets'"
+        ]
+       },
+       {
+        "a[class=more href=https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027]": [
+         "'Info'"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Jan :: text": [
+   "January",
+   "January",
+   "January"
+  ]
+ },
+ "external_links": [
+  "www.nba.com/nets",
+  "liberty.wnba.com/",
+  "www.ticketmaster.com/barclays-center-tickets-brooklyn/venue/393376",
+  "www.americanexpress.com/en-us/benefits/membership/experiences/venues/barclays-center/",
+  "bkse.com/",
+  "www.bseglobal.net/sms-terms-and-conditions",
+  "www.ticketmaster.com/event/300064FBC4F74AFC",
+  "www.ticketmaster.com/event/300064FBC4FC4AFE",
+  "www.ticketmaster.com/reggae-fest-presents-popcaan-no-borders-brooklyn-new-york-12-27-2026/event/3000",
+  "www.ticketmaster.com/event/300065787A2B15BB",
+  "www.ticketmaster.com/event/3000654DA47B5A70",
+  "www.ticketmaster.com/event/3000650BFC6E6E41",
+  "www.ticketmaster.com/event/300064FBC5024B05",
+  "www.ticketmaster.com/event/300064FBC5074B14",
+  "www.ticketmaster.com/event/300064FBC50C4B1A",
+  "www.ticketmaster.com/artist/803710",
+  "www.ticketmaster.com/event/300064FBC5124B1D",
+  "www.ticketmaster.com/event/300064FBC5184B22",
+  "www.ticketmaster.com/event/30006515E12CC95F",
+  "www.ticketmaster.com/event/300064FBC51D4B29",
+  "www.ticketmaster.com/event/300064FBC5234B2F",
+  "www.ticketmaster.com/event/300064FBC5284B36",
+  "www.home.barclays/",
+  "www.americanexpress.com",
+  "www.modelousa.com/products/especial",
+  "cbs-collins.com/",
+  "coyotepromos.com/",
+  "www.jetblue.com/",
+  "www.ocmfoods.com/",
+  "www.nationalgridus.com/Default",
+  "www.qatarairways.com/en/homepage.html",
+  "www.ambulnz.com",
+  "besttrailstravel.com",
+  "www.chopranocerino.com/garden-city-personal-injury-lawyer/",
+  "clear.app.link/U0Wr1oBaANb",
+  "www.fanatics.com",
+  "www.liu.edu/",
+  "www.modelousa.com/pages/product-locator",
+  "www.nathansfamous.com/",
+  "nylottery.ny.gov/",
+  "www.nike.com",
+  "www.redbull.com/us/en",
+  "www.tgioa.com",
+  "wisesnacks.com/",
+  "www.facebook.com/barclayscenter",
+  "www.twitter.com/barclayscenter",
+  "www.instagram.com/barclayscenter",
+  "www.tiktok.com/@barclayscenter",
+  "www.carbonhouse.com"
+ ],
+ "iframes": []
+}

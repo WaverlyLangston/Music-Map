@@ -1,0 +1,30 @@
+{
+ "url": "https://nowadays.nyc/",
+ "status": 200,
+ "final_url": "https://nowadays.nyc/",
+ "robots_disallowed": false,
+ "find": {
+  "ld.json": [],
+  "dice\\.fm/[a-zA-Z0-9/_-]*": [],
+  "eventbrite[a-z.]*/[a-zA-Z0-9/_-]*": [],
+  "[a-z]*ticket[a-z]*\\.[a-z.]*/[a-zA-Z0-9/_?=-]*": [],
+  "events_ajax[^>]*": [],
+  "wp-json[a-z0-9/_-]*": [
+   "wp-json/oembed/1",
+   "wp-json/",
+   "wp-json/wp/v2/pages/2",
+   "wp-json"
+  ],
+  "seetickets[a-z./]*/[a-zA-Z0-9/_-]*": [],
+  "tixr[a-z./]*/[a-zA-Z0-9/_-]*": []
+ },
+ "matches": {
+  "Jan": [],
+  "Jan :: text": []
+ },
+ "external_links": [
+  "ra.co/clubs/105873",
+  "www.instagram.com/nowadaysnyc/"
+ ],
+ "iframes": []
+}

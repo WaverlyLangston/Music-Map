@@ -1,0 +1,33 @@
+{
+ "url": "https://babysallright.com/",
+ "status": 200,
+ "final_url": "https://babysallright.com/",
+ "robots_disallowed": false,
+ "find": {
+  "ld.json": [
+   "ld+json"
+  ],
+  "dice\\.fm/[a-zA-Z0-9/_-]*": [],
+  "eventbrite[a-z.]*/[a-zA-Z0-9/_-]*": [],
+  "[a-z]*ticket[a-z]*\\.[a-z.]*/[a-zA-Z0-9/_?=-]*": [
+   "seetickets.us/BabysAllRightBrooklyn"
+  ],
+  "events_ajax[^>]*": [],
+  "wp-json[a-z0-9/_-]*": [],
+  "seetickets[a-z./]*/[a-zA-Z0-9/_-]*": [
+   "seetickets.us/BabysAllRightBrooklyn"
+  ],
+  "tixr[a-z./]*/[a-zA-Z0-9/_-]*": []
+ },
+ "matches": {
+  "Jan": [],
+  "Jan :: text": []
+ },
+ "external_links": [
+  "wl.seetickets.us/BabysAllRightBrooklyn",
+  "babysallright.substack.com/",
+  "www.facebook.com/babysallright",
+  "www.instagram.com/babysallright/"
+ ],
+ "iframes": []
+}
