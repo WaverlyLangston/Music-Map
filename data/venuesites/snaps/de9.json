@@ -1,0 +1,16 @@
+{
+ "url": "https://dice.fm/_next/static/chunks/0vp906pl6kh-x.js",
+ "status": 200,
+ "final_url": "https://dice.fm/_next/static/chunks/0vp906pl6kh-x.js",
+ "robots_disallowed": false,
+ "raw": {
+  "loadAllEvents=": [],
+  "M=.0.r.useCallback": [],
+  "/api/": [
+   "const t=function(e,t,n){let r,a,i;return t||`${r=e.protocol?`${e.protocol}:`:\"\",a=e.port?`:${e.port}`:\"\",`${r}//${e.host}${a}${e.path?`/${e.path}`:\"\"}/api/`}${e.projectId}/envelope/?${i={sentry_version:\"7\"},e.publicKey&&(i.sentry_key=e.publicKey),n&&(i.sentry_client=`${n.name}/${n.version}`),new URLSearchParams(i).toString()}`}(this._dsn,e.tunnel,e._metadata?e._metadata.sdk:void 0);this._transport=e.transport({tunnel:this._options.tunnel,recordDroppedEvent:this.recordDroppedEvent.bind(this),...e.transportOptions,url:t})}this._options.enableLogs=this._options.enableLogs??this._options._experiments?.enableLogs??!0,this._options.enableLogs&&eI(this,\"afterCaptureLog\",\"flushLogs\",eD,ea),(this._options.enableMetrics??this._options._experiments?.enableMetrics??!0)&&eI(this,\"afterCaptureMetric\",\"flushMetrics\",eL,eo)}captureException(e,t,n){let r=(0,k.uuid4)();if((0,k.checkOrSetAlreadyCaught)(e))return _.DEBUG_BUILD&&m.debug.log(e_),r;let a={event_id:r,...t};return this._process(()=>this.eventFromException(e,a).then(e=>this._captureEvent(e,a,n)).th"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

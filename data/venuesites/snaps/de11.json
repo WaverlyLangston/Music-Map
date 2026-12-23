@@ -1,0 +1,16 @@
+{
+ "url": "https://dice.fm/_next/static/chunks/153n306o7gglq.js",
+ "status": 200,
+ "final_url": "https://dice.fm/_next/static/chunks/153n306o7gglq.js",
+ "robots_disallowed": false,
+ "raw": {
+  "loadAllEvents=": [],
+  "M=.0.r.useCallback": [],
+  "/api/": [
+   "ookieParser\",{enumerable:!0,get:function(){return a}})},951030,(e,t,r)=>{\"use strict\";function a(e){return\"/api\"===e||!!(null==e?void 0:e.startsWith(\"/api/\"))}Object.defineProperty(r,\"__esModule\",{value:!0}),Object.defineProperty(r,\"isAPIRoute\",{enumerable:!0,get:function(){return a}})},48225,(e,t,r)=>{\"use strict\";Object.defineProperty(r,\"__esModule\",{value:!0}),Object.defineProperty(r,\"BloomFilter\",{enumerable:!0,get:function(){return a}});class a{constructor(e,t=1e-4){this.numItems=e,this.errorRate=t,this.numBits=Math.ceil(-(e*Math.log(t))/(Math.log(2)*Math.log(2))),this.numHashes=Math.ceil(this.numBits/e*Math.log(2)),this.bitArray=Array(this.numBits).fill(0)}static from(e,t=1e-4){let r=new a(e.length,t);for(let t of e)r.add(t);return r}export(){return{numItems:this.numItems,errorRate:this.errorRate,numBits:this.numBits,numHashes:this.numHashes,bitArray:this.bitArray}}import(e){this.numItems=e.numItems,this.errorRate=e.errorRate,this.numBits=e.numBits,this.numHashes=e.numHashes,this.bitArray=e.bitArray}add(e){this.getHashValues(e).forEa"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

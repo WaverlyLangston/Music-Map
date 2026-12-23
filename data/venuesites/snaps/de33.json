@@ -1,0 +1,16 @@
+{
+ "url": "https://dice.fm/_next/static/chunks/3_jm2_p7o1uxb.js",
+ "status": 200,
+ "final_url": "https://dice.fm/_next/static/chunks/3_jm2_p7o1uxb.js",
+ "robots_disallowed": false,
+ "raw": {
+  "loadAllEvents=": [],
+  "M=.0.r.useCallback": [],
+  "/api/": [
+   "09678,e=>{\"use strict\";var t=e.i(264855);let r=new Set(Object.keys(e.i(389607).default).filter(e=>\"en\"!==e)),n=new Set([\"dice.fm\",\"www.dice.fm\"]),o=[\"/api/\",\"/_next/\",\"/static/\"],l=/\\.(?:html?|xml|txt|json|js|css|map|webmanifest|ico|png|jpe?g|gif|svg|webp|avif|pdf|mp4|webm|mp3|woff2?|ttf|otf)$/i;function i(e){return o.some(t=>e.startsWith(t))||l.test(e)}function a(e){return new URLSearchParams(e).has(\"lng\")}function s(e,t){let[r,n]=d(e,\"#\"),[o,l]=d(r,\"?\"),i=l.replace(/&+$/,\"\"),a=`lng=${encodeURIComponent(t)}`;return`${o}?${i?`${i}&${a}`:a}${n?`#${n}`:\"\"}`}function u(e,t){let[r]=d(e,\"#\"),[n,o]=d(r,\"?\");return i(n)||a(o)?e:s(e,t)}function c(e,r){if(!e||e.startsWith(\"#\")||e.startsWith(\"?\")||e.startsWith(\"//\"))return e;if(e.startsWith(\"/\"))return u(e,r);if(/^[a-z][a-z0-9+.-]*:/i.test(e)){let o;try{o=new URL(e)}catch{return e}return\"http:\"!==o.protocol&&\"https:\"!==o.protocol||!(function(){let e=new Set(n);if(t.default.DICE_BOWIE_URL)try{e.add(new URL(t.default.DICE_BOWIE_URL).hostname)}catch{}return e})().has(o.hostname)||i(o.pathname)||o.searc"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
