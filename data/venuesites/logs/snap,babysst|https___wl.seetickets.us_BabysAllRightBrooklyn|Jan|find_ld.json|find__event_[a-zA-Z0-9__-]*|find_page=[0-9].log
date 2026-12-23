@@ -1,0 +1,2 @@
+== venuesite snap babysst|https://wl.seetickets.us/BabysAllRightBrooklyn|Jan|find:ld.json|find:/event/[a-zA-Z0-9/_-]*|find:page=[0-9]*|raw:ld.json
+== venuesite snap barclays2|https://www.barclayscenter.com/events|raw:events_ajax|raw:load.more|find:events/detail/[a-z0-9-]*|find:events/ical/[a-z0-9/-]*|find:per_page[^&]*
