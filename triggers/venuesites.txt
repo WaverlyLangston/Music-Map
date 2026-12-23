@@ -1,2 +1,2 @@
-snap,lprwp|https://lpr.com/wp-json/wp/v2/lpr_events?per_page=100&_fields=id,link,title,modified|find:lpr.com/events/[a-z0-9-]*|find:lpr.com/[a-z_-]*/[a-z0-9-]*
-(First line = jobs for the venuesites workflow. 2026-12-23T16:14:20Z)
+snap,lprwp|https://lpr.com/wp-json/wp/v2/lpr_events?per_page=100|find:lpr.com..events..[a-z0-9-]*|find:.link.:.[^"]*|raw:.date.:
+(First line = jobs for the venuesites workflow. 2026-12-23T16:16:04Z)
