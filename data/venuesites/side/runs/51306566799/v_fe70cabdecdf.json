@@ -1,0 +1,56 @@
+{
+ "run_id": "51306566799",
+ "venue_id": "v_fe70cabdecdf",
+ "name": "The Stone",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-23T10:14:07.394708+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 2,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "stone_calendar",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 2,
+ "bytes": 4830,
+ "seconds": 2.2,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "429": 2
+ },
+ "errors": [
+  "429 http://www.thestonenyc.com/calendar.php?month=1",
+  "stone_calendar: 429 month=1",
+  "429 http://www.thestonenyc.com/calendar.php?month=2",
+  "stone_calendar: 429 month=2"
+ ],
+ "health_flags": [
+  "count_drop 33->0",
+  "alarm_zero 33->0",
+  "no_in_window_events",
+  "http_non200 2"
+ ]
+}
