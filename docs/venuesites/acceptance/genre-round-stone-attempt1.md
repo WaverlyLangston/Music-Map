@@ -28,5 +28,19 @@ These are suspicions to check on re-run. None is a confirmed error.
 - `price_min`, `free`, `ticket_url`, `doors`, `age` are empty on all rows. I could not confirm whether the calendar or site shows a general-admission price or ticket link (The Stone has historically posted a flat door price), because the site was unreachable. This needs checking on re-run.
 - `event_url` is the month page, not a per-event page (likely the site's only granularity; unverified).
 
+
+## Retry after collector v3 (this update)
+- WebFetch month=1 failed again (robots.txt unreachable). The cloud browser got the same "upstream connect error ... remote connection failure" page for both month=1 and month=2. I stopped there, as instructed.
+- **The verdict stays NOT ACCEPTED (unverified). Recall can't be measured.**
+- v3 CSV: still 33 rows. The header now has 12 columns (a `price_max` column was added) and all rows parse to 12 fields.
+- None of the flagged items changed in v3:
+  - 02-11 still has `Maria Grand` with no accent.
+  - 01-27 is still `SOLO` with three players.
+  - 01-12 still lists `Everybody` as a performer.
+  - 01-28 still has `Nasheer Waits`.
+  - 01-20 still has `Ari Peraza-Web`.
+- There are still no two-set nights in the output. The row count is unchanged, so v3's split into two rows per two-set night either found nothing to split or doesn't apply. I can't tell which without the page.
+- Price, ticket links, doors and age are still all empty. I couldn't check whether the site lists any of them.
+
 ## Next step
 Re-run this check when www.thestonenyc.com responds.
