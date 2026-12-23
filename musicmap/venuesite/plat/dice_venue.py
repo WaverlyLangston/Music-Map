@@ -187,8 +187,9 @@ def item_of(e: dict, detail: dict | None, source_url: str, fetched_at: str | Non
                 doors, s = s, f"{d0.isoformat()}T{st}:00"
     # v8 (checker, Drom 2026-12-23): DICE's lineup can carry timed section headers ('Performance 7:00 PM', 'Show') and
     # timed artists; the earliest such time later than DICE's own time is the start, and DICE's time is then doors.
-    lt = sorted(x["time"] for x in (ev.get("_lineup_list") or []) if isinstance(x, dict) and isinstance(x.get("time"), str)
-                and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", x["time"]))
+    lt = sorted(t for x in (ev.get("_lineup_list") or []) if isinstance(x, dict)
+                for t in [x.get("time") or x.get("performing_time")]
+                if isinstance(t, str) and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", t))   # headers' time, artists' performing_time
     if lt and t0:
         ld, lh = parse_start(lt[0])
         if ld == d0 and lh and lh > t0:

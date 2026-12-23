@@ -8,6 +8,7 @@ Each day cell has span.dy ('January 2') and one <p> per set, a link or plain tex
 ending '12am' starts pm); end = the second time; a start before 06:00 is that night's late set and is dated the next
 calendar day (the pipeline files it under the night). Title = the text after the times; act = the part before ' - '.
 Shrine is free entry: no prices or ticket links on the calendar.
+v4: times carry New York's offset, so a midnight set ('12am', T00:00) is not read as a date with no time.
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 3
+VERSION = 4
 URL = "https://shrinenyc.com/calendar_main.php"
 MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                       "september", "october", "november", "december"], 1)}
@@ -30,6 +31,15 @@ def _hm(t: str, ap: str) -> str:
     h, m = int(h), int(m)
     h = (0 if h == 12 else h) if ap == "am" else (12 if h == 12 else h + 12)
     return f"{h:02d}:{m:02d}"
+
+
+def _off(d: date) -> str:
+    """New York's UTC offset that day (EST -05:00 / EDT -04:00)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    o = datetime(d.year, d.month, d.day, 12, tzinfo=ZoneInfo("America/New_York")).utcoffset()
+    h = int(o.total_seconds() // 3600)
+    return f"{h:+03d}:00"
 
 
 def one_set(cell: date, txt: str) -> dict | None:
@@ -49,8 +59,8 @@ def one_set(cell: date, txt: str) -> dict | None:
     d = cell + timedelta(days=1) if int(st[:2]) < 6 else cell
     title = title.strip()
     act = re.split(r"\s+-\s+", title, maxsplit=1)[0].strip()
-    return {"title": title, "start": f"{d.isoformat()}T{st}", "date": d.isoformat(),
-            "end": (f"{(d + timedelta(days=1) if end < st else d).isoformat()}T{end}") if end else None,
+    return {"title": title, "start": f"{d.isoformat()}T{st}:00{_off(d)}", "date": d.isoformat(),
+            "end": (f"{(e := (d + timedelta(days=1) if end < st else d)).isoformat()}T{end}:00{_off(e)}") if end else None,
             "performers": [{"name": act, "name_basis": "title_split", "role": "headliner"}] if act else [],
             "night_text": cell.isoformat(), "date_raw": txt}
 

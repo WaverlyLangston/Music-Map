@@ -321,12 +321,25 @@ def test_shrine_v3_sets_and_cells():
     from datetime import date
     from musicmap.venuesite.plat import shrine_calendar as sc
     a = sc.one_set(date(2027, 1, 2), "12am-3:45am: Dj Birane - Afro Fusion")
-    assert a["date"] == "2027-01-03" and a["start"].endswith("T00:00") and a["end"] == "2027-01-03T03:45"
+    assert a["date"] == "2027-01-03" and a["start"] == "2027-01-03T00:00:00-05:00" and a["end"] == "2027-01-03T03:45:00-05:00"
     b = sc.one_set(date(2026, 12, 23), "7pm-8pm - Christopher Pannella")
-    assert b["start"] == "2026-12-23T19:00" and b["title"] == "Christopher Pannella"
+    assert b["start"] == "2026-12-23T19:00:00-05:00" and b["title"] == "Christopher Pannella"
     c = sc.one_set(date(2027, 1, 23), "10-12am LIC Groove")
-    assert c["start"] == "2027-01-23T22:00" and c["end"] == "2027-01-24T00:00"
+    assert c["start"] == "2027-01-23T22:00:00-05:00" and c["end"] == "2027-01-24T00:00:00-05:00"
+    from musicmap.venuesite.extract import parse_start
+    assert parse_start(a["start"])[1] == "00:00"
     h = ('<table><tr><td><span class="dy">December 31</span><p><a id="t1">12am: DJ Alino</a></p></td>'
          '<td><span class="dy">January 1</span><p>9pm: Thomas Milovac</p></td></tr></table>')
     cs = sc.cells(h, date(2026, 12, 31))
     assert [d.isoformat() for d, _ in cs] == ["2026-12-31", "2027-01-01"] and cs[1][1][0][0] == "9pm: Thomas Milovac"
+
+
+
+def test_dice_v8_performing_time():
+    from musicmap.venuesite.plat import dice_venue as dv
+    d = dv.WINDOW_START.isoformat()
+    ev = {"id": "2", "name": "APAP Showcase - Mireya Ramos", "perm_name": "y",
+          "dates": {"event_start_date": f"{d}T21:00:00-05:00"},
+          "_lineup_list": [{"name": "Mireya Ramos", "is_headliner": False, "performing_time": f"{d}T21:30:00-05:00"}]}
+    it = dv.item_of(ev, ev, "u", None)
+    assert it["start"].startswith(f"{d}T21:30") and it["doors"].startswith(f"{d}T21:00")
