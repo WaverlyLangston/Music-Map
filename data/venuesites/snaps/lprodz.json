@@ -1,0 +1,35 @@
+{
+ "url": "https://lpr.com/lpr_events/odezenne26nyc/",
+ "status": 200,
+ "final_url": "https://lpr.com/lpr_events/odezenne26nyc/",
+ "robots_disallowed": false,
+ "raw": {
+  "urchase": [
+   "ted for admission to 21+ events. No exceptions.</p> <p>When an event sells out, fans who missed out on tickets can join the Waitlist for a chance to purchase tickets from someone who can no longer attend. Joining the Waitlist does NOT guarantee entry to the event, please do NOT arrive at the venue unless you are contacted about tickets becoming available.</p> <p><strong>Joining the Waitlist</strong>:<br /> \u2022 If you&#8217;re looking for a ticket to a sold out show, add your info the the corresponding Waitlist.<br /> \u2022 If a ticket becomes available, you&#8217;ll be notified and your credit card will be charged.<br /> <strong><br /> Listing Your Ticket on the Waitlist</strong>:<br /> \u2022 If you already have a ticket, you can list it on the waitlist through the &#8220;My Tickets&#8221; page.<br /> \u2022 Once we find a buyer for your ticket, you will be notified.</p> </p> </div> </div> </div> </div> </div> <div class=\"sectionHeader\"> <div class=\"entry-title\"> <span class=\"black_hidden\">the artists</span> <span class=\"black_visible\">the art",
+   "jQuery('.socialShareBoxInner').slideDown(); } }); }); </script> </section> <div class=\"footer_buy_link\"> <a href=\"https://kyd.to/5SkBVBZv\"> purchase tickets </a> </div> <script> jQuery.noConflict(); (function( $ ) { $(function() { $(document).ready(function(){ //getEvent(); //getTicketingPolicy(); $('.artist_info_content').each(function(){ console.log('hi'); if($('.artist_info_inner', this).height() > 300){ $(this).parent().append('<div class=\"artist_read_more\" style=\"margin-top:30px;\">READ MORE</div>'); } }); $('.artist_read_more').click(function(){ if($(this).prev().hasClass('on')){ $(this).prev().removeClass('on'); $(this).html('READ MORE'); $('.artist_info').css('height', '400px'); }else{ $(this).prev().addClass('on'); $(this).html('READ LESS'); $('.artist_info').css('height', 'auto'); } }); }); function getEvent(){ $.ajax({ url: siteurl+'/wp-json/wp/v2/lpr_events/'+72517, data: { }, dataType: 'json', success: function(data) { console.log(data); if(data.title.r"
+  ]
+ },
+ "find": {
+  "href=.https://kyd[a-z.]*/[a-zA-Z0-9/_-]*": [
+   "href=\"https://kydlabs.com/b/BUa85947af-248a-4302-b26f-4f9d26e6b965",
+   "href=\"https://kyd.to/5SkBVBZv"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "kydlabs.com/b/BUa85947af-248a-4302-b26f-4f9d26e6b965",
+  "instagram.com/lprnyc",
+  "www.tiktok.com/@lprnyc",
+  "www.facebook.com/lprnyc",
+  "twitter.com/lprnyc",
+  "mail.kydlabs.com/subscribe",
+  "kyd.to/5SkBVBZv",
+  "www.facebook.com/odezenne/",
+  "odezenne.com/tour/",
+  "x.com/odezenne",
+  "www.instagram.com/odezenne/",
+  "www.wearecmyk.com/",
+  "www.yamaha.com/yasi/"
+ ],
+ "iframes": []
+}
