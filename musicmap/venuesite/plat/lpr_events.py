@@ -5,6 +5,8 @@ with its title but no show date. Each event page has div.date_time_info ('Fri Ja
 pair per date when an event has several), the room (div.event_space: 'Main Space' / 'Gallery'), div.event_extra_info
 ('Minimum Age: 18+', 'Doors Open: 6:30PM', 'Show Time: 7:30PM', 'Event Ticket: $25-$50', 'Day of Show: $30-$50'), the
 genre links (h5.catTitle) and the ticket link (KYD Labs: kyd.to / kydlabs.com).
+v2: status only from the event's own title or a sold-out/cancelled element (every page carries FAQ text about
+sold-out shows); `rooms` keeps LPR's own rooms (LPR also presents at The Town Hall, Littlefield and elsewhere).
 Config: optional `max_pages` (feed pages, default 5), `rooms` (keep only these rooms, regex).
 """
 from __future__ import annotations
@@ -18,7 +20,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 FEED = "https://lpr.com/wp-json/wp/v2/lpr_events"
 DATE_RX = re.compile(r"([A-Z][a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})")
 
@@ -32,7 +34,7 @@ def page_rows(body: str, title: str, url: str, fetched_at: str | None) -> list[d
     room = soup.select_one(".event_space p")
     genres = [h.get_text(" ", strip=True) for h in soup.select("h5.catTitle")]
     tix = next((a["href"] for a in soup.select("a[href]") if re.search(r"kyd\.to/|kydlabs\.com/[a-z]/", a["href"])), None)
-    head = soup.get_text(" ", strip=True)[:3000]
+    flag = " ".join([title] + [e.get_text(" ", strip=True) for e in soup.select("[class*=sold], [class*=cancel], .event_title, h1")])
     rows = []
     for box in soup.select(".date_time_info") or []:
         spans = [s.get_text(" ", strip=True) for s in box.select("span")]
@@ -61,8 +63,9 @@ def page_rows(body: str, title: str, url: str, fetched_at: str | None) -> list[d
                     "price_max": float(lo[-1].replace(",", "")) if lo else None,
                     "room": room.get_text(" ", strip=True) if room else None,
                     "genre_text": ", ".join(genres) or None,
-                    "status_text": "sold out" if re.search(r"\bsold\s*out\b", head, re.I) else
-                                   ("cancelled" if re.search(r"\bcancel+ed\b", head, re.I) else None),
+                    "status_text": "sold out" if re.search(r"\bsold\s*out\b", flag, re.I) else
+                                   ("cancelled" if re.search(r"\bcancel+ed\b", flag, re.I) else
+                                    ("postponed" if re.search(r"\bpostponed\b", flag, re.I) else None)),
                     "event_url": url, "ticket_url": tix, "ticket_platform": "kyd" if tix else None,
                     "source_url": url, "fetched_at": fetched_at, "performers": [],
                     "extras": {"lpr_day_of_show": info.get("day of show")}})

@@ -374,3 +374,12 @@ def test_lpr_page_rows():
     assert (r["date"], r["time_text"], r["doors_text"], r["age_text"], r["price_min"], r["price_max"], r["room"]) == \
         ("2027-01-29", "7:30PM", "6:30PM", "18+", 25.0, 50.0, "Main Space")
     assert r["ticket_url"] == "https://kyd.to/bMOjNDXO" and r["genre_text"] == "art rock"
+
+
+
+def test_lpr_faq_is_not_sold_out():
+    from musicmap.venuesite.plat import lpr_events as le
+    h = ('<div class="date_time_info"><span>Fri January 29th, 2027</span><span>7:30PM</span></div>'
+         '<p>If you are looking for a ticket to a sold out show, add your info to the Waitlist.</p>')
+    assert le.page_rows(h, "The David Bowie Engagement", "u", None)[0]["status_text"] is None
+    assert le.page_rows(h, "SOLD OUT: Cloud Nothings", "u", None)[0]["status_text"] == "sold out"
