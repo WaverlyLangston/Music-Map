@@ -171,6 +171,7 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 | side-375366 | ISSUE Project Room `v_3753665df3fe` | done 2026-12-21 | Accepted (genre round) after fixes and re-check; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_3753665df3fe.md)) |
 | side-632db8 | Bronx Music Hall `v_632db850cf45` | done 2026-12-21 | Accepted (genre round) after fixes and re-check; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_632db850cf45.md)) |
 | side-e22744 | Sunny's `v_e22744a95884` | done 2026-12-21 | Accepted (genre round) after fixes and re-check; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_e22744a95884.md)) |
+| gr-nc101 | Night Club 101 `v_f0f0bb97feed` (from batch M1) | done 2026-12-22 | Accepted (genre round): TicketWeb venue list + event pages, 25 Jan–Feb shows ([acceptance](venuesites/acceptance/v_f0f0bb97feed.md)) |
 | d-8 | Groove `v_e4dbe1c630bb` | done 2026-12-20 | Accepted (genre round): every Eventbrite series date (77 shows); Sunday prices fixed ([acceptance](venuesites/acceptance/v_e4dbe1c630bb.md)) |
 | side-bc6ca0 | Young Ethel's `v_bc6ca0a06ebf` | done 2026-12-20 | Accepted (genre round) after the "//" bill fix; moved to `config/venuesites/` ([acceptance](venuesites/acceptance/v_bc6ca0a06ebf.md)) |
 | d-1 | The Broadway `v_e0d76377327e` | done 2026-12-20 | Accepted (genre round): 4/4 shows, every field right ([acceptance](venuesites/acceptance/v_e0d76377327e.md)) |
