@@ -1,2 +1,2 @@
-snap,arljson|https://www.arlenesgrocerynyc.com/upcoming-events?format=json|raw:aftontickets|Jan|find:aftontickets.com/[a-zA-Z0-9/_?=-]*|find:startDate+snap,stsearch|https://www.seetickets.us/search?q=Brooklyn|find:afflky=[A-Za-z0-9]*|find:/event/[a-z0-9-]*/[0-9]*|find:venue[^>]*Brooklyn[^<]*+snap,stsearch2|https://wl.eventim.us/search?q=New%20York|find:afflky=[A-Za-z0-9]*|find:/event/[a-z0-9-]*/[0-9]*
-(First line = jobs for the venuesites workflow. 2026-12-23T15:06:21Z)
+snap,arl2|https://www.arlenesgrocerynyc.com/upcoming-events|raw:aftontickets|raw:data-org|raw:afton
+(First line = jobs for the venuesites workflow. 2026-12-23T15:08:35Z)
