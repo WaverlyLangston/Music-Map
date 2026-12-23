@@ -1,0 +1,570 @@
+collector: v_5840e2cb3396
+name: Pete's Candy Store
+checked_at: '2026-12-23T23:33:05Z'
+checked_by: checker agent genre round (Pete's)
+pages: ['https://www.petescandystore.com/calendar']
+notes: 'Single calendar page, no year shown (weekdays match 2027). 130 events Jan 1-Feb 28 2027: 84 music, 42 non-music, 4 unclear (The Girls Room 01-05, Shirley''s Temple 01-06 lesbian dance night, Am I The Villain? 02-09, Michael John Ciszewski: Titanic 2 02-27; no descriptions) - marked music:false here pending a call, collector keeps them. Agora (01-14) is an AI talk with a reporter and is kept by the collector = precision error. Sunday 5pm Open Mic is a music open mic but excluded per the open-mic convention. Hump Night DJ parties counted as music. Performer = title; price blank (all shows free, $10 suggested donation). Hump Night has a dice.fm link that the CSV leaves out of ticket_url. Feb is sparsely booked (no recurring series posted yet).'
+nights:
+- {date: '2027-01-01', room: null}
+- {date: '2027-01-02', room: null}
+- {date: '2027-01-03', room: null}
+- {date: '2027-01-04', room: null}
+- {date: '2027-01-05', room: null}
+- {date: '2027-01-08', room: null}
+- {date: '2027-01-09', room: null}
+- {date: '2027-01-10', room: null}
+- {date: '2027-01-11', room: null}
+- {date: '2027-01-12', room: null}
+- {date: '2027-01-13', room: null}
+- {date: '2027-01-14', room: null}
+- {date: '2027-01-15', room: null}
+- {date: '2027-01-16', room: null}
+- {date: '2027-01-17', room: null}
+- {date: '2027-01-18', room: null}
+- {date: '2027-01-19', room: null}
+- {date: '2027-01-20', room: null}
+- {date: '2027-01-21', room: null}
+- {date: '2027-01-22', room: null}
+- {date: '2027-01-23', room: null}
+- {date: '2027-01-24', room: null}
+- {date: '2027-01-29', room: null}
+- {date: '2027-01-30', room: null}
+- {date: '2027-01-31', room: null}
+- {date: '2027-02-02', room: null}
+- {date: '2027-02-05', room: null}
+- {date: '2027-02-06', room: null}
+- {date: '2027-02-09', room: null}
+- {date: '2027-02-11', room: null}
+- {date: '2027-02-13', room: null}
+- {date: '2027-02-14', room: null}
+- {date: '2027-02-16', room: null}
+- {date: '2027-02-18', room: null}
+- {date: '2027-02-19', room: null}
+- {date: '2027-02-20', room: null}
+- {date: '2027-02-26', room: null}
+- {date: '2027-02-27', room: null}
+events:
+- date: '2027-01-01'
+  title: 'Numbskull'
+  start: '17:00'
+  music: false
+- date: '2027-01-01'
+  title: 'Dead Pete''s Society'
+  start: '19:00'
+  music: false
+- date: '2027-01-01'
+  title: 'Danny Hanrahan'
+  start: '21:00'
+  music: true
+- date: '2027-01-01'
+  title: 'ATLI'
+  start: '22:00'
+  music: true
+- date: '2027-01-02'
+  title: 'Loose Lips Mic'
+  start: '15:30'
+  music: false
+- date: '2027-01-02'
+  title: 'Bella Cloud'
+  start: '19:00'
+  music: true
+- date: '2027-01-03'
+  title: 'Raspy Girls Mic'
+  start: '15:00'
+  music: false
+- date: '2027-01-03'
+  title: 'Yoko Nips Takoyaki Pop Up'
+  start: '15:30'
+  music: false
+- date: '2027-01-03'
+  title: 'Open Mic'
+  start: '17:00'
+  music: false
+- date: '2027-01-03'
+  title: 'Evi Bliss'
+  start: '20:30'
+  music: true
+- date: '2027-01-03'
+  title: 'Rookie Mistake'
+  start: '21:30'
+  music: true
+- date: '2027-01-04'
+  title: 'Biology on Tap'
+  start: '19:00'
+  music: false
+- date: '2027-01-04'
+  title: 'Holly Horan'
+  start: '20:30'
+  music: true
+- date: '2027-01-05'
+  title: 'Silent Writing Happy Hour'
+  start: '17:00'
+  music: false
+- date: '2027-01-05'
+  title: 'The Girls Room'
+  start: '19:00'
+  music: false
+  note: unclear
+- date: '2027-01-05'
+  title: 'Head Level Pipe'
+  start: '20:30'
+  music: true
+- date: '2027-01-05'
+  title: 'My Friend Matthew'
+  start: '21:30'
+  music: true
+- date: '2027-01-05'
+  title: 'Madilina'
+  start: '22:30'
+  music: true
+- date: '2027-01-06'
+  title: 'Trivia'
+  start: '19:30'
+  music: false
+- date: '2027-01-06'
+  title: 'Shirley''s Temple'
+  start: '22:00'
+  music: false
+  note: unclear
+- date: '2027-01-07'
+  title: 'Trivia Finals'
+  start: '18:30'
+  music: false
+- date: '2027-01-08'
+  title: 'Numbskull'
+  start: '17:00'
+  music: false
+- date: '2027-01-08'
+  title: 'Priyo at Pete''s'
+  start: '19:00'
+  music: false
+- date: '2027-01-08'
+  title: 'Gentlewife'
+  start: '21:00'
+  music: true
+- date: '2027-01-08'
+  title: 'Sam Obrist'
+  start: '22:00'
+  music: true
+- date: '2027-01-08'
+  title: 'Valentine with Antarcticans'
+  start: '23:00'
+  music: true
+- date: '2027-01-09'
+  title: 'Loose Lips Mic'
+  start: '15:30'
+  music: false
+- date: '2027-01-09'
+  title: 'I Hate My Phone I Love My Phone'
+  start: '18:00'
+  music: false
+- date: '2027-01-09'
+  title: 'Squirrels From Hell'
+  start: '20:00'
+  music: true
+- date: '2027-01-09'
+  title: 'Wonny Jane'
+  start: '21:00'
+  music: true
+- date: '2027-01-09'
+  title: 'Static Erratic'
+  start: '22:00'
+  music: true
+- date: '2027-01-10'
+  title: 'Raspy Girls Mic'
+  start: '15:00'
+  music: false
+- date: '2027-01-10'
+  title: 'Yoko Nips Takoyaki Pop Up'
+  start: '15:30'
+  music: false
+- date: '2027-01-10'
+  title: 'Open Mic'
+  start: '17:00'
+  music: false
+- date: '2027-01-10'
+  title: 'Sofia Victoria'
+  start: '20:30'
+  music: true
+- date: '2027-01-10'
+  title: 'Elena Schlax'
+  start: '21:30'
+  music: true
+- date: '2027-01-11'
+  title: 'Lorraine Leckie & Friends'
+  start: '18:00'
+  music: true
+- date: '2027-01-11'
+  title: 'The Well Concert Series'
+  start: '20:30'
+  music: true
+- date: '2027-01-12'
+  title: 'Silent Writing Happy Hour'
+  start: '17:00'
+  music: false
+- date: '2027-01-12'
+  title: 'Abelardo & Friends'
+  start: '19:00'
+  music: false
+- date: '2027-01-12'
+  title: 'David Foster'
+  start: '20:30'
+  music: true
+- date: '2027-01-12'
+  title: 'Lianne Smith'
+  start: '21:30'
+  music: true
+- date: '2027-01-13'
+  title: 'Trivia'
+  start: '19:30'
+  music: false
+- date: '2027-01-13'
+  title: 'Hump Night with DJ r.a.k.'
+  start: '22:00'
+  music: true
+- date: '2027-01-14'
+  title: 'Agora'
+  start: '19:00'
+  music: false
+- date: '2027-01-14'
+  title: 'Doree'
+  start: '21:00'
+  music: true
+- date: '2027-01-14'
+  title: 'Anywhere'
+  start: '22:00'
+  music: true
+- date: '2027-01-14'
+  title: 'Marji Shemanski'
+  start: '23:00'
+  music: true
+- date: '2027-01-15'
+  title: 'Numbskull'
+  start: '17:00'
+  music: false
+- date: '2027-01-15'
+  title: 'Brandon Batson'
+  start: '21:00'
+  music: true
+- date: '2027-01-15'
+  title: 'Dr. J'
+  start: '22:00'
+  music: true
+- date: '2027-01-16'
+  title: 'Loose Lips Mic'
+  start: '15:30'
+  music: false
+- date: '2027-01-16'
+  title: 'James Levy'
+  start: '20:00'
+  music: true
+- date: '2027-01-16'
+  title: 'Trouble With Kittens Casbur Solo'
+  start: '21:00'
+  music: true
+- date: '2027-01-16'
+  title: 'American Anymen'
+  start: '22:00'
+  music: true
+- date: '2027-01-16'
+  title: 'Out Of System Transfer'
+  start: '23:00'
+  music: true
+- date: '2027-01-17'
+  title: 'Raspy Girls Mic'
+  start: '15:00'
+  music: false
+- date: '2027-01-17'
+  title: 'Open Mic'
+  start: '17:00'
+  music: false
+- date: '2027-01-17'
+  title: '60 Across'
+  start: '20:30'
+  music: true
+- date: '2027-01-17'
+  title: 'Autography'
+  start: '21:30'
+  music: true
+- date: '2027-01-18'
+  title: 'Hannah Stone'
+  start: '20:30'
+  music: true
+- date: '2027-01-18'
+  title: 'Rachel Baldwin'
+  start: '21:15'
+  music: true
+- date: '2027-01-18'
+  title: 'Surprise Baby'
+  start: '22:00'
+  music: true
+- date: '2027-01-19'
+  title: 'Silent Writing Happy Hour'
+  start: '17:00'
+  music: false
+- date: '2027-01-19'
+  title: 'Samantha Marie'
+  start: '20:30'
+  music: true
+- date: '2027-01-19'
+  title: 'Noah James Buckner'
+  start: '21:30'
+  music: true
+- date: '2027-01-19'
+  title: 'Ori Rakib'
+  start: '22:30'
+  music: true
+- date: '2027-01-20'
+  title: 'Trivia'
+  start: '19:30'
+  music: false
+- date: '2027-01-20'
+  title: 'Hump Night with DJs Avery and Juliette'
+  start: '22:00'
+  music: true
+- date: '2027-01-21'
+  title: 'Pete''s Reading Series'
+  start: '19:30'
+  music: false
+- date: '2027-01-21'
+  title: 'Sweetooth Comedy'
+  start: '21:00'
+  music: false
+- date: '2027-01-21'
+  title: 'Roxi Jane'
+  start: '22:30'
+  music: true
+- date: '2027-01-22'
+  title: 'Numbskull'
+  start: '17:00'
+  music: false
+- date: '2027-01-22'
+  title: '100%'
+  start: '19:00'
+  music: false
+- date: '2027-01-22'
+  title: 'Michael Cantor'
+  start: '21:00'
+  music: true
+- date: '2027-01-22'
+  title: 'Luke Wesley'
+  start: '22:00'
+  music: true
+- date: '2027-01-22'
+  title: 'Bryan Dunn'
+  start: '23:00'
+  music: true
+- date: '2027-01-23'
+  title: 'Loose Lips Mic'
+  start: '15:30'
+  music: false
+- date: '2027-01-23'
+  title: 'Jackson Lynch'
+  start: '19:00'
+  music: true
+- date: '2027-01-23'
+  title: 'Tom Leaf'
+  start: '20:00'
+  music: true
+- date: '2027-01-23'
+  title: 'John Cushing'
+  start: '21:00'
+  music: true
+- date: '2027-01-23'
+  title: 'Set Piece'
+  start: '22:00'
+  music: true
+- date: '2027-01-23'
+  title: 'Both'
+  start: '23:00'
+  music: true
+- date: '2027-01-24'
+  title: 'Raspy Girls Mic'
+  start: '15:00'
+  music: false
+- date: '2027-01-24'
+  title: 'Open Mic'
+  start: '17:00'
+  music: false
+- date: '2027-01-24'
+  title: 'Outlaw'
+  start: '20:30'
+  music: true
+- date: '2027-01-25'
+  title: 'Some Fun Lines'
+  start: '18:30'
+  music: false
+- date: '2027-01-26'
+  title: 'Silent Writing Happy Hour'
+  start: '17:00'
+  music: false
+- date: '2027-01-27'
+  title: 'Trivia'
+  start: '19:30'
+  music: false
+- date: '2027-01-28'
+  title: 'Chestnut: A Live Storytelling Hour'
+  start: '19:00'
+  music: false
+- date: '2027-01-29'
+  title: 'Numbskull'
+  start: '17:00'
+  music: false
+- date: '2027-01-29'
+  title: 'Dead Useless Hearts'
+  start: '21:00'
+  music: true
+- date: '2027-01-29'
+  title: 'Fork Soup'
+  start: '22:00'
+  music: true
+- date: '2027-01-29'
+  title: 'Monumentum'
+  start: '23:00'
+  music: true
+- date: '2027-01-30'
+  title: 'Loose Lips Mic'
+  start: '15:30'
+  music: false
+- date: '2027-01-30'
+  title: 'Alexandra Puchalvert'
+  start: '19:00'
+  music: true
+- date: '2027-01-30'
+  title: 'Paul Sylvester'
+  start: '20:00'
+  music: true
+- date: '2027-01-30'
+  title: 'Lovewolf'
+  start: '21:00'
+  music: true
+- date: '2027-01-30'
+  title: 'Storylike'
+  start: '22:00'
+  music: true
+- date: '2027-01-31'
+  title: 'Raspy Girls Mic'
+  start: '15:00'
+  music: false
+- date: '2027-01-31'
+  title: 'Open Mic'
+  start: '17:00'
+  music: false
+- date: '2027-01-31'
+  title: 'Justin Garcia Band'
+  start: '20:30'
+  music: true
+- date: '2027-02-02'
+  title: 'Theresa'
+  start: '20:30'
+  music: true
+- date: '2027-02-02'
+  title: 'Ryan Anselmi'
+  start: '21:30'
+  music: true
+- date: '2027-02-02'
+  title: 'Alec Funiciello'
+  start: '22:30'
+  music: true
+- date: '2027-02-05'
+  title: 'The Bushwick Mountain Boys'
+  start: '21:00'
+  music: true
+- date: '2027-02-06'
+  title: 'Casiotoad'
+  start: '19:00'
+  music: true
+- date: '2027-02-06'
+  title: 'The Heartbreakers Club'
+  start: '20:00'
+  music: true
+- date: '2027-02-09'
+  title: 'Am I The Villain?'
+  start: '19:00'
+  music: false
+  note: unclear
+- date: '2027-02-09'
+  title: 'Super Tuesday'
+  start: '20:30'
+  music: true
+- date: '2027-02-09'
+  title: 'Shy Holly'
+  start: '21:30'
+  music: true
+- date: '2027-02-09'
+  title: 'Something Willing'
+  start: '22:00'
+  music: true
+- date: '2027-02-09'
+  title: 'Christian Pace'
+  start: '22:30'
+  music: true
+- date: '2027-02-11'
+  title: 'Adam LaGreca'
+  start: '21:00'
+  music: true
+- date: '2027-02-11'
+  title: 'Benjamin Miller'
+  start: '22:00'
+  music: true
+- date: '2027-02-13'
+  title: 'Tzion'
+  start: '20:00'
+  music: true
+- date: '2027-02-14'
+  title: 'A Bossa Nova Night with Dewey Huang'
+  start: '21:30'
+  music: true
+- date: '2027-02-16'
+  title: 'Radionics'
+  start: '20:30'
+  music: true
+- date: '2027-02-16'
+  title: 'Sonia Baturina'
+  start: '21:30'
+  music: true
+- date: '2027-02-18'
+  title: 'The Broken Robots'
+  start: '22:30'
+  music: true
+- date: '2027-02-19'
+  title: 'NYC Fruits'
+  start: '21:00'
+  music: true
+- date: '2027-02-20'
+  title: 'Legit Concerns'
+  start: '20:00'
+  music: true
+- date: '2027-02-20'
+  title: 'Park Slop Divorce'
+  start: '21:00'
+  music: true
+- date: '2027-02-20'
+  title: 'Rehearsal'
+  start: '22:00'
+  music: true
+- date: '2027-02-20'
+  title: 'Muuny'
+  start: '23:00'
+  music: true
+- date: '2027-02-26'
+  title: 'Either or Turns 30'
+  start: '21:00'
+  music: true
+- date: '2027-02-26'
+  title: 'Imogen Valentine'
+  start: '22:00'
+  music: true
+- date: '2027-02-26'
+  title: 'Isabella Kensington'
+  start: '23:00'
+  music: true
+- date: '2027-02-27'
+  title: 'Michael John Ciszewski: Titanic 2'
+  start: '18:00'
+  music: false
+  note: unclear
+- date: '2027-02-27'
+  title: 'Prawit''s Solo Guitar Round Robin'
+  start: '20:00'
+  music: true
