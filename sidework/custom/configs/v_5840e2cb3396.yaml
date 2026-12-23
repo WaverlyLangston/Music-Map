@@ -1,7 +1,7 @@
 # Pete's Candy Store: genre round 2026-12-23 (folk / indie / jazz, Williamsburg; free nightly shows). Not vetted yet.
 venue_id: v_5840e2cb3396
 name: Pete's Candy Store
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2.0
 sources:
@@ -9,5 +9,5 @@ sources:
     tier: 2
     url_role: venue_calendar
     url: https://www.petescandystore.com/calendar
-    exclude_rx: '\b(?:comedy|comedian|comics?|stand-?up|storytell(?:ing|ers?)|open mic|spelling bee|trivia|bingo|readings?|reading series|poetry|poets?|book club|book (?:launch|reading)|quiz|pop[- ]up|science|lecture|talk show|writing|writers?|improv|drag)\b'
+    exclude_rx: '\b(?:comedy|comedian|comics?|stand-?up|storytell(?:ing|ers?)|open mic|spelling bee|trivia|bingo|readings?|reading series|poetry|poets?|book club|book (?:launch|reading)|quiz|pop[- ]up|science|lecture|talk show|writing|writers?|improv|drag|comediantes?|comedia|workshop|panel|discussion|debate)\b'
     note: "One calendar page; day headings without a year (the weekday picks it). Comedy, storytelling, readings, trivia and open mics left out."
