@@ -9,4 +9,5 @@ sources:
     tier: 2
     url_role: venue_calendar
     list_url: https://www.apollotheater.org/ticket-and-events
+    exclude_categories: '^(?:Apollo Education|Apollo Comedy Club)$'   # school and comedy programs
     note: "Webflow event list (paged), then each event page's details box (doors, show starts, ages, where, price) and buy link."
