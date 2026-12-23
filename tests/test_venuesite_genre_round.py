@@ -301,3 +301,16 @@ def test_seetickets_location_kept():
     c = {"date": "2027-01-08", "url": "u", "title": "X", "id": "1"}
     h = '<script type="application/ld+json">{"@type":"MusicEvent","name":"X","startDate":"2027-01-08T19:00","location":{"name":"Woodhaven House"}}</script>'
     assert st.event(h, c, "u", None)["extras"]["seetickets_location"] == "Woodhaven House"
+
+
+def test_shrine_calendar_parse():
+    from musicmap.venuesite.plat import shrine_calendar as sc
+    h = ('<table><tr><td><span class="dy">January 1</span><p><a href="#" id="t30">10pm: DJ Dakar - REGGAE NEW YEAR</a></p>'
+         '<div class="hid" id="u30">soundcloud.com/dj-dakar-nyc</div><div class="hid" id="x30"></div></td>'
+         '<td><span class="dy">January 2</span><p><a href="#" id="t32">8pm-10pm: RADIO EXP - Blues / Raggae / Rock</a></p>'
+         '<div class="hid" id="x32">RADIO EXP is a high-energy blend</div><p><a href="#" id="t33">10pm-12am: Brother X</a></p></td>'
+         '<td><span class="dy">February 1</span><p><a id="t40">9pm: X</a></p></td></tr></table>')
+    it = sc.parse(h, 2027, 1, "u")
+    assert [(i["date"], i["time_text"], i["performers"][0]["name"]) for i in it] == [
+        ("2027-01-01", "10pm", "DJ Dakar"), ("2027-01-02", "8pm", "RADIO EXP"), ("2027-01-02", "10pm", "Brother X")]
+    assert it[0]["artist_url"] == "https://soundcloud.com/dj-dakar-nyc" and it[1]["description"].startswith("RADIO EXP")

@@ -1,0 +1,12 @@
+# Shrine: genre round 2026-12-23 (african / caribbean, Harlem). Not vetted yet.
+venue_id: v_c849c26e50fa
+name: Shrine
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: shrine_calendar
+    tier: 2
+    url_role: venue_calendar
+    base_url: https://shrinenyc.com/calendar_main.php
+    note: Month calendar pages; one row per set ('8pm-10pm: ACT - genre'). Free entry, no ticket links.
