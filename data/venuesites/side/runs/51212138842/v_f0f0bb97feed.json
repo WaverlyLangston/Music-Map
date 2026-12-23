@@ -1,0 +1,66 @@
+{
+ "run_id": "51212138842",
+ "venue_id": "v_f0f0bb97feed",
+ "name": "Night Club 101",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-18",
+ "offline": false,
+ "finished_at": "2026-12-23T00:52:07.110650+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 32,
+  "pages_with_act_links": 8,
+  "act_link_kinds": {
+   "instagram.com": 5,
+   "facebook.com": 5,
+   "youtube.com": 4,
+   "x.com": 3,
+   "spotify.com": 2
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 42,
+ "in_window": 26,
+ "per_source": [
+  {
+   "adapter": "jsonld",
+   "items": 42,
+   "obs": 42,
+   "in_window": 26,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.769,
+  "price_min": 0.962,
+  "performers": 0.538,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.962
+ },
+ "fingerprint": [
+  "jsonld_event",
+  "ticketweb_widget",
+  "wp_tw_ticketing"
+ ],
+ "requests": 32,
+ "bytes": 3788204,
+ "seconds": 93.9,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 32
+ },
+ "errors": [],
+ "health_flags": []
+}
