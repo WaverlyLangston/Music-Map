@@ -1,0 +1,925 @@
+{
+ "url": "https://sonyhall.com/shows/",
+ "status": 200,
+ "final_url": "https://sonyhall.com/shows/",
+ "robots_disallowed": false,
+ "find": {
+  "ld.json": [
+   "ld+json"
+  ],
+  "dice\\.fm/[a-zA-Z0-9/_-]*": [],
+  "eventbrite[a-z.]*/[a-zA-Z0-9/_-]*": [],
+  "[a-z]*ticket[a-z]*\\.[a-z.]*/[a-zA-Z0-9/_?=-]*": [
+   "ticketmaster.com/event/0000652ECFC2E245?brand=sonyhall",
+   "ticketmaster.com/event/0000652EDC060897?brand=sonyhall",
+   "ticketmaster.com/event/0000655DD29EDB6F?brand=sonyhall",
+   "ticketmaster.com/event/00006547F6E3D95D?brand=sonyhall",
+   "ticketmaster.com/event/000064BAF928A9DE?brand=sonyhall",
+   "ticketmaster.com/event/00006571D105B89F?brand=sonyhall",
+   "ticketweb.com/i/index"
+  ],
+  "wp-json[a-z0-9/_-]*": [
+   "wp-json/oembed/1",
+   "wp-json/",
+   "wp-json/wp/v2/pages/5"
+  ],
+  "axs\\.com/[a-zA-Z0-9/_-]*": []
+ },
+ "matches": {
+  "Jan": [
+   {
+    "ul[class=the-shows infinite-shows]": [
+     {
+      "li[class=date-heading first-heading]": [
+       {
+        "h2": [
+         "'December 2026'"
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-1]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL1833807]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           {
+            "div[class=listing-title]": [
+             {
+              "h2": [
+               {
+                "a[href=https://sonyhall.com/shows/?eid=TWL1833807]": [
+                 "'The World Famous Harlem Gospel Choir - C'"
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=event-meta]": [
+             {
+              "div[class=date-display]": [
+               {
+                "span[class=weekday]": [
+                 "'Thursday'"
+                ]
+               },
+               {
+                "time[datetime=2026-12-24]": [
+                 "'Dec 24'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=bottom-row]": [
+             {
+              "div[class=ticket-link]": [
+               {
+                "a[class=buy-tickets href=https://www.ticketmaster.com/event/0000652ECFC2E245?brand=sonyhall&CAM]": [
+                 "'get tickets'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-2]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL6843876]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           {
+            "div[class=listing-title]": [
+             {
+              "h2": [
+               {
+                "a[href=https://sonyhall.com/shows/?eid=TWL6843876]": [
+                 "'The World Famous Harlem Gospel Choir - C'"
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=event-meta]": [
+             {
+              "div[class=date-display]": [
+               {
+                "span[class=weekday]": [
+                 "'Friday'"
+                ]
+               },
+               {
+                "time[datetime=2026-12-25]": [
+                 "'Dec 25'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=bottom-row]": [
+             {
+              "div[class=ticket-link]": [
+               {
+                "a[class=buy-tickets href=https://www.ticketmaster.com/event/0000652EDC060897?brand=sonyhall&CAM]": [
+                 "'get tickets'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-3]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL2371221]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           {
+            "div[class=listing-title]": [
+             {
+              "h2": [
+               {
+                "a[href=https://sonyhall.com/shows/?eid=TWL2371221]": [
+                 "'The World Famous Harlem Gospel Choir - C'"
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=event-meta]": [
+             {
+              "div[class=date-display]": [
+               {
+                "time[datetime=2026-12-26]": [
+                 "'Dec 26'"
+                ]
+               },
+               "'-'",
+               {
+                "time[datetime=2026-12-27]": [
+                 "'27'"
+                ]
+               }
+              ]
+             },
+             {
+              "span[class=tod multi]": [
+               "'MULTIPLE SHOW TIMES'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=bottom-row]": [
+             {
+              "div[class=ticket-link]": [
+               {
+                "a[class=buy-tickets href=https://sonyhall.com/shows/?eid=TWL2371221]": [
+                 "'get tickets'"
+                ]
+               }
+              ]
+             },
+             {
+              "span[class=tod multi]": [
+               "'MULTIPLE SHOW TIMES'"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-4]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL7887887]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           {
+            "div[class=listing-title]": [
+             {
+              "div[class=prefix-text]": [
+               "'The Welcome Home Tour'"
+              ]
+             },
+             {
+              "h2": [
+               {
+                "a[href=https://sonyhall.com/shows/?eid=TWL7887887]": [
+                 "'Alex Jean'"
+                ]
+               }
+              ]
+             },
+             {
+              "h3": [
+               "'w/ special guest Reece'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=event-meta]": [
+             {
+              "div[class=date-display]": [
+               {
+                "span[class=weekday]": [
+                 "'Monday'"
+                ]
+               },
+               {
+                "time[datetime=2026-12-28]": [
+                 "'Dec 28'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:30pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=bottom-row]": [
+             {
+              "div[class=ticket-link]": [
+               {
+                "a[class=buy-tickets href=https://www.ticketmaster.com/event/0000655DD29EDB6F?brand=sonyhall&CAM]": [
+                 "'get tickets'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:30pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-5]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL2119253]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           {
+            "div[class=listing-title]": [
+             {
+              "h2": [
+               {
+                "a[href=https://sonyhall.com/shows/?eid=TWL2119253]": [
+                 "'lespecial'"
+                ]
+               }
+              ]
+             },
+             {
+              "h3": [
+               "'A Phish After-Party'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=event-meta]": [
+             {
+              "div[class=date-display]": [
+               {
+                "span[class=weekday]": [
+                 "'Wednesday'"
+                ]
+               },
+               {
+                "time[datetime=2026-12-30]": [
+                 "'Dec 30'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 11:30pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 11:55pm'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=bottom-row]": [
+             {
+              "div[class=ticket-link]": [
+               {
+                "a[class=buy-tickets href=https://www.ticketmaster.com/event/00006547F6E3D95D?brand=sonyhall&CAM]": [
+                 "'get tickets'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 11:30pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 11:55pm'"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-6]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL5875363]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           {
+            "div[class=listing-title]": [
+             {
+              "div[class=prefix-text]": [
+               "'Joonbug Presents'"
+              ]
+             },
+             {
+              "h2": [
+               {
+                "a[href=https://sonyhall.com/shows/?eid=TWL5875363]": [
+                 "'NYE 2027 Party'"
+                ]
+               }
+              ]
+             },
+             {
+              "h3": [
+               "'5 Hour Premium Open Bar'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=event-meta]": [
+             {
+              "div[class=date-display]": [
+               {
+                "span[class=weekday]": [
+                 "'Thursday'"
+                ]
+               },
+               {
+                "time[datetime=2026-12-31]": [
+                 "'Dec 31'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 9:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 9:00pm'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=bottom-row]": [
+             {
+              "div[class=ticket-link]": [
+               {
+                "a[class=buy-tickets href=https://joonbug.com/newyork/newyearseve/sony-hall-nightclub-new-years-]": [
+                 "'get tickets'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 9:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 9:00pm'"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=cross-promo]": [
+       {
+        "a[href=https://lnk.bio/sonyhall]": [
+         "img[class=desktop-image]",
+         "img[class=mobile-image]"
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=date-heading]": [
+       {
+        "h2": [
+         "'January 2027'"
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-7]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL8026917]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           {
+            "div[class=listing-title]": [
+             {
+              "div[class=prefix-text]": [
+               "'Philadelphia Freedom Presents'"
+              ]
+             },
+             {
+              "h2": [
+               {
+                "a[href=https://sonyhall.com/shows/?eid=TWL8026917]": [
+                 "'Elton Vs. Billy'"
+                ]
+               }
+              ]
+             },
+             {
+              "h3": [
+               "'A Live Band Tribute to Elton John and Bi'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=event-meta]": [
+             {
+              "div[class=date-display]": [
+               {
+                "span[class=weekday]": [
+                 "'Saturday'"
+                ]
+               },
+               {
+                "time[datetime=2027-01-02]": [
+                 "'Jan 2'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           },
+           {
+            "div[class=bottom-row]": [
+             {
+              "div[class=ticket-link]": [
+               {
+                "a[class=buy-tickets href=https://www.ticketmaster.com/event/000064BAF928A9DE?brand=sonyhall&CAM]": [
+                 "'get tickets'"
+                ]
+               }
+              ]
+             },
+             {
+              "div[class=tod]": [
+               "'DOORS 6:00pm'",
+               {
+                "span": [
+                 "'|'"
+                ]
+               },
+               "'SHOW 8:00pm'"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "li[class=show-group mover show-8]": [
+       {
+        "div[class=event-wrap long-listing]": [
+         {
+          "div[class=col-4 group-image]": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL1484845]": [
+             "div[class=the-image]"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=col-8 group-listing]": [
+           "div[class=listing-title]"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "div[class=event-wrap long-listing]": [
+     {
+      "div[class=col-4 group-image]": [
+       {
+        "a[href=https://sonyhall.com/shows/?eid=TWL8026917]": [
+         "div[class=the-image]"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=col-8 group-listing]": [
+       {
+        "div[class=listing-title]": [
+         {
+          "div[class=prefix-text]": [
+           "'Philadelphia Freedom Presents'"
+          ]
+         },
+         {
+          "h2": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL8026917]": [
+             "'Elton Vs. Billy'"
+            ]
+           }
+          ]
+         },
+         {
+          "h3": [
+           "'A Live Band Tribute to Elton John and Bi'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=event-meta]": [
+         {
+          "div[class=date-display]": [
+           {
+            "span[class=weekday]": [
+             "'Saturday'"
+            ]
+           },
+           {
+            "time[datetime=2027-01-02]": [
+             "'Jan 2'"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=tod]": [
+           "'DOORS 6:00pm'",
+           {
+            "span": [
+             "'|'"
+            ]
+           },
+           "'SHOW 8:00pm'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=bottom-row]": [
+         {
+          "div[class=ticket-link]": [
+           {
+            "a[class=buy-tickets href=https://www.ticketmaster.com/event/000064BAF928A9DE?brand=sonyhall&CAM]": [
+             "'get tickets'"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=tod]": [
+           "'DOORS 6:00pm'",
+           {
+            "span": [
+             "'|'"
+            ]
+           },
+           "'SHOW 8:00pm'"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "div[class=event-wrap long-listing]": [
+     {
+      "div[class=col-4 group-image]": [
+       {
+        "a[href=https://sonyhall.com/shows/?eid=TWL1484845]": [
+         "div[class=the-image]"
+        ]
+       }
+      ]
+     },
+     {
+      "div[class=col-8 group-listing]": [
+       {
+        "div[class=listing-title]": [
+         {
+          "h2": [
+           {
+            "a[href=https://sonyhall.com/shows/?eid=TWL1484845]": [
+             "'Candlelight: Tribute to Dua Lipa'"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=event-meta]": [
+         {
+          "div[class=date-display]": [
+           {
+            "span[class=weekday]": [
+             "'Friday'"
+            ]
+           },
+           {
+            "time[datetime=2027-01-08]": [
+             "'Jan 8'"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=tod]": [
+           "'DOORS 5:30pm'",
+           {
+            "span": [
+             "'|'"
+            ]
+           },
+           "'SHOW 6:30pm'"
+          ]
+         }
+        ]
+       },
+       {
+        "div[class=bottom-row]": [
+         {
+          "div[class=ticket-link]": [
+           {
+            "a[class=buy-tickets href=https://feverup.com/m/853369?REFID=270108site]": [
+             "'get tickets'"
+            ]
+           }
+          ]
+         },
+         {
+          "div[class=tod]": [
+           "'DOORS 5:30pm'",
+           {
+            "span": [
+             "'|'"
+            ]
+           },
+           "'SHOW 6:30pm'"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "Jan :: text": [
+   "January 2027",
+   "Jan 2",
+   "Jan 8"
+  ]
+ },
+ "external_links": [
+  "www.facebook.com/sonyhall",
+  "instagram.com/sonyhall",
+  "www.tiktok.com/@sony.hall",
+  "www.youtube.com/@sonyhall",
+  "open.spotify.com/user/bvz9ityjcp80d6fvvnftks9cc",
+  "www.threads.net/@sonyhall",
+  "x.com/sonyhall",
+  "www.toasttab.com/sony-hall-235-west-46th-street/giftcards",
+  "www.ticketmaster.com/event/0000652ECFC2E245",
+  "www.ticketmaster.com/event/0000652EDC060897",
+  "www.ticketmaster.com/event/0000655DD29EDB6F",
+  "www.ticketmaster.com/event/00006547F6E3D95D",
+  "joonbug.com/newyork/newyearseve/sony-hall-nightclub-new-years-eve-party-nyc",
+  "lnk.bio/sonyhall",
+  "www.ticketmaster.com/event/000064BAF928A9DE",
+  "feverup.com/m/853369",
+  "feverup.com/m/776739",
+  "www.ticketmaster.com/event/00006571D105B89F",
+  "www.google.com/maps/place/Sony+Hall/@40.759608,-73.9897703,17z/data=!3m1!4b1!4m6!3m5!1s0x89c25",
+  "project13.com"
+ ],
+ "iframes": [
+  "https://i.ticketweb.com/i/index.php?gcid=&v=4.6.0"
+ ]
+}
