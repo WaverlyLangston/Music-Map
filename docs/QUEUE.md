@@ -96,7 +96,7 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | gr-d2 | DICE drafts that need the venue list's "Load more": Xanadu `v_90013d986e92` (12 of 44 Jan–Feb shows read), Somewhere Nowhere `v_f083a72427a5` (20 of 25). The collector reads only the first 30 events of a DICE venue page | cloud | browser | open | Find DICE's load-more request (watch the browser's network calls), add it as an opt-in `dice_venue` option, two runs, re-check. Also affects any accepted DICE venue with >30 upcoming events (the run logs 'list cut at 30') |
 | gr-d3 | Knockdown Center `v_d342460d09d7` (DICE) | cloud | browser | done 2026-12-23 | Accepted after re-run + v7 lineup order |
 | w-dice-order | DICE rules settled by Waverly 2026-12-23: non-headliners in page order; $0-only (RSVP) tickets marked free; start = the doors time when DICE shows only doors | Waverly | — | done 2026-12-23 | `dice_venue` v7 (replaces checker rule pd1); checkers score DICE this way from now on |
-| lock-rebuild | Map rebuild lock (see header) | any | — | checked-out cloud genre-round, 2026-12-23 08:00 UTC | DICE v7 + Knockdown rebuild |
+| lock-rebuild | Map rebuild lock (see header) | any | — | open | Last: cloud genre-round 2026-12-23 (DICE v7 + Knockdown), deployed |
 
 ## 4. New venues
 ### On platforms with a collector (config only)
