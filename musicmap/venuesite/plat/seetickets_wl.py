@@ -18,6 +18,9 @@ filter reads the whole page text; opt-in `lineup_from_title: true` splits a titl
 B + More' into names when the page gives no lineup ('special guest(s)', 'more', 'surprise headliner' left out).
 v5: such a DICE page is known by its canonical dice.fm/event link, and its event is read from pageProps.event or
 the page's initialState.event (with its lineup), as `dice_venue` does.
+v6: a venue's See Tickets list can hold shows it presents elsewhere (Baby's All Right presents at Woodhaven House):
+the JSON-LD location (or the page's Location box) is kept in extras, and opt-in `location_rx` drops events whose
+location does not match it.
 Config: `wl_key` (e.g. BabysAllRightBrooklyn); optional `max_pages` (default 12).
 """
 from __future__ import annotations
@@ -31,7 +34,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 5
+VERSION = 6
 BASE = "https://wl.seetickets.us"
 
 
@@ -108,6 +111,10 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
         if am:
             age = "all ages" if am.group(0).lower().startswith("all") else am.group(1) + "+"
             break
+    loc = ((ev or {}).get("location") or {}).get("name") if isinstance((ev or {}).get("location"), dict) else None
+    if not loc:
+        lb = soup.select_one(".event-page-location h5")
+        loc = lb.get_text(" ", strip=True) if lb else None
     perfs = [p.get("name") for p in ((ev or {}).get("performer") or []) if isinstance(p, dict) and p.get("name")]
     basis = "platform_lineup"
     if not perfs:
@@ -126,7 +133,7 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
                            for i, n in enumerate(perfs)],
             "event_url": url.split("?")[0], "ticket_url": url.split("?")[0], "ticket_platform": "seetickets",
             "source_event_id": card.get("id"), "source_url": url, "fetched_at": fetched_at,
-            "description": mtxt or None}
+            "description": mtxt or None, "extras": {"seetickets_location": loc}}
 
 
 def _is_dice(body: str) -> bool:

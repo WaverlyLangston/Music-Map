@@ -294,3 +294,10 @@ def test_seetickets_title_lineup():
     assert st.title_lineup("C86'd #26 - Alyvia, Wellness, Silk, Elegy For Lenore + More") == ["Alyvia", "Wellness", "Silk", "Elegy For Lenore"]
     assert st.title_lineup("PÚBLICA, KANAL NULA, SATURNISM, SPECIAL GUEST") == ["PÚBLICA", "KANAL NULA", "SATURNISM"]
     assert st.title_lineup("Surprise Headliner + Josephine Network + Kurt Baker & The 3 A.M's") == ["Josephine Network", "Kurt Baker & The 3 A.M's"]
+
+
+def test_seetickets_location_kept():
+    from musicmap.venuesite.plat import seetickets_wl as st
+    c = {"date": "2027-01-08", "url": "u", "title": "X", "id": "1"}
+    h = '<script type="application/ld+json">{"@type":"MusicEvent","name":"X","startDate":"2027-01-08T19:00","location":{"name":"Woodhaven House"}}</script>'
+    assert st.event(h, c, "u", None)["extras"]["seetickets_location"] == "Woodhaven House"

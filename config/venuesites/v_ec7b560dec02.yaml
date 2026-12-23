@@ -1,7 +1,7 @@
 # Baby's All Right: genre round 2026-12-23 (rock / indie, DIY (volume 29)). Accepted 2026-12-23 (checker, 36/36).
 venue_id: v_ec7b560dec02
 name: Baby's All Right
-config_version: 2
+config_version: 3
 status: accepted
 min_interval: 2.0
 sources:
@@ -9,5 +9,6 @@ sources:
     tier: 2
     url_role: ticketing
     wl_key: BabysAllRightBrooklyn
+    location_rx: "baby'?s all right"   # the list can hold shows the venue presents elsewhere
     exclude_title_all: '^HR with Liza Banks and Rachel Coster\s*$'   # checker: a comedy residency (per its poster)
     note: See Tickets white-label list, then each event page (JSON-LD show time, lineup, price with fees; doors; age).
