@@ -1,5 +1,5 @@
 /**
- * Map interactions: fade on pan, reset, tap a dot (route + card + sheet), tap empty map, search zoom (address and
+ * Map interactions: routes stay on pan, reset, tap a dot (route + detail card), tap empty map, search zoom (address and
  * venue), friendly message for places outside NYC, "show on map" from the search page.
  */
 import { test, expect, ASTOR, VENUE, useLocation, url, waitComposed, settle, snapshot, view, layoutSeq, toPage, tapAt, cardOverlaps, metersBetween, shot, type Snapshot, type Pt } from './helpers';
@@ -25,7 +25,7 @@ test.beforeEach(async ({ context, page }) => {
   await waitComposed(page);
 });
 
-test('pan fades the composition; dots glow; reset brings the first-load view back', async ({ page }, info) => {
+test('pan keeps the routes; dots glow; reset brings the first-load view back', async ({ page }, info) => {
   const first = await snapshot(page);
   const v0 = (await view(page))!;
   const box = (await page.locator('#page-map .map-root').boundingBox())!;
@@ -37,13 +37,14 @@ test('pan fades the composition; dots glow; reset brings the first-load view bac
   await page.mouse.up();
   await page.waitForTimeout(800);
   const s = await snapshot(page);
-  expect(s.shown, 'composition hidden after a pan').toBe(false);
-  await expect(page.locator('.map-overlay')).toHaveClass(/is-hidden/);
-  expect(await page.locator('.map-overlay').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
+  expect(s.shown, 'highlighted routes stay after a pan').toBe(true);
+  expect(s.items.map((i) => i.id)).toEqual(first.items.map((i) => i.id));
+  await expect(page.locator('.map-overlay')).not.toHaveClass(/is-hidden/);
+  expect(metersBetween(s.camera.center, first.camera.center), 'the map moved').toBeGreaterThan(20);
   const glow = await page.evaluate(() => (window as any).__tunedin.engine.map.getPaintProperty('dots-glow', 'circle-opacity'));
   expect(glow, 'dots glow in browse mode').toBeGreaterThan(0.3);
   const routeOpacity = await page.evaluate(() => (window as any).__tunedin.engine.map.getPaintProperty('route', 'line-opacity'));
-  expect(routeOpacity, 'routes faded').toBe(0);
+  expect(routeOpacity, 'routes still drawn').toBe(1);
   await shot(page, info, 'browse-after-pan');
 
   const seq = s.layoutSeq;
@@ -58,7 +59,7 @@ test('pan fades the composition; dots glow; reset brings the first-load view bac
   expect(metersBetween(r.camera.center, first.camera.center), 'reset: same centre as first load').toBeLessThan(60);
 });
 
-test('tap a dot: route, card and dot sheet; tap empty map closes them', async ({ page, isMobile }, info) => {
+test('tap a dot: route and detail card; tap empty map closes them', async ({ page, isMobile }, info) => {
   const s = await snapshot(page);
   const v = (await view(page))!;
   // a venue with shows today that is not in the composition (else any composition venue)
@@ -68,7 +69,7 @@ test('tap a dot: route, card and dot sheet; tap empty map closes them', async ({
   expect(target, 'a tappable dot').toBeTruthy();
   await tapAt(page, await toPage(page, target.at), isMobile);
   const sheet = page.getByRole('dialog', { name: VENUE.get(target.id)!.name });
-  await expect(sheet, 'dot sheet opens').toBeVisible();
+  await expect(sheet, 'detail card opens').toBeVisible();
   await page.waitForFunction(([id, seq]) => { const t = (window as any).__tunedin.snapshot(); return t.layoutSeq > seq && t.items.length === 1 && t.items[0].id === id && t.cards.length === 1; }, [target.id, s.layoutSeq] as const, { timeout: 30_000 });
   await settle(page);
   const t = await snapshot(page);
@@ -77,15 +78,11 @@ test('tap a dot: route, card and dot sheet; tap empty map closes them', async ({
   expect(t.cards[0].id).toBe(target.id);
   const ov = cardOverlaps(t);
   expect.soft(ov.hard, 'tapped card: no overlaps').toEqual([]);
-  // the card and the dot stay above the half sheet
-  const sb = (await sheet.boundingBox())!;
-  const mb = (await page.locator('#page-map .map-root').boundingBox())!;
-  expect.soft(t.cards[0].y + t.cards[0].h + mb.y, 'card above the sheet').toBeLessThanOrEqual(sb.y + 1);
   // sheet lists today's events at that venue, in start order
   const today = new Set(v.todayEvents);
-  expect(await sheet.locator('.event-list > li article').count()).toBeGreaterThan(0);
+  expect(await sheet.locator('.dcard-list article').count()).toBeGreaterThan(0);
   void today;
-  await shot(page, info, 'tap-dot-sheet');
+  await shot(page, info, 'tap-dot-card');
 
   const spot = emptySpot(t);
   expect(spot, 'an empty spot to tap').toBeTruthy();

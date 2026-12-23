@@ -1,78 +1,117 @@
 /**
- * `?details=card` (src/state/details.ts): tapping a venue opens one docked card at the bottom centre instead of the
- * dot sheet; the route (origin, destination, walking line, tube) is framed in the space above the card. Screenshots
- * of the composition with the shallower tubes, the docked card for a venue reached by train if there is one, and
- * for the farthest walk.
+ * A tapped venue (Waverly, 2026-12-23): its card on the map grows to show the details (no bottom sheet), the camera
+ * centres the route without ever zooming out, and the highlighted route stays while the user pans and zooms.
  */
-import { test, expect, useLocation, url, waitComposed, settle, snapshot, toPage, tapAt, shot, VENUE, type Snapshot } from './helpers';
+import { test, expect, useLocation, url, waitComposed, settle, snapshot, toPage, tapAt, shot, cardOverlaps, chromeRects, rectsIntersect, VENUE, type Snapshot } from './helpers';
 
 const NOW = '2026-12-12T19:00';
+type P = import('@playwright/test').Page;
 
 test.beforeEach(async ({ context, page }) => {
   await useLocation(context, 'astor');
-  await page.goto(url(NOW, '&details=card'));
+  await page.goto(url(NOW));
   await waitComposed(page);
 });
 
-async function openCard(page: import('@playwright/test').Page, s: Snapshot, id: string, touch: boolean) {
-  const it = s.items.find((i) => i.id === id)!;
-  await tapAt(page, await toPage(page, it.at), touch);
+async function tapVenue(page: P, s: Snapshot, id: string, touch: boolean) {
+  await tapAt(page, await toPage(page, s.dots.find((d) => d.id === id)!.at), touch);
   const card = page.locator('#page-map .dcard');
-  await expect(card, 'docked card opens').toBeVisible();
-  await expect(card.getByRole('heading', { name: VENUE.get(id)!.name })).toBeVisible();
   await page.waitForFunction(([id, seq]) => {
     const t = (window as any).__tunedin;
     const x = t.snapshot();
-    return x.layoutSeq > seq && x.items.length === 1 && x.items[0].id === id && x.cards.length === 0 && !t.engine.map.isMoving();
+    return x.layoutSeq > seq && x.items.length === 1 && x.items[0].id === id && x.routes.length === 1 && x.cards.length === 1 && !t.engine.map.isMoving();
   }, [id, s.layoutSeq] as const, { timeout: 30_000 });
+  await expect(card.getByRole('heading', { name: VENUE.get(id)!.name })).toBeVisible();
   await settle(page);
   return card;
 }
 
-test('details=card: no sheet, one docked card, route centred above it', async ({ page, isMobile }, info) => {
-  const s = await snapshot(page);
-  await shot(page, info, 'card-mode-composition');
-  const byTrain = s.items.find((i) => i.train && !i.here);
-  const farthest = [...s.items].filter((i) => !i.here).sort((a, b) => (b.walkMin ?? 0) - (a.walkMin ?? 0))[0];
-  const picks = [...new Set([byTrain?.id, farthest?.id].filter(Boolean) as string[])];
-  expect(picks.length, 'a venue to tap').toBeGreaterThan(0);
-  for (const [k, id] of picks.entries()) {
-    const before = k === 0 ? s : await snapshot(page);
-    if (k > 0) {
+async function drag(page: P, dx: number, dy: number) {
+  const box = (await page.locator('#page-map .map-root').boundingBox())!;
+  const x = box.x + 24, y = box.y + box.height * 0.8;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(x + (dx * i) / 10, y + (dy * i) / 10);
+  await page.mouse.up();
+  await page.waitForTimeout(900);
+}
+
+const routeOpacity = (page: P) => page.evaluate(() => (window as any).__tunedin.engine.map.getPaintProperty('route', 'line-opacity'));
+
+test('tap a dot: details on the map card, no sheet, route centred, never zoomed out', async ({ page, isMobile }, info) => {
+  const s0 = await snapshot(page);
+  await shot(page, info, 'card-composition');
+  const ids = s0.items.filter((i) => !i.here).map((i) => i.id);
+  const more = s0.dots.filter((d) => !d.comp && d.at[1] > 160 && d.at[1] < s0.H - 90 && d.at[0] > 10 && d.at[0] < s0.W - 10
+    && !s0.cards.some((c) => d.at[0] > c.x - 24 && d.at[0] < c.x + c.w + 24 && d.at[1] > c.y - 24 && d.at[1] < c.y + c.h + 24)).slice(0, 1).map((d) => d.id);
+  for (const [k, id] of [...more, ...ids].entries()) {
+    if (k) {
+      const seq = (await snapshot(page)).layoutSeq;
       await page.locator('#page-map .dcard').getByRole('button', { name: 'Close' }).click();
-      await expect(page.locator('#page-map .dcard')).toBeHidden();
-      await waitComposed(page, before.layoutSeq);
+      await waitComposed(page, seq);
     }
-    const s0 = await snapshot(page);
-    const card = await openCard(page, s0, id, isMobile);
-    await expect(page.locator('#page-map .sheet'), 'no dot sheet').toHaveCount(0);
+    const s = await snapshot(page);
+    const card = await tapVenue(page, s, id, isMobile);
+    const name = VENUE.get(id)!.name;
+    await expect(page.locator('#page-map .sheet'), 'no bottom sheet').toHaveCount(0);
     const t = await snapshot(page);
-    const mb = (await page.locator('#page-map .map-root').boundingBox())!;
-    const cb = (await card.boundingBox())!;
-    const cardTop = cb.y - mb.y;
-    expect.soft(cb.height, 'card at most 40% of the map height').toBeLessThanOrEqual(t.H * 0.4 + 1);
-    expect.soft(Math.abs(cb.x - mb.x + cb.width / 2 - t.W / 2), 'card centred').toBeLessThan(2);
-    const sb = (await page.locator('.map-search-wrap .searchbar').boundingBox())!;
-    const top = sb.y + sb.height - mb.y;
-    const inFree = (p: [number, number]) => p[0] >= 0 && p[0] <= t.W && p[1] >= top && p[1] <= cardTop;
-    expect.soft(t.origin && inFree(t.origin), 'origin between the search bar and the card').toBe(true);
-    expect.soft(inFree(t.items[0].at), 'destination between the search bar and the card').toBe(true);
-    const line = t.routes[0]?.line ?? [];
-    expect.soft(line.filter((p) => !inFree(p)).length, 'walking route above the card').toBe(0);
-    for (const tube of t.tubes) expect.soft(tube.pipe.filter((p) => p[1] > cardTop).length, `${tube.ref} tube above the card`).toBe(0);
-    // the route reads big: its on-screen extent fills a good part of the free area
-    const pts = [t.origin!, t.items[0].at, ...line];
-    const w = Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0]));
-    const h = Math.max(...pts.map((p) => p[1])) - Math.min(...pts.map((p) => p[1]));
-    // centred left to right: the drawn route (walk, tube) leaves about the same margin on both sides
-    const drawn = [...pts, ...t.tubes.flatMap((tb) => tb.pipe)];
-    const dl = Math.min(...drawn.map((p) => p[0])), dr = t.W - Math.max(...drawn.map((p) => p[0]));
-    expect.soft(Math.abs(dl - dr), `route centred left to right (margins ${Math.round(dl)} and ${Math.round(dr)} px)`).toBeLessThan(Math.max(40, t.W * 0.15));
-    info.annotations.push({ type: 'route extent', description: `${VENUE.get(id)!.name}: ${Math.round(w)}×${Math.round(h)} px in ${t.W}×${Math.round(cardTop - top)} free; zoom ${t.camera.zoom.toFixed(2)}; train ${t.items[0].train?.ref ?? 'none'}` });
-    await shot(page, info, k === 0 && byTrain ? 'card-details-train' : 'card-details-walk');
+    expect(t.camera.zoom, `${name}: not zoomed out`).toBeGreaterThanOrEqual(s.camera.zoom - 0.01);
+    const c = t.cards[0];
+    expect.soft(c.x >= 0 && c.y >= 0 && c.x + c.w <= t.W && c.y + c.h <= t.H, `${name}: card on screen`).toBe(true);
+    expect.soft(c.w * c.h, `${name}: card under a quarter of the map`).toBeLessThan(t.W * t.H * 0.25);
+    for (const r of await chromeRects(page)) expect.soft(rectsIntersect(r, c), `${name}: card clear of the controls`).toBe(false);
+    expect.soft(cardOverlaps(t).hard, `${name}: card covers no route or dot of its own`).toEqual([]);
+    const v = t.items[0].at;
+    expect.soft(v[0] > 0 && v[0] < t.W && v[1] > 0 && v[1] < t.H, `${name}: venue on screen`).toBe(true);
+    const pts = [t.origin!, ...t.routes[0].line];
+    const cx = (Math.min(...pts.map((p) => p[0])) + Math.max(...pts.map((p) => p[0]))) / 2;
+    if (!t.tubes.length) expect.soft(Math.abs(cx - t.W / 2), `${name}: route centred left to right`).toBeLessThan(t.W * 0.12);
+    expect.soft(await card.locator('.dcard-ev').count()).toBeGreaterThan(0);
+    info.annotations.push({ type: 'tap', description: `${name}: zoom ${s.camera.zoom.toFixed(2)} → ${t.camera.zoom.toFixed(2)}, card ${c.w}×${c.h} in ${t.W}×${t.H}` });
+    await shot(page, info, `card-tap-${k}`);
   }
-  // Escape (focus is on the card) closes it
   await page.locator('#page-map .dcard').focus();
   await page.keyboard.press('Escape');
   await expect(page.locator('#page-map .dcard')).toBeHidden();
+});
+
+test('the highlighted route stays while the map is panned and zoomed', async ({ page, isMobile }, info) => {
+  const s = await snapshot(page);
+  const id = s.items.find((i) => !i.here)!.id;
+  await tapVenue(page, s, id, isMobile);
+  const same = async (what: string) => {
+    const t = await snapshot(page);
+    expect(t.shown && t.items.length === 1 && t.items[0].id === id && t.routes.length === 1, `${what}: route kept`).toBe(true);
+    expect(await routeOpacity(page), `${what}: route drawn`).toBe(1);
+    expect(await page.locator('.map-overlay').evaluate((e) => getComputedStyle(e).opacity), `${what}: card and labels drawn`).toBe('1');
+    await expect(page.locator('#page-map .dcard')).toHaveCount(1);
+    return t;
+  };
+  await drag(page, 90, -60);
+  await same('pan');
+  await shot(page, info, 'card-after-pan');
+  const box = (await page.locator('#page-map .map-root').boundingBox())!;
+  await page.mouse.move(box.x + 24, box.y + box.height * 0.8);
+  if (!isMobile) for (const d of [600, -900]) {
+    const z = (await snapshot(page)).camera.zoom;
+    await page.mouse.wheel(0, d);
+    await page.waitForTimeout(1500);
+    const t = await same(`wheel ${d}`);
+    expect(Math.abs(t.camera.zoom - z)).toBeGreaterThan(0.2);
+  } else {
+    // double tap on empty map zooms in; its first tap must not close the route
+    const z = (await snapshot(page)).camera.zoom;
+    const p = [box.x + 24, box.y + box.height * 0.8] as const;
+    await page.touchscreen.tap(...p);
+    await page.touchscreen.tap(...p);
+    await page.waitForTimeout(1500);
+    const t = await same('double tap');
+    expect(t.camera.zoom, 'double tap zoomed in').toBeGreaterThan(z + 0.5);
+  }
+  await shot(page, info, 'card-after-zoom');
+  // another venue replaces it
+  const seq = (await snapshot(page)).layoutSeq;
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await waitComposed(page, seq);
+  await expect(page.locator('#page-map .dcard')).toHaveCount(0);
 });

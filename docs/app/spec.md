@@ -74,11 +74,14 @@ the date opens the device's date picker, up to the last date with data; "tonight
 origin, closes the dot sheet and redraws the composition with that night's shows. Kept for the session.
 
 ### Moving around
-- When the user pans or zooms, the composition fades: cards, route clearings, signs and tubes hide. The static stays,
-  and dots for every venue with events today glow through it.
+- **Highlighted routes stay (Waverly, 2026-12-23):** panning or zooming never hides them. Routes, tubes, cards and labels
+  move with the map (sized again after a zoom), and dots for every venue with events today light up as well. They go
+  away when another venue is tapped, a place is searched, the night changes, the view is reset or the card is closed.
 - **Tap a dot:** draw that venue's walking route and the subway option (changing lines when needed) when it is not
-  slower than walking (Waverly, 2026-12-11) from the current
-  origin, clear the static along it, show its card, and open the dot sheet. Tapping empty map closes them.
+  slower than walking (Waverly, 2026-12-11) from the current origin, clear the static along it and open its detail card
+  (below). The camera centres the route and **never zooms out**; it zooms in when there is room. A route too long for
+  the current zoom is centred as far as keeps the venue on screen. ("Show on map" from another page may zoom out to fit
+  the whole route.) Tapping empty map closes the card; a double tap only zooms.
 - **Reset button:** small, lower right above the nav bar. Returns to the first-load view: origin back to the user's
   location (or fallback point), search cleared, full composition redrawn.
 
@@ -92,15 +95,13 @@ origin, closes the dot sheet and redraws the composition with that night's shows
   it is). The view keeps the same span as the first-load view. Exception: if that span would contain more than 3
   events, zoom in to the nearest 3 (the first-load rule). Redraw the full composition from the new origin.
 
-### Dot sheet
-**Alternative to compare (Waverly, 2026-12-20; test-only switch `?details=card`, phone and provisional desktop):** no
-sheet. The tapped venue's map card expands into one card docked at the bottom centre (venue, address, walk and train,
-then each show: name, acts, time, price, sold out, link, star), at most about a third of the screen tall with the show
-list scrolling inside it. The camera frames the walking route, origin and destination (marked with a ring) in the
-space between the search bar and the card. Close button, Escape, back gesture or a tap on empty map close it.
+### Detail card (Waverly, 2026-12-23; replaces the bottom sheet and the docked `?details=card` test)
+There is no bottom sheet on the map. The tapped venue's own map card grows to show the details, beside its dot: about
+250 px wide on a phone (290 px on desktop) and at most about a third of the screen tall, with the show list scrolling
+inside. It never covers its own route or the controls when there is room. Close button, Escape, back gesture or a tap
+on empty map close it. The search and profile pages keep their event sheet; test-only layouts A/B keep their panels.
 
-Bottom sheet (half height, draggable to full). Header: venue name, address in small type. Then the venue's events
-today in start order, each with:
+Header: venue name, address in small type, walk and train. Then the venue's events today in start order, each with:
 - event name, when it isn't just the performer names
 - up to three performers, headliner first (then "+ N more")
 - start date and time
