@@ -10,8 +10,8 @@ disagreement), not an independent check.
 |---|---|---|---|---|---|---|---|---|
 | donyc | 458 | 100% | 457 | 98% | +0 | 1% | 2% |  |
 | venue_site | 420 | 100% | 419 | 99% | +0 | 0% | 1% |  |
-| songkick | 242 | 100% | 237 | 98% | +0 | 1% | 1% |  |
-| allevents | 181 | 100% | 0 |  |  |  |  |  |
+| songkick | 241 | 100% | 236 | 98% | +0 | 1% | 1% |  |
+| allevents | 184 | 100% | 0 |  |  |  |  |  |
 | ohmyrockness | 165 | 100% | 165 | 95% | +0 | 1% | 4% |  |
 | nycnoise | 4 | 100% | 4 | 100% | +0 | 0% | 0% |  |
 
@@ -21,4 +21,4 @@ disagreement), not an independent check.
 |---|---|---|---|
 | date | other_date | 6 | donyc 4, venue_site 4, eventbrite_api 2, eventbrite 2 |
 | date | unmerged_candidate | 28 | venue_site 24, donyc 16, songkick 11, eventbrite_api 2 |
-| start | other | 4 | songkick 4, donyc 3, venue_site 1 |
+| start | other | 5 | songkick 5, donyc 3, venue_site 2 |
