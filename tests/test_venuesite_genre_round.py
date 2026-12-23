@@ -401,3 +401,17 @@ def test_apollo_cards_and_details():
           '<a data-analytics="buy-ticket" href="https://www.ticketmaster.com/event/1">Buy</a>')
     d = ap.details(ev)
     assert d["doors open"] == "6:00 PM" and d["show starts"] == "7:00 PM" and "ages" not in d and d["where"].startswith("The Howard")
+
+
+def test_petes_calendar_parse():
+    from musicmap.venuesite.plat import petes_calendar as pc
+    h = ('<div class="CalendarStyles-module__tmvpPa__styledDate">January 2nd (Saturday)</div>'
+         '<div class="CalendarStyles-module__tmvpPa__event"><div class="CalendarStyles-module__tmvpPa__styledContentContainer">'
+         '<a href="https://www.instagram.com/looselipscomedy/"><h3 class="CalendarStyles-module__tmvpPa__styledTitle">Loose Lips Mic</h3></a>'
+         '<p class="CalendarStyles-module__tmvpPa__styledContent">3:30pm</p>'
+         '<p class="CalendarStyles-module__tmvpPa__styledContent">Loose Lips is a comedy open mic</p></div></div>'
+         '<div class="CalendarStyles-module__tmvpPa__event"><h3 class="CalendarStyles-module__tmvpPa__styledTitle">Ivan Rene</h3>'
+         '<p class="CalendarStyles-module__tmvpPa__styledContent">10pm</p></div>')
+    r = pc.parse(h, "u", None)
+    assert [(x["date"], x["time_text"], x["title"]) for x in r] == [("2027-01-02", "3:30pm", "Loose Lips Mic"), ("2027-01-02", "10pm", "Ivan Rene")]
+    assert r[0]["description"].startswith("Loose Lips") and pc.day_of("January 1st (Friday)").isoformat() == "2027-01-01"
