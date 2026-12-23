@@ -265,3 +265,11 @@ def test_arena_events_detail():
     assert [(x["date"], x["time_text"]) for x in r] == [("2027-01-03", "2:00PM"), ("2027-01-03", "7:00PM")]
     assert r[0]["title"] == "Harlem Globetrotters" and r[0]["ticket_url"].startswith("http://www.ticketmaster.com/event/")
     assert ae.detail_links('<a href=\\"https:\\/\\/www.barclayscenter.com\\/events\\/detail\\/x-2027 \\">', "https://www.barclayscenter.com/events") == ["https://www.barclayscenter.com/events/detail/x-2027"]
+
+
+def test_arena_doors_relative():
+    from musicmap.venuesite.plat import arena_events as ae
+    assert ae.doors_for(" 60 minutes prior to the scheduled start time", "7:00PM") == "6:00PM"
+    assert ae.doors_for("1 hour prior", "8:00PM") == "7:00PM"
+    assert ae.doors_for("Doors 6:30PM", "8:00PM") == "6:30PM"
+    assert ae.doors_for(None, "8:00PM") is None

@@ -5,7 +5,8 @@ List: `list_url` (e.g. .../events/category/concerts) gives the detail links; whe
 data-category, more come from events_ajax/<offset>?category=<id>&per_page=<increment> (JSON-wrapped HTML) until a
 page brings no new link or `max_pages` (default 8). Detail page: h1 title, h2 subtitle (tour name), one row per
 showing (li.entry in .showings: month, day, time), the year from the page's date block, the 'On Sale' ticket link,
-the doors text. A page with no showings list is read from its date block. No performers are invented from titles.
+the doors text (v2: "60 minutes prior to the scheduled
+start time" / "1 hour prior" becomes that showing's doors time). A page with no showings list is read from its date block. No performers are invented from titles.
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2
 MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                       "september", "october", "november", "december"], 1)}
 
@@ -32,6 +33,26 @@ def detail_links(body: str, base: str) -> list[str]:
         if urlsplit(u).netloc == host and u not in out:
             out.append(u)
     return out
+
+
+def doors_for(doors_text: str | None, time_text: str | None) -> str | None:
+    """A clock time stays as it is; 'N minutes/hours prior' is worked out from the showing's time."""
+    if not doors_text:
+        return None
+    t = re.search(r"\d{1,2}(?::\d\d)?\s*[AP]M", doors_text, re.I)
+    if t:
+        return t.group(0)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(minute|min|hour|hr)s?\s*(?:prior|before)", doors_text, re.I)
+    st = re.match(r"(\d{1,2})(?::(\d\d))?\s*([AP])M", time_text or "", re.I)
+    if not (m and st):
+        return None
+    mins = float(m.group(1)) * (60 if m.group(2).lower().startswith("h") else 1)
+    h = int(st.group(1)) % 12 + (12 if st.group(3).upper() == "P" else 0)
+    tot = h * 60 + int(st.group(2) or 0) - int(mins)
+    if tot < 0:
+        return None
+    hh, mm = divmod(tot, 60)
+    return f"{(hh % 12) or 12}:{mm:02d}{'PM' if hh >= 12 else 'AM'}"
 
 
 def detail(body: str, url: str, fetched_at: str | None) -> list[dict]:
@@ -62,7 +83,7 @@ def detail(body: str, url: str, fetched_at: str | None) -> list[dict]:
         own = s.select_one("a.tickets[href]")
         rows.append({"title": title, "subtitle": h2.get_text(" ", strip=True) if h2 else None,
                      "date": date(y, m, int(d)).isoformat(), "time_text": t.group(0) if t else None,
-                     "doors_text": doors.get_text(" ", strip=True) if doors else None,
+                     "doors_text": doors_for(doors.get_text(" ", strip=True) if doors else None, t.group(0) if t else None),
                      "ticket_url": (own or tix)["href"] if (own or tix) else None,
                      "ticket_platform": "ticketmaster" if (own or tix) and "ticketmaster" in (own or tix)["href"] else None,
                      "event_url": url, "source_url": url, "fetched_at": fetched_at, "performers": []})
