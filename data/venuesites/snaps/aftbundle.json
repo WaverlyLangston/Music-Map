@@ -1,0 +1,19 @@
+{
+ "url": "https://embed-list.aftontickets.com/assets/index-D1oD4qsZ.js",
+ "status": 200,
+ "final_url": "https://embed-list.aftontickets.com/assets/index-D1oD4qsZ.js",
+ "robots_disallowed": false,
+ "raw": {
+  "apiKey": []
+ },
+ "find": {
+  "https?://[a-zA-Z0-9.-]*afton[a-zA-Z0-9.-]*[a-zA-Z0-9/_.?=-]*": [
+   "https://aftontickets.com/api"
+  ],
+  "/v[0-9]/[a-zA-Z0-9/_-]*": [],
+  "/public/[a-zA-Z0-9/_-]*": []
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
