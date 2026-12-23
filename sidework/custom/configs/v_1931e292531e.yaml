@@ -1,0 +1,16 @@
+# SOB's (Sounds of Brazil): genre round 2026-12-23 (hip hop / soul / r&b #1, latin / caribbean #2; volume 26). Not vetted yet.
+venue_id: v_1931e292531e
+name: SOB's
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: eventbrite_org
+    tier: 2
+    url_role: ticketing
+    organizer_id: "17782286732"
+    organizer_url: https://www.eventbrite.com/o/sounds-of-brazil-sobs-17782286732
+    venue_match: "sob'?s|sounds of brazil"
+    charge_from_page: true
+    exclude_title: '\b(?:comedy|stand-?up|bingo|trivia|tournament|smash bros|sing-?along|dance class|workshop|brunch)\b'
+    note: "The venue's own Eventbrite organizer; minimum price from each event page. DJ parties are kept (music); dance classes, game nights and sing-along screenings are dropped."
