@@ -49,7 +49,8 @@ When a decision changes, update this file (and the Project doc) before building 
      small spaced capitals (DM Mono) after a small coral dot, set just beside the street, like a printed setlist.
      Vertical streets read bottom to top. Two alternatives can be compared with a test-only switch:
      `?labels=ticket` (an outlined ticket stub on the street) and `?labels=liner` (Instrument Serif italic).
-   - **Tubes:** 12 px across (was 16); drawn above water, parks and the static so each line keeps its colour along
+   - **Tubes:** one size on screen at every zoom, the size they first have when the routes are drawn (Waverly, 2026-12-23).
+     12 px across (was 16); drawn above water, parks and the static so each line keeps its colour along
      its whole length (it used to turn grey under rivers, parks and dense static).
    - **Tubes closer to the street (Waverly, 2026-12-20):** 9 px across and 48 px below the street (were 12 and 150), still
      three-dimensional with their bends up into the shafts; the floor glow, halo and grid are softer, so the tube is

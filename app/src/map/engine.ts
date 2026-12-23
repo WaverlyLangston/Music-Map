@@ -81,7 +81,7 @@ const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-
 const FADE_MS = 320;
 /** A tap on empty map waits this long, so the first tap of a double-tap zoom is not taken for "close". */
 const EMPTY_TAP_MS = 350;
-/** A user zoom of at least this much lays cards, labels and tubes out again for the new scale. */
+/** A user zoom of at least this much lays cards and labels out again for the new scale. */
 const RELAYOUT_ZOOM = 0.08;
 
 let protocolAdded = false;
@@ -122,6 +122,8 @@ export class MapEngine {
   private circles: { ref: string; at: LonLat }[] = [];
   private tubeNudges: [number, number][] = [];
   private tubeSpecs: TubeSpec[] = [];
+  /** Scale of the composition's first layout: the tubes keep that size on screen at every zoom. */
+  private tubeScale: { mPerPx: number; zoom: number } | null = null;
   private layoutQueued: 'idle' | 'soon' | null = null;
   private layoutZoom = 0;
   private emptyTap: ReturnType<typeof setTimeout> | undefined;
@@ -206,7 +208,7 @@ export class MapEngine {
     this.map.on('moveend', (e) => {
       if (this.solving) return;
       this.o.onCamera(this.camera());
-      // routes stay on screen while the user moves the map; after a zoom, cards, labels and tubes are sized again
+      // routes stay on screen while the user moves the map; after a zoom, cards and labels are placed again
       const user = !!(e as { originalEvent?: Event }).originalEvent;
       if (user && this.shown && Math.abs(this.map.getZoom() - this.layoutZoom) > RELAYOUT_ZOOM) this.queueLayout(true);
     });
@@ -502,6 +504,7 @@ export class MapEngine {
     (this.map.getSource('circles') as GeoJSONSource).setData({ type: 'FeatureCollection', features: [] });
     this.setLayerOpacity(0, 0);
     this.tubes?.fade(0, 0);
+    this.tubeScale = null;
     this.compAlpha = 0;
     this.shown = items.length > 0;
     if (this.tubeSpecs.length) void this.loadTubes();
@@ -591,6 +594,12 @@ export class MapEngine {
     const w = M[3] * P.x + M[7] * P.y + M[11] * P.z + M[15];
     const c = this.map.getContainer();
     return [((x / w + 1) / 2) * c.clientWidth, ((1 - y / w) / 2) * c.clientHeight];
+  }
+
+  /** Depth of the tubes in metres at the current zoom (constant on screen). */
+  private tubeDepth(): number {
+    const s = this.tubeScale;
+    return s ? TUBE_DEPTH_PX * s.mPerPx * 2 ** (s.zoom - this.map.getZoom()) : 0;
   }
 
   private pxPerM(p: LonLat): number {
@@ -704,14 +713,20 @@ export class MapEngine {
 
     // tubes: nudge each (≤ 60 m) so on screen it doesn't cover walking routes, then mark pipes, shafts, circles
     const center = this.origin ?? [map.getCenter().lng, map.getCenter().lat] as LonLat;
-    const mPerPx = 1 / Math.max(1e-6, this.pxPerM(center));
-    const depth = TUBE_DEPTH_PX * mPerPx;
+    const first = !this.tubeScale || this.tubeNudges.length !== this.tubeSpecs.length;
+    if (!this.tubeScale) {
+      const o = this.project(center);
+      const seen = o[0] >= 0 && o[1] >= 0 && o[0] <= W && o[1] <= H;
+      this.tubeScale = { mPerPx: seen ? 1 / Math.max(1e-6, this.pxPerM(center)) : this.metersPerPx(), zoom: map.getZoom() };
+    }
+    const depth = this.tubeDepth();
     const routeOcc = new Occupancy(W, H, 6);
     for (const l of routeScr) routeOcc.markLine(l, 12);
     // Tubes that share a station (e.g. two rides from the same stop) share their nudge, so they rise through one
     // shaft and one opening.
-    this.tubeNudges = [];
-    this.tubeSpecs.forEach((t, i) => {
+    // They keep it when the same composition is laid out again, so a zoom doesn't move them.
+    if (first) this.tubeNudges = [];
+    if (first) this.tubeSpecs.forEach((t, i) => {
       const ends = (x: TubeSpec) => [x.coords[0], x.coords[x.coords.length - 1]];
       const j = this.tubeSpecs.slice(0, i).findIndex((u) => ends(u).some((a) => ends(t).some((b) => meters(a, b) < 40)));
       this.tubeNudges.push(j >= 0 ? this.tubeNudges[j] : this.bestNudge(t, depth, routeOcc));
@@ -734,7 +749,7 @@ export class MapEngine {
         if (!this.circles.some((c) => c.ref === t.ref && meters(c.at, end) < 40)) this.circles.push({ ref: t.ref, at: end });
       }
     });
-    if (this.tubes) this.tubes.setTubes({ center, mPerPx }, this.tubeSpecs, this.tubeNudges);
+    if (this.tubes) this.tubes.setTubes({ center, ...this.tubeScale }, this.tubeSpecs, this.tubeNudges);
     void this.setCircles();
 
     // dots (every venue with shows today in view), you, pin
@@ -1048,8 +1063,7 @@ export class MapEngine {
    */
   debugSnapshot() {
     const W = this.map.getContainer().clientWidth, H = this.map.getContainer().clientHeight;
-    const center = this.origin ?? [this.map.getCenter().lng, this.map.getCenter().lat] as LonLat;
-    const depth = TUBE_DEPTH_PX / Math.max(1e-6, this.pxPerM(center));
+    const depth = this.tubeDepth();
     const pts = (l: LonLat[]) => l.map((p) => this.project(p));
     const tubes = this.tubeSpecs.map((t, i) => {
       const [dx, dy] = this.tubeNudges[i] ?? [0, 0];
@@ -1073,6 +1087,7 @@ export class MapEngine {
         .filter((d) => d.at[0] >= 0 && d.at[1] >= 0 && d.at[0] <= W && d.at[1] <= H),
       routes: this.items.filter((i) => i.route).map((i) => ({ id: i.id, line: pts(i.route!.coords), stubs: (i.route!.stubs ?? []).map(pts) })),
       tubes,
+      tubePx: this.tubes?.diameterPx ?? 0,
       cards: this.cards.map((c) => ({ id: c.id, ...rect(c.el) })),
       signs: this.signs.map((s) => ({ text: s.el.textContent, ...rect(s.el), center: this.project(s.at), angle: this.screenAngle(s.at, s.along), sw: s.el.offsetWidth, sh: s.el.offsetHeight })),
     };

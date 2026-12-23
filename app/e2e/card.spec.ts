@@ -2,7 +2,7 @@
  * A tapped venue (Waverly, 2026-12-23): its card on the map grows to show the details (no bottom sheet), the camera
  * centres the route without ever zooming out, and the highlighted route stays while the user pans and zooms.
  */
-import { test, expect, useLocation, url, waitComposed, settle, snapshot, toPage, tapAt, shot, cardOverlaps, chromeRects, rectsIntersect, VENUE, type Snapshot } from './helpers';
+import { test, expect, useLocation, url, waitComposed, settle, snapshot, toPage, tapAt, shot, cardOverlaps, chromeRects, rectsIntersect, metersBetween, todayIds, ASTOR, EVENTS, VENUE, type Snapshot } from './helpers';
 
 const NOW = '2026-12-12T19:00';
 type P = import('@playwright/test').Page;
@@ -114,4 +114,33 @@ test('the highlighted route stays while the map is panned and zoomed', async ({ 
   await page.getByRole('button', { name: 'Reset view' }).click();
   await waitComposed(page, seq);
   await expect(page.locator('#page-map .dcard')).toHaveCount(0);
+});
+
+test('subway tubes keep their size on screen while zooming', async ({ page }, info) => {
+  const s = await snapshot(page);
+  // a venue far enough away for a train
+  const far = VENUE.get([...new Set(EVENTS.filter((e) => todayIds(NOW).has(e.id)).map((e) => e.v))]
+    .map((id) => ({ id, d: metersBetween([VENUE.get(id)!.lon, VENUE.get(id)!.lat], [ASTOR.longitude, ASTOR.latitude]) }))
+    .filter((x) => x.d > 1800 && x.d < 3500).sort((a, b) => a.d - b.d)[0].id)!;
+  await page.evaluate((id) => (window as any).__tunedin.engine.o.onTapVenue(id), far.id);
+  await page.waitForFunction(([id, seq]) => { const t = (window as any).__tunedin.snapshot(); return t.layoutSeq > seq && t.items[0].id === id && t.tubes.length > 0 && t.tubePx > 0; }, [far.id, s.layoutSeq] as const, { timeout: 30_000 });
+  await settle(page);
+  await shot(page, info, 'tubes-0');
+  const mid = await page.evaluate(() => { const e = (window as any).__tunedin.engine; const c = e.tubeSpecs[0].coords; return { c: c[Math.floor(c.length / 2)], n: JSON.stringify(e.tubeNudges), z: e.map.getZoom() }; });
+  for (const dz of [0.2, 0.9, 2, -1, -2]) {
+    const px = await page.evaluate(async ({ c, z }) => {
+      const m = (window as any).__tunedin.engine.map;
+      const seen: number[] = [];
+      const on = () => seen.push((window as any).__tunedin.snapshot().tubePx);
+      m.on('render', on);
+      m.easeTo({ center: c, zoom: z, duration: 500 }, { originalEvent: new Event('wheel') });
+      await new Promise((r) => m.once('moveend', () => setTimeout(r, 1200)));
+      m.off('render', on);
+      return [Math.min(...seen), Math.max(...seen), seen.length];
+    }, { c: mid.c, z: mid.z + dz });
+    expect(px[0], `zoom ${dz}: thinnest`).toBeGreaterThan(8.9);
+    expect(px[1], `zoom ${dz}: thickest`).toBeLessThan(9.1);
+    expect(await page.evaluate(() => JSON.stringify((window as any).__tunedin.engine.tubeNudges)), 'the tube does not shift').toBe(mid.n);
+    await shot(page, info, `tubes-${dz}`);
+  }
 });
