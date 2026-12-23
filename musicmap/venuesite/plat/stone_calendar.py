@@ -5,6 +5,8 @@ span.calendarname (the set's name: 'TRIO', 'SHELLEY HIRSCH AND FRIENDS'), span.t
 instrument in parentheses), span.description. `month=N` counts months from the current one (0 = this month).
 Config: `base_url` (default http://www.thestonenyc.com/calendar.php), optional `months` (offsets; default: the
 window's months worked out from today). A night with two times gives one event per time.
+v2: the page is Windows-1252, read as bytes and decoded so (accented names); times like '8:30 & 10 pm' share
+the last am/pm.
 """
 from __future__ import annotations
 
@@ -15,7 +17,7 @@ from bs4 import BeautifulSoup
 
 from .. import adapters as AD
 
-VERSION = 1
+VERSION = 2
 PLAYER = re.compile(r"\s*([^()]+?)\s*\(([^)]*)\)")
 
 
@@ -27,6 +29,17 @@ def players(text: str) -> list[dict]:
         if nm and len(nm) < 80:
             out.append({"name": nm, "instrument": m.group(2).strip(), "role": "unknown", "name_basis": "page_lineup"})
     return out
+
+
+def split_times(t: str) -> list[str]:
+    """'8:30 pm' -> ['8:30 pm']; '8:30 & 10 pm' -> ['8:30 pm', '10 pm']; no am/pm anywhere -> pm (evening sets)."""
+    t = t or ""
+    nums = re.findall(r"(\d{1,2}(?::\d\d)?)\s*([ap])?\.?m?\b", t, re.I)
+    nums = [(n, ap) for n, ap in nums if re.fullmatch(r"\d{1,2}(?::\d\d)?", n) and int(n.split(":")[0]) <= 12]
+    if not nums:
+        return []
+    last = next((ap for _, ap in reversed(nums) if ap), "p")
+    return [f"{n} {(ap or last).lower()}m" for n, ap in nums]
 
 
 def parse(html: str, year: int, month: int, page_url: str, fetched_at: str | None) -> list[dict]:
@@ -48,7 +61,7 @@ def parse(html: str, year: int, month: int, page_url: str, fetched_at: str | Non
     for c in out:
         if not (c["title"] or c["text"]):
             continue
-        times = re.findall(r"\d{1,2}(?::\d\d)?\s*[ap]\.?m", c["times"], re.I) or [None]
+        times = split_times(c["times"]) or [None]
         for t in times:
             items.append({"title": c["title"] or c["text"], "date": c["date"], "time_text": t,
                           "performers": players(c["text"]), "performers_text": c["text"] or None,
@@ -65,11 +78,12 @@ def collect(ctx, cfg: dict) -> list[dict]:
         off = (y - today.year) * 12 + (m - today.month)
         if off < 0:
             continue
-        p = ctx.get(f"{base}?month={off}")
-        if not p.ok:
-            ctx.stats["errors"].append(f"stone_calendar: {p.status} month={off}")
+        u = f"{base}?month={off}"
+        b = ctx.get_bytes(u)
+        if not b:
+            ctx.stats["errors"].append(f"stone_calendar: no page month={off}")
             continue
-        got = parse(p.body, y, m, p.url, p.fetched_at)
+        got = parse(b.decode("cp1252", errors="replace"), y, m, u, None)
         if not got:
             ctx.stats["errors"].append(f"stone_calendar: no nights read for {y}-{m:02d}")
         items += got

@@ -204,3 +204,10 @@ def test_p13_show_page_two_times():
     assert [(r["date"], r["time_text"], r["ticket_url"][-2:]) for r in rows] == [("2027-02-03", "7:00pm", "A1"), ("2027-02-03", "9:30pm", "A2")]
     assert rows[0]["price_min"] == 39.5 and rows[0]["age_text"] == "all ages" and rows[0]["performers"][0]["name"] == "The Sergio Mendes Band"
     assert ps._plat("https://feverup.com/m/1") == "fever"
+
+
+def test_stone_split_times():
+    from musicmap.venuesite.plat import stone_calendar as sc
+    assert sc.split_times("8:30 pm") == ["8:30 pm"]
+    assert sc.split_times("8:30 & 10 pm") == ["8:30 pm", "10 pm"]
+    assert sc.split_times("") == []
