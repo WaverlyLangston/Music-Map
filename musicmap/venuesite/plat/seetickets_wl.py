@@ -192,7 +192,8 @@ def _dice(q, card: dict) -> dict | None:
             st = _json.loads(st)
         except ValueError:
             st = None
-    ev = pp.get("event") or pp.get("eventData") or ((st or {}).get("event") if isinstance(st, dict) else None)
+    se = st.get("event") if isinstance(st, dict) else None
+    ev = pp.get("event") or pp.get("eventData") or (se.get("event") if isinstance(se, dict) and isinstance(se.get("event"), dict) else None)
     if not isinstance(ev, dict):
         m = re.search(r'rel="canonical" href="https://dice\.fm/event/([^"?]+)', q.body or "")
         ev = (_find_perm(st, m.group(1)) or _find_perm(pp, m.group(1))) if m else None
