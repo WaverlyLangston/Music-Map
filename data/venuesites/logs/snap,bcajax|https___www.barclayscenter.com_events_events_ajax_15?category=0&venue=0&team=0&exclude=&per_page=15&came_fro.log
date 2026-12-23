@@ -1,0 +1,30 @@
+== venuesite snap bcajax|https://www.barclayscenter.com/events/events_ajax/15?category=0&venue=0&team=0&exclude=&per_page=15&came_from_page=event-list-page|find:events/detail/[a-z0-9-]*|raw:m-date__month
+== venuesite snap bcdet|https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027|raw:ld.json|raw:event_date|raw:Doors|find:ticketmaster.com/[a-zA-Z0-9/_?=-]*|find:class=.[a-z_-]*(date|time)[a-z_-]*.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/__main__.py", line 87, in <module>
+    main(sys.argv[1:])
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/__main__.py", line 78, in main
+    snap(a)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/snap.py", line 36, in snap
+    out.setdefault("find", {})[rx] = list(dict.fromkeys(m.group(0)[:1500] for m in re.finditer(rx, body)))[:60]
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/__init__.py", line 224, in finditer
+    return _compile(pattern, flags).finditer(string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/__init__.py", line 307, in _compile
+    p = _compiler.compile(pattern, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_compiler.py", line 750, in compile
+    p = _parser.parse(p, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 979, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 460, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/_parser.py", line 864, in _parse
+    raise source.error("missing ), unterminated subpattern",
+re.error: missing ), unterminated subpattern at position 15
