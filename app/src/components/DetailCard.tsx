@@ -1,14 +1,11 @@
 /**
- * The docked detail card (`?details=card`, src/state/details.ts): the map's flat card for a tapped venue, expanded
- * and centred at the bottom of the map, as the only place for its details (no dot sheet). Venue name and address,
- * the walk (and the train when it is not slower), then the venue's shows of the night: name, acts, time, price,
- * sold out, link, star (and "attended?" once starred). Its height is capped; the show list scrolls inside it.
+ * The tapped venue's card on the map: the flat map card grown to hold its details. Venue name and address, the walk
+ * (and the train when it is not slower), then the venue's shows of the night: name, acts, time, price, sold out,
+ * link, star (and "attended?" once starred). Its height is capped; the show list scrolls inside it.
  *
- * Not modal: the map stays usable above it. Escape, the close button, the back gesture and a tap on empty map close
- * it (the page wires `onClose` to the same history layer the dot sheet uses).
+ * MapPage draws it into its own element and the map engine places that element beside the venue's dot. Not modal: the
+ * map stays usable around it. Escape, the close button, the back gesture and a tap on empty map close it.
  */
-import { useEffect, useRef } from 'preact/hooks';
-import type { RefObject } from 'preact';
 import { SaveControls } from './EventSheet';
 import { viewOf } from '../logic/events';
 import type { AppEvent, Venue } from '../data/load';
@@ -24,16 +21,11 @@ export interface DetailInfo {
 }
 
 interface Props {
-  open: boolean;
-  venue: Venue | null;
+  venue: Venue;
   events: AppEvent[];
-  info: DetailInfo | null;
+  info: DetailInfo;
   emptyNote?: string;
   onClose: () => void;
-  /** set to the card element, so the page can frame the route above it */
-  cardRef?: RefObject<HTMLElement>;
-  /** called after the card is drawn or changes height (px) */
-  onHeight?: (h: number) => void;
 }
 
 function TrainLine({ train }: { train: TrainOption }) {
@@ -51,33 +43,10 @@ function TrainLine({ train }: { train: TrainOption }) {
   );
 }
 
-export function DetailCard({ open, venue, events, info, emptyNote, onClose, cardRef, onHeight }: Props) {
-  const own = useRef<HTMLElement>(null);
-  const ref = cardRef ?? own;
-  const lastH = useRef(0);
-
-  // focus the card when it opens for a venue (keyboard and screen reader users land on it), without scrolling
-  useEffect(() => {
-    if (open && venue) ref.current?.focus({ preventScroll: true });
-  }, [open, venue?.id]);
-
-  // report height changes (the page reframes the route so it stays clear of the card)
-  useEffect(() => {
-    const el = ref.current;
-    if (!open || !el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => {
-      const h = Math.round(el.getBoundingClientRect().height);
-      if (Math.abs(h - lastH.current) > 8) { lastH.current = h; onHeight?.(h); }
-    });
-    ro.observe(el);
-    return () => { ro.disconnect(); lastH.current = 0; };
-  }, [open, !!venue]);
-
-  if (!open || !venue) return null;
-  const walk = info?.here ? 'you are here' : info?.walkMin != null ? `${Math.max(1, Math.round(info.walkMin))} min walk` : null;
+export function DetailCard({ venue, events, info, emptyNote, onClose }: Props) {
+  const walk = info.here ? 'you are here' : info.walkMin != null ? `${Math.max(1, Math.round(info.walkMin))} min walk` : null;
   return (
     <section
-      ref={ref as RefObject<HTMLElement>}
       class="dcard"
       role="dialog"
       aria-modal="false"
@@ -91,10 +60,10 @@ export function DetailCard({ open, venue, events, info, emptyNote, onClose, card
         <div class="dcard-headtext">
           <h2 class="dcard-name">{venue.name}</h2>
           {venue.address && <p class="dcard-addr">{venue.address}</p>}
-          {(walk || (info?.train && !info.here)) && (
+          {(walk || (info.train && !info.here)) && (
             <p class="dcard-way">
               {walk && <span>{walk}</span>}
-              {info?.train && !info.here && <TrainLine train={info.train} />}
+              {info.train && !info.here && <TrainLine train={info.train} />}
             </p>
           )}
         </div>
@@ -134,8 +103,6 @@ export function DetailCard({ open, venue, events, info, emptyNote, onClose, card
         })}
         {!events.length && <li class="faint dcard-none">{emptyNote ?? 'No more shows here today.'}</li>}
       </ol>
-      {/* on a phone the card covers the map's own attribution line, so the card carries it (detailcard.css) */}
-      <p class="dcard-attrib faint">© OpenStreetMap</p>
     </section>
   );
 }

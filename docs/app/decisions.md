@@ -214,3 +214,11 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   past the 2.4 km cap if it must (a long walk usually has a shorter train). Same on phone and desktop for now; every
   other venue with shows today stays on the map as a dot. Search keeps the home span unless it holds > 3 (→ nearest 3).
   Map and app design changes in this channel go straight to main (Waverly, 2026-12-21); collector/data work stays apart.
+- 2026-12-23 — **Waverly: highlighted routes stay on pan/zoom; no bottom sheet on the map; tapping never zooms out.**
+  (1) `onUserMove` no longer hides the composition; after a user zoom the engine lays cards, labels and tubes out again
+  without a fade (`RELAYOUT_ZOOM`), cards of off-screen venues keep their offset. Applies to the first-load routes and to
+  a tapped route. A tap on empty map waits 350 ms so a double-tap zoom does not close the card. Closing a card after
+  moving the map brings the first routes back without moving the camera. (2) The dot sheet and the docked
+  `?details=card` card are gone on phone and the provisional desktop layout: `DetailCard` is drawn by MapPage into one
+  element (`CompItem.card`) that the engine places like any map card. (3) `MapEngine.focus` centres the route with the
+  zoom at the tap as its lower limit (cap 16.2), keeping room for the card beyond the venue. e2e `card.spec.ts`.

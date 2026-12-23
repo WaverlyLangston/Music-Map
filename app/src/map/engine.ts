@@ -38,8 +38,8 @@ export interface CompItem {
   here?: boolean;
   route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][] } | null;
   train: TrainOption | null;
-  /** Draw no flat card for this item (its details are shown elsewhere, e.g. the docked detail card). */
-  noCard?: boolean;
+  /** A card element made by the page (the tapped venue's detail card), used instead of the small flat card. */
+  card?: HTMLElement;
 }
 
 export interface DotVenue {
@@ -62,6 +62,8 @@ export interface EngineOptions {
   onTapVenue: (id: string) => void;
   onTapEmpty: () => void;
   onUserMove: () => void;
+  /** The page's own card (CompItem.card) has been placed on the map. */
+  onCardPlaced?: (id: string) => void;
   onCamera: (c: CameraState) => void;
   /** Elements the cards must not cover (search bar, reset button, open sheet). */
   chrome: () => Element[];
@@ -77,10 +79,14 @@ export interface Insets {
 
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FADE_MS = 320;
+/** A tap on empty map waits this long, so the first tap of a double-tap zoom is not taken for "close". */
+const EMPTY_TAP_MS = 350;
+/** A user zoom of at least this much lays cards, labels and tubes out again for the new scale. */
+const RELAYOUT_ZOOM = 0.08;
 
 let protocolAdded = false;
 
-interface PlacedCard { id: string; el: HTMLElement; dx: number; dy: number; lead: [Pt, Pt]; at: LonLat }
+interface PlacedCard { id: string; el: HTMLElement; w: number; h: number; dx: number; dy: number; dotR: number; at: LonLat }
 /**
  * Street label style along the routes (2026-12-11: the green NYC street signs were dropped). Default 'setlist':
  * small spaced capitals after a coral dot, beside the street, like a printed setlist. Test-only alternatives for comparison:
@@ -116,7 +122,9 @@ export class MapEngine {
   private circles: { ref: string; at: LonLat }[] = [];
   private tubeNudges: [number, number][] = [];
   private tubeSpecs: TubeSpec[] = [];
-  private layoutQueued = false;
+  private layoutQueued: 'idle' | 'soon' | null = null;
+  private layoutZoom = 0;
+  private emptyTap: ReturnType<typeof setTimeout> | undefined;
   private solving = false;
   private styleReady: Promise<void>;
   private todayDots: DotVenue[] = [];
@@ -192,12 +200,17 @@ export class MapEngine {
     this.map.on('render', () => this.positionOverlay());
     this.map.on('movestart', (e) => {
       if (this.solving) return;
+      clearTimeout(this.emptyTap);
       if ((e as { originalEvent?: Event }).originalEvent) this.o.onUserMove();
     });
-    this.map.on('moveend', () => {
+    this.map.on('moveend', (e) => {
       if (this.solving) return;
       this.o.onCamera(this.camera());
+      // routes stay on screen while the user moves the map; after a zoom, cards, labels and tubes are sized again
+      const user = !!(e as { originalEvent?: Event }).originalEvent;
+      if (user && this.shown && Math.abs(this.map.getZoom() - this.layoutZoom) > RELAYOUT_ZOOM) this.queueLayout(true);
     });
+    for (const t of ['touchstart', 'mousedown'] as const) this.map.on(t, () => clearTimeout(this.emptyTap));
     this.map.on('click', (e) => this.onClick(e));
     // the container changes size with desktop layouts (column/panels) and window resizes: lay the composition out again
     this.map.on('resize', () => { if (this.shown) this.queueLayout(); });
@@ -228,7 +241,7 @@ export class MapEngine {
     this.map.triggerRepaint();
   }
 
-  /** A ring around the selected venue (used when its flat card is not drawn on the map). */
+  /** A ring around the tapped venue. */
   setDestination(p: LonLat | null): void {
     if (p) this.destMarker.setLngLat(p).addTo(this.map);
     else this.destMarker.remove();
@@ -396,6 +409,65 @@ export class MapEngine {
     else map.jumpTo({ ...end, pitch: PITCH, bearing: 0 });
   }
 
+  /**
+   * Centre a tapped venue's route: everything drawn for it (origin, venue, `extra` route vertices, `deep` tube slices)
+   * is centred in the screen minus `insets`, as close as it fits up to `maxZoom` but never further out than `minZoom`
+   * (the zoom the user was at). A route too long for that zoom is centred as far as keeps the venue on screen.
+   */
+  focus(origin: LonLat, venue: LonLat, insets: Insets, opts: { minZoom: number; maxZoom: number; extra?: LonLat[]; deep?: LonLat[][] }): void {
+    const map = this.map;
+    const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
+    const rect = { l: insets.left, t: insets.top, r: W - insets.right, b: H - insets.bottom };
+    if (rect.r - rect.l < 40 || rect.b - rect.t < 40) return;
+    const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: 0 };
+    const pts = [origin, venue, ...(opts.extra ?? [])];
+    const deep = (opts.deep ?? []).flat();
+    const drop = TUBE_DEPTH_PX * Math.sin((PITCH * Math.PI) / 180) + 8;
+    const shift = (dx: number, dy: number) => map.jumpTo({ center: map.unproject([W / 2 - dx, H / 2 - dy]) });
+    this.solving = true;
+    map.stop();
+    // centre everything at zoom z; true when it fits
+    const place = (z: number): boolean => {
+      map.jumpTo({ center: [(origin[0] + venue[0]) / 2, (origin[1] + venue[1]) / 2], zoom: z, pitch: PITCH, bearing: 0 });
+      let w = 0, h = 0;
+      for (let k = 0; k < 4; k++) {
+        let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+        const add = (p: LonLat, below: number) => {
+          const s = map.project(p);
+          l = Math.min(l, s.x); r = Math.max(r, s.x); t = Math.min(t, s.y); b = Math.max(b, s.y + below);
+        };
+        for (const p of pts) add(p, 0);
+        for (const p of deep) add(p, drop);
+        w = r - l; h = b - t;
+        const dx = (rect.l + rect.r) / 2 - (l + r) / 2, dy = (rect.t + rect.b) / 2 - (t + b) / 2;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) break;
+        shift(dx, dy);
+      }
+      return w <= rect.r - rect.l && h <= rect.b - rect.t;
+    };
+    let lo = Math.min(opts.minZoom, opts.maxZoom), hi = opts.maxZoom;
+    if (opts.minZoom >= opts.maxZoom) lo = hi = opts.minZoom;
+    if (place(lo)) {
+      for (let i = 0; i < 9 && hi - lo > 0.01; i++) {
+        const mid = (lo + hi) / 2;
+        if (place(mid)) lo = mid; else hi = mid;
+      }
+      place(lo);
+    } else {
+      for (let k = 0; k < 3; k++) {
+        const s = map.project(venue);
+        const dx = Math.max(rect.l, Math.min(rect.r, s.x)) - s.x, dy = Math.max(rect.t, Math.min(rect.b, s.y)) - s.y;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) break;
+        shift(dx, dy);
+      }
+    }
+    const end = { center: map.getCenter(), zoom: map.getZoom() };
+    map.jumpTo(start);
+    this.solving = false;
+    if (reduced()) map.jumpTo({ ...end, pitch: PITCH, bearing: 0 });
+    else map.easeTo({ ...end, pitch: PITCH, bearing: 0, duration: 600 });
+  }
+
   jumpTo(c: CameraState): void {
     this.map.jumpTo({ center: c.center, zoom: c.zoom, pitch: PITCH, bearing: 0 });
   }
@@ -411,7 +483,7 @@ export class MapEngine {
   // composition
 
   /** Show these items (routes, trains, cards, signs). The layout runs once the camera settles, then fades in. */
-  async setComposition(items: CompItem[]): Promise<void> {
+  async setComposition(items: CompItem[], soon = false): Promise<void> {
     await this.styleReady;
     this.items = items;
     this.compIds = new Set(items.map((i) => i.id));
@@ -433,19 +505,7 @@ export class MapEngine {
     this.compAlpha = 0;
     this.shown = items.length > 0;
     if (this.tubeSpecs.length) void this.loadTubes();
-    this.queueLayout();
-  }
-
-  /** Fade the composition out (user pan/zoom) or back in. */
-  setCompositionVisible(on: boolean): void {
-    if (on === this.shown) return;
-    this.shown = on;
-    if (on) this.queueLayout();
-    else this.applyVisibility();
-  }
-
-  get compositionVisible(): boolean {
-    return this.shown;
+    this.queueLayout(soon);
   }
 
   private loadTubes(): Promise<void> {
@@ -467,15 +527,17 @@ export class MapEngine {
     void this.loadTubes();
   }
 
-  private queueLayout(): void {
-    if (this.layoutQueued) return;
-    this.layoutQueued = true;
+  /** Lay out once the camera is still: when the map is idle (tiles drawn), or with `soon` on the next frame. */
+  private queueLayout(soon = false): void {
+    if (this.layoutQueued === 'soon' || (this.layoutQueued && !soon)) return;
+    const mine = (this.layoutQueued = soon ? 'soon' : 'idle');
     const run = () => {
-      this.layoutQueued = false;
-      if (this.map.isMoving()) { this.queueLayout(); return; }
+      if (this.layoutQueued !== mine) return; // a sooner one took over
+      this.layoutQueued = null;
+      if (this.map.isMoving()) { this.queueLayout(soon); return; }
       this.layout();
     };
-    this.map.once('idle', run);
+    this.map.once(soon ? 'render' : 'idle', run);
     this.map.triggerRepaint();
   }
 
@@ -592,12 +654,15 @@ export class MapEngine {
   // ------------------------------------------------------------------------------------------------------------
   // layout: tube nudges, line circles, signs, cards
 
-  private clearOverlay(): void {
-    for (const c of this.cards) c.el.remove();
+  /** `keep`: laying the same composition out again (no fade). A page-made card still in use stays attached, so it
+   * keeps its focus and scroll. */
+  private clearOverlay(keep = false): void {
+    for (const c of this.cards) if (!this.items.some((i) => i.card === c.el)) c.el.remove();
     for (const s of this.signs) s.el.remove();
     this.cards = [];
     this.signs = [];
     this.svg.innerHTML = '';
+    if (keep) return;
     this.overlay.classList.add('is-hidden');
     this.overlay.style.transitionDuration = '0ms';
   }
@@ -614,7 +679,10 @@ export class MapEngine {
     if (!this.shown) { this.applyVisibility(); return; }
     const map = this.map;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
-    this.clearOverlay();
+    const again = this.cards.length > 0;
+    const prev = new Map(this.cards.map((c) => [c.id, c]));
+    this.clearOverlay(again);
+    this.layoutZoom = map.getZoom();
     const occ = new Occupancy(W, H); // what cards must avoid
     const signOcc = new Occupancy(W, H); // what signs must avoid (they sit on their street)
     for (const r of this.chromeRects()) {
@@ -695,14 +763,22 @@ export class MapEngine {
       }
     }
 
-    // cards (several placement orders tried; the cheapest set wins); items marked noCard get none
-    const carded = this.items.filter((it) => !it.noCard);
-    const els = carded.map((it) => { const el = this.cardEl(it); this.overlay.appendChild(el); return el; });
-    const anchors = carded.map((it) => this.project([it.lon, it.lat]));
-    const placed = placeCards(occ, carded.map((it, i) => ({ anchor: anchors[i], w: els[i].offsetWidth, h: els[i].offsetHeight, dotR: it.here ? 13 : 9 })));
-    carded.forEach((it, i) => {
-      const p = placed[i], a = anchors[i];
-      this.cards.push({ id: it.id, el: els[i], dx: p.x - a[0], dy: p.y - a[1], lead: [[p.leader[0][0] - a[0], p.leader[0][1] - a[1]], [p.leader[1][0] - a[0], p.leader[1][1] - a[1]]], at: [it.lon, it.lat] });
+    // cards (several placement orders tried; the cheapest set wins). A venue off screen keeps its card where it was
+    // relative to the dot (above it at first), so it is there when the user moves back.
+    const dotR = (it: CompItem) => (it.here || it.card ? 14 : 9);
+    const els = this.items.map((it) => {
+      const el = it.card ?? this.cardEl(it);
+      if (el.parentNode !== this.overlay) this.overlay.appendChild(el);
+      return el;
+    });
+    const anchors = this.items.map((it) => this.project([it.lon, it.lat]));
+    const onScreen = anchors.map((a) => a[0] >= 0 && a[1] >= 0 && a[0] <= W && a[1] <= H);
+    const near = this.items.map((_, i) => i).filter((i) => onScreen[i]);
+    const placed = placeCards(occ, near.map((i) => ({ anchor: anchors[i], w: els[i].offsetWidth, h: els[i].offsetHeight, dotR: dotR(this.items[i]) })));
+    this.items.forEach((it, i) => {
+      const w = els[i].offsetWidth, h = els[i].offsetHeight, k = near.indexOf(i), old = prev.get(it.id);
+      const d: Pt = k >= 0 ? [placed[k].x - anchors[i][0], placed[k].y - anchors[i][1]] : old ? [old.dx, old.dy] : [-w / 2, -h - dotR(it) - 12];
+      this.cards.push({ id: it.id, el: els[i], w, h, dx: d[0], dy: d[1], dotR: dotR(it), at: [it.lon, it.lat] });
     });
     for (let i = 0; i < this.cards.length; i++) {
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -712,6 +788,18 @@ export class MapEngine {
     this.applyVisibility();
     this.layoutSeq++;
     if (this.firstLayoutAt == null) this.firstLayoutAt = performance.now();
+    for (const it of this.items) if (it.card) this.o.onCardPlaced?.(it.id);
+  }
+
+  /** The page's card changed size (e.g. "attended?" appeared): it grows away from its dot, the map stays put. */
+  cardResized(el: HTMLElement): void {
+    const c = this.cards.find((x) => x.el === el);
+    if (!c) return;
+    const h = el.offsetHeight;
+    if (!h || h === c.h) return;
+    if (c.dy + c.h / 2 < 0) c.dy -= h - c.h;
+    c.h = h;
+    this.positionOverlay();
   }
 
   private bestNudge(t: TubeSpec, depth: number, routeOcc: Occupancy): [number, number] {
@@ -918,10 +1006,13 @@ export class MapEngine {
       c.el.style.transform = `translate(${Math.round(a[0] + c.dx)}px, ${Math.round(a[1] + c.dy)}px)`;
       const l = lines[i] as SVGLineElement | undefined;
       if (l) {
-        l.setAttribute('x1', String(a[0] + c.lead[0][0]));
-        l.setAttribute('y1', String(a[1] + c.lead[0][1]));
-        l.setAttribute('x2', String(a[0] + c.lead[1][0]));
-        l.setAttribute('y2', String(a[1] + c.lead[1][1]));
+        // leader: from the edge of the dot to the nearest point of the card
+        const ex = Math.max(c.dx, Math.min(c.dx + c.w, 0)), ey = Math.max(c.dy, Math.min(c.dy + c.h, 0));
+        const L = Math.max(1, Math.hypot(ex, ey)), r = Math.min(1, c.dotR / L);
+        l.setAttribute('x1', String(a[0] + ex * r));
+        l.setAttribute('y1', String(a[1] + ey * r));
+        l.setAttribute('x2', String(a[0] + ex));
+        l.setAttribute('y2', String(a[1] + ey));
       }
     });
     for (const s of this.signs) {
@@ -945,8 +1036,9 @@ export class MapEngine {
       const d = Math.hypot(s[0] - x, s[1] - y);
       if (d < bd) { bd = d; best = String(f.properties?.id); }
     }
+    clearTimeout(this.emptyTap);
     if (best) this.o.onTapVenue(best);
-    else this.o.onTapEmpty();
+    else this.emptyTap = setTimeout(() => this.o.onTapEmpty(), EMPTY_TAP_MS);
   }
 
   /**

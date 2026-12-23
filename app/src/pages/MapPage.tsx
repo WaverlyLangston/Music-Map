@@ -1,9 +1,10 @@
 /**
  * Map page (spec "Map page"): first load with geolocation or the fallback origin, the zoom rule, the Dusk
- * composition, fade + glowing dots on pan/zoom, tap a dot (route, card, dot sheet), reset, search (venues + NYC
+ * composition, glowing dots on pan/zoom (routes stay), tap a dot (route + detail card on the map), reset, search (venues + NYC
  * GeoSearch addresses) and "show on map". The map engine (MapLibre, three.js) is loaded lazily; the walk graph
  * loads in the routing worker after the first basemap paint.
  */
+import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Page } from './Page';
 import { SearchBar } from '../components/SearchBar';
@@ -77,10 +78,20 @@ interface Suggestion {
 
 // ---------------------------------------------------------------------------------------------------------------
 
-/** Halfway between two points (card mode centres the closest-zoom span on the route, not on the origin). */
-function midpoint(a: LonLat, b: LonLat): LonLat {
-  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+/** The tapped venue's detail card: one element for the session, drawn by the page and placed on the map by the engine. */
+let cardHost: HTMLElement | null = null;
+function getCardHost(): HTMLElement {
+  if (!cardHost) {
+    const el = (cardHost = document.createElement('div'));
+    el.className = 'dcard-host';
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => engine?.cardResized(el)).observe(el);
+  }
+  return cardHost;
 }
+/** Closest zoom when a tapped venue's route is centred. */
+const FOCUS_ZOOM = 16.2;
+/** How long to wait for the walking route before showing the card without it. */
+const ROUTE_WAIT_MS = 350;
 
 export function MapPage({ visible }: { visible: boolean }) {
   const s = session.value;
@@ -104,12 +115,10 @@ export function MapPage({ visible }: { visible: boolean }) {
   const msgTimer = useRef<ReturnType<typeof setTimeout>>();
   const geoAbort = useRef<AbortController | null>(null);
   const geoTimer = useRef<ReturnType<typeof setTimeout>>();
-  // ?details=card: the docked detail card replaces the dot sheet (src/state/details.ts)
+  // a tapped venue's details are on its map card; layouts A/B keep their side panel (src/state/details.ts)
   const cardMode = detailsInCard(layout.value);
-  const cardRef = useRef<HTMLElement>(null);
-  const [selInfo, setSelInfo] = useState<DetailInfo | null>(null);
-  /** the tapped venue's composition item (card mode reframes it when the card changes height) */
-  const selItem = useRef<CompItem | null>(null);
+  /** the venue whose card still has to take the focus once it is on the map */
+  const focusCard = useRef<string | null>(null);
 
   useEffect(() => ensureAppData(), []);
 
@@ -125,8 +134,13 @@ export function MapPage({ visible }: { visible: boolean }) {
         onTapVenue: (id) => void selectVenue(id, { fit: true }),
         onTapEmpty: () => deselect(true),
         onUserMove: onUserMove,
+        onCardPlaced: (id) => {
+          if (focusCard.current !== id) return;
+          focusCard.current = null;
+          getCardHost().querySelector<HTMLElement>('.dcard')?.focus({ preventScroll: true });
+        },
         onCamera: (c) => updatePage('map', { camera: c }),
-        chrome: () => [searchRef.current, resetRef.current, root.parentElement?.querySelector('.sheet'), root.parentElement?.querySelector('.dcard')].filter(Boolean) as Element[],
+        chrome: () => [searchRef.current, resetRef.current, root.parentElement?.querySelector('.sheet')].filter(Boolean) as Element[],
         onFirstPaint: () => {
           getRouter(); // start loading the walk graph once the basemap is drawing
           firstPaintAt = performance.now();
@@ -208,12 +222,9 @@ export function MapPage({ visible }: { visible: boolean }) {
     if (!sheet && session.value.map.selectedVenue) deselect(false);
   }, [!!sheet]);
 
-  // ---- nothing selected (closed, reset, another night, a search): no destination ring, no detail info
+  // ---- nothing selected (closed, reset, another night, a search): no destination ring
   useEffect(() => {
-    if (m.selectedVenue) return;
-    engine?.setDestination(null);
-    selItem.current = null;
-    setSelInfo(null);
+    if (!m.selectedVenue) engine?.setDestination(null);
   }, [m.selectedVenue]);
 
   // ---- keep the map sized when the page becomes visible again
@@ -231,13 +242,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const rootTop = root?.getBoundingClientRect().top ?? 0;
     const top = Math.max(0, sb ? sb.getBoundingClientRect().bottom - rootTop : 60);
     const lay = layout.value;
-    if (withSheet && detailsInCard(lay)) {
-      // the docked card: the route gets everything between the search bar and the card's top edge
-      const card = cardRef.current?.getBoundingClientRect();
-      const cardTop = card && card.height > 0 ? card.top - rootTop : H - 10 - Math.min(H * 0.38, 210);
-      const bottom = Math.max(60, H - cardTop + 16);
-      return lay === 'phone' ? { top: top + 40, left: 30, right: 30, bottom } : { top: top + 56, left: 90, right: 90, bottom };
-    }
+    if (withSheet && detailsInCard(lay)) return lay === 'phone' ? { top: top + 14, left: 30, right: 30, bottom: 74 } : { top: top + 24, left: 80, right: 80, bottom: 96 };
     if (lay === 'phone') {
       if (withSheet) return { top: top + 58, left: 50, right: 50, bottom: H * 0.5 + 34 };
       return { top: top + 62, left: 20, right: 20, bottom: 84 };
@@ -251,7 +256,15 @@ export function MapPage({ visible }: { visible: boolean }) {
     return { ...base, left: SHEET };
   }
 
-  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number; noCard?: boolean } = {}): CompItem {
+  /** A venue's shows of the night in start order, plus the show asked for from another page. */
+  function eventsAt(v: Venue, eventId: string | null): AppEvent[] {
+    const list = [...(today.current?.byVenue.get(v.id) ?? [])];
+    const fe = eventId ? appData.value?.eventById.get(eventId) : undefined;
+    if (fe && fe.v === v.id && !list.includes(fe)) list.push(fe);
+    return list.sort(compareByStart);
+  }
+
+  function itemFor(v: Venue, r: RouteResult | null, opts: { here?: boolean; event?: AppEvent; estimate?: number; card?: HTMLElement } = {}): CompItem {
     const events = today.current?.byVenue.get(v.id) ?? [];
     const e = opts.event ?? events[0];
     return {
@@ -266,7 +279,7 @@ export function MapPage({ visible }: { visible: boolean }) {
       route: r && !opts.here ? { coords: r.coords, streets: r.streets, stubs: r.stubs } : null,
       // the subway only when it is not slower than walking (Waverly, 2026-12-11; changes of line allowed)
       train: !opts.here && r?.train && !r.train.slower ? r.train : null,
-      noCard: opts.noCard,
+      card: opts.card,
     };
   }
 
@@ -340,7 +353,6 @@ export function MapPage({ visible }: { visible: boolean }) {
     // Reframe with what will actually be drawn: walking routes and tube slices (with their shafts) on screen too.
     if (!opts.keepCamera) eng.frame(o, items.map((i) => [i.lon, i.lat] as LonLat), insets(false), { animate: true, ...drawnExtent(items) });
     await eng.setComposition(items);
-    if (session.value.map.mode === 'browse') { eng.setCompositionVisible(false); eng.setGlow(true); }
     eng.warmTubes();
   }
 
@@ -357,49 +369,58 @@ export function MapPage({ visible }: { visible: boolean }) {
     const o = lonlat(st.origin);
     const here = st.searchVenue === id;
     const event = opts.eventId ? d.eventById.get(opts.eventId) : undefined;
-    const card = detailsInCard();
     const estimate = meters(o, [v.lon, v.lat]) * 1.25 / 80;
-    if (card) {
-      eng.setDestination(here ? null : [v.lon, v.lat]);
-      setSelInfo({ walkMin: here ? 0 : estimate, here, train: null });
-      selItem.current = null;
-    }
-    if (opts.fit) eng.frame(o, [[v.lon, v.lat]], insets(true), { animate: true, maxZoom: 16.2, minSpan: 500, ...(card ? { deepBottom: insets(true).bottom, spanAt: midpoint(o, [v.lon, v.lat]) } : {}) });
+    const inCard = detailsInCard();
+    const shownEvent = event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined;
+    // a tap never zooms the map out; "show on map" comes from another page, so the whole route is brought into view
+    const minZoom = opts.eventId ? 10.5 : eng.camera().zoom;
     eng.setGlow(session.value.map.mode === 'browse');
-    const r = here ? null : await getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
+
+    const show = async (r: RouteResult | null) => {
+      const item = itemFor(v, r, { here, event: shownEvent, estimate, card: inCard ? getCardHost() : undefined });
+      if (inCard) {
+        drawCard(v, opts.eventId ?? null, { walkMin: item.walkMin, here, train: item.train });
+        eng.setDestination(here ? null : [v.lon, v.lat]);
+        if (opts.fit) eng.focus(here ? [v.lon, v.lat] : o, [v.lon, v.lat], focusInsets(o, v), { minZoom, maxZoom: Math.max(minZoom, FOCUS_ZOOM), ...drawnExtent([item], 1) });
+      } else if (opts.fit) eng.frame(o, [[v.lon, v.lat]], insets(true), { animate: true, maxZoom: FOCUS_ZOOM, minSpan: 500, ...drawnExtent([item]) });
+      await eng.setComposition([item], inCard);
+    };
+
+    if (inCard) focusCard.current = id;
+    const route = here ? Promise.resolve(null) : getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
+    // usually the route is ready at once; while the walking network still loads, the card comes first
+    const wait = setTimeout(() => { if (my === token.current) void show(null); }, ROUTE_WAIT_MS);
+    const r = await route;
+    clearTimeout(wait);
     if (my !== token.current) return;
-    const item = itemFor(v, r, { here, event: event && today.current?.byVenue.get(id)?.includes(event) ? event : undefined, estimate, noCard: card });
-    if (card) {
-      selItem.current = item;
-      setSelInfo({ walkMin: item.walkMin, here, train: item.train });
-    }
-    // measured again now: in card mode the card has been drawn with this venue's shows by the time the route is back
-    if (opts.fit) frameSelected(item);
-    await eng.setComposition([item]);
+    await show(r);
   }
 
-  /** Frame the tapped venue with its route and tube in the free area (above the sheet, or above the docked card). */
-  function frameSelected(item: CompItem, animate = true) {
-    const eng = engine;
-    const st = session.value.map;
-    if (!eng || !st.origin) return;
+  /** Draw the tapped venue's card into its element (before the engine measures and places it). */
+  function drawCard(v: Venue, eventId: string | null, info: DetailInfo) {
+    const night = chosenNight(session.value.map.date);
+    render(
+      <DetailCard venue={v} events={eventsAt(v, eventId)} info={info} emptyNote={night ? `No shows here ${formatDate(night)}.` : undefined} onClose={() => closeLayer('map')} />,
+      getCardHost(),
+    );
+  }
+
+  /** Free area for a tapped venue's route: room for its card is kept beyond the venue, on the side away from the origin. */
+  function focusInsets(o: LonLat, v: Venue): Insets {
     const ins = insets(true);
-    eng.frame(lonlat(st.origin), [[item.lon, item.lat]], ins, { animate, maxZoom: 16.2, minSpan: 500, ...drawnExtent([item]), ...(detailsInCard() ? { deepBottom: ins.bottom, spanAt: midpoint(lonlat(st.origin), [item.lon, item.lat]) } : {}) });
-  }
-
-  /** Card mode: the card changed height (another venue, more shows): keep the route clear of it. */
-  function onCardHeight() {
-    const it = selItem.current;
-    if (!it || session.value.map.selectedVenue !== it.id || session.value.map.mode === 'browse') return;
-    frameSelected(it);
+    const host = getCardHost();
+    if (!host.isConnected) document.body.appendChild(host); // measured off the map the first time (see .dcard-host)
+    const room = host.offsetHeight + 26;
+    if (host.parentNode === document.body) host.remove();
+    return v.lat >= o[1] ? { ...ins, top: ins.top + room } : { ...ins, bottom: ins.bottom + room };
   }
 
   /** Route vertices (thinned) and tube slices of composition items, for framing. */
-  function drawnExtent(items: CompItem[]): { extra: LonLat[]; deep: LonLat[][] } {
+  function drawnExtent(items: CompItem[], step = 4): { extra: LonLat[]; deep: LonLat[][] } {
     const extra: LonLat[] = [];
     for (const it of items) {
       const c = it.route?.coords ?? [];
-      for (let i = 0; i < c.length; i += 4) extra.push(c[i]);
+      for (let i = 0; i < c.length; i += step) extra.push(c[i]);
       if (c.length) extra.push(c[c.length - 1]);
     }
     return { extra, deep: items.flatMap((i) => (i.train?.legs ?? []).map((l) => l.tube).filter((t) => t.length > 1)) };
@@ -414,7 +435,8 @@ export function MapPage({ visible }: { visible: boolean }) {
     const eng = engine;
     if (!eng) return;
     if (st.mode === 'browse') {
-      void eng.setComposition([]);
+      // the user has moved the map: the first routes come back, the camera stays where it is
+      void eng.setComposition(baseItems.current, true);
       eng.setGlow(true);
     } else {
       // back to the composition's own framing (the tapped venue's framing may leave composition venues off screen)
@@ -424,11 +446,16 @@ export function MapPage({ visible }: { visible: boolean }) {
     }
   }
 
+  /** The user moved the map: every other venue's dot lights up; highlighted routes and cards stay (2026-12-23). */
   function onUserMove() {
-    const st = session.value.map;
-    if (st.mode !== 'browse') updatePage('map', { mode: 'browse' });
-    if (!st.selectedVenue) engine?.setCompositionVisible(false);
+    if (session.value.map.mode !== 'browse') updatePage('map', { mode: 'browse' });
     engine?.setGlow(true);
+  }
+
+  /** A new search, night or reset replaces the tapped venue: its card and route go at once. */
+  function clearTapped() {
+    if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    if (session.value.map.selectedVenue) void engine?.setComposition([]);
   }
 
   /** Show another night: same origin, new composition. */
@@ -437,7 +464,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const st = session.value.map;
     if (!d || chosenNight(date) === chosenNight(st.date)) return;
     token.current++;
-    if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    clearTapped();
     updatePage('map', { date: chosenNight(date), selectedVenue: null, mode: 'composition', camera: null });
     today.current = tonightOr(d);
     void compose(st.origin?.kind === 'search' ? 'search' : 'first');
@@ -447,7 +474,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     const st = session.value.map;
     if (!st.home) return;
     token.current++;
-    if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    clearTapped();
     updatePage('map', { origin: st.home, searchText: '', selectedVenue: null, searchVenue: null, mode: 'composition', camera: null });
     setSuggestOpen(false);
     setMessage(null);
@@ -493,7 +520,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     clearTimeout(geoTimer.current);
     setSuggestOpen(false);
     setMessage(null);
-    if (session.value.layers.map.some((l) => l.kind === 'sheet')) closeLayer('map');
+    clearTapped();
     (document.activeElement as HTMLElement | null)?.blur?.();
     updatePage('map', {
       origin: { lon: sg.lon, lat: sg.lat, kind: 'search', label: sg.label },
@@ -529,13 +556,7 @@ export function MapPage({ visible }: { visible: boolean }) {
 
   const night = chosenNight(m.date);
   const selected = m.selectedVenue && data ? data.venueById.get(m.selectedVenue) ?? null : null;
-  const sheetEvents = (() => {
-    if (!selected || !data) return [];
-    const list = [...(today.current?.byVenue.get(selected.id) ?? [])];
-    const fe = focusEvent ? data.eventById.get(focusEvent) : undefined;
-    if (fe && fe.v === selected.id && !list.includes(fe)) list.push(fe);
-    return list.sort(compareByStart);
-  })();
+  const sheetEvents = selected ? eventsAt(selected, focusEvent) : [];
 
   return (
     <Page id="map" visible={visible} label="Map" class="map-page">
@@ -594,19 +615,6 @@ export function MapPage({ visible }: { visible: boolean }) {
           <circle cx="12" cy="12" r="7" />
         </svg>
       </button>
-
-      {cardMode && (
-        <DetailCard
-          open={!!sheet && !!selected}
-          venue={selected}
-          events={sheetEvents}
-          info={selInfo}
-          emptyNote={night ? `No shows here ${formatDate(night)}.` : undefined}
-          onClose={() => closeLayer('map')}
-          cardRef={cardRef}
-          onHeight={onCardHeight}
-        />
-      )}
 
       <VenueSheet
         open={!cardMode && !!sheet && !!selected}
