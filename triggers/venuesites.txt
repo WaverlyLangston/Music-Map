@@ -1,2 +1,2 @@
-snap,bcajax|https://www.barclayscenter.com/events/events_ajax/15?category=0&venue=0&team=0&exclude=&per_page=15&came_from_page=event-list-page|find:events/detail/[a-z0-9-]*|raw:m-date__month+snap,bcdet|https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027|raw:ld.json|raw:event_date|raw:Doors|find:ticketmaster.com/[a-zA-Z0-9/_?=-]*|find:class=.[a-z_-]*(date|time)[a-z_-]*.
-(First line = jobs for the venuesites workflow. 2026-12-23T11:09:13Z)
+snap,bcdet|https://www.barclayscenter.com/events/detail/harlem-globetrotters-2027|raw:ld.json|raw:event_date|raw:Doors|raw:m-date|find:ticketmaster.com/[a-zA-Z0-9/_?=-]*|find:[0-9]?[0-9]:[0-9][0-9] ?[APap][Mm]
+(First line = jobs for the venuesites workflow. 2026-12-23T11:11:09Z)
