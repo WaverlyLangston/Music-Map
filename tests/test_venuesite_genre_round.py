@@ -273,3 +273,16 @@ def test_arena_doors_relative():
     assert ae.doors_for("1 hour prior", "8:00PM") == "7:00PM"
     assert ae.doors_for("Doors 6:30PM", "8:00PM") == "6:30PM"
     assert ae.doors_for(None, "8:00PM") is None
+
+
+def test_seetickets_wl_v3_talent_and_details_age():
+    from musicmap.venuesite.plat import seetickets_wl as st
+    c = {"date": "2027-01-20", "url": "https://wl.seetickets.us/event/ruth-b/702997", "title": "Ruth B.", "id": "702997"}
+    h = ('<meta name="description" content="Presents: x 21+"/><section class="event-hero"><div class="event-hero__title">Ruth B.</div>'
+         '<time datetime="2027-01-20T19:00">x</time></section><p>Tickets are not available.</p><a>JOIN WAITLIST</a>'
+         '<div id="talent"><h5 class="talent-list strong">Ruth B. </h5><p class="talent-list">Syd Hudson </p></div>'
+         '<div class="event-details"><p>+ Doors @630pm</p><p>~~+ 18+</p></div>')
+    it = st.event(h, c, c["url"], None)
+    assert [p["name"] for p in it["performers"]] == ["Ruth B.", "Syd Hudson"] and it["age_text"] == "18+"
+    h2 = '<div id="talent"><h5 class="talent-list">Thangorodrim / Hoarfrost / Naginah </h5></div><time datetime="2027-01-29T19:30">x</time>'
+    assert [p["name"] for p in st.event(h2, c, c["url"], None)["performers"]] == ["Thangorodrim", "Hoarfrost", "Naginah"]

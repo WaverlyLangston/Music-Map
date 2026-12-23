@@ -1,0 +1,80 @@
+collector: v_3bbb00e9281e
+name: Barclays Center
+checked_at: '2026-12-23T13:25:28Z'
+checked_by: checker agent genre round (Barclays)
+pages:
+- https://www.barclayscenter.com/events/category/concerts
+- https://www.barclayscenter.com/events
+- https://www.barclayscenter.com/events/events_ajax/16?category=0&venue=0&team=0&exclude=&per_page=16&came_from_page=event-list-page
+- https://www.barclayscenter.com/events/events_ajax/32?category=0&venue=0&team=0&exclude=&per_page=16&came_from_page=event-list-page
+- https://www.barclayscenter.com/events/detail/olivia-rodrigo
+- https://www.barclayscenter.com/events/detail/reggae-fest-lovers-rock-2027
+notes: 'Full events list (page 1 + events_ajax load-more offsets 16, 32) covers Dec 23 2026 - May 2027; Jan 1 - Feb 28 2027 contains only 11 music showings, all also in the Concerts category: Olivia Rodrigo x10 (Feb 11-28) and Reggae Fest Lover''s Rock (Feb 13). No January music events; nothing music-like filed under another category (Jan/Feb non-music: Nets games, Globetrotters, Disney On Ice, Unrivaled, Katt Williams, Empire Classic, We Them One''s Comedy). Title convention: h1 only; page h2 subtitles are The Unraveled Tour and Featuring Keith Sweat, Spragga Benz, Lady Lava & more. Each showing has its own Ticketmaster event link on the detail page (some http://, kept verbatim). Doors on both pages: 60 minutes prior to the scheduled start time (i.e. 18:00 Olivia, 19:00 Reggae Fest). Reggae Fest on-sale status is On Sale TBA but its link already points to a TM event page; not cancelled/postponed/sold out. No price or age shown on either page. Plain curl to barclayscenter.com is blocked by the proxy here; WebFetch and cloud browser work.'
+nights:
+- {date: '2027-02-11', room: null}
+- {date: '2027-02-12', room: null}
+- {date: '2027-02-13', room: null}
+- {date: '2027-02-15', room: null}
+- {date: '2027-02-16', room: null}
+- {date: '2027-02-19', room: null}
+- {date: '2027-02-20', room: null}
+- {date: '2027-02-23', room: null}
+- {date: '2027-02-24', room: null}
+- {date: '2027-02-27', room: null}
+- {date: '2027-02-28', room: null}
+events:
+- date: '2027-02-11'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: https://www.ticketmaster.com/event/30006497FDD3D51D?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE1_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage1_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-12'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: https://www.ticketmaster.com/event/3000649D1548C9A3?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE2_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage2_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-13'
+  title: 'Reggae Fest Lover''s Rock'
+  start: '20:00'
+  ticket_url: https://www.ticketmaster.com/event/3000658E946926B4?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE_REGGAEFESTLOVERSROCK&utm_campaign=FY27_BC_eventpage_reggaefestloversrock&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-15'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: https://www.ticketmaster.com/event/3000649D1555C9AB?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE3_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage3_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-16'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: https://www.ticketmaster.com/event/3000649D155FC9B3?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE4_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage4_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-19'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: http://www.ticketmaster.com/event/3000649D3207D962?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE5_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage5_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-20'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: https://www.ticketmaster.com/event/3000649D320FD968?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE6_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage6_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-23'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: http://www.ticketmaster.com/event/3000649D3218D96C?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE7_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage7_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-24'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: http://www.ticketmaster.com/event/3000649D3220D972?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE8_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage8_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-27'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: http://www.ticketmaster.com/event/3000649D322BD975?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPAGE9_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage9_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled
+- date: '2027-02-28'
+  title: 'Olivia Rodrigo'
+  start: '19:00'
+  ticket_url: http://www.ticketmaster.com/event/3000649D3235D97E?CAMEFROM=CFC_BARCLAYS_CTR_WEB_EVENTPG10_OLIVIARODRIGO&utm_campaign=FY26_BC_eventpage10_oliviarodrigo&utm_source=barclayscenter.com&utm_medium=web
+  status: scheduled

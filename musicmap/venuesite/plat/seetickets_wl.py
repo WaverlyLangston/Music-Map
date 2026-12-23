@@ -9,6 +9,10 @@ type ('21+', 'All Ages'), 'sold out' in the hero.
 v2: JSON-LD of any *Event type (TV Eye pages say MusicEvent); a sold-out page ('Tickets are not available' with a
 waitlist) has no JSON-LD: its hero gives the time and the row is marked sold out; a page in See Tickets' newer app
 layout gives a list-only row (card date and title, no time) unless it runs over several days (a festival pass).
+v3 (checkers 2026-12-23): age from the page's Details text first (then the meta description, then ticket types);
+the lineup falls back to the Talent section (h5/p.talent-list, split on ' / ') when the JSON-LD has none; an event
+link that lands on dice.fm is read as a DICE event (`dice_venue` rules: start = doors); opt-in `exclude_ticket_rx`
+drops events whose ticket types match (film passes at event spaces).
 Config: `wl_key` (e.g. BabysAllRightBrooklyn); optional `max_pages` (default 12).
 """
 from __future__ import annotations
@@ -22,7 +26,7 @@ from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3
 BASE = "https://wl.seetickets.us"
 
 
@@ -42,6 +46,13 @@ def cards(body: str) -> list[dict]:
                     "title": nm.get_text(" ", strip=True) if nm else None,
                     "id": (re.search(r"/event/[^/]+/(\d+)", a["href"]) or [None, None])[1]})
     return out
+
+
+def age_of(body: str) -> str | None:
+    soup = BeautifulSoup(body, "lxml")
+    det = soup.select_one("div.event-details")
+    am = re.search(r"\ball[ -]ages\b|\b(1[68]|21)\s*\+", det.get_text(" ", strip=True) if det else "", re.I)
+    return None if not am else ("all ages" if am.group(0).lower().startswith("all") else am.group(1) + "+")
 
 
 def _money(v):
@@ -74,30 +85,58 @@ def event(body: str, card: dict, url: str, fetched_at: str | None) -> dict | Non
     if not start:
         if re.search(r"\d{4}\s*-\s*[A-Z][a-z]{2},\s*[A-Z][a-z]{2}\s+\d{1,2},\s*\d{4}", soup.get_text(" ", strip=True)):
             return {"skip": "runs over several days"}
-        return {"title": card.get("title") or "", "date": card["date"], "start": None, "event_url": url.split("?")[0],
+        return {"title": card.get("title") or "", "date": card["date"], "start": None, "age_text": age_of(body), "event_url": url.split("?")[0],
                 "ticket_url": url.split("?")[0], "ticket_platform": "seetickets", "source_event_id": card.get("id"),
                 "status_text": "sold out" if soldout else None, "source_url": url, "fetched_at": fetched_at,
                 "performers": [], "extras": {"seetickets_list_only": True}}
     off = (ev or {}).get("offers") or {}
     lo, hi = _money(off.get("lowPrice")), _money(off.get("highPrice"))
     dm = re.search(r"Doors:\s*(\d{1,2}(?::\d\d)?\s*[AP]M)", htxt, re.I)
+    det = soup.select_one("div.event-details")
+    dtxt = det.get_text(" ", strip=True) if det else ""
     meta = soup.find("meta", attrs={"name": "description"})
     mtxt = _html.unescape(meta.get("content") or "") if meta else ""
     ttxt = " ".join(x.get_text(" ", strip=True) for x in soup.select(".ticket-type"))
-    am = re.search(r"\ball ages\b|\b(1[68]|21)\s*\+", mtxt + " " + ttxt, re.I)
-    age = None if not am else ("all ages" if am.group(0).lower().startswith("all") else am.group(1) + "+")
+    age = None
+    for src in (dtxt, mtxt, ttxt):
+        am = re.search(r"\ball[ -]ages\b|\b(1[68]|21)\s*\+", src, re.I)
+        if am:
+            age = "all ages" if am.group(0).lower().startswith("all") else am.group(1) + "+"
+            break
     perfs = [p.get("name") for p in ((ev or {}).get("performer") or []) if isinstance(p, dict) and p.get("name")]
+    basis = "platform_lineup"
+    if not perfs:
+        for t in soup.select("#talent .talent-list"):
+            for nm in re.split(r"\s+/\s+", t.get_text(" ", strip=True)):
+                if nm and nm not in perfs:
+                    perfs.append(nm)
+        basis = "page_lineup"
     return {"title": _html.unescape(title or (ev or {}).get("name") or card.get("title") or ""), "start": start,
             "date": start[:10], "doors_text": dm.group(1) if dm else None,
             "price_min": lo, "price_max": hi if hi is not None else lo,
             "price_text": (f"${lo:.2f}" + (f" - ${hi:.2f}" if hi and hi != lo else "") + " (See Tickets, fees included)") if lo else None,
             "currency": off.get("priceCurrency") or "USD",
             "age_text": age, "status_text": "sold out" if (soldout or re.search(r"\bsold\s*out\b", htxt, re.I)) else None,
-            "performers": [{"name": _html.unescape(n), "name_basis": "platform_lineup", "role": "headliner" if i == 0 else "support"}
+            "performers": [{"name": _html.unescape(n), "name_basis": basis, "role": "headliner" if i == 0 else "support"}
                            for i, n in enumerate(perfs)],
             "event_url": url.split("?")[0], "ticket_url": url.split("?")[0], "ticket_platform": "seetickets",
             "source_event_id": card.get("id"), "source_url": url, "fetched_at": fetched_at,
             "description": mtxt or None}
+
+
+def _dice(q, card: dict) -> dict | None:
+    """An event link that lands on dice.fm: read it as a DICE event page (start = doors, as for every DICE venue)."""
+    from . import dice_venue as dv
+    nd = dv.next_data(q.body) or {}
+    pp = (nd.get("props") or {}).get("pageProps") or {}
+    ev = pp.get("event") or pp.get("eventData")
+    if not isinstance(ev, dict):
+        return None
+    it = dv.item_of(ev, ev, q.url, q.fetched_at)
+    if it:
+        it["source_event_id"] = card.get("id")
+        it.setdefault("extras", {})["seetickets_to_dice"] = True
+    return it
 
 
 def collect(ctx, cfg: dict) -> list[dict]:
@@ -127,7 +166,15 @@ def collect(ctx, cfg: dict) -> list[dict]:
             continue
         seen.add(c["id"])
         q = ctx.get(c["url"])
-        it = event(q.body, c, c["url"], q.fetched_at) if q.ok else None
+        if q.ok and "dice.fm" in (q.url or ""):
+            it = _dice(q, c)
+        else:
+            it = event(q.body, c, c["url"], q.fetched_at) if q.ok else None
+        if it and cfg.get("exclude_ticket_rx") and q.ok:
+            tt = " ".join(x.get_text(" ", strip=True) for x in BeautifulSoup(q.body, "lxml").select(".ticket-type, .ticket-name, .grouping-list"))
+            if re.search(cfg["exclude_ticket_rx"], tt, re.I):
+                ctx.stats.setdefault("notes", []).append(f"seetickets_wl: dropped by ticket types {c['url'][:90]}")
+                continue
         if it is None:
             ctx.stats["errors"].append(f"seetickets_wl: event page not read {c['url'][:90]}")
             continue

@@ -1,7 +1,7 @@
 # Crown Hill Theatre: genre round 2026-12-23 (sells on See Tickets). Not vetted yet.
 venue_id: v_e67827c3d5df
 name: Crown Hill Theatre
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2.0
 sources:
@@ -9,5 +9,6 @@ sources:
     tier: 2
     url_role: ticketing
     wl_key: CrownHillTheatre
+    exclude_ticket_rx: '\bdouble feature\b|\bmovie pass\b|\bfilm pass\b'   # checker: film double features at this event space
     exclude_title_all: '\bpop up\b|\bwatch party\b|\bservice social\b|\bcomedy\b|\bgrandslam\b'   # event space: socials, story slams and comedy are not music (as in the earlier draft)
     note: See Tickets white-label list, then each event page (JSON-LD show time, lineup, price with fees; doors; age).
