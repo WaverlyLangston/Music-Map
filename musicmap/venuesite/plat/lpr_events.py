@@ -7,6 +7,9 @@ pair per date when an event has several), the room (div.event_space: 'Main Space
 genre links (h5.catTitle) and the ticket link (KYD Labs: kyd.to / kydlabs.com).
 v2: status only from the event's own title or a sold-out/cancelled element (every page carries FAQ text about
 sold-out shows); `rooms` keeps LPR's own rooms (LPR also presents at The Town Hall, Littlefield and elsewhere).
+v3 (checker 2026-12-23): the ticket link is the event's own 'purchase tickets' button (div.footer_buy_link; the
+menu's 'LPR Presents' KYD link is not it); the feed is read in full for events modified in the 400 days before the
+window opens (orderby=modified), since an event published long ago (Odezenne, 2025) sits past the first pages.
 Config: optional `max_pages` (feed pages, default 5), `rooms` (keep only these rooms, regex).
 """
 from __future__ import annotations
@@ -14,13 +17,13 @@ from __future__ import annotations
 import html as _html
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from bs4 import BeautifulSoup
 
 from ..extract import WINDOW_END, WINDOW_START
 
-VERSION = 2
+VERSION = 3
 FEED = "https://lpr.com/wp-json/wp/v2/lpr_events"
 DATE_RX = re.compile(r"([A-Z][a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})")
 
@@ -33,7 +36,9 @@ def page_rows(body: str, title: str, url: str, fetched_at: str | None) -> list[d
         info[k.strip().lower()] = v.strip()
     room = soup.select_one(".event_space p")
     genres = [h.get_text(" ", strip=True) for h in soup.select("h5.catTitle")]
-    tix = next((a["href"] for a in soup.select("a[href]") if re.search(r"kyd\.to/|kydlabs\.com/[a-z]/", a["href"])), None)
+    buy = soup.select_one(".footer_buy_link a[href]")
+    tix = buy["href"].strip() if buy else next((a["href"] for a in soup.select("a[href]")
+                                                if re.search(r"purchase\s+tickets", a.get_text(" ", strip=True), re.I)), None)
     flag = " ".join([title] + [e.get_text(" ", strip=True) for e in soup.select("[class*=sold], [class*=cancel], .event_title, h1")])
     rows = []
     for box in soup.select(".date_time_info") or []:
@@ -66,7 +71,7 @@ def page_rows(body: str, title: str, url: str, fetched_at: str | None) -> list[d
                     "status_text": "sold out" if re.search(r"\bsold\s*out\b", flag, re.I) else
                                    ("cancelled" if re.search(r"\bcancel+ed\b", flag, re.I) else
                                     ("postponed" if re.search(r"\bpostponed\b", flag, re.I) else None)),
-                    "event_url": url, "ticket_url": tix, "ticket_platform": "kyd" if tix else None,
+                    "event_url": url, "ticket_url": tix, "ticket_platform": ("kyd" if re.search(r"kyd(?:labs)?\.(?:to|com)", tix) else None) if tix else None,
                     "source_url": url, "fetched_at": fetched_at, "performers": [],
                     "extras": {"lpr_day_of_show": info.get("day of show")}})
     return out
@@ -74,8 +79,9 @@ def page_rows(body: str, title: str, url: str, fetched_at: str | None) -> list[d
 
 def collect(ctx, cfg: dict) -> list[dict]:
     links = []
-    for page in range(1, int(cfg.get("max_pages", 5)) + 1):
-        r = ctx.get(f"{FEED}?per_page=100&page={page}")
+    since = (WINDOW_START - timedelta(days=int(cfg.get("modified_days", 400)))).isoformat()
+    for page in range(1, int(cfg.get("max_pages", 40)) + 1):
+        r = ctx.get(f"{FEED}?per_page=100&page={page}&orderby=modified&order=desc&modified_after={since}T00:00:00")
         if not r.ok:
             break
         try:

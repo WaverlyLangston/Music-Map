@@ -369,7 +369,8 @@ def test_lpr_page_rows():
     h = ('<div class="date_time_info"><p><span>Fri January 29th, 2027</span></p><p><span>7:30PM</span></p></div>'
          '<div class="event_space"><div><p>Main Space</p></div></div><div class="event_extra_info"><p>Minimum Age: 18+</p>'
          '<p>Doors Open: 6:30PM</p><p>Show Time: 7:30PM</p><p>Event Ticket: $25-$50</p><p>Day of Show: $30-$50</p></div>'
-         "<a href='/?genres=art-rock'><h5 class='catTitle'>art rock</h5></a><a href='https://kyd.to/bMOjNDXO'>Tickets</a>")
+         "<a href='/?genres=art-rock'><h5 class='catTitle'>art rock</h5></a><a href='https://kydlabs.com/b/BUa85947af'>LPR Presents</a>"
+         "<div class='footer_buy_link'><a href='https://kyd.to/bMOjNDXO'> purchase tickets </a></div>")
     r = le.page_rows(h, "The David Bowie Engagement", "u", None)[0]
     assert (r["date"], r["time_text"], r["doors_text"], r["age_text"], r["price_min"], r["price_max"], r["room"]) == \
         ("2027-01-29", "7:30PM", "6:30PM", "18+", 25.0, 50.0, "Main Space")
