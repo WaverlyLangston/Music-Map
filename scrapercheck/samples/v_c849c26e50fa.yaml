@@ -1,0 +1,936 @@
+collector: v_c849c26e50fa
+name: Shrine
+checked_at: '2026-12-23T16:45Z'
+checked_by: checker agent genre round (Drom/Shrine) v2
+pages: ['https://shrinenyc.com/calendar_main.php (default grid 2026-12-23..2027-01-23, re-opened v2, unchanged)', 'https://shrinenyc.com/calendar_main.php (Start Date 2027-01-20)', 'https://shrinenyc.com/calendar_main.php (Start Date 2027-02-18)', 'https://shrinenyc.com/calendar_green.php']
+notes: 'v2 uses the pipeline NIGHT convention: date = the night (the day cell the set is listed in); a set starting 00:00-05:59 keeps its cell date with start 00:00 (e.g. Jan 2 cell 12am-3:45am Dj Birane = date 2027-01-02, start 00:00, end 03:45). Dec 31 cell 12am DJ Alino is night of Dec 31 -> outside window. Calendar ignores cYear/cMonth (rolling grid from today; later dates via Year/Month/Day + Start Date). Separators after the time vary ('': '', '' - '', bare space); some entries are plain text (ELIA Collective, Thomas Milovac, ASL Night, Base10, Keshav, Diplomat, The Dirts). ''10-12am'' read 22:00-00:00; ''8-10'' read 20:00-22:00. No prices/tickets/ages on page. Green Room calendar empty. 79 sets on nights Jan 1-Feb 28 (59 Jan, 20 Feb).'
+nights:
+- {date: '2027-01-01', room: null}
+- {date: '2027-01-02', room: null}
+- {date: '2027-01-03', room: null}
+- {date: '2027-01-04', room: null}
+- {date: '2027-01-05', room: null}
+- {date: '2027-01-06', room: null}
+- {date: '2027-01-07', room: null}
+- {date: '2027-01-08', room: null}
+- {date: '2027-01-09', room: null}
+- {date: '2027-01-10', room: null}
+- {date: '2027-01-11', room: null}
+- {date: '2027-01-12', room: null}
+- {date: '2027-01-13', room: null}
+- {date: '2027-01-14', room: null}
+- {date: '2027-01-15', room: null}
+- {date: '2027-01-16', room: null}
+- {date: '2027-01-17', room: null}
+- {date: '2027-01-18', room: null}
+- {date: '2027-01-19', room: null}
+- {date: '2027-01-20', room: null}
+- {date: '2027-01-21', room: null}
+- {date: '2027-01-22', room: null}
+- {date: '2027-01-23', room: null}
+- {date: '2027-01-24', room: null}
+- {date: '2027-01-25', room: null}
+- {date: '2027-01-26', room: null}
+- {date: '2027-01-27', room: null}
+- {date: '2027-01-28', room: null}
+- {date: '2027-01-29', room: null}
+- {date: '2027-01-30', room: null}
+- {date: '2027-01-31', room: null}
+- {date: '2027-02-01', room: null}
+- {date: '2027-02-02', room: null}
+- {date: '2027-02-03', room: null}
+- {date: '2027-02-04', room: null}
+- {date: '2027-02-05', room: null}
+- {date: '2027-02-06', room: null}
+- {date: '2027-02-07', room: null}
+- {date: '2027-02-08', room: null}
+- {date: '2027-02-09', room: null}
+- {date: '2027-02-10', room: null}
+- {date: '2027-02-11', room: null}
+- {date: '2027-02-12', room: null}
+- {date: '2027-02-13', room: null}
+- {date: '2027-02-14', room: null}
+- {date: '2027-02-15', room: null}
+- {date: '2027-02-16', room: null}
+- {date: '2027-02-17', room: null}
+- {date: '2027-02-18', room: null}
+- {date: '2027-02-19', room: null}
+- {date: '2027-02-20', room: null}
+- {date: '2027-02-21', room: null}
+- {date: '2027-02-22', room: null}
+- {date: '2027-02-23', room: null}
+- {date: '2027-02-24', room: null}
+- {date: '2027-02-25', room: null}
+- {date: '2027-02-26', room: null}
+- {date: '2027-02-27', room: null}
+- {date: '2027-02-28', room: null}
+events:
+- date: '2027-01-01'
+  title: 'DJ Dakar - REGGAE NEW YEAR'
+  start: '22:00'
+  doors: null
+  end: null
+  performers: ['DJ Dakar']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm: DJ Dakar - REGGAE NEW YEAR'
+- date: '2027-01-02'
+  title: 'RADIO EXP - Blues / Raggae / Rock'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['RADIO EXP']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: RADIO EXP - Blues / Raggae / Rock'
+- date: '2027-01-02'
+  title: 'Bruff Da Crowd Pleaser - R&B / Hip Hop / Rock'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Bruff Da Crowd Pleaser']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Bruff Da Crowd Pleaser - R&B / Hip Hop / Rock'
+- date: '2027-01-02'
+  title: 'Dj Birane - Afro Fusion'
+  start: '00:00'
+  doors: null
+  end: '03:45'
+  performers: ['Dj Birane']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am-3:45am: Dj Birane - Afro Fusion'
+- date: '2027-01-03'
+  title: 'ELIA Collective - Brazilian Jazz'
+  start: '19:00'
+  doors: null
+  end: '20:00'
+  performers: ['ELIA Collective']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7pm-8pm - ELIA Collective - Brazilian Jazz'
+- date: '2027-01-03'
+  title: 'The Shrine Big Band - Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Shrine Big Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: The Shrine Big Band - Jazz'
+- date: '2027-01-03'
+  title: 'DJ Dakar - REGGAE SUNDAYS'
+  start: '00:00'
+  doors: null
+  end: null
+  performers: ['DJ Dakar']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am: DJ Dakar - REGGAE SUNDAYS'
+- date: '2027-01-04'
+  title: 'Profit the DJ - R&B / Hip Hop / Reggae'
+  start: '00:00'
+  doors: null
+  end: null
+  performers: ['Profit the DJ']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am: Profit the DJ - R&B / Hip Hop / Reggae'
+- date: '2027-01-05'
+  title: 'Paul Austerlitz Band - Afro-Caribbean Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Paul Austerlitz Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: Paul Austerlitz Band - Afro-Caribbean Jazz'
+- date: '2027-01-05'
+  title: 'DJ Awesome'
+  start: '00:00'
+  doors: null
+  end: null
+  performers: ['DJ Awesome']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am: DJ Awesome'
+- date: '2027-01-06'
+  title: 'Sophia Lucia - Singer Songwriter'
+  start: '19:00'
+  doors: null
+  end: '21:00'
+  performers: ['Sophia Lucia']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7pm-9pm - Sophia Lucia - Singer Songwriter'
+- date: '2027-01-06'
+  title: 'JT Horne - Singer Songwriter'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['JT Horne']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm - JT Horne - Singer Songwriter'
+- date: '2027-01-06'
+  title: 'DJ Awesome'
+  start: '00:00'
+  doors: null
+  end: null
+  performers: ['DJ Awesome']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am: DJ Awesome'
+- date: '2027-01-07'
+  title: 'Apache Brown - Blues / Funk'
+  start: '20:00'
+  doors: null
+  end: '21:00'
+  performers: ['Apache Brown']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-9pm: Apache Brown - Blues / Funk'
+- date: '2027-01-07'
+  title: 'Rock''n''Roll Johnny'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['Rock''n''Roll Johnny']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm - Rock''n''Roll Johnny'
+- date: '2027-01-07'
+  title: 'East River Blues Band - Blues'
+  start: '22:00'
+  doors: null
+  end: '23:00'
+  performers: ['East River Blues Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-11pm - East River Blues Band - Blues'
+- date: '2027-01-07'
+  title: 'DJ Alino'
+  start: '00:00'
+  doors: null
+  end: '03:45'
+  performers: ['DJ Alino']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am-3:45am: DJ Alino'
+- date: '2027-01-08'
+  title: 'Spaghetti Eastern Trio-Dub'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['Spaghetti Eastern Trio-Dub']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9-10pm: Spaghetti Eastern Trio-Dub'
+- date: '2027-01-08'
+  title: 'Lee Green and the CS Band - R&B'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Lee Green and the CS Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Lee Green and the CS Band - R&B'
+- date: '2027-01-08'
+  title: 'DJ Willimbo - Afro Fusion'
+  start: '00:00'
+  doors: null
+  end: '03:45'
+  performers: ['DJ Willimbo']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am-3:45am: DJ Willimbo - Afro Fusion'
+- date: '2027-01-09'
+  title: 'Soul Review - Soul Blues'
+  start: '19:00'
+  doors: null
+  end: '21:00'
+  performers: ['Soul Review']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7pm-9pm: Soul Review - Soul Blues'
+- date: '2027-01-09'
+  title: 'The Rebel Factory- Pop / Rock'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Rebel Factory- Pop / Rock']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm: The Rebel Factory- Pop / Rock'
+- date: '2027-01-09'
+  title: 'Dawn Drake & Zapote - Pop / Latin / Afro-Beat'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Dawn Drake & Zapote']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Dawn Drake & Zapote - Pop / Latin / Afro-Beat'
+- date: '2027-01-09'
+  title: 'DJ Alino'
+  start: '00:00'
+  doors: null
+  end: '03:45'
+  performers: ['DJ Alino']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12am-3:45am: DJ Alino'
+- date: '2027-01-10'
+  title: 'Coventry Redux - Showcase'
+  start: '16:00'
+  doors: null
+  end: '20:00'
+  performers: ['Coventry Redux']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '4pm-8pm: Coventry Redux - Showcase'
+- date: '2027-01-10'
+  title: 'Thomas Milovac - Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Thomas Milovac']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: Thomas Milovac - Jazz'
+- date: '2027-01-11'
+  title: 'Sofia Laiti - Jazz Vocalist'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['Sofia Laiti']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm: Sofia Laiti - Jazz Vocalist'
+- date: '2027-01-12'
+  title: 'Steven Blane - Singer Songwriter'
+  start: '20:00'
+  doors: null
+  end: '21:00'
+  performers: ['Steven Blane']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-9pm: Steven Blane - Singer Songwriter'
+- date: '2027-01-13'
+  title: 'The Grey Scales (rock)'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Grey Scales (rock)']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm - The Grey Scales (rock)'
+- date: '2027-01-14'
+  title: 'Killdeer Band - Surf Rock'
+  start: '19:00'
+  doors: null
+  end: '20:00'
+  performers: ['Killdeer Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7-8pm: Killdeer Band - Surf Rock'
+- date: '2027-01-14'
+  title: 'Secret Handshake- Blues'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Secret Handshake- Blues']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm Secret Handshake- Blues'
+- date: '2027-01-15'
+  title: 'Justin Royal - Singer Songwriter'
+  start: '19:00'
+  doors: null
+  end: '20:00'
+  performers: ['Justin Royal']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7pm-8pm - Justin Royal - Singer Songwriter'
+- date: '2027-01-15'
+  title: 'Joey Ama Dio - Indie Dance Rock'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Joey Ama Dio']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: Joey Ama Dio - Indie Dance Rock'
+- date: '2027-01-15'
+  title: 'Preachermann & The Revival - Funk / R&B / S'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Preachermann & The Revival']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Preachermann & The Revival - Funk / R&B / S'
+- date: '2027-01-16'
+  title: 'Maria Davis MLK Day of Service Celebration'
+  start: '12:00'
+  doors: null
+  end: '17:00'
+  performers: ['Maria Davis MLK Day of Service Celebration']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '12pm-5pm: Maria Davis MLK Day of Service Celebration'
+- date: '2027-01-16'
+  title: 'Saints and Sinners- Rock / Blues'
+  start: '19:00'
+  doors: null
+  end: '21:00'
+  performers: ['Saints and Sinners- Rock / Blues']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7pm-9pm: Saints and Sinners- Rock / Blues'
+- date: '2027-01-16'
+  title: 'The Long Shakes – Roots / Rock / Americana'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Long Shakes – Roots / Rock / Americana']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm: The Long Shakes – Roots / Rock / Americana'
+- date: '2027-01-16'
+  title: 'Dafina Roots - Afro Fusion'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Dafina Roots']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Dafina Roots - Afro Fusion'
+- date: '2027-01-17'
+  title: 'Noumoucounda - African'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Noumoucounda']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm - Noumoucounda - African'
+- date: '2027-01-19'
+  title: 'Base10 - Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Base10']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: Base10 - Jazz'
+- date: '2027-01-20'
+  title: 'ASL Night'
+  start: '19:00'
+  doors: null
+  end: '21:00'
+  performers: ['ASL Night']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7pm-9pm: ASL Night'
+- date: '2027-01-20'
+  title: 'Maria Davis Mad Wednesday''s & R&B Against AIDS'
+  start: '21:00'
+  doors: null
+  end: '03:45'
+  performers: ['Maria Davis Mad Wednesday''s & R&B Against AIDS']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-3:45am: Maria Davis Mad Wednesday''s & R&B Against AIDS'
+- date: '2027-01-21'
+  title: 'Squirrels From Hell - Rock'
+  start: '20:00'
+  doors: null
+  end: '21:00'
+  performers: ['Squirrels From Hell']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-9pm: Squirrels From Hell - Rock'
+- date: '2027-01-21'
+  title: 'The Blinded Tigers - Rock'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Blinded Tigers']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm - The Blinded Tigers - Rock'
+- date: '2027-01-22'
+  title: 'Mike Santos - Rock'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Mike Santos']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: Mike Santos - Rock'
+- date: '2027-01-23'
+  title: 'Bill Warfield and The Hell''s Kitchen Funk Orchestra'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Bill Warfield and The Hell''s Kitchen Funk Orchestra']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: Bill Warfield and The Hell''s Kitchen Funk Orchestra'
+- date: '2027-01-23'
+  title: 'LIC Groove'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['LIC Groove']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10-12am: LIC Groove'
+- date: '2027-01-24'
+  title: 'Yahaya Kabore - Drum Circle'
+  start: '16:00'
+  doors: null
+  end: '19:00'
+  performers: ['Yahaya Kabore']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '4pm-7pm - Yahaya Kabore - Drum Circle'
+- date: '2027-01-24'
+  title: 'Composers Concordance presents: Pete & Gene with Friends'
+  start: '19:00'
+  doors: null
+  end: '20:00'
+  performers: ['Composers Concordance presents: Pete & Gene with Friends']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7-8pm: Composers Concordance presents: Pete & Gene with Friends'
+- date: '2027-01-26'
+  title: 'Keshav - Singer Songwriter'
+  start: '19:00'
+  doors: null
+  end: '20:00'
+  performers: ['Keshav']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7pm-8pm - Keshav - Singer Songwriter'
+- date: '2027-01-27'
+  title: 'Street Beat Brass - Funk'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Street Beat Brass']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm - Street Beat Brass - Funk'
+- date: '2027-01-28'
+  title: 'Robin Hackett - Folk Jazz'
+  start: '19:00'
+  doors: null
+  end: '20:00'
+  performers: ['Robin Hackett']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '7-8pm Robin Hackett - Folk Jazz'
+- date: '2027-01-28'
+  title: 'Steven Blane - Singer Songwriter'
+  start: '20:00'
+  doors: null
+  end: '21:00'
+  performers: ['Steven Blane']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-9pm: Steven Blane - Singer Songwriter'
+- date: '2027-01-28'
+  title: 'Kid Java - Electric Blues'
+  start: '21:00'
+  doors: null
+  end: '23:00'
+  performers: ['Kid Java']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-11pm: Kid Java - Electric Blues'
+- date: '2027-01-29'
+  title: 'Animal Afterlife - Funky Pop'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['Animal Afterlife']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm: Animal Afterlife - Funky Pop'
+- date: '2027-01-29'
+  title: 'Moon Soul'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Moon Soul']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Moon Soul'
+- date: '2027-01-30'
+  title: 'The Wavos - 80''s New Wave'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Wavos']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: The Wavos - 80''s New Wave'
+- date: '2027-01-30'
+  title: 'Outernational - Rock'
+  start: '22:00'
+  doors: null
+  end: '23:00'
+  performers: ['Outernational']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-11pm: Outernational - Rock'
+- date: '2027-01-31'
+  title: 'Peter Louis Octet - Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Peter Louis Octet']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: Peter Louis Octet - Jazz'
+- date: '2027-02-01'
+  title: 'Side Step Jazz Quartet'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Side Step Jazz Quartet']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10 - Side Step Jazz Quartet'
+- date: '2027-02-02'
+  title: 'Paul Austerlitz Band - Afro-Caribbean Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Paul Austerlitz Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: Paul Austerlitz Band - Afro-Caribbean Jazz'
+- date: '2027-02-04'
+  title: 'Giovanni Martinez Big Band - Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Giovanni Martinez Big Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: Giovanni Martinez Big Band - Jazz'
+- date: '2027-02-05'
+  title: 'Casa Mantequilla - West African, Latin & American'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Casa Mantequilla']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Casa Mantequilla - West African, Latin & American'
+- date: '2027-02-06'
+  title: 'Brad Vickers & His Vestapolitans - Americana / Blues'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Brad Vickers & His Vestapolitans']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Brad Vickers & His Vestapolitans - Americana / Blues'
+- date: '2027-02-07'
+  title: 'The Shrine Big Band - Jazz'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Shrine Big Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: The Shrine Big Band - Jazz'
+- date: '2027-02-11'
+  title: 'RAMA - Fusion'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['RAMA']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: RAMA - Fusion'
+- date: '2027-02-12'
+  title: 'Kid Java - Electric Blues'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Kid Java']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm: Kid Java - Electric Blues'
+- date: '2027-02-13'
+  title: 'Calvin Loron - RnB'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['Calvin Loron']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9pm-10pm - Calvin Loron - RnB'
+- date: '2027-02-13'
+  title: 'Danaya Band - Afrobeat / Afroblus / Afrofunk'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Danaya Band']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Danaya Band - Afrobeat / Afroblus / Afrofunk'
+- date: '2027-02-18'
+  title: 'Secret Handshake- Blues'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Secret Handshake- Blues']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm Secret Handshake- Blues'
+- date: '2027-02-19'
+  title: 'Rian Wyld - Singer Songwriter'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Rian Wyld']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm - Rian Wyld - Singer Songwriter'
+- date: '2027-02-19'
+  title: 'Preachermann & The Revival - Funk / R&B / S'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Preachermann & The Revival']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Preachermann & The Revival - Funk / R&B / S'
+- date: '2027-02-20'
+  title: 'Mitchell Trio - Rock / Blues'
+  start: '21:00'
+  doors: null
+  end: '22:00'
+  performers: ['Mitchell Trio']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '9-10pm: Mitchell Trio - Rock / Blues'
+- date: '2027-02-20'
+  title: 'Dafina Roots - Afro Fusion'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Dafina Roots']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Dafina Roots - Afro Fusion'
+- date: '2027-02-23'
+  title: 'Burnt Sugar The Arkestra Chamber'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Burnt Sugar The Arkestra Chamber']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: Burnt Sugar The Arkestra Chamber'
+- date: '2027-02-25'
+  title: 'Diplomat'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Diplomat']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Diplomat'
+- date: '2027-02-26'
+  title: 'The Dirts - Blues Rock'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['The Dirts']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8pm-10pm - The Dirts - Blues Rock'
+- date: '2027-02-27'
+  title: 'Bill Warfield and The Hell''s Kitchen Funk Orchestra'
+  start: '20:00'
+  doors: null
+  end: '22:00'
+  performers: ['Bill Warfield and The Hell''s Kitchen Funk Orchestra']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '8-10pm: Bill Warfield and The Hell''s Kitchen Funk Orchestra'
+- date: '2027-02-27'
+  title: 'Bruff Da Crowd Pleaser - R&B / Hip Hop / Rock'
+  start: '22:00'
+  doors: null
+  end: '00:00'
+  performers: ['Bruff Da Crowd Pleaser']
+  price_min: null
+  free: null
+  age: null
+  status: scheduled
+  page_text: '10pm-12am: Bruff Da Crowd Pleaser - R&B / Hip Hop / Rock'

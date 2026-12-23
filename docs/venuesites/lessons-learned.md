@@ -105,3 +105,4 @@
 - Event-pipeline scope: 'improv' counts as a comedy word (M3), so a free-improvisation concert whose text has no other
   live-music word is dropped at emit (Soup and Sound, 2026-12-21).
 - 2026-12-23: a commit to seetickets_wl was pushed with a syntax error because the commit ran after a failing pytest in the same command; chain commits with && after pytest (or check its exit code) so a failing suite stops the push.
+- 2026-12-23: a shared-reader change (dice_venue v8, skipping lineup section headers) dropped real acts at venues that list each act as a timed header. After changing a shared reader, re-collect every accepted venue that uses it and diff performers and times against the previous run before accepting anything.
