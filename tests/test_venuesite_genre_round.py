@@ -441,3 +441,11 @@ def test_citywinery_items():
     assert len(it) == 1 and it[0]["start"] == "2027-01-14T20:00-05:00" and it[0]["date"] == "2027-01-14"
     assert it[0]["room"] == "Main Stage" and it[0]["status_text"] == "sold out" and it[0]["title"] == "Band X"
     assert it[0]["ticket_url"] == "https://tickets.citywinery.com/event/band-x-1"
+
+
+def test_dice_card_prices():
+    from musicmap.venuesite.plat.dice_venue import card_prices
+    h = ('<a href="https://dice.fm/event/6b0198c6f8420a0001e87649?lng=en-US" class="x">Reggaeton</a><span class="d">Sat</span>'
+         '<span class="EventParts__EventPrice-sc-1 h">From free</span>'
+         '<a href="https://dice.fm/event/6b1fc831a84b100001e76340?lng=en-US" class="x">Party</a><span class="EventParts__EventPrice-sc-1 h">Free</span>')
+    assert card_prices(h) == {"6b0198c6f8420a0001e87649": "From free", "6b1fc831a84b100001e76340": "Free"}

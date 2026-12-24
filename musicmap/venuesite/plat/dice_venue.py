@@ -17,11 +17,22 @@ import re
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 8
+VERSION = 9
 MUSIC_TAGS = {"Gigs", "Gig", "Party", "Parties", "DJ", "Club", "Clubbing", "Festival", "Music"}
 NON_MUSIC_TAGS = {"Comedy", "Film", "Food & drink", "Social", "Theatre", "Theater", "Talks", "Talk", "Wellness",
                   "Art", "Arts", "Workshop", "Sport", "Gaming", "Trivia", "Literature", "Dance class"}
 BASE = "https://dice.fm"
+CARD_PRICE_RX = re.compile(r'href="https://dice\.fm/event/([0-9a-f]{24})[^"]*"[^>]*>[^<]*</a>.{0,600}?EventPrice[^>]*>([^<]*)<', re.S)
+
+
+def card_prices(html: str) -> dict:
+    """v9: the price label on each card of the venue page ('Free', 'From free', 'From $15.00'), by event id."""
+    out = {}
+    for m in CARD_PRICE_RX.finditer(html or ""):
+        out.setdefault(m.group(1), m.group(2).strip())
+    return out
+
+
 ND_RX = re.compile(r'<script id="__NEXT_DATA__" type="application/json"[^>]*>(.*?)</script>', re.S)
 
 
@@ -286,6 +297,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
     if not evs:
         notes.append("dice venue page: " + json.dumps(_shape((nd or {}).get("props", {}).get("pageProps", {})))[:800])
     items, shaped = [], False
+    cards = card_prices(p.body)
     for e in evs:
         s, _, _ = _when(e)
         d0, _ = parse_start(s) if s else (None, None)
@@ -317,6 +329,9 @@ def collect(ctx, cfg: dict) -> list[dict]:
                     notes.append("dice event page keys: " + json.dumps(_shape(pp))[:1500])
                     shaped = True
         it = item_of(e, detail, url, p.fetched_at)
+        lab = cards.get(str(e.get("id") or ""), "")
+        if it and it.get("free") and lab.lower().startswith("from"):
+            it["free"] = None   # v9 (checker, Brooklyn Monarch): 'From free' has paid tiers too; only 'Free' is free
         tags = set(((it or {}).get("extras") or {}).get("dice_tags") or [])
         if it and tags and not (tags & MUSIC_TAGS) and tags & NON_MUSIC_TAGS:
             continue        # DICE's own tags say comedy / film / food / social / theatre / talks
