@@ -7,22 +7,22 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 | platform | ids | events | agree | unlinked | disagree | highly certain | conflict |
 |---|---|---|---|---|---|---|---|
 | dice | 37 | 303 | 303 | 0 | 0 | 19 | 0 |
-| donyc | 100 | 1489 | 1435 | 2 | 52 | 60 | 3 |
+| donyc | 100 | 1493 | 1439 | 2 | 52 | 60 | 3 |
 | ebv | 208 | 269 | 4 | 265 | 0 | 10 | 0 |
-| omr | 71 | 707 | 705 | 1 | 1 | 42 | 1 |
+| omr | 71 | 708 | 706 | 1 | 1 | 42 | 1 |
 | ra | 12 | 21 | 1 | 20 | 0 | 1 | 0 |
-| vs | 85 | 3801 | 3801 | 0 | 0 | 55 | 0 |
+| vs | 88 | 3837 | 3837 | 0 | 0 | 58 | 0 |
 
-## Which signals carried this run's 2741 high-confidence matches
+## Which signals carried this run's 2747 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
 | platform | 98.8% |
-| website | 73.8% |
+| website | 73.6% |
 | phone | 10.1% |
-| ledger | 96.0% |
+| ledger | 99.4% |
 
 ## Conflict ids (never used as a signal)
 
