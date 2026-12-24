@@ -459,6 +459,10 @@ def test_dice_card_prices():
 
 def test_kyd_page_fields():
     from musicmap.venuesite.plat.kyd_org import page_fields
-    b = r'x display_price\":\"$35.75\",y display_price\":\"$50.00\", display_doors_at\":\"6:30PM\",'
+    b = ('"ticket_types":[{"id":"TT1","name":"VIP","sold_out":true,"display_price":"$42.90","hidden":false,"x":1},'
+         '{"id":"TT2","name":"GA","sold_out":false,"display_price":"$23.40","hidden":false},'
+         '{"id":"TT3","name":"Livestream","sold_out":false,"display_price":"$14.30","hidden":false}]').replace('"', '\\"')
     f = page_fields(b)
-    assert f["price_min"] == 35.75 and f["price_max"] == 50.0 and f["doors_text"] == "6:30PM"
+    assert f["price_min"] == 23.40 and f["price_max"] == 23.40 and "doors_text" not in f and "status_text" not in f
+    so = page_fields('{"id":"TT1","name":"GA","sold_out":true,"display_price":"$20.00","hidden":false}')
+    assert so["price_min"] == 20.0 and so["status_text"] == "sold out"
