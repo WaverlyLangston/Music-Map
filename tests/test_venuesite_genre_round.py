@@ -455,3 +455,10 @@ def test_dice_card_prices():
          '<span class="EventParts__EventPrice-sc-1 h">From free</span>'
          '<a href="https://dice.fm/event/6b1fc831a84b100001e76340?lng=en-US" class="x">Party</a><span class="EventParts__EventPrice-sc-1 h">Free</span>')
     assert card_prices(h) == {"6b0198c6f8420a0001e87649": "From free", "6b1fc831a84b100001e76340": "Free"}
+
+
+def test_kyd_page_fields():
+    from musicmap.venuesite.plat.kyd_org import page_fields
+    b = r'x display_price\":\"$35.75\",y display_price\":\"$50.00\", display_doors_at\":\"6:30PM\",'
+    f = page_fields(b)
+    assert f["price_min"] == 35.75 and f["price_max"] == 50.0 and f["doors_text"] == "6:30PM"
