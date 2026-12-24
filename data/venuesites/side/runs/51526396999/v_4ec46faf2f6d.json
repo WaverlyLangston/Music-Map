@@ -1,0 +1,76 @@
+{
+ "run_id": "51526396999",
+ "venue_id": "v_4ec46faf2f6d",
+ "name": "The Wood Shop",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-27",
+ "offline": false,
+ "finished_at": "2026-12-24T06:27:53.658781+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 43,
+  "pages_with_act_links": 36,
+  "act_link_kinds": {
+   "instagram.com": 102,
+   "spotify.com": 86,
+   "tiktok.com": 36,
+   "twitter.com": 1,
+   "youtube.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": [
+  "dice venue events: 0",
+  "dice venue page: {\"profile\": {\"venue\": {\"attributes\": \"NoneType\", \"id\": \"str\", \"links\": \"dict\", \"name\": \"str\", \"address\": \"str\", \"description\": \"NoneType\", \"location\": \"dict\", \"image\": \"NoneType\", \"capacity\": \"NoneType\", \"city\": \"dict\", \"contacts\": \"dict\", \"faqs\": \"list\", \"followers_count\": \"int\", \"branch_url\": \"NoneType\", \"slug\": \"str\", \"cover_image\": \"NoneType\", \"impression_id\": \"NoneType\", \"following_info\": \"NoneType\", \"first_event_image\": \"NoneType\", \"image_gallery\": \"list\"}, \"sections\": [0], \"profile_has_events\": \"bool\"}, \"statusCode\": \"int\", \"_nextI18Next\": {\"initialI18nStore\": {\"en-US\": \"dict\", \"en\": \"dict\"}, \"initialLocale\": \"str\", \"ns\": [3, \"str\"], \"userConfig\": \"NoneType\"}}"
+ ],
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 25,
+ "in_window": 18,
+ "per_source": [
+  {
+   "adapter": "dice_venue",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  },
+  {
+   "adapter": "kyd_org",
+   "items": 25,
+   "obs": 25,
+   "in_window": 18,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 0.944,
+  "doors_local": 0.0,
+  "price_min": 1.0,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "dice_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 43,
+ "bytes": 4918423,
+ "seconds": 83.0,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 43
+ },
+ "errors": [],
+ "health_flags": []
+}
