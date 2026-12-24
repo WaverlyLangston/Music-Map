@@ -1,0 +1,12 @@
+# The DiMenna Center for Classical Music: genre round 2026-12-23 (classical / DIY list, volume 6). Not vetted yet.
+venue_id: v_141b7fb1b8d2
+name: The DiMenna Center for Classical Music
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: tribe
+    tier: 1
+    url_role: venue_calendar
+    base: https://dimennacenter.org
+    note: "The Events Calendar (WordPress) REST list of the center's public calendar."
