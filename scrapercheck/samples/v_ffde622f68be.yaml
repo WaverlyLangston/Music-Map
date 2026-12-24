@@ -1,0 +1,67 @@
+collector: v_ffde622f68be
+name: Roulette
+checked_at: 2026-12-24
+checked_by: checker agent genre round (Roulette)
+pages:
+  - https://roulette.org/calendar/            # Jan 12 - Jan 30
+  - https://roulette.org/calendar/page/2/     # Feb 3 - Feb 16
+  - https://roulette.org/calendar/page/3/     # Feb 18 - Mar 13 (window ends on this page)
+  - https://roulette.org/calendar-view/       # January grid: nothing Jan 1-11
+  - event pages (9): mary-prescott-ancestral-table, mary-prescott-ancestral-table-2, randy-coleman-memorial-concert, collective-radiance-..., spirits-of-coltrane-..., michael-gordon-8, improv-nights-2027-...-night-1, ursula-oppens-with-the-hemphill-stringtet
+  - https://ci.ovationtix.com/36368/production/1295871   # resolves to 2027/02/28 Ursula Oppens performance
+notes: >
+  Fetched with the cloud browser (WebFetch permission timed out; the curl proxy blocks roulette.org).
+  The site says "Page X of 5"; page 3 already runs past Feb 28, so pages 4-5 are outside the window.
+  The calendar list shows only a short price ("Tickets $25"), but each event page has the full line
+  ("$25 advance | $30 doors | $20 STUDENT/SENIOR ..."). Prices below come from the event page where
+  I opened it (marked verified). Otherwise they come from the calendar list and price_max is
+  probably low (by the $5 doors markup). Student/senior concessions are not counted as price_min.
+  23 events in the window: 21 music, 2 workshops.
+nights:
+  - {date: 2027-01-12, room: null}
+  - {date: 2027-01-13, room: null}
+  - {date: 2027-01-15, room: null}
+  - {date: 2027-01-16, room: null}
+  - {date: 2027-01-19, room: null}
+  - {date: 2027-01-20, room: null}
+  - {date: 2027-01-27, room: null}
+  - {date: 2027-01-28, room: null}
+  - {date: 2027-01-29, room: null}
+  - {date: 2027-01-30, room: null}
+  - {date: 2027-02-03, room: null}
+  - {date: 2027-02-04, room: null}
+  - {date: 2027-02-05, room: null}
+  - {date: 2027-02-06, room: null}
+  - {date: 2027-02-07, room: null}
+  - {date: 2027-02-10, room: null}
+  - {date: 2027-02-11, room: null}
+  - {date: 2027-02-12, room: null}
+  - {date: 2027-02-13, room: null}
+  - {date: 2027-02-16, room: null}
+  - {date: 2027-02-18, room: null}
+  - {date: 2027-02-24, room: null}
+  - {date: 2027-02-28, room: null}
+events:
+  - {date: 2027-01-12, title: "Collective Radiance: Damon Locks Black Monument Ensemble / Jimetta Rose presents METTASUN / Victor Campbell / aja monet (Winter Jazzfest)", start: "18:30", price_min: 45, price_max: 55, status: scheduled, music: true}  # verified: "$45-50 advance | $55 doors"
+  - {date: 2027-01-13, title: "William Parker’s 75th Birthday Celebration: William Parker, Hamid Drake, SHABAKA / Wadada Leo Smith & Sylvie Courvoisier / Black Cherry & Shamanic Principle (Winter Jazzfest)", start: "20:00", price_min: 55, price_max: 55, status: scheduled, music: true}  # list only
+  - {date: 2027-01-15, title: "Mary Prescott: Ancestral Table (Night 1)", start: "20:00", price_min: 85, price_max: 85, status: sold_out, music: true}  # verified: "$85 advance | $85 doors"; page says sold out
+  - {date: 2027-01-16, title: "Mary Prescott: Ancestral Table (Night 2)", start: "20:00", price_min: 85, price_max: 85, status: sold_out, music: true}  # verified; page says sold out
+  - {date: 2027-01-19, title: "Spirits of Coltrane: Ravi Coltrane, Miguel Atwood-Ferguson, Gary Bartz, aja monet, Morgan Guerin, Joel Ross, Brandee Younger, Justin Brown (Winter Jazzfest)", start: "20:00", price_min: 55, price_max: 75, status: scheduled, music: true}  # verified: "$55-65 advance | $65-75 doors"
+  - {date: 2027-01-20, title: "Michael Gordon: 8", start: "20:00", price_min: 30, price_max: 35, status: scheduled, music: true}  # verified: "$30 advance | $35 doors | $25 STUDENT/SENIOR"
+  - {date: 2027-01-27, title: "Randy Coleman Memorial Concert", start: "20:00", price_min: 0, price_max: 0, status: scheduled, music: true}  # verified: "Free w/ RSVP"; RSVP link ci.ovationtix.com/36368/production/1293544
+  - {date: 2027-01-28, title: "Improv Nights 2027: A Tribute to Derek Bailey Curated by gabby fluke-mogul (Night 1)", start: "20:00", price_min: 25, price_max: 30, status: scheduled, music: true}  # verified: "$25 advance | $30 doors"
+  - {date: 2027-01-29, title: "Improv Nights 2027: A Tribute to Derek Bailey Curated by David Watson (Night 2)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-01-30, title: "Improv Nights 2027: A Tribute to Derek Bailey Curated by Jim Staley (Night 3)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-03, title: "Lambkin", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-04, title: "Workshop: Annea Lockwood & Nate Wooley’s A Sound Map of the Columbia River", start: "19:00", price_min: 15, price_max: 15, status: scheduled, music: false}  # reason: workshop
+  - {date: 2027-02-05, title: "Annea Lockwood & Nate Wooley: A Sound Map of the Columbia River (Night 1)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-06, title: "Annea Lockwood & Nate Wooley: A Sound Map of the Columbia River (Night 2)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-07, title: "John Zorn’s FLATLANDS (CD Release Concert)", start: "20:00", price_min: 35, price_max: 35, status: scheduled, music: true}  # list only
+  - {date: 2027-02-10, title: "Workshop: Ashcan Orchestra’s Composing with Machines (Mixology Festival)", start: "19:00", price_min: 15, price_max: 15, status: scheduled, music: false}  # reason: workshop
+  - {date: 2027-02-11, title: "Ashcan Orchestra // Ivana Dama (Mixology Festival)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-12, title: "Traxman + Kikù Hibino: NOONNOONNOON // Chantal Michelle (Mixology Festival)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-13, title: "dj blackpower // Holodec // Dorothy Carlos // SCRAAATCH (Mixology Festival)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-16, title: "Modney: Nighthawks (Album Release)", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-18, title: "Jason Robinson’s Janus Orchestra – Blue Salience: For Yusef Lateef", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-24, title: "Alexis Marcelo: Pianovolution", start: "20:00", price_min: 25, price_max: 25, status: scheduled, music: true}  # list only
+  - {date: 2027-02-28, title: "Ursula Oppens with The Hemphill Stringtet", start: "20:00", price_min: 25, price_max: 30, status: scheduled, music: true}  # verified: "$25 advance | $30 doors"; OvationTix shows GA advance $25 for 2027/02/28 8pm
