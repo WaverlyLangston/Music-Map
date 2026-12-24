@@ -1,0 +1,36 @@
+collector: v_292d75df7d5e
+name: The Meadows
+checked_at: '2026-12-24'
+checked_by: checker agent genre round (The Meadows)
+pages:
+  - https://www.thebrooklynmonarch.com/shows   # venue calendar (KYD widget), filtered to room "The Meadows"
+  - https://brooklynmonarch.kydlabs.com/e/<id>  # all 9 Meadows event pages opened for time + tiers
+  - https://www.bowerypresents.com/venues/The-Meadows  # Bowery list paged Dec 31 -> Mar 4; only Meadows row = Dion Timmer
+  - https://www.bowerypresents.com/events/detail?event_id=1579463
+notes: >
+  9 Meadows events in Jan 1 - Feb 28, 2027; 10 collector rows (Dion Timmer sold by both Bowery/aeg and KYD = 1 event, 2 rows, expected).
+  All music. No other-room rows (20 Meadow Street, Wood Shop, Brooklyn Monarch, Club M2 rows correctly excluded).
+  Dion Timmer Bowery page body carries a "tonight's show ... has been postponed" weather notice, while the header, KYD page and venue
+  calendar all list Fri Jan 22 2027 with Tier 2 on sale; the notice looks like leftover text from an earlier date (old event id), so
+  status scheduled accepted, flagged for watch.
+  Amawonderland price_max 25.96 is the "Come w/ a friend (2+)" tier = 2 tickets (12.98 each); matches the tier-price rule as written.
+  Masters of Techno: "Entry before midnight" tier is waitlist-only (no price), so 39/39 from the one tier on sale is right.
+  Dion Timmer KYD: Tier 1 and Early Bird sold out; Tier 2 $39 is the only tier on sale.
+nights:
+  - {date: '2027-01-09', room: null}
+  - {date: '2027-01-15', room: null}
+  - {date: '2027-01-22', room: null}
+  - {date: '2027-01-29', room: null}
+  - {date: '2027-01-31', room: null}
+  - {date: '2027-02-05', room: null}
+  - {date: '2027-02-19', room: null}
+events:
+  - {date: '2027-01-09', title: 'Ross the Boss - One Last Ride', start: '17:30', doors: null, price_min: 39.00, status: scheduled, music: true}
+  - {date: '2027-01-09', title: 'Masters of Techno: Stan Christ ALL NIGHT LONG', start: '23:00', doors: null, price_min: 39.00, status: scheduled, music: true}
+  - {date: '2027-01-15', title: 'oomfRAVE presents: Rossy + Friends', start: '23:00', doors: null, price_min: 22.10, status: scheduled, music: true}
+  - {date: '2027-01-22', title: 'Dion Timmer', start: '23:00', doors: '23:00', price_min: 39.00, status: scheduled, music: true}
+  - {date: '2027-01-29', title: 'Amawonderland - Pretty Girlz Love Amapiano', start: '23:00', doors: null, price_min: 20.79, status: scheduled, music: true}
+  - {date: '2027-01-31', title: "concealer., Withpaperwings, Gun to God's Head", start: '18:30', doors: null, price_min: 19.50, status: scheduled, music: true}
+  - {date: '2027-02-05', title: 'Ve’ondres Perfect Tour', start: '18:00', doors: null, price_min: 32.50, status: scheduled, music: true}
+  - {date: '2027-02-19', title: 'Nervosa', start: '17:30', doors: null, price_min: 36.40, status: scheduled, music: true}
+  - {date: '2027-02-19', title: 'WeTouchGrass presents: BROOKLYN Emo Rave', start: '23:00', doors: null, price_min: 19.50, status: scheduled, music: true}
