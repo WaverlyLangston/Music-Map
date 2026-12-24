@@ -1,2 +1,2 @@
-snap,cwapi2|https://awsapi.citywinery.com/events?location=new-york-city|raw:.*
-(First line = jobs for the venuesites workflow. 2026-12-24T01:18:09Z)
+snap,cw3|https://citywinery.com/new-york-city/events|find:[a-zA-Z_]*[Ll]ocation[a-zA-Z_]*.{0}[\s=:]+.[a-zA-Z0-9_ -]{2}[a-zA-Z0-9_ -]*|find:assets/[a-z0-9_.-]*event[a-z0-9_.-]*js
+(First line = jobs for the venuesites workflow. 2026-12-24T01:19:53Z)
