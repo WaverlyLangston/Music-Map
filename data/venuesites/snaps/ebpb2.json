@@ -1,0 +1,35 @@
+{
+ "url": "https://www.eventbrite.com/e/paris-bossa-nova-presents-jobim-at-carnegie-hall-1962-tickets-2003920149110",
+ "status": 200,
+ "final_url": "https://www.eventbrite.com/e/paris-bossa-nova-presents-jobim-at-carnegie-hall-1962-tickets-2003920149110",
+ "robots_disallowed": false,
+ "find": {
+  ".offers.:.[^]]*": [
+   "\"offers\":[{\"@type\":\"AggregateOffer\",\"lowPrice\":\"23.18\",\"highPrice\":\"33.85\",\"url\":\"https://www.eventbrite.com/e/paris-bossa-nova-presents-jobim-at-carnegie-hall-1962-tickets-2003920149110\",\"availability\":\"InStock\",\"availabilityStarts\":\"2026-10-26T04:00:00Z\",\"availabilityEnds\":\"2027-01-08T00:00:00Z\",\"validFrom\":\"2026-10-26T04:00:00Z\",\"priceCurrency\":\"USD\"}"
+  ],
+  "[a-zA-Z_]*[Ss]tatus[a-zA-Z_]*.:.[a-zA-Z_]*": [
+   "eventStatus\":\"https",
+   "status\":\"live",
+   "salesStatus\":{",
+   "salesStatus\":\"on_sale"
+  ],
+  "[a-zA-Z_]*[Tt]icket[a-zA-Z_]*.:.[^{]{0}[0-9a-zA-Z_.]*": [
+   "ticketsBy\":\"Eventbrite",
+   "hasExternalTickets\":false",
+   "externalTicketing\":null",
+   "hasDonationTicketsAvailable\":false",
+   "Ticketing\":\"Event",
+   "Ticketfly\":\"Eventbrite",
+   "tickets\":\"Find",
+   "tickets\":\"Get",
+   "tickets\":\"No",
+   "Tickets\":\"Sell",
+   "Tickets\":\"Tickets"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "maps.google.com"
+ ],
+ "iframes": []
+}
