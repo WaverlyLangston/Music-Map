@@ -1,0 +1,13 @@
+# Beverly's: venue-specific round 2026-12-24 (DICE). Not vetted yet.
+venue_id: v_0b2f467163f3
+name: "Beverly's"
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: dice_venue
+    tier: 2
+    url_role: ticketing
+    dice_slug: beverlys-ry6rr
+    detail: true
+    note: "Beverly's sells on DICE (dice.fm/venue/beverlys-ry6rr); dice_venue v9 rules."
