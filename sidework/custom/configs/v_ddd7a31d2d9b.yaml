@@ -1,0 +1,17 @@
+# P.I.T. Records and Books (Property Is Theft, Brooklyn): venue-specific round 2026-12-24. Not vetted yet.
+venue_id: v_ddd7a31d2d9b
+name: P.I.T. Records and Books
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.propertyistheft.org/events
+  detail: true
+  price_from:
+  - excerpt
+  - body
+  note: "The shop's own Squarespace events page and event pages."
