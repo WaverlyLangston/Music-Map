@@ -415,3 +415,14 @@ def test_petes_calendar_parse():
     r = pc.parse(h, "u", None)
     assert [(x["date"], x["time_text"], x["title"]) for x in r] == [("2027-01-02", "3:30pm", "Loose Lips Mic"), ("2027-01-02", "10pm", "Ivan Rene")]
     assert r[0]["description"].startswith("Loose Lips") and pc.day_of("January 1st (Friday)").isoformat() == "2027-01-01"
+
+
+def test_eventbrite_for_sale_range():
+    from musicmap.venuesite.plat.eventbrite_org import for_sale_range
+    j = {"ticket_classes": [
+        {"on_sale_status": "SOLD_OUT", "variants": [{"total_cost": {"major_value": "23.18"}}]},
+        {"on_sale_status": "AVAILABLE", "variants": [{"total_cost": {"major_value": "33.85"}}]},
+        {"on_sale_status": "AVAILABLE", "donation": True, "cost": {"major_value": "5.00"}},
+        {"on_sale_status": "AVAILABLE", "cost": {"major_value": "40.00"}, "fee": {"major_value": "4.92"}}]}
+    assert for_sale_range(j) == (33.85, 44.92)
+    assert for_sale_range({"ticket_classes": [{"on_sale_status": "SOLD_OUT", "cost": {"major_value": "9"}}]}) is None

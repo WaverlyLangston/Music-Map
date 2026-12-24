@@ -13,14 +13,18 @@ v7 (genre round, opt-in `series: true`): a listing whose page says "isSeries":tr
 series; the dates come from the public series list /api/v3/series/<id>/events/ (one row per date, its own event
 url and price). Off for every other organizer until each is re-checked.
 v8 (opt-in `charge_days: true`): a page charge stated for named weekdays applies only on those days (holiday Sundays: price left blank).
+v9 (opt-in `price_for_sale: true`): the price range comes from the ticket classes on sale now
+(/api/v3/events/<id>/ticket_classes/for_sale/, public): the list minimum still counts a cheaper tier that has sold out,
+while the event page shows buyers only what they can buy. All-in total per class; no class on sale leaves the list price.
 """
 from __future__ import annotations
 
 import re
 
-VERSION = 8
+VERSION = 9
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
 SERIES_API = "https://www.eventbrite.com/api/v3/series/{sid}/events/"
+TC_API = "https://www.eventbrite.com/api/v3/events/{eid}/ticket_classes/for_sale/"
 
 
 def _num(x):
@@ -69,6 +73,23 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
                     "extras": {k: v for k, v in {"sales_status": (e.get("event_sales_status") or {}).get("sales_status"),
                                                  "venue": pv.get("name")}.items() if v}})
     return out
+
+
+def _total(tc: dict) -> float | None:
+    for v in tc.get("variants") or []:
+        t = _num((v.get("total_cost") or {}).get("major_value"))
+        if t is not None:
+            return t
+    parts = [_num((tc.get(k) or {}).get("major_value")) for k in ("cost", "fee", "tax")]
+    return round(sum(x for x in parts if x is not None), 2) if parts[0] is not None else None
+
+
+def for_sale_range(j: dict) -> tuple[float, float] | None:
+    """v9: (min, max) all-in price over the ticket classes on sale now; None when none is on sale."""
+    tot = [_total(tc) for tc in (j or {}).get("ticket_classes") or []
+           if (tc.get("on_sale_status") or "AVAILABLE") == "AVAILABLE" and not tc.get("donation")]
+    tot = [t for t in tot if t is not None]
+    return (min(tot), max(tot)) if tot else None
 
 
 CHARGE_RX = re.compile(r"\$\s?\d+(?:\.\d\d)?\s*(?:music charge|cover(?: charge)?|admission)[^.<\n\"\\{}]{0,140}", re.I)
@@ -198,6 +219,17 @@ def collect(ctx, cfg: dict) -> list[dict]:
             dm = DOORS_RX.search(txt)
             if dm:
                 it["doors_text"] = dm.group(1) or dm.group(2)
+    if cfg.get("price_for_sale"):
+        from ..adapters import in_window_guess
+        for it in items:
+            if not it.get("source_event_id") or it.get("price_min") is None or not in_window_guess(it):
+                continue
+            j, _p = ctx.get_json(TC_API.format(eid=it["source_event_id"]))
+            r = for_sale_range(j) if isinstance(j, dict) else None
+            if r and r != (it.get("price_min"), it.get("price_max")):
+                it["extras"] = {**(it.get("extras") or {}), "list_price_min": it.get("price_min")}
+                it["price_min"], it["price_max"] = r
+                it["price_text"] = f"${r[0]:.2f}" if r[0] == r[1] else f"From ${r[0]:.2f}"
     for it in items:
         it.pop("_listed_free", None)
         it.pop("_price_unsure", None)
