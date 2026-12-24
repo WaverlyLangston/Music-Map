@@ -1,0 +1,22 @@
+# The Meadows (17 Meadow St, Brooklyn): venue-specific round 2026-12-24. Not vetted yet.
+venue_id: v_292d75df7d5e
+name: The Meadows
+config_version: 1
+status: building
+min_interval: 2
+sources:
+- adapter: aeg
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://www.bowerypresents.com/venues/The-Meadows
+  data_url: https://aegwebprod.blob.core.windows.net/json/resources/8/events/7301mbln09/events.json
+  aeg_venue_ids: ['131623']
+  event_url: https://www.bowerypresents.com/events/detail?event_id={id}
+  note: The Bowery Presents all-regions file, filtered to AEG venue 131623 (The Meadows).
+- adapter: kyd_org
+  tier: 2
+  url_role: ticketing
+  urls:
+    - https://brooklynmonarch.kydlabs.com/
+  include_room: '^The Meadows?$'
+  note: "The KYD page The Meadows shares with The Brooklyn Monarch and The Wood Shop; rows whose own location is The Meadows."
