@@ -1,2 +1,2 @@
-snap,aegmhow|https://aegwebprod.blob.core.windows.net/json/resources/8/events/7301mbln09/events.json|find:venueId.:.[0-9]*.[^{}]{0}[\s\S]{0}[^\x00]{0}[^{]{0}[\s\S]{150}Music.Hall.of.Williamsburg|find:.total.:[0-9]*
-(First line = jobs for the venuesites workflow. 2026-12-24T05:41:17Z)
+snap,mhow|https://www.musichallofwilliamsburg.com/|find:aegwebprod[a-zA-Z0-9./_-]*|find:json/events/[0-9]*|find:axs.com[a-zA-Z0-9/._-]*|find:ticketweb[a-zA-Z0-9/._-]*
+(First line = jobs for the venuesites workflow. 2026-12-24T05:43:30Z)
