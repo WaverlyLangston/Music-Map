@@ -1,0 +1,52 @@
+{
+ "run_id": "51470639825",
+ "venue_id": "v_1931e292531e",
+ "name": "SOB's",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-27",
+ "offline": false,
+ "finished_at": "2026-12-24T00:13:09.653256+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 345,
+ "in_window": 11,
+ "per_source": [
+  {
+   "adapter": "wp_rest",
+   "items": 345,
+   "obs": 345,
+   "in_window": 11,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.909,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 1.0
+ },
+ "fingerprint": [
+  "wordpress"
+ ],
+ "requests": 8,
+ "bytes": 3242001,
+ "seconds": 16.3,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 8
+ },
+ "errors": [],
+ "health_flags": []
+}
