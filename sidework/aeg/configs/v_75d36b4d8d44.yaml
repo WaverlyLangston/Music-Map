@@ -1,11 +1,12 @@
 # Terminal 5: side work (vet-venue-map-work), shared AEG Presents adapter. Kept out of config/venuesites until vetted.
 venue_id: v_75d36b4d8d44
 name: Terminal 5
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
 - adapter: aeg
+  exclude_title_all: '\bBattle of the Badges\b'   # checker: first-responders boxing night
   tier: 2
   url_role: venue_calendar
   page_url: https://www.terminal5nyc.com/calendar
