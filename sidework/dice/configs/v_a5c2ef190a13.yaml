@@ -1,13 +1,13 @@
-# Los: venue-specific round 2026-12-24 (DICE). Not vetted yet.
+# Los Depressos: venue-specific round 2026-12-24 (DICE). Not vetted yet.
 venue_id: v_a5c2ef190a13
-name: "Los"
-config_version: 1
+name: "Los Depressos"
+config_version: 2
 status: building
 min_interval: 2.0
 sources:
   - adapter: dice_venue
     tier: 2
     url_role: ticketing
-    dice_slug: Depressos
+    dice_slug: los-depressos-rympq
     detail: true
-    note: "Los sells on DICE (dice.fm/venue/Depressos); dice_venue v9 rules."
+    note: "Los Depressos sells on DICE (dice.fm/venue/los-depressos-rympq); dice_venue v9 rules."

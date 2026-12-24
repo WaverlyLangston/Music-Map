@@ -1,13 +1,13 @@
-# Ernest: venue-specific round 2026-12-24 (DICE). Not vetted yet.
+# Ernest Records: venue-specific round 2026-12-24 (DICE). Not vetted yet.
 venue_id: v_efd9dec77541
-name: "Ernest"
-config_version: 1
+name: "Ernest Records"
+config_version: 2
 status: building
 min_interval: 2.0
 sources:
   - adapter: dice_venue
     tier: 2
     url_role: ticketing
-    dice_slug: Records
+    dice_slug: ernest-records-bopm
     detail: true
-    note: "Ernest sells on DICE (dice.fm/venue/Records); dice_venue v9 rules."
+    note: "Ernest Records sells on DICE (dice.fm/venue/ernest-records-bopm); dice_venue v9 rules."
