@@ -1,2 +1,2 @@
-snap,mya|https://myabrooklyn.com/|find:href=.https?://[a-z0-9.-]*/[a-zA-Z0-9/._?=-]*|find:application/ld.json snap,telos|https://telos.haus/events|find:href=.https?://[a-z0-9.-]*/[a-zA-Z0-9/._?=-]*|find:application/ld.json snap,loud|https://www.loudmouthbrooklyn.com/events|find:href=.https?://[a-z0-9.-]*/[a-zA-Z0-9/._?=-]*|find:application/ld.json snap,unv|https://unveilednewyork.com/events|find:href=.https?://[a-z0-9.-]*/[a-zA-Z0-9/._?=-]*|find:application/ld.json
-(First line = jobs for the venuesites workflow. 2026-12-24T05:33:05Z)
+snap,aegall|https://aegwebprod.blob.core.windows.net/json/resources/8/events/7301mbln09/events.json|find:.venueId.:.?[0-9]*.?.{0}[^}]{0,0}.name.:.[^"]*|find:.venue.:[{][^}]{0,300}
+(First line = jobs for the venuesites workflow. 2026-12-24T05:35:53Z)
