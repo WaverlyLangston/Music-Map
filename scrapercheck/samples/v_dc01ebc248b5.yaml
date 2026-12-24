@@ -1,0 +1,22 @@
+collector: v_dc01ebc248b5
+name: 99 Scott
+checked_at: '2026-12-24T00:32:09Z'
+checked_by: checker agent genre round (99 Scott)
+pages: [https://dice.fm/venue/99-scott---main-room-ba7o, https://dice.fm/venue/99-scott---inner-space-2q6p, https://www.99scott.com/, https://www.99scott.com/booking/live-performances, https://dice.fm/event/99eoo6-maddix-23rd-jan-99-scott-main-room-new-york-tickets, https://dice.fm/event/g752m2-elsewhere-presents-camoufly-99-scott-29th-jan-99-scott-main-room-new-york-tickets, https://dice.fm/event/vvpo6g-elsewhere-presents-camoufly-at-99-scott-30th-jan-99-scott-main-room-new-york-tickets, https://dice.fm/event/ok2g35-dmina-5th-feb-99-scott-main-room-new-york-tickets, https://dice.fm/event/ekgmaw-sidequest-6th-feb-99-scott-main-room-new-york-tickets, https://dice.fm/event/aavgmx-stranger-than-mita-gami-all-night-long-26th-feb-99-scott-main-room-new-york-tickets, https://dice.fm/event/eo9geo-danny-avila-4hr-set-27th-feb-99-scott-main-room-new-york-tickets]
+notes: 'All 7 in-window events are on the DICE Main Room page; the Inner Space DICE page lists no events. 99scott.com has no public calendar (Events menu = private events/weddings/photoshoots/live-performance booking pages only). Every DICE event page shows only a doors time (no set times), so start = doors per convention. MADDIX and camoufly Jan 30 show only a wait-list tier = sold out. Stranger Than and Danny Avila show From price (lowest tier). NYE Dec 31 2026 event and Mar 6+ events are outside the window. CSV room column is blank although all events are Main Room.'
+nights:
+- {date: '2027-01-23', room: null}
+- {date: '2027-01-29', room: null}
+- {date: '2027-01-30', room: null}
+- {date: '2027-02-05', room: null}
+- {date: '2027-02-06', room: null}
+- {date: '2027-02-26', room: null}
+- {date: '2027-02-27', room: null}
+events:
+- {date: '2027-01-23', title: 'MADDIX', start: '22:00', doors: '22:00', price_min: 62.89, status: sold out, music: true}
+- {date: '2027-01-29', title: 'Elsewhere Presents: camoufly @ 99 Scott', start: '22:00', doors: '22:00', price_min: 46.92, status: scheduled, music: true}
+- {date: '2027-01-30', title: 'Elsewhere presents: camoufly at 99 Scott', start: '22:30', doors: '22:30', price_min: 57.25, status: sold out, music: true}
+- {date: '2027-02-05', title: 'DØMINA', start: '22:00', doors: '22:00', price_min: 31.42, status: scheduled, music: true}
+- {date: '2027-02-06', title: 'Sidequest', start: '22:00', doors: '22:00', price_min: 46.87, status: scheduled, music: true}
+- {date: '2027-02-26', title: 'Stranger Than; Mita Gami (All Night Long)', start: '22:00', doors: '22:00', price_min: 93.12, status: scheduled, music: true}
+- {date: '2027-02-27', title: 'Danny Avila *4hr Set*', start: '22:00', doors: '22:00', price_min: 21.89, status: scheduled, music: true}
