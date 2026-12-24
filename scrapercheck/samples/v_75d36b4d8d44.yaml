@@ -1,0 +1,99 @@
+collector: v_75d36b4d8d44
+name: Terminal 5
+checked_at: 2026-12-24T05:53Z
+checked_by: checker agent genre round (Terminal 5)
+pages:
+- https://www.terminal5nyc.com/calendar (redirects to https://www.bowerypresents.com/shows/terminal-5/calendar)
+- https://www.bowerypresents.com/venues/Brooklyn-Steel (same NY Metro list, paged)
+- https://www.bowerypresents.com/events/detail?event_id=1662610
+- https://www.bowerypresents.com/events/detail?event_id=1621575
+- https://www.bowerypresents.com/events/detail?event_id=1634320
+- https://www.bowerypresents.com/events/detail?event_id=1729160
+- https://www.bowerypresents.com/events/detail?event_id=1749687
+- https://www.bowerypresents.com/events/detail?event_id=1607306
+- https://www.bowerypresents.com/events/detail?event_id=1608395
+- https://www.bowerypresents.com/events/detail?event_id=1647048
+- https://www.bowerypresents.com/events/detail?event_id=1655375
+- https://www.bowerypresents.com/events/detail?event_id=1664455
+- https://www.bowerypresents.com/events/detail?event_id=1732815
+notes: 'terminal5nyc.com/calendar redirects to the Bowery NY Metro list (all venues, not filtered); built list by paging Load More and filtering venue=Terminal 5 (10 events). Song Dongye (Jan 29, "Get Tickets" button) is missing from the list but exists on its detail page. 4th Annual International Battle of the Badges (Feb 5) is a boxing card: "FDNY Bravest Boxing Club take on the toughest First Responders ... 1st bout 8:00 PM" -> non-music. Doors/show/age from detail pages; no prices; no sold-out/cancelled markers.'
+nights: [{date: '2027-01-02', room: null}, {date: '2027-01-18', room: null}, {date: '2027-01-29', room: null}, {date: '2027-01-30', room: null}, {date: '2027-02-05', room: null}, {date: '2027-02-11', room: null}, {date: '2027-02-12', room: null}, {date: '2027-02-19', room: null}, {date: '2027-02-20', room: null}, {date: '2027-02-21', room: null}, {date: '2027-02-26', room: null}]
+events:
+- date: '2027-01-02'
+  title: 'Ian Asher'
+  start: '21:00'
+  doors: '20:00'
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-01-18'
+  title: 'Ninajirachi'
+  start: '20:00'
+  doors: '19:00'
+  age: '16+'
+  status: scheduled
+  music: true
+- date: '2027-01-29'
+  title: 'Song Dongye'
+  start: '20:00'
+  doors: '19:00'
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-01-30'
+  title: 'IMRAN KHAN LIVE IN NEW YORK'
+  start: '22:00'
+  doors: '22:00'
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-02-05'
+  title: '4th Annual International Battle of the Badges'
+  start: '20:00'
+  doors: '19:00'
+  age: '16+'
+  status: scheduled
+  music: false
+  reason: 'boxing (FDNY charity boxing bouts per event details)'
+- date: '2027-02-11'
+  title: 'Alan Walker'
+  start: '21:00'
+  doors: '20:00'
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-02-12'
+  title: 'Alan Walker'
+  start: '21:00'
+  doors: '20:00'
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-02-19'
+  title: 'Swimming Paul'
+  start: '20:00'
+  doors: '19:00'
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-02-20'
+  title: 'ALLEYCVT'
+  start: '21:00'
+  doors: '20:00'
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-02-21'
+  title: 'ALLEYCVT'
+  start: '20:00'
+  doors: '19:00'
+  age: '16+'
+  status: scheduled
+  music: true
+- date: '2027-02-26'
+  title: 'Jess Lee'
+  start: '20:00'
+  doors: '19:00'
+  age: '16+'
+  status: scheduled
+  music: true

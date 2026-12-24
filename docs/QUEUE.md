@@ -62,7 +62,7 @@ Each needs the full standard by an agent that did not build it. Run them with `s
 | id | Venue | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
 | side-2878a0 | Brooklyn Steel `v_2878a01838e8` (AEG Presents widget) | duet | browser | done 2026-12-24 | Accepted by cloud (checker 16/16, cloud browser) | [aeg](../sidework/aeg/) |
-| side-75d36b | Terminal 5 `v_75d36b4d8d44` (AEG Presents widget) | cloud | fetch | checked-out cloud genre-round, 2026-12-24 | Released from vet-drafts 2026-12-21 and handed back to the Venue App project (genre round); full acceptance; then move the config to `config/venuesites/` | [aeg](../sidework/aeg/) |
+| side-75d36b | Terminal 5 `v_75d36b4d8d44` (AEG Presents widget) | cloud | fetch | done 2026-12-24 | Accepted (checker 10/10 after dropping a boxing night) | [aeg](../sidework/aeg/) |
 | side-910859 | Seeds `v_9108599545d3` (Tockify) | cloud | fetch | open | Checked 2026-12-21 (vet-venue-map-work): nothing to check; its Tockify calendar lists no event after Dec 21. Re-run when January–February is posted, then acceptance | [tockify](../sidework/tockify/) |
 | side-2e9991 | Ace Hotel Brooklyn `v_2e999167f9b4` (WordPress (The Events Calendar REST)) | cloud | fetch | open | Full acceptance; then move the config to `config/venuesites/` | [wordpress](../sidework/wordpress/) |
 | side-37ed6b | Arthur's Tavern `v_37ed6b24d697` (WordPress (html page)) | cloud | fetch | open | Checked 2026-12-21: nothing to check; /events/ lists Dec 18–31 only and January is empty. December dates without a year are read as 2027 (core `parse_start`). Re-run when January is posted; the page sometimes shows a brief "request is being verified" wait | [wordpress](../sidework/wordpress/) |
