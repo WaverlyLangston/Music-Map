@@ -1,0 +1,40 @@
+{
+ "url": "https://www.thetownhall.org/events/calendar",
+ "status": 200,
+ "final_url": "https://www.thetownhall.org/events/calendar",
+ "robots_disallowed": false,
+ "find": {
+  "/events?/[a-z0-9-]*": [
+   "/events/calendar",
+   "/events/",
+   "/events/series",
+   "/events/192b"
+  ],
+  "ticketmaster[a-z0-9./_-]*": [],
+  "wp-json[a-z0-9/_-]*": [
+   "wp-json/wp/v2/pages/147",
+   "wp-json/wp/v2/pages",
+   "wp-json/wp/v2/types/page",
+   "wp-json/wp/v2/users/1",
+   "wp-json/wp/v2/comments",
+   "wp-json/wp/v2/pages/147/revisions",
+   "wp-json/wp/v2/pages/147/revisions/148",
+   "wp-json/wp/v2/media/571",
+   "wp-json/wp/v2/media",
+   "wp-json/wp/v2/users",
+   "wp-json/wp/v2/types/attachment",
+   "wp-json/wp/v2/categories"
+  ],
+  "class=.[a-zA-Z_-]*event[a-zA-Z_-]*": []
+ },
+ "matches": {},
+ "external_links": [
+  "thetownhall.my.salesforce-sites.com/ticket/",
+  "instagram.com/townhallnyc",
+  "open.spotify.com/user/townhallnyc",
+  "www.youtube.com/user/TownHallNYC",
+  "www.pinterest.com/townhallnyc/",
+  "www.facebook.com/townhallnyc"
+ ],
+ "iframes": []
+}
