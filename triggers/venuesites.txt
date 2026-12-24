@@ -1,2 +1,2 @@
-snap,ebpb2|https://www.eventbrite.com/e/paris-bossa-nova-presents-jobim-at-carnegie-hall-1962-tickets-2003920149110|find:.(?:onSaleStatus|salesStatus|sales_status|on_sale_status|statusToDisplay|minimumTicketPrice|minPrice|displayPrice)[a-zA-Z_]*.:.[^}]*|find:.offers.:.[^]]*
-(First line = jobs for the venuesites workflow. 2026-12-23T23:59:54Z)
+snap,ebpb2|https://www.eventbrite.com/e/paris-bossa-nova-presents-jobim-at-carnegie-hall-1962-tickets-2003920149110|find:.offers.:.[^]]*|find:[a-zA-Z_]*[Ss]tatus[a-zA-Z_]*.:.[a-zA-Z_]*|find:[a-zA-Z_]*[Tt]icket[a-zA-Z_]*.:.[^{]{0}[0-9a-zA-Z_.]*
+(First line = jobs for the venuesites workflow. 2026-12-24T00:02:08Z)
