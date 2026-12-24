@@ -1,0 +1,40 @@
+{
+ "url": "https://dice.fm/event/bvl8bm-reggaeton-warehouse-21-9th-jan-the-brooklyn-monarch-new-york-tickets",
+ "status": 200,
+ "final_url": "https://dice.fm/event/bvl8bm-reggaeton-warehouse-21-9th-jan-the-brooklyn-monarch-new-york-tickets",
+ "robots_disallowed": false,
+ "find": {
+  ".[a-z_]*ticket[a-z_]*.:[\\[{]": [
+   "\"tickets\":{",
+   "\"ticket_purchase_confirmation\":{",
+   "\"avg_ticket_price\":{",
+   "\"ticket_currency\":{",
+   "\"ticket_purchase_terms\":{",
+   "\"ticket_status\":{",
+   "\"where_are_my_tickets\":{"
+  ],
+  ".price.:[{][^}]*[}]": [
+   "_price\":{\"label\":\"Average ticket price\",\"options\":{\"0\":\"Free\",\"1\":\"1 - 5\",\"2\":\"6 - 10\",\"3\":\"11 - 15\",\"4\":\"16 - 20\",\"5\":\"21 - 50\",\"6\":\"50 - 100\",\"7\":\"100 - 500\",\"8\":\"500+\",\"9\":\"101+\"}",
+   "_price\":{\"description\":\"Show the event price\",\"name\":\"Show price\"}"
+  ],
+  ".amount[a-z_]*.:[0-9]*": [
+   "_amount_one\":",
+   "_amount_other\":",
+   "_amount_zero\":",
+   "_amount\":",
+   "_amount_of_tickets\":",
+   "\"amount_raised\":"
+  ],
+  ".face_value.:[0-9]*": []
+ },
+ "matches": {},
+ "external_links": [
+  "dicefm.zendesk.com/hc/",
+  "itunes.apple.com/app/id898358948",
+  "play.google.com/store/apps/details",
+  "instagram.com/dicefm",
+  "www.tiktok.com/@dice.fm",
+  "www.linkedin.com/company/dice-fm/"
+ ],
+ "iframes": []
+}
