@@ -441,6 +441,12 @@ def test_citywinery_items():
     assert len(it) == 1 and it[0]["start"] == "2027-01-14T20:00-05:00" and it[0]["date"] == "2027-01-14"
     assert it[0]["room"] == "Main Stage" and it[0]["status_text"] == "sold out" and it[0]["title"] == "Band X"
     assert it[0]["ticket_url"] == "https://tickets.citywinery.com/event/band-x-1"
+    sing = {"_id": "d", "name": "Singer", "start": "2027-01-02T23:00:00.000Z", "locationName": "Main Stage, City Winery NYC",
+            "attributes": {"primary_genre": "R&B-Soul"}, "seoSettings": {"tags": ["Comedy"]}}
+    talk = {"_id": "e", "name": "Diaries", "start": "2027-01-02T23:00:00.000Z", "locationName": "The Loft at City Winery NYC",
+            "attributes": {"primary_genre": "Rock", "secondary_genre": "Podcast"}}
+    got = items_from([sing, talk], {"rooms": "City Winery NYC", "exclude_genres": r"^(?:comedy|podcast)$"}, "u")
+    assert [x["title"] for x in got] == ["Singer"]
 
 
 def test_dice_card_prices():

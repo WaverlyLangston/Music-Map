@@ -102,3 +102,5 @@
 
 
 - 2026-12-23 (Waverly): a show's start is the time presented to ticket buyers, or the time most of the event's sources give. A doors time is not a start. (Drom's Fanoos Ensemble, Jan 18: 18:00 from dromnyc.com and DICE's event data; the DICE page shows only doors 17:30.)
+
+- 2026-12-23 (cloud, from the Brooklyn Monarch check): DICE 'From free' means a free RSVP tier plus paid tiers, so free stays empty; only a card that says 'Free' is free (dice_venue v9). Re-collect of the 25 accepted DICE venues: 4 rows changed free true -> empty (Sultan Room 2, SILO 2), nothing else.

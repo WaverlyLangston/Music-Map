@@ -6,7 +6,7 @@ locationName (the room: "Main Stage, City Winery NYC", "The Loft at City Winery 
 e.g. City Vineyard, come in the same list), seoSettings.tags and attributes (primary_genre, stage), startingPrice,
 saleStatus (onSale / soldOut), showStartTime, url (vivenu slug: tickets.citywinery.com/event/<url>).
 config: location (e.g. "New York City"); rooms (regex on locationName: rows that don't match are another venue);
-        exclude_genres (regex on primary_genre and tags: comedy, magic, ...); max_pages (default 25).
+        exclude_genres (regex on primary_genre / secondary_genre; on tags only without a primary genre); max_pages (default 25).
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-VERSION = 1
+VERSION = 2
 API = "https://awsapi.citywinery.com/events"
 TICKETS = "https://tickets.citywinery.com/event/"
 NY = ZoneInfo("America/New_York")
@@ -41,7 +41,10 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
         at = e.get("attributes") or {}
         tags = [t for t in ((e.get("seoSettings") or {}).get("tags") or []) if isinstance(t, str)]
         genres = [g for g in [at.get("primary_genre")] + [v for k, v in at.items() if k.startswith("genre_")] if g]
-        if xg and (xg.search(at.get("primary_genre") or "") or any(xg.search(t) for t in tags)):
+        # v2 (checker): the site's genre fields decide (a Comedy tag sat on an R&B singer's shows); tags only when
+        # the event has no primary genre
+        gf = [at.get("primary_genre"), at.get("secondary_genre")]
+        if xg and (any(xg.search(g or "") for g in gf) or (not at.get("primary_genre") and any(xg.search(t) for t in tags))):
             continue
         st = _local(e.get("start"))
         if not st or not e.get("name"):
