@@ -1,0 +1,624 @@
+collector: v_1e562402154d
+name: City Winery
+checked_at: '2026-12-24T03:21:44Z'
+checked_by: checker agent genre round (City Winery)
+pages:
+- https://citywinery.com/pages/events/new-york-city
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=0
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=16
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=32
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=48
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=64
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=80
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=96
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=112
+- https://awsapi.citywinery.com/events?location=New%20York%20City&skip=128
+- https://tickets.citywinery.com/event/trey-daniels-npbuli
+- https://tickets.citywinery.com/event/joseph-arthur-cy8bjk
+- https://tickets.citywinery.com/event/raina-sokolov-gonzalez-mj4mbs
+notes: 'Source = site JSON (awsapi, rendered in cloud browser; host blocked for curl) = same 170 events as the rendered calendar. start is UTC in JSON; converted to America/New_York (JSON timezone field says America/Detroit, same offset). price_min = JSON startingPrice = face price before fees (Joseph Arthur Loft GA shows $30.00 in checkout, fees added separately: Additional fees may apply after taxes). Main Stage seated checkouts need WebGL and would not render, so buyer price for seated shows unverified. startingPrice 0 (Boy Band Brunch, City Vineyard events) treated as null. Rooms: locationName Main Stage, City Winery NYC / Main Stage at City Winery NYC / The Loft at City Winery NYC; excluded The Winery, City Vineyard, Oto Miru. Music judgement: Chrisette Michele (Jan 1, 2 shows) has seo tag Comedy but primary_genre R&B-Soul and is a singer -> music. Soundcheck Diaries (Feb 3) is a talk/storytelling show (secondary_genre Podcast) -> non-music, borderline. Adam Pally & Nate Lang Band (Jan 23) improvised musical comedy tagged Comedy -> non-music, borderline. Taylor Wolfe stage attr The Loft though seo tags say Main Stage.'
+nights:
+- {date: '2027-01-01', room: 'Main Stage'}
+- {date: '2027-01-01', room: 'The Loft'}
+- {date: '2027-01-02', room: 'The Loft'}
+- {date: '2027-01-03', room: 'Main Stage'}
+- {date: '2027-01-04', room: 'The Loft'}
+- {date: '2027-01-05', room: 'Main Stage'}
+- {date: '2027-01-06', room: 'Main Stage'}
+- {date: '2027-01-08', room: 'The Loft'}
+- {date: '2027-01-09', room: 'Main Stage'}
+- {date: '2027-01-09', room: 'The Loft'}
+- {date: '2027-01-10', room: 'Main Stage'}
+- {date: '2027-01-16', room: 'Main Stage'}
+- {date: '2027-01-16', room: 'The Loft'}
+- {date: '2027-01-17', room: 'Main Stage'}
+- {date: '2027-01-17', room: 'The Loft'}
+- {date: '2027-01-18', room: 'Main Stage'}
+- {date: '2027-01-18', room: 'The Loft'}
+- {date: '2027-01-19', room: 'Main Stage'}
+- {date: '2027-01-21', room: 'Main Stage'}
+- {date: '2027-01-22', room: 'Main Stage'}
+- {date: '2027-01-22', room: 'The Loft'}
+- {date: '2027-01-23', room: 'Main Stage'}
+- {date: '2027-01-24', room: 'Main Stage'}
+- {date: '2027-01-28', room: 'The Loft'}
+- {date: '2027-01-31', room: 'Main Stage'}
+- {date: '2027-01-31', room: 'The Loft'}
+- {date: '2027-02-01', room: 'The Loft'}
+- {date: '2027-02-02', room: 'The Loft'}
+- {date: '2027-02-06', room: 'Main Stage'}
+- {date: '2027-02-06', room: 'The Loft'}
+- {date: '2027-02-11', room: 'Main Stage'}
+- {date: '2027-02-12', room: 'Main Stage'}
+- {date: '2027-02-13', room: 'Main Stage'}
+- {date: '2027-02-14', room: 'Main Stage'}
+- {date: '2027-02-14', room: 'The Loft'}
+- {date: '2027-02-15', room: 'Main Stage'}
+- {date: '2027-02-15', room: 'The Loft'}
+- {date: '2027-02-19', room: 'The Loft'}
+- {date: '2027-02-21', room: 'Main Stage'}
+- {date: '2027-02-22', room: 'Main Stage'}
+- {date: '2027-02-23', room: 'Main Stage'}
+- {date: '2027-02-23', room: 'The Loft'}
+- {date: '2027-02-28', room: 'Main Stage'}
+events:
+- date: '2027-01-01'
+  title: 'Chrisette Michele'
+  start: '18:00'
+  room: 'Main Stage'
+  price_min: 57.6
+  status: sold out
+  music: true
+- date: '2027-01-01'
+  title: 'Popa Chubby Live On New Years Day'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-01'
+  title: 'Chrisette Michele'
+  start: '21:00'
+  room: 'Main Stage'
+  price_min: 57.6
+  status: scheduled
+  music: true
+- date: '2027-01-02'
+  title: 'Luenell'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 54
+  status: scheduled
+  music: false
+- date: '2027-01-02'
+  title: 'Joseph Arthur'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-03'
+  title: 'Rhythm in Brunch - The R&B Brunch Experience'
+  start: '12:00'
+  room: 'Main Stage'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-03'
+  title: 'LaRoyce Hawkins & Friends'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: true
+- date: '2027-01-04'
+  title: 'The REvival: A Tribute to the Music of Tony Toni Tone'' feat. B Golden | alvin frazier | James Blaque'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-05'
+  title: 'Trey Daniels'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 45.6
+  status: scheduled
+  music: true
+- date: '2027-01-06'
+  title: 'Robert Burke Warren - Bowie Birthday Bash 2027'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: true
+- date: '2027-01-07'
+  title: 'Shep Rose: Nothing in Moderation - Unfiltered & Live'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-01-08'
+  title: 'Jill Sobule Tribute featuring Jill’s Jagoffs (Jill Sobule’s band) with special guest Liz Berlin (of Rusted Root).'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-09'
+  title: 'Flip Phone Presents: Andrew Lloyd Webber Drag Brunch'
+  start: '12:00'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-01-09'
+  title: 'PureSoul Presents Soul Brunch: A Tribute to Sade'
+  start: '12:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-09'
+  title: 'Elle Varner Live'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 57.6
+  status: scheduled
+  music: true
+- date: '2027-01-10'
+  title: 'Wesley Stace''s Cabinet of Wonders'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: true
+- date: '2027-01-10'
+  title: 'Marcus Monroe'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: false
+- date: '2027-01-12'
+  title: 'Outdated: Written and Performed By Kirsten Vangsness'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-01-13'
+  title: 'Kyle & Tucker Live!'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-01-13'
+  title: 'Petty Crimes Live'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-01-13'
+  title: 'Petty Crimes Live'
+  start: '21:30'
+  room: 'The Loft'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-01-14'
+  title: 'VPR Trivia With Tom Sandoval'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-01-14'
+  title: 'UpDating'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-01-16'
+  title: 'Boy Band Brunch with The Boy Band Project'
+  start: '11:30'
+  room: 'Main Stage'
+  price_min: null
+  status: sold out
+  music: true
+- date: '2027-01-16'
+  title: 'Bryan Eng Trio'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: sold out
+  music: true
+- date: '2027-01-16'
+  title: 'Styles P'
+  start: '20:00'
+  room: 'Main Stage'
+  price_min: 48
+  status: scheduled
+  music: true
+- date: '2027-01-17'
+  title: 'Isle of Klezbos'
+  start: '12:30'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-17'
+  title: 'The Music of HEY ARNOLD! LIVE! feat. Jim Lang and The PS 118 All Stars with Special Guest Craig Bartlett'
+  start: '17:00'
+  room: 'Main Stage'
+  price_min: 45.6
+  status: sold out
+  music: true
+- date: '2027-01-17'
+  title: 'An Acoustic Evening with Fancy Hagood & Harper O''Neill'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-01-17'
+  title: 'The Music of HEY ARNOLD! LIVE! feat. Jim Lang and The PS 118 All Stars with Special Guest Craig Bartlett'
+  start: '20:30'
+  room: 'Main Stage'
+  price_min: 45.6
+  status: sold out
+  music: true
+- date: '2027-01-18'
+  title: 'Raina Sokolov-Gonzalez'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 26.4
+  status: scheduled
+  music: true
+- date: '2027-01-18'
+  title: 'Glenn Jones'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 38.4
+  status: scheduled
+  music: true
+- date: '2027-01-19'
+  title: 'Kut Klose'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 54
+  status: scheduled
+  music: true
+- date: '2027-01-20'
+  title: 'The Bowery Boys: GILDED AGE GAME SHOW'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 48
+  status: scheduled
+  music: false
+- date: '2027-01-21'
+  title: 'Nic Pagano LGBTQIA+ Scholarship for Recovery Event'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 70.8
+  status: scheduled
+  music: true
+- date: '2027-01-21'
+  title: 'UpDating'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-01-22'
+  title: 'Fred Hammond'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 93.6
+  status: scheduled
+  music: true
+- date: '2027-01-22'
+  title: 'The 90s Unplugged w/ Brian Vander Ark (of Verve Pipe), Tony Scalzo (of Fastball), John Hampson (of Nine Days) & Luke Esterkyn (of Stroke 9)'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 36
+  status: sold out
+  music: true
+- date: '2027-01-23'
+  title: 'Vivian Green'
+  start: '18:00'
+  room: 'Main Stage'
+  price_min: 54
+  status: scheduled
+  music: true
+- date: '2027-01-23'
+  title: 'Adam Pally & The Nate Lang Band'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-01-23'
+  title: 'Kwamé'
+  start: '21:00'
+  room: 'Main Stage'
+  price_min: 38.4
+  status: scheduled
+  music: true
+- date: '2027-01-24'
+  title: 'Anthony Varela AKA Nobody Cares Anthony'
+  start: '18:00'
+  room: 'The Loft'
+  price_min: 48
+  status: scheduled
+  music: false
+- date: '2027-01-24'
+  title: 'Vivian Green'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 54
+  status: scheduled
+  music: true
+- date: '2027-01-28'
+  title: 'Tyler Hilton'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 36
+  status: scheduled
+  music: true
+- date: '2027-01-28'
+  title: 'SOMMORE “The Chandelier Experience”'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-01-29'
+  title: 'SOMMORE “The Chandelier Experience”'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: sold out
+  music: false
+- date: '2027-01-29'
+  title: 'SOMMORE “The Chandelier Experience”'
+  start: '22:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-01-30'
+  title: 'SOMMORE “The Chandelier Experience”'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: sold out
+  music: false
+- date: '2027-01-30'
+  title: 'SOMMORE “The Chandelier Experience”'
+  start: '22:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-01-31'
+  title: 'Knorrwood Presents: Over the Hills & Far Away'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: true
+- date: '2027-01-31'
+  title: 'Jesse Clegg & Msaki'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-02-01'
+  title: 'Bebel Gilberto'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 48
+  status: scheduled
+  music: true
+- date: '2027-02-02'
+  title: 'Bebel Gilberto'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 48
+  status: scheduled
+  music: true
+- date: '2027-02-03'
+  title: 'The Soundcheck Diaries with Nitebob & Rich Nesin: Touring Tales, Truths & Teachings LIVE'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: false
+- date: '2027-02-06'
+  title: 'Broadway Brunch: The Musical Theater Brunch Party'
+  start: '12:00'
+  room: 'Main Stage'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-02-06'
+  title: 'Jeff Bradshaw'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-02-07'
+  title: 'Deanna Ortiz Funny Slut'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: false
+- date: '2027-02-10'
+  title: 'Amber Wallin Live'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-02-11'
+  title: 'Robert Cray: All Over Again Tour'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 82.8
+  status: scheduled
+  music: true
+- date: '2027-02-12'
+  title: 'Robert Cray: All Over Again Tour'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 82.8
+  status: scheduled
+  music: true
+- date: '2027-02-13'
+  title: 'Mamma Mia! An ABBAfabulous Brunch'
+  start: '11:30'
+  room: 'Main Stage'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-02-13'
+  title: 'MAYSA'
+  start: '18:00'
+  room: 'Main Stage'
+  price_min: 54
+  status: scheduled
+  music: true
+- date: '2027-02-13'
+  title: 'MAYSA'
+  start: '21:00'
+  room: 'Main Stage'
+  price_min: 54
+  status: scheduled
+  music: true
+- date: '2027-02-14'
+  title: 'Lovers & Friends: R&B Brunch Experience - Tribute to the 90s & 2000s Edition'
+  start: '11:30'
+  room: 'The Loft'
+  price_min: 36
+  status: scheduled
+  music: true
+- date: '2027-02-14'
+  title: 'Travis Garland'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: true
+- date: '2027-02-15'
+  title: 'Jon Bryant - The Harbour Tour'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-02-15'
+  title: 'Howard Hewett'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 50.4
+  status: scheduled
+  music: true
+- date: '2027-02-17'
+  title: 'Gabriella Lester Live - Comedy Magician'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-02-19'
+  title: 'Anthony Rodia Insanely Funny'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-02-19'
+  title: 'Gadan feat. Enda Scahill (of We Banjo 3)'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-02-19'
+  title: 'Anthony Rodia Insanely Funny'
+  start: '22:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-02-20'
+  title: 'Anthony Rodia Insanely Funny'
+  start: '19:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-02-20'
+  title: 'Anthony Rodia Insanely Funny'
+  start: '22:00'
+  room: 'Main Stage'
+  price_min: 42
+  status: scheduled
+  music: false
+- date: '2027-02-21'
+  title: 'Take Me to the River New Orleans All-Stars featuring Jon Cleary, Jelly Joseph, Big Chief Bo Dollis Jr., Omari Neville, and more!'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 54
+  status: scheduled
+  music: true
+- date: '2027-02-22'
+  title: 'Fifth Annual Broadway Bound Benefit: Timeless Reinvention'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 90
+  status: scheduled
+  music: true
+- date: '2027-02-22'
+  title: 'Spicy Jews'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 36
+  status: scheduled
+  music: false
+- date: '2027-02-23'
+  title: 'Ladysmith Black Mambazo'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 57.6
+  status: scheduled
+  music: true
+- date: '2027-02-23'
+  title: 'Liz Longley & Will Hoge'
+  start: '19:30'
+  room: 'The Loft'
+  price_min: 30
+  status: scheduled
+  music: true
+- date: '2027-02-26'
+  title: 'Taylor Wolfe - Parasocial'
+  start: '19:00'
+  room: 'The Loft'
+  price_min: 48
+  status: scheduled
+  music: false
+- date: '2027-02-28'
+  title: 'Syleena Johnson: The B Sides Tour'
+  start: '19:30'
+  room: 'Main Stage'
+  price_min: 45.6
+  status: scheduled
+  music: true
