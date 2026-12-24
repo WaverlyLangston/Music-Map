@@ -1,0 +1,14 @@
+# Museum at Eldridge Street: venue-specific round 2026-12-24 (Wix Events). Not vetted yet.
+venue_id: v_95ccb9e1f9e5
+name: "Museum at Eldridge Street"
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: wix_warmup
+    tier: 2
+    url_role: venue_calendar
+    mode: events
+    urls:
+      - https://www.eldridgestreet.org/events
+    note: "The site's Wix Events list (wix-warmup-data)."
