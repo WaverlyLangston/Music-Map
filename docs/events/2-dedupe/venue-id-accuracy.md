@@ -6,21 +6,21 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 
 | platform | ids | events | agree | unlinked | disagree | highly certain | conflict |
 |---|---|---|---|---|---|---|---|
-| dice | 37 | 302 | 302 | 0 | 0 | 19 | 0 |
-| donyc | 100 | 1488 | 1434 | 2 | 52 | 60 | 3 |
-| ebv | 207 | 268 | 4 | 264 | 0 | 10 | 0 |
-| omr | 70 | 705 | 703 | 1 | 1 | 42 | 1 |
-| ra | 12 | 20 | 1 | 19 | 0 | 1 | 0 |
-| vs | 79 | 3758 | 3758 | 0 | 0 | 54 | 0 |
+| dice | 37 | 303 | 303 | 0 | 0 | 19 | 0 |
+| donyc | 100 | 1489 | 1435 | 2 | 52 | 60 | 3 |
+| ebv | 208 | 269 | 4 | 265 | 0 | 10 | 0 |
+| omr | 71 | 706 | 704 | 1 | 1 | 42 | 1 |
+| ra | 12 | 21 | 1 | 20 | 0 | 1 | 0 |
+| vs | 82 | 3777 | 3777 | 0 | 0 | 54 | 0 |
 
-## Which signals carried this run's 2728 high-confidence matches
+## Which signals carried this run's 2733 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
 | platform | 98.8% |
-| website | 73.9% |
+| website | 74.1% |
 | phone | 10.2% |
 | ledger | 96.0% |
 
