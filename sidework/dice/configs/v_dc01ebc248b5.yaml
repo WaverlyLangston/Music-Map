@@ -1,0 +1,21 @@
+# 99 Scott: genre round 2026-12-23 (rock / indie, volume 4; two rooms). Not vetted yet.
+venue_id: v_dc01ebc248b5
+name: 99 Scott
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: dice_venue
+    tier: 2
+    url_role: ticketing
+    dice_slug: 99-scott---main-room-ba7o
+    detail: true
+    room: Main Room
+    note: 99 Scott main room on DICE; dice_venue v8 rules.
+  - adapter: dice_venue
+    tier: 2
+    url_role: ticketing
+    dice_slug: 99-scott---inner-space-2q6p
+    detail: true
+    room: Inner Space
+    note: 99 Scott Inner Space on DICE.
