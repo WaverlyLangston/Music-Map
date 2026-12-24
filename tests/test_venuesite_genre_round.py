@@ -426,3 +426,18 @@ def test_eventbrite_for_sale_range():
         {"on_sale_status": "AVAILABLE", "cost": {"major_value": "40.00"}, "fee": {"major_value": "4.92"}}]}
     assert for_sale_range(j) == (33.85, 44.92)
     assert for_sale_range({"ticket_classes": [{"on_sale_status": "SOLD_OUT", "cost": {"major_value": "9"}}]}) is None
+
+
+def test_citywinery_items():
+    from musicmap.venuesite.plat.citywinery_events import items_from
+    evs = [{"_id": "a", "name": "Band  X", "start": "2027-01-15T01:00:00.000Z", "locationName": "Main Stage, City Winery NYC",
+            "attributes": {"primary_genre": "Rock"}, "seoSettings": {"tags": ["Main Stage", "Rock"]}, "startingPrice": 45.6,
+            "saleStatus": "soldOut", "url": "band-x-1"},
+           {"_id": "b", "name": "Comic", "start": "2027-01-16T01:00:00.000Z", "locationName": "The Loft at City Winery NYC",
+            "attributes": {"primary_genre": "Comedy"}, "seoSettings": {"tags": ["Comedy"]}},
+           {"_id": "c", "name": "Pier show", "start": "2027-01-16T01:00:00.000Z", "locationName": "City Vineyard",
+            "attributes": {"primary_genre": "Rock"}}]
+    it = items_from(evs, {"rooms": "City Winery NYC", "exclude_genres": r"^comedy$"}, "u")
+    assert len(it) == 1 and it[0]["start"] == "2027-01-14T20:00-05:00" and it[0]["date"] == "2027-01-14"
+    assert it[0]["room"] == "Main Stage" and it[0]["status_text"] == "sold out" and it[0]["title"] == "Band X"
+    assert it[0]["ticket_url"] == "https://tickets.citywinery.com/event/band-x-1"

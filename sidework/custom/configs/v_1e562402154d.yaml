@@ -1,0 +1,14 @@
+# City Winery (NYC, Pier 57): genre round 2026-12-23 (hip hop / soul / r&b list, volume 8). Not vetted yet.
+venue_id: v_1e562402154d
+name: City Winery
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: citywinery_events
+    tier: 1
+    url_role: venue_calendar
+    location: New York City
+    rooms: 'City Winery NYC'   # Main Stage and The Loft; City Vineyard (Pier 26) is another venue in the same list
+    exclude_genres: '^(?:comedy|magic|spoken word|podcast|wine tasting|tasting|trivia|bingo|class|kids|family)$'
+    note: "The site's own events API (vivenu ticketing): rooms, genre tags, starting price, sale status."
