@@ -243,6 +243,10 @@ def run_one(vid: str, offline: bool = False) -> dict:
                 return bool((s.get("include_title") and re.search(s["include_title"], txt, re.I))
                             or (s.get("include_category") and re.search(s["include_category"], cats, re.I)))
             items = [it for it in items if _keep(it)]
+        if s.get("include_room"):
+            # opt-in (genre round 2026-12-23): a ticketing page shared by several rooms of one owner (KYD for the
+            # Brooklyn Monarch, Meadows and Wood Shop) -> keep the rows whose own location names this venue
+            items = [it for it in items if re.search(s["include_room"], it.get("room") or "", re.I)]
         if s.get("exclude_title_all"):
             # exclude_keep_text: an excluded title is kept when its own text says music is billed (a drag night with a DJ)
             kt = s.get("exclude_keep_text")
