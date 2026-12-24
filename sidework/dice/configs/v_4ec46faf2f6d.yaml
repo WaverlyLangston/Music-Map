@@ -1,0 +1,20 @@
+# The Wood Shop (21A Meadow St, Brooklyn): venue-specific round 2026-12-24. Not vetted yet.
+venue_id: v_4ec46faf2f6d
+name: The Wood Shop
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: dice_venue
+    tier: 2
+    url_role: ticketing
+    dice_slug: the-woodshop-av6av
+    detail: true
+    note: The Wood Shop on DICE; dice_venue v9 rules.
+  - adapter: kyd_org
+    tier: 2
+    url_role: ticketing
+    urls:
+      - https://brooklynmonarch.kydlabs.com/
+    include_room: '^The Wood ?Shop$'
+    note: "The KYD page The Wood Shop shares with The Brooklyn Monarch and The Meadows; rows whose own location is The Wood Shop."
