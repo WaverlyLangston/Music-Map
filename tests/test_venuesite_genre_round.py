@@ -483,3 +483,9 @@ def test_roulette_page_fields():
     g = page_fields('<div class="single-event-tickets"><span>Free w/ RSVP</span></div><p>Tickets are currently sold out.</p>'
                     '<a href="https://ci.ovationtix.com/36368/production/1293544">RSVP HERE</a>')
     assert g["free"] is True and g["status_text"] == "sold out" and g["ticket_url"].endswith("1293544")
+
+
+def test_roulette_ranges_and_bare_doors():
+    from musicmap.venuesite.plat.roulette_events import page_fields
+    f = page_fields('<div class="single-event-tickets"><span>$55-65 advance</span><span>$65-75 doors</span><span>doors 7</span></div>')
+    assert (f["price_min"], f["price_max"], f["doors_text"]) == (55.0, 75.0, "7pm")

@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup
 
 from ..adapters import html as html_list, in_window_guess
 
-VERSION = 1
+VERSION = 2
 CONC_RX = re.compile(r"student|senior|member|child|kid|under \d|youth", re.I)
 
 
@@ -27,16 +27,17 @@ def page_fields(body: str) -> dict:
     spans = [s.get_text(" ", strip=True) for s in box.select("span")] if box else []
     prices, free, doors = [], False, None
     for s in spans:
-        dm = re.match(r"^doors\s+(\d{1,2}(?::\d\d)?\s*[ap]m)", s, re.I)
+        dm = re.match(r"^doors\s+(\d{1,2}(?::\d\d)?)\s*([ap]m)?\b", s, re.I)
         if dm:
-            doors = dm.group(1)
+            doors = dm.group(1) + (dm.group(2) or "pm")   # v2: a bare 'doors 7' is an evening door time
             continue
         if re.search(r"\bfree\b", s, re.I) and not re.search(r"\$\s?\d", s):
             free = True
             continue
         if CONC_RX.search(s):
             continue
-        prices += [float(x) for x in re.findall(r"\$\s?(\d+(?:\.\d\d)?)", s)]
+        for a, b in re.findall(r"\$\s?(\d+(?:\.\d\d)?)(?:\s*[-–]\s*\$?\s?(\d+(?:\.\d\d)?))?", s):
+            prices += [float(a)] + ([float(b)] if b else [])   # v2: '$55-65 advance' is a range
     if prices:
         out.update(price_min=min(prices), price_max=max(prices), currency="USD", free=None,
                    price_text=" | ".join(x for x in spans if not re.match(r"^doors\b", x, re.I)))
