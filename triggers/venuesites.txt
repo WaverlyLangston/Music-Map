@@ -1,2 +1,2 @@
-snap,jazzc|https://www.jazzcultural.com/calendar/|find:accountIds[^\]]*|find:displayTime.:.[a-z]*|find:ticketweb[a-zA-Z0-9/._-]* snap,roul|https://roulette.org/calendar/|find:accountIds[^\]]*|find:ovationtix[a-zA-Z0-9/._?=-]*
-(First line = jobs for the venuesites workflow. 2026-12-24T06:06:05Z)
+snap,roul2|https://roulette.org/wp-json/wp/v2/types|find:.rest_base.:.[a-z_-]* snap,roul3|https://roulette.org/calendar/|find:[\s\S]{600}ovationtix.com/36368/production/1295147[\s\S]{300}
+(First line = jobs for the venuesites workflow. 2026-12-24T06:07:49Z)
