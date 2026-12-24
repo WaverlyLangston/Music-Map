@@ -1,0 +1,19 @@
+{
+ "url": "https://www.warsawconcerts.com/",
+ "status": 429,
+ "final_url": "https://www.warsawconcerts.com/",
+ "robots_disallowed": false,
+ "find": {
+  "ticketmaster[a-zA-Z0-9./_-]*": [],
+  "href=.https?://[a-z0-9.-]*/[a-zA-Z0-9/._?=-]*": [
+   "href=\"https://vercel.link/security-checkpoint"
+  ],
+  "application/ld.json": [],
+  "/events?/[a-z0-9-]*": []
+ },
+ "matches": {},
+ "external_links": [
+  "vercel.link/security-checkpoint"
+ ],
+ "iframes": []
+}
