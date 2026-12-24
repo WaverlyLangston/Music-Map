@@ -1,0 +1,22 @@
+# Roulette (509 Atlantic Ave, Brooklyn): venue-specific round 2026-12-24 (experimental / new music). Not vetted yet.
+venue_id: v_ffde622f68be
+name: Roulette
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: html
+    tier: 1
+    url_role: venue_calendar
+    urls:
+      - https://roulette.org/calendar/
+    html:
+      item: div.event
+      title: h2.event-title
+      event_url: h2.event-title a
+      date: div.event-time
+      time_text: div.event-time
+      price_text: div.event-price
+      ticket_url: a.event-purchase
+      description: div.event-desc
+    note: "Roulette's own calendar page (one block per event: title, 'Wednesday, January 20, 2027. 8:00 pm', price, OvationTix link)."
