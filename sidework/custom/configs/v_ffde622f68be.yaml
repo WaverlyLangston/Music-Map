@@ -1,11 +1,11 @@
 # Roulette (509 Atlantic Ave, Brooklyn): venue-specific round 2026-12-24 (experimental / new music). Not vetted yet.
 venue_id: v_ffde622f68be
 name: Roulette
-config_version: 3
+config_version: 4
 status: building
 min_interval: 2.0
 sources:
-  - adapter: html
+  - adapter: roulette_events
     tier: 1
     url_role: venue_calendar
     urls:

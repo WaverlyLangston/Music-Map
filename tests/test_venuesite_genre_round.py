@@ -471,3 +471,15 @@ def test_kyd_page_fields():
 def test_kyd_shown_start():
     from musicmap.venuesite.plat.kyd_org import shown_start
     assert shown_start(r'display_start_at\":\"Fri, Jan 29 at 7:00PM\"', 2027) == ("2027-01-29", "7:00PM")
+
+
+def test_roulette_page_fields():
+    from musicmap.venuesite.plat.roulette_events import page_fields
+    b = ('<div class="single-event-main"><div class="single-event-tickets"><span>$30 advance</span><span>$35 doors</span>'
+         '<span>$25 STUDENT/SENIOR (w/ ID)</span><span>doors 7pm</span></div>'
+         '<a class="single-purchase" href="https://ci.ovationtix.com/36368/production/1295147">Buy</a></div>')
+    f = page_fields(b)
+    assert (f["price_min"], f["price_max"], f["doors_text"]) == (30.0, 35.0, "7pm") and f["ticket_url"].endswith("1295147")
+    g = page_fields('<div class="single-event-tickets"><span>Free w/ RSVP</span></div><p>Tickets are currently sold out.</p>'
+                    '<a href="https://ci.ovationtix.com/36368/production/1293544">RSVP HERE</a>')
+    assert g["free"] is True and g["status_text"] == "sold out" and g["ticket_url"].endswith("1293544")
