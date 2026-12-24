@@ -1,0 +1,3 @@
+# The Brooklyn Monarch (v_acdd80b2d62d) — acceptance, 2026-12-23
+
+The Monarch sells on DICE and on its own KYD page (shared with The Meadows and The Wood Shop). v1 read DICE only: 3/10. v3 adds the KYD page through the new kyd_org reader (JSON-LD list, Monarch rows only, tier prices from each event page): 10/10. A KYD re-check found a hidden waitlist tier in one price range and embedded doors times buyers never see; kyd_org v2 prices only the tiers on sale (no livestream) and keeps no doors. DICE's 'From free' night is no longer marked free (dice_venue v9). The Jan 16 Black Parade is listed by both sellers (one event, two rows for dedupe). Report: [genre-round-monarch.md](genre-round-monarch.md).

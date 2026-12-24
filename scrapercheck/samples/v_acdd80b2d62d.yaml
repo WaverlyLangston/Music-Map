@@ -1,0 +1,100 @@
+collector: v_acdd80b2d62d
+name: The Brooklyn Monarch
+checked_at: '2026-12-24T03:18:20Z'
+checked_by: checker agent genre round (Brooklyn Monarch)
+pages:
+- https://dice.fm/venue/the-brooklyn-monarch-nq69
+- https://dice.fm/event/bvl8bm-reggaeton-warehouse-21-9th-jan-the-brooklyn-monarch-new-york-tickets
+- https://dice.fm/event/pgyaql-the-black-parade-emopop-punk-nite-16th-jan-the-brooklyn-monarch-new-york-tickets
+- https://dice.fm/event/r3yvwq-reggaeton-rave-brooklyn-ny-21-13th-feb-the-brooklyn-monarch-new-york-tickets
+- https://www.thebrooklynmonarch.com/shows
+- https://brooklynmonarch.kydlabs.com/e/EV4f8a85a2-b4cf-42e0-8cb0-629b08344def
+notes: 'DICE venue page lists only 3 window events (all doors 23:00, no set times, so start=doors). The venue site calendar (KYD Labs embed) lists events for four rooms; only rows tagged "The Brooklyn Monarch" (23 Meadow St) counted here, not The Meadows (17 Meadow), The Wood Shop (21A Meadow) or 20 Meadow Street. 7 window music events at the Monarch are sold only on KYD (brooklynmonarch.kydlabs.com), not DICE. Venue-site times are the single listed time (taken as doors and start); KYD prices are all-in; only Wolves In The Throne Room price was opened (5.75 ADV), other KYD prices not checked (null). Jan 9 Reggaeton Warehouse: DICE shows "From free" with tiers FREE RSVP before 11:30pm /bin/bash, GA 0, Buy 2 Get 1 FREE 3.33 (min 3), Door 0 (on sale later) - not /bin/bash-only, so per rules free should be false and price_min 0. Jan 23 CZW Wrestling is non-music (excluded). Black Parade is listed on both DICE and KYD.'
+nights:
+- {date: '2027-01-09', room: null}
+- {date: '2027-01-16', room: null}
+- {date: '2027-01-24', room: null}
+- {date: '2027-01-26', room: null}
+- {date: '2027-01-30', room: null}
+- {date: '2027-02-06', room: null}
+- {date: '2027-02-13', room: null}
+- {date: '2027-02-16', room: null}
+- {date: '2027-02-27', room: null}
+events:
+- date: '2027-01-09'
+  title: 'Reggaeton Warehouse [21+]'
+  start: '23:00'
+  doors: '23:00'
+  price_min: 0
+  status: scheduled
+  music: true
+- date: '2027-01-16'
+  title: 'THE BLACK PARADE [EMO+POP PUNK NITE]'
+  start: '23:00'
+  doors: '23:00'
+  price_min: 11.33
+  status: scheduled
+  music: true
+- date: '2027-01-23'
+  title: 'CZW Wrestling - No Escape From New York'
+  start: '19:00'
+  doors: '19:00'
+  price_min: null
+  status: scheduled
+  music: false
+- date: '2027-01-24'
+  title: 'Eclipse — i:RεS 1st Anniversary Live'
+  start: '16:00'
+  doors: '16:00'
+  price_min: null
+  status: scheduled
+  music: true
+- date: '2027-01-26'
+  title: 'Wolves In The Throne Room'
+  start: '18:30'
+  doors: '18:30'
+  price_min: 35.75
+  status: scheduled
+  music: true
+- date: '2027-01-30'
+  title: 'Blade Rave'
+  start: '23:00'
+  doors: '23:00'
+  price_min: null
+  status: scheduled
+  music: true
+- date: '2027-02-06'
+  title: 'Masters of techno : Go Hard or Go Hardcore - Rebekah'
+  start: '23:00'
+  doors: '23:00'
+  price_min: null
+  status: scheduled
+  music: true
+- date: '2027-02-13'
+  title: 'Reggaeton Rave | Brooklyn, NY [21+]'
+  start: '23:00'
+  doors: '23:00'
+  price_min: 15
+  status: scheduled
+  music: true
+- date: '2027-02-16'
+  title: 'Onslaught'
+  start: '18:30'
+  doors: '18:30'
+  price_min: null
+  status: scheduled
+  music: true
+- date: '2027-02-27'
+  title: 'Escape the Fate'
+  start: '18:00'
+  doors: '18:00'
+  price_min: null
+  status: scheduled
+  music: true
+- date: '2027-02-27'
+  title: 'Layz'
+  start: '23:00'
+  doors: '23:00'
+  price_min: null
+  status: scheduled
+  music: true
