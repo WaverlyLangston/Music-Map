@@ -12,7 +12,7 @@ import re
 
 from ..adapters import expand_urls, in_window_guess, jsonld_items
 
-VERSION = 2
+VERSION = 3
 TT_RX = re.compile(r'\{"id":"TT[^{}]*?"display_price":"\$(\d+(?:\.\d\d)?)"[^{}]{0,400}')
 
 
@@ -26,6 +26,20 @@ def tiers(body: str) -> list[dict]:
         out.append({"name": g("name") or "", "description": g("description") or "", "price": float(m.group(1)),
                     "sold_out": '"sold_out":true' in s, "hidden": '"hidden":true' in s})
     return out
+
+
+START_RX = re.compile(r'display_start_at\\?"\s*:\s*\\?"[A-Z][a-z]{2}, ([A-Z][a-z]{2}) (\d{1,2}) at (\d{1,2}:\d\d\s*[AP]M)', re.I)
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def shown_start(body: str, year_hint: int) -> tuple[str, str] | None:
+    """v3 (checker, Wood Shop): the date and time KYD shows buyers ('Fri, Jan 29 at 7:00PM'), for a list row whose
+    JSON-LD start fell on midnight UTC and was read as a bare date."""
+    m = START_RX.search(body or "")
+    if not m:
+        return None
+    mo, d = MONTHS[m.group(1).lower()], int(m.group(2))
+    return f"{year_hint:04d}-{mo:02d}-{d:02d}", m.group(3).replace(" ", "")
 
 
 def page_fields(body: str) -> dict:
@@ -59,4 +73,9 @@ def collect(ctx, cfg: dict) -> list[dict]:
         q = ctx.get(it["event_url"], max_age_h=24)
         if q.ok:
             it.update(page_fields(q.body))
+            if not it.get("start") or str(it.get("start")).endswith(("T00:00", "T00:00:00", "T00:00:00Z", "T00:00:00.000Z")):
+                from ..settings import WINDOW_START
+                ss = shown_start(q.body, int(str(it.get("date") or WINDOW_START)[:4]))
+                if ss:
+                    it["start"], it["date"], it["time_text"] = None, ss[0], ss[1]
     return items

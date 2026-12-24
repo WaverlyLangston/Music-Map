@@ -466,3 +466,8 @@ def test_kyd_page_fields():
     assert f["price_min"] == 23.40 and f["price_max"] == 23.40 and "doors_text" not in f and "status_text" not in f
     so = page_fields('{"id":"TT1","name":"GA","sold_out":true,"display_price":"$20.00","hidden":false}')
     assert so["price_min"] == 20.0 and so["status_text"] == "sold out"
+
+
+def test_kyd_shown_start():
+    from musicmap.venuesite.plat.kyd_org import shown_start
+    assert shown_start(r'display_start_at\":\"Fri, Jan 29 at 7:00PM\"', 2027) == ("2027-01-29", "7:00PM")
