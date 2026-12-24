@@ -1,2 +1,2 @@
-snap,cms2|https://www.chambermusicsociety.org/our-concerts/calendar|find:href=.[a-zA-Z0-9:/._-]*/our-concerts/[a-zA-Z0-9/._-]*|find:application/ld.json|find:[A-Z][a-z]{2}.[0-9]{1}[0-9]?.\s*20[0-9][0-9]|find:class=.[a-z_-]*(?:event)[a-z_-]*
-(First line = jobs for the venuesites workflow. 2026-12-24T06:51:21Z)
+snap,ny92|https://www.92ny.org/whats-on/concerts|find:application/ld.json|find:__NEXT_DATA__|find:wp-json/tribe|find:ovationtix[a-zA-Z0-9/._?=-]*|find:/events?/[a-z0-9-]* snap,nsaw|https://nationalsawdust.org/|find:application/ld.json|find:__NEXT_DATA__|find:wp-json/tribe|find:ovationtix[a-zA-Z0-9/._?=-]*|find:/events?/[a-z0-9-]* snap,nsaw2|https://nationalsawdust.org/wp-json/wp/v2/types|find:.rest_base.:.[a-z_-]*
+(First line = jobs for the venuesites workflow. 2026-12-24T06:53:14Z)
