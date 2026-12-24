@@ -8,8 +8,8 @@ disagreement), not an independent check.
 
 | Source | Events compared | Same date | With both times | Start within 30 min | Median offset | Earlier ≥45 min | Later ≥45 min | Alt clock within 30 |
 |---|---|---|---|---|---|---|---|---|
+| venue_site | 459 | 100% | 458 | 99% | +0 | 0% | 1% |  |
 | donyc | 458 | 100% | 457 | 98% | +0 | 1% | 2% |  |
-| venue_site | 451 | 100% | 450 | 99% | +0 | 0% | 1% |  |
 | songkick | 242 | 100% | 237 | 98% | +0 | 1% | 1% |  |
 | allevents | 181 | 100% | 0 |  |  |  |  |  |
 | ohmyrockness | 165 | 100% | 165 | 95% | +0 | 1% | 4% |  |
@@ -19,6 +19,6 @@ disagreement), not an independent check.
 
 | Field | Type | Count | Sources involved (top) |
 |---|---|---|---|
-| date | other_date | 6 | donyc 4, venue_site 4, eventbrite_api 2, eventbrite 2 |
+| date | other_date | 6 | venue_site 4, donyc 4, eventbrite_api 2, eventbrite 2 |
 | date | unmerged_candidate | 28 | venue_site 24, donyc 16, songkick 11, eventbrite_api 2 |
 | start | other | 3 | songkick 3, donyc 2, venue_site 1 |
