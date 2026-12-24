@@ -1,0 +1,33 @@
+{
+ "url": "https://www.chambermusicsociety.org/calendar/",
+ "status": 404,
+ "final_url": "https://www.chambermusicsociety.org/calendar/",
+ "robots_disallowed": false,
+ "find": {
+  "href=.[a-zA-Z0-9:/._-]*(?:calendar)[a-zA-Z0-9/._?=&-]*": [
+   "href=\"/calendar",
+   "href=\"https://www.chambermusicsociety.org/our-concerts/calendar",
+   "href=\"https://www.chambermusicsociety.org/our-concerts/calendar?location=tour"
+  ],
+  "application/ld.json": [],
+  "__NEXT_DATA__": [],
+  "drupal-settings-json": [],
+  "/api/[a-zA-Z0-9/._-]*": [],
+  "wp-json/tribe": []
+ },
+ "matches": {},
+ "external_links": [
+  "tickets.chambermusicsociety.org/booking/basket",
+  "tickets.chambermusicsociety.org/support/donation/one-time/support-us",
+  "tickets.chambermusicsociety.org/secure/account",
+  "tickets.chambermusicsociety.org/secure/account/update",
+  "tickets.chambermusicsociety.org/secure/account/pastorders",
+  "www.facebook.com/chambermusicsociety",
+  "open.spotify.com/artist/7D5qegbCcQwEnPuRVOlB62",
+  "instagram.com/chambermusicsociety",
+  "www.youtube.com/user/chambermusicsociety",
+  "www.tiktok.com/@chambermusicsociety",
+  "the-chamber-music-society-of-lincoln-center.square.site/"
+ ],
+ "iframes": []
+}
