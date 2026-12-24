@@ -1,0 +1,39 @@
+collector: v_141b7fb1b8d2
+name: The DiMenna Center for Classical Music
+checked_at: '2026-12-24T03:16:52Z'
+checked_by: checker agent genre round (DiMenna)
+pages:
+- https://dimennacenter.org/wp-json/tribe/events/v1/events?start_date=2027-01-01&end_date=2027-02-28&per_page=50
+- https://dimennacenter.org/event/rock-city-falls-trio-featuring-visuals-by-carlin-ma-and-derick-noetzel-signal-reevolution-new-york-city-debut/
+- https://dimennacenter.org/event/solo-piano-concert-season-2/
+- https://dimennacenter.org/event/visionary-sounds-philip-glass-90/
+notes: 'Tribe API returns total=3, total_pages=1 for the window (read via cloud browser; curl/WebFetch blocked). Calendar end_date equals start_date for all three events (no real end time published), so end=start mirrors the source. cost empty and cost_details.values [] for all; event pages show no price ($ absent), so price_min null. Ticket link = API "website" field (INFORMATION & TICKETS button). Titles HTML-decoded (&#8211; -> en dash). All three are music; categories empty. Status inferred scheduled (no cancel/sold-out marker).'
+nights:
+- {date: '2027-01-30', room: 'Benzaquen Hall'}
+- {date: '2027-02-11', room: 'Mary Flagler Cary Hall'}
+- {date: '2027-02-24', room: 'Mary Flagler Cary Hall'}
+events:
+- date: '2027-01-30'
+  title: 'Rock City Falls Trio – featuring visuals by Carlin Ma and Derick Noetzel: SIGNAL / Re:evolution – New York City Debut'
+  start: '19:30'
+  end: '19:30'
+  room: 'Benzaquen Hall'
+  price_min: null
+  status: scheduled
+  music: true
+- date: '2027-02-11'
+  title: 'Solo Piano Concert Season'
+  start: '19:00'
+  end: '19:00'
+  room: 'Mary Flagler Cary Hall'
+  price_min: null
+  status: scheduled
+  music: true
+- date: '2027-02-24'
+  title: 'Visionary Sounds: Philip Glass @ 90'
+  start: '19:00'
+  end: '19:00'
+  room: 'Mary Flagler Cary Hall'
+  price_min: null
+  status: scheduled
+  music: true

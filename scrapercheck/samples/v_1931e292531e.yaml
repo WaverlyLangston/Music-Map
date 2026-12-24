@@ -1,0 +1,138 @@
+collector: v_1931e292531e
+name: SOB's
+checked_at: '2026-12-24T03:17:31Z'
+checked_by: checker agent genre round (SOB's)
+pages:
+- https://sobs.com/wp-json/wp/v2/events?per_page=100&page=1
+- https://sobs.com/wp-json/wp/v2/events?per_page=100&page=2
+- https://sobs.com/wp-json/wp/v2/events?per_page=100&page=3
+- https://sobs.com/calendar/
+- https://sobs.com/calendar/?dir=next&view=grid&month=202701
+- https://sobs.com/wp-json/wp/v2/events?slug=salsa-groove-new-years
+notes: 'Source = WP JSON feed (ACF event_date/time/tend/price/age/link), checked against the Dec 2026 and Jan 2027 calendar grids, which match the feed. Feed pages 1-2 cover Jul 2026 to Apr 2027; page 3 is all on or before Sep 2026. ANNISOKAY (Jan 23) is only on feed page 2, so the collector has to page. Window has 15 feed items: 11 music, 3 non-music (Salsa Groove New Year''s dance class: description lists dance lessons plus dance performances, with no band or DJ; R&B Karaoke; Bag Fuel Live Podcast), and Caribbean New Year''s Eve on 2027-01-01 at 01:30, which belongs to the night of Dec 31 under the before-06:00 rule, so it is out of the window (it also duplicates the Dec 31 23:59 listing). Molly & June''s Honky Tonk counts as music: live country band DAYBREAK plus song requests at the end. 27¢ Recession Pop Party is a DJ night; its price is "Tickets: 27¢". The true lowest price is 0.27; the collector leaves it blank, which the brief allows for prices the parser cannot read. Status: the site shows no sold-out or cancelled markers, so all are scheduled. Feed times are listed start/end; the calendar labels the start time "Doors".'
+nights:
+- {date: '2027-01-01', room: null}
+- {date: '2027-01-02', room: null}
+- {date: '2027-01-08', room: null}
+- {date: '2027-01-09', room: null}
+- {date: '2027-01-12', room: null}
+- {date: '2027-01-13', room: null}
+- {date: '2027-01-16', room: null}
+- {date: '2027-01-21', room: null}
+- {date: '2027-01-22', room: null}
+- {date: '2027-01-23', room: null}
+- {date: '2027-02-05', room: null}
+- {date: '2027-02-27', room: null}
+events:
+- date: '2027-01-01'
+  title: 'Salsa Groove: New Year''s Dance Class & Happy Hour'
+  start: '18:00'
+  end: '22:00'
+  price_min: 0
+  age: '18+'
+  status: scheduled
+  music: false
+- date: '2027-01-01'
+  title: 'Sak Pasé: Haitian Independence + New Year''s Party'
+  start: '23:00'
+  end: '04:00'
+  price_min: 13
+  age: '21+'
+  status: scheduled
+  music: true
+- date: '2027-01-02'
+  title: 'Molly & June''s Honky Tonk: Line Dancing & Country Swing'
+  start: '18:00'
+  end: '22:00'
+  price_min: 15
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-01-02'
+  title: 'Bangers & Mashups: A Night of Afrobeats & British Soul'
+  start: '23:00'
+  end: '04:00'
+  price_min: 13
+  age: '21+'
+  status: scheduled
+  music: true
+- date: '2027-01-08'
+  title: '27¢: Recession Pop Party'
+  start: '23:00'
+  end: '04:00'
+  price_min: 0.27
+  age: '21+'
+  status: scheduled
+  music: true
+- date: '2027-01-09'
+  title: 'R&B Karaoke'
+  start: '18:00'
+  end: '22:00'
+  price_min: 0
+  age: '18+'
+  status: scheduled
+  music: false
+- date: '2027-01-12'
+  title: 'CECE PENISTON: FINALLY 35'
+  start: '19:00'
+  end: '23:00'
+  price_min: 35
+  age: '21+'
+  status: scheduled
+  music: true
+- date: '2027-01-13'
+  title: 'Kodie Shane'
+  start: '19:00'
+  end: '23:00'
+  price_min: 18
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-01-16'
+  title: 'Bag Fuel Live Podcast'
+  start: '18:00'
+  end: '22:00'
+  price_min: 50
+  age: '21+'
+  status: scheduled
+  music: false
+- date: '2027-01-21'
+  title: 'The G Simone Experience: Birthday Celebration'
+  start: '18:00'
+  end: '22:00'
+  price_min: 20
+  age: '21+'
+  status: scheduled
+  music: true
+- date: '2027-01-22'
+  title: '2000 + What? With Last Nite! A Live Band Experience'
+  start: '23:00'
+  end: '04:00'
+  price_min: 21
+  age: '21+'
+  status: scheduled
+  music: true
+- date: '2027-01-23'
+  title: 'ANNISOKAY'
+  start: '18:00'
+  end: '22:00'
+  price_min: 22
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-02-05'
+  title: 'Kenny Sharp'
+  start: '18:00'
+  end: '22:00'
+  price_min: 22
+  age: '18+'
+  status: scheduled
+  music: true
+- date: '2027-02-27'
+  title: 'SHĀHERI | ROYĀ Tour 2027'
+  start: '18:00'
+  end: '22:00'
+  price_min: 27
+  age: '18+'
+  status: scheduled
+  music: true
