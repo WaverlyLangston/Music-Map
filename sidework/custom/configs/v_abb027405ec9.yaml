@@ -1,0 +1,16 @@
+# The New York Public Library for the Performing Arts: venue-specific round 2026-12-24 (Eventbrite organizer). Not vetted yet.
+venue_id: v_abb027405ec9
+name: The New York Public Library for the Performing Arts
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: eventbrite_music
+    tier: 2
+    url_role: ticketing
+    organizer_id: "5993389089"
+    organizer_url: https://www.eventbrite.com/o/new-york-public-library-for-the-performing-arts-5993389089
+    charge_from_page: true
+    price_for_sale: true
+    series: true
+    note: "The venue's own Eventbrite organizer; price from tickets on sale now; series expanded."

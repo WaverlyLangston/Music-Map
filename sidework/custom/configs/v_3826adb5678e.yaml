@@ -1,0 +1,16 @@
+# Fred's Dog House: venue-specific round 2026-12-24 (Eventbrite organizer). Not vetted yet.
+venue_id: v_3826adb5678e
+name: Fred's Dog House
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: eventbrite_music
+    tier: 2
+    url_role: ticketing
+    organizer_id: "64328629213"
+    organizer_url: https://www.eventbrite.com/o/freds-dog-house-64328629213
+    charge_from_page: true
+    price_for_sale: true
+    series: true
+    note: "The venue's own Eventbrite organizer; price from tickets on sale now; series expanded."
