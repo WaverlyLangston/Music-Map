@@ -1,0 +1,37 @@
+{
+ "url": "https://www.palladiumtimessquare.com/event/grupo-canaveral-fiesta-2027/",
+ "status": 200,
+ "final_url": "https://www.palladiumtimessquare.com/event/grupo-canaveral-fiesta-2027/",
+ "robots_disallowed": false,
+ "find": {
+  "ticketmaster[a-zA-Z0-9./_?=-]*": [
+   "ticketmaster.com/event/00006574D9CF664E"
+  ],
+  "class=.[a-z_-]*(date)[a-z_-]*.[^<]*<[^<]*": [],
+  "[A-Z][a-z]*day..[A-Z][a-z]*.[0-9]*[^<]{0}": [
+   "Wednesday, November 25"
+  ],
+  "[0-9]{1}:[0-9][0-9].?[APap][Mm][^<]*": [
+   "7:00 pm",
+   "8:00 pm"
+  ],
+  ".startDate.:.[^\"]*": [],
+  "[Dd]oors[^<]*": [
+   "Doors Open"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "www.facebook.com/PalladiumTimesSquare",
+  "twitter.com/PalladiumTS",
+  "www.instagram.com/palladiumtimessquare/",
+  "www.ticketmaster.com/event/00006574D9CF664E",
+  "www.facebook.com/sharer/sharer.php",
+  "twitter.com/intent/tweet",
+  "www.linkedin.com/shareArticle"
+ ],
+ "iframes": [
+  "https://open.spotify.com/embed/artist/48zixAu4wMDZwpVbOenDU7?utm_source=generator&theme=0&si=b4892b1c5a684340",
+  "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12088.794303449386!2d-73.986308!3d40.757657!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xba9dccdeb89730d0!2sPalladium%20Times%20Square!5e0!3m2!1sen!2str!4v1666079547652!5m2!1sen!2str"
+ ]
+}
