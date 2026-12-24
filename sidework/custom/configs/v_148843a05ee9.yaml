@@ -1,0 +1,12 @@
+# Winnie's Jazz Bar: venue-specific round 2026-12-24 (The Events Calendar). Not vetted yet.
+venue_id: v_148843a05ee9
+name: "Winnie's Jazz Bar"
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: tribe
+    tier: 1
+    url_role: venue_calendar
+    base: https://winniesjazzclub.com
+    note: "The site's own The Events Calendar REST list."
