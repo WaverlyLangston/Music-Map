@@ -1,0 +1,3 @@
+== venuesite snap fd_pacha|https://pacha-nyc.com/events|find:<script[^>]*>|find:https?://[a-z0-9.-]
+== venuesite /[A-Za-z0-9/_.-]*api[A-Za-z0-9/_.?=&-]* fd_pacharobots|https://pacha-nyc.com/robots.txt|find:[^\n]
+unknown step /[A-Za-z0-9/_.-]*api[A-Za-z0-9/_.?=&-]*
