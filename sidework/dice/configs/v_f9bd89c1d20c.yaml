@@ -1,10 +1,14 @@
 # Pacha New York: genre round 2026-12-23 (electronic / club, volume 9). Not vetted yet.
 venue_id: v_f9bd89c1d20c
 name: Pacha New York
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2.0
 sources:
+  - adapter: pacha_nyc
+    tier: 1
+    url_role: venue_calendar
+    note: "Pacha's own events page (Next.js page data; found by Claude duet). Lists shows DICE doesn't sell (own Fourvenues checkout). Built with Waverly's approval despite the site's terms line on automated ticket access (2026-12-25)."
   - adapter: dice_venue
     tier: 2
     url_role: ticketing

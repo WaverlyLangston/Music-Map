@@ -500,3 +500,18 @@ def test_nationalsawdust_page():
     it = event_from_page(b, "u")
     assert it["date"] == "January 11, 2027" and it["time_text"] == "7:30 pm" and it["doors_text"] == "6:30PM"
     assert it["ticket_url"].endswith("1298363") and it["title"].startswith("Magos")
+
+
+def test_pacha_objects():
+    import json
+    from musicmap.venuesite.plat.pacha_nyc import event_objects, item_of
+    obj = {"event_id": "y0", "name": "SOSA", "slug": "sosa-02-01-2027", "start_date": "2027-01-02T22:00:00-05:00",
+           "date": "Sat, 2 Jan 2027 | 22:00 - 04:00", "artists": [{"name": "SOSA"}], "age": 21, "iswaitlist": True,
+           "iframe": "https://fourvenues.com/iframe/pacha-new-york/9XQ9"}
+    payload = '1:' + json.dumps([obj])
+    html = '<script>self.__next_f.push([1,' + json.dumps(payload) + '])</script>'
+    os_ = event_objects(html)
+    assert len(os_) == 1
+    it = item_of(os_[0], "u")
+    assert it["date"] == "2027-01-02" and it["time_text"] == "22:00" and it["performers"] == ["SOSA"]
+    assert it["status_text"] == "sold out" and it["age_text"] == "21+"
