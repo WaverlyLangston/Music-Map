@@ -1,0 +1,22 @@
+{
+ "url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "status": 200,
+ "final_url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "robots_disallowed": false,
+ "find": {
+  "\\$\\.ajax[^;]{150}": [],
+  "\\$\\.getJSON[^;]{150}": [],
+  "XMLHttpRequest[^;]{100}": [],
+  "/our-concerts/[a-zA-Z/_-]*": [],
+  "[a-zA-Z/_-]*/[a-zA-Z_-]*\\.json[^\"`]{0}": [
+   "/public/engines/search.json",
+   "/public/engines/suggest.json"
+  ],
+  "UniqueID[^;]{150}": [
+   "UniqueID=l.PerformanceNumber?l.PerformanceNumber:\"CMS\"+l.ID,l.StartDate=l.StartDate?Object(wo.a)(l.StartDate):null,l.ListUntil=l.ListUntil?Object(wo.a)(l.List"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

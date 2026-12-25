@@ -1,0 +1,31 @@
+{
+ "url": "https://www.chambermusicsociety.org/our-concerts/calendar",
+ "status": 200,
+ "final_url": "https://www.chambermusicsociety.org/our-concerts/calendar",
+ "robots_disallowed": false,
+ "find": {
+  "UniqueID.{120}": [
+   "UniqueID\" data-toggle-body-class=\"calendar-popup-open\" aria-label=\"close performances details\" aria-expanded=\"true\" aria-control"
+  ],
+  "[a-z-]*:?performances[^>]{120}": [
+   "performances details\"\n\t\t\t\t\t\taria-expanded=\"true\"\n\t\t\t\t\t\taria-controls=\"calendar-performance-details\"\n\t\t\t\t\t\tv-for=\"perf in month.Perfo"
+  ],
+  "/[a-zA-Z/_-]*api[a-zA-Z/_-]*": [],
+  "<script[^>]*type=[^>]*>[^<]{200}": []
+ },
+ "matches": {},
+ "external_links": [
+  "tickets.chambermusicsociety.org/booking/basket",
+  "tickets.chambermusicsociety.org/support/donation/one-time/support-us",
+  "tickets.chambermusicsociety.org/secure/account",
+  "tickets.chambermusicsociety.org/secure/account/update",
+  "tickets.chambermusicsociety.org/secure/account/pastorders",
+  "www.facebook.com/chambermusicsociety",
+  "open.spotify.com/artist/7D5qegbCcQwEnPuRVOlB62",
+  "instagram.com/chambermusicsociety",
+  "www.youtube.com/user/chambermusicsociety",
+  "www.tiktok.com/@chambermusicsociety",
+  "the-chamber-music-society-of-lincoln-center.square.site/"
+ ],
+ "iframes": []
+}
