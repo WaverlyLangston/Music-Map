@@ -1,0 +1,21 @@
+{
+ "url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "status": 200,
+ "final_url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "robots_disallowed": false,
+ "find": {
+  "function\\s[a-zA-Z]*Performances\\([^)]*\\)\\{[^}]{300}": [
+   "function getDigitalPerformances(l=null){return Aa||(Aa=loadDigitalPurchases().then(h=>loadDigitalConcerts().then(p=>(l&&(p=p.filter(h=>h.type===l)),p.map(l=>{const p=h.find(h=>parseInt(h.perf_no,10)===parseInt(l.perf_no,10));return l.ID=l.perf_no?l.perf_no:l.id,l.Image=l.image,l.PerformanceDate=Object(wo.a)(l.first_aired),l.Day=l.Performa",
+   "function getPerformances(l){return function(){if(ja)return ja;return ja=getEventData().then(l=>l.map(l=>{l.UniqueID=l.PerformanceNumber?l.PerformanceNumber:\"CMS\"+l.ID,l.StartDate=l.StartDate?Object(wo.a)(l.StartDate):null,l.ListUntil=l.ListUntil?Object(wo.a)(l.ListUntil):null,l.EndDate=l.EndDate?Object(wo.a)(l.EndDate):null,l."
+  ],
+  "[a-zA-Z]*Performances=[^;]{300}": [
+   "Performances=l.map(l=>(this.ViewModel.HasAvailability||(this.ViewModel.HasAvailability=l.Availability>0),this.ViewModel.IsOnSale=l.StartSaleDate<h&&h<l.EndSaleDate,{Date:format(l.PerformanceDate,\"EEE, MMM d, yyyy\"),Venue:l.Venue,HasAvailability:l.HasAvailability,Availability:l.Availability,Time:format(l.Performa"
+  ],
+  "function\\sgetCalendarData[^}]{400}": [],
+  "getCalendarData=[^;]{300}": [],
+  "function\\sloadDigitalConcerts[^}]{300}": []
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
