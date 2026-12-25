@@ -1,0 +1,25 @@
+{
+ "url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "status": 200,
+ "final_url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "robots_disallowed": false,
+ "find": {
+  "/api/[A-Za-z0-9/_.-]*": [
+   "/api/v1/public/engines/search.json",
+   "/api/v1/public/engines/suggest.json"
+  ],
+  "https?://[a-z0-9.-]*[a-z]/[A-Za-z0-9/_.-]*api[A-Za-z0-9/_.?=&-]*": [
+   "https://search-api.swiftype.com/api/v1/public/engines/search.json",
+   "https://api.swiftype.com/api/v1/public/engines/search.json?",
+   "https://api.swiftype.com/api/v1/public/engines/suggest.json",
+   "https://www.youtube.com/iframe_api"
+  ],
+  "[A-Za-z]*[Pp]erformance[A-Za-z]*[Uu]rl[^;]{80}": [
+   "performanceBookingBaseUrl}/${h.perf_no}`,price:h.price?\"$\"+h.price.toFixed(2):null})}}const p=l.find(l=>l",
+   "performanceBookingBaseUrl}/${l.perf_no}`:l.TicketLink=l.url,\"audio\"===l.type?l.Type=\"Audio\":l.Type=\"Video"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
