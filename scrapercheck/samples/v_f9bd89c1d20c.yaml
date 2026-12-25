@@ -1,0 +1,119 @@
+collector: v_f9bd89c1d20c
+name: Pacha New York
+checked_at: '2026-12-24T03:18:15Z'
+checked_by: checker agent genre round (Pacha)
+pages:
+- https://dice.fm/venue/pacha-new-york-6dvb7
+- https://dice.fm/event/nylqb3-carl-craig-moodymann-1st-jan-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/ekgkx2-sosa-2nd-jan-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/vvp6rl-shimza-co-9th-jan-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/ekove6-me-dj-red-axes-pachanga-boys-15th-jan-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/bvlv2x-nicole-moudaber-16th-jan-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/bvbdxv-korolova-23rd-jan-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/lq8wkx-roger-sanchez-30th-jan-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/lqaqkx-a-trak-friends-5th-feb-pacha-new-york-new-york-city-tickets
+- https://dice.fm/event/aabaxq-eastenderz-12th-feb-pacha-new-york-new-york-city-tickets
+- https://pacha-nyc.com/events
+- https://pacha-nyc.com/event/major-lazer-soundsystem-20-02-2027
+notes: 'Read in the cloud browser; WebFetch of pacha-nyc.com was refused because a permission request timed out. Big surprise: DICE and pacha-nyc.com both put the venue at 140 Stewart Avenue, Brooklyn ("Brooklyn Pacha"), not 618 W 46th St, so the venue record''s address looks out of date. DICE lists 9 events in the window. pacha-nyc.com lists those 9 plus two more that DICE does not have: Major Lazer Soundsystem (Feb 20) and Dimitri Vegas & Like Mike (Feb 26), sold through Pacha''s own checkout. DICE shows only doors times (no set times), so start = doors. Prices are DICE all-in prices. For those two venue-site-only events, start/price come from pacha-nyc.com (22:00-04:00 and "from $90", no separate doors time). Sold out: SOSA (only Join wait list, From $110.87) and Korolova (only ticket General Access Ninth Release $105.03 marked WAIT LIST).'
+nights:
+- {date: '2027-01-01', room: null}
+- {date: '2027-01-02', room: null}
+- {date: '2027-01-09', room: null}
+- {date: '2027-01-15', room: null}
+- {date: '2027-01-16', room: null}
+- {date: '2027-01-23', room: null}
+- {date: '2027-01-30', room: null}
+- {date: '2027-02-05', room: null}
+- {date: '2027-02-12', room: null}
+- {date: '2027-02-20', room: null}
+- {date: '2027-02-26', room: null}
+events:
+- date: '2027-01-01'
+  title: 'Carl Craig & Moodymann'
+  start: '22:00'
+  doors: '22:00'
+  performers: [Carl Craig, Moodymann]
+  price_min: 42.44
+  status: scheduled
+  music: true
+- date: '2027-01-02'
+  title: 'SOSA'
+  start: '22:00'
+  doors: '22:00'
+  performers: [SOSA, FLETCH, Rooléh]
+  price_min: 110.87
+  status: sold out
+  music: true
+- date: '2027-01-09'
+  title: 'Shimza & Co'
+  start: '22:00'
+  doors: '22:00'
+  performers: [Shimza, Arodes, Darque]
+  price_min: 79.57
+  status: scheduled
+  music: true
+- date: '2027-01-15'
+  title: 'Âme DJ, Red Axes, Pachanga Boys'
+  start: '22:00'
+  doors: '22:00'
+  performers: [Âme, Red Axes, Pachanga Boys]
+  price_min: 42.44
+  status: scheduled
+  music: true
+- date: '2027-01-16'
+  title: 'Nicole Moudaber'
+  start: '21:00'
+  doors: '21:00'
+  performers: [Nicole Moudaber, Patrick Mason, Easttown, Idriss D]
+  price_min: 42.44
+  status: scheduled
+  music: true
+- date: '2027-01-23'
+  title: 'Korolova'
+  start: '22:00'
+  doors: '22:00'
+  performers: [Korolova]
+  price_min: 105.03
+  status: sold out
+  music: true
+- date: '2027-01-30'
+  title: 'Roger Sanchez'
+  start: '22:00'
+  doors: '22:00'
+  performers: [Roger Sanchez]
+  price_min: 42.44
+  status: scheduled
+  music: true
+- date: '2027-02-05'
+  title: 'A-Trak & Friends'
+  start: '22:00'
+  doors: '22:00'
+  performers: [A-Trak]
+  price_min: 42.44
+  status: scheduled
+  music: true
+- date: '2027-02-12'
+  title: 'Eastenderz'
+  start: '22:00'
+  doors: '22:00'
+  performers: [East End Dubs]
+  price_min: 53.05
+  status: scheduled
+  music: true
+- date: '2027-02-20'
+  title: 'Major Lazer Soundsystem'
+  start: '22:00'
+  doors: null
+  performers: [Major Lazer]
+  price_min: 90
+  status: scheduled
+  music: true
+- date: '2027-02-26'
+  title: 'Dimitri Vegas & Like Mike'
+  start: '22:00'
+  doors: null
+  performers: [Dimitri Vegas & Like Mike]
+  price_min: 90
+  status: scheduled
+  music: true
