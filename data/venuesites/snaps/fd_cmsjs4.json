@@ -1,0 +1,28 @@
+{
+ "url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "status": 200,
+ "final_url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "robots_disallowed": false,
+ "find": {
+  "[^;]{250}UniqueID=l.PerformanceNumber": [],
+  "\"/[a-z][a-zA-Z0-9/_.-]*\"": [
+   "\"/res\""
+  ],
+  "'/[a-z][a-zA-Z0-9/_.-]*'": [],
+  "`/[a-z][a-zA-Z0-9/_.${}-]*": [
+   "`/f_auto"
+  ],
+  "[Pp]erformances[A-Za-z]*\\([^)]{0}[^;]{120}": [
+   "Performances(l=null){return Aa||(Aa=loadDigitalPurchases().then(h=>loadDigitalConcerts().then(p=>(l&&(p=p.filter(h=>h.type===l)),p.ma",
+   "Performances(l).then(l=>(l=l.filter(l=>{const h=l.first_aired?Object(wo.a)(l.first_aired):null,p=l.on_demand_end_date?Object(wo.a)(l.",
+   "Performances(l).then(l=>({yearData:l.reduce((l,p)=>{const g=format(p.PerformanceDate,\"yyyy\"),v=format(p.PerformanceDate,\"MMMM\"),y=for",
+   "Performances().then(l=>this.performances.length?l.filter(l=>-1!==this.performances.indexOf(l.PerformanceNumber)):this.productionSeaso",
+   "Performances().then(l=>{let h=[{ID:\"type\",Name:\"Type\",Options:[]},{ID:\"venue\",Name:\"Venue\",Options:[]},{ID:\"keywords\",Name:\"Keywords\"",
+   "Performances()},updatePerformances(){return getCalendarData(this.selectedLocation).then(l=>{this.totalUnfilteredCount=l.totalCount,th",
+   "Performances()},updateCalendarDates:function(){const l=this.ViewModel.Years.reduce((l,h)=>h.Months.reduce((l,h)=>h.Performances.reduc"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
