@@ -1,0 +1,3 @@
+== venuesite snap fd_cms|https://www.chambermusicsociety.org/our-concerts/calendar|find:<script[^>]*>|find:data-[a-zA-Z-]*=.[^"]*|find:/api/[A-Za-z0-9/_.-]
+== venuesite fd_cmsrobots|https://www.chambermusicsociety.org/robots.txt|find:[^\n] 
+unknown step fd_cmsrobots|https://www.chambermusicsociety.org/robots.txt|find:[^\n]

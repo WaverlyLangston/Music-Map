@@ -1,0 +1,54 @@
+{
+ "url": "https://www.chambermusicsociety.org/our-concerts/calendar",
+ "status": 200,
+ "final_url": "https://www.chambermusicsociety.org/our-concerts/calendar",
+ "robots_disallowed": false,
+ "find": {
+  "<script[^>]*>": [
+   "<script>",
+   "<script src=\"https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js?cb=2026122512\" defer>",
+   "<script id=\"script-config\">"
+  ],
+  "data-[a-zA-Z-]*=.[^\"]*": [
+   "data-type=\"string",
+   "data-type=\"enum",
+   "data-type=\"float",
+   "data-swiftype-index=\"false",
+   "data-href=\"https://tickets.chambermusicsociety.org/account/login",
+   "data-toggle=\"#account-menu",
+   "data-href=\"https://tickets.chambermusicsociety.org/secure/logout",
+   "data-auto-translate=\"true",
+   "data-target=\"#header-search-form",
+   "data-toggle=\"#header-search-form",
+   "data-toggle-body-class=\"search-open",
+   "data-toggle-focus=\".global-header__search__field",
+   "data-focus=\".global-header__search__field",
+   "data-toggle=\"#global-navigation",
+   "data-toggle-body-class=\"nav-open",
+   "data-id=\"",
+   "data-toggle=\"'#performance-modal-' + perf.UniqueID",
+   "data-toggle-body-class=\"calendar-popup-open",
+   "data-toggle=\"#date-selector",
+   "data-toggle-body-class=\"dates-open",
+   "data-toggle=\"#calendar-filters",
+   "data-toggle=\"'#filter-options-' + group.ID",
+   "data-toggle=\"'#filter-group-' + group.ID"
+  ],
+  "/api/[A-Za-z0-9/_.-]": []
+ },
+ "matches": {},
+ "external_links": [
+  "tickets.chambermusicsociety.org/booking/basket",
+  "tickets.chambermusicsociety.org/support/donation/one-time/support-us",
+  "tickets.chambermusicsociety.org/secure/account",
+  "tickets.chambermusicsociety.org/secure/account/update",
+  "tickets.chambermusicsociety.org/secure/account/pastorders",
+  "www.facebook.com/chambermusicsociety",
+  "open.spotify.com/artist/7D5qegbCcQwEnPuRVOlB62",
+  "instagram.com/chambermusicsociety",
+  "www.youtube.com/user/chambermusicsociety",
+  "www.tiktok.com/@chambermusicsociety",
+  "the-chamber-music-society-of-lincoln-center.square.site/"
+ ],
+ "iframes": []
+}
