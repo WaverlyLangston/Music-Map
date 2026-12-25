@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import re
 
-VERSION = 2
+VERSION = 3
 PUSH_RX = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
 
 
@@ -58,9 +58,10 @@ def item_of(o: dict, page_url: str) -> dict:
             "status_text": "sold out" if (o.get("iswaitlist") or "sold" in status or all_out) else ("cancelled" if "cancel" in status else None),
             "age_text": f"{o['age']}+" if isinstance(o.get("age"), int) else None,
             "event_url": f"https://pacha-nyc.com/event/{o['slug']}" if o.get("slug") else page_url,
-            "ticket_url": o.get("iframe") or None, "ticket_platform": "fourvenues",
+            # v3: the event page's own BUY NOW (site checkout) is the buyer's route; the Fourvenues widget stays in extras
+            "ticket_url": f"https://pacha-nyc.com/event/{o['slug']}" if o.get("slug") else None, "ticket_platform": "pacha",
             "source_event_id": o.get("event_id"),
-            "extras": {"date_text": o.get("date"), "genres": o.get("music_genres")}}
+            "extras": {"date_text": o.get("date"), "fourvenues": o.get("iframe"), "genres": o.get("music_genres")}}
 
 
 def collect(ctx, cfg: dict) -> list[dict]:
