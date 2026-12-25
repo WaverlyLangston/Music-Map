@@ -1,0 +1,27 @@
+{
+ "url": "https://www.chambermusicsociety.org/our-concerts/calendar",
+ "status": 200,
+ "final_url": "https://www.chambermusicsociety.org/our-concerts/calendar",
+ "robots_disallowed": false,
+ "find": {
+  "isModernBrowser[\\s\\S]{1450}": [
+   "isModernBrowser:\n                'querySelector' in document &&\n                'addEventListener' in window &&\n                'localStorage' in window &&\n                'bind' in Function,\n            timezone: 'America/New_York',\n            performanceBookingBaseUrl: 'https://tickets.chambermusicsociety.org/booking/production',\n            flexPackageBookingBaseUrl: 'https://tickets.chambermusicsociety.org/booking/package/flex',\n            fixedPackageBookingBaseUrl: 'https://tickets.chambermusicsociety.org/booking/package',\n            stage: 'Live',\n            brightcoveAccount: '6160164157001',\n            brightcovePlayerId: 'rZgFaaAhS',\n            brightcovePlayerEmbed: 'default'\n        }\n\n        window.jsPaths = window.jsPaths || {};\n        window.jsPaths.mode = '';\n        window.jsPaths.restURL = '';\n        window.jsPaths.socketURL = '';\n\n        (function(AppConfig) {\n            var docEl = document.documentElement;\n            var docClass = docEl.className;\n            var classes = ['supports-js'];\n\n            if (AppConfig.isModernBrowser) {\n                classes.push('modern');\n            }\n\n            docEl.className = docClass.replace('no-js', '') + classes.join(' ');\n        })(window.AppConfig);\n    </script>\n</head>\n\n<body class=\"ConcertLandingPage\">\n    \n    <!-- Google Tag Manager (noscript) -->\n    <noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-PCH3VP\"\n    height=\"0\" width=\"0\" s"
+  ],
+  "perf_no.{150}": []
+ },
+ "matches": {},
+ "external_links": [
+  "tickets.chambermusicsociety.org/booking/basket",
+  "tickets.chambermusicsociety.org/support/donation/one-time/support-us",
+  "tickets.chambermusicsociety.org/secure/account",
+  "tickets.chambermusicsociety.org/secure/account/update",
+  "tickets.chambermusicsociety.org/secure/account/pastorders",
+  "www.facebook.com/chambermusicsociety",
+  "open.spotify.com/artist/7D5qegbCcQwEnPuRVOlB62",
+  "instagram.com/chambermusicsociety",
+  "www.youtube.com/user/chambermusicsociety",
+  "www.tiktok.com/@chambermusicsociety",
+  "the-chamber-music-society-of-lincoln-center.square.site/"
+ ],
+ "iframes": []
+}
