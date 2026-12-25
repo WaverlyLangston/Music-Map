@@ -1,0 +1,15 @@
+{
+ "url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "status": 200,
+ "final_url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "robots_disallowed": false,
+ "find": {
+  "function\\s_getRequestHeaders2[\\s\\S]{500}": [
+   "function _getRequestHeaders2(){const l={\"Content-Type\":\"application/json\",\"X-Requested-With\":\"XMLHttpRequest\"};return await this.constructor.callHooks(\"update-request-headers\",this,l),l}async function _makeRestCall2(l){let h={status:\"error\",data:null},p={method:l.restMethod.toUpperCase()?l.restMethod:\"GET\",mode:\"cors\",credentials:\"omit\",headers:await _classPrivateMethodGet(this,aa,_getRequestHeaders2).call(this),referrerPolicy:\"no-referrer\"};\"GET\"!==p.method&&l.data&&(p.body=JSON.stringify(l.data));let g=l.url;const v=[..."
+  ],
+  "jsPaths\\.[a-zA-Z]*\\s*=[^;]{150}": []
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
