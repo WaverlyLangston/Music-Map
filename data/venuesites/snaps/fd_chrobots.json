@@ -1,0 +1,24 @@
+{
+ "url": "https://www.carnegiehall.org/robots.txt",
+ "status": 200,
+ "final_url": "https://www.carnegiehall.org/robots.txt",
+ "robots_disallowed": false,
+ "find": {
+  "[^\\n]*": [
+   "\ufeffUser-agent: *\r",
+   "",
+   "Disallow: /api/\r",
+   "Disallow: /Sitecore/\r",
+   "Disallow: /Cart/*\r",
+   "Disallow: /MyCarnegieHall/\r",
+   "Disallow: /Login?*\r",
+   "Disallow: /Register?*\r",
+   "Disallow: /*?tmlevel=*\r",
+   "\r",
+   "Sitemap: https://www.carnegiehall.org/sitemap.xml"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
