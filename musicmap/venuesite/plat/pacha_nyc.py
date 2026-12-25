@@ -55,7 +55,7 @@ def item_of(o: dict, page_url: str) -> dict:
             "event_url": f"https://pacha-nyc.com/event/{o['slug']}" if o.get("slug") else page_url,
             "ticket_url": o.get("iframe") or None, "ticket_platform": "fourvenues",
             "source_event_id": o.get("event_id"),
-            "extras": {"date_text": o.get("date"), "keys": sorted(o)[:60]}}
+            "extras": {"date_text": o.get("date"), "prices_raw": json.dumps(o.get("prices"))[:1500], "genres": o.get("music_genres")}}
 
 
 def collect(ctx, cfg: dict) -> list[dict]:
