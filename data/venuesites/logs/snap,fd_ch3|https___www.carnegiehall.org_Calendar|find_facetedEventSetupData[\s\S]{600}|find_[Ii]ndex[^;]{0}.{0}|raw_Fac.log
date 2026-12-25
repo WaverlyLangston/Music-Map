@@ -1,0 +1,1 @@
+== venuesite snap fd_ch3|https://www.carnegiehall.org/Calendar|find:facetedEventSetupData[\s\S]{600}|find:[Ii]ndex[^;]{0}.{0}|raw:FacetedEvent fd_chscr|https://www.carnegiehall.org/dist/scripts.js|find:facetedEventSetupData[\s\S]{300}|find:algolia[a-z]*\([^)]{200}
