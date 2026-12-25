@@ -35,6 +35,7 @@ unlikely_fit ≥ 0.05, otherwise out.
 | 2026-12-03 | Map fit added to display: confidence that an event is "appropriate for my map"; only fit/likely fit displayed | Waverly, event display planning |
 | 2026-12-12 | Drag or burlesque nights count when their own text bills a DJ or dance party (VS12) | Waverly |
 | 2026-12-16 | No filter on act names; a genre as the title is enough (ES8, ES11) | Waverly |
+| 2026-12-25 | VS11: an event on an accepted venue collector's calendar, with acts billed and no doubt signal (comedy, theatre, drag, DJ/party, talk, grey area, listening party), is likely_fit at any venue; the venue no longer has to score venue_music ≥ 0.5 or be a nightly-music room | Waverly (option 1) |
 | 2026-12-03 | **v2:** M2 forced out, M5 forced out, M7 also applied at collection, M8 grey areas borderline | Waverly accepted Claude's proposed defaults (playbook request) |
 
 **Effect of v2 on the December data** (rebuild of 2026-12-03): 43 events changed class (35 DJ nights unlikely → out,
