@@ -1,7 +1,7 @@
-# Pacha New York: genre round 2026-12-23 (electronic / club, volume 9). Not vetted yet.
+# Pacha New York (140 Stewart Ave, Brooklyn): genre round 2026-12-23 (electronic / club). v3: own site only (DICE misses shows; the site sells GA/VIP itself). Not vetted yet.
 venue_id: v_f9bd89c1d20c
 name: Pacha New York
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2.0
 sources:
@@ -9,9 +9,3 @@ sources:
     tier: 1
     url_role: venue_calendar
     note: "Pacha's own events page (Next.js page data; found by Claude duet). Lists shows DICE doesn't sell (own Fourvenues checkout). Built with Waverly's approval despite the site's terms line on automated ticket access (2026-12-25)."
-  - adapter: dice_venue
-    tier: 2
-    url_role: ticketing
-    dice_slug: pacha-new-york-6dvb7
-    detail: true
-    note: Pacha sells on DICE (dice.fm/venue/pacha-new-york-6dvb7); dice_venue v8 rules.

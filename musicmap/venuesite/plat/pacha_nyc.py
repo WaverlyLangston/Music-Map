@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import re
 
-VERSION = 1
+VERSION = 2
 PUSH_RX = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
 
 
@@ -43,19 +43,24 @@ def item_of(o: dict, page_url: str) -> dict:
     st = str(o.get("start_date"))
     m = re.match(r"(\d{4}-\d\d-\d\d)T(\d\d:\d\d)", st)
     acts = _names(o.get("lineup")) or _names(o.get("artists"))
-    prices = [o.get(k) for k in ("price", "min_price", "price_from", "ticket_price", "general_price") if isinstance(o.get(k), (int, float))]
+    pr = o.get("prices") if isinstance(o.get("prices"), dict) else {}
+    # v2: the site's own "BUY TICKETS FROM" (general access) and "BOOK BACKSTAGE FROM" (VIP) prices, no hidden fees;
+    # a kind that is sold out is left out of the range
+    prices = [pr.get(k) for k in ("general_access", "vip_experiences")
+              if isinstance(pr.get(k), (int, float)) and pr.get(k) > 0 and not pr.get(k + "_sold_out")]
+    all_out = bool(pr) and all(pr.get(k + "_sold_out") for k in ("general_access", "vip_experiences") if k in pr)
     status = str(o.get("status") or "").lower()
     return {"title": re.sub(r"\s+", " ", o.get("name") or "").strip(),
             "date": m.group(1) if m else None, "time_text": m.group(2) if m else None,
             "performers": acts or None,
             "price_min": min(prices) if prices else None, "price_max": max(prices) if prices else None,
-            "currency": "USD" if prices else None,
-            "status_text": "sold out" if (o.get("iswaitlist") or "sold" in status) else ("cancelled" if "cancel" in status else None),
+            "currency": "USD" if prices else None, "price_text": (f"from ${min(prices):g}" if prices else None),
+            "status_text": "sold out" if (o.get("iswaitlist") or "sold" in status or all_out) else ("cancelled" if "cancel" in status else None),
             "age_text": f"{o['age']}+" if isinstance(o.get("age"), int) else None,
             "event_url": f"https://pacha-nyc.com/event/{o['slug']}" if o.get("slug") else page_url,
             "ticket_url": o.get("iframe") or None, "ticket_platform": "fourvenues",
             "source_event_id": o.get("event_id"),
-            "extras": {"date_text": o.get("date"), "prices_raw": json.dumps(o.get("prices"))[:1500], "genres": o.get("music_genres")}}
+            "extras": {"date_text": o.get("date"), "genres": o.get("music_genres")}}
 
 
 def collect(ctx, cfg: dict) -> list[dict]:
