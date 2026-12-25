@@ -489,3 +489,14 @@ def test_roulette_ranges_and_bare_doors():
     from musicmap.venuesite.plat.roulette_events import page_fields
     f = page_fields('<div class="single-event-tickets"><span>$55-65 advance</span><span>$65-75 doors</span><span>doors 7</span></div>')
     assert (f["price_min"], f["price_max"], f["doors_text"]) == (55.0, 75.0, "7pm")
+
+
+def test_nationalsawdust_page():
+    from musicmap.venuesite.plat.nationalsawdust import event_from_page
+    b = ('<h1>Magos Herrera presents Jobim</h1><div class="details"><div class="event-details-copy">LIVE AT NATIONAL SAWDUST'
+         ' // DOORS AT 6:30PM</div><div class="event-details-copy">January 11, 2027</div><div class="event-details-copy">7:30 pm'
+         '</div><a href="https://ci.ovationtix.com/36490/production/1298363" class="link_default register">BUY</a>'
+         '<div class="event-details-copy w-condition-invisible">This event has passed</div></div>')
+    it = event_from_page(b, "u")
+    assert it["date"] == "January 11, 2027" and it["time_text"] == "7:30 pm" and it["doors_text"] == "6:30PM"
+    assert it["ticket_url"].endswith("1298363") and it["title"].startswith("Magos")

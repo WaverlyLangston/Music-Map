@@ -1,0 +1,12 @@
+# National Sawdust (80 N 6th St, Brooklyn): venue-specific round 2026-12-25 (duet feed discovery). Not vetted yet.
+venue_id: v_461b3985c4c1
+name: National Sawdust
+config_version: 1
+status: building
+min_interval: 2.0
+sources:
+  - adapter: nationalsawdust
+    tier: 1
+    url_role: venue_calendar
+    exclude_title_all: '\b(?:in\s+conversation|a\s+conversation\s+with|workshop|panel|talk|lecture|master\s*class)\b'
+    note: "The site's own /performances list and event pages (Webflow, server-rendered); talks and workshops dropped."
