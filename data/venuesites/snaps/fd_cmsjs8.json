@@ -1,0 +1,28 @@
+{
+ "url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "status": 200,
+ "final_url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "robots_disallowed": false,
+ "find": {
+  ".{120}getEventData.{250}": [
+   "rt-navigation__item\").remove(),setUnderline())})}});var Da=p(129),La=p.n(Da);const Ia=Object(wo.a)();let ja,$a;function getEventData(){if($a)return $a;const l={urlParams:{modeOfSale:Object(Wo.c)(),stage:window.AppConfig.stage.toLowerCase()}};return $a=publicGet(\"event-feed/{modeOfSale}/{stage}\",l).then(l=>l.data).catch(l=>(console.error(l),[])),$a}function getPerformances(l){retu",
+   "geNo:{type:Number}},data:()=>({ViewModel:{Loading:!0,Events:[]}}),beforeMount(){Promise.all([getPackage(this.packageNo),getEventData()]).then(l=>{const[h,p]=l;if(h){const l=p.filter(l=>h.Performances.some(h=>parseInt(h.Id,10)===parseInt(l.PerformanceNumber,10)));this.ViewModel.Events=La()(l,l=>Object(wo.a)(l.PerformanceDate),\"asc\")}}).finally(()=>{this.ViewModel.Loading=!1})}});v",
+   "l:{Loading:!0,PackageLink:null,SubscriptionLink:null,Events:[]}}),beforeMount(){Promise.all([getPackage(this.packageNo),getEventData()]).then(l=>{const[h,p]=l;h&&(this.ViewModel.PackageLink=h.PackageLink,this.ViewModel.SubscriptionLink=h.TicketLink,this.ViewModel.Events=p.filter(l=>h.Performances.some(h=>parseInt(h.Id,10)===parseInt(l.PerformanceNumber,10))))}).finally(()=>{this."
+  ],
+  ".{60}AppConfig\\.[a-zA-Z]*.{60}": [
+   "),x}h.a=function(l=new Date){return utcToZonedTime(l,window.AppConfig.timezone||\"Europe/London\")}},function(l,h,p){\"use strict\";function r",
+   "l,h){l=l||Object(Wo.d)(),h=h||Object(Wo.e)();const p=window.AppConfig.stage.toLowerCase(),g=`${p}-${l}-${h}`;if(g in Ca)return Ca[g];co",
+   "ustomBookingLink:l.IsFlexSeatPackage?l.TicketLink=`${window.AppConfig.flexPackageBookingBaseUrl}/${l.PackageNumber}`:l.TicketLink=`${window.AppConfig.fixed",
+   ";const p={urlParams:{modeOfSale:Object(Wo.c)(),stage:window.AppConfig.stage.toLowerCase(),pageID:String(l)}};return ka[h]=Promise.all([",
+   "rchase_links.performance={title:\"Stream Now\",link:`${window.AppConfig.performanceBookingBaseUrl}/${h.perf_no}`,price:h.price?\"$\"+h.price.toFixed(2):null})}",
+   "{stage}\",{urlParams:{sessionKey:Object(Wo.a)(),stage:window.AppConfig.stage.toLowerCase()}}).then(l=>l.data)}return[]}).catch(l=>(conso",
+   "ormanceDate,\"MMM d, yyyy\"),l.perf_no?l.TicketLink=`${window.AppConfig.performanceBookingBaseUrl}/${l.perf_no}`:l.TicketLink=l.url,\"audio\"===l.type?l.Type=\"",
+   ";const l={urlParams:{modeOfSale:Object(Wo.c)(),stage:window.AppConfig.stage.toLowerCase()}};return $a=publicGet(\"event-feed/{modeOfSale",
+   "stomBookingURL:l.PerformanceNumber&&(l.TicketLink=`${window.AppConfig.performanceBookingBaseUrl}/${l.PerformanceNumber}`);let p=l.PerformanceType?[l.Perfor",
+   "n.Prefix,Title:this.subscription.Title}}}});const ls=window.AppConfig.brightcoveAccount,cs=window.AppConfig.brightcovePlayerId,us=window.AppConfig."
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
