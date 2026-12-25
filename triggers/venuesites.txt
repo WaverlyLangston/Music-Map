@@ -1,2 +1,2 @@
-snap,fd_cms5|https://www.chambermusicsociety.org/our-concerts/calendar|find:brightcovePlayerEmbed[\s\S]{1400},fd_cmsjs11|https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js|find:.{300}publicGet\(.{100}|find:AppConfig\.[a-zA-Z]*[Aa]pi[a-zA-Z]*|find:AppConfig\.[a-zA-Z]*Url
-(First line = jobs for the venuesites workflow. 2026-12-25T19:30:29Z)
+snap,fd_cmsjs12|https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js|find:makeCall\([a-z]*\)\{[^}]{500}|find:restURL[^;]{200}|find:.{100}callType.{300}|find:["`][a-zA-Z/]*/[a-zA-Z]*[Cc]all[a-zA-Z/]*["`]
+(First line = jobs for the venuesites workflow. 2026-12-25T19:32:15Z)
