@@ -1,2 +1,2 @@
-snap,thnd|https://www.thetownhall.org/events|find:[\s\S]{400}casals[\s\S]{800}
-(First line = jobs for the venuesites workflow. 2026-12-25T20:24:33Z)
+snap,cmsf1|https://www.chambermusicsociety.org/rest/event-feed/5/live|find:PerformanceNumber|find:StartDate.:.[0-9T:-]* snap,cmsf2|https://www.chambermusicsociety.org/api/event-feed/5/live|find:PerformanceNumber|find:StartDate.:.[0-9T:-]* snap,cmsf3|https://www.chambermusicsociety.org/wp-json/cms/v1/event-feed/5/live|find:PerformanceNumber|find:StartDate.:.[0-9T:-]* snap,cmsf4|https://www.chambermusicsociety.org/wp-json/event-feed/5/live|find:PerformanceNumber|find:StartDate.:.[0-9T:-]* snap,cmsf5|https://www.chambermusicsociety.org/umbraco/api/event-feed/5/live|find:PerformanceNumber|find:StartDate.:.[0-9T:-]* snap,cmsf6|https://www.chambermusicsociety.org/event-feed/5/live|find:PerformanceNumber|find:StartDate.:.[0-9T:-]*
+(First line = jobs for the venuesites workflow. 2026-12-25T20:26:17Z)
