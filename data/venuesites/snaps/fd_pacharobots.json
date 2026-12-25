@@ -1,0 +1,20 @@
+{
+ "url": "https://pacha-nyc.com/robots.txt",
+ "status": 200,
+ "final_url": "https://pacha-nyc.com/robots.txt",
+ "robots_disallowed": false,
+ "find": {
+  "[^\\n]*": [
+   "User-Agent: *",
+   "",
+   "Allow: /",
+   "Disallow: /api/",
+   "Disallow: /checkout/*/error",
+   "Disallow: /checkout/*/success",
+   "Sitemap: https://pacha-nyc.com/sitemap.xml"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
