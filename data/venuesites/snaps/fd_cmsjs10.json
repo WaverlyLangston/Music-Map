@@ -1,0 +1,23 @@
+{
+ "url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "status": 200,
+ "final_url": "https://d3qu3ra3kg6od4.cloudfront.net/static/build/bundle.js",
+ "robots_disallowed": false,
+ "find": {
+  "function\\spublicGet[^}]{300}": [],
+  ".{200}publicGet=.{200}": [],
+  "baseURL[^;]{120}": [],
+  "https://[a-z0-9.-]*chambermusicsociety[a-z0-9./_-]*": [
+   "https://chambermusicsociety.prospect2.com/f/47"
+  ],
+  "[A-Za-z]*[Mm]odeOfSale[^;]{150}": [
+   "getModeOfSale(){return parseInt(getCookie(\"_bo_mos\"),10)||5}function getPackageModeOfSale(){return parseInt(getCookie(\"_bo_package_mos\"),10)||6}function getSourceN",
+   "getModeOfSale})),p.d(h,\"d\",(function(){return getPackageModeOfSale})),p.d(h,\"e\",(function(){return getSourceNumber})),p.d(h,\"f\",(function(){return getUserEmailAddr",
+   "modeOfSale}/{source}/{stage}\",v).then(l=>l.data.map(l=>(l.TicketLink=null,l.CustomBookingLink?l.TicketLink=l.CustomBookingLink:l.IsFlexSeatPackage?l.TicketLink=",
+   "modeOfSale}/{stage}?pageID={pageID}\",p)]).then(([l,h])=>h.data.map(h=>{if(h.stream_panel={streaming_on:null,off_sale_date:null,available_until:null},h.purchase_"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
