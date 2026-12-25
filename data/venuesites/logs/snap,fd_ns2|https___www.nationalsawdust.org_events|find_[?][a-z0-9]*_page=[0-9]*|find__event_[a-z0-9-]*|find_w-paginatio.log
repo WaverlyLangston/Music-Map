@@ -1,0 +1,1 @@
+== venuesite snap fd_ns2|https://www.nationalsawdust.org/events|find:[?][a-z0-9]*_page=[0-9]*|find:/event/[a-z0-9-]*|find:w-pagination[^>]*>|find:[a-z-]*load[a-z-]* fd_nsrobots|https://www.nationalsawdust.org/robots.txt|find:[^\n]* fd_nssm|https://www.nationalsawdust.org/sitemap.xml|find:/event/[a-z0-9-]*

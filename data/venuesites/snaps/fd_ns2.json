@@ -1,0 +1,38 @@
+{
+ "url": "https://www.nationalsawdust.org/events",
+ "status": 200,
+ "final_url": "https://www.nationalsawdust.org/events",
+ "robots_disallowed": false,
+ "find": {
+  "[?][a-z0-9]*_page=[0-9]*": [],
+  "/event/[a-z0-9-]*": [],
+  "w-pagination[^>]*>": [],
+  "[a-z-]*load[a-z-]*": [
+   "load",
+   "loading-screen",
+   "loading-image",
+   "loading",
+   "downloads",
+   "download-link"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "national-sawdust.myshopify.com/",
+  "nationalsawdust.org/support",
+  "nationalsawdust.org/about-2-2/",
+  "cdn.prod.website-files.com/5ea4ada849d1a708b00fb8b1/62e8624318b94848b7b0acd6_4.NS%20Tech%20Projection%20In",
+  "cdn.prod.website-files.com/5ea4ada849d1a708b00fb8b1/62e8620e273b5c69bd739fdf_3.NS%20Floor%20Plan%20Main%20",
+  "cdn.prod.website-files.com/5ea4ada849d1a708b00fb8b1/62e861dfb58df9053d904be4_2.NS%20Tech%20Specs%20-%20%20",
+  "cdn.prod.website-files.com/5ea4ada849d1a708b00fb8b1/6838787975e266e54d649086_NS%20Events%20Deck.pdf",
+  "nationalsawdust.org/code-of-ethics",
+  "nationalsawdust.us20.list-manage.com/subscribe",
+  "www.facebook.com/NationalSawdust/",
+  "www.instagram.com/nationalsawdust/",
+  "twitter.com/nationalsawdust",
+  "vimeo.com/nationalsawdust/"
+ ],
+ "iframes": [
+  "//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F679294191%3Fh%3D56bf8ee308%26app_id%3D122963&dntp=1&display_name=Vimeo&url=https%3A%2F%2Fvimeo.com%2F679294191&image=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F1376518998-bcc05ffe828cd763150c983a9d3ffd83771ef72da05a8183d33b808b69fe2d1b-d_1280&key=96f1f04c5f4143bcb0f2e68c87d65feb&type=text%2Fhtml&schema=vimeo"
+ ]
+}
