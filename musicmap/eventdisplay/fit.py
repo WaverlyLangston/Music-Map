@@ -299,7 +299,8 @@ VS_DOUBT = ("excl_comedy", "excl_theatre", "excl_drag", "drag_any", "neg_text", 
 
 # ---- comedy guard and widened music rules (Waverly 2026-12-25/26: comedy guard + options A and B)
 COMEDY_RX = re.compile(r"\b(?:comedy|comedian|stand-?up|roast|improv|sketch show|podcast|live taping|fashion show|"
-                       r"speed dating|museum tour|book talk|in conversation)\b|\bfest\b.*\bcomed", re.I)
+                       r"speed dating|museum tour|book talk|book club|in conversation|selected shorts|reading series|lecture|"
+                       r"basketball|league|wrestling|boxing|tournament|game night)\b|\bfest\b.*\bcomed", re.I)
 MUSIC_SIGNALS = ("music_src", "perf_link", "ld_music", "genre", "pos_text", "donyc_music")
 
 
@@ -410,7 +411,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
         if f.get("venue_music", 0) >= 0.7:                                          # FA: music room, nothing against
             p = T["likely_fit"]
             sig.insert(0, {"signal": "venue mostly hosts music, no doubt signal (A)", "source": "rule", "direction": "+"})
-        elif nsig >= 2:                                                              # FB: two independent music signals
+        elif nsig >= 2 and any(f.get(k) for k in ("music_src", "perf_link", "ld_music")):   # FB: two signals, one strong
             p = T["likely_fit"]
             sig.insert(0, {"signal": f"{nsig} independent music signals, no doubt signal (B)", "source": "rule",
                            "direction": "+"})

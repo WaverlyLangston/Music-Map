@@ -1,13 +1,13 @@
-# Unmatched displayable performances — review list (2026-12-25)
+# Unmatched displayable performances — review list (2026-12-26)
 
-67 of 2945 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+73 of 3117 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| venue_ineligible | 37 |
-| constraint_conflict | 14 |
+| venue_ineligible | 42 |
+| constraint_conflict | 15 |
 | one_signal_only | 13 |
 | no_candidate | 2 |
 | ambiguous | 1 |
@@ -23,18 +23,23 @@
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
 | The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,platform |
 | Appel Room, Jazz at Lincoln Center | 3 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
-| Jazz at Lincoln Center | | 2 | venue_ineligible | Jazz at Lincoln Center | | False | name,platform |
-| Jamaica Performing Arts Center | 2 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
 | the laundromat | 2 | one_signal_only | The Laundromat | False | name |
-| David Geffen Hall, Lincoln Center | 1 | ambiguous | New York Philharmonic | False | name,location,platform |
+| Jazz at Lincoln Center | | 2 | venue_ineligible | Jazz at Lincoln Center | | False | name,platform |
+| David Geffen Hall | 2 | constraint_conflict, venue_ineligible | New York Philharmonic | False | name,platform |
+| Jamaica Performing Arts Center | 2 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
 | Bowery Ballroom | 1 | constraint_conflict | Bowery Ballroom | True | name,location,platform,phone |
-| 314 Scholes | 1 | venue_ineligible | 314 Scholes | False | name,location,platform |
-| David Geffen Hall | 1 | constraint_conflict | David Geffen Hall | True | name,location,platform,website |
+| Bolero Snort Brewery | 1 | venue_ineligible | Bolero Snort Brewery | False | name,location,platform |
+| Eve Ultra Lounge | 1 | venue_ineligible | Eve Ultra Lounge | False | name,location,website |
+| David Geffen Hall, Lincoln Center | 1 | ambiguous | New York Philharmonic | False | name,location,platform |
 | Christ Church, Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
+| D'Antigua | 1 | venue_ineligible | D'ANTIGUA | False | name,location |
+| 314 Scholes | 1 | venue_ineligible | 314 Scholes | False | name,location,platform |
+| Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
+| Peoples' Symphony Concerts | 1 | constraint_conflict | The Town Hall | True | name,location,platform,phone |
 | Michiko Studios | 1 | constraint_conflict | Michiko Studios | True | name,location,platform |
 | The Sultan Room | 1 | constraint_conflict | The Sultan Room | True | name,location,platform,website |
 | Stern Auditorium, Carnegie Hall | 1 | one_signal_only | Carnegie Hall | True | name |
-| Peoples' Symphony Concerts | 1 | constraint_conflict | The Town Hall | True | name,location,platform,phone |
+| Refuge | 1 | constraint_conflict | Refuge | True | name,location |
 | The Theater at City Tech | 1 | venue_ineligible | The Theater at City Tech - NY | False | name,location |
 | bellcave | 1 | no_candidate | — | None | nan |
 | barzakh café | 1 | one_signal_only | Barzakh•Café | False | name |
@@ -48,7 +53,7 @@
 | 2027-01-22 | Gražinytė-Tyla Conducts Shostakovich, Elgar & Britten | David Geffen Hall, Lincoln Center | ambiguous | next v_7f5e08a03cc8 name,location,platform score 10.0 | New York Philharmonic |
 | 2027-01-17 | Lew Tabackin | Michiko Studios | constraint_conflict | event sources disagree on venue: dice:Michiko Studios @ 15 West 39th Street, New York City, New York 10018, United State | Michiko Studios |
 | 2027-01-17 | Tribute to Pablo Casals feat. ESPRESSIVO! PIano Quartet | Peoples' Symphony Concerts | constraint_conflict | another source names a different venue: donyc:Peoples' Symphony Concerts | The Town Hall |
-| 2027-01-17 | globalFEST | David Geffen Hall | constraint_conflict | sources name two venues: v_8516db36f2c9 (name,location,platform) also matches by its shown name | David Geffen Hall |
+| 2027-01-17 | globalFEST | David Geffen Hall | constraint_conflict | sources name two venues: v_8516db36f2c9 (name,location) also matches by its shown name | David Geffen Hall |
 | 2027-01-22 | Joe Bataan | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
 | 2027-01-23 | Nina Lee | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
 | 2027-01-28 | Noah Pope | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
@@ -59,6 +64,7 @@
 | 2027-02-06 | River Whyless | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
 | 2027-02-15 | Nemzzz | Bowery Ballroom | constraint_conflict | event sources disagree on venue: allevents:Mercury Lounge - NY @ 217 East Houston Street, New York, NY / donyc:Bowery Ba | Bowery Ballroom |
 | 2027-02-18 | Burnt Sugar The Arkestra Chamber | David Rubenstein Atrium | constraint_conflict | event sources disagree on venue: donyc:Lincoln Center Presents @ 61 West 62nd Street, New York, NY 10023; venue_site:Dav | David Rubenstein Atrium |
+| 2027-02-20 | Dubfire | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY / songkick:Refuge NYC @ 315 Ten Eyck St., | Refuge |
 | 2027-02-25 | Dame Atlas | The Sultan Room | constraint_conflict | sources name two venues: v_90013d986e92 (name,location,platform) also matches by its shown name | The Sultan Room |
 | 2027-01-02 | Perfect Nails, Noise Nomads, Charmaine Lee | p.i.t. (property is theft) | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-13 | Aaron Pond, Nick Dunston, Sunjay Jayaram & Jeremiah Cossa | bellcave | no_candidate | no venue shares a key or sits nearby | nan |
@@ -82,8 +88,10 @@
 | 2027-01-14 | Beethoven Piano Sonatas IV | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-01-15 | Beethoven Piano Sonatas IV | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-01-16 | THE THING + Lee Ho Fooks | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
+| 2027-01-20 | First Day Back, Rainer Maria | Bearsville Theater | venue_ineligible | venue_ineligible: name_not_shown | Bearsville Theater |
 | 2027-01-21 | Folk, Blues, and Spirituals | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-01-22 | Folk, Blues, and Spirituals | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
+| 2027-01-22 | Los Marcianos | D'Antigua | venue_ineligible | venue_ineligible: not_music_candidate | D'ANTIGUA |
 | 2027-01-23 | Folk, Blues, and Spirituals | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-01-26 | Beethoven Piano Sonatas V | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-01-27 | Beethoven Piano Sonatas V | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
@@ -104,6 +112,8 @@
 | 2027-02-12 | Luke Stewart | The Record Shop | venue_ineligible | venue_ineligible: address_not_shown | The Record Shop |
 | 2027-02-13 | Dianne Reeves | Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-02-17 | Mozart's Quintet in E-flat major for Horn, Violin, Two Viola | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
+| 2027-02-19 | Rouvali Conducts Carmina burana | David Geffen Hall | venue_ineligible | venue_ineligible: address_not_shown | New York Philharmonic |
+| 2027-02-20 | Louie DeVito | Eve Ultra Lounge | venue_ineligible | venue_ineligible: address_not_shown | Eve Ultra Lounge |
 | 2027-02-23 | Mozart and the Piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-24 | Riddim Section Presents: William Cepeda | Jamaica Performing Arts Center | venue_ineligible | venue_ineligible: not_music_candidate | Jamaica Performing Arts Center |
 | 2027-02-24 | Mozart's Fantasia in C minor for Piano, K. 475 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
@@ -111,4 +121,5 @@
 | 2027-02-26 | Emmet Cohen | Appel Room, Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-02-27 | Emmet Cohen | Appel Room, Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |
 | 2027-02-27 | Brooklyn Classical Guitar Studio Winter Recital | Christ Church, Cobble Hill | venue_ineligible | venue_ineligible: not_music_candidate | Christ Church |
+| 2027-02-27 | Sweet Pill | Bolero Snort Brewery | venue_ineligible | venue_ineligible: address_not_shown | Bolero Snort Brewery |
 | 2027-02-27 | Emmet Cohen | Appel Room, Jazz at Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Jazz at Lincoln Center | |

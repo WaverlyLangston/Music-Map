@@ -8,7 +8,7 @@ disagreement), not an independent check.
 
 | Source | Events compared | Same date | With both times | Start within 30 min | Median offset | Earlier ≥45 min | Later ≥45 min | Alt clock within 30 |
 |---|---|---|---|---|---|---|---|---|
-| venue_site | 464 | 100% | 463 | 98% | +0 | 0% | 2% |  |
+| venue_site | 472 | 100% | 471 | 98% | +0 | 0% | 2% |  |
 | donyc | 457 | 100% | 456 | 98% | +0 | 1% | 2% |  |
 | songkick | 241 | 100% | 236 | 98% | +0 | 1% | 1% |  |
 | allevents | 182 | 100% | 0 |  |  |  |  |  |
