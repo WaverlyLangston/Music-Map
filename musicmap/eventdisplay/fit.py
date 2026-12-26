@@ -312,7 +312,8 @@ def title_head(t: str) -> str:
 def comedy_names(obs: pd.DataFrame, perf: pd.DataFrame) -> set:
     """CG1: names on comedy-flagged listings (an exclusion signal, or a comedy category / genre / tag)."""
     from musicmap.eventdisplay.text import key as _key
-    blob = obs[["category_raw", "genre_raw", "tags_raw"]].astype(str).agg(" ".join, axis=1)
+    blob = (obs["category_raw"].fillna("").astype(str) + " " + obs["genre_raw"].fillna("").astype(str) + " "
+            + obs["tags_raw"].fillna("").astype(str))
     flag = obs["exclusion_signals"].astype(str).str.contains("comedy") | blob.str.contains(r"\bcomedy\b", case=False)
     ids = set(obs.loc[flag, "obs_id"])
     names = {title_head(t) for t in obs.loc[flag, "title"].dropna()}
