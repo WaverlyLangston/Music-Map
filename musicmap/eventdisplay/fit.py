@@ -301,6 +301,13 @@ VS_DOUBT = ("excl_comedy", "excl_theatre", "excl_drag", "drag_any", "neg_text", 
 COMEDY_RX = re.compile(r"\b(?:comedy|comedian|stand-?up|roast|improv|sketch show|podcast|live taping|fashion show|"
                        r"speed dating|museum tour|book talk|book club|in conversation|selected shorts|reading series|lecture|"
                        r"basketball|league|wrestling|boxing|tournament|game night)\b|\bfest\b.*\bcomed", re.I)
+THEME_PARTY_RX = re.compile(
+    r"\b(?:emo|tribute|night of|90'?s|00'?s|2000'?s|80'?s|y2k|throwback|mash-?ups?|sing-?along|taylor|swift|beyonc|"
+    r"britney|bad bunny|drake|rihanna|abba|disney|broadway|brunch|bingo|karaoke|anthems|nostalgia|pop[- ]punk|"
+    r"boy ?bands?|eras|slow jams|ladies night|silent disco|playlist|vs\.?|hookah|bottle|2-for-1|open bar|"
+    r"happy hour|table service)\b", re.I)
+# venues whose linked DJ listings are bar-party promos (DJ check 2026-12-26: San Antonios 55 of 272 additions)
+PARTY_PROMO_VENUES = ("san antonios",)
 MUSIC_SIGNALS = ("music_src", "perf_link", "ld_music", "genre", "pos_text", "donyc_music")
 
 
@@ -375,11 +382,21 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     # hard rules on top of the model (ids: musicmap/eventscope.py, docs/events/music-scope.md)
     f["ruled_out"] = ruled_out(pf, e.date)
     f["music_room"] = music_room(g)
+    # DJ rule (Waverly 2026-12-26, replaces the vinyl/composer-only test for named selectors): a DJ night listed on
+    # Resident Advisor or with a linked DJ, without a theme-party title and not at a bar-party promoter, is an
+    # artistic DJ booking (blind check: 78% artistic, 12% theme party, 2% not music)
+    _titles = " ".join(str(t) for t in g["title"].dropna()) if len(g) else ""
+    _vn = " ".join(str(v).lower() for v in g["venue_raw"].dropna()) if len(g) else ""
+    djish = f.get("dj_presumed_alone") or f.get("dj_generic_alone") or f.get("dj_word") or f.get("ra_club")
+    if djish and (f.get("ra_club") or f.get("perf_link")) and not THEME_PARTY_RX.search(_titles) \
+            and not any(v in _vn for v in PARTY_PROMO_VENUES):
+        f["dj_artistic"] = 1
     forced = None
     if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):   # M2
         p, forced = min(p, 0.04), "out"
         sig.insert(0, {"signal": "karaoke / dueling pianos / trivia (always out)", "source": "rule", "direction": "-"})
-    elif (f.get("dj_presumed_alone") or f.get("dj_generic_alone")) and not (f.get("perf_link") or f.get("ld_music")):  # M5
+    elif (f.get("dj_presumed_alone") or f.get("dj_generic_alone")) and not (f.get("perf_link") or f.get("ld_music")
+                                                                          or f.get("dj_artistic")):  # M5
         p, forced = min(p, 0.04), "out"
         sig.insert(0, {"signal": "DJ event without vinyl, composer or live evidence (out)", "source": "rule",
                        "direction": "-"})
@@ -405,12 +422,17 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     guard = comedy_guard(g, pf)
     if guard:
         f["comedy_guard"] = 1
-    doubt = any(f.get(k) for k in VS_DOUBT) or f.get("grey_rule")
+    dj_doubts = ("dj_word", "dj_generic", "ra_club", "dj_presumed_alone", "party_word")
+    doubt = any(f.get(k) for k in VS_DOUBT if not (f.get("dj_artistic") and k in dj_doubts)) or f.get("grey_rule")
     nsig = sum(1 for k in MUSIC_SIGNALS if f.get(k))
     if not forced and not guard and not doubt and p < T["likely_fit"]:
         if f.get("venue_music", 0) >= 0.7:                                          # FA: music room, nothing against
             p = T["likely_fit"]
             sig.insert(0, {"signal": "venue mostly hosts music, no doubt signal (A)", "source": "rule", "direction": "+"})
+        elif f.get("dj_artistic"):                                                    # FD: artistic DJ night
+            p = T["likely_fit"]
+            sig.insert(0, {"signal": "named DJ on RA or with a music link, no theme-party title (DJ rule)",
+                           "source": "rule", "direction": "+"})
         elif nsig >= 2 and any(f.get(k) for k in ("music_src", "perf_link", "ld_music")):   # FB: two signals, one strong
             p = T["likely_fit"]
             sig.insert(0, {"signal": f"{nsig} independent music signals, no doubt signal (B)", "source": "rule",
