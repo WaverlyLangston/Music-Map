@@ -28,6 +28,7 @@ PLATFORM_RX = re.compile(r"(songkick\.com/artists|dice\.fm/artist|bandcamp\.com|
 BOILER_RX = re.compile(r"(tickets, set times, lineup and more nyc shows on donyc\.?|set times, lineup and venue info,? "
                        r"(plus more nyc shows )?on donyc\.?|tickets, daily lineups, set times and venue info on donyc\.?|"
                        r"free — set times, lineup and venue info on donyc\.?)", re.I)
+COMEDY_NAMES: set = set()   # act / title-head keys seen on comedy-flagged listings in the pool; set by build (CG1)
 VSTATS: dict = {}
 VSTATS_DJ: dict = {}   # venue key -> (events with RA listing or DJ wording, events)   # venue key -> (events with music-only source or linked performers, events); set by build
 VENUE_NEG = re.compile(r"\b(comedy|laugh|karaoke|improv|stand ?up|gotham comedy|caroline'?s|broadway theat\w*)\b", re.I)
@@ -296,6 +297,44 @@ VS_DOUBT = ("excl_comedy", "excl_theatre", "excl_drag", "drag_any", "neg_text", 
             "broadway_venue", "talk_word")
 
 
+# ---- comedy guard and widened music rules (Waverly 2026-12-25/26: comedy guard + options A and B)
+COMEDY_RX = re.compile(r"\b(?:comedy|comedian|stand-?up|roast|improv|sketch show|podcast|live taping|fashion show|"
+                       r"speed dating|museum tour|book talk|in conversation)\b|\bfest\b.*\bcomed", re.I)
+MUSIC_SIGNALS = ("music_src", "perf_link", "ld_music", "genre", "pos_text", "donyc_music")
+
+
+def title_head(t: str) -> str:
+    t = re.split(r"\s*(?::|\||–|—|\s-\s|\bpresents\b|\blive\b|\btour\b|\bwith\b|\(|,)\s*", str(t or ""), maxsplit=1, flags=re.I)[0]
+    from musicmap.eventdisplay.text import key as _key
+    return _key(t)
+
+
+def comedy_names(obs: pd.DataFrame, perf: pd.DataFrame) -> set:
+    """CG1: names on comedy-flagged listings (an exclusion signal, or a comedy category / genre / tag)."""
+    from musicmap.eventdisplay.text import key as _key
+    blob = obs[["category_raw", "genre_raw", "tags_raw"]].astype(str).agg(" ".join, axis=1)
+    flag = obs["exclusion_signals"].astype(str).str.contains("comedy") | blob.str.contains(r"\bcomedy\b", case=False)
+    ids = set(obs.loc[flag, "obs_id"])
+    names = {title_head(t) for t in obs.loc[flag, "title"].dropna()}
+    if len(perf):
+        names |= {_key(n) for n in perf.loc[perf["obs_id"].isin(ids), "name_raw"].dropna()}
+    return {n for n in names if len(n) >= 5}
+
+
+def comedy_guard(g, pf) -> str | None:
+    """CG1/CG2: the act or title head appears on comedy listings elsewhere, or the title names a comedy-ish format."""
+    from musicmap.eventdisplay.text import key as _key
+    titles = [str(t) for t in g["title"].dropna()] if len(g) else []
+    for t in titles:
+        m = COMEDY_RX.search(t)
+        if m:
+            return f"title: {m.group(0)}"
+    heads = {title_head(t) for t in titles}
+    acts = {_key(n) for n in pf["name_raw"].dropna()} if pf is not None and len(pf) else set()
+    hit = (heads | acts) & COMEDY_NAMES
+    return f"act on comedy listings: {sorted(hit)[0]}" if hit else None
+
+
 def music_room(g) -> int:
     """1 when the venue is on the documented list of rooms with music every night (venuesite/rank.py DAILY_ROOMS)."""
     from musicmap.venuesite.rank import DAILY_ROOMS
@@ -361,6 +400,19 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
             p = T["likely_fit"]
             sig.insert(0, {"signal": "on the accepted music calendar of a music venue", "source": "venue_site",
                            "direction": "+"})
+    guard = comedy_guard(g, pf)
+    if guard:
+        f["comedy_guard"] = 1
+    doubt = any(f.get(k) for k in VS_DOUBT) or f.get("grey_rule")
+    nsig = sum(1 for k in MUSIC_SIGNALS if f.get(k))
+    if not forced and not guard and not doubt and p < T["likely_fit"]:
+        if f.get("venue_music", 0) >= 0.7:                                          # FA: music room, nothing against
+            p = T["likely_fit"]
+            sig.insert(0, {"signal": "venue mostly hosts music, no doubt signal (A)", "source": "rule", "direction": "+"})
+        elif nsig >= 2:                                                              # FB: two independent music signals
+            p = T["likely_fit"]
+            sig.insert(0, {"signal": f"{nsig} independent music signals, no doubt signal (B)", "source": "rule",
+                           "direction": "+"})
     if forced:
         cls = forced
     elif p >= T["fit"]:
@@ -373,6 +425,9 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
         cls = "unlikely_fit"
     else:
         cls = "out"
+    if guard and cls in ("fit", "likely_fit"):                                     # CG: comedy guard
+        cls, p = "borderline", min(p, T["likely_fit"] - 0.001)
+        sig.insert(0, {"signal": f"comedy guard ({guard}): borderline at most", "source": "rule", "direction": "-"})
     if f.get("grey_rule") and cls in ("fit", "likely_fit"):                        # M8
         cls, p = "borderline", min(p, T["likely_fit"] - 0.001)
     cat = category(f, sig) if cls in ("unlikely_fit", "out", "borderline") else None

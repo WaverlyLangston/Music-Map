@@ -1319,6 +1319,8 @@ def main():
     FIT.VSTATS_DJ.update(dj)
     FIT.VSTATS.clear()
     FIT.VSTATS.update(music)
+    FIT.COMEDY_NAMES.clear()
+    FIT.COMEDY_NAMES.update(FIT.comedy_names(obs, perf))
     perf_by_obs = {k: v for k, v in perf.groupby("obs_id")}
     fields_rows, ev_rows, fit_rows, link_choice, status_rows = [], [], [], [], []
     # ES15-ES17: runs of nights, and the pages that cover them
