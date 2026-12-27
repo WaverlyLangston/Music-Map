@@ -218,7 +218,7 @@ def run(sample: int = 0) -> str:
             s = e.show or {}
             vv = ven[ven.id == e.v].iloc[0] if (ven.id == e.v).any() else None
             rows.append({"id": e.id, "venue": vname.get(e.v), "address": None if vv is None else vv.address,
-                         "date": e.date, "start": e.startAt, "title": s.get("name"), "performers": s.get("performers"),
+                         "date": e.date, "shown_as": s.get("when"), "start": e.startAt, "title": s.get("name"), "performers": s.get("performers"),
                          "price": s.get("price"), "sold_out": e.soldOut,
                          "link": (s.get("link") or {}).get("href") if isinstance(s.get("link"), dict) else None})
         sp = OUT_DATA / f"accuracy_sample_{today}.csv"
