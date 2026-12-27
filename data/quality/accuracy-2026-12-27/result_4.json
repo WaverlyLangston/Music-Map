@@ -1,0 +1,467 @@
+[
+ {
+  "id": "e_5d87b5fd0d117139",
+  "event_type": "rock/indie show (bar live music)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-09 (Tockify instance timestamp 1799539200000 = Jan 9 7:00 PM EST)",
+    "url": "https://tockify.com/redlionnyc/detail/7173/1799539200000"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM (from Tockify timestamp only; page shows no readable time)",
+    "url": "https://tockify.com/redlionnyc/detail/7173/1799539200000"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Red Lion NYC Tockify calendar",
+    "url": "https://tockify.com/redlionnyc/detail/7173/1799539200000"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Final Call (event title)",
+    "url": "https://tockify.com/redlionnyc/detail/7173/1799539200000"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Tockify detail page titled 'Final Call'",
+    "url": "https://tockify.com/redlionnyc/detail/7173/1799539200000"
+   }
+  },
+  "sources_used": [
+   "https://tockify.com/redlionnyc/detail/7173/1799539200000",
+   "https://tockify.com/redlionnyc",
+   "https://bandsintown.com/v/10007369-the-red-lion",
+   "https://ma.to/venue/redlionnyc"
+  ],
+  "notes": "Venue site (redlion-nyc.com) unreachable, Tockify calendar/API blocked to fetcher; only the Tockify detail page (title + timestamp) confirmed. No independent listing found on Bandsintown/ma.to."
+ },
+ {
+  "id": "e_3e0cb5281eefe402",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-05",
+    "url": "https://www.smallslive.com/artists/1073-greg-murphy"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "9:00 PM (doors 8:30 PM)",
+    "url": "https://www.ticketweb.com/event/greg-murphy-quartet-smalls-jazz-club-tickets/14417684"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Smalls Jazz Club, 183 W 10th St",
+    "url": "https://www.ticketweb.com/event/greg-murphy-quartet-smalls-jazz-club-tickets/14417684"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Greg Murphy Quartet",
+    "url": "https://www.smallslive.com/artists/1073-greg-murphy"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "Tickets start at $43.70",
+    "url": "https://www.ticketweb.com/event/greg-murphy-quartet-smalls-jazz-club-tickets/14417684"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale (Buy Tickets shown)",
+    "url": "https://www.ticketweb.com/event/greg-murphy-quartet-smalls-jazz-club-tickets/14417684"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "TicketWeb page for this event",
+    "url": "https://www.ticketweb.com/event/greg-murphy-quartet-smalls-jazz-club-tickets/14417684"
+   }
+  },
+  "sources_used": [
+   "https://www.smallslive.com/artists/1073-greg-murphy",
+   "https://www.ticketweb.com/event/greg-murphy-quartet-smalls-jazz-club-tickets/14417684"
+  ],
+  "notes": "Smalls calendar ajax blocked by robots; artist page confirms date. Map shows no price though TicketWeb lists from $43.70 (same as Chet Doxas row, which the map does show)."
+ },
+ {
+  "id": "e_ce2b14b6903ffe35",
+  "event_type": "rock/indie show (bar live music)",
+  "fields": {
+   "date": {
+    "verdict": "wrong",
+    "found": "2027-01-05 at 1:00 AM EST (Tockify instance timestamp 1799128800000 = 2027-01-05 06:00 UTC), i.e. the late set on the night of Mon Jan 4",
+    "url": "https://tockify.com/redlionnyc/detail/7249/1799128800000"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "1:00 AM (from timestamp)",
+    "url": "https://tockify.com/redlionnyc/detail/7249/1799128800000"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Red Lion NYC Tockify calendar",
+    "url": "https://tockify.com/redlionnyc/detail/7249/1799128800000"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Silbin Sandovar (event title)",
+    "url": "https://tockify.com/redlionnyc/detail/7249/1799128800000"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Tockify detail page titled 'Silbin Sandovar'",
+    "url": "https://tockify.com/redlionnyc/detail/7249/1799128800000"
+   }
+  },
+  "sources_used": [
+   "https://tockify.com/redlionnyc/detail/7249/1799128800000",
+   "https://tockify.com/redlionnyc"
+  ],
+  "notes": "Map card says Jan 4 1:00 AM, but the link's own instance timestamp decodes to Tue Jan 5 1:00 AM local. If the map deliberately files after-midnight sets under the previous evening, the card still reads as early Monday morning Jan 4 to a buyer \u2014 24h off. No other source found for this act (no web hits for the name; may be misspelled)."
+ },
+ {
+  "id": "e_0bf99bb5860231a3",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-06",
+    "url": "https://www.smallslive.com/artists/2344-chet-doxas"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "9:00 PM (doors 8:30)",
+    "url": "https://www.ticketweb.com/event/chet-doxas-sextet-smalls-jazz-club-tickets/14417974"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Smalls Jazz Club",
+    "url": "https://www.ticketweb.com/event/chet-doxas-sextet-smalls-jazz-club-tickets/14417974"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Chet Doxas Sextet (music of Duke Ellington)",
+    "url": "https://www.ticketweb.com/event/chet-doxas-sextet-smalls-jazz-club-tickets/14417974"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "from $43.70",
+    "url": "https://www.ticketweb.com/event/chet-doxas-sextet-smalls-jazz-club-tickets/14417974"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale",
+    "url": "https://www.ticketweb.com/event/chet-doxas-sextet-smalls-jazz-club-tickets/14417974"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "TicketWeb event page",
+    "url": "https://www.ticketweb.com/event/chet-doxas-sextet-smalls-jazz-club-tickets/14417974"
+   }
+  },
+  "sources_used": [
+   "https://www.smallslive.com/artists/2344-chet-doxas",
+   "https://www.ticketweb.com/event/chet-doxas-sextet-smalls-jazz-club-tickets/14417974"
+  ],
+  "notes": "Smalls site calendar blocked; artist page + TicketWeb agree."
+ },
+ {
+  "id": "e_2bd2a5fa0498cba8",
+  "event_type": "open mic/jam",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "Every Monday (Feb 22 2027 is a Monday; series runs through Dec 27 2027)",
+    "url": "https://eventbrite.com/e/monday-night-live-showcase-open-mic-at-the-brooklyn-music-kitchen-tickets-720722509427"
+   },
+   "start_time": {
+    "verdict": "wrong",
+    "found": "7:00 PM (6:30 PM is doors) per series Eventbrite listing",
+    "url": "https://eventbrite.com/e/monday-night-live-showcase-open-mic-at-the-brooklyn-music-kitchen-tickets-720722509427"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Brooklyn Music Kitchen, 177 Vanderbilt Ave",
+    "url": "https://mondaybkopenmic.eventbrite.com"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "No headliners (open mic, InspiredWordNYC host)",
+    "url": "https://eventbrite.com/e/monday-night-live-showcase-open-mic-at-the-brooklyn-music-kitchen-tickets-720722509427"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Series listing: $15 solo performer slot, duo slot (price not shown), $10\u201312 early-bird non-performer (base prices). Map's $17.85\u201344.52 plausibly fees-included performer tiers but the map's specific listing could not be opened.",
+    "url": "https://eventbrite.com/e/monday-night-live-showcase-open-mic-at-the-brooklyn-music-kitchen-tickets-720722509427"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale (recurring)",
+    "url": "https://eventbrite.com/e/monday-night-live-showcase-open-mic-at-the-brooklyn-music-kitchen-tickets-720722509427"
+   },
+   "link": {
+    "verdict": "unverifiable",
+    "found": "Eventbrite returned client error to fetcher for event 1999615218948",
+    "url": "https://eventbrite.com/e/monday-night-live-showcase-open-mic-at-the-brooklyn-music-kitchen-tickets-1999615218948"
+   }
+  },
+  "sources_used": [
+   "https://eventbrite.com/e/monday-night-live-showcase-open-mic-at-the-brooklyn-music-kitchen-tickets-720722509427",
+   "https://mondaybkopenmic.eventbrite.com",
+   "https://www.ticketfairy.com/events-in-new-york-city/brooklyn-music-kitchen.md"
+  ],
+  "notes": "Card time 6:30 PM matches doors, not show start (7:00). Map's link is a different Eventbrite ID than the series listing found independently; could not verify it loads."
+ },
+ {
+  "id": "e_dfbbc382e9546f12",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "Fri 2027-01-08",
+    "url": "https://tickets.smokejazz.com/shows/13845/2027-01-08"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "10:00 PM show (also 6:00 and 8:00 PM dinner shows)",
+    "url": "https://tickets.smokejazz.com/shows/13845/2027-01-08"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Smoke Jazz Club",
+    "url": "https://tickets.smokejazz.com/shows/13845/2027-01-08"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "James Carter Quintet (w/ Stacy Dillard, Sharp Radway, Hilliard Greene, Khalil Kwame Bell)",
+    "url": "https://tickets.smokejazz.com/shows/13845/2027-01-08"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "$25/$40/$50/$55 (Mon\u2013Wed, Fri, Sun tiers)",
+    "url": "https://tickets.smokejazz.com/shows/13845/2027-01-08"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": "no availability shown",
+    "url": "https://tickets.smokejazz.com/shows/13845/2027-01-08"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Smoke ticket page for this show/date",
+    "url": "https://tickets.smokejazz.com/shows/13845/2027-01-08"
+   }
+  },
+  "sources_used": [
+   "https://tickets.smokejazz.com/shows/13845/2027-01-08",
+   "https://smokejazz.com/"
+  ],
+  "notes": "Official title is 'COUNTDOWN 2027 COLTRANE FESTIVAL: James Carter Quintet' (map omits '2027'). Price tiers listed generically; page doesn't attach a separate price to the 10 PM set."
+ },
+ {
+  "id": "e_d801ae30ee51ecb8",
+  "event_type": "rock/indie show (prog metal)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-07",
+    "url": "https://www.livenation.com/artist/K8vZ917GOVf/tesseract-events"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM (aggregator only; official doors/show time not seen)",
+    "url": "https://new-york.events/concerts/tesseract/"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Irving Plaza",
+    "url": "https://www.livenation.com/artist/K8vZ917GOVf/tesseract-events"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "TesseracT, Entheos, Sunborn",
+    "url": "https://metalinjection.net/?p=682668"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Face value not found (resale aggregator from $32)",
+    "url": "https://new-york.events/concerts/tesseract/"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": "Live Nation shows Buy Tickets",
+    "url": "https://www.livenation.com/artist/K8vZ917GOVf/tesseract-events"
+   },
+   "link": {
+    "verdict": "unverifiable",
+    "found": "Ticketmaster returned error to fetcher",
+    "url": null
+   }
+  },
+  "sources_used": [
+   "https://www.livenation.com/artist/K8vZ917GOVf/tesseract-events",
+   "https://metalinjection.net/?p=682668",
+   "https://new-york.events/concerts/tesseract/",
+   "https://www.ticketmaster.com/irving-plaza-powered-by-verizon-5g-tickets-new-york/venue/47?page=1"
+  ],
+  "notes": "Tour announcement lists Entheos, TesseracT & Sunborn; billing order unclear. Ticketmaster blocked so time/price unconfirmed at source."
+ },
+ {
+  "id": "e_0bbd1d4754a32453",
+  "event_type": "open mic/jam",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "Sun 2027-01-10",
+    "url": "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "11:55 PM (to 4:00 AM)",
+    "url": "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Smalls",
+    "url": "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Hosted by Panas Athanatos (guitar)",
+    "url": "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "No cover charge (free)",
+    "url": "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "scheduled",
+    "url": "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Smalls event page",
+    "url": "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+   }
+  },
+  "sources_used": [
+   "https://smallslive.com/events/35147-jam-session-hosted-by-panas-athanatos"
+  ],
+  "notes": "Found via Smalls event page (calendar listing blocked). Page states no cover \u2014 map could show Free."
+ },
+ {
+  "id": "e_f993492fb355dc58",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "Wed 2027-01-06",
+    "url": "https://viewcy.com/event/solomon_gottfried__b_1"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:30 PM (second set 9:00 PM)",
+    "url": "https://viewcy.com/event/solomon_gottfried__b_1"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Close Up, 154 Orchard St",
+    "url": "https://viewcy.com/event/solomon_gottfried__b_1"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Solomon Gottfried, Ben Sherman, Nia Castro, Kayvon Gordon",
+    "url": "https://viewcy.com/event/solomon_gottfried__b_1"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Not shown on Viewcy page; venue says ticketed + 1-drink minimum",
+    "url": "https://www.closeupnyc.com/calendar"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "tickets available",
+    "url": "https://viewcy.com/event/solomon_gottfried__b_1"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Viewcy event page",
+    "url": "https://viewcy.com/event/solomon_gottfried__b_1"
+   }
+  },
+  "sources_used": [
+   "https://www.closeupnyc.com/",
+   "https://www.closeupnyc.com/calendar",
+   "https://viewcy.com/event/solomon_gottfried__b_1"
+  ],
+  "notes": "Close Up's own calendar renders no listings to the fetcher; Viewcy (their ticketing) used. '+1 more' = Kayvon Gordon. Two sets, map shows the first."
+ },
+ {
+  "id": "e_204c46afc6d34c1d",
+  "event_type": "rock/indie show",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "Sat 2027-01-23",
+    "url": "https://donyc.com/artists/sucker-puncher"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "6:30 PM show (doors 6:00)",
+    "url": "https://www.ticketweb.com/event/lavelle-sucker-puncher-bowery-palace-tickets/14427594"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Bowery Palace, 327 Bowery",
+    "url": "https://www.ticketweb.com/event/lavelle-sucker-puncher-bowery-palace-tickets/14427594"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Lavelle, Sucker Puncher, Elbi Lewes, Wormcatcher, Sunskip",
+    "url": "https://www.ticketweb.com/event/lavelle-sucker-puncher-bowery-palace-tickets/14427594"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "from $24.88",
+    "url": "https://www.ticketweb.com/event/lavelle-sucker-puncher-bowery-palace-tickets/14427594"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale",
+    "url": "https://www.ticketweb.com/event/lavelle-sucker-puncher-bowery-palace-tickets/14427594"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "TicketWeb event page",
+    "url": "https://www.ticketweb.com/event/lavelle-sucker-puncher-bowery-palace-tickets/14427594"
+   }
+  },
+  "sources_used": [
+   "https://donyc.com/artists/sucker-puncher",
+   "https://www.ticketweb.com/event/lavelle-sucker-puncher-bowery-palace-tickets/14427594"
+  ],
+  "notes": "Corleones House artist showcase, 21+. TicketWeb meta description says 6:00 PM (doors) but page body shows show 6:30; DoNYC also 6:30."
+ }
+]
