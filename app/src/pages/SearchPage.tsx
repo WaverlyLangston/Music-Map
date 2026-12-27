@@ -7,6 +7,7 @@ import { session, updatePage, updateSearchFilters, setScroll, SEARCH_PAGE_SIZE, 
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
 import { saves, isStarred } from '../state/saves';
 import { appData, appDataError, ensureAppData } from '../data/store';
+import { releaseBackground } from '../data/load';
 import { filterEvents, hasActiveFilters } from '../logic/search';
 import { viewOf, viewOfSnapshot, type EventView } from '../logic/events';
 import { formatDate, formatTime, isFuture, now, todayDate } from '../logic/time';
@@ -119,6 +120,10 @@ export function SearchPage({ visible }: { visible: boolean }) {
   const sentinel = useRef<HTMLLIElement>(null);
 
   useEffect(ensureAppData, []);
+  // this page lists every date: don't wait for the map before loading the far-off days
+  useEffect(() => {
+    if (visible) releaseBackground();
+  }, [visible]);
 
   const at = now();
   const minute = at.toISOString().slice(0, 16);
@@ -245,6 +250,7 @@ export function SearchPage({ visible }: { visible: boolean }) {
         <p class="sr-only" role="status" aria-live="polite">
           {data && active && results.length ? `${results.length} ${results.length === 1 ? 'show' : 'shows'}` : ''}
         </p>
+        {data && !data.complete && active && <p class="faint filter-note search-loading">Loading later dates…</p>}
         {empty ?? (
           <>
             <EventRowHead />

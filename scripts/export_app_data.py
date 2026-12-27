@@ -387,6 +387,7 @@ def main(argv=None) -> int:
         (od / f"{old}.json").unlink(missing_ok=True)
     (od / "app.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
                                  encoding="utf-8")
+    write_split(out, od)
     ev = out["events"]
     sh = [e["show"] for e in ev]
     print(f"app data: {len(ev)} events ({out['range']['from']} .. {out['range']['to']}), {len(out['venues'])} venues (+{len(out['quiet'])} without events), "
@@ -395,6 +396,38 @@ def main(argv=None) -> int:
           f"price listed {sum(x['price'] != 'price not listed' for x in sh)}; "
           f"{n_arch} from archived months -> {od / 'app.json'}")
     return 0
+
+
+def write_split(out: dict, od: Path) -> None:
+    """The same data split for a fast first load (docs/app/data-contract.md, "Split files"): app/core.json holds
+    everything but the events plus a day index, app/days/<YYYY-MM-DD>.json holds each listing date's events and
+    app/weeks/<Monday>.json each Monday–Sunday week's (fewer, larger files for the background load).
+    The app fetches core + the nearest days first and the other days in the background. app.json stays the one
+    full file (archives, checks, tools)."""
+    dd = od / "days"
+    dd.mkdir(exist_ok=True)
+    for f in dd.glob("*.json"):
+        f.unlink()
+    by: dict[str, list] = {}
+    for e in out["events"]:
+        by.setdefault(e["date"], []).append(e)
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    for d, evs in by.items():
+        (dd / f"{d}.json").write_text(dump(evs), encoding="utf-8")
+    wd = od / "weeks"
+    wd.mkdir(exist_ok=True)
+    for f in wd.glob("*.json"):
+        f.unlink()
+    weeks: dict[str, list] = {}
+    for d in sorted(by):
+        monday = (Date.fromisoformat(d) - timedelta(days=Date.fromisoformat(d).weekday())).isoformat()
+        weeks.setdefault(monday, []).extend(by[d])
+    for w, evs in weeks.items():
+        (wd / f"{w}.json").write_text(dump(evs), encoding="utf-8")
+    core = {k: v for k, v in out.items() if k != "events"}
+    core["days"] = {d: len(evs) for d, evs in sorted(by.items())}
+    core["weeks"] = sorted(weeks)
+    (od / "core.json").write_text(dump(core), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -61,6 +61,25 @@ All JSON is compact (no whitespace), UTF-8, no NaN.
   the display strings itself (`app/src/logic/events.ts` `showOfSnapshot`).
 - Replaced on 2026-12-07: `events.json`, `venues.json`, `performers.json`, `search.json`.
 
+## Split files: `app/core.json`, `app/days/<date>.json`, `app/weeks/<Monday>.json` (2026-12-27)
+
+The same data as `app.json`, split so the map can draw before far-off days arrive (written by `write_split` in
+`scripts/export_app_data.py`; `app.json` stays the one full file for archives, checks and tools).
+
+- `core.json`: every key of `app.json` except `events`, plus `days` (listing date → event count) and `weeks` (the
+  Mondays of the week files).
+- `days/<YYYY-MM-DD>.json`: that listing date's events (an array, same shape as `app.json` events).
+- `weeks/<Monday>.json`: that Monday–Sunday's events.
+
+The app (`src/data/load.ts`) fetches `core.json` and the day files from the night before today through
+`NEAR_DAYS - 1` days ahead (3 days), hands those to the map, then loads the other dates — whole weeks where it can,
+day files for the rest — once the map's first view is drawn, or at once when Search or Profile is open, or after
+2.5 s at the latest. `?near=N` changes the near window; `?near=all` loads `app.json` in one go (and is the fallback
+when `core.json` is missing). Measured 2026-12-27 on a 4G + 4× CPU phone profile, local production build, 3 runs
+each: first map paint 3.50 s → 2.95 s; map has data 2.0 s → 1.06 s; a search for a show seven weeks out, typed as
+soon as the map has data, shows it at ~3.0 s from opening (3.9 s before). Two near days measured the same as three
+within noise; seven gained little.
+
 ## `tiles/nyc.pmtiles` (vector, MVT, PMTiles v3)
 Zooms 10–15 (overzoom beyond 15), bounds = the five boroughs bbox (-74.27, 40.48, -73.68, 40.93). Layers:
 

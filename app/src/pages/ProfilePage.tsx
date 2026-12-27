@@ -8,6 +8,7 @@ import { session, setScroll } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
 import { saves, type SaveRow } from '../state/saves';
 import { appData, ensureAppData, type AppDataPlus } from '../data/store';
+import { releaseBackground } from '../data/load';
 import { viewOf, viewOfSnapshot, type EventView } from '../logic/events';
 import { upcomingRows, attendedRows, performersSeen, type PerformerSeen } from '../logic/profile';
 import { formatDate, isFuture, now } from '../logic/time';
@@ -132,6 +133,10 @@ export function ProfilePage({ visible }: { visible: boolean }) {
   const data = appData.value;
   const rows = saves.value;
   useEffect(ensureAppData, []);
+  // this page lists every date: don't wait for the map before loading the far-off days
+  useEffect(() => {
+    if (visible) releaseBackground();
+  }, [visible]);
 
   const at = now();
   const upcoming = upcomingRows(rows, at);

@@ -51,7 +51,8 @@ for (const mode of ['4G + 4x CPU', 'unthrottled'] as const) {
       const k = /\.pmtiles/.test(u) ? 'tiles' : /graph\//.test(u) ? 'graph' : /transit\//.test(u) ? 'transit' : /data\/app\//.test(u) ? 'app-data' : /\.js/.test(u) ? 'js' : /\.woff2?/.test(u) ? 'fonts' : 'other';
       bytes[k] = (bytes[k] ?? 0) + e.encodedDataLength;
     });
-    await page.goto(url(NOW), { waitUntil: 'commit' });
+    const near = process.env.E2E_NEAR ? `&near=${process.env.E2E_NEAR}` : '';
+    await page.goto(url(NOW, near), { waitUntil: 'commit' });
     await page.waitForFunction(() => (window as any).__firstMapPaint != null, null, { timeout: 80_000, polling: 250 });
     const firstPaint = await page.evaluate(() => (window as any).__firstMapPaint as number);
     const bytesAtPaint = { ...bytes };
@@ -59,8 +60,10 @@ for (const mode of ['4G + 4x CPU', 'unthrottled'] as const) {
     await page.waitForFunction(() => (window as any).__fullComposition != null, null, { timeout: 80_000, polling: 250 });
     const full = await page.evaluate(() => (window as any).__fullComposition as number);
     const maplibreFirstRender = await page.evaluate(() => (window as any).__tunedin.firstPaintAt() as number | null);
+    await page.waitForFunction(() => (window as any).__appDataCompleteAt != null, null, { timeout: 80_000, polling: 100 });
+    const dataAt = await page.evaluate(() => [(window as any).__appDataAt, (window as any).__appDataCompleteAt].map((x: number) => Math.round(x)));
     const kb = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v / 1024)]));
-    const result = { mode, date: new Date().toISOString(), firstMapPaintMs: Math.round(firstPaint), fullCompositionMs: Math.round(full), maplibreFirstRenderMs: maplibreFirstRender && Math.round(maplibreFirstRender), kbAtFirstPaint: kb(bytesAtPaint), kbTotal: kb(bytes), waterfall };
+    const result = { mode, near: process.env.E2E_NEAR ?? 'default', firstDataMs: dataAt[0], allDataMs: dataAt[1], date: new Date().toISOString(), firstMapPaintMs: Math.round(firstPaint), fullCompositionMs: Math.round(full), maplibreFirstRenderMs: maplibreFirstRender && Math.round(maplibreFirstRender), kbAtFirstPaint: kb(bytesAtPaint), kbTotal: kb(bytes), waterfall };
     info.annotations.push({ type: 'load', description: JSON.stringify(result) });
     mkdirSync(OUT, { recursive: true });
     writeFileSync(join(OUT, `load-${mode === 'unthrottled' ? 'unthrottled' : '4g'}.json`), JSON.stringify(result, null, 2));

@@ -16,7 +16,7 @@ import { session, updatePage, setScroll, type Origin } from '../state/session';
 import { openLayer, closeLayer, patchTopLayer } from '../state/history';
 import { consumeMapFocus, requestMapFocus } from '../state/mapFocus';
 import { appData, appDataError, ensureAppData } from '../data/store';
-import { dataUrl, type AppEvent, type Venue } from '../data/load';
+import { dataUrl, releaseBackground, type AppEvent, type Venue } from '../data/load';
 import { compareByStart, formatDate, nightOf, todayDate } from '../logic/time';
 import { firstView, searchView, spanOf, type ZoomCandidate } from '../logic/zoom';
 import { fallbackPoint } from '../logic/fallback';
@@ -100,6 +100,8 @@ export function MapPage({ visible }: { visible: boolean }) {
   const data = appData.value;
   const sheet = s.layers.map.find((l) => l.kind === 'sheet');
   const rootRef = useRef<HTMLDivElement>(null);
+  const composedOnce = useRef(false);
+  const tonightChanged = useRef(true);
   const searchRef = useRef<HTMLDivElement>(null);
   const resetRef = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(!!engine);
@@ -149,6 +151,8 @@ export function MapPage({ visible }: { visible: boolean }) {
           firstPaintAt = performance.now();
         },
       });
+      // the far-off days wait until the first view's tiles are in (src/data/load.ts)
+      engine.map.once('idle', releaseBackground);
       if (DEBUG) {
         // test hook (?debug=1 only): engine geometry + what the page chose
         (window as unknown as { __tunedin?: unknown }).__tunedin = {
@@ -166,7 +170,10 @@ export function MapPage({ visible }: { visible: boolean }) {
   // ---- today's shows (recomputed when the data arrives)
   useEffect(() => {
     if (!data) return;
+    const before = today.current ? today.current.venues.map((v) => v.id).join() + '|' + today.current.count : null;
     today.current = tonightOr(data);
+    // far-off days arriving in the background leave tonight as it was: no new composition (see the effect below)
+    tonightChanged.current = before !== today.current.venues.map((v) => v.id).join() + '|' + today.current.count;
     if (ready && engine) void engine.setTodayVenues(today.current.venues.map((v) => ({ id: v.id, lon: v.lon, lat: v.lat })));
   }, [data, ready]);
 
@@ -196,6 +203,8 @@ export function MapPage({ visible }: { visible: boolean }) {
   // ---- first composition (or restore after a reload)
   useEffect(() => {
     if (!ready || !data || !homeReady || !engine) return;
+    if (composedOnce.current && !tonightChanged.current) return;
+    composedOnce.current = true;
     const st = session.value.map;
     if (!st.origin) return;
     if (st.camera) {

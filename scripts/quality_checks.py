@@ -41,14 +41,14 @@ GONE_RX = re.compile(r"\b(?:no (?:upcoming )?events?|event (?:not found|has ende
 
 def load_app() -> dict:
     """The events the live site shows (app.json, or the split near/rest files once the app loads in parts)."""
-    files = sorted(glob.glob(str(APP / "*.json")))
+    files = sorted(glob.glob(str(APP / "days/*.json")))
     main = json.load(open(APP / "app.json")) if (APP / "app.json").exists() else {"events": [], "venues": []}
     seen = {e["id"] for e in main.get("events", [])}
     for f in files:
         if f.endswith("app.json") or "manifest" in f:
             continue
         part = json.load(open(f))
-        for e in part.get("events", []):
+        for e in (part if isinstance(part, list) else part.get("events", [])):
             if e["id"] not in seen:
                 main.setdefault("events", []).append(e)
                 seen.add(e["id"])

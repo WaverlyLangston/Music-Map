@@ -20,12 +20,16 @@ export function ensureAppData(): void {
   if (started && !appDataError.value) return;
   started = true;
   appDataError.value = false;
-  loadAppData().then(
-    (d) => {
-      appData.value = { ...d, eventById: new Map(d.events.events.map((e) => [e.id, e])), index: buildIndex(d.search) };
-    },
-    () => {
-      appDataError.value = true;
-    },
-  );
+  const put = (d: AppData) => {
+    // timings for the load check (e2e/load.spec.ts): when the map first had data, and when every day was in
+    const w = globalThis as unknown as { __appDataAt?: number; __appDataCompleteAt?: number };
+    if (typeof performance !== 'undefined') {
+      w.__appDataAt ??= performance.now();
+      if (d.complete) w.__appDataCompleteAt ??= performance.now();
+    }
+    appData.value = { ...d, eventById: new Map(d.events.events.map((e) => [e.id, e])), index: buildIndex(d.search) };
+  };
+  loadAppData(put).then(put, () => {
+    if (!appData.value) appDataError.value = true;
+  });
 }

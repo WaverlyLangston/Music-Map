@@ -66,9 +66,9 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Small app data (events, venues, performers, search): fresh when online, cached for offline.
-            urlPattern: ({ url }) => /\/data\/app\/[^/]+\.json$/.test(url.pathname),
+            urlPattern: ({ url }) => /\/data\/app\/(?:days\/)?[^/]+\.json$/.test(url.pathname),
             handler: 'NetworkFirst',
-            options: { cacheName: 'app-data', networkTimeoutSeconds: 4, expiration: { maxEntries: 10 } },
+            options: { cacheName: 'app-data', networkTimeoutSeconds: 4, expiration: { maxEntries: 150 } },
           },
           {
             // PMTiles is read with HTTP range requests; a CacheFirst SW cache would store/serve 206 partials
