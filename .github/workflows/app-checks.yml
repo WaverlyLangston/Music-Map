@@ -1,41 +1,46 @@
 name: app-checks
 
-# Playwright checks of the web app (app/e2e, docs/app/checks.md) against `vite preview` of a production build with the
+# Playwright checks of the web app (app/e2e, docs/app/checks.md). Manual only (Waverly 2026-12-27: no background runs;
+# checks are run on demand from the periodic checklist, docs/quality-checklist.md). By default they test the LIVE site
+# (https://waverlylangston.github.io/Music-Map/); target=build tests a production build of this commit instead, with the
 # map assets from the `app-assets` branch. Screenshots, the JSON results and a summary are force-pushed as one commit
-# to the orphan branch `app-checks` (and kept as a run artifact). Runs after a successful `pages` deploy, on manual
-# dispatch, and on pull requests touching the app (same-repo PRs publish to their own branch, app-checks-pr-N).
+# to the orphan branch `app-checks` (and kept as a run artifact).
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: [pages]
-    types: [completed]
-  pull_request:
-    paths:
-      - 'app/**'
-      - '.github/workflows/app-checks.yml'
+    inputs:
+      target:
+        description: "live = the published site; build = a production build of this commit"
+        type: choice
+        options: [live, build]
+        default: live
+      grep:
+        description: "optional: only run checks whose title matches this text"
+        type: string
+        default: ""
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-checks-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
+  group: app-checks-main
   cancel-in-progress: false
 
 jobs:
   checks:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
       run:
         working-directory: app
+    env:
+      LIVE: ${{ inputs.target != 'build' }}
+      E2E_BASE_URL: ${{ inputs.target != 'build' && 'https://waverlylangston.github.io/Music-Map/' || '' }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || '' }}
 
       - name: Check out map assets (app-assets branch)
+        if: inputs.target == 'build'
         working-directory: .
         run: |
           if git ls-remote --exit-code --heads origin app-assets >/dev/null 2>&1; then
@@ -66,13 +71,16 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        if: inputs.target == 'build'
         env:
           BASE_PATH: /Music-Map/
 
       - name: Playwright checks
         id: e2e
         continue-on-error: true
-        run: npm run e2e -- --grep-invert "load budget"
+        run: |
+          if [ -n "${{ inputs.grep }}" ]; then npm run e2e -- --grep "${{ inputs.grep }}" --grep-invert "load budget"
+          else npm run e2e -- --grep-invert "load budget"; fi
         env:
           E2E_WORKERS: 2
 
@@ -97,11 +105,10 @@ jobs:
           retention-days: 14
 
       - name: Publish screenshots to the app-checks branch (one commit, force-pushed)
-        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          # Pull requests publish to their own branch (app-checks-pr-N) so main's app-checks branch stays main's.
-          TARGET: ${{ github.event_name == 'pull_request' && format('app-checks-pr-{0}', github.event.pull_request.number) || 'app-checks' }}
+          TARGET: app-checks
         run: |
           set -e
           OUT="$RUNNER_TEMP/app-checks"
@@ -114,7 +121,7 @@ jobs:
             echo "# app-checks"
             echo
             echo "Latest Playwright run of \`app/e2e\` (one force-pushed commit, no history)."
-            echo "Source commit: $SRC_SHA · run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "Target: ${{ inputs.target }} · source commit: $SRC_SHA · run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo
             [ -f "$OUT/results/summary.md" ] && cat "$OUT/results/summary.md"
           } > "$OUT/README.md"
