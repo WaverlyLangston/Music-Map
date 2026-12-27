@@ -1,4 +1,4 @@
-# Event-source venue ids — accuracy ledger (2026-12-26)
+# Event-source venue ids — accuracy ledger (2026-12-27)
 
 Built only from high-confidence matches (mapped events). `agree`: the venue dataset already carries the id for the same venue; `unlinked`: the venue dataset doesn't carry it (confidence comes from matches alone); `disagree`: the venue dataset carries it for another venue. Tiers by distinct events: 1 single, 2 probable, 3 very likely, 4+ highly certain; an id seen with two venues is `conflict` and never counts.
 
@@ -19,10 +19,10 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
-| platform | 97.2% |
+| platform | 97.5% |
 | website | 69.8% |
 | phone | 9.7% |
-| ledger | 96.0% |
+| ledger | 98.4% |
 
 ## Conflict ids (never used as a signal)
 

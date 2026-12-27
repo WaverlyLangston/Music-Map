@@ -1,4 +1,4 @@
-# Unmatched displayable performances — review list (2026-12-26)
+# Unmatched displayable performances — review list (2026-12-27)
 
 84 of 3246 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
@@ -21,7 +21,7 @@
 | David Rubenstein Atrium | 9 | constraint_conflict | David Rubenstein Atrium | True | name,location,platform,website |
 | judgy baby | 5 | one_signal_only | Judgy Baby | False | name |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
-| Refuge | 3 | constraint_conflict | Refuge | True | name,location |
+| Refuge | 3 | constraint_conflict | Refuge | True | name,location,platform |
 | The Record Shop | 3 | venue_ineligible | The Record Shop | False | name,platform |
 | Appel Room, Jazz at Lincoln Center | 3 | venue_ineligible | Jazz at Lincoln Center | | False | name,location,platform |
 | ErF Studios | 2 | one_signal_only | The End Records | False | location |
