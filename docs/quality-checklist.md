@@ -47,4 +47,5 @@ By hand, on a phone and a laptop:
 
 | Date | Run | Notes |
 |---|---|---|
-| 2026-12-27 | first run | see `docs/quality/2026-12-27.md` and `docs/quality/accuracy-2026-12-27.md` |
+| 2026-12-27 | first run | data: `docs/quality/2026-12-27.md`; accuracy: `docs/quality/accuracy-2026-12-27.md` (93% of verifiable fields correct, prices 59%) |
+| 2026-12-27 | app-checks, live, after split loading | 107 pass, 5 fail: subway-tube zoom check times out (3 viewports, older issue); NYE 23:30 no-location fallback lands near 1 venue, not 3 (2, data-dependent, also fails with the old loader). Load on 4G + 4× CPU: first map paint 2.50 s (3.87 s before), map data 1.0 s, all days 4.1 s |
