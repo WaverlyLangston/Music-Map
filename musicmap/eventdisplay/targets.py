@@ -7,6 +7,7 @@ import zlib
 import pandas as pd
 
 from musicmap.eventdedupe.norm import canon_url, unwrap
+from musicmap.eventdisplay import linkinfo as LI
 from musicmap.eventdisplay.common import OUT, con
 
 SKIP_RX = re.compile(r"\.(pdf|jpe?g|png|gif|webp)(\?|$)|^mailto:|^tel:", re.I)
@@ -29,7 +30,7 @@ def build(n_shards: int = 12) -> pd.DataFrame:
                       where field in ('ticket_url','source_url') and value ilike 'http%'""").df()
     rows = {}
     for r in df.itertuples():
-        u = unwrap(r.value.strip())
+        u = LI.rewrite_link(unwrap(r.value.strip()))     # LK1: check the www.eventim.us page, not the white label
         if SKIP_RX.search(u):
             continue
         h = host(u)
@@ -74,7 +75,7 @@ def refresh(roots: list[str], since: str, shard: int = 12) -> pd.DataFrame:
         ids = set(ed.event_id[ed.displayable & (ed.date >= since)])
         v = pd.read_parquet(f"{r}/data/eventdedupe/event_values_links.parquet")
         for x in v[v.event_id.isin(ids) & v.field.isin(["ticket_url", "source_url"])].itertuples():
-            u = unwrap(str(x.value).strip())
+            u = LI.rewrite_link(unwrap(str(x.value).strip()))   # LK1
             k, h = canon_url(u), host(u)
             if u.startswith("http") and k and h and not SKIP_RX.search(u) and not SKIP_HOST.search(h) and h not in blocked:
                 d = rows.setdefault(k, {"url": u, "canon": k, "host": h, "kinds": set(), "event_ids": set(), "sources": set()})

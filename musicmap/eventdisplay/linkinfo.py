@@ -31,6 +31,122 @@ GENERIC_PATH = re.compile(r"^/?((events?|calendar|shows?|tickets?|music|whats-on
                           re.I)
 
 
+# ------------------------------------------------------------------ LK1-LK4 ----
+# Link rules from the map link check of 2026-12-26 (docs/events/link-rules.md). DRAFT, not vetted.
+# LK1 Eventim / See Tickets white-label pages (wl.eventim.us, wl.seetickets.us) answer 200 with the show's title in
+#     their metadata, then draw "This white label event URL does not exist." by script; the same event id opens on
+#     www.eventim.us (checked for Kiwi Jr., Baby's All Right, 2026-12-26). Rewrite before checking or choosing.
+def enabled() -> bool:
+    """LK1-LK4 are opt-in (config/link_rules.json, off until reviewed); MUSICMAP_LINK_RULES=1/0 overrides it."""
+    import os
+    env = os.environ.get("MUSICMAP_LINK_RULES")
+    if env in ("0", "1"):
+        return env == "1"
+    try:
+        return bool(json.loads((Path(__file__).resolve().parents[2] / "config" / "link_rules.json")
+                               .read_text(encoding="utf-8")).get("enabled"))
+    except (OSError, ValueError):
+        return False
+
+
+WHITE_LABEL_RX = re.compile(r"^https?://wl\.(?:eventim|seetickets)\.us/event/([^/?#]+)/(\d+)", re.I)
+
+
+def rewrite_link(u: str | None) -> str | None:
+    """LK1: a white-label Eventim / See Tickets event address -> the same event on www.eventim.us."""
+    if not isinstance(u, str) or not enabled():
+        return u
+    m = WHITE_LABEL_RX.match(u.strip())
+    return f"https://www.eventim.us/event/{m.group(1)}/{m.group(2)}" if m else u
+
+
+# LK2 addresses that are never one show's page, whatever the page says: search results, calendar files, embedded
+#     widget files, festival-wide pages (Waverly 2026-12-21: "we want events at venues, not ... festivals").
+SEARCH_RX = re.compile(r"(^|/)(search|find)(/|$)|[?&](q|query|keyword|keywords|search|term)=", re.I)
+CALENDAR_FILE_RX = re.compile(r"(\.ics$|/calendar/ical/|/ical/?$|[?&]ical=)", re.I)
+WIDGET_HOSTS = ("filesusr.com",)                  # Wix "embed HTML" files: an empty frame, not an event page
+FESTIVAL_PAGES = (("winterjazzfest.com", re.compile(r"marathon", re.I)),)   # multi-venue nights, not one show's page
+
+
+def not_event_page(u: str | None) -> str | None:
+    """LK2: why this address can't be one show's page, or None."""
+    if not isinstance(u, str) or not u or not enabled():
+        return None
+    h, p = host_of(u), path_of(u)
+    q = u.split("?", 1)[1] if "?" in u else ""
+    if SEARCH_RX.search(p) or SEARCH_RX.search("?" + q):
+        return "search results"
+    if CALENDAR_FILE_RX.search(p) or CALENDAR_FILE_RX.search("?" + q):
+        return "calendar file"
+    if any(h == w or h.endswith("." + w) for w in WIDGET_HOSTS):
+        return "embedded widget file"
+    if any((h == w or h.endswith("." + w)) and rx.search(p) for w, rx in FESTIVAL_PAGES):
+        return "festival-wide page"
+    return None
+
+
+# LK3 pages that load (200) but say the page is gone. Read from the title the link check saved.
+NOT_FOUND_TITLE_RX = re.compile(r"(page not found|\bnot found\b|\b404\b|does not exist|doesn['’]t exist|"
+                                r"no longer (available|exists)|event (has )?(ended|expired|been removed)|"
+                                r"has not launched|page (is )?unavailable)", re.I)
+BRAND_ONLY_404 = {"viewcy.com": "viewcy"}         # Viewcy's 404 page is titled just "Viewcy"; events add the act
+
+
+def soft_dead(rec) -> str | None:
+    """LK3: a page that answered but says it is gone (or is a white-label page, LK1). rec: a link check row."""
+    if not rec or not enabled():
+        return None
+    url = rec.get("final_url") or rec.get("url") or ""
+    if WHITE_LABEL_RX.match(str(url)) or WHITE_LABEL_RX.match(str(rec.get("url") or "")):
+        return "white-label page: event URL does not exist"
+    titles = [x.strip() for x in (rec.get("page_title"), rec.get("og_title")) if isinstance(x, str) and x.strip()]
+    if any(NOT_FOUND_TITLE_RX.search(t) for t in titles):
+        return "page says not found"
+    brand = BRAND_ONLY_404.get(host_of(url))
+    if brand and titles and all(t.lower() == brand for t in titles):
+        return "page says not found"
+    return None
+
+
+# LK4 how far a page that wasn't read (refused, never fetched, or read empty) can be trusted: by how its host's pages
+#     read when they were read. A host whose read pages almost all worked is trusted; one never read is not.
+HOST_STATS: dict[str, dict] = {}
+
+
+def host_stats(ck: dict) -> dict[str, dict]:
+    """host -> {read, ok, content}: pages read, of those working (not dead or soft dead), of those with a title or LD."""
+    st: dict[str, dict] = {}
+    for r in ck.values():
+        o = r.get("outcome")
+        if o not in ("live", "redirected", "dead"):
+            continue
+        h = host_of(r.get("url"))
+        d = st.setdefault(h, {"read": 0, "ok": 0, "content": 0})
+        d["read"] += 1
+        if o != "dead" and not soft_dead(r):
+            d["ok"] += 1
+            if (r.get("page_title") or "").strip() or (r.get("n_ld_events") or 0) > 0:
+                d["content"] += 1
+    HOST_STATS.clear()
+    HOST_STATS.update(st)
+    return st
+
+
+def host_trusted(u: str) -> bool:
+    if not enabled():
+        return False
+    d = HOST_STATS.get(host_of(u))
+    return bool(d) and d["read"] >= 5 and d["ok"] / d["read"] >= 0.9
+
+
+def host_renders_content(u: str) -> bool:
+    """Pages on this host normally show a title or event data to a plain fetch (so an empty one is a sign of trouble)."""
+    if not enabled():
+        return False
+    d = HOST_STATS.get(host_of(u))
+    return bool(d) and d["ok"] >= 5 and d["content"] / d["ok"] >= 0.8
+
+
 def host_of(u: str | None) -> str:
     m = re.match(r"(?:https?://)?([^/?#]+)", u or "", re.I)
     return re.sub(r"^www\d?\.", "", m.group(1).lower()) if m else ""

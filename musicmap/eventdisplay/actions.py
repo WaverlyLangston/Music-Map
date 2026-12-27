@@ -101,6 +101,11 @@ def check(sess: requests.Session, url: str) -> dict:
         rec["page_title"] = (soup.title.get_text(" ", strip=True) if soup.title else "")[:200]
         og = soup.find("meta", attrs={"property": "og:title"})
         rec["og_title"] = (og.get("content") or "")[:200] if og else None
+        # LK3: answered 200 but the page says it is gone (soft 404), or a white-label page (LK1)
+        from musicmap.eventdisplay.linkinfo import soft_dead
+        if rec["outcome"] in ("live", "redirected") and soft_dead(rec):
+            rec["outcome"] = "dead"
+            rec["error"] = soft_dead(rec)
         evs = events_in(body)
         rec["n_ld_events"] = len(evs)
         rec["ld_events"] = json.dumps([compact_ld(n) for n in evs[:10]], default=str)

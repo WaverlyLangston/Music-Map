@@ -116,7 +116,9 @@ def first_source(srcs, g) -> str | None:
 def checks_by_canon():
     ck = LI.load_checks()
     ck = ck.astype(object).where(pd.notna(ck), None)
-    return {r["canon"]: r for r in ck.to_dict("records")}
+    out = {r["canon"]: r for r in ck.to_dict("records")}
+    LI.host_stats(out)          # LK4: how each host's pages read, for the pages that weren't read
+    return out
 
 
 # ------------------------------------------------------------------ fields ----
@@ -1143,7 +1145,7 @@ def url_candidates(g):
             u = getattr(r, col)
             if not isinstance(u, str) or not u.startswith("http"):
                 continue
-            u = unwrap(u.strip())
+            u = LI.rewrite_link(unwrap(u.strip()))          # LK1: white-label Eventim -> www.eventim.us
             k = canon_url(u)
             if not k or re.search(r"\.pdf(\?|$)", u, re.I):
                 continue
@@ -1174,15 +1176,27 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
         tr = LI.tier((r or {}).get("final_url") or u)
         h = LI.host_of(u)
         own = any(h == w or h.endswith("." + w) for w in vweb)
+        # LK2: never one show's page (search results, calendar file, widget file, festival-wide page): not a candidate
+        if LI.not_event_page(u) or LI.not_event_page((r or {}).get("final_url")):
+            continue
         outcome = (r or {}).get("outcome") or "unchecked"
+        if r and LI.soft_dead(r):
+            outcome = "dead"              # LK3: loads, but says the page is gone
+        elif r and outcome in ("live", "redirected") and not (r.get("page_title") or "").strip() \
+                and not (r.get("n_ld_events") or 0) and LI.host_renders_content(u):
+            outcome = "empty"             # LK3: answered with nothing on a host whose pages normally show the event
+        trusted = LI.host_trusted(u)      # LK4
         verdict = matched_by_canon.get(k, (None, "unchecked"))[1]
         node = matched_by_canon.get(k, (None, None))[0]
         alive = {"live": 1.0, "redirected": 0.95, "blocked": 0.8, "skipped_host_blocked": 0.8, "unchecked": 0.75,
-                 "error": 0.5, "dead": 0.0}.get(outcome, 0.5)
+                 "error": 0.5, "empty": 0.5, "dead": 0.0}.get(outcome, 0.5)
         same = {"same": 1.0, "ambiguous": 0.75, "no_ld": 0.9, "unchecked": 0.8, "same_name_other_date": 0.15,
                 "other_event": 0.0}.get(verdict, 0.7)
         if outcome in ("blocked", "skipped_host_blocked"):
             same = 0.95   # a block says nothing about whether the page is this event
+        # LK4: a page known to work (read and not gone), or not read on a host whose read pages almost all work
+        works = verdict not in ("other_event", "same_name_other_date") and (
+            outcome in ("live", "redirected") or (outcome in ("blocked", "skipped_host_blocked", "unchecked") and trusted))
         if d.get("own_api") and outcome == "unchecked":
             # fixcheck F4: the Eventbrite API returned this address for this very event, so an unchecked one counts as
             # live and the same event. A link check that found it dead or another event still wins.
@@ -1197,7 +1211,7 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
             if pages.wrong_night(u, k):
                 if verdict != "same":
                     same = min(same, 0.5)       # one night's sale given for several nights: not this night's link
-            elif outcome != "dead" and verdict != "other_event" and (
+            elif outcome not in ("dead", "empty") and verdict != "other_event" and (
                     run_page or (own_page and verdict != "same_name_other_date")):
                 listed, same, alive = True, max(same, 0.97), max(alive, 0.95)
         path = LI.path_of((r or {}).get("final_url") or u)
@@ -1210,7 +1224,8 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
             sc = tw * alive * same * (0.3 if generic else 1) * (0.2 if addon else 1)
             sc = min(0.99, sc * (1 + 0.05 * (nsrc - 1)))
             tix.append(dict(url=clean_link(u), canon=k, score=round(sc, 3), tier=tr, outcome=outcome,
-                            verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], generic=generic, listed=listed))
+                            verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], generic=generic, listed=listed,
+                            works=works))
         # info link: completeness of the page
         comp = 0.4
         if node:
@@ -1220,8 +1235,9 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
         isc = iw * alive * same * comp * (0.5 if generic else 1)
         if listed and not generic:
             isc = max(isc, iw * alive * same * 0.65)
-        info.append(dict(url=clean_link(u), canon=k, score=round(min(0.99, isc + 0.25), 3), tier=tr, own=own,
-                         outcome=outcome, verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], listed=listed))
+        info.append(dict(url=clean_link(u), canon=k, score=round(min(0.99, isc + 0.25) if (alive or not LI.enabled()) else 0.0, 3), tier=tr,
+                         own=own, outcome=outcome, verdict=verdict, srcs=sorted(d["srcs"]), obs=d["obs"], listed=listed,
+                         works=works))
     return tix, info
 
 
@@ -1386,19 +1402,29 @@ def main():
         for m in matched:   # offers.url on matched pages as ticket candidates
             n = m[2]
             if m[3] == "same" and n and isinstance(n.get("offer_url"), str) and n["offer_url"].startswith("http"):
-                k = canon_url(n["offer_url"])
-                if k and k not in {t["canon"] for t in tix}:
-                    tr = LI.tier(n["offer_url"])
+                ou = LI.rewrite_link(n["offer_url"])                     # LK1
+                k = canon_url(ou)
+                if k and k not in {t["canon"] for t in tix} and not LI.not_event_page(ou):   # LK2
+                    tr = LI.tier(ou)
                     if tr in ("seller", "other"):
-                        tix.append(dict(url=clean_link(n["offer_url"]), canon=k, score=0.8 if tr == "seller" else 0.7,
+                        tix.append(dict(url=clean_link(ou), canon=k, score=0.8 if tr == "seller" else 0.7,
                                         tier=tr, outcome="unchecked", verdict="via_page", srcs=["fetch:" + LI.host_of(m[0])],
-                                        obs=["fetch:" + m[0][:120]], generic=False))
-        tix.sort(key=lambda x: -x["score"])
-        info.sort(key=lambda x: (-x["score"], not x["own"]))
+                                        obs=["fetch:" + m[0][:120]], generic=False, works=LI.host_trusted(ou)))
+        # LK4: same order as before (score first); among equal scores a link known to work goes first, and a working
+        # link that clears the bar is chosen over a higher-scored one that was never read or read empty.
+        lk = LI.enabled()
+        if lk:
+            tix.sort(key=lambda x: (-x["score"], not x.get("works")))
+            info.sort(key=lambda x: (-x["score"], not x.get("works"), not x["own"]))
+        else:
+            tix.sort(key=lambda x: -x["score"])
+            info.sort(key=lambda x: (-x["score"], not x["own"]))
         primary = [t for t in tix if t["tier"] != "resale" and t["score"] > 0.05]
         resale_only = bool(tix) and not primary and any(t["tier"] == "resale" for t in tix)
         if tix:
-            best = (primary or tix)[0]
+            pool = primary or tix
+            best = next((t for t in pool if t.get("works") and t["score"] >= thr["ticket_url"]), pool[0]) if lk \
+                else pool[0]
             conf = best["score"] * (0.6 if resale_only else 1)
             rec["ticket_url"] = dict(value=best["url"], display_value=best["url"], confidence=round(conf, 3),
                                      sources=best["srcs"], obs_ids=best["obs"],
@@ -1410,7 +1436,15 @@ def main():
         else:
             rec["ticket_url"] = None
         if info:
-            b = info[0]
+            b = next((x for x in info if x.get("works") and x["score"] >= thr["info_url"]), info[0]) if lk else info[0]
+            # LK4: a ticket link nobody could read gives way to a working page for this show on the venue's own site or
+            # a box office (never to an aggregator listing, which would change the order of priority)
+            if lk and rec["ticket_url"] and not best.get("works") and b.get("works") and b["score"] >= thr["info_url"] \
+                    and (b["own"] or b["tier"] in ("seller", "other")) \
+                    and rec["ticket_url"]["confidence"] >= thr["ticket_url"]:
+                rec["ticket_url"]["confidence"] = round(thr["ticket_url"] - 0.01, 3)
+                rec["ticket_url"]["reason"] = (rec["ticket_url"]["reason"] + "; not read, a working event page shown "
+                                               "instead (LK4)")[:200]
             rec["info_url"] = dict(value=b["url"], display_value=b["url"], confidence=b["score"], sources=b["srcs"],
                                    obs_ids=b["obs"], method="fetch_confirmed" if b["outcome"] in ("live", "redirected")
                                    else "rule", reason=f"{'venue site' if b['own'] else b['tier']}, page {b['outcome']},"
