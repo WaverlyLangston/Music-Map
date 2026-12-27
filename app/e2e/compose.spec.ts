@@ -64,7 +64,7 @@ for (const now of NIGHTS) {
           expect.soft(it.acts.split(', ').length, 'at most two acts').toBeLessThanOrEqual(2);
         }
         const train = card.locator('.mcard-train');
-        if (await train.count()) expect.soft((await train.textContent())!.replace(/\s+/g, ' ').trim(), 'train line').toMatch(/^or \S+ \d+ min$/);
+        if (await train.count()) expect.soft((await train.textContent())!.replace(/\s+/g, ' ').trim(), 'train line').toMatch(/^or \S+(?:→\S+)* \d+ min$/);
         const ff = await card.locator('.mcard-name').evaluate((e) => getComputedStyle(e).fontFamily);
         expect.soft(ff, 'venue name in Instrument Serif').toMatch(/Instrument Serif/);
       }

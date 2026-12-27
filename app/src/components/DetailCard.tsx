@@ -43,9 +43,16 @@ function TrainLine({ train }: { train: TrainOption }) {
     <span class="dcard-train">
       or{' '}
       {legs.map((l, k) => (
-        <span key={k} class="bullet" style={{ background: l.muted ?? l.colour ?? '#9F9D9E', color: /^[NQRW]$/.test(l.ref) ? '#1C1824' : undefined }}>
-          {l.ref}
-        </span>
+        <>
+          {k > 0 && (
+            <span class="dcard-transfer" aria-label="change to">
+              →
+            </span>
+          )}
+          <span key={k} class="bullet" style={{ background: l.muted ?? l.colour ?? '#9F9D9E', color: /^[NQRW]$/.test(l.ref) ? '#1C1824' : undefined }}>
+            {l.ref}
+          </span>
+        </>
       ))}{' '}
       {Math.max(1, Math.round(train.minutes))} min
     </span>

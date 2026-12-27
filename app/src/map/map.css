@@ -213,3 +213,10 @@
   box-shadow: 0 0 0 4px rgba(239, 230, 218, 0.14), 0 0 18px 4px rgba(239, 230, 218, 0.22);
   pointer-events: none;
 }
+
+/* a change of line between two bullets: "6→Q" (Waverly 2026-12-27) */
+.mcard-transfer {
+  margin: 0 1px;
+  font-size: 0.9em;
+  opacity: 0.8;
+}

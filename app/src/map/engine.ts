@@ -1074,7 +1074,7 @@ export class MapEngine {
       const t = document.createElement('div');
       t.className = 'mcard-train';
       t.append('or ');
-      // one bullet per line ridden (a change of line between them)
+      // one bullet per line ridden; a change of line shows as an arrow, "6→Q" (Waverly 2026-12-27)
       const legs = it.train.legs?.length ? it.train.legs : [it.train];
       legs.forEach((l, k) => {
         const b = document.createElement('span');
@@ -1082,7 +1082,13 @@ export class MapEngine {
         b.style.background = l.muted ?? l.colour ?? '#9F9D9E';
         if (/^[NQRW]$/.test(l.ref)) b.style.color = '#1C1824';
         b.textContent = l.ref;
-        if (k) t.append(' ');
+        if (k) {
+          const arrow = document.createElement('span');
+          arrow.className = 'mcard-transfer';
+          arrow.textContent = '→';
+          arrow.setAttribute('aria-label', 'change to');
+          t.append(arrow);
+        }
         t.append(b);
       });
       t.append(` ${Math.max(1, Math.round(it.train.minutes))} min`);

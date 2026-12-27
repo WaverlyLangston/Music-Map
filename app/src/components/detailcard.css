@@ -201,3 +201,10 @@ body > .dcard-host {
 .dcard .attended {
   min-height: 32px;
 }
+
+/* a change of line between two bullets: "6→Q" (Waverly 2026-12-27) */
+.dcard-transfer {
+  margin: 0 1px;
+  font-size: 0.9em;
+  opacity: 0.8;
+}

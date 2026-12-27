@@ -10,8 +10,11 @@ const NOW = '2026-12-12T19:00';
 const nav = (page: Page, name: 'Map' | 'Search' | 'Profile') => page.locator('nav.navbar').getByRole('button', { name, exact: true }).click();
 const saves = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('tunedin.saves.v1') || '{}').rows ?? {});
 
-/** Star an event from the search page (search by its first performer, then its row's star). */
-async function starFromSearch(page: Page, e: Ev): Promise<void> {
+/** Star an event from the search page (search by its first performer, then its row's star). Returns the id that was
+ *  actually saved: with more data a performer can have several shows at the venue, so the tests follow the saved row
+ *  rather than assume which one the first star belongs to (2026-12-27). */
+async function starFromSearch(page: Page, e: Ev): Promise<string> {
+  const before = new Set(Object.keys(await saves(page)));
   await nav(page, 'Search');
   const input = page.getByRole('searchbox', { name: 'Search venues, performers and events' });
   await input.fill(e.performers[0]);
@@ -26,6 +29,9 @@ async function starFromSearch(page: Page, e: Ev): Promise<void> {
   await cal.getByRole('button', { name: 'No', exact: true }).click();
   await expect(cal).toBeHidden();
   await input.fill('');
+  const added = Object.keys(await saves(page)).filter((k) => !before.has(k));
+  expect(added.length, 'one show saved').toBe(1);
+  return added[0];
 }
 
 const timedTonight = EVENTS.find((e) => e.date === '2026-12-12' && e.startAt && e.startAt >= '2026-12-12T21:00' && e.startAt < '2026-12-12T23:00' && e.performers.length)!;
@@ -77,7 +83,7 @@ test.describe('state', () => {
 
   test('star → Saved filter → profile Upcoming', async ({ page }) => {
     await page.goto(url(NOW, '&p=search'));
-    await starFromSearch(page, timedTonight);
+    const savedId = await starFromSearch(page, timedTonight);
     const chip = page.locator('#page-search .filters').getByRole('button', { name: 'Saved' });
     await chip.click();
     await expect(chip).toHaveAttribute('aria-pressed', 'true');
@@ -88,12 +94,12 @@ test.describe('state', () => {
     await nav(page, 'Profile');
     const upcoming = page.locator('#page-profile section[aria-labelledby="sec-upcoming"]');
     await expect(upcoming).toContainText(VENUE.get(timedTonight.v)!.name);
-    expect(Object.keys(await saves(page))).toEqual([timedTonight.id]);
+    expect(Object.keys(await saves(page))).toEqual([savedId]);
   });
 
   test('"attended?" is disabled before the start and enabled after (untimed: from its date)', async ({ page }) => {
     await page.goto(url(NOW, '&p=search'));
-    await starFromSearch(page, untimedTomorrow);
+    const untimedId = await starFromSearch(page, untimedTomorrow);
     await nav(page, 'Profile');
     const venue = VENUE.get(untimedTomorrow.v)!.name;
     await page.locator('#page-profile section[aria-labelledby="sec-upcoming"]').getByRole('button', { name: venue, exact: true }).first().click();
@@ -107,7 +113,7 @@ test.describe('state', () => {
     const box2 = sheet2.getByRole('checkbox', { name: /attended/ });
     await expect(box2).toBeEnabled();
     await box2.check();
-    expect((await saves(page))[untimedTomorrow.id].attended).toBe(true);
+    expect((await saves(page))[untimedId].attended).toBe(true);
     await page.goBack();
     await expect(page.locator('#page-profile section[aria-labelledby="sec-history"]')).toContainText(venue);
   });
@@ -123,8 +129,8 @@ test.describe('state', () => {
 
   test('"Did you go?" once on the next day; Yes recorded; "Ask me later" re-asks on a later day', async ({ page, context }) => {
     await page.goto(url(NOW, '&p=search'));
-    await starFromSearch(page, timedTonight);
-    await starFromSearch(page, timedTonight2);
+    const id1 = await starFromSearch(page, timedTonight);
+    const id2 = await starFromSearch(page, timedTonight2);
     await page.close();
 
     // before 06:00 the night is not over: no prompt
@@ -147,8 +153,10 @@ test.describe('state', () => {
     await dlg.getByRole('button', { name: 'Ask me later' }).click();
     await expect(p.getByRole('alertdialog')).toHaveCount(0);
     const rows = await saves(p);
-    expect(rows[firstEv.id].attended).toBe(true);
-    expect(rows[otherEv.id].attended ?? null).toBe(null);
+    const firstId = firstEv === timedTonight ? id1 : id2;
+    const otherId = firstEv === timedTonight ? id2 : id1;
+    expect(rows[firstId].attended).toBe(true);
+    expect(rows[otherId].attended ?? null).toBe(null);
     // reload and a new tab the same day: not asked again
     await p.reload();
     await p.waitForTimeout(1500);
@@ -167,7 +175,7 @@ test.describe('state', () => {
     await expect(d2).toContainText(VENUE.get(otherEv.v)!.name);
     await d2.getByRole('button', { name: 'No' }).click();
     await expect(next.getByRole('alertdialog')).toHaveCount(0);
-    expect((await saves(next))[otherEv.id].attended).toBe(false);
+    expect((await saves(next))[otherId].attended).toBe(false);
     await next.goto(url('2026-12-15T10:00'));
     await next.waitForTimeout(1500);
     await expect(next.getByRole('alertdialog')).toHaveCount(0);
