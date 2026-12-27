@@ -388,7 +388,10 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     _titles = " ".join(str(t) for t in g["title"].dropna()) if len(g) else ""
     _vn = " ".join(str(v).lower() for v in g["venue_raw"].dropna()) if len(g) else ""
     djish = f.get("dj_presumed_alone") or f.get("dj_generic_alone") or f.get("dj_word") or f.get("ra_club")
-    if djish and (f.get("ra_club") or f.get("perf_link")) and not THEME_PARTY_RX.search(_titles) \
+    # an RA listing with no billed act counts only at a room that mostly hosts DJ nights (2026-12-27: an antiques fair
+    # at the Park Avenue Armory came in as an act-less RA listing)
+    _named = f.get("perf_any") or f.get("perf_link") or f.get("venue_dj", 0) >= 0.5
+    if djish and (f.get("ra_club") or f.get("perf_link")) and _named and not THEME_PARTY_RX.search(_titles) \
             and not any(v in _vn for v in PARTY_PROMO_VENUES):
         f["dj_artistic"] = 1
     forced = None
