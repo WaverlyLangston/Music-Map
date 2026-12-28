@@ -1,4 +1,4 @@
-/home/runner/work/Music-Map/Music-Map/musicmap/display/sitecheck.py:149: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+/home/runner/work/Music-Map/Music-Map/musicmap/display/sitecheck.py:150: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
 
 Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
 
@@ -22,5 +22,5 @@ If you want or need to use an HTML parser on this document, you can make this wa
     warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
   soup = BeautifulSoup(html, "lxml")
-shard 6/8: 1946 targets, 1946 to do, 1944 hosts
-shard 6/8: 1946 urls checked
+shard 6/8: 2074 targets, 2074 to do, 2072 hosts
+shard 6/8: 2074 urls checked
