@@ -40,3 +40,14 @@ show broken ones.
   own page can — Ticketmaster → Mercury Lounge / Bowery Ballroom pages (81), OvationTix → Jazz Gallery / Roulette
   pages (45), AXS → Webster Hall / Racket pages (26); the rest are same-site ties (KYD short link → its event page 14,
   TicketWeb 8, Ticketmaster 5, Jazz at Lincoln Center 5).
+
+## LS1–LS3: the link check right after collection (added 2026-12-28, refresh-2026-12-28)
+Order for every run from now on: collect → **link check** → matching → display. Code `musicmap/eventdisplay/linkstate.py`,
+`targets.py obs`, `actions.py check()`, `eventdedupe/prep.py load()`; tests `tests/test_link_state.py`. Same switch as LK1–LK4.
+| id | Rule |
+|---|---|
+| LS1 | Each page is `live` (read, shows something), `dead` (404, 410, or it says it is gone, LK3) or `unchecked` (refused, server error, timeout, not opened). Unchecked is unknown, not dead. Before 2026-12-28 every 4xx/5xx counted as dead. A host with 10+ pages read and over half gone is answering our checker, so its dead pages count as unchecked. |
+| LS2 | A listing is dead when its own page is dead; a dead ticket link alone only removes the link. A venue's own calendar entry stays (the calendar was read minutes earlier). |
+| LS3 | Matching leaves dead listings out, so support counts live and unchecked listings only (`data/eventdedupe/dead_listings.csv`). |
+
+LK1–LK4 were turned on for refresh-2026-12-28 on Waverly's instruction; the result waits for her review.

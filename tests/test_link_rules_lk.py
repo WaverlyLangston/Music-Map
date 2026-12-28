@@ -161,9 +161,10 @@ def test_untrusted_unread_ticket_does_not_count_as_working():
     assert tix[0]["works"] is False
 
 
-def test_rules_are_off_by_default(monkeypatch):
+def test_rules_are_on_and_can_be_switched_off(monkeypatch):
     monkeypatch.delenv("MUSICMAP_LINK_RULES", raising=False)
-    assert LI.enabled() is False                         # config/link_rules.json: off until reviewed
+    assert LI.enabled() is True                          # config/link_rules.json, on since refresh-2026-12-28
+    monkeypatch.setenv("MUSICMAP_LINK_RULES", "0")
     assert LI.rewrite_link("https://wl.seetickets.us/event/kiwi-jr/701691") == \
         "https://wl.seetickets.us/event/kiwi-jr/701691"
     assert LI.not_event_page("https://www.ticketweb.com/search?q=x") is None

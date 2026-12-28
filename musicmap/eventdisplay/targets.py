@@ -8,7 +8,7 @@ import pandas as pd
 
 from musicmap.eventdedupe.norm import canon_url, unwrap
 from musicmap.eventdisplay import linkinfo as LI
-from musicmap.eventdisplay.common import OUT, con
+from musicmap.eventdisplay.common import OUT, ROOT, con
 
 SKIP_RX = re.compile(r"\.(pdf|jpe?g|png|gif|webp)(\?|$)|^mailto:|^tel:", re.I)
 SKIP_HOST = re.compile(r"(^|\.)(instagram\.com|facebook\.com|fb\.me|twitter\.com|x\.com|linktr\.ee|tiktok\.com|"
@@ -24,10 +24,22 @@ def shard_of(h: str, n: int) -> int:
     return zlib.crc32(h.encode()) % n
 
 
-def build(n_shards: int = 12) -> pd.DataFrame:
-    c = con()
-    df = c.execute("""select event_id, field, value, sources from v_links
-                      where field in ('ticket_url','source_url') and value ilike 'http%'""").df()
+def build(n_shards: int = 12, obs: bool = False) -> pd.DataFrame:
+    """obs=False: links of the deduplicated events (before display). obs=True: links of every collected listing, right
+    after collection and before matching (LS1)."""
+    c = con() if not obs else None
+    if obs:
+        import duckdb
+        ev = str(ROOT / "data/events/observations/events/*.parquet")
+        df = duckdb.connect().execute(f"""
+            select event_obs_id event_id, 'ticket_url' field, ticket_url as value, [source] sources
+              from read_parquet('{ev}', union_by_name=true) where ticket_url ilike 'http%'
+            union all
+            select event_obs_id, 'source_url', source_url, [source]
+              from read_parquet('{ev}', union_by_name=true) where source_url ilike 'http%'""").df()
+    else:
+        df = c.execute("""select event_id, field, value, sources from v_links
+                          where field in ('ticket_url','source_url') and value ilike 'http%'""").df()
     rows = {}
     for r in df.itertuples():
         u = LI.rewrite_link(unwrap(r.value.strip()))     # LK1: check the www.eventim.us page, not the white label
@@ -94,4 +106,4 @@ if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "refresh":      # refresh <since> [other working copy ...]
         refresh([".", *sys.argv[3:]], sys.argv[2])
     else:
-        build()
+        build(obs="obs" in sys.argv[1:])
