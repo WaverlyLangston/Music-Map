@@ -1,2 +1,7 @@
-shard 9/12: 52 URLs to check (1082 done)
-done [('live', 448), ('skipped_host_blocked', 262), ('redirected', 195), ('blocked', 114), ('dead', 112), ('error', 3)] blocked hosts: {}
+shard 9/12: 994 URLs to check (0 done)
+  100/994 [('live', 61), ('blocked', 19), ('redirected', 13), ('dead', 5), ('error', 2)]
+  200/994 [('live', 122), ('blocked', 38), ('redirected', 26), ('dead', 12), ('error', 2)]
+  300/994 [('live', 188), ('blocked', 55), ('redirected', 35), ('dead', 20), ('error', 2)]
+  700/994 [('live', 422), ('skipped_host_blocked', 104), ('blocked', 68), ('dead', 59), ('redirected', 45), ('error', 2)]
+  800/994 [('live', 479), ('skipped_host_blocked', 147), ('blocked', 68), ('dead', 59), ('redirected', 45), ('error', 2)]
+done [('live', 481), ('skipped_host_blocked', 339), ('blocked', 68), ('dead', 59), ('redirected', 45), ('error', 2)] blocked hosts: {'brooklynmuseum.org': 1, 'ci.ovationtix.com': 25, 'engage.metmuseum.org': 6, 'nycgovparks.org': 8, 'publictheater.org': 3, 'ticketmaster.com': 25}
