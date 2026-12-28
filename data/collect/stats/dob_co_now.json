@@ -7,9 +7,9 @@
  "method": "Socrata; DOB NOW certificates of occupancy, assembly rows",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 84830,
+ "records_fetched": 86019,
  "observations": 0,
- "runtime_s": 44,
+ "runtime_s": 18,
  "notes": "DOB NOW: occupancy-ish columns ['house_no']; capacity-ish []",
  "stats": {
   "columns": {
@@ -45,10 +45,11 @@
   "fetched": 3,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786060425",
- "finished_at": "2026-12-02T01:19:41+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:04+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -56,6 +57,13 @@
    "observations": 0,
    "runtime_s": 44,
    "finished_at": "2026-12-02T01:19:41+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 0,
+   "runtime_s": 18,
+   "finished_at": "2026-12-28T00:25:04+00:00"
   }
  ]
 }
