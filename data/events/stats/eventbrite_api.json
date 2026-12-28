@@ -12,34 +12,34 @@
  "key": "EVENTBRITE_TOKEN",
  "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
  "status": "partial",
- "runtime_s": 19509,
+ "runtime_s": 17005,
  "notes": "",
  "stats": {
-  "organizers": 320,
-  "requests": 9137,
-  "seen": 3752,
-  "kept": 3075,
-  "scope_borderline": 1437,
-  "dropped_other_state": 6002,
-  "scope_keep": 1638,
-  "dropped_scope": 246,
-  "dropped_scope_always_out_trivia": 5,
-  "dropped_scope_generic_dj_without_live_music": 115,
-  "dropped_scope_exclusion_signals_without_music": 94,
-  "dropped_outside_nyc": 122,
-  "dropped_scope_always_out_karaoke": 23,
-  "dropped_location_unknown": 309,
-  "dropped_scope_always_out_dueling_pianos": 9
+  "organizers": 1010,
+  "requests": 8477,
+  "seen": 3835,
+  "dropped_scope": 604,
+  "dropped_scope_generic_dj_without_live_music": 365,
+  "kept": 3076,
+  "scope_keep": 1088,
+  "scope_borderline": 1988,
+  "dropped_scope_always_out_trivia": 4,
+  "dropped_other_state": 631,
+  "dropped_scope_exclusion_signals_without_music": 194,
+  "dropped_location_unknown": 136,
+  "dropped_scope_always_out_karaoke": 28,
+  "dropped_scope_always_out_dueling_pianos": 13,
+  "dropped_outside_nyc": 19
  },
  "fetch": {
-  "fetched": 9137,
+  "fetched": 8477,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52210467030",
- "finished_at": "2026-12-28T08:00:43+00:00",
+ "run_id": "52247887365",
+ "finished_at": "2026-12-28T13:03:28+00:00",
  "history": [
   {
    "run_id": "52210467030",
@@ -47,6 +47,13 @@
    "runtime_s": 19509,
    "finished_at": "2026-12-28T08:00:43+00:00",
    "kept": 3075
+  },
+  {
+   "run_id": "52247887365",
+   "status": "partial",
+   "runtime_s": 17005,
+   "finished_at": "2026-12-28T13:03:28+00:00",
+   "kept": 3076
   }
  ]
 }
