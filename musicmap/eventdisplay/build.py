@@ -503,7 +503,12 @@ def choose_date(ev_row, g, matched, dconf_ids):
     disagree = [s for s, n in nights if n != date]
     sellers_ok = [m for m in matched if m[3] == "same" and m[1] == "seller"]
     seller_bad = [m for m in matched if m[3] in ("same_name_other_date",) and m[1] == "seller"]
-    if ev_row.event_id in dconf_ids or ev_row.date_conflict:
+    # Songkick entries that start at 2-7 am are bad records (3:30 am "Ripe" the night before the real show, 2026-12-28)
+    dawn = len(g) and all(r.source == "songkick" and isinstance(r.start_local, str) and "02:00" <= r.start_local[11:16] < "07:00"
+                          for r in g.itertuples())
+    if dawn:
+        conf, why, meth = 0.5, "only Songkick, at an hour no show starts", "rule"
+    elif ev_row.event_id in dconf_ids or ev_row.date_conflict:
         conf, why, meth = 0.5, "date conflict between sources", "rule"
         if sellers_ok:
             conf, why, meth = 0.97, "date conflict resolved by the selling page", "fetch_confirmed"

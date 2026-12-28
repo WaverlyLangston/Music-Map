@@ -1,7 +1,7 @@
 # Moved from sidework 2026-12-28 (refresh-2026-12-28, approved by Waverly; checked against the venue site).
 venue_id: v_37ed6b24d697
 name: Arthur's Tavern
-config_version: 1
+config_version: 2
 status: accepted
 min_interval: 2
 sources:
@@ -15,6 +15,7 @@ sources:
     title: h3
     date: div.elementor-heading-title
     event_url: a
+    start_from_url: 'date=(?P<date>\d{4}-\d\d-\d\d)&begin=(?P<time>\d\d:\d\d)'   # the card text can differ (3:00 pm for a 2:30 set)
   exclude_title_all: \bclosed\b|\bprivate event\b
   title_performers:
     patterns: ['^(?P<headliner>.+)$']

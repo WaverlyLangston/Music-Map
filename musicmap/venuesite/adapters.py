@@ -628,6 +628,11 @@ def _item_from(el, page_url: str, h: dict) -> dict:
         it["performers"] = [{"name": x.get_text(" ", strip=True),
                              "links": {"website": urljoin(page_url, x["href"])} if x.name == "a" and x.get("href") else None}
                             for x in el.select(sel) if x.get_text(strip=True)]
+    if h.get("start_from_url"):             # opt-in: the event link carries the night and start (date=2027-01-16&begin=14:30)
+        m = re.search(h["start_from_url"], it.get("event_url") or "")
+        if m:
+            it["start"] = f"{m.group('date')}T{m.group('time')}"
+            it.pop("date", None)
     if h.get("date_regex") and it.get("date"):
         m = re.search(h["date_regex"], it["date"])
         it["date"] = m.group(0) if m else it["date"]
