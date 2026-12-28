@@ -2,7 +2,7 @@
 # Rough draft, not vetted. Kept out of config/venuesites until vetted.
 venue_id: v_f2847b0a29ca
 name: Christ and St. Stephen's Church
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -13,6 +13,8 @@ sources:
   - https://csschurch.org/upcoming-music-events
   date_line: ^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s+(?P<date>[a-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)\s*[—–-]\s*(?P<time>\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)
   title_offset: -1
+  prefix_rx: '^[A-Z][^.!?]{3,60}$'
+  near: {after: 10, doors_rx: 'doors open at (\d{1,2}(?::\d{2})?\s*[ap]\.?m)', price_rx: '^admission:\s*(.+)$'}
   start_after: ^upcoming music events$
 note: '"Upcoming Music Events" page: a bold title, then "Monday, December 14 — 7:30 PM", then the blurb with
   "Admission: $85" (price not read yet). Presenter names sit on the line above the title and are not used.'

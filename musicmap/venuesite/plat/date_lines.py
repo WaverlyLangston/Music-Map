@@ -15,14 +15,17 @@ Hall's 'bmh-card' items); each card is read on its own, so its links and text st
         doors_rx         regex on the card's text lines with a group 1 time ("Doors open at 6:30 pm")
         exclude_card_rx  regex on the card's text: the card is dropped (off-site shows, spoken word)
         detail_price_rx  regex read on the event page (one fetch per in-window card); group 1 is the price text
+v3 (refresh 2026-12-28, opt-in): `near` (price, doors, link around the date line, _util.near_facts); `prefix_rx`: when the
+        line above the title matches, it is the presenter and goes in front ("North/South Consonance: Robert Martin @ 75!");
+        `detail_from_link`: {link_rx, price_rx, ticket_rx} read the show's own page once for its price and ticket link.
 """
 from __future__ import annotations
 
 import re
 
-from ._util import html_lines
+from ._util import html_lines, lines_links, near_facts
 
-VERSION = 2
+VERSION = 3
 
 
 HREF_RX = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.I)
@@ -61,7 +64,7 @@ def _cards(ctx, cfg: dict, body: str, p) -> list[dict]:
     return out
 
 
-def _parse(lines: list[str], cfg: dict, p) -> list[dict]:
+def _parse(lines: list[str], cfg: dict, p, links: list | None = None) -> list[dict]:
     items = []
     off = int(cfg.get("title_offset", -1))
     on = not cfg.get("start_after")
@@ -87,10 +90,36 @@ def _parse(lines: list[str], cfg: dict, p) -> list[dict]:
         if not tt and cfg.get("time_offset") and 0 <= i + int(cfg["time_offset"]) < len(lines):
             tm = re.match(r"\s*(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)", lines[i + int(cfg["time_offset"])], re.I)
             tt = tm.group(1) if tm else None
-        items.append({"title": title, "date": g["date"],
-                      "time_text": tt or cfg.get("default_time_text"),
-                      "source_url": p.url, "fetched_at": p.fetched_at})
+        if cfg.get("prefix_rx") and off < 0 and j >= 1 and re.search(cfg["prefix_rx"], lines[j - 1]):
+            title = f"{lines[j - 1].strip(' :')}: {title}"
+        it = {"title": title, "date": g["date"], "time_text": tt or cfg.get("default_time_text"),
+              "source_url": p.url, "fetched_at": p.fetched_at}
+        if links is not None:
+            it.update(near_facts(lines, links, i, cfg["date_line"], cfg["near"], p.url))
+        items.append(it)
     return items
+
+
+def _detail(ctx, cfg: dict, items: list[dict]) -> None:
+    from urllib.parse import urljoin
+    from ..adapters import in_window_guess
+    d = cfg["detail_from_link"]
+    for it in items:
+        if not it.get("event_url") or not in_window_guess(it):
+            continue
+        q = ctx.get(it["event_url"], max_age_h=24)
+        if not q.ok:
+            continue
+        pr = [m.group(0).strip() for m in re.finditer(d["price_rx"], "\n".join(html_lines(q.body)), re.I)] if d.get("price_rx") else []
+        if pr and not it.get("price_text"):
+            it["price_text"] = "; ".join(dict.fromkeys(pr))
+        # the page also carries the other shows' links (a footer list): take a ticket link only when it is the only one
+        tk = list(dict.fromkeys(urljoin(q.url, h) for h in HREF_RX.findall(q.body) if re.search(d["ticket_rx"], h, re.I))) \
+            if d.get("ticket_rx") else []
+        if len(tk) == 1 and not it.get("ticket_url"):
+            it["ticket_url"] = tk[0]
+        elif len(tk) > 1:
+            ctx.stats.setdefault("notes", []).append(f"date_lines: {len(tk)} ticket links on {it['event_url']}, none taken: {tk}")
 
 
 def collect(ctx, cfg: dict) -> list[dict]:
@@ -100,5 +129,13 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if not p.ok:
             continue
         body = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>", "\n", p.body)
-        items += _cards(ctx, cfg, body, p) if cfg.get("card_rx") else _parse(html_lines(body), cfg, p)
+        if cfg.get("card_rx"):
+            items += _cards(ctx, cfg, body, p)
+        elif cfg.get("near"):
+            lines, links = lines_links(p.body, p.url)
+            items += _parse(lines, cfg, p, links)
+        else:
+            items += _parse(html_lines(body), cfg, p)
+    if cfg.get("detail_from_link"):
+        _detail(ctx, cfg, items)
     return items

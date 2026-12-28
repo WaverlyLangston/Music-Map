@@ -9,14 +9,17 @@ config: urls; date_line: regex on one text line with named groups m and d (month
         title has none ("Shows at 7:30 unless noted"). The year is the window's (dates outside it drop out).
         join_wrapped: true joins the following lines to the title while the title ends with "," "&" or "+" or the
         next line starts with one (names broken over two lines); off unless set.
+v2 (refresh 2026-12-28, all opt-in): a `time` group in date_line; `near` (price, doors and ticket link printed around the
+        date line, _util.near_facts); `price_text` (a price the whole series states, "Free"); `title_is_lineup: true`
+        (the title is the bill: "Harlem Quartet & Aldo López-Gavilán, piano").
 """
 from __future__ import annotations
 
 import re
 
-from ._util import html_lines
+from ._util import html_lines, lineup_of, lines_links, near_facts
 
-VERSION = 1
+VERSION = 2
 TIME_RX = r"\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?\b"
 
 
@@ -26,7 +29,9 @@ def collect(ctx, cfg: dict) -> list[dict]:
         p = ctx.get(url)
         if not p.ok:
             continue
-        lines = html_lines(p.body)
+        lines, links = html_lines(p.body), None
+        if cfg.get("near"):
+            lines, links = lines_links(p.body, p.url)
         on = not cfg.get("start_after")
         for i, ln in enumerate(lines):
             if not on:
@@ -53,7 +58,14 @@ def collect(ctx, cfg: dict) -> list[dict]:
                     k += 1
             date = g.get("date") or f"{int(g['m'])}/{int(g['d'])}"
             tm = re.search(TIME_RX, rest, re.I)
-            items.append({"title": rest, "date": date,
-                          "time_text": tm.group(0) if tm else cfg.get("default_time_text"),
-                          "source_url": p.url, "fetched_at": p.fetched_at})
+            it = {"title": rest, "date": date,
+                  "time_text": g.get("time") or (tm.group(0) if tm else cfg.get("default_time_text")),
+                  "source_url": p.url, "fetched_at": p.fetched_at}
+            if cfg.get("price_text"):
+                it["price_text"] = cfg["price_text"]
+            if cfg.get("title_is_lineup"):
+                it["performers"] = lineup_of(rest)
+            if links is not None:
+                it.update(near_facts(lines, links, i, cfg["date_line"], cfg["near"], p.url))
+            items.append(it)
     return items

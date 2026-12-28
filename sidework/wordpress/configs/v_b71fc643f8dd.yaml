@@ -1,6 +1,6 @@
 venue_id: v_b71fc643f8dd
 name: Flairmaison Bar and Lounge
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -15,6 +15,12 @@ sources:
     date: .sisf-e-info-date
     time_text: .sisf-e-info-category
     event_url: a.sisf-e-title-link
+  weekly: true
+  detail:
+    fields: [price_text, performers_text, description]
+    regex:
+      performers_text: 'Music By:?\s*(?:<[^>]+>\s*)*([^<]{3,120})'
+      price_text: '(?:Advance )?Admission:?\s*(?:<[^>]+>\s*)*(\$\d+[^<]{0,40})'
   exclude_title_all: \bcomedy\b|\btech social\b
 note: 'theme event cards on /events/ (page 1 holds the upcoming ones). Weekly nights say "Every Monday" and get no date, so
   they are dropped (a blank beats a guessed date). JSON-LD on the event pages labels local times as UTC (7:00 pm

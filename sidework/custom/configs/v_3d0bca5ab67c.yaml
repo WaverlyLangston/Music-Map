@@ -2,7 +2,7 @@
 # OvationTix, which has no collector here). Rough draft, not vetted. Kept out of config/venuesites until vetted.
 venue_id: v_3d0bca5ab67c
 name: Black Spectrum Theater Co.
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -10,12 +10,14 @@ sources:
   tier: 2
   url_role: venue_calendar
   urls:
-  - http://www.blackspectrum.net/concertseries
+  - https://www.blackspectrum.com/concertseries
   date_line: ^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s+(?P<date>[a-z]+\s+\d{1,2}(?:st|nd|rd|th)?,\s*\d{4})$
   title_offset: -1
   start_after: ^what.s on stage\?$
   stop_at: ^past events$
   default_time_text: 7:00 pm
+  near: {before: 1, after: 14, link_rx: 'blackspectrum\.com/(?!concertseries|theatre|cart|contact|about)[a-z0-9-]*(?:concert|show|brunch)', link_field: event_url}
+  detail_from_link: {price_rx: '(?:dinner and show|show only|brunch and show)\s*:?\s*\$\d+', ticket_rx: 'ovationtix\.com/\d+/production/\d+'}
 note: 'Concert Series page: title, then "Saturday, December 12th, 2026", then the blurb with "Dinner: 5PM" and "Show:
   7PM". Every listed concert says Show 7PM, so 7 pm is the default time (not read per show yet). Theatre productions are
   on other pages and not read.'

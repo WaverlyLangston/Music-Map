@@ -17,7 +17,7 @@ import json
 import re
 import html as _html
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from urllib.parse import urljoin, urlencode, urlsplit, parse_qsl, urlunsplit
 
 from bs4 import BeautifulSoup
@@ -648,7 +648,31 @@ def html(ctx: Ctx, cfg: dict) -> list[dict]:
                 items.append(it)
             if not pag.get("param") or len(items) == n0:
                 break
+    if cfg.get("weekly"):
+        items = expand_weekly(items)
     return detail_pass(ctx, cfg, items)
+
+
+WEEKLY_RX = re.compile(r"\bevery\s+(mon|tues|wednes|thurs|fri|satur|sun)day\b", re.I)
+
+
+def expand_weekly(items: list[dict]) -> list[dict]:
+    """Opt-in (`weekly: true`): a card dated "Every Monday" becomes one item per Monday left in the window."""
+    days = ["mon", "tues", "wednes", "thurs", "fri", "satur", "sun"]
+    out = []
+    for it in items:
+        m = WEEKLY_RX.search(it.get("date") or "")
+        if not m:
+            out.append(it)
+            continue
+        wd = days.index(m.group(1).lower())
+        d = max(WINDOW_START, date.today())
+        d += timedelta(days=(wd - d.weekday()) % 7)
+        while d <= WINDOW_END:
+            out.append({**it, "date": d.isoformat(), "source_event_id": f"{it.get('event_url') or it.get('title')}|{d}",
+                        "extras": {**(it.get("extras") or {}), "series": m.group(0)}})
+            d += timedelta(days=7)
+    return out
 
 
 # ------------------------------------------------------------------ tier 4 ---------
