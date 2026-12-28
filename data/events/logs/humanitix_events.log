@@ -14,26 +14,34 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 49,
+ "runtime_s": 66,
  "notes": "",
  "stats": {
   "urls": 25,
-  "requests": 25,
+  "requests": 31,
   "seen": 25,
-  "dropped_date_outside_window": 15,
-  "dropped_location_unknown": 1,
-  "kept": 9,
-  "scope_keep": 2,
-  "scope_borderline": 7
+  "dropped_date_outside_window": 17,
+  "dropped_location_unknown": 2,
+  "kept": 6,
+  "scope_borderline": 5,
+  "scope_keep": 1,
+  "image_ocr": {
+   "queued": 6,
+   "processed": 5,
+   "with_performers": 1,
+   "skipped_seen": 0,
+   "errors": 0
+  }
  },
  "fetch": {
   "fetched": 25,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47031342595",
- "finished_at": "2026-12-03T03:57:10+00:00"
+ "run_id": "52233321956",
+ "finished_at": "2026-12-28T05:42:29+00:00"
 }
------ humanitix_events done in 50s
-[commit] events: humanitix_events (run 47031342595)
+----- humanitix_events done in 66s
+[commit] events: humanitix_events (run 52233321956)
