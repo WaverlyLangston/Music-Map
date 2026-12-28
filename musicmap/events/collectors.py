@@ -608,13 +608,24 @@ def nycjazzrecord(ctx: EvCtx):
 
 
 # ---------------------------------------------------------------- Brooklyn Paper / amNY events (The Events Calendar API) --
-def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=False):
+def _tribe_by_day(ctx: EvCtx, base: str, name: str):
+    """These two calendars repeat page 1 whatever page is asked for, so only the window's first day was ever read
+    (QUEUE jf-5). One request per day reads the rest."""
+    seen: set = set()
+    for d in DAYS:
+        if ctx.out_of_time():
+            break
+        _tribe(ctx, base, name, span=(d.isoformat(), d.isoformat()), seen_ids=seen)
+
+
+def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=False, span=None, seen_ids: set | None = None):
     ctx.source_is_music = music  # general events calendar: music evidence must come from the listing
     page = 1
-    seen_ids = set()
+    a, b = span or (window.START, window.END)
+    seen_ids = set() if seen_ids is None else seen_ids
     while not ctx.out_of_time() and page <= 120:
         p = ctx.get(f"{base}/wp-json/tribe/events/v1/events", params={"per_page": 50, "page": page,
-                    "start_date": f"{window.START} 00:00:00", "end_date": f"{window.END} 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
+                    "start_date": f"{a} 00:00:00", "end_date": f"{b} 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
         if not p.ok:
             if p.status not in (400, 404):
                 ctx.notes.append(f"page {page} -> {p.status}")
@@ -623,8 +634,9 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
         ids = [e.get("id") for e in j.get("events", [])]
         if not ids or set(ids) <= seen_ids:
             break
+        fresh = [e for e in j["events"] if e.get("id") not in seen_ids]
         seen_ids |= set(ids)
-        for e in j.get("events", []):
+        for e in fresh:
             v = e.get("venue") or {}
             if isinstance(v, list):
                 v = v[0] if v else {}
@@ -660,13 +672,13 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
 @source("brooklynpaper_events", "aggregator", url="https://events.brooklynpaper.com/", tier="1",
         method="api (The Events Calendar REST: /wp-json/tribe/events/v1/events, collection window)")
 def brooklynpaper_events(ctx: EvCtx):
-    _tribe(ctx, "https://events.brooklynpaper.com", "brooklynpaper")
+    _tribe_by_day(ctx, "https://events.brooklynpaper.com", "brooklynpaper")
 
 
 @source("amny_events", "aggregator", url="https://events.amny.com/", tier="1", found_how="link on events.brooklynpaper.com",
         method="api (The Events Calendar REST, collection window)")
 def amny_events(ctx: EvCtx):
-    _tribe(ctx, "https://events.amny.com", "amny")
+    _tribe_by_day(ctx, "https://events.amny.com", "amny")
 
 
 @source("classicalvoice", "editorial", url="https://classicalvoiceamerica.org/events/", tier="1", found_how="web search (classical calendar)",
