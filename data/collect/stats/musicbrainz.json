@@ -7,19 +7,20 @@
  "method": "JSON dump place.tar.xz (latest), NYC by coords/area/address",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 85125,
- "observations": 2869,
- "runtime_s": 31,
- "notes": "dump 20261128-001001 place.tar.xz 152.1 MB; dump 20261128-001001",
+ "records_fetched": 85718,
+ "observations": 2887,
+ "runtime_s": 169,
+ "notes": "dump 20261226-001001 place.tar.xz 155.7 MB; dump 20261226-001001",
  "stats": {},
  "fetch": {
   "fetched": 2,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46787462985",
- "finished_at": "2026-12-02T01:29:16+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:48+00:00",
  "history": [
   {
    "run_id": "46787462985",
@@ -27,6 +28,13 @@
    "observations": 2869,
    "runtime_s": 31,
    "finished_at": "2026-12-02T01:29:16+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 2887,
+   "runtime_s": 169,
+   "finished_at": "2026-12-28T00:25:48+00:00"
   }
  ]
 }
