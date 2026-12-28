@@ -1,0 +1,71 @@
+{
+ "run_id": "52221930920",
+ "venue_id": "v_1e5d1aaec4a2",
+ "name": "SmallsLIVE (Smalls, Mezzrow, Jazzcultural)",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-28T04:27:08.458993+00:00",
+ "robots_disallowed_requests": 5,
+ "link_census": {
+  "pages": 400,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 469,
+ "robots_disallowed_urls": [
+  "https://www.smallslive.com/search/upcoming-ajax/",
+  "https://www.smallslive.com/search/upcoming-ajax/?page=2",
+  "https://www.smallslive.com/search/upcoming-ajax/?page=3",
+  "https://www.smallslive.com/search/upcoming-ajax/?page=4",
+  "https://www.smallslive.com/search/upcoming-ajax/?page=5"
+ ],
+ "observations": 1252,
+ "in_window": 1221,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 783,
+   "obs": 783,
+   "in_window": 752,
+   "error": null
+  },
+  {
+   "adapter": "bespoke",
+   "items": 469,
+   "obs": 469,
+   "in_window": 469,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.163,
+  "price_min": 0.037,
+  "performers": 0.6,
+  "ticket_url": 0.516,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "ticketweb_widget"
+ ],
+ "requests": 507,
+ "bytes": 37813550,
+ "seconds": 1015.4,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 507
+ },
+ "errors": [],
+ "health_flags": []
+}
