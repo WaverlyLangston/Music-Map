@@ -43,7 +43,7 @@ def shows(p):
 
 
 def pair(old, new):
-    m = {i: i for i in old if i in new and old[i]["v"] == new[i]["v"] and old[i]["date"] == new[i]["date"]}
+    m = {i: i for i in old if i in new and old[i]["v"] == new[i]["v"] and old[i]["date"] == new[i]["date"] and old[i].get("startAt") == new[i].get("startAt")}
     used = set(m.values())
     slot = defaultdict(list)
     for i, e in new.items():
@@ -55,7 +55,7 @@ def pair(old, new):
             for j in slot.get((e["v"], e["date"]), []):
                 s, st = sim(e, new[j]), e.get("startAt") == new[j].get("startAt")
                 if s >= 0.6 or (st and s >= 0.35):
-                    cand.append((s + 0.3 * st, i, j))
+                    cand.append((s + 0.5 * st + 0.2 * (i == j), i, j))
     for _, i, j in sorted(cand, reverse=True):
         if i not in m and j not in used:
             m[i] = j; used.add(j)
@@ -73,7 +73,7 @@ def md(rows, cols):
 
 def display(root):
     d = pd.read_parquet(Path(root) / "eventdisplay/event_display.parquet", columns=["event_id", "date", "n_sources", "sources", "displayable", "borough", "date_unconfirmed"])
-    return d[d.date.between(W["start"], W["end"])]
+    return d[d.date.isna() | d.date.between(W["start"], W["end"])]      # no confirmed date: date is empty
 
 
 def performance(snap, app, out):
@@ -108,7 +108,7 @@ def performance(snap, app, out):
     ch, fc = [], Counter()
     for i, j in m.items():
         diff = {k: (f(old[i]), f(new[j])) for k, f in FIELDS.items() if f(old[i]) != f(new[j])}
-        fc.update(diff)
+        fc.update(list(diff))
         if diff:
             ch.append(("changed", i, j, new[j], "; ".join(f"{k}: {a} -> {b}" for k, (a, b) in diff.items())))
     ad = [("added", None, j, e, "") for j, e in new.items() if j not in back]

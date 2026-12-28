@@ -246,9 +246,24 @@ def event_level(g: pd.DataFrame) -> dict | None:
                 also=", ".join(others))
 
 
+def every_window(out: Path, label: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Evidence and shows over every window on file. An earlier window that overlaps the current one gives only its
+    nights outside it, so a show is never counted from two runs (2026-12-28: a refresh of the same months)."""
+    label = label or window.label()
+    es, vs = [], []
+    for f in sorted((out / "events").glob("*.parquet")):
+        v, e = pd.read_parquet(f), pd.read_parquet(out / "evidence" / f.name)
+        if f.stem != label:
+            d = v.date.astype(str).str[:10]
+            v = v[(d < window.START.isoformat()) | (d > window.END.isoformat())]
+            e = e[e.event_id.isin(v.event_id)]
+        vs.append(v); es.append(e)
+    V = pd.concat(vs, ignore_index=True).drop_duplicates("event_id", keep="last")   # one id in two old windows: the later file
+    return pd.concat(es, ignore_index=True), V
+
+
 def assign():
-    E = pd.concat([pd.read_parquet(f) for f in sorted((OUT / "evidence").glob("*.parquet"))], ignore_index=True)
-    V = pd.concat([pd.read_parquet(f) for f in sorted((OUT / "events").glob("*.parquet"))], ignore_index=True)
+    E, V = every_window(OUT)
     cur = curated()
     ev_g = {e: x for e, g in E.groupby("event_id") if (x := event_level(g))}
     # GN4: performer sightings. An event's explicit genre is evidence for its headliner only.
