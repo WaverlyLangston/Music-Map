@@ -1,0 +1,57 @@
+{
+ "source": "resident_advisor",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://ra.co/graphql",
+ "found_how": "prompt list",
+ "method": "api (GraphQL endpoint the ra.co pages call; area 8 = New York; event pages themselves return 403)",
+ "robots": {
+  "ra.co": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 480,
+ "notes": "",
+ "stats": {
+  "requests": 241,
+  "seen": 721,
+  "kept": 553,
+  "scope_keep": 418,
+  "scope_borderline": 135,
+  "dropped_date_outside_window": 1,
+  "dropped_scope": 135,
+  "dropped_scope_generic_dj_without_live_music": 130,
+  "dropped_scope_always_out_dueling_pianos": 1,
+  "dropped_outside_nyc": 1,
+  "dup_in_run": 31,
+  "dropped_scope_always_out_karaoke": 1,
+  "dropped_scope_exclusion_signals_without_live_music": 3,
+  "image_ocr": {
+   "queued": 178,
+   "processed": 131,
+   "with_performers": 73,
+   "skipped_seen": 3,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 66,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T01:01:00+00:00",
+ "history": [
+  {
+   "run_id": "52197961021",
+   "status": "done",
+   "runtime_s": 480,
+   "finished_at": "2026-12-28T01:01:00+00:00",
+   "kept": 553
+  }
+ ]
+}
