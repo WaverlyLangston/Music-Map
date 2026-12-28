@@ -1,6 +1,15 @@
 
 ===== eventbrite =====
-[commit] events: eventbrite partial (200 kept, run 49735155551)
+[commit] events: eventbrite partial (400 kept, run 52210467030)
+[commit] events: eventbrite partial (800 kept, run 52210467030)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
   warnings.warn(
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
@@ -28,42 +37,47 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 6070,
- "notes": "377 new organizers queued for the next run",
+ "runtime_s": 4496,
+ "notes": "271 new organizers queued for the next run",
  "stats": {
-  "requests": 2954,
-  "organizers_with_more_upcoming": 31,
-  "organizers": 322,
-  "event_urls": 2465,
-  "event_page_fail": 44,
-  "seen": 2421,
-  "dropped_date_outside_window": 2115,
-  "kept": 241,
-  "scope_borderline": 198,
-  "scope_keep": 43,
-  "dropped_outside_nyc": 34,
-  "dropped_location_unknown": 5,
-  "dropped_no_date": 15,
-  "dropped_scope": 11,
-  "dropped_scope_exclusion_signals_without_music": 11,
-  "organizers_found_on_event_pages": 377,
+  "requests": 2236,
+  "organizers_with_more_upcoming": 40,
+  "organizers": 320,
+  "event_urls": 1392,
+  "seen": 1389,
+  "dropped_date_outside_window": 248,
+  "kept": 897,
+  "scope_keep": 256,
+  "scope_borderline": 641,
+  "dropped_scope": 142,
+  "dropped_scope_exclusion_signals_without_music": 88,
+  "dropped_scope_generic_dj_without_live_music": 44,
+  "dup_in_run": 43,
+  "dropped_outside_nyc": 49,
+  "dropped_location_unknown": 1,
+  "event_page_fail": 3,
+  "dropped_no_date": 9,
+  "dropped_scope_always_out_karaoke": 7,
+  "dropped_scope_always_out_trivia": 2,
+  "dropped_scope_always_out_dueling_pianos": 1,
+  "organizers_found_on_event_pages": 271,
   "image_ocr": {
-   "queued": 195,
-   "processed": 166,
-   "with_performers": 72,
-   "skipped_seen": 28,
+   "queued": 694,
+   "processed": 521,
+   "with_performers": 246,
+   "skipped_seen": 76,
    "errors": 0
   }
  },
  "fetch": {
-  "fetched": 2787,
+  "fetched": 1712,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49735155551",
- "finished_at": "2026-12-16T08:10:44+00:00"
+ "run_id": "52210467030",
+ "finished_at": "2026-12-28T03:52:29+00:00"
 }
------ eventbrite done in 6070s
-[commit] events: eventbrite (run 49735155551)
+----- eventbrite done in 4496s
+[commit] events: eventbrite (run 52210467030)
