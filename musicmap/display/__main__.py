@@ -26,10 +26,12 @@ def main(argv):
             run(int(m.group(1) or 0), int(m.group(2) or 1))
         elif step == "build":
             from .build import run
-            import atexit
             from ..venuefix.__main__ import apply as _venuefix
-            atexit.register(_venuefix)    # curated venue corrections (data/curated/venues.csv) go on top
+            from . import carry
+            prior = carry.stash()        # the display table this build replaces
             run()
+            carry.run(prior)             # VC1-VC4: details confirmed before stay unless better supported
+            _venuefix()    # curated venue corrections (data/curated/venues.csv) go on top
         elif step == "review":
             from .review import sample
             sample()

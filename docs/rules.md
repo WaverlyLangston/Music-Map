@@ -55,6 +55,10 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | V8 | T | Show thresholds: name 0.68, address 0.70, phone 0.75, website 0.75, pin 0.70. | `data/display/review/thresholds.json` | 2026-12-03 |
 | V9 | F | Privacy: a DIY "DM for address" withholds the address (borough only, no pin). Organisation-only venues whose only addresses come from registries are not shown. Person names are not shown as venue names. | `musicmap/display/` | 2026-12-03 |
 | V10 | D | Core venue = open music candidate with a confident name, address and pin. | `musicmap/core.py` | 2026-12-05 |
+| VC1 | F | A shown name, address (with its pin), phone or website stays when a rebuild shows nothing or something it trusts less. A value the rebuild trusts at least as much replaces it. | `musicmap/display/carry.py` | 2026-12-28 |
+| VC2 | F | A venue whose name and address were shown before stays a music venue and stays in the display table. | `musicmap/display/carry.py` | 2026-12-28 |
+| VC3 | F | A venue with upcoming shows is open: its accepted reader lists some, or two or more listing sites do. | `musicmap/display/carry.py` | 2026-12-28 |
+| VC4 | F | The word "closed" on a page or in an article does not close a venue by itself; lapsed licences and "permanently closed" records do. Changes under VC1-VC4 are listed in `data/display/review/carried.csv`. | `musicmap/display/carry.py` | 2026-12-28 |
 
 ## E — Events ([docs/events/](events/README.md))
 

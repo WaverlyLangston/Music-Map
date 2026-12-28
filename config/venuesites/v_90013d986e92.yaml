@@ -1,7 +1,7 @@
 # Xanadu: genre round draft (hip hop / DIY). Not vetted; check in a browser that opens DICE (duet).
 venue_id: v_90013d986e92
 name: "Xanadu"
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2
 sources:
@@ -9,5 +9,8 @@ sources:
   tier: 2
   url_role: venue_ticketing
   dice_slug: xanadu-5knl
+  exclude_title_all: '^(?:xanadu day disco|sunday afterglow|weekend warm-up)\b'
+  drop_performers: '^(?:skate session|all ages skate)$'
   detail: true
 note: 'DICE venue page dice.fm/venue/xanadu-5knl; events from the page''s Next.js data, lineup/doors/age/price from each event page. Genre round pre-build 2026-12-21 for a duet check.'
+# 2026-12-28: open skate sessions (day disco, afterglow, warm-up) name no act and are left out; DICE shows 30 events at most.

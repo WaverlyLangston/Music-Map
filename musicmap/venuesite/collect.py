@@ -252,6 +252,12 @@ def run_one(vid: str, offline: bool = False) -> dict:
             kt = s.get("exclude_keep_text")
             items = [it for it in items if not re.search(s["exclude_title_all"], it.get("title") or "", re.I)
                      or (kt and re.search(kt, (it.get("title") or "") + " " + (it.get("description") or ""), re.I))]
+        if s.get("drop_performers"):
+            # opt-in (2026-12-28): lineup entries that are not acts ("Skate Session", "Swing DJ") on a ticketing page
+            for it in items:
+                if it.get("performers"):
+                    it["performers"] = [p for p in it["performers"] if not re.search(
+                        s["drop_performers"], (p.get("name") if isinstance(p, dict) else str(p)) or "", re.I)] or None
         act_links(items)
         dis = set(ctx.disallowed)
         for it in items:
