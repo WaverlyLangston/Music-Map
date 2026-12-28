@@ -161,12 +161,14 @@ def build():
                                           value_b=hhmm(xb[0]), gap=float(gp), type=typ,
                                           seller=ref["source"] if isinstance(ref["seller"], str) else None, seller_supports=sup))
     # cross-event date-conflict candidates (rules flagged, not merged)
+    oi = o.set_index("obs_id")
     for r in d[d.decision == "date_conflict"].itertuples(index=False):
-        a, b = o.set_index("obs_id").loc[r.l], o.set_index("obs_id").loc[r.r]
-        conf_rows.append(dict(event_id=ev_of[r.l] if ev_of[r.l] == ev_of[r.r] else None, field="date",
-                              obs_a=r.l, obs_b=r.r, source_a=a.source, source_b=b.source, value_a=a.night,
-                              value_b=b.night, gap=float((pd.Timestamp(a.night) - pd.Timestamp(b.night)).days * 1440),
-                              type="unmerged_candidate", seller=None, seller_supports=None))
+        a, b = oi.loc[r.l], oi.loc[r.r]
+        for e in dict.fromkeys((ev_of[r.l], ev_of[r.r])):      # ED9: flag the event on each side
+            conf_rows.append(dict(event_id=e, field="date",
+                                  obs_a=r.l, obs_b=r.r, source_a=a.source, source_b=b.source, value_a=a.night,
+                                  value_b=b.night, gap=float((pd.Timestamp(a.night) - pd.Timestamp(b.night)).days * 1440),
+                                  type="unmerged_candidate", seller=None, seller_supports=None))
     conf = pd.DataFrame(conf_rows)
     conf.to_parquet(OUT / "date_conflicts.parquet", index=False)
 

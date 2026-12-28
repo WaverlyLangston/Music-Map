@@ -150,15 +150,15 @@ def run():
                 "nonmatch", "unsure")):
             C.add_cannot(r.l, r.r)
     # edges strongest-first
-    m = d[d.decision.isin(["match", "date_conflict"])].copy()
-    m = m[(m.decision == "match") | m.link]          # date conflicts merge only through a shared event link
+    # ED9 (Waverly, 2026-12-28): dates must agree for a match. Listings that share a link or an act but name different
+    # nights are never one event; both sides are flagged (merge.py) and stay off the map unless a ticket page confirms.
+    m = d[d.decision == "match"].copy()
     m["s"] = m.party.map(STRENGTH).fillna(5)
     m["w"] = -m.p_cal.fillna(1.0)
     m = m.sort_values(["s", "w"])
     splits = []
     for r in m.itertuples(index=False):
-        allow = bool(r.link) or r.party in ("key",)
-        why = C.union(r.l, r.r, allow_night=allow, explicit=r.party in ("key", "link", "claude", "rule_ws"),
+        why = C.union(r.l, r.r, allow_night=False, explicit=r.party in ("key", "link", "claude", "rule_ws"),
                       ignore_plat=str(r.dreason).startswith("same-source double listing"))
         if why not in (None, "same"):
             splits.append(dict(l=r.l, r=r.r, party=r.party, decision="split", reason=why))
