@@ -1,0 +1,305 @@
+[
+ {
+  "venue_id": "v_6e3b29884ee3",
+  "name": "Trinity Lutheran Church",
+  "site_shows": 1,
+  "captured": 1,
+  "missing": [],
+  "rows_checked": 1,
+  "fields_checked": 8,
+  "field_errors": [],
+  "blanks_site_has": [
+   {
+    "date": "2027-02-07",
+    "title": "New Amsterdam String Band",
+    "field": "performers",
+    "ours": null,
+    "site": "New Amsterdam String Band"
+   }
+  ],
+  "verdict": "fix",
+  "note": "Only problem is the blank performer. Ticket link: the page offers 5bmf.org for details, not a direct ticket page."
+ },
+ {
+  "venue_id": "v_a6e6238f1ec0",
+  "name": "Advent Lutheran Church",
+  "site_shows": 2,
+  "captured": 2,
+  "missing": [],
+  "rows_checked": 2,
+  "fields_checked": 16,
+  "field_errors": [],
+  "blanks_site_has": [
+   {
+    "date": "2027-01-11",
+    "title": "Harlem Quartet & Aldo López-Gavilán, piano",
+    "field": "start",
+    "ours": null,
+    "site": "19:30 (https://www.musicmondays.org/about: all concerts begin at 7:30 PM)"
+   },
+   {
+    "date": "2027-02-22",
+    "title": "Ariadne Greif, Seth Parker Woods & Conor Hanick",
+    "field": "start",
+    "ours": null,
+    "site": "19:30 (https://www.musicmondays.org/about: all concerts begin at 7:30 PM)"
+   }
+  ],
+  "verdict": "fix",
+  "note": "Time is on the About page only, not the home or event pages. January event page has an on-page #reserve button for Eventbrite tickets, but no Eventbrite address was visible, so the blank ticket link was not counted as a miss. Home page was a stored copy from 2026-12-27."
+ },
+ {
+  "venue_id": "v_3d0bca5ab67c",
+  "name": "Black Spectrum Theater Co.",
+  "site_shows": 1,
+  "captured": 1,
+  "missing": [],
+  "rows_checked": 1,
+  "fields_checked": 8,
+  "field_errors": [],
+  "blanks_site_has": [
+   {
+    "date": "2027-02-06",
+    "title": "Kings & Queens of R&B",
+    "field": "ticket_url",
+    "ours": null,
+    "site": "https://ci.ovationtix.com/31625/production/1284423"
+   }
+  ],
+  "verdict": "fix",
+  "note": "Everything else right. MLK celebration (Jan 18) gives no mention of music; plays and monologue slam rightly left out."
+ },
+ {
+  "venue_id": "v_f2847b0a29ca",
+  "name": "Christ and St. Stephen's Church",
+  "site_shows": 1,
+  "captured": 1,
+  "missing": [],
+  "rows_checked": 1,
+  "fields_checked": 8,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "accept",
+  "note": "Page says Monday, January 11 without a year in text; the weekday fits 2027. Blank performers accepted: no players named, though the title names the presenter North/South Consonance."
+ },
+ {
+  "venue_id": "v_a5f335684ccc",
+  "name": "The Church of Saint Mary the Virgin",
+  "site_shows": 2,
+  "captured": 2,
+  "missing": [],
+  "rows_checked": 2,
+  "fields_checked": 16,
+  "field_errors": [],
+  "blanks_site_has": [
+   {
+    "date": "2027-02-11",
+    "title": "Miller Theatre/Quince Ensemble",
+    "field": "performers",
+    "ours": null,
+    "site": "Quince Ensemble"
+   },
+   {
+    "date": "2027-02-20",
+    "title": "New York Repertory Orchestra",
+    "field": "performers",
+    "ours": null,
+    "site": "New York Repertory Orchestra"
+   }
+  ],
+  "verdict": "fix",
+  "note": "No times or prices on the page, so those blanks are right. Scope question, not counted as missing: 'Offerings' on 2027-02-19 is deliberately filtered out; its own site calls it a three-act experimental performance series that includes some music. 'Paint My Eyes' is a play, rightly out. Stored copy from 2026-12-27."
+ },
+ {
+  "venue_id": "v_fd27180353af",
+  "name": "The RAT NYC",
+  "site_shows": 0,
+  "captured": 1,
+  "missing": [],
+  "rows_checked": 1,
+  "fields_checked": 8,
+  "field_errors": [
+   {
+    "date": "2027-01-08",
+    "title": "🥂 NEW YEAR INDIE NIGHT! 😂",
+    "field": "is_live_music",
+    "ours": "live-music show",
+    "site": "comedy-team night (https://crowdwork.com/e/new-year-indie-night)"
+   }
+  ],
+  "blanks_site_has": [
+   {
+    "date": "2027-01-08",
+    "title": "🥂 NEW YEAR INDIE NIGHT! 😂",
+    "field": "price",
+    "ours": null,
+    "site": "Pay What You Want (on the ticket page, moot if the row is dropped)"
+   }
+  ],
+  "verdict": "fix",
+  "note": "The one row is a false positive: 'indie' here means independent comedy teams. Drop it and remove 'indie' from include_title (the ticket page also lists a 2027-02-17 date). No live-music show identified, but the event list gives titles and times only, runs only to Jan 9, and has unexpanded '+1 more' entries on Dec 31 and Jan 6. Stored copy from 2026-12-27 morning."
+ },
+ {
+  "venue_id": "v_b71fc643f8dd",
+  "name": "Flairmaison Bar and Lounge",
+  "site_shows": 10,
+  "captured": 9,
+  "missing": [
+   {
+    "date": "2027-01-02",
+    "start": "21:00",
+    "title": "Mob Wives & Bosses – New Year 2027 Glamour & Mob Boss Energy",
+    "performers": [
+     "DJ Lena",
+     "DJ Mary Mac"
+    ],
+    "price": "$20 advance",
+    "url": "https://flairmaison.com/event/mob-wives-bosses-new-year-2027/",
+    "why": "'Music By: DJ Lena & DJ Mary Mac' is in the page body, not the title"
+   }
+  ],
+  "rows_checked": 9,
+  "fields_checked": 72,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "fix",
+  "note": "All 9 LoFi Jazz rows right against a weekly rule with no end date. Scope question, not counted: Ladies Night, every Thursday 22:00 (9 Thursdays in window), page says live DJ sets, no DJ named. New Year's Eve Ball and Tech Social mention only 'great music', so not counted. General Resy reservation link exists; not a ticket link."
+ },
+ {
+  "venue_id": "v_d2ecd9e6a7d9",
+  "name": "Brooklyn Society for Ethical Culture",
+  "site_shows": 3,
+  "captured": 1,
+  "missing": [
+   {
+    "date": "2026-12-27",
+    "start": "11:00",
+    "title": "Kwanzaa 2026 at Brooklyn Ethical: Rhythm, Roots & the Karamu Feast",
+    "performers": [
+     "Atiba Kwabena Wilson",
+     "DuPree",
+     "Barry Kornhauser"
+    ],
+    "url": "https://bsec.org/events/kwanzaa2026/",
+    "why": "live music billed; title has no filter word. Already over by the time of the check, so low impact"
+   },
+   {
+    "date": "2027-02-03",
+    "start": "19:00",
+    "title": "Monthly Community Song Sharing",
+    "url": "https://bsec.org/events/monthly-community-song-sharing/",
+    "why": "inferred from the page's rule '1st Wednesday of every month'; only the Jan 6 date is printed"
+   }
+  ],
+  "rows_checked": 1,
+  "fields_checked": 8,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "fix",
+  "note": "The captured row is right; site gives no set price, only a discretionary collection. The public list shown ended at Jan 7 behind a 'Load More' button, so later one-off concerts could not be checked."
+ },
+ {
+  "venue_id": "v_ff395800e29b",
+  "name": "Hostos Center for the Arts & Culture",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "Borderline: Forces of Nature Dance Theatre's Kwanzaa celebration, 2026-12-27 15:00, billed as dance, music and storytelling; a dance show, no musicians named, already over. Last listed event is Jan 23 (puppetry)."
+ },
+ {
+  "venue_id": "v_19ca32996582",
+  "name": "Symphony Space",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "Jan-Feb listings are film, theatre screenings, literature and comedy; next music listed is April. The January calendar page would not open, so visiting-presenter concerts could not be ruled out. Stored copies from Dec 21 and 27."
+ },
+ {
+  "venue_id": "v_389ac8c7e7e8",
+  "name": "St. Monica-St. Elizabeth of Hungary",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "Series goes from Dec 11, 2026 to April."
+ },
+ {
+  "venue_id": "v_f5238798bc2f",
+  "name": "Zürcher Gallery",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "Latest concert listed is Dec 10, 2026."
+ },
+ {
+  "venue_id": "v_b7cbd9b92112",
+  "name": "Kvartira Books",
+  "site_shows": 0,
+  "captured": 5,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "Per the coordinator, the 5 rows (4 lessons, 1 stand-up) are being dropped and were not field-checked; captured is their count before the drop. Feed holds 50 events from Jan 2 to Feb 6: talks, readings, films, lessons and toddler music classes, no real concert. Feed may be capped at 50, so Feb 7-28 is unconfirmed."
+ },
+ {
+  "venue_id": "v_a4ac7ccf4ad2",
+  "name": "The Urbane Arts Club",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "Borderline, not counted: New Year Salon 2027, 2027-01-15 19:00, free with RSVP, literary readings and music, line-up not announced (https://www.urbanebrooklyn.com/event-details-registration/new-year-salon-2027). Jazz & Gin returns March 2027. A 'Load More' button hides further items. Stored copy from 2026-12-27."
+ },
+ {
+  "venue_id": "v_5fc9d2a6d86e",
+  "name": "The Red Room at KGB",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "could_not_check",
+  "note": "Pages opened were undated stored copies; the events page appears to be from 2018-19 and the home page has no calendar. Current listings not seen, so 0 rows is neither confirmed nor contradicted."
+ },
+ {
+  "venue_id": "v_d85aa9a10a2c",
+  "name": "Irish Repertory Theatre",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "could_not_check",
+  "note": "What's-on page returned a server error on both real attempts; the home page copy lists no shows."
+ }
+]
