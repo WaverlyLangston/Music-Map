@@ -52,3 +52,20 @@ def test_archived_nights_fill_the_gap_before_the_window():
            "performers": {}}
     assert x.add_archived(live, [old], "2026-12-16", "2027-01-01") == 1
     assert [e["id"] for e in live["events"]] == ["b", "a"] and live["venues"] == [{"id": "v1"}]
+
+
+YEARLESS = ("from musicmap.venuesite.extract import parse_start as p; "
+            "print(*[p(x)[0] for x in ('Fri Jan 15', 'January 15 8:00 pm', 'Dec 31', 'Sunday, November 1', 'Feb 6', "
+            "'Thu Jan 15', 'Jan 15, 2026', '2027-02-01T20:00')])")
+
+
+def test_a_date_without_a_year_fits_a_window_across_new_year():
+    out = _run(YEARLESS, MUSICMAP_START="2026-12-27", MUSICMAP_END="2027-02-28").split()
+    assert out == ["2027-01-15", "2027-01-15", "2026-12-31", "2026-11-01", "2027-02-06",
+                   "2026-01-15",      # January 15 was a Thursday in 2026: an old listing
+                   "2026-01-15", "2027-02-01"]
+
+
+def test_a_date_without_a_year_in_a_one_year_window():
+    out = _run(YEARLESS, MUSICMAP_START="2027-01-01", MUSICMAP_END="2027-02-28").split()
+    assert out[:3] == ["2027-01-15", "2027-01-15", "2026-12-31"] and out[4] == "2027-02-06"

@@ -17,6 +17,7 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
+from ... import window
 from ..extract import WINDOW_END, WINDOW_START
 
 VERSION = 2
@@ -76,9 +77,7 @@ def detail(body: str, url: str, fetched_at: str | None) -> list[dict]:
         d = re.sub(r"\D", "", dy.get_text())
         if not (m and d):
             continue
-        y = year or WINDOW_START.year
-        if year is None and m < WINDOW_START.month:
-            y += 1
+        y = year or window.year_for(m, int(d))
         t = re.search(r"\d{1,2}(?::\d\d)?\s*[AP]M", tm.get_text(" ", strip=True), re.I) if tm else None
         own = s.select_one("a.tickets[href]")
         rows.append({"title": title, "subtitle": h2.get_text(" ", strip=True) if h2 else None,

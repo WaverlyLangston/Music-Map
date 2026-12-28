@@ -99,7 +99,8 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
             ev = {"source_event_id": o.obs_id, "source_url": o.event_url or o.source_url, "fetch_method": f"venue_site:{o.adapter}",
                   "title": (getattr(o, "event_name", None) or o.title), "date": evdate, "start": start,
                   "doors": f"{o.date}T{o.doors_local}:00" if isinstance(o.doors_local, str) else None,
-                  "end": None, "status": o.status_raw or (o.status if o.status not in (None, "scheduled") else None),
+                  "end": None, "status": (None if o.status == "scheduled" and "eventrescheduled" in str(o.status_raw).lower() else
+                             o.status_raw or (o.status if o.status not in (None, "scheduled") else None)),
                   "description": o.description_excerpt, "age": o.age_restriction or o.age_raw,
                   "ticket_url": o.ticket_url, "ticket_platform": o.ticket_platform,
                   "price_min": o.price_min, "price_max": o.price_max, "currency": o.currency,
