@@ -14,26 +14,31 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 5,
+ "runtime_s": 227,
  "notes": "",
  "stats": {
-  "requests": 3,
-  "seen": 32,
-  "kept": 17,
-  "scope_borderline": 16,
-  "scope_keep": 1,
+  "requests": 114,
+  "seen": 173,
+  "kept": 129,
+  "scope_borderline": 75,
+  "scope_keep": 54,
   "dup_in_run": 15,
-  "pages": 3
+  "pages": 2,
+  "dropped_scope": 29,
+  "dropped_scope_exclusion_signals_without_music": 25,
+  "dropped_scope_always_out_karaoke": 2,
+  "dropped_scope_always_out_trivia": 1,
+  "dropped_scope_generic_dj_without_live_music": 1
  },
  "fetch": {
-  "fetched": 3,
+  "fetched": 114,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52197961021",
- "finished_at": "2026-12-28T00:53:01+00:00"
+ "run_id": "52198730921",
+ "finished_at": "2026-12-28T01:03:22+00:00"
 }
------ brooklynpaper_events done in 5s
-[commit] events: brooklynpaper_events (run 52197961021)
+----- brooklynpaper_events done in 227s
+[commit] events: brooklynpaper_events (run 52198730921)
