@@ -48,7 +48,7 @@ def merge(old: pd.DataFrame, new: pd.DataFrame, seen: pd.DataFrame | None = None
     m = match(old, new)
     first = dict(zip(old.obs_id, old.fetched_at))
     if seen is not None and len(seen):
-        first.update({o: f for o, f in zip(seen.obs_id, seen.first_seen) if o in first})
+        first.update(zip(seen.obs_id, seen.first_seen))     # also for sources merged by an earlier call
     ids = new.obs_id.astype(object).copy()
     for n, o in m.items():
         ids.iat[n] = old.at[o, "obs_id"]

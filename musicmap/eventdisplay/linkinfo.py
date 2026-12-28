@@ -96,7 +96,7 @@ def soft_dead(rec) -> str | None:
     """LK3: a page that answered but says it is gone (or is a white-label page, LK1). rec: a link check row."""
     if not rec or not enabled():
         return None
-    url = rec.get("final_url") or rec.get("url") or ""
+    url = next((x for x in (rec.get("final_url"), rec.get("url")) if isinstance(x, str) and x), "")   # not NaN
     if WHITE_LABEL_RX.match(str(url)) or WHITE_LABEL_RX.match(str(rec.get("url") or "")):
         return "white-label page: event URL does not exist"
     titles = [x.strip() for x in (rec.get("page_title"), rec.get("og_title")) if isinstance(x, str) and x.strip()]
