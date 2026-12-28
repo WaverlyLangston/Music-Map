@@ -55,8 +55,8 @@ Same show in both: 3281 · added 1274 · dropped 122 · changed in at least one 
 | Five Spot Jazz | 15 | 31 | 22 | 6 |
 | Smalls Jazz Club | 279 | 294 | 21 | 6 |
 | David Geffen Hall | 8 | 22 | 14 | 0 |
-| The Red Lion | 165 | 178 | 13 | 0 |
 | Kato Sake Works | 1 | 14 | 14 | 1 |
+| The Red Lion | 165 | 178 | 13 | 0 |
 | Jupiter Disco | 0 | 13 | 13 | 0 |
 | Brooklyn Music Kitchen | 22 | 34 | 12 | 0 |
 

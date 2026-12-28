@@ -1,0 +1,3 @@
+Every listing site was asked again once on 2026-12-28 (run 52375561776). Still refused: AXS, Bachtrack, Bandsintown, See Tickets' main site, Tixr, OvationTix, Shotgun, Jazz Near You, Music of Our Desire, two Substack newsletters, Eventbrite's search page (organizer pages work) and Resident Advisor's web pages (its public endpoint works). BrooklynVegan's show list did not answer.
+
+**Newly open:** TicketWeb's search and venue pages answered normally with show data (on December 3 they returned an error). There is no reader for them yet; single TicketWeb event pages are still refused after a while.

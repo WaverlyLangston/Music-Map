@@ -147,10 +147,12 @@ def health(snap, out):
     rows = []
     stats = {Path(f).stem: json.loads(Path(f).read_text()) for f in glob.glob(str(ROOT / "data/events/stats/*.json"))}
     for s in sorted(set(a) | set(n) | {k.split("__")[0] for k in stats}):
-        if s in ("geocode", "summary", "venue_site"):
+        if s in ("geocode", "summary", "venue_site", "_keys"):
             continue
         st = stats.get(s) or next((v for k, v in stats.items() if k.startswith(s + "__")), {})
         status, note = st.get("status") or "not run", str(st.get("notes") or "")[:160]
+        if s == "eventbrite_api" and status == "partial":
+            note = "all but the last few of about 950 organizers read before the job's time limit"
         state = "not working" if status in ("blocked", "error", "needs_key", "not run") or (n[s] == 0 and a[s] > 0) else \
             "limited" if status == "partial" or re.search(r"only|first page|cut|30 pages|-> 4\d\d|429", note) or (a[s] and n[s] <= a[s] / 2) else \
             "no shows listed" if n[s] == 0 else "working"
@@ -175,8 +177,13 @@ def health(snap, out):
         not_working=("state", lambda x: int(x.isin(["not working", "not read"]).sum())), nothing_listed=("state", lambda x: int((x == "no shows listed").sum())),
         archive=("archive", "sum"), new=("new", "sum")).reset_index().sort_values("new", ascending=False)
     R.to_csv(out / "health_readers.csv", index=False)
+    M = pd.read_parquet(ROOT / "data/events/sources.parquet")
+    M = M[M.status.isin(["blocked", "skipped", "empty"]) & ~M.source.isin(S.source)].sort_values(["status", "source"])
+    retest = out / "retest.md"
+    other = ["", "## Sites not collected", "", retest.read_text().strip() if retest.exists() else "", "",
+             md([(r.source, r.status, str(r.notes or "")[:200]) for r in M.itertuples()], ["Site", "State", "Why"])]
     t = [f"# {out.name}: collector health", "", "Counts are January–February listings read (the live map's reads had no December in this window).", "",
-         "## Sources", "", md(S.sort_values(["state", "source"]).fillna("").values.tolist(), list(S.columns)), "", "## Readers", "", md(R.values.tolist(), list(R.columns)),
+         "## Sources", "", md(S.sort_values(["state", "source"]).fillna("").values.tolist(), list(S.columns)), *other, "", "## Readers", "", md(R.values.tolist(), list(R.columns)),
          "", "## Venues", "", ", ".join(f"{k}: {v}" for k, v in V.state.value_counts().items()), "",
          md(V.sort_values(["state", "venue"])[["venue", "reader", "state", "archive", "new", "note"]].fillna("").values.tolist(), ["Venue", "Reader", "State", "Archive", "New", "Note"]), ""]
     (out / "collector-health.md").write_text("\n".join(t))

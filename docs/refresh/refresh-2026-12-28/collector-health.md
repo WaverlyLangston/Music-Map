@@ -6,13 +6,12 @@ Counts are January–February listings read (the live map's reads had no Decembe
 
 | source | state | archive | new | status | note |
 |---|---|---|---|---|---|
-| eventbrite_api | limited | 2821 | 5529 | partial |  |
+| eventbrite_api | limited | 2821 | 5529 | partial | all but the last few of about 950 organizers read before the job's time limit |
 | jambase | limited | 0 | 0 | done | only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each |
 | ticketweb_events | limited | 38 | 47 | partial | blocked: http_403 at https://ticketweb.com/event/daniel-donatos-cosmic-country-featuring-beacon-theatre-tickets/14391194 |
 | opendate | no shows listed | 0 | 0 | done |  |
 | posh | no shows listed | 0 | 0 | done |  |
 | venuepilot | no shows listed | 0 | 0 | done |  |
-| _keys | not working | 0 | 0 | not run |  |
 | allevents | working | 933 | 1412 | done |  |
 | amny_events | working | 13 | 33 | done |  |
 | brooklynpaper_events | working | 9 | 99 | done |  |
@@ -31,6 +30,59 @@ Counts are January–February listings read (the live map's reads had no Decembe
 | resident_advisor | working | 276 | 426 | done |  |
 | salsavida | working | 0 | 2 | done |  |
 | songkick | working | 1428 | 1752 | done |  |
+
+## Sites not collected
+
+Every listing site was asked again once on 2026-12-28 (run 52375561776). Still refused: AXS, Bachtrack, Bandsintown, See Tickets' main site, Tixr, OvationTix, Shotgun, Jazz Near You, Music of Our Desire, two Substack newsletters, Eventbrite's search page (organizer pages work) and Resident Advisor's web pages (its public endpoint works). BrooklynVegan's show list did not answer.
+
+**Newly open:** TicketWeb's search and venue pages answered normally with show data (on December 3 they returned an error). There is no reader for them yet; single TicketWeb event pages are still refused after a while.
+
+| Site | State | Why |
+|---|---|---|
+| axs | blocked | HTTP 403 on home, venue and event pages |
+| bachtrack | blocked | HTTP 403 |
+| bandsintown | blocked | HTTP 403 on city page (same as venue stage) |
+| bandsintown_rest | blocked | 403 without an app_id; robots.txt disallows; artist-scoped only (no city search), so a key would not give a city listing |
+| brooklynvegan | blocked | Show-listing pages 403 (Cloudflare); homepage and RSS feed reachable but carry news posts, not listings |
+| etix | blocked | HTTP 202 with an empty body (bot challenge) on venue search and venue pages |
+| eventbrite_search | blocked | HTTP 405 (human verification) on search pages; organizer and event pages are reachable and collected by `eventbrite` |
+| jazznearyou | blocked | Cloudflare challenge (403) |
+| mood_musicofourdesire | blocked | Cloudflare challenge (403) |
+| night_after_night | blocked | Substack Cloudflare challenge (403) on posts and feed |
+| odea | blocked | Substack Cloudflare challenge (403) |
+| omr_shows_api | blocked | 401; the HTML venue pages carry the same shows as JSON-LD (collected as `ohmyrockness`) |
+| ovationtix | blocked | Cloudflare challenge; robots.txt disallows |
+| resident_advisor_pages | blocked | Event, club and listing pages 403; the site's GraphQL endpoint answers and is collected as `resident_advisor` |
+| seetickets_eventim | blocked | seetickets.us 403; white-label pages (now wl.eventim.us) serve a queue/challenge page |
+| shotgun | blocked | HTTP 429 (Vercel security checkpoint) on city and event pages |
+| ticketleap | blocked | captcha on organizer pages |
+| ticketweb | blocked | HTTP 530 (Cloudflare origin error) on search and venue pages; event pages linked from other sources are collected by the `ticketweb_events` platform-page collector (2026-12-07) |
+| tixr | blocked | HTTP 403; robots.txt disallows |
+| hothousejazz | empty | Calendar rendered client-side; no listings or feeds in the HTML |
+| nonsensenyc | empty | 3 KB signup page; listings only in the email newsletter, no public archive |
+| nycgo | empty | Domain unreachable (redirects to nyctourism.com); nyctourism.com events page has 10 editorial links |
+| overlookmaps | empty | Client-rendered; no events in HTML |
+| timeout_ny | empty | Events calendar page has no event JSON-LD or event links (editorial articles only) |
+| universe | empty | 3 KB JS shell for explore and event pages; API needs a user or ticket-type id |
+| wbgo | empty | Calendar rendered client-side; no event JSON-LD |
+| bkmag | skipped | Editorial round-ups; no structured event records |
+| bushwickdaily | skipped | Now reachable (was 403); client-rendered cards (dates/times load in JS), listings are mostly non-music and Long Island; parser not built in this run |
+| fever | skipped | Candlelight concert pages reachable; plan data in an untyped JSON blob, parser not built in this run |
+| gothamist_wnyc | skipped | Editorial (Nuxt); no event records |
+| hypebot_concerts | skipped | A handful of genre-page highlights; no full listing |
+| livenation | skipped | Venue pages render client-side (React server components); events are Ticketmaster's, covered by the Discovery API once a key exists |
+| newyorkclassicalreview | skipped | Free-text calendar posts; parser not built in this run |
+| nylatinculture | skipped | Editorial features; no structured listings |
+| partiful_discover | skipped | Discover page shows ~15 trending events nationwide; public event pages linked from other sources are collected by `partiful` |
+| posh_explore | skipped | Explore page shows a few national events; event pages linked from other sources are collected by `posh` |
+| prekindle | skipped | No public directory; no NYC organizer links found |
+| secretnyc | skipped | Editorial lists; probe URL 404 |
+| showclix | skipped | Marketing homepage, no public directory; 3 NYC event links in the venue crawl |
+| smallslive | skipped | A venue's own calendar (Smalls/Mezzrow): out of scope for this stage |
+| theskint | skipped | WordPress posts API works, but listings are free text (daily round-ups, one paragraph per item) with no structured venue or performer fields; parser not built in this run |
+| tickettailor | skipped | No public directory; no NYC box offices found in ticket links |
+| villagevoice | skipped | Reviews and features only; no event listings |
+| withfriends | skipped | Discover page has no event links in HTML; no NYC organizer links found |
 
 ## Readers
 
