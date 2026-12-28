@@ -3,11 +3,46 @@
  "final_url": "https://events.humanitix.com/mozart-s-requiem-sing-with-the-west-village-chorale",
  "status": 200,
  "content_type": "text/html",
- "bytes": 201659,
+ "bytes": 195242,
  "blocked": null,
  "title": "Mozart's \"Requiem\" Sing with the West Village Chorale",
  "jsonld_types": {
   "Event": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Mozart's Requiem Sing with the West Village Chorale",
+  "url": "https://events.humanitix.com/mozart-s-requiem-sing-with-the-",
+  "startDate": "2026-11-19T19:30:00-0500",
+  "endDate": "2026-11-19T21:30:00-0500",
+  "location": {
+   "@type": "Place",
+   "name": "Judson Memorial Church",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "55 Washington Square S, New York, NY 10012, USA",
+    "addressLocality": "New York",
+    "postalCode": "10012",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   }
+  },
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "description": "Join members of the WVC and singers from other area choruses",
+  "image": "https://images.humanitix.com/i/021cfccc-fc97-4a53-bcbc-3dcf7",
+  "offers": [
+   1,
+   {
+    "@type": "AggregateOffer",
+    "offerCount": 0,
+    "priceCurrency": "USD",
+    "availabilityStarts": "2026-10-21T04:48:09.864Z",
+    "availability": "InStock",
+    "availabilityEnds": "2026-11-20T02:30:00.000Z"
+   }
+  ]
  },
  "jsonld_events": 1,
  "jsonld_sample": [
@@ -42,7 +77,7 @@
  "script_hosts": [],
  "feeds": [],
  "links": {
-  "total": 55,
+  "total": 53,
   "eventish": 5,
   "eventish_sample": [
    "https://humanitix.com/au/events/us--manhattan--10012/nextweek",
@@ -54,8 +89,8 @@
   "ical": [],
   "pagination": []
  },
- "text_len": 4288,
- "dec_dates_in_text": 2,
+ "text_len": 4225,
+ "dec_dates_in_text": 0,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:18:56+00:00"
+ "probed_at": "2026-12-28T20:11:32+00:00"
 }

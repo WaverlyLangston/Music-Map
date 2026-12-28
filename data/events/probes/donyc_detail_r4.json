@@ -1,0 +1,94 @@
+{
+ "url": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
+ "final_url": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
+ "status": 200,
+ "content_type": "text/html",
+ "bytes": 50617,
+ "blocked": null,
+ "title": "TV On The Radio in Brooklyn at Music Hall of Williamsburg",
+ "jsonld_types": {
+  "Organization": 1,
+  "WebSite": 1,
+  "Place": 1,
+  "PerformingGroup": 1,
+  "Event": 1,
+  "None": 1
+ },
+ "jsonld_first_shape": {
+  "@type": "Event",
+  "@id": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets#e",
+  "name": "TV On The Radio",
+  "url": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
+  "description": "TV On The Radio played Music Hall of Williamsburg in Brookly",
+  "image": [
+   1,
+   "https://assets0.dostuffmedia.com/uploads/aws_asset/aws_asset"
+  ],
+  "startDate": "2026-12-06T20:00:00-05:00",
+  "identifier": "18138589",
+  "mainEntityOfPage": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@id": "https://donyc.com/venues/music-hall-of-williamsburg#place"
+  },
+  "performer": [
+   1,
+   {
+    "@id": "https://donyc.com/artists/tv-on-the-radio#performer"
+   }
+  ]
+ },
+ "jsonld_events": 1,
+ "jsonld_sample": [
+  {
+   "name": "TV On The Radio",
+   "startDate": "2026-12-06T20:00:00-05:00",
+   "doorTime": null,
+   "venue": "None",
+   "has_address": false,
+   "performers": 1,
+   "has_offers": false,
+   "has_description": true,
+   "keys": [
+    "@id",
+    "@type",
+    "description",
+    "eventAttendanceMode",
+    "identifier",
+    "image",
+    "location",
+    "mainEntityOfPage",
+    "name",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ld+json"
+ ],
+ "script_hosts": [
+  "assets0.dostuffmedia.com"
+ ],
+ "feeds": [],
+ "links": {
+  "total": 108,
+  "eventish": 7,
+  "eventish_sample": [
+   "https://donyc.com/events/2026/12/16/new-year-same-city-staycation-giveaway",
+   "https://donyc.com/events/2027/1/8/john-mulaney-mulaney-takes-manhattan-tickets",
+   "https://donyc.com/events/2027/4/17/rupaul-s-drag-race-werq-the-world-tour-rupaul-s-drag-race-tickets",
+   "https://donyc.com/events/2027/5/1/the-happiness-anytime-tour-tickets",
+   "https://donyc.com/events/2027/8/1/fall-out-boy-twilight-of-the-punks-tickets",
+   "https://donyc.com/events/new",
+   "https://www.axs.com/events/1704232/tv-on-the-radio-tickets"
+  ],
+  "ical": [],
+  "pagination": []
+ },
+ "text_len": 2323,
+ "dec_dates_in_text": 2,
+ "robots": "allowed",
+ "probed_at": "2026-12-28T20:11:50+00:00"
+}

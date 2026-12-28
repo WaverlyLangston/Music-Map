@@ -3,7 +3,7 @@
  "final_url": "https://allevents.in/new%20york/music?page=2",
  "status": 200,
  "content_type": "text/html; charset=UTF-8",
- "bytes": 460549,
+ "bytes": 453916,
  "blocked": null,
  "title": "Music Events in New York | Concerts & Live Music | NYC events",
  "jsonld_types": {
@@ -14,43 +14,62 @@
  "jsonld_first_shape": {
   "@context": "https://schema.org",
   "@type": "Event",
-  "name": "Wisin",
+  "name": "NEW YORK BOLLYWOOD NYE 2027 PARTY @HK HALL",
   "image": "https://cdn-ip.allevents.in/s/rs:fill:500:250/g:sm/sh:100/aH",
-  "startDate": "2026-12-03",
-  "endDate": "2026-12-03",
-  "url": "https://allevents.in/new-york/wisin/2300031051232339",
+  "startDate": "2026-12-31",
+  "endDate": "2027-01-01",
+  "url": "https://allevents.in/new-york/new-york-bollywood-nye-2027-pa",
   "eventStatus": "https://schema.org/EventScheduled",
   "location": {
    "@type": "Place",
-   "name": "United Palace Theatre",
+   "name": "HK Hall",
    "address": {
     "@type": "PostalAddress",
-    "streetAddress": "4140 Broadway",
+    "streetAddress": "605 West 48th Street",
     "addressLocality": "New York",
     "addressRegion": "NY",
     "addressCountry": "US"
    },
    "geo": {
     "@type": "GeoCoordinates",
-    "latitude": "40.712776",
-    "longitude": "-74.005974"
+    "latitude": "40.764999",
+    "longitude": "-73.996002"
    }
   },
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "offers": [
-   0
+   1,
+   {
+    "@type": "AggregateOffer",
+    "availability": "https://schema.org/InStock",
+    "lowPrice": "39.19",
+    "highPrice": "1175.62",
+    "priceCurrency": "USD",
+    "availabilityStarts": "2026-12-27",
+    "availabilityEnds": null,
+    "validFrom": "2026-12-27",
+    "url": "https://allevents.in/new-york/new-york-bollywood-nye-2027-pa"
+   }
+  ],
+  "organizer": [
+   1,
+   {
+    "@type": "Organization",
+    "name": "TAMASHA NIGHTS",
+    "url": "https://allevents.in/org/tamasha-nights/19688092"
+   }
   ]
  },
  "jsonld_events": 15,
  "jsonld_sample": [
   {
-   "name": "Wisin",
-   "startDate": "2026-12-03",
+   "name": "NEW YORK BOLLYWOOD NYE 2027 PARTY @HK HALL",
+   "startDate": "2026-12-31",
    "doorTime": null,
-   "venue": "United Palace Theatre",
+   "venue": "HK Hall",
    "has_address": true,
    "performers": 0,
-   "has_offers": false,
+   "has_offers": true,
    "has_description": false,
    "keys": [
     "@context",
@@ -62,15 +81,16 @@
     "location",
     "name",
     "offers",
+    "organizer",
     "startDate",
     "url"
    ]
   },
   {
-   "name": "Ren\u00e9e Fleming, Aoife O'Donovan, B\u00e9la Fleck, Michael Cleveland in New York",
-   "startDate": "2026-12-03",
+   "name": "New York Philharmonic: Joshua Bell Plays Vivaldi???s Four Seasons",
+   "startDate": "2027-01-02",
    "doorTime": null,
-   "venue": "Stern Auditorium / Perelman Stage at Carnegie Hall",
+   "venue": "David Geffen Hall",
    "has_address": true,
    "performers": 0,
    "has_offers": false,
@@ -78,7 +98,6 @@
    "keys": [
     "@context",
     "@type",
-    "endDate",
     "eventAttendanceMode",
     "eventStatus",
     "image",
@@ -90,10 +109,10 @@
    ]
   },
   {
-   "name": "A Night of Inspiration",
-   "startDate": "2026-12-05",
+   "name": "COLORS Presents: R&amp;B ONLY",
+   "startDate": "2027-01-02",
    "doorTime": null,
-   "venue": "57th Street and Seventh Ave, New York, NY, United States, Ne",
+   "venue": "Brooklyn Paramount",
    "has_address": true,
    "performers": 0,
    "has_offers": false,
@@ -122,14 +141,12 @@
  ],
  "feeds": [],
  "links": {
-  "total": 191,
+  "total": 184,
   "eventish": 1,
   "eventish_sample": [
    "https://allevents.in/events/car-shows-in-usa"
   ],
-  "ical": [
-   "https://allevents.in/cranbury/the-tale-of-krakat\u016bk-a-nutcracker-christmas-musical/80002329664519?aff=u1gjbz"
-  ],
+  "ical": [],
   "pagination": [
    "https://allevents.in/new%20york/music?page=2",
    "https://allevents.in/new%20york/music?page=2",
@@ -138,8 +155,8 @@
    "https://allevents.in/new%20york/music?page=2"
   ]
  },
- "text_len": 16202,
- "dec_dates_in_text": 8,
+ "text_len": 15851,
+ "dec_dates_in_text": 4,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:23:12+00:00"
+ "probed_at": "2026-12-28T20:11:59+00:00"
 }

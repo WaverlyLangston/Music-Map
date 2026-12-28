@@ -3,7 +3,7 @@
  "final_url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?filters%5BminDate%5D=12%2F01%2F2026&filters%5BmaxDate%5D=12%2F31%2F2026",
  "status": 200,
  "content_type": "text/html; charset=utf-8",
- "bytes": 286187,
+ "bytes": 287179,
  "blocked": null,
  "title": "New York (NYC) Concerts, Festivals, Tickets & Tour Dates 2026 & 2027 \u2013 Songkick",
  "jsonld_types": {
@@ -13,9 +13,9 @@
  "jsonld_first_shape": {
   "@context": "http://schema.org",
   "@type": "MusicEvent",
-  "name": "LCD Soundsystem @ Brooklyn Steel",
-  "url": "https://www.songkick.com/concerts/43442735-lcd-soundsystem-a",
-  "image": "https://images.sk-static.com/images/media/profile_images/art",
+  "name": "Reggae Fest (Sunday Pass) with Popcaan 2026 @ Barclays Cente",
+  "url": "https://www.songkick.com/festivals/3817350-reggae-fest-sunda",
+  "image": "https://images.sk-static.com/images/media/profile_images/eve",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
    "@type": "Place",
@@ -24,55 +24,55 @@
     "addressLocality": "Brooklyn",
     "addressCountry": "US",
     "addressRegion": "NY",
-    "streetAddress": "319 Frost Street",
-    "postalCode": "11222"
+    "streetAddress": "620 Atlantic Avenue",
+    "postalCode": "11217"
    },
-   "name": "Brooklyn Steel",
-   "sameAs": "https://www.bowerypresents.com/venues/brooklyn-steel",
+   "name": "Barclays Center",
+   "sameAs": "http://www.ticketmaster.com/Barclays-Center-tickets-Brooklyn",
    "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 40.71936,
-    "longitude": -73.93878
+    "latitude": 40.68266,
+    "longitude": -73.97528
    }
   },
   "eventStatus": "https://schema.org/EventScheduled",
-  "startDate": "2026-12-02T19:00:00",
-  "endDate": "2026-12-02",
+  "startDate": "2026-12-27T20:00:00",
+  "endDate": "2026-12-28",
   "performer": [
-   2,
+   1,
    {
     "@type": "MusicGroup",
-    "name": "LCD Soundsystem",
+    "name": "Popcaan",
     "genre": [
-     3,
+     1,
      "str"
     ],
-    "sameAs": "https://www.songkick.com/artists/241554-lcd-soundsystem?utm_"
+    "sameAs": "https://www.songkick.com/artists/5180048-popcaan?utm_medium="
    }
   ],
-  "description": "LCD Soundsystem at Brooklyn Steel at 2026-12-02T19:00:00-050",
+  "description": "Reggae Fest (Sunday Pass) with Popcaan 2026 at Barclays Cent",
   "organizer": {
    "@type": "Organization",
-   "name": "LCD Soundsystem",
-   "url": "https://www.songkick.com/concerts/43442735-lcd-soundsystem-a"
+   "name": "Reggae Fest (Sunday Pass) with Popcaan 2026",
+   "url": "https://www.songkick.com/festivals/3817350-reggae-fest-sunda"
   },
   "offers": [
    1,
    {
     "@type": "Offer",
-    "url": "http://www.songkick.com/concerts/43442735-lcd-soundsystem-at"
+    "url": "http://www.songkick.com/festivals/3817350-reggae-fest-sunday"
    }
   ]
  },
  "jsonld_events": 50,
  "jsonld_sample": [
   {
-   "name": "LCD Soundsystem @ Brooklyn Steel",
-   "startDate": "2026-12-02T19:00:00",
+   "name": "Reggae Fest (Sunday Pass) with Popcaan 2026 @ Barclays Center",
+   "startDate": "2026-12-27T20:00:00",
    "doorTime": null,
-   "venue": "Brooklyn Steel",
+   "venue": "Barclays Center",
    "has_address": true,
-   "performers": 2,
+   "performers": 1,
    "has_offers": true,
    "has_description": true,
    "keys": [
@@ -93,12 +93,12 @@
    ]
   },
   {
-   "name": "Turnover @ Irving Plaza",
-   "startDate": "2026-12-02T18:30:00",
+   "name": "Sunday Funday (Sunday Pass) 2026 @ St. Marks Comedy Club",
+   "startDate": "2026-12-27T19:30:00",
    "doorTime": null,
-   "venue": "Irving Plaza",
+   "venue": "St. Marks Comedy Club",
    "has_address": true,
-   "performers": 3,
+   "performers": 0,
    "has_offers": true,
    "has_description": true,
    "keys": [
@@ -119,12 +119,12 @@
    ]
   },
   {
-   "name": "Sasha Alex Sloan @ Racket NYC",
-   "startDate": "2026-12-02T20:00:00",
+   "name": "Chris Botti @ Blue Note Jazz Club",
+   "startDate": "2026-12-28T19:00:00",
    "doorTime": null,
-   "venue": "Racket NYC",
+   "venue": "Blue Note Jazz Club",
    "has_address": true,
-   "performers": 2,
+   "performers": 1,
    "has_offers": true,
    "has_description": true,
    "keys": [
@@ -157,35 +157,38 @@
  ],
  "feeds": [],
  "links": {
-  "total": 481,
-  "eventish": 104,
+  "total": 476,
+  "eventish": 101,
   "eventish_sample": [
-   "https://www.songkick.com/concerts/43081043-serafina-at-314-scholes-st",
-   "https://www.songkick.com/concerts/43198890-ania-magliano-at-bell-house",
-   "https://www.songkick.com/concerts/43237956-aura-at-babys-all-right",
-   "https://www.songkick.com/concerts/43291288-turnover-at-irving-plaza",
-   "https://www.songkick.com/concerts/43322209-nate-smith-at-le-poisson-rouge",
-   "https://www.songkick.com/concerts/43333712-hold-steady-at-brooklyn-bowl",
-   "https://www.songkick.com/concerts/43341824-jeremy-jordan-at-broadway-theatre",
-   "https://www.songkick.com/concerts/43349560-joe-lovano-nonet-at-birdland",
-   "https://www.songkick.com/concerts/43349566-joe-lovano-nonet-at-birdland",
-   "https://www.songkick.com/concerts/43349581-david-ostwalds-louis-armstrong-eternity-band-at-birdland-jazz-club",
-   "https://www.songkick.com/concerts/43349598-frank-vignola-at-birdland-jazz-club",
-   "https://www.songkick.com/concerts/43355010-karim-sulayman-tenor-at-zankel-hall-carnegie-hall"
+   "https://www.songkick.com/concerts/43317628-chris-botti-at-blue-note-jazz-club",
+   "https://www.songkick.com/concerts/43317629-chris-botti-at-blue-note-jazz-club",
+   "https://www.songkick.com/concerts/43317630-chris-botti-at-blue-note-jazz-club",
+   "https://www.songkick.com/concerts/43317631-chris-botti-at-blue-note-jazz-club",
+   "https://www.songkick.com/concerts/43349545-vince-giordano-and-the-nighthawks-at-birdland-theater",
+   "https://www.songkick.com/concerts/43349546-vince-giordano-and-the-nighthawks-at-birdland-theater",
+   "https://www.songkick.com/concerts/43349553-vince-giordano-and-the-nighthawks-at-birdland-theater",
+   "https://www.songkick.com/concerts/43349555-vince-giordano-and-the-nighthawks-at-birdland-theater",
+   "https://www.songkick.com/concerts/43349593-birdland-big-band-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43349606-birdland-big-band-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43355119-new-york-string-orchestra-at-stern-auditorium-carnegie-hall",
+   "https://www.songkick.com/concerts/43365383-harlem-gospel-choir-at-blue-note-jazz-club"
   ],
   "ical": [
-   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc/genre/classical?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026"
+   "https://www.songkick.com/concerts/43562636-criticals-at-sultan-room",
+   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc/genre/classical?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026",
+   "https://www.songkick.com/concerts/43384985-dolly-a-true-original-musical-at-st-james-theatre",
+   "https://www.songkick.com/concerts/43384985-dolly-a-true-original-musical-at-st-james-theatre",
+   "https://www.songkick.com/concerts/43384985-dolly-a-true-original-musical-at-st-james-theatre"
   ],
   "pagination": [
    "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=2#metro-area-calendar",
    "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=3#metro-area-calendar",
    "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=4#metro-area-calendar",
-   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=5#metro-area-calendar",
-   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=6#metro-area-calendar"
+   "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?filters%5BmaxDate%5D=12%2F31%2F2026&filters%5BminDate%5D=12%2F01%2F2026&page=2#metro-area-calendar"
   ]
  },
- "text_len": 8449,
+ "text_len": 8870,
  "dec_dates_in_text": 0,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:20:16+00:00"
+ "probed_at": "2026-12-28T20:11:39+00:00"
 }

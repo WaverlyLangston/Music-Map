@@ -3,7 +3,7 @@
  "final_url": "https://newyorkclassicalreview.com/category/calendar/",
  "status": 200,
  "content_type": "text/html; charset=UTF-8",
- "bytes": 171180,
+ "bytes": 159606,
  "blocked": null,
  "title": "Calendar",
  "jsonld_types": {},
@@ -23,14 +23,13 @@
  "feeds": [],
  "links": {
   "total": 361,
-  "eventish": 8,
+  "eventish": 7,
   "eventish_sample": [
    "https://vhrp-live.thundertix.com/events/254469?only_one=true",
+   "https://www.carnegiehall.org/events/cleveland-orchestra?utm_source=nycr&utm_medium=display&utm_content=185x315&utm_campaign=stix-clevelandorch2&sourceCode=63416",
    "https://www.eventbrite.com/e/chamber-opera-the-dreaming-of-the-bones-by-lawrence-kramer-tickets-1997634482512?aff=oddtdtcreator&keep_tld=true",
-   "https://www.eventbrite.com/e/inspired-by-dvorak-from-chamber-music-to-jazz-tickets-2002952285203",
    "https://www.kaufmanmusiccenter.org/mch/event/PegasusBrilliance/",
    "https://www.kaufmanmusiccenter.org/mch/event/from-formosa-taiwan-philharmonic-chamber-ensemble-2026-us-tour/",
-   "https://www.mastervoices.org/events/celebratinghandel/",
    "https://www.mastervoices.org/events/sins-and-grace/",
    "https://yca.org/event/oliver-encore/"
   ],
@@ -45,8 +44,8 @@
    "https://newyorkclassicalreview.com/category/calendar/page/2/"
   ]
  },
- "text_len": 85641,
- "dec_dates_in_text": 28,
+ "text_len": 78812,
+ "dec_dates_in_text": 12,
  "skeleton": [
   {
    "ul[class=menu adxm]": [
@@ -212,80 +211,73 @@
     {
      "div[class=post clear]": [
       {
-       "h5[class=archive id=post-21135]": [
+       "h5[class=archive id=post-21404]": [
         {
-         "a[href=https://newyorkclassicalreview.com/2026/11/november-23-2/]": [
-          "'December 2'"
+         "a[href=https://newyorkclassicalreview.com/2026/12/december-22-4/]": [
+          "'December 28'"
          ]
         },
         {
          "span": [
-          "'\u2013 Nov 23, 2026'"
+          "'\u2013 Dec 22, 2026'"
          ]
         }
        ]
       },
       {
        "p[class=wp-block-paragraph]": [
-        "'Trinity Choir'",
+        "'Metropolitan Opera'",
         "br",
-        "'Trinity Baroque Orchestra'",
-        "br",
-        "'Nicholas McGegan, conductor'",
-        "br",
-        "'Handel:'",
+        "'Mozart:'",
         {
          "em": [
-          "'Messiah'"
+          "'The Magic Flute'"
          ]
         },
         "br",
-        "'7 p.m. Trinity Church'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Karim Sulayman, tenor'",
+        "'Piotr Buszewski, Rolando Villaz\u00f3n, Emily'",
         "br",
-        "'Tom Poster, pianist'",
+        "'Nicholas Carter, conductor'",
         "br",
-        "'Chausson, Faur\u00e9, Berlioz, Poulenc, Hahn,'",
-        "br",
-        "'7:30 p.m. Zankel Hall/Carnegie Hall'",
+        "'11 a.m. Metropolitan Opera House'",
         "br",
         {
-         "a[href=http://www.carnegiehall.org/]": [
-          "'carnegiehall.org'"
+         "a[href=http://www.metopera.org/]": [
+          "'metopera.org'"
          ]
         }
        ]
       },
       {
        "p[class=wp-block-paragraph]": [
-        "'Chamber Music Society of Lincoln Center'",
+        "'New York String Orchestra'",
         "br",
-        "'Gilles Vonsattel, pianist'",
+        "'Michael Stern, conductor'",
         "br",
-        "'Beethoven: Piano Sonata No. 25'",
+        "'Jeremy Denk, pianist'",
         "br",
-        "'Beethoven: Piano Sonata No. 3'",
+        "'Strauss, Jr: Overture to'",
+        {
+         "em": [
+          "'Die Fledermaus'"
+         ]
+        },
         "br",
-        "'Beethoven: Piano Sonata No. 19'",
+        "'Beethoven: Piano Concerto No. 4'",
         "br",
-        "'Beethoven: Piano Sonata No. 22'",
+        "'Valerie Coleman:'",
+        {
+         "em": [
+          "'Umoja'"
+         ]
+        },
         "br",
-        "'Beethoven: Piano Sonata No. 17'",
-        "br",
-        "'7:30 p.m. Rose Studio'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'H\u00e9l\u00e8ne Grimaud. pianist'",
-        "br",
-        "'Beethoven: Piano Sonata No. 32'",
-        "br",
-        "'Schubert: Piano Sonata in B-flat Major, '",
+        "'Stravinsky:'",
+        {
+         "em": [
+          "'The Firebird Suite'"
+         ]
+        },
         "br",
         "'8 p.m. Carnegie Hall'",
         "br",
@@ -298,301 +290,23 @@
       },
       {
        "p[class=wp-block-paragraph]": [
-        "'December 3'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Trinity Choir'",
-        "br",
-        "'Trinity Baroque Orchestra'",
-        "br",
-        "'Nicholas McGegan, conductor'",
-        "br",
-        "'Handel:'",
-        {
-         "em": [
-          "'Messiah'"
-         ]
-        },
-        "br",
-        "'7 p.m. Trinity Church'"
+        "'December 30'"
        ]
       },
       {
        "p[class=wp-block-paragraph]": [
         "'Metropolitan Opera'",
         "br",
-        "'Puccini:'",
+        "'Mozart:'",
         {
          "em": [
-          "'La Boh\u00e8me'"
+          "'The Magic Flute'"
          ]
         },
         "br",
-        "'Federica Lombardi, Atalla Ayan, Heidi St'",
+        "'Piotr Buszewski, Rolando Villaz\u00f3n, Kathr'",
         "br",
-        "'Marco Armiliato, conductor'",
-        "br",
-        "'7:30 p.m. Metropolitan Opera House'",
-        "br",
-        {
-         "a[href=http://www.metopera.org/]": [
-          "'metopera.org'"
-         ]
-        }
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'New York Philharmonic'",
-        "br",
-        "'Ryan Bancroft, conductor'",
-        "br",
-        "'Bruce Liu, pianist'",
-        "br",
-        "'Gubaidulina:'",
-        {
-         "em": [
-          "'Fairytale Poem'"
-         ]
-        },
-        "br",
-        "'Tchaikovsky: Piano Concerto No. 2'",
-        "br",
-        "'Nielsen: Symphony No. 4, \u201cInextinguishab'",
-        "br",
-        "'7:30 p.m. David Geffen Hall'",
-        "br",
-        {
-         "a[href=http://nyphil.org/]": [
-          "'nyphil.org'"
-         ]
-        }
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Tallis Scholars'",
-        "br",
-        "'Matthew Martin:'",
-        {
-         "em": [
-          "'Gaude flore virginali'"
-         ]
-        },
-        "'(world premiere)'",
-        "br",
-        "'De Lassus, Praetorius, Josquin, Sch\u00fctz, '",
-        "br",
-        "'7:30 p.m. Church of St. Mary the Virgin'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'December 4'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'New York Philharmonic'",
-        "br",
-        "'Ryan Bancroft, conductor'",
-        "br",
-        "'Bruce Liu, pianist'",
-        "br",
-        "'Gubaidulina:'",
-        {
-         "em": [
-          "'Fairytale Poem'"
-         ]
-        },
-        "br",
-        "'Tchaikovsky: Piano Concerto No. 2'",
-        "br",
-        "'Nielsen: Symphony No. 4, \u201cInextinguishab'",
-        "br",
-        "'2 p.m. David Geffen Hall'",
-        "br",
-        {
-         "a[href=http://nyphil.org/]": [
-          "'nyphil.org'"
-         ]
-        }
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Trinity Choir'",
-        "br",
-        "'Trinity Baroque Orchestra'",
-        "br",
-        "'Nicholas McGegan, conductor'",
-        "br",
-        "'Handel:'",
-        {
-         "em": [
-          "'Messiah'"
-         ]
-        },
-        "br",
-        "'7 p.m. Trinity Church'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Metropolitan Opera'",
-        "br",
-        "'Jan\u00e1\u010dek:'",
-        {
-         "em": [
-          "'Jen\u016ffa'"
-         ]
-        },
-        "br",
-        "'Asmik Grigorian, Nina Stemme, Allan Clay'",
-        "br",
-        "'Tom\u00e1\u0161 Hanus, conductor'",
-        "br",
-        "'7:30 p.m. Metropolitan Opera House'",
-        "br",
-        {
-         "a[href=http://www.metopera.org/]": [
-          "'metopera.org'"
-         ]
-        }
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Parlando'",
-        "br",
-        "'Ian Niederhoffer, conductor'",
-        "br",
-        "'Parker Ramsay, harpist'",
-        "br",
-        "'Revueltas:'",
-        {
-         "em": [
-          "'Ocho por Radio'"
-         ]
-        },
-        "br",
-        "'Ginastera: Harp Concerto'",
-        "br",
-        "'Schulhoff: Symphony No. 1'",
-        "br",
-        "'7:30 p.m. Merkin Concert Hall'",
-        "br",
-        {
-         "a[href=https://www.parlandonyc.org/]": [
-          "'parlandonyc.org'"
-         ]
-        }
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Black Sheep Contemporary Ensemble'",
-        "br",
-        "'Gerald Cohen:'",
-        {
-         "em": [
-          "'Sea of Reeds'"
-         ]
-        },
-        "br",
-        "'Daniel Dorff:'",
-        {
-         "em": [
-          "'In a Deep Funk'"
-         ]
-        },
-        "br",
-        "'Mohammed Fairouz:'",
-        {
-         "em": [
-          "'AdZel'"
-         ]
-        },
-        "br",
-        "'Stacy Garrop:'",
-        {
-         "em": [
-          "'The Sollitude of Stars'"
-         ]
-        },
-        "br",
-        "'Evan Ziporyn:'",
-        {
-         "em": [
-          "'4 Impersonations'"
-         ]
-        },
-        "br",
-        "'Mozart: Sonata No. 17'",
-        "br",
-        "'7:30 p.m. Our Saviours Atonement Luthera'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'New York Classical Players'",
-        "br",
-        "'Dongmin Kim, conductor'",
-        "br",
-        "'Jardena Gertler-Jaffe, conductor'",
-        "br",
-        "'Jaeyeon Kim, soprano'",
-        "br",
-        "'Gloria Park, alto'",
-        "br",
-        "'Esther Lee, alto'",
-        "br",
-        "'Frederick Shlick, tenor'",
-        "br",
-        "'Greg Gropper, bass'",
-        "br",
-        "'Handel:'",
-        {
-         "em": [
-          "'Messiah'"
-         ]
-        },
-        "br",
-        "'7:30 p.m. Church of St. Luke & St. Matth'",
-        "br",
-        "'Free admission'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Parthenia'",
-        "br",
-        "'Elizabethan Carols and Dances'",
-        "br",
-        "'8 p.m. Church of Saint Luke in the Field'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'December 5'"
-       ]
-      },
-      {
-       "p[class=wp-block-paragraph]": [
-        "'Metropolitan Opera'",
-        "br",
-        "'Saint-Sa\u00ebns:'",
-        {
-         "em": [
-          "'Samson et Dalila'"
-         ]
-        },
-        "br",
-        "'Aigul Akhmetshina, Clay Hilley, Quinn Ke'",
-        "br",
-        "'Giacomo Sagripanti, conductor'",
+        "'Patrick Furrer, conductor'",
         "br",
         "'12 p.m. Metropolitan Opera House'",
         "br",
@@ -605,82 +319,379 @@
       },
       {
        "p[class=wp-block-paragraph]": [
-        "'Mark Peskanov, violinist'",
-        "br",
-        "'Rita Sloan, pianist'",
-        "br",
-        "'Bach: Sonatas for Violin ad Keyboard'",
-        "br",
-        "'2 p.m. Bargemusic'",
-        "br",
-        "'Free admission'"
+        "'December 31'"
        ]
       },
       {
        "p[class=wp-block-paragraph]": [
-        "'Dessoff Choirs'",
+        "'Clarion Choir'",
         "br",
-        "'Wai Hei (Ryan) Cheung, conductor'",
+        "'Steven Fox, conductor'",
         "br",
-        "'Jiyu Kim, soprano'",
-        "br",
-        "'Orff: Prelude \u201cO Fortuna\u201d'",
-        "br",
-        "'Puccini: \u201cBevo al tuo fresco sorriso\u201d fr'",
+        "'Rachmaninoff:'",
         {
          "em": [
-          "'La rondine'"
+          "'Liturgy of St. John Chrysostom'"
          ]
         },
+        "'(selections).'",
         "br",
-        "'Verdi: \u201cDi quella pira\u201d from'",
+        "'Music of Stanley Thurston,\u00a0Alice Parker,'",
+        "br",
+        "'Colonial choral works and spirituals'",
+        "br",
+        "'5 p.m. Greek Orthodox Archdiocesan Cathe'",
+        "br",
         {
-         "em": [
-          "'Il trovatore'"
+         "a[href=https://www.clarionsociety.org/clarion-new-years-26-27]": [
+          "'clarionsociety.org'"
          ]
-        },
-        "br",
-        "'Verdi: \u201cBrindisi\u201d (\u201cLibiamo ne\u2019 lieti ca'",
-        {
-         "em": [
-          "'La traviata'"
-         ]
-        },
-        "br",
-        "'Puccini: \u201cNessun dorma\u201d from'",
-        {
-         "em": [
-          "'Turandot'"
-         ]
-        },
-        "br",
-        "'Carols and Readings'",
-        "br",
-        "'4 p.m. Church of St. Luke & St. Matthew,'"
+        }
        ]
       },
       {
        "p[class=wp-block-paragraph]": [
-        "'Paul Lewis, pianist'",
+        "'Metropolitan Opera'",
         "br",
-        "'Francis Poulenc:'",
+        "'Puccini:'",
         {
          "em": [
-          "'Improvisations'"
+          "'La Fanciulla del West'"
          ]
         },
         "br",
-        "'Debussy:'",
+        "'Vida Miknevi\u010di\u016bt\u0117, SeokJong Baek, Christ'",
+        "br",
+        "'Keri-Lynn Wilson, conductor'",
+        "br",
+        "'6:30 p.m. Metropolitan Opera House'",
+        "br",
+        {
+         "a[href=http://www.metopera.org/]": [
+          "'metopera.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'January 1, 2027'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'ARTEK'",
+        "br",
+        "'Gwendolyn Toth, conductor'",
+        "br",
+        "'Bach: Mass in B minor'",
+        "br",
+        "'3 p.m. Saint Ignatius of Antioch Episcop'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Clarion Choir'",
+        "br",
+        "'Steven Fox, conductor'",
+        "br",
+        "'Rachmaninoff:'",
         {
          "em": [
-          "'L\u2019isle joyeuse'"
+          "'Liturgy of St. John Chrysostom'"
+         ]
+        },
+        "'(selections).'",
+        "br",
+        "'Music of Stanley Thurston,\u00a0Alice Parker,'",
+        "br",
+        "'Colonial choral works and spirituals'",
+        "br",
+        "'5 p.m. Greek Orthodox Archdiocesan Cathe'",
+        "br",
+        {
+         "a[href=https://www.clarionsociety.org/schedule]": [
+          "'clarionsociety.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'January 2'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Metropolitan Opera'",
+        "br",
+        "'Mozart:'",
+        {
+         "em": [
+          "'The Magic Flute'"
          ]
         },
         "br",
-        "'Mozart: Piano Sonata, K. 330'",
+        "'David Portillo, Gordon Bintner, Kathryn '",
         "br",
-        "'Mozart: Piano Sonata, K. 457'",
-        "br"
+        "'Patrick Furrer, conductor'",
+        "br",
+        "'12 p.m. Metropolitan Opera House'",
+        "br",
+        {
+         "a[href=http://www.metopera.org/]": [
+          "'metopera.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'New York Philharmonic'",
+        "br",
+        "'Daniele Rustioni, conductor'",
+        "br",
+        "'Anthony McGill, clarinetist'",
+        "br",
+        "'Prokofiev: Symphony No. 1, \u201cClassical\u201d'",
+        "br",
+        "'Copland: Clarinet Concerto'",
+        "br",
+        "'Mozart: Symphony No. 35, \u201cHaffner\u201d'",
+        "br",
+        "'2 p.m. David Geffen Hall'",
+        "br",
+        {
+         "a[href=http://nyphil.org/]": [
+          "'nyphil.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'ARTEK'",
+        "br",
+        "'Gwendolyn Toth, conductor'",
+        "br",
+        "'Bach: Mass in B minor'",
+        "br",
+        "'3 p.m. Saint Ignatius of Antioch Episcop'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Metropolitan Opera'",
+        "br",
+        "'Mozart:'",
+        {
+         "em": [
+          "'The Magic Flute'"
+         ]
+        },
+        "br",
+        "'Piotr Buszewski, Rolando Villaz\u00f3n, Emily'",
+        "br",
+        "'Nicholas Carter, conductor'",
+        "br",
+        "'6 p.m. Metropolitan Opera House'",
+        "br",
+        {
+         "a[href=http://www.metopera.org/]": [
+          "'metopera.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'House of Time'",
+        "br",
+        "'\u201cBest of the Brandenburgs\u201d'",
+        "br",
+        "'7 p.m. Lounge at Hudson View Gardens'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'New York Philharmonic'",
+        "br",
+        "'Joshua Bell, conductor and violinist'",
+        "br",
+        "'Vivaldi:'",
+        {
+         "em": [
+          "'The Four Seasons'"
+         ]
+        },
+        "br",
+        "'Mendelssohn: Symphony No. 4, \u201cItalian\u201d'",
+        "br",
+        "'7:30 p.m. David Geffen Hall'",
+        "br",
+        {
+         "a[href=http://nyphil.org/]": [
+          "'nyphil.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'January 3'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'New York Philharmonic'",
+        "br",
+        "'Joshua Bell, conductor and violinist'",
+        "br",
+        "'Vivaldi:'",
+        {
+         "em": [
+          "'The Four Seasons'"
+         ]
+        },
+        "br",
+        "'Mendelssohn: Symphony No. 4, \u201cItalian\u201d'",
+        "br",
+        "'2 p.m. David Geffen Hall'",
+        "br",
+        {
+         "a[href=http://nyphil.org/]": [
+          "'nyphil.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'New York Philharmonic'",
+        "br",
+        "'Daniele Rustioni, conductor'",
+        "br",
+        "'Anthony McGill, clarinetist'",
+        "br",
+        "'Prokofiev: Symphony No. 1, \u201cClassical\u201d'",
+        "br",
+        "'Copland: Clarinet Concerto'",
+        "br",
+        "'Mozart: Symphony No. 35, \u201cHaffner\u201d'",
+        "br",
+        "'7:30 p.m. David Geffen Hall'",
+        "br",
+        {
+         "a[href=http://nyphil.org/]": [
+          "'nyphil.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'January 5'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Metropolitan Opera'",
+        "br",
+        "'Puccini:'",
+        {
+         "em": [
+          "'La Fanciulla del West'"
+         ]
+        },
+        "br",
+        "'Vida Miknevi\u010di\u016bt\u0117, SeokJong Baek, Christ'",
+        "br",
+        "'Keri-Lynn Wilson, conductor'",
+        "br",
+        "'7:30 p.m. Metropolitan Opera House'",
+        "br",
+        {
+         "a[href=http://www.metopera.org/]": [
+          "'metopera.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'January 6'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Metropolitan Opera'",
+        "br",
+        "'Puccini:'",
+        {
+         "em": [
+          "'Tosca'"
+         ]
+        },
+        "br",
+        "'Aleksandra Kurzak, Piotr Becza\u0142a, George'",
+        "br",
+        "'Daniele Rustioni, conductor'",
+        "br",
+        "'7:30 p.m. Metropolitan Opera House'",
+        "br",
+        {
+         "a[href=http://www.metopera.org/]": [
+          "'metopera.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'January 8'"
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'Metropolitan Opera'",
+        "br",
+        "'Puccini:'",
+        {
+         "em": [
+          "'La Fanciulla del West'"
+         ]
+        },
+        "br",
+        "'Vida Miknevi\u010di\u016bt\u0117, SeokJong Baek, Christ'",
+        "br",
+        "'Keri-Lynn Wilson, conductor'",
+        "br",
+        "'7:30 p.m. Metropolitan Opera House'",
+        "br",
+        {
+         "a[href=http://www.metopera.org/]": [
+          "'metopera.org'"
+         ]
+        }
+       ]
+      },
+      {
+       "p[class=wp-block-paragraph]": [
+        "'New York Philharmonic'",
+        "br",
+        "'Eva Ollikainen, conductor'",
+        "br",
+        "'H\u00e5kan Hardenberger, trumpeter'",
+        "br",
+        "'Tchaikovsky:'",
+        {
+         "em": [
+          "'Capriccio italien'"
+         ]
+        },
+        "br",
+        "'Unsuk Chin:'",
+        "em"
        ]
       }
      ]
@@ -689,5 +700,5 @@
   }
  ],
  "robots": "allowed",
- "probed_at": "2026-12-03T02:23:16+00:00"
+ "probed_at": "2026-12-28T20:12:01+00:00"
 }

@@ -3,22 +3,76 @@
  "final_url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?page=5",
  "status": 200,
  "content_type": "text/html; charset=utf-8",
- "bytes": 220915,
+ "bytes": 223587,
  "blocked": null,
  "title": "New York (NYC) Concerts, Festivals, Tickets & Tour Dates 2026 & 2027 \u2013 Songkick",
  "jsonld_types": {
   "MusicEvent": 50,
   "City": 1
  },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "Adam Friedland @ The Bell House",
+  "url": "https://www.songkick.com/concerts/43556205-adam-friedland-at",
+  "image": "https://images.sk-static.com/images/media/profile_images/art",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Brooklyn",
+    "addressCountry": "US",
+    "addressRegion": "NY",
+    "streetAddress": "149 7th Street, (Between 2nd and 3rd Ave)",
+    "postalCode": "11215"
+   },
+   "name": "The Bell House",
+   "sameAs": "http://www.thebellhouseny.com/",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.67354,
+    "longitude": -73.99158
+   }
+  },
+  "eventStatus": "https://schema.org/EventScheduled",
+  "startDate": "2027-01-16T19:30:00",
+  "endDate": "2027-01-16",
+  "performer": [
+   5,
+   {
+    "@type": "MusicGroup",
+    "name": "Adam Friedland",
+    "genre": [
+     1,
+     "str"
+    ],
+    "sameAs": "https://www.songkick.com/artists/5742109-adam-friedland?utm_"
+   }
+  ],
+  "description": "Adam Friedland, Kyle Gordon, Saidah, Rachel Coster, and Zach",
+  "organizer": {
+   "@type": "Organization",
+   "name": "Adam Friedland",
+   "url": "https://www.songkick.com/concerts/43556205-adam-friedland-at"
+  },
+  "offers": [
+   1,
+   {
+    "@type": "Offer",
+    "url": "http://www.songkick.com/concerts/43556205-adam-friedland-at-"
+   }
+  ]
+ },
  "jsonld_events": 50,
  "jsonld_sample": [
   {
-   "name": "Chris Botti @ Blue Note Jazz Club",
-   "startDate": "2026-12-22T19:00:00",
+   "name": "Adam Friedland @ The Bell House",
+   "startDate": "2027-01-16T19:30:00",
    "doorTime": null,
-   "venue": "Blue Note Jazz Club",
+   "venue": "The Bell House",
    "has_address": true,
-   "performers": 1,
+   "performers": 5,
    "has_offers": true,
    "has_description": true,
    "keys": [
@@ -39,12 +93,12 @@
    ]
   },
   {
-   "name": "Chris Botti @ Blue Note Jazz Club",
-   "startDate": "2026-12-22T21:30:00",
+   "name": "G. Love & Special Sauce @ The Vogel, Count Basie Center for the Arts",
+   "startDate": "2027-01-17T19:00:00",
    "doorTime": null,
-   "venue": "Blue Note Jazz Club",
+   "venue": "The Vogel, Count Basie Center for the Arts",
    "has_address": true,
-   "performers": 1,
+   "performers": 2,
    "has_offers": true,
    "has_description": true,
    "keys": [
@@ -65,10 +119,10 @@
    ]
   },
   {
-   "name": "Streetlamp @ Mercury Lounge",
-   "startDate": "2026-12-22T21:00:00",
+   "name": "YelaWolf @ Joyce Theater",
+   "startDate": "2027-01-17T14:00:00",
    "doorTime": null,
-   "venue": "Mercury Lounge",
+   "venue": "Joyce Theater",
    "has_address": true,
    "performers": 1,
    "has_offers": true,
@@ -92,6 +146,7 @@
   }
  ],
  "markers": [
+  "ticketmaster",
   "ld+json"
  ],
  "script_hosts": [
@@ -102,24 +157,28 @@
  ],
  "feeds": [],
  "links": {
-  "total": 324,
-  "eventish": 59,
+  "total": 325,
+  "eventish": 60,
   "eventish_sample": [
-   "https://www.songkick.com/concerts/42744387-allison-kelly-at-lucindas",
-   "https://www.songkick.com/concerts/43109626-lisette-oropesa-at-metropolitan-opera-house",
-   "https://www.songkick.com/concerts/43317612-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317614-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317616-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317617-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317619-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317621-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317622-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317623-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317624-chris-botti-at-blue-note-jazz-club",
-   "https://www.songkick.com/concerts/43317625-chris-botti-at-blue-note-jazz-club"
+   "https://www.songkick.com/concerts/43296215-twin-diplomacy-at-superior-ingredients",
+   "https://www.songkick.com/concerts/43349877-omar-at-knockdown-center",
+   "https://www.songkick.com/concerts/43356355-jeanyves-thibaudet-at-zankel-hall-carnegie-hall",
+   "https://www.songkick.com/concerts/43357413-new-york-philharmonic-at-david-geffen-hall-lincoln-center",
+   "https://www.songkick.com/concerts/43381350-stella-lefty-at-brooklyn-paramount",
+   "https://www.songkick.com/concerts/43383864-ruth-b-at-babys-all-right",
+   "https://www.songkick.com/concerts/43387445-stella-lefty-at-brooklyn-paramount",
+   "https://www.songkick.com/concerts/43404954-frank-vignola-at-birdland-theater",
+   "https://www.songkick.com/concerts/43405032-lisa-fischer-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43405037-lisa-fischer-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43405042-lisa-fischer-at-birdland-jazz-club",
+   "https://www.songkick.com/concerts/43405043-lisa-fischer-at-birdland-jazz-club"
   ],
   "ical": [
-   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc/genre/classical"
+   "https://www.songkick.com/concerts/43562636-criticals-at-sultan-room",
+   "https://www.songkick.com/metro-areas/7644-us-new-york-nyc/genre/classical",
+   "https://www.songkick.com/concerts/43581462-physical-therapy-at-signal",
+   "https://www.songkick.com/concerts/43581462-physical-therapy-at-signal",
+   "https://www.songkick.com/concerts/43581462-physical-therapy-at-signal"
   ],
   "pagination": [
    "https://www.songkick.com/metro-areas/7644-us-new-york-nyc?page=5#home",
@@ -129,8 +188,8 @@
    "https://www.songkick.com/en/metro-areas/7644-us-new-york-nyc?page=2#metro-area-calendar"
   ]
  },
- "text_len": 5478,
+ "text_len": 5562,
  "dec_dates_in_text": 0,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:15:42+00:00"
+ "probed_at": "2026-12-28T20:10:13+00:00"
 }

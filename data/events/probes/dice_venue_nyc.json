@@ -3,7 +3,7 @@
  "final_url": "https://dice.fm/venue/gold-sounds-y3qr",
  "status": 200,
  "content_type": "text/html; charset=utf-8",
- "bytes": 415353,
+ "bytes": 355551,
  "blocked": null,
  "title": "Gold Sounds tickets and events - New York, United States of America",
  "jsonld_types": {
@@ -20,8 +20,8 @@
    "statusCode",
    "_nextI18Next"
   ],
-  "buildId": "8rDbz5Imsr3c1jbxTQSZ0",
-  "eventish_dicts": 52,
+  "buildId": "7Bui8L_Z2irtANZQNN1Ca",
+  "eventish_dicts": 24,
   "shape": {
    "profile": {
     "venue": {
@@ -79,14 +79,17 @@
       "phone": null,
       "email": null
      },
-     "followers_count": 7489,
+     "faqs": [
+      0
+     ],
+     "followers_count": 7699,
      "branch_url": null,
      "slug": "gold-sounds-y3qr",
      "cover_image": null,
      "impression_id": null,
      "following_info": {
       "description": null,
-      "followers_count": 7489
+      "followers_count": 7699
      },
      "first_event_image": null,
      "image_gallery": [
@@ -97,11 +100,11 @@
      ]
     },
     "sections": [
-     2,
+     1,
      {
       "title": "Upcoming events",
       "items": [
-       20,
+       12,
        {
         "type": "str",
         "event": "dict"
@@ -117,7 +120,7 @@
       "load_more": false,
       "section_hash": null,
       "events": [
-       20,
+       12,
        {
         "id": "str",
         "name": "str",
@@ -193,12 +196,16 @@
       "common": {
        "a11y_decrease_items": "Decrease number of items.",
        "a11y_decrease_tickets": "Decrease number of tickets",
+       "a11y_event_details_close_share": "Close share options",
+       "a11y_event_details_headline": "Headliner",
+       "a11y_event_details_venue_map": "Map of %s",
        "a11y_extra_options_label": "This extra has different options",
        "a11y_image_gallery_counter_label": "Image %d of %d",
        "a11y_image_gallery_single_subject_label": "%s image",
        "a11y_image_gallery_subject_label": "%s image gallery",
        "a11y_increase_items": "Increase number of items.",
        "a11y_increase_tickets": "Increase number of tickets",
+       "a11y_opens_in_new_tab": "Opens in new tab",
        "a11y_promoter_profiles": {
         "next_month": "str",
         "previous_month": "str"
@@ -214,11 +221,7 @@
        "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
        "addon_selection_single_variant_tooltip_title": "Max amount added",
        "addon_selection_variant_cart_quantity": "(%d in cart)",
-       "address_collection_prompt": "Add your address",
-       "address_collection_title": "Your address",
-       "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-       "artists_hub_page_description": "Follow your favourites and never miss a show.",
-       "artist_bio_posted_by_dice": "Posted by DICE"
+       "address_collection_prompt": "Add your address"
       },
       "tags": {
        "tags_hierarchy": {
@@ -439,27 +442,27 @@
  "script_hosts": [],
  "feeds": [],
  "links": {
-  "total": 120,
-  "eventish": 26,
+  "total": 78,
+  "eventish": 12,
   "eventish_sample": [
-   "https://dice.fm/event/6ac9070417765b000149906c?lng=en-US",
-   "https://dice.fm/event/6ad6282e252ce60001779f89?lng=en-US",
-   "https://dice.fm/event/6ad6beec4e2c3400019d23d5?lng=en-US",
-   "https://dice.fm/event/6adbe04a79b9350001cdd7f7?lng=en-US",
-   "https://dice.fm/event/6ae23e73c68aac000187765b?lng=en-US",
    "https://dice.fm/event/6ae90515d94d1900013c9547?lng=en-US",
    "https://dice.fm/event/6af1f4a1dda6be000180dd90?lng=en-US",
-   "https://dice.fm/event/6af226ecdc27ff0001dddefd?lng=en-US",
-   "https://dice.fm/event/6af4abfc9b13f30001b5befd?lng=en-US",
-   "https://dice.fm/event/6af4c851f0373b0001e87d3f?lng=en-US",
-   "https://dice.fm/event/6af5472a2000850001cf20f1?lng=en-US",
-   "https://dice.fm/event/6af5e23b78c10b000126aca1?lng=en-US"
+   "https://dice.fm/event/6b0dae91c567720001c97ceb?lng=en-US",
+   "https://dice.fm/event/6b0dbba75807d50001ed81f5?lng=en-US",
+   "https://dice.fm/event/6b0fbdb66f4bc00001d13260?lng=en-US",
+   "https://dice.fm/event/6b17089859ed130001e0a630?lng=en-US",
+   "https://dice.fm/event/6b189858ef0b9500019daf9e?lng=en-US",
+   "https://dice.fm/event/6b21ab43d81c4e0001e8b0f6?lng=en-US",
+   "https://dice.fm/event/6b21b23089ab210001d0389a?lng=en-US",
+   "https://dice.fm/event/6b21b9226f49000001dd89f1?lng=en-US",
+   "https://dice.fm/event/6b22252e279ec80001b92029?lng=en-US",
+   "https://dice.fm/event/6b2300f1d7063600012c0e44?lng=en-US"
   ],
   "ical": [],
   "pagination": []
  },
- "text_len": 3237,
- "dec_dates_in_text": 15,
+ "text_len": 1868,
+ "dec_dates_in_text": 2,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:23:07+00:00"
+ "probed_at": "2026-12-28T20:11:54+00:00"
 }

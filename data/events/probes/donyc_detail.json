@@ -1,11 +1,11 @@
 {
- "url": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
- "final_url": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
+ "url": "https://donyc.com/events/2026/12/5/bonobo-tickets",
+ "final_url": "https://donyc.com/events/2026/12/5/bonobo-tickets",
  "status": 200,
  "content_type": "text/html",
- "bytes": 52732,
+ "bytes": 50890,
  "blocked": null,
- "title": "TV On The Radio in Brooklyn at Music Hall of Williamsburg",
+ "title": "Bonobo in Brooklyn at Brooklyn Paramount",
  "jsonld_types": {
   "Organization": 1,
   "WebSite": 1,
@@ -16,42 +16,38 @@
  },
  "jsonld_first_shape": {
   "@type": "Event",
-  "@id": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets#e",
-  "name": "TV On The Radio",
-  "url": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
-  "description": "TV On The Radio at Music Hall of Williamsburg in Brooklyn, S",
+  "@id": "https://donyc.com/events/2026/12/5/bonobo-tickets#event",
+  "name": "Bonobo",
+  "url": "https://donyc.com/events/2026/12/5/bonobo-tickets",
+  "description": "Bonobo played Brooklyn Paramount in Brooklyn on Dec 5, 2026.",
   "image": [
    1,
    "https://assets0.dostuffmedia.com/uploads/aws_asset/aws_asset"
   ],
-  "startDate": "2026-12-06T20:00:00-05:00",
-  "identifier": "18138589",
-  "mainEntityOfPage": "https://donyc.com/events/2026/12/6/tv-on-the-radio-tickets",
+  "startDate": "2026-12-05T19:00:00-05:00",
+  "identifier": "17470689",
+  "mainEntityOfPage": "https://donyc.com/events/2026/12/5/bonobo-tickets",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
-   "@id": "https://donyc.com/venues/music-hall-of-williamsburg#place"
+   "@id": "https://donyc.com/venues/brooklyn-paramount#place"
   },
   "performer": [
    1,
    {
-    "@id": "https://donyc.com/artists/tv-on-the-radio#performer"
+    "@id": "https://donyc.com/artists/bonobo#performer"
    }
-  ],
-  "offers": {
-   "@type": "Offer",
-   "url": "https://axs.com/events/1704232/tv-on-the-radio-tickets"
-  }
+  ]
  },
  "jsonld_events": 1,
  "jsonld_sample": [
   {
-   "name": "TV On The Radio",
-   "startDate": "2026-12-06T20:00:00-05:00",
+   "name": "Bonobo",
+   "startDate": "2026-12-05T19:00:00-05:00",
    "doorTime": null,
    "venue": "None",
    "has_address": false,
    "performers": 1,
-   "has_offers": true,
+   "has_offers": false,
    "has_description": true,
    "keys": [
     "@id",
@@ -63,7 +59,6 @@
     "location",
     "mainEntityOfPage",
     "name",
-    "offers",
     "performer",
     "startDate",
     "url"
@@ -71,6 +66,7 @@
   }
  ],
  "markers": [
+  "ticketmaster",
   "ld+json"
  ],
  "script_hosts": [
@@ -78,23 +74,21 @@
  ],
  "feeds": [],
  "links": {
-  "total": 112,
-  "eventish": 8,
+  "total": 108,
+  "eventish": 6,
   "eventish_sample": [
-   "https://donyc.com/events/2026/12/10/gwar-tickets",
+   "https://donyc.com/events/2026/12/16/new-year-same-city-staycation-giveaway",
    "https://donyc.com/events/2027/1/8/john-mulaney-mulaney-takes-manhattan-tickets",
    "https://donyc.com/events/2027/4/17/rupaul-s-drag-race-werq-the-world-tour-rupaul-s-drag-race-tickets",
    "https://donyc.com/events/2027/5/1/the-happiness-anytime-tour-tickets",
    "https://donyc.com/events/2027/8/1/fall-out-boy-twilight-of-the-punks-tickets",
-   "https://donyc.com/events/new",
-   "https://www.axs.com/events/1704232/tv-on-the-radio-tickets",
-   "https://www.axs.com/events/1704232/tv-on-the-radio-tickets?cid=usaffdostuff"
+   "https://donyc.com/events/new"
   ],
   "ical": [],
   "pagination": []
  },
- "text_len": 2374,
- "dec_dates_in_text": 2,
+ "text_len": 2334,
+ "dec_dates_in_text": 1,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:23:01+00:00"
+ "probed_at": "2026-12-28T20:11:34+00:00"
 }

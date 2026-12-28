@@ -3,12 +3,64 @@
  "final_url": "https://www.songkick.com/venues/1001806-union-pool/calendar",
  "status": 200,
  "content_type": "text/html; charset=utf-8",
- "bytes": 49171,
+ "bytes": 49208,
  "blocked": null,
  "title": "\u00c9glise de Tournon Tournon, Tickets for Concerts & Music Events 2026 \u2013 Songkick",
  "jsonld_types": {
   "MusicEvent": 1,
   "MusicVenue": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "Rencontres Musicales de Savoie 2010 @ \u00c9glise de Tournon",
+  "url": "https://www.songkick.com/festivals/1699449-rencontres-musica",
+  "image": "https://images.sk-static.com/images/media/profile_images/eve",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Tournon",
+    "addressCountry": "France",
+    "streetAddress": null,
+    "postalCode": null
+   },
+   "name": "\u00c9glise de Tournon",
+   "sameAs": null,
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 45.64297,
+    "longitude": 6.3184
+   }
+  },
+  "eventStatus": "https://schema.org/EventScheduled",
+  "startDate": "2010-07-24",
+  "endDate": "2010-07-24",
+  "performer": [
+   1,
+   {
+    "@type": "MusicGroup",
+    "name": "Wang Li",
+    "genre": [
+     0
+    ],
+    "sameAs": "https://www.songkick.com/artists/2705436-wang-li?utm_medium="
+   }
+  ],
+  "description": "Rencontres Musicales de Savoie 2010 at \u00c9glise de Tournon at ",
+  "organizer": {
+   "@type": "Organization",
+   "name": "Rencontres Musicales de Savoie 2010",
+   "url": "https://www.songkick.com/festivals/1699449-rencontres-musica"
+  },
+  "offers": [
+   1,
+   {
+    "@type": "Offer",
+    "url": "http://www.songkick.com/festivals/1699449-rencontres-musical"
+   }
+  ]
  },
  "jsonld_events": 1,
  "jsonld_sample": [
@@ -61,8 +113,8 @@
   ],
   "pagination": []
  },
- "text_len": 1927,
+ "text_len": 1940,
  "dec_dates_in_text": 0,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:18:34+00:00"
+ "probed_at": "2026-12-28T20:11:17+00:00"
 }
