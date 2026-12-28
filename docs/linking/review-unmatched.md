@@ -1,6 +1,6 @@
 # Unmatched displayable performances — review list (2026-12-28)
 
-128 of 4687 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+128 of 4681 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
@@ -138,7 +138,7 @@
 | 2027-02-11 | Pablo Alboran | Radio City Music Hall | constraint_conflict | event sources disagree on venue: allevents:Radio City Music Hall - New York, NY @ 2 Penn Plz, New York, NY 10121-0001, U | Radio City Music Hall |
 | 2027-02-13 | feedbk x Honey Trap 3rd Anniversary | feedbk | constraint_conflict | borough Manhattan vs Brooklyn | feedbk |
 | 2027-02-25 | Dame Atlas | The Sultan Room | constraint_conflict | sources name two venues: v_90013d986e92 (name,location,platform) also matches by its shown name | The Sultan Room |
-| 2027-02-26 | Emmet Cohen | Appel Room at Lincoln Center | constraint_conflict | event sources disagree on venue: allevents:Appel Room at Lincoln Center @ 10 Lincoln Center Plaza, New York, NY / songki | Jazz at Lincoln Center | |
+| 2027-02-26 | Emmet Cohen | Appel Room at Lincoln Center | constraint_conflict | event sources disagree on venue: allevents:Appel Room at Lincoln Center @ 10 Lincoln Center Plaza, New York, NY / donyc: | Jazz at Lincoln Center | |
 | 2027-01-02 | Perfect Nails, Noise Nomads, Charmaine Lee | p.i.t. (property is theft) | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-13 | Aaron Pond, Nick Dunston, Sunjay Jayaram & Jeremiah Cossa | bellcave | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-15 | Winter Jazzfest Manhattan Marathon | Various Locations | no_candidate | no venue shares a key or sits nearby | nan |

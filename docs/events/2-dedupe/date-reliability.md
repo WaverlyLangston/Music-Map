@@ -10,7 +10,7 @@ disagreement), not an independent check.
 |---|---|---|---|---|---|---|---|---|
 | venue_site | 676 | 100% | 676 | 99% | +0 | 0% | 1% |  |
 | donyc | 667 | 100% | 666 | 97% | +0 | 2% | 1% |  |
-| allevents | 589 | 100% | 0 |  |  |  |  |  |
+| allevents | 584 | 100% | 0 |  |  |  |  |  |
 | songkick | 379 | 100% | 373 | 97% | +0 | 1% | 1% |  |
 | ohmyrockness | 229 | 100% | 229 | 96% | +0 | 1% | 3% |  |
 | nycjazzrecord | 26 | 100% | 25 | 96% | +0 | 0% | 4% |  |
@@ -23,7 +23,7 @@ disagreement), not an independent check.
 
 | Field | Type | Count | Sources involved (top) |
 |---|---|---|---|
-| date | unmerged_candidate | 34 | eventbrite_api 20, eventbrite 20, donyc 14, venue_site 6 |
+| date | unmerged_candidate | 34 | eventbrite 20, eventbrite_api 20, donyc 14, venue_site 6 |
 | start | am_pm_swap | 2 | resident_advisor 2, eventbrite_api 1, eventbrite 1 |
-| start | other | 12 | eventbrite_api 9, eventbrite 9, songkick 3, donyc 2 |
-| start | utc_offset | 4 | dice 2, eventbrite_api 2, donyc 1, ohmyrockness 1 |
+| start | other | 12 | eventbrite_api 9, eventbrite 9, donyc 2, songkick 2 |
+| start | utc_offset | 4 | dice 2, donyc 1, ohmyrockness 1, venue_site 1 |
