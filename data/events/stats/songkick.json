@@ -1,0 +1,56 @@
+{
+ "source": "songkick",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.songkick.com/metro-areas/7644-us-new-york-nyc",
+ "found_how": "prompt list",
+ "method": "jsonld (metro calendar filtered to one day at a time, 50 MusicEvents per page; NYC kept by address)",
+ "robots": {
+  "www.songkick.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 195,
+ "notes": "",
+ "stats": {
+  "requests": 99,
+  "seen": 2095,
+  "kept": 1930,
+  "scope_keep": 1923,
+  "dropped_outside_nyc": 113,
+  "dropped_scope": 45,
+  "dropped_scope_exclusion_signals_without_live_music": 29,
+  "pages": 78,
+  "dropped_scope_generic_dj_without_live_music": 16,
+  "scope_borderline": 7,
+  "dup_in_run": 6,
+  "dropped_location_unknown": 1,
+  "image_ocr": {
+   "queued": 21,
+   "processed": 1,
+   "with_performers": 0,
+   "skipped_seen": 0,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 78,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:56:17+00:00",
+ "history": [
+  {
+   "run_id": "52197961021",
+   "status": "done",
+   "runtime_s": 195,
+   "finished_at": "2026-12-28T00:56:17+00:00",
+   "kept": 1930
+  }
+ ]
+}
