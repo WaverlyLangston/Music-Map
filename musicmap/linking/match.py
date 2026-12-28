@@ -292,6 +292,17 @@ def near_number(a, b) -> bool:
     return sa == sb and ha.isdigit() and hb.isdigit() and abs(int(ha) - int(hb)) <= 4
 
 
+def lone_bad_address(groups: list[list[dict]]) -> bool:
+    """L7: two or more sources place the show at one address, and each other address comes from a single source that
+    gives the venue the same name: that source has the address wrong, not the venue (Brooklyn Paper prints Brooklyn Steel
+    in Salem, Illinois)."""
+    nm = lambda o: re.sub(r"[^a-z0-9]+", "", re.sub(r"\b(nyc|new york|brooklyn, ny|the)\b", "", str(o.get("name_raw") or "").lower()))
+    g = sorted(groups, key=lambda x: len({o["source"] for o in x}), reverse=True)
+    names = {nm(o) for o in g[0]} - {""}
+    return len({o["source"] for o in g[0]}) >= 2 and all(
+        len({o["source"] for o in x}) == 1 and {nm(o) for o in x} <= names for x in g[1:]) and bool(names)
+
+
 def event_conflicts(obs_by_ev, t) -> dict:
     """Events whose own sources state two different places: observations are joined when they share an address key
     or BIN or sit within event_conflict_m of each other; more than one group = the sources disagree (the event dedupe
@@ -320,7 +331,7 @@ def event_conflicts(obs_by_ev, t) -> dict:
         groups = defaultdict(list)
         for i, o in enumerate(L):
             groups[f(i)].append(f"{o['source']}:{o['name_raw'] or ''} @ {o['address_raw']}")
-        if len(groups) > 1:
+        if len(groups) > 1 and not lone_bad_address([[L[i] for i in range(len(L)) if f(i) == g] for g in groups]):
             out[e] = " | ".join("; ".join(sorted(set(g))[:2]) for g in groups.values())[:300]
     return out
 

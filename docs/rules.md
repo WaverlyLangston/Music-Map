@@ -88,7 +88,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | ED5 | D | After-midnight starts belong to the previous night: before 5 am when events are merged, before 6 am in the app's file and on the map. No show has started between 5 and 6 am so far. An exact 00:00 is date-only. | `eventdedupe/prep.py`, `eventdisplay/linkinfo.py` `night_of` | 2026-12-03 |
 | ED7 | D | An instrument is not an identity: two guitarists on one bill are two people. | `eventdedupe/prep.py` | 2026-12-18 |
 | ED8 | D | **A run of nights, duplicates:** when two sites' listings of a show were joined with confidence on one night, the same two listings (same venue, same titles) are joined on the run's other nights, if the starts are equal or one is missing. Pairs a rule has separated stay apart. | `eventdedupe/cluster.py` `run_twins()` | 2026-12-20 (Waverly) |
-| ED9 | D | **Dates must agree for a match (Waverly):** listings that name different nights are never one event, even with a shared link. Both sides are flagged and stay off the map unless a ticket page confirms the date. | `eventdedupe/cluster.py`, `merge.py`; `eventdisplay/build.py choose_date()` | 2026-12-28 |
+| ED9 | D | **Dates must agree for a match (Waverly):** listings that name different nights are never one event, even with a shared link. Both sides are flagged and stay off the map unless a ticket page confirms the date. When one source lists both nights it is a run of two shows, not a disagreement. | `eventdedupe/cluster.py`, `merge.py`; `eventdisplay/build.py choose_date()` | 2026-12-28 |
 | ED10 | D | **Link check before matching (Waverly):** each listing is live, dead or unchecked (LS1–LS3, [link-rules.md](events/link-rules.md)); only live and unchecked listings count as support. Unchecked is unknown, not dead. | `eventdisplay/linkstate.py`, `eventdedupe/prep.py` | 2026-12-28 |
 
 ### Display ([3-display/methods.md](events/3-display/methods.md))
@@ -183,6 +183,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | L4 | D | Rooms/aliases: 1–4 tiers by distinct events, confirmed at 4+ events from 2+ sources. The map shows the venue only, never the room. | `data/linking/ledger/` | 2026-12-05 |
 | L5 | D | Event-site venue ids earn 1–4 confidence from repeated high-confidence matches (ledger in `data/eventdedupe/venue_id_ledger/`). | `linking/` | 2026-12-05 |
 | L6 | D | The final dataset (map points) is the high-confidence overlap of the event, venue and performer processes. | `data/linking/event_points.parquet` | 2026-12-04 |
+| L7 | F | When two or more sources place a show at one address and a single other source gives the same venue name another address, that one address is ignored (Brooklyn Paper prints Brooklyn Steel in Salem, Illinois). A different name, or no majority, still holds the show for review. | `linking/match.py lone_bad_address()` | 2026-12-28 |
 
 ## A — The app's data file ([docs/app/data-contract.md](app/data-contract.md))
 
