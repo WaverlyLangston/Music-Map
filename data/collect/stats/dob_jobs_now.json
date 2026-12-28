@@ -9,7 +9,7 @@
  "status": "empty",
  "records_fetched": 0,
  "observations": 0,
- "runtime_s": 1,
+ "runtime_s": 3,
  "notes": "DOB NOW: where on [] + job_type PA",
  "stats": {
   "columns": {
@@ -113,13 +113,14 @@
   }
  },
  "fetch": {
-  "fetched": 1,
+  "fetched": 2,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46799905826",
- "finished_at": "2026-12-02T03:06:59+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:36:42+00:00",
  "history": [
   {
    "run_id": "46796008213",
@@ -134,6 +135,13 @@
    "observations": 0,
    "runtime_s": 1,
    "finished_at": "2026-12-02T03:06:59+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "empty",
+   "observations": 0,
+   "runtime_s": 3,
+   "finished_at": "2026-12-28T00:36:42+00:00"
   }
  ]
 }
