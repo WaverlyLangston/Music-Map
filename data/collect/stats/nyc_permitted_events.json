@@ -7,21 +7,22 @@
  "method": "Socrata; CECM/SAPO permitted events (current), aggregated per event location",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 5696,
- "observations": 898,
- "runtime_s": 4,
+ "records_fetched": 5804,
+ "observations": 818,
+ "runtime_s": 1,
  "notes": "",
  "stats": {
-  "locations": 898
+  "locations": 818
  },
  "fetch": {
   "fetched": 1,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786060425",
- "finished_at": "2026-12-02T01:26:10+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:07+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -29,6 +30,13 @@
    "observations": 898,
    "runtime_s": 4,
    "finished_at": "2026-12-02T01:26:10+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 818,
+   "runtime_s": 1,
+   "finished_at": "2026-12-28T00:25:07+00:00"
   }
  ]
 }
