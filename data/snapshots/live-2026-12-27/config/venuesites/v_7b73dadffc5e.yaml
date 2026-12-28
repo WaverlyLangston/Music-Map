@@ -1,0 +1,23 @@
+# The Iridium: accepted 2026-12-21 (genre round checker, re-check after fixes).
+venue_id: v_7b73dadffc5e
+name: The Iridium
+config_version: 2
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: wix_warmup
+    tier: 2
+    url_role: venue_calendar
+    mode: cms
+    urls:
+      - https://www.theiridium.com/events
+    date_field: eventStartDate
+    title_field: title
+    ticket_field: eventLink
+    link_field: link-Events-title
+    extra_fields: [genre, fullDate]
+    expand_field: fullDate   # v2: 'January 7th-8th' gives both nights
+    note: >-
+      Wix CMS collection (not the Wix Events app) behind the events repeater, read from the page's wix-warmup-data
+      JSON. Each record has one start (UTC) even for multi-night runs ("January 7th-8th"), so only the first night
+      is read; fullDate is kept in extras for the vetting pass. Tickets on TicketWeb.

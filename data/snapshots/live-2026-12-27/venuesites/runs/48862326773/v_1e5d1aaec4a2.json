@@ -1,0 +1,60 @@
+{
+ "run_id": "48862326773",
+ "venue_id": "v_1e5d1aaec4a2",
+ "offline": false,
+ "finished_at": "2026-12-11T20:01:39.555382+00:00",
+ "robots_disallowed_requests": 2,
+ "link_census": {
+  "pages": 319,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 191,
+ "robots_disallowed_urls": [
+  "https://www.smallslive.com/search/upcoming-ajax/",
+  "https://www.smallslive.com/search/upcoming-ajax/?page=2"
+ ],
+ "observations": 655,
+ "in_window": 627,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 464,
+   "obs": 464,
+   "in_window": 436,
+   "error": null
+  },
+  {
+   "adapter": "bespoke",
+   "items": 191,
+   "obs": 191,
+   "in_window": 191,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.226,
+  "price_min": 0.041,
+  "performers": 0.667,
+  "ticket_url": 0.368,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [],
+ "requests": 319,
+ "bytes": 25705196,
+ "seconds": 650.6,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 319
+ },
+ "errors": [],
+ "health_flags": []
+}

@@ -1,0 +1,67 @@
+{
+ "run_id": "49740807743",
+ "venue_id": "v_16dd8b8496f9",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-23",
+ "offline": false,
+ "finished_at": "2026-12-16T07:09:38.615147+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 27,
+  "pages_with_act_links": 8,
+  "act_link_kinds": {
+   "instagram.com": 12,
+   "spotify.com": 8,
+   "facebook.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": [
+  "pocket 2027-01: 47 sets in the month grid",
+  "pocket 2027-02: 26 sets in the month grid"
+ ],
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 53,
+ "in_window": 53,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 53,
+   "obs": 53,
+   "in_window": 53,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.943,
+  "price_min": 1.0,
+  "performers": 1.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "jsonld_event",
+  "wordpress"
+ ],
+ "requests": 29,
+ "bytes": 5388383,
+ "seconds": 93.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 29
+ },
+ "errors": [],
+ "health_flags": [
+  "fingerprint_change ['wordpress']->['jsonld_event', 'wordpress']"
+ ]
+}

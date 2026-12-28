@@ -1,0 +1,74 @@
+
+===== nyc_permitted_events =====
+{
+ "source": "nyc_permitted_events",
+ "shard": null,
+ "source_type": "gov",
+ "tier": "1",
+ "url": "https://data.cityofnewyork.us/d/tvpp-9vvx",
+ "found_how": "Waverly (2026-12-05): government permits with future dates",
+ "method": "api (Socrata, NYC Permitted Event Information: CECM/SAPO/Parks permits, next ~12 months; rows from today on whose event name has a music word)",
+ "robots": {
+  "data.cityofnewyork.us": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5,
+ "notes": "",
+ "stats": {
+  "requests": 2,
+  "dropped_no_music_word": 5354,
+  "seen": 34,
+  "dropped_date_outside_window": 30,
+  "kept": 4,
+  "scope_keep": 4
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:13:01+00:00"
+}
+----- nyc_permitted_events done in 5s
+[commit] events: nyc_permitted_events (run 49732696356)
+
+===== nycgovparks_events =====
+{
+ "source": "nycgovparks_events",
+ "shard": null,
+ "source_type": "gov",
+ "tier": "1",
+ "url": "https://data.cityofnewyork.us/d/w3wp-dpdi",
+ "found_how": "Waverly (2026-12-05): government event data",
+ "method": "api (Socrata, NYC Parks public events, next ~14 days; rows whose title or categories have a music word)",
+ "robots": {
+  "data.cityofnewyork.us": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "dropped_no_music_word": 481,
+  "seen": 5,
+  "dropped_date_outside_window": 5
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:13:05+00:00"
+}
+----- nycgovparks_events done in 1s
+[commit] events: nycgovparks_events (run 49732696356)

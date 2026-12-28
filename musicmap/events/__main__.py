@@ -21,6 +21,7 @@ import time
 import traceback
 from datetime import datetime, timezone
 
+from ..gitbranch import run_branch
 from . import schema
 from .registry import load_all
 from .util import Blocked, EvCtx
@@ -42,10 +43,10 @@ def git_commit(msg: str):
         return
     sh("git", "commit", "-qm", msg)
     for i in range(6):
-        r = sh("git", "pull", "--rebase", "-X", "theirs", "origin", "main")
+        r = sh("git", "pull", "--rebase", "-X", "theirs", "origin", run_branch())
         if r.returncode != 0:
             sh("git", "rebase", "--abort")
-        if sh("git", "push", "origin", "HEAD:main").returncode == 0:
+        if sh("git", "push", "origin", f"HEAD:refs/heads/{run_branch()}").returncode == 0:
             print(f"[commit] {msg}", flush=True)
             return
         time.sleep(5 + 5 * i)

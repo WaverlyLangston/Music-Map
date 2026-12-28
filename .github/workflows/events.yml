@@ -12,7 +12,7 @@ on:
         required: true
         default: "list"
   push:
-    branches: [main]
+    branches: [main, "refresh-*"]
     paths: ["triggers/events.txt"]
 
 permissions:
@@ -67,8 +67,8 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: rawcache
-          key: events-raw-${{ steps.key.outputs.k }}-${{ github.run_id }}
-          restore-keys: events-raw-${{ steps.key.outputs.k }}-
+          key: events-raw-${{ github.ref_name }}-${{ steps.key.outputs.k }}-${{ github.run_id }}
+          restore-keys: events-raw-${{ github.ref_name }}-${{ steps.key.outputs.k }}-
       - name: Collect
         run: |
           git config user.name "musicmap-bot"; git config user.email "actions@users.noreply.github.com"
@@ -82,7 +82,7 @@ jobs:
           tail -n 300 events_job.log > "data/events/logs/$(echo "$JOB" | tr '/@:+' '____' | cut -c1-120).log" || true
           for d in data/events data/sources docs/events/1-collect docs/sources.md; do [ -e "$d" ] && git add -A "$d"; done
           git diff --cached --quiet || git commit -qm "events: final ($JOB, run ${{ github.run_id }})"
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
+          bash scripts/ci_git.sh push
       - name: Private store (descriptions, bios, contacts)
         if: always()
         run: |
@@ -90,11 +90,11 @@ jobs:
           echo "private files: $n"
           [ "$n" -gt 0 ] || exit 0
           if [ -z "$PRIVATE_DATA_TOKEN" ]; then echo "PRIVATE_DATA_TOKEN not set -> artifact only"; exit 0; fi
-          git clone -q --depth 1 "https://x-access-token:${PRIVATE_DATA_TOKEN}@github.com/WaverlyLangston/Music-Map-private.git" priv || { echo "private repo not reachable -> artifact only"; exit 0; }
+          bash "$GITHUB_WORKSPACE/scripts/ci_git.sh" private-clone priv || { echo "private repo not reachable -> artifact only"; exit 0; }
           mkdir -p priv/events && cp -r data/events_private/* priv/events/
           cd priv && git config user.name "musicmap-bot" && git config user.email "actions@users.noreply.github.com"
           git add -A events && (git diff --cached --quiet || git commit -qm "events private: $JOB (run ${{ github.run_id }})")
-          for i in 1 2 3 4 5; do git pull -q --rebase origin HEAD && git push -q origin HEAD && echo pushed && break; sleep $((i*7)); done
+          bash "$GITHUB_WORKSPACE/scripts/ci_git.sh" private-push "$GITHUB_WORKSPACE/priv"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -112,4 +112,4 @@ jobs:
         if: always()
         with:
           path: rawcache
-          key: events-raw-${{ steps.key.outputs.k }}-${{ github.run_id }}
+          key: events-raw-${{ github.ref_name }}-${{ steps.key.outputs.k }}-${{ github.run_id }}

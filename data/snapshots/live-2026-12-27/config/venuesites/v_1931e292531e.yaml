@@ -1,0 +1,25 @@
+# SOB's (Sounds of Brazil): genre round 2026-12-23 (hip hop / soul / r&b #1, latin / caribbean #2; volume 26). Accepted 2026-12-23 (checker, 11/11).
+venue_id: v_1931e292531e
+name: SOB's
+config_version: 3
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: wp_rest
+    tier: 1
+    url_role: venue_calendar
+    base: https://sobs.com
+    type: events
+    pages: 8
+    fields:
+      title: acf.event_title
+      date: acf.event_date_source.formatted_value
+      time_text: acf.event_time_source.formatted_value
+      end: acf.event_tend_source.formatted_value
+      price_text: acf.event_price
+      age_text: acf.event_age
+      ticket_url: acf.event_link.url
+      performers_text: acf.event_feat
+      description: acf.event_text
+    exclude_title_all: '\b(?:comedy|stand-?up|bingo|trivia|tournament|smash bros|sing-?along|dance class|workshop|brunch|movie|screening|watch party|karaoke|podcast)\b'
+    note: "The site's WordPress events post type (ACF fields: date, time, end, price, age, KYD ticket link). The Eventbrite organizer lists nothing for Jan-Feb. DJ nights kept (music); dance classes, game nights, sing-along screenings dropped."

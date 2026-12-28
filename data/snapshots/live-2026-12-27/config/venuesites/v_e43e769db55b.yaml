@@ -1,0 +1,23 @@
+# One Flight Up: round 2 phase 2 batch 2 (group A)
+venue_id: v_e43e769db55b
+name: One Flight Up
+config_version: 2
+status: accepted
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://oneflightupjazz.com/live-music-calendar
+  price_from:
+  - excerpt
+  - body
+  times_from_text: true
+note: 'Squarespace live-music calendar. (round 2 phase 2 batch 2) Title pattern (contract v1.2, checker-verified): One Flight Up titles are the act (''Leader Trio''), ''Live Jazz with Act''; jam sessions
+  and the solo-piano night not split.'
+title_performers:
+  patterns:
+  - ^live jazz with (?P<headliner>.+)$
+  - ^(?!.*\b(?:jam session|solo piano)\b)(?P<headliner>.+)$
+  sep: \s*,\s*

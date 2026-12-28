@@ -1,0 +1,42 @@
+{
+ "run_id": "51349663987",
+ "venue_id": "v_ec7b560dec02",
+ "name": "Baby's All Right",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-23T13:58:34.682476+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "seetickets_wl",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": "SyntaxError: '(' was never closed (seetickets_wl.py, line 225)"
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 0,
+ "bytes": 0,
+ "seconds": 0.0,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {},
+ "errors": [],
+ "health_flags": [
+  "count_drop 34->0",
+  "alarm_zero 34->0",
+  "no_in_window_events"
+ ]
+}

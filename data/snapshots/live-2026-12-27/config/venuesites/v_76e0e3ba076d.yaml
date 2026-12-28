@@ -1,0 +1,30 @@
+# 54 Below: calendar cards plus each event page (wp_cards_pages). Accepted 2026-12-21 (checkers acc-recheck-2/3, vet-venue-map-work), v3.
+venue_id: v_76e0e3ba076d
+name: 54 Below
+config_version: 3
+status: accepted
+min_interval: 2
+sources:
+- adapter: wp_cards_pages
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://54below.org/calendar/?month={month_name}+{year}
+  html:
+    item: div.day--has-events:not(.adj-month) ul.events > li
+    title: span.title
+    time_text: .performance-time
+    event_url: a:has(span.title)
+    ticket_url: a[href*="salesforce-sites.com/ticket"]@href
+    date_ancestor: div.day--has-events
+    date_in_ancestor: span.day__labels
+  exclude_title_all: ^livestream\b|\bprivate event\b|^closed\b
+  event_page:
+    showtimes: ul.showtimes li a
+    pricing: div.pricing li
+    artists: div.featured-artists .artist
+    artist_name: h4
+note: 'month grid, one li per performance; LIVESTREAM rows are the online stream of an in-room show; no performers split from titles yet (many but not all titles start with the performer and a colon). v2 (2026-12-21, checker acc-batch-2): each event page read once for the night''s doors (its showtime link), the
+  main price line (fee notes are not prices), the food and drink minimum, and the Featuring names (a "(Jan 4 only)" artist
+  counts on that night only). v3 (checker acc-recheck-2): producer, director and writer cards are not performers; a name written as a
+  line under Featuring is read; a double bills late show takes its own prices'

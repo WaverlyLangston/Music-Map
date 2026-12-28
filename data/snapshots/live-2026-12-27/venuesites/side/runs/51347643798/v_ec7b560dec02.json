@@ -1,0 +1,63 @@
+{
+ "run_id": "51347643798",
+ "venue_id": "v_ec7b560dec02",
+ "name": "Baby's All Right",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-27",
+ "offline": false,
+ "finished_at": "2026-12-23T13:49:41.711460+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 45,
+  "pages_with_act_links": 2,
+  "act_link_kinds": {
+   "tiktok.com": 1,
+   "facebook.com": 1,
+   "instagram.com": 1,
+   "twitter.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": [
+  "seetickets_wl: skipped (runs over several days) https://wl.seetickets.us/event/winter-jazzfest/706846?afflky=BabysAllRightBrooklyn"
+ ],
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 36,
+ "in_window": 36,
+ "per_source": [
+  {
+   "adapter": "seetickets_wl",
+   "items": 36,
+   "obs": 36,
+   "in_window": 36,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.944,
+  "price_min": 0.722,
+  "performers": 0.972,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.944
+ },
+ "fingerprint": [],
+ "requests": 45,
+ "bytes": 3610054,
+ "seconds": 94.4,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 45
+ },
+ "errors": [],
+ "health_flags": []
+}

@@ -1,0 +1,56 @@
+{
+ "run_id": "50720485716",
+ "venue_id": "v_19ca32996582",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-21T03:21:45.965639+00:00",
+ "robots_disallowed_requests": 8,
+ "link_census": {
+  "pages": 7,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [
+  "https://system.spektrix.com/symphonyspace/api/v3/instances?startFrom=2027-01-01&startTo=2027-03-01",
+  "https://system.spektrix.com/symphonyspace/api/v3/events/446203ASQKCJHTSGKJKVDGDRKCNVCHMGD",
+  "https://system.spektrix.com/symphonyspace/api/v3/events/446803ACLMNLMKSKTPJJPPVPRGNHMHKCT",
+  "https://system.spektrix.com/symphonyspace/api/v3/events/446603ANGQDLMHDTLQSQBJGSPHLJDRKVN",
+  "https://system.spektrix.com/symphonyspace/api/v3/events/443403ANLCVHTQJPVPQRHPPHKBVMHSMSK",
+  "https://system.spektrix.com/symphonyspace/api/v3/events/446003APHTNDNKRDVTMPBGRTQHKPVNGTL",
+  "https://system.spektrix.com/symphonyspace/api/v3/events/445203ATTDDVGNVKTBNTMBDQPSNQHPGMV",
+  "https://system.spektrix.com/symphonyspace/api/v3/events/445403APSRRJKGLSBJQJHMNTSTVLLHSDG"
+ ],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "spektrix",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 8,
+ "bytes": 18166,
+ "seconds": 14.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 8
+ },
+ "errors": [],
+ "health_flags": [
+  "no_in_window_events"
+ ]
+}

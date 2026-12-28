@@ -1,0 +1,277 @@
+{
+    "link_type": "dedupe_only",
+    "probability_two_random_records_match": 0.0003333333333333333,
+    "retain_matching_columns": true,
+    "retain_intermediate_calculation_columns": false,
+    "additional_columns_to_retain": [
+        "source"
+    ],
+    "sql_dialect": "duckdb",
+    "linker_uid": "kg8aeb2q",
+    "em_convergence": 0.0001,
+    "max_iterations": 25,
+    "match_weight_column_prefix": "mw_",
+    "term_frequency_adjustment_column_prefix": "tf_",
+    "comparison_vector_value_column_prefix": "gamma_",
+    "unique_id_column_name": "unique_id",
+    "source_dataset_column_name": "source_dataset",
+    "blocking_rules_to_generate_predictions": [
+        {
+            "blocking_rule": "l.night = r.night and l.vgroup = r.vgroup",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.night = r.night and l.bin = r.bin",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.night = r.night and l.umbrella = r.umbrella",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.night = r.night and l.title_main = r.title_main",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.night = r.night and l.vfirst = r.vfirst",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.night = r.night and list_has_any(l.pkeys, r.pkeys)",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.night = r.night and list_has_any(l.rare_toks, r.rare_toks)",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "(l.night = r.night_prev or r.night = l.night_prev) and l.vgroup = r.vgroup",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "(l.night = r.night_prev or r.night = l.night_prev) and list_has_any(l.pkeys, r.pkeys)",
+            "sql_dialect": "duckdb"
+        }
+    ],
+    "comparisons": [
+        {
+            "output_column_name": "custom_bin_vgroup_umbrella_vname_n",
+            "comparison_levels": [
+                {
+                    "sql_condition": "(vgroup_l is null or vgroup_r is null) and (bin_l is null or bin_r is null)",
+                    "label_for_charts": "null",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "vgroup_l = vgroup_r",
+                    "label_for_charts": "same venue group (name/platform id/site)",
+                    "m_probability": 0.8118850414943248,
+                    "u_probability": 0.004852057019013098,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "umbrella_l = umbrella_r",
+                    "label_for_charts": "venue umbrella / rename alias",
+                    "m_probability": 0.09488190995990242,
+                    "u_probability": 0.0031813213288398074,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "jaro_winkler_similarity(vname_n_l, vname_n_r) >= 0.92 or (length(vname_n_l)>=5 and length(vname_n_r)>=5 and (contains(vname_n_l, vname_n_r) or contains(vname_n_r, vname_n_l)))",
+                    "label_for_charts": "venue name ~",
+                    "m_probability": 0.08189116701609575,
+                    "u_probability": 0.0003189014126073757,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "bin_l = bin_r",
+                    "label_for_charts": "same BIN",
+                    "m_probability": 0.0020664174895833856,
+                    "u_probability": 7.902600794875758e-05,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "jaro_winkler_similarity(vname_n_l, vname_n_r) >= 0.80",
+                    "label_for_charts": "venue name JW>=.8",
+                    "m_probability": 0.0012272372448768757,
+                    "u_probability": 0.0012930892805066616,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.009081435540008452,
+                    "u_probability": 0.9902756049510844,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "CustomComparison"
+        },
+        {
+            "output_column_name": "custom_doors_m_sets_start_m_night",
+            "comparison_levels": [
+                {
+                    "sql_condition": "least(abs(start_m_l-start_m_r), abs(doors_m_l-start_m_r), abs(start_m_l-doors_m_r), abs(doors_m_l-doors_m_r), list_min(list_transform(sets_l, lambda x: abs(x - coalesce(start_m_r, doors_m_r)))), list_min(list_transform(sets_r, lambda x: abs(x - coalesce(start_m_l, doors_m_l))))) is null",
+                    "label_for_charts": "no clock on one side",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "night_l = night_r and least(abs(start_m_l-start_m_r), abs(doors_m_l-start_m_r), abs(start_m_l-doors_m_r), abs(doors_m_l-doors_m_r), list_min(list_transform(sets_l, lambda x: abs(x - coalesce(start_m_r, doors_m_r)))), list_min(list_transform(sets_r, lambda x: abs(x - coalesce(start_m_l, doors_m_l))))) <= 30",
+                    "label_for_charts": "<=30 min",
+                    "m_probability": 0.9490695396669931,
+                    "u_probability": 0.01306100510615426,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "night_l = night_r and least(abs(start_m_l-start_m_r), abs(doors_m_l-start_m_r), abs(start_m_l-doors_m_r), abs(doors_m_l-doors_m_r), list_min(list_transform(sets_l, lambda x: abs(x - coalesce(start_m_r, doors_m_r)))), list_min(list_transform(sets_r, lambda x: abs(x - coalesce(start_m_l, doors_m_l))))) <= 120",
+                    "label_for_charts": "30-120 min",
+                    "m_probability": 0.04505386875612145,
+                    "u_probability": 0.017307175490459552,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.005876591576885406,
+                    "u_probability": 0.9696318194033862,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "CustomComparison"
+        },
+        {
+            "output_column_name": "custom_pkeys_head_key",
+            "comparison_levels": [
+                {
+                    "sql_condition": "len(pkeys_l) = 0 or len(pkeys_r) = 0",
+                    "label_for_charts": "null",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "head_key_l = head_key_r",
+                    "label_for_charts": "same headliner",
+                    "m_probability": 0.7406816684911154,
+                    "u_probability": 0.0007557998920950308,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "(len(list_intersect(pkeys_l, pkeys_r))::double / least(len(pkeys_l), len(pkeys_r))) >= 0.5",
+                    "label_for_charts": "overlap>=.5",
+                    "m_probability": 0.159637244111954,
+                    "u_probability": 0.00011743967554092017,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "list_has_any(pkeys_l, pkeys_r)",
+                    "label_for_charts": "any shared",
+                    "m_probability": 0.0010338531667218591,
+                    "u_probability": 0.0001325556733828208,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.09916416081356964,
+                    "u_probability": 0.9989942047589813,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "CustomComparison"
+        },
+        {
+            "output_column_name": "custom_title_main_title_n_title_toks_head_name",
+            "comparison_levels": [
+                {
+                    "sql_condition": "title_main_l is null or title_main_r is null",
+                    "label_for_charts": "null",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"title_main_l\" = \"title_main_r\"",
+                    "label_for_charts": "Exact match on title_main",
+                    "m_probability": 0.47800659630473685,
+                    "u_probability": 0.0004556732572375685,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "tf_adjustment_column": "title_main",
+                    "tf_adjustment_weight": 1.0
+                },
+                {
+                    "sql_condition": "(len(list_intersect(title_toks_l, title_toks_r))::double / greatest(1, len(list_distinct(list_concat(title_toks_l, title_toks_r))))) >= 0.6 or (length(head_name_r) >= 4 and contains(title_n_l, head_name_r)) or (length(head_name_l) >= 4 and contains(title_n_r, head_name_l))",
+                    "label_for_charts": "tokens>=.6 or title=lineup",
+                    "m_probability": 0.4216781266177843,
+                    "u_probability": 0.0006184137062509858,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "(len(list_intersect(title_toks_l, title_toks_r))::double / greatest(1, len(list_distinct(list_concat(title_toks_l, title_toks_r))))) >= 0.3",
+                    "label_for_charts": "tokens>=.3",
+                    "m_probability": 0.011741682974559686,
+                    "u_probability": 0.0004982361439026162,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.013906675802734764,
+                    "u_probability": 0.9984276768926088,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "CustomComparison"
+        },
+        {
+            "output_column_name": "custom_plat_ns_plat",
+            "comparison_levels": [
+                {
+                    "sql_condition": "len(list_intersect(plat_ns_l, plat_ns_r)) = 0",
+                    "label_for_charts": "no common platform",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "list_has_any(plat_l, plat_r)",
+                    "label_for_charts": "same platform id",
+                    "m_probability": 0.8210245193562944,
+                    "u_probability": 0.0005389355514429237,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.28979830287000297,
+                    "u_probability": 0.9994610644485571,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "CustomComparison"
+        }
+    ]
+}

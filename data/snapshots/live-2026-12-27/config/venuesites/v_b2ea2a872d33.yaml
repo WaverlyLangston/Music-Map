@@ -1,0 +1,17 @@
+# vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
+venue_id: v_b2ea2a872d33
+name: Soup and Sound
+config_version: 3
+status: accepted
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.soupandsound.org/upcoming-events
+  detail: true
+  exclude_address: ^(?!.*lefferts)\S
+note: 'Squarespace events collection /upcoming-events at 292 Lefferts Ave. Listings whose address line names another
+  place are dropped (exclude_address, squarespace_events v17; seen: The DiMenna Center). The site states no price
+  for its own nights.'

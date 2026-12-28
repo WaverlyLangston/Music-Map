@@ -745,10 +745,11 @@ def _collect_platform_urls(rx: str, archived: bool = False) -> list[str]:
                 if x.get("url") and re.search(rx, x["url"]):
                     out.add(x["url"])
     tabs = [schema.read_table("events")]
-    # (c) `archived`: links from earlier months, for organizer pages only (an old event page is never in a new window)
+    # (c) `archived`: links from earlier months and runs (data/archive, data/snapshots), for organizer pages only (an old event page is never in a new window)
     if archived:
         tabs += [pd.read_parquet(f, columns=["ticket_url", "source_url", "organizer_url"]) for f in
-                 sorted(glob.glob(str(schema.config.DATA / "archive" / "*" / "events" / "observations" / "events" / "*.parquet")))]
+                 sorted(glob.glob(str(schema.config.DATA / "archive" / "*" / "events" / "observations" / "events" / "*.parquet")) +
+                        glob.glob(str(schema.config.DATA / "snapshots" / "*" / "events" / "observations" / "events" / "*.parquet")))]
     for ev in tabs:
         cols = ["ticket_url", "source_url"] + (["organizer_url"] if len(ev.columns) == 3 else [])
         for u in pd.concat([ev[c].dropna() for c in cols]):

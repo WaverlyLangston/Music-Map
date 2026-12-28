@@ -1,0 +1,67 @@
+id,kind,label,reason
+R004,resid,d,add-on listing (Treat Box) of the same show
+R008,resid,d,add-on listing (Treat Box) of the same show
+R011,resid,d,add-on listing (Treat Box) of the same show
+R016,resid,d,add-on listing (Treat Box) of the same show
+R046,resid,d,add-on listing (Treat Box) of the same show
+R013,resid,d,DoNYC lists the same jam twice (Vasquez/Vazquez)
+R015,resid,d,DoNYC lists the same 4 pm set twice
+R017,resid,d,DoNYC lists the same happy hour set twice
+R048,resid,d,Scandalo DoNYC vs RA same night/venue
+R051,resid,d,DoNYC 8 pm vs NYCJR Dizzy's 7/9 pm same nonet night
+R058,resid,d,allevents lists Rave Jesus twice
+R068,resid,d,allevents lists Santa Whine twice
+R078,resid,d,Gatsby musical = Jeremy Jordan @ Broadway Theatre same night
+R079,resid,d,allevents lists the same Saturday party twice
+R096,resid,d,Eventbrite series page = API occurrence
+R098,resid,d,organizer listed the same comedy show twice (two Eventbrite ids)
+R105,resid,d,Eventbrite series page = API occurrence
+R107,resid,d,organizer lists the same show twice (venue name variants)
+R112,resid,d,organizer lists the same comedy show twice
+R118,resid,d,same show listed twice
+R119,resid,d,Y2K Parrty EB vs RA same night/time not blocked together
+R121,resid,d,same show listed twice
+R147,resid,d,Miller Theatre is at Columbia University; same septet
+R155,resid,d,Songkick 12-13 = allevents 12-13 Matisyahu
+R157,resid,d,Brent Faiyaz Songkick 22:00 vs DoNYC 20:00 same Barclays show
+R189,resid,d,allevents Tamar Braxton evening = OMR/Songkick show
+R192,resid,d,second allevents listing of the same Skonberg night
+R193,resid,d,second allevents listing of the same Stacey Kent night
+R021,resid,d,DoNYC 'Solo' at The Stone = Patricia Brennan solo same slot
+R230,resid,d,RA lists the Outer Heaven night twice
+R254,resid,d,DoNYC lists Breaking Sound 12/10 twice (venue wording)
+R265,resid,d,organizer lists the same San Antonios party twice (two Eventbrite ids)
+R268,resid,d,organizer lists the same party twice (two Eventbrite ids)
+R291,resid,d,DoNYC 'Solo' at The Stone = Patricia Brennan solo same slot
+R300,resid,d,Mix & Mingle meetup listed twice
+R304,resid,d,Edna's Goldfish OMR = DoNYC moved show
+R317,resid,d,Songkick Hold Steady 8 pm not joined to the JamBase/DoNYC event
+R335,resid,d,Lightscape Brooklyn Paper = amNY listing
+R352,resid,d,second allevents Capitale NYE listing
+R387,resid,d,Lightscape cluster vs 'Lightscape Returns' same listing
+M023,merge,fm,Bad Santa party vs Y2K party at Mehanata (different parties)
+M088,merge,fm,Nightmare Before Christmas vs Cheap Thrills: Black Celebration at Monty Hall
+M097,merge,fm,Refuge Saturday daytime party merged with the night party
+D002,dates,seller,Songkick 06:00 wrong
+D003,dates,other,Eventbrite 10:00 is an AM/PM slip; DoNYC 22:00
+D007,dates,other,RA 05:00 is the party's end
+D010,dates,seller,DoNYC lists Good Room at 19:00; RA/OMR 22:00
+D011,dates,seller,DoNYC lists Good Room at 19:00
+D014,dates,seller,Songkick 06:00 wrong
+D018,dates,unk,Dice 21:15 vs others 18:00
+D019,dates,unk,Dice 21:15 vs others 18:00
+D020,dates,other,Eventbrite 10:00 AM/PM slip
+D022,dates,seller,DoNYC 19:00 at Good Room
+D012,dates,fm,daytime and night parties merged (not a date conflict)
+D000,dates,sep,"two nights, correctly separate"
+D001,dates,sep,two Dice shows
+D004,dates,sep,different shows
+D005,dates,sep,two Dice shows
+D009,dates,sep,different shows
+D013,dates,sep,two Dice shows
+D015,dates,sep,two Dice shows
+D016,dates,sep,different trios
+D017,dates,unk,Christmas Day vs 26th
+D006,dates,nos,Songkick 03:30 wrong; no seller page
+D008,dates,unk,18:00 vs 21:15
+D021,dates,nos,DoNYC 06:30 AM/PM slip; no seller page

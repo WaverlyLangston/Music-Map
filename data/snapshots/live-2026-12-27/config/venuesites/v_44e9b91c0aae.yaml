@@ -1,0 +1,14 @@
+# Sony Hall: genre round 2026-12-23 (hip hop / soul / r&b, volume 20). Accepted 2026-12-23 (checker, 36/36).
+venue_id: v_44e9b91c0aae
+name: Sony Hall
+config_version: 2
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: p13_shows
+    tier: 2
+    url_role: venue_calendar
+    shows_url: https://sonyhall.com/shows/
+    detail: true   # v2: show pages for every performance, lineup, lowest price, age
+    exclude_title_all: '^(?:Candace Bushnell|The Glam Awards)\s*$'   # checker: a one-woman show and an award ceremony, not music
+    note: Shows list plus the theme's load-more call; doors and show times from the list; tickets on Ticketmaster.

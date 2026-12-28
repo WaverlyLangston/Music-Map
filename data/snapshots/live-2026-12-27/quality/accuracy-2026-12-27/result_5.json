@@ -1,0 +1,466 @@
+[
+ {
+  "id": "e_fe74f0c7581e96ab",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-30",
+    "url": "https://www.birdlandjazz.com/tm-event/danny-tobias-quartet-2/"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "5:30 PM show (doors 4:30 PM)",
+    "url": "https://www.birdlandjazz.com/tm-event/danny-tobias-quartet-2/"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Birdland Jazz Club, 315 W 44th St",
+    "url": "https://www.birdlandjazz.com/tm-event/danny-tobias-quartet-2/"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Danny Tobias Quartet",
+    "url": "https://www.birdlandjazz.com/tm-event/danny-tobias-quartet-2/"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "$35.46–$45.76",
+    "url": "https://www.birdlandjazz.com/tm-event/danny-tobias-quartet-2/"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale",
+    "url": "https://ticketweb.com/event/danny-tobias-quartet-birdland-jazz-club-tickets/14309984?REFID=clientsitewp"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "TicketWeb page for this exact event (Jan 30 2027, 5:30 PM)",
+    "url": "https://ticketweb.com/event/danny-tobias-quartet-birdland-jazz-club-tickets/14309984?REFID=clientsitewp"
+   }
+  },
+  "sources_used": [
+   "https://www.birdlandjazz.com/tm-event/danny-tobias-quartet-2/",
+   "https://www.jazznearyou.com/nyc/events/danny-tobias-quartet-at-birdland-on-january-30",
+   "https://ticketweb.com/event/danny-tobias-quartet-birdland-jazz-club-tickets/14309984?REFID=clientsitewp"
+  ],
+  "notes": "Also plays Jan 23 same time. TicketWeb meta description says 4:30 PM (doors) but page body shows 5:30 show."
+ },
+ {
+  "id": "e_caf7ba259753a51c",
+  "event_type": "rock/indie show (bar cover band)",
+  "fields": {
+   "date": {
+    "verdict": "unverifiable",
+    "found": "Tockify URL timestamp = 2027-02-19 7:00 PM ET; no independent listing found",
+    "url": "https://tockify.com/redlionnyc/detail/7325/1803081600000"
+   },
+   "start_time": {
+    "verdict": "unverifiable",
+    "found": "Venue says live music starts 7:00 PM nightly (generic)",
+    "url": "https://www.redlionnyc.com/live-music"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "The Red Lion, 151 Bleecker St (Tockify calendar is the venue's)",
+    "url": "https://tockify.com/redlionnyc/detail/7325/1803081600000"
+   },
+   "performers": {
+    "verdict": "unverifiable",
+    "found": "Tockify title 'Reservior Dawgs' (sic; band is 'The Reservoir Dawgs', NYC cover band)",
+    "url": "https://tockify.com/redlionnyc/detail/7325/1803081600000"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Feb 19 2027 is a Friday; venue says a cover applies Fri/Sat/holidays but no amount given",
+    "url": "https://www.redlionnyc.com/live-music"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "unverifiable",
+    "found": "Tockify detail page loads only the title 'Reservior Dawgs'; details are JS-rendered and Tockify API blocked by robots",
+    "url": "https://tockify.com/redlionnyc/detail/7325/1803081600000"
+   }
+  },
+  "sources_used": [
+   "https://www.redlionnyc.com/",
+   "https://www.redlionnyc.com/live-music",
+   "https://tockify.com/redlionnyc/detail/7325/1803081600000",
+   "https://www.thebash.com/90s-band/demasi318"
+  ],
+  "notes": "Performer name misspelled on map (Reservior vs Reservoir) — copied from venue calendar. Friday cover likely applies so 'price not listed' may understate; amount unknown."
+ },
+ {
+  "id": "e_d8df88734485a817",
+  "event_type": "rock/indie show",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-03",
+    "url": "https://songkick.com/venues/4629921-bowery-palace"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "8:00 PM show (doors 7:00 PM)",
+    "url": "https://ticketweb.com/event/dead-disco-bowery-palace-tickets/15117653?REFID=clientsitewp&pl=boweryelectric"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Bowery Palace, 327 Bowery",
+    "url": "https://songkick.com/venues/4629921-bowery-palace"
+   },
+   "performers": {
+    "verdict": "wrong",
+    "found": "Headliner is Ziarra (performing her 'Dead Disco' EP); B Monea' is the opener",
+    "url": "https://ticketweb.com/event/dead-disco-bowery-palace-tickets/15117653?REFID=clientsitewp&pl=boweryelectric"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "$15.79 GA incl. fees ($13 + $2.79)",
+    "url": "https://ticketweb.com/event/dead-disco-bowery-palace-tickets/15117653?REFID=clientsitewp&pl=boweryelectric"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale",
+    "url": "https://ticketweb.com/event/dead-disco-bowery-palace-tickets/15117653?REFID=clientsitewp&pl=boweryelectric"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "TicketWeb page for this event",
+    "url": "https://ticketweb.com/event/dead-disco-bowery-palace-tickets/15117653?REFID=clientsitewp&pl=boweryelectric"
+   }
+  },
+  "sources_used": [
+   "https://songkick.com/venues/4629921-bowery-palace",
+   "https://www.bowerypalace.com/calendar",
+   "https://ticketweb.com/event/dead-disco-bowery-palace-tickets/15117653?REFID=clientsitewp&pl=boweryelectric"
+  ],
+  "notes": "Map lists only the opener (B Monea') as the performer and omits headliner Ziarra. Bowery Palace calendar is JS-rendered; Songkick lists 'Dead Disco' on Jan 3. TicketWeb meta says 7 PM (doors)."
+ },
+ {
+  "id": "e_13b81f789761c6b1",
+  "event_type": "other (blues bar set, acoustic)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-14",
+    "url": "https://terrablues.com/events"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM–9:30 PM",
+    "url": "https://terrablues.com/events"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Terra Blues",
+    "url": "https://terrablues.com/events"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Gary Wright (acoustic)",
+    "url": "https://terrablues.com/events"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "No cover/price shown on venue calendar",
+    "url": "https://terrablues.com/events"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Terra Blues event page for this set",
+    "url": "https://terrablues.com/events/6apxps3wt8wlbtz-t6fy6-ygb5h-4m7ws-cw8et-wk2jj-ma3gt-49lp9-esgxg-n7mf4-rnj9a-6tp9w-lr2em-9e4fr-56e7w-8nejk-e3828-pecar-kntfe-btrzh"
+   }
+  },
+  "sources_used": [
+   "https://terrablues.com/events",
+   "https://terrablues.com/events/6apxps3wt8wlbtz-t6fy6-ygb5h-4m7ws-cw8et-wk2jj-ma3gt-49lp9-esgxg-n7mf4-rnj9a-6tp9w-lr2em-9e4fr-56e7w-8nejk-e3828-pecar-kntfe-btrzh"
+  ],
+  "notes": "Late set same night: Seydurah Avecmoi Band 10 PM (separate event)."
+ },
+ {
+  "id": "e_52c0f36730c245c2",
+  "event_type": "classical",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-02-26",
+    "url": "https://www.carnegiehall.org/Calendar/2027/02/26/Vienna-Philharmonic-0800PM"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "8:00 PM",
+    "url": "https://www.carnegiehall.org/Calendar/2027/02/26/Vienna-Philharmonic-0800PM"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Stern Auditorium / Perelman Stage, Carnegie Hall",
+    "url": "https://www.carnegiehall.org/Calendar/2027/02/26/Vienna-Philharmonic-0800PM"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Vienna Philharmonic; Yannick Nézet-Séguin, conductor (Mahler Symphony No. 9)",
+    "url": "https://www.carnegiehall.org/Calendar/2027/02/26/Vienna-Philharmonic-0800PM"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Prices not shown in fetched Carnegie Hall page",
+    "url": "https://www.carnegiehall.org/Calendar/2027/02/26/Vienna-Philharmonic-0800PM"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": "Carnegie page shows 'Event is Live'; availability not stated",
+    "url": "https://www.carnegiehall.org/Calendar/2027/02/26/Vienna-Philharmonic-0800PM"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Songkick page for this specific concert (Feb 26 2027); info page, not the ticket page — Carnegie Hall's own page would be better",
+    "url": "https://songkick.com/concerts/43356617-vienna-philharmonic-at-stern-auditorium-carnegie-hall"
+   }
+  },
+  "sources_used": [
+   "https://www.carnegiehall.org/Calendar/2027/02/26/Vienna-Philharmonic-0800PM",
+   "https://songkick.com/concerts/43356617-vienna-philharmonic-at-stern-auditorium-carnegie-hall"
+  ],
+  "notes": "Songkick labels 8 PM as 'doors' but Carnegie lists 8 PM as start. Program: Mahler 9. Link is an aggregator rather than carnegiehall.org."
+ },
+ {
+  "id": "e_0d9dffe442e85d2a",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-02-20",
+    "url": "https://www.jazznearyou.com/nyc/events/turn-the-music-up-the-azar-lawrence-experience-celebrates-john-coltrane-and-elvin-jones-at-100-at-dizzys-club-on-february-20"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM set",
+    "url": "https://ticketing.jazz.org/22201/22207"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Dizzy's Club, Jazz at Lincoln Center",
+    "url": "https://www.jazznearyou.com/nyc/events/turn-the-music-up-the-azar-lawrence-experience-celebrates-john-coltrane-and-elvin-jones-at-100-at-dizzys-club-on-february-20"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "The Azar Lawrence Experience (Azar Lawrence, Lynne Fiddmont, Brian Swartz, Taka Mori, Robert Turner, Gerald Brown, Yayo Morales)",
+    "url": "https://ticketing.jazz.org/22201/22207"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "$30 student / $70 cover (fees incl.; $25/$65 base)",
+    "url": "https://ticketing.jazz.org/22201/22207"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale, 'limited availability'",
+    "url": "https://ticketing.jazz.org/22201/22207"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "JALC ticketing page with Feb 20 7 PM performance selected",
+    "url": "https://ticketing.jazz.org/22201/22207"
+   }
+  },
+  "sources_used": [
+   "https://www.jazznearyou.com/nyc/events/turn-the-music-up-the-azar-lawrence-experience-celebrates-john-coltrane-and-elvin-jones-at-100-at-dizzys-club-on-february-20",
+   "https://ticketing.jazz.org/22201/22207"
+  ],
+  "notes": "Run Feb 18–20, 7 & 9 PM sets. $30 tier is student-only."
+ },
+ {
+  "id": "e_79f757d2e66d3450",
+  "event_type": "DJ/club night (rooftop day party)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-23",
+    "url": "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "2:00 PM (DICE lists 'Doors open 2:00 PM'; flyer says 2pm–10pm)",
+    "url": "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "The Roof at Superior Ingredients, 74 Wythe Ave",
+    "url": "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Frank Walker + local NYC DJs",
+    "url": "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "From $19.99 (all-in)",
+    "url": "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale (Buy now)",
+    "url": "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "DICE page for this event",
+    "url": "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+   }
+  },
+  "sources_used": [
+   "https://dice.fm/event/m2brov-new-york-ski-lodge-ft-frank-walker-23rd-jan-the-roof-at-superior-ingredients-new-york-tickets"
+  ],
+  "notes": "Could not find an independent listing (venue site robots-unreachable, searches empty); verified only via DICE. 2 PM is labeled doors on DICE but is also the event start on the flyer. Promoter Project 91; 21+."
+ },
+ {
+  "id": "e_760ccbba800765b4",
+  "event_type": "DJ/club night",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-02-08 (MSG concert that night confirmed)",
+    "url": "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "10:00 PM–4:00 AM",
+    "url": "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "EDEN, 20 W 36th St (Eventbrite location; description body still says 'Where: TBA')",
+    "url": "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+   },
+   "performers": {
+    "verdict": "wrong",
+    "found": "Karan Aujla is not billed to appear; it is a DJ after-party by DesiSaturdays.com playing Karan Aujla/Punjabi/hip-hop tracks",
+    "url": "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "Free (Reserve a spot)",
+    "url": "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "RSVP open",
+    "url": "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Eventbrite page for this event",
+    "url": "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+   }
+  },
+  "sources_used": [
+   "https://donyc.com/events/2027/2/8/karan-aujla-tickets",
+   "https://eventbrite.com/e/official-karan-aujla-msg-concert-after-party-tickets-2001089863650"
+  ],
+  "notes": "Listing is sloppy: flyer image says 'Wednesday Nov 18th 11PM-4AM TBA', text says 'this Wednesday night' and 'Where: TBA', while header says Mon Feb 8 2027 at EDEN. Showing Karan Aujla as performer misleads users. Not an official artist event despite 'Official' title."
+ },
+ {
+  "id": "e_bbca31553a2596eb",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-02-23 (Tuesday residency)",
+    "url": "https://thepocketnyc.com/event/arturo-ofarrill-the-afro-latin-jazz-orchestra-35"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "9:00 PM set (doors 8:30)",
+    "url": "https://thepocketnyc.com/event/arturo-ofarrill-the-afro-latin-jazz-orchestra-35"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "The Pocket, 130 W 46th St",
+    "url": "https://www.afrolatinjazz.org/events/weekly-live-jazz-at-the-pocket"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Arturo O'Farrill & The Afro Latin Jazz Orchestra",
+    "url": "https://thepocketnyc.com/event/arturo-ofarrill-the-afro-latin-jazz-orchestra-35"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "Rail $25 / Table $35 / VIP $40",
+    "url": "https://thepocketnyc.com/event/arturo-ofarrill-the-afro-latin-jazz-orchestra-35"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale",
+    "url": "https://thepocketnyc.com/event/arturo-ofarrill-the-afro-latin-jazz-orchestra-35"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Pocket event page for Feb 23",
+    "url": "https://thepocketnyc.com/event/arturo-ofarrill-the-afro-latin-jazz-orchestra-35"
+   }
+  },
+  "sources_used": [
+   "https://www.afrolatinjazz.org/events/weekly-live-jazz-at-the-pocket",
+   "https://nysmusic.com/2026/04/06/arturo-o-farrills-afro-latin-jazz-orchestra-moves-legendary-nyc-residency-to-city-winery-and-new-club-the-pocket/",
+   "https://thepocketnyc.com/event/arturo-ofarrill-the-afro-latin-jazz-orchestra-35"
+  ],
+  "notes": "Same page also has a 7 PM set. Two-item minimum per person."
+ },
+ {
+  "id": "e_9647f241928f1f8d",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-12",
+    "url": "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "9:30 PM show (doors 9:00)",
+    "url": "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "The Bitter End, 147 Bleecker St",
+    "url": "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "The Marlowe Shepherd Quintet",
+    "url": "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "$27.89 incl. fees (all seating tiers)",
+    "url": "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "on sale",
+    "url": "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "VenuePilot ticket page for this event",
+    "url": "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+   }
+  },
+  "sources_used": [
+   "https://www.bitterend.com/events",
+   "https://tickets.venuepilot.com/e/the-marlowe-shepherd-quintet-2027-01-12-the-bitter-end-new-york-d3ffc7"
+  ],
+  "notes": "Bitter End calendar is JS-rendered (empty in fetch); verified only via VenuePilot. Two-drink minimum at tables."
+ }
+]

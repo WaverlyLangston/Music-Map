@@ -1,0 +1,64 @@
+{
+ "run_id": "50690558042",
+ "venue_id": "v_ce9c59505972",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-20T22:49:33.568703+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 20,
+  "pages_with_act_links": 16,
+  "act_link_kinds": {
+   "instagram.com": 20,
+   "facebook.com": 15,
+   "twitter.com": 12,
+   "youtube.com": 11,
+   "music.apple.com": 11
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 18,
+ "in_window": 18,
+ "per_source": [
+  {
+   "adapter": "livenation",
+   "items": 18,
+   "obs": 18,
+   "in_window": 18,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.944,
+  "price_min": 0.0,
+  "performers": 1.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 1.0
+ },
+ "fingerprint": [
+  "eventon",
+  "jsonld_event"
+ ],
+ "requests": 20,
+ "bytes": 7912911,
+ "seconds": 38.9,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 20
+ },
+ "errors": [],
+ "health_flags": []
+}

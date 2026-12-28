@@ -1,0 +1,62 @@
+{
+ "run_id": "48725047143",
+ "venue_id": "v_1e5d1aaec4a2",
+ "offline": false,
+ "finished_at": "2026-12-11T06:03:35.235653+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 2,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "robots_disallowed_obs_in_window": 191,
+ "robots_disallowed_urls": [],
+ "observations": 191,
+ "in_window": 191,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  },
+  {
+   "adapter": "bespoke",
+   "items": 191,
+   "obs": 191,
+   "in_window": 191,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.0,
+  "performers": 0.0,
+  "ticket_url": 0.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [],
+ "requests": 3,
+ "bytes": 214712,
+ "seconds": 81.1,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "-1": 1,
+  "200": 2
+ },
+ "errors": [
+  "-1 https://www.smallslive.com/sitemap-events.xml"
+ ],
+ "health_flags": [
+  "count_drop 435->191",
+  "http_non200 1"
+ ]
+}

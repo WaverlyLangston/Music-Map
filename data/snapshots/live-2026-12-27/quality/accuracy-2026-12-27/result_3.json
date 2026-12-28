@@ -1,0 +1,466 @@
+[
+ {
+  "id": "e_8e74bf0cd7d894bb",
+  "event_type": "rock/indie show (singer-songwriter set, bar venue)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-06",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM (7pm-9pm)",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Shrine Main Room",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Sophia Lucia",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "No price published on venue calendar",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "Listed, no sold-out/cancel notice",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   },
+   "link": {
+    "verdict": "missing",
+    "found": "Venue calendar https://www.shrinenyc.com/calendar_main.php (listing links to performer linktree https://linktr.ee/Freakshowcabaret)",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   }
+  },
+  "sources_used": [
+   "https://www.shrinenyc.com/calendar_main.php"
+  ],
+  "notes": "Map has no link; venue calendar lists it. Followed same night by JT Horne 9pm and DJ Awesome 12am (separate listings)."
+ },
+ {
+  "id": "e_7852237eec077e94",
+  "event_type": "open mic/jam",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-31",
+    "url": "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "10:15 PM",
+    "url": "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Jazzcultural, 349 W 46th St",
+    "url": "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Marc Devine (piano)",
+    "url": "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "No price/donation minimum listed",
+    "url": "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "Listed",
+    "url": "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine"
+   }
+  },
+  "sources_used": [
+   "https://www.smallslive.com/events/35085-jam-in-the-cafe-with-marc-devine",
+   "https://www.jazzcultural.com/"
+  ],
+  "notes": "Only source found is SmallsLIVE (the Smalls/Jazzcultural shared event system); jazzcultural.com homepage lists only the 7pm/9pm Goldings/Bernstein/Stewart sets for Jan 31, not the late jam. Price blank at source."
+ },
+ {
+  "id": "e_b432a420d628b49e",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-11 (Monday; Vanguard reopens after Jan 4-10 closure with VJO)",
+    "url": "https://villagevanguard.com/"
+   },
+   "start_time": {
+    "verdict": "unverifiable",
+    "found": "No set times published on site/ticket page (page loads via JS)",
+    "url": "https://villagevanguard.com/"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://villagevanguard.com/"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Vanguard Jazz Orchestra",
+    "url": "https://villagevanguard.com/"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Not shown on site or squadup page",
+    "url": "https://vv.squadup.com/artists/vanguard-jazz-orchestra-december"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "Listed; tickets via squadup",
+    "url": "https://villagevanguard.com/"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Squadup VJO artist page covering run Dec 28 - Jan 25 (URL slug says 'december' but includes Jan Mondays); page shows 'View Tickets' only",
+    "url": "https://vv.squadup.com/artists"
+   }
+  },
+  "sources_used": [
+   "https://villagevanguard.com/",
+   "https://vv.squadup.com/artists",
+   "https://vv.squadup.com/artists/vanguard-jazz-orchestra-december"
+  ],
+  "notes": "Village Vanguard homepage's own 'Coming Soon' links to general artists page; the squadup artists index lists this VJO page as Dec 28 - Jan 25, so link is the right ticket page though not a date-specific one. 10 PM is plausibly the second set but could not confirm."
+ },
+ {
+  "id": "e_df9e81e3c71749fa",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-24",
+    "url": "https://www.jazzcultural.com/"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "9:00 PM (doors 8:15 PM)",
+    "url": "https://ticketweb.com/event/jerry-bergonzi-quartet-jazzcultural-tickets/15062813"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://ticketweb.com/event/jerry-bergonzi-quartet-jazzcultural-tickets/15062813"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Jerry Bergonzi Quartet",
+    "url": "https://www.jazzcultural.com/"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "Tickets start at $43.70",
+    "url": "https://ticketweb.com/event/jerry-bergonzi-quartet-jazzcultural-tickets/15062813"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale (Buy Tickets)",
+    "url": "https://ticketweb.com/event/jerry-bergonzi-quartet-jazzcultural-tickets/15062813"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://ticketweb.com/event/jerry-bergonzi-quartet-jazzcultural-tickets/15062813"
+   }
+  },
+  "sources_used": [
+   "https://www.jazzcultural.com/",
+   "https://ticketweb.com/event/jerry-bergonzi-quartet-jazzcultural-tickets/15062813"
+  ],
+  "notes": "Also a 7:00 PM set same night (ticketweb 15062803)."
+ },
+ {
+  "id": "e_4d4106add42f944d",
+  "event_type": "other (Afrobeat/world band, bar venue)",
+  "fields": {
+   "date": {
+    "verdict": "unverifiable",
+    "found": "Shrine calendar only runs through Jan 30, 2027; no other listing found",
+    "url": "https://www.shrinenyc.com/calendar_main.php"
+   },
+   "start_time": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "venue": {
+    "verdict": "unverifiable",
+    "found": "Danaya Band does play Shrine regularly (e.g. July 25, 2026 10 PM)",
+    "url": "https://overlookmaps.com/events/danaya-band-afrobeat-2135664775751946"
+   },
+   "performers": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "missing",
+    "found": "No link on map; no listing found",
+    "url": null
+   }
+  },
+  "sources_used": [
+   "https://www.shrinenyc.com/calendar_main.php",
+   "https://www.shrinenyc.com/calendar_green.php",
+   "https://overlookmaps.com/events/danaya-band-afrobeat-2135664775751946"
+  ],
+  "notes": "Feb 13 2027 is beyond the range the Shrine site currently shows. Plausible (recurring 10 PM act at Shrine) but not verifiable today."
+ },
+ {
+  "id": "e_633002dde92c9dcf",
+  "event_type": "other (blues club set)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-19",
+    "url": "https://www.terrablues.com/events"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM (to 9:30 PM)",
+    "url": "https://www.terrablues.com/events"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://www.terrablues.com/events"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "SaRon Crenshaw Acoustic",
+    "url": "https://www.terrablues.com/events"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "No cover price shown on venue calendar",
+    "url": "https://www.terrablues.com/events"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "Listed",
+    "url": "https://www.terrablues.com/events"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://terrablues.com/events/cganm6lwdk2sddl-k656x-54f7s-9xt8d-5yjpl-5nn22-8fyd5-28632-xymka-83sw2-tcbaj-9canh-kfgsl-gm253-89632-e8mh7-6d5z2-732zx-y5xwd-r6gwy-242ks-mn3ld-l353s-mdpgh-gab98-eaclr-nbc6h-ryxkm-gtcd7"
+   }
+  },
+  "sources_used": [
+   "https://www.terrablues.com/events",
+   "https://terrablues.com/events/cganm6lwdk2sddl-k656x-54f7s-9xt8d-5yjpl-5nn22-8fyd5-28632-xymka-83sw2-tcbaj-9canh-kfgsl-gm253-89632-e8mh7-6d5z2-732zx-y5xwd-r6gwy-242ks-mn3ld-l353s-mdpgh-gab98-eaclr-nbc6h-ryxkm-gtcd7"
+  ],
+  "notes": "Followed by Doc / Bryan Band at 10 PM (separate listing)."
+ },
+ {
+  "id": "e_5620d9dc98da4c1c",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-02-03 (run continues Feb 4-6)",
+    "url": "https://www.jazznearyou.com/newark/events/mike-stern-band-with-dennis-chambers-randy-brecker-darryl-jones-leni-stern-at-birdland-on-february-3__19763"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "9:30 PM (doors 9:00 PM)",
+    "url": "https://ticketweb.com/event/mike-stern-band-with-dennis-birdland-jazz-club-tickets/14321164?REFID=clientsitewp"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://ticketweb.com/event/mike-stern-band-with-dennis-birdland-jazz-club-tickets/14321164?REFID=clientsitewp"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Mike Stern Band with Dennis Chambers, Randy Brecker, Darryl Jones, Leni Stern",
+    "url": "https://ticketweb.com/event/mike-stern-band-with-dennis-birdland-jazz-club-tickets/14321164?REFID=clientsitewp"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "Tickets start at $45.76 (upper $56.06 not confirmed; page shows 'start at')",
+    "url": "https://ticketweb.com/event/mike-stern-band-with-dennis-birdland-jazz-club-tickets/14321164?REFID=clientsitewp"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale (Buy Tickets)",
+    "url": "https://ticketweb.com/event/mike-stern-band-with-dennis-birdland-jazz-club-tickets/14321164?REFID=clientsitewp"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://ticketweb.com/event/mike-stern-band-with-dennis-birdland-jazz-club-tickets/14321164?REFID=clientsitewp"
+   }
+  },
+  "sources_used": [
+   "https://www.jazznearyou.com/newark/events/mike-stern-band-with-dennis-chambers-randy-brecker-darryl-jones-leni-stern-at-birdland-on-february-3__19763",
+   "https://www.iloveny.com/event/mike-stern-band-with-dennis-chambers-randy-brecker-darryl-jones-leni-stern/tm_rz7hnez1afg-7v/",
+   "https://ticketweb.com/event/mike-stern-band-with-dennis-birdland-jazz-club-tickets/14321164?REFID=clientsitewp",
+   "https://birdlandjazz.com/"
+  ],
+  "notes": "Map lists only 'Mike Stern'; billing includes Dennis Chambers, Randy Brecker, Darryl Jones, Leni Stern. Birdland homepage first page only reaches Dec 30, so independent find via listings sites."
+ },
+ {
+  "id": "e_1963bf02277d678c",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-10",
+    "url": "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "9:00 PM (doors 8:30 PM)",
+    "url": "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Jovan Parris Alexandre Trio",
+    "url": "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "Tickets start at $43.70",
+    "url": "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "Buy Tickets shown",
+    "url": "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "URL slug says 'quartet' but page is the Trio event on Jan 10",
+    "url": "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+   }
+  },
+  "sources_used": [
+   "https://www.smallslive.com/",
+   "https://ticketweb.com/event/jovan-parris-alexandre-quartet-smalls-jazz-club-tickets/14417964"
+  ],
+  "notes": "Could not find independently: smallslive.com homepage only shows Dec 26-27 and its search is robots-blocked; verified via the ticket page itself."
+ },
+ {
+  "id": "e_49252287be105224",
+  "event_type": "rock/indie show (bar cover band/live music)",
+  "fields": {
+   "date": {
+    "verdict": "wrong",
+    "found": "Tockify URL timestamp 1801548000000 = Tue 2027-02-02 01:00 EST (i.e. late-night Monday Feb 1 set), not Mon Feb 1 01:00 (Sunday night)",
+    "url": "https://tockify.com/redlionnyc/detail/7364/1801548000000"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "1:00 AM (per URL timestamp)",
+    "url": "https://tockify.com/redlionnyc/detail/7364/1801548000000"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Red Lion calendar",
+    "url": "https://tockify.com/redlionnyc/detail/7364/1801548000000"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Silbin Sandovar",
+    "url": "https://tockify.com/redlionnyc/detail/7364/1801548000000"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Venue: no cover Mon-Thu; cover Fri/Sat/holidays (amount not stated)",
+    "url": "https://www.redlionnyc.com/live-music/"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Opens Silbin Sandovar detail, but page renders no date/time",
+    "url": "https://tockify.com/redlionnyc/detail/7364/1801548000000"
+   }
+  },
+  "sources_used": [
+   "https://www.redlionnyc.com/",
+   "https://www.redlionnyc.com/live-music/",
+   "https://tockify.com/redlionnyc/detail/7364/1801548000000"
+  ],
+  "notes": "Red Lion's site doesn't render the schedule; Tockify API robots-blocked. Date judgment rests only on the epoch in the Tockify URL; if the map intends 'night of Feb 1', the card date+1:00 AM is still ambiguous/misleading (real clock date is Feb 2). If it's a Mon/Tue late set, venue policy says no cover."
+ },
+ {
+  "id": "e_afca5e03d7a3ed72",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-31",
+    "url": "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "6:00 PM (doors 5:30 PM)",
+    "url": "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": null,
+    "url": "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Chris Byars Quintet",
+    "url": "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Ticket page shows no price (Smalls tickets typically from $43.70, unconfirmed for this show)",
+    "url": "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "Buy Tickets shown",
+    "url": "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "URL slug says 'quartet' but page is Chris Byars Quintet Jan 31",
+    "url": "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+   }
+  },
+  "sources_used": [
+   "https://www.smallslive.com/",
+   "https://ticketweb.com/event/chris-byars-quartet-smalls-jazz-club-tickets/14416974"
+  ],
+  "notes": "Could not find independently (smallslive search robots-blocked; web search no hits); verified via ticket page."
+ }
+]

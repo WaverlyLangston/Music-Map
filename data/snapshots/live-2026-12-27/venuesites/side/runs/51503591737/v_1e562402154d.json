@@ -1,0 +1,62 @@
+{
+ "run_id": "51503591737",
+ "venue_id": "v_1e562402154d",
+ "name": "City Winery",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-24T03:49:59.595765+00:00",
+ "robots_disallowed_requests": 11,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 52,
+ "robots_disallowed_urls": [
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=0",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=16",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=32",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=48",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=64",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=80",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=96",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=112",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=128",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=144",
+  "https://awsapi.citywinery.com/events?location=New+York+City&skip=160"
+ ],
+ "observations": 87,
+ "in_window": 52,
+ "per_source": [
+  {
+   "adapter": "citywinery_events",
+   "items": 87,
+   "obs": 87,
+   "in_window": 52,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.981,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [],
+ "requests": 11,
+ "bytes": 514085,
+ "seconds": 20.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 11
+ },
+ "errors": [],
+ "health_flags": []
+}

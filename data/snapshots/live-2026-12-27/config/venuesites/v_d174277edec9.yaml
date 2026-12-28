@@ -1,0 +1,19 @@
+# vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
+venue_id: v_d174277edec9
+name: Melrose Ballroom
+config_version: 3
+status: accepted
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://melroseballroom.com/events
+  detail: true
+  include_title: ^(?![\s\S]*\b(?:comedy|comedian|stand-up|fan meeting)\b)[\s\S]*\b(?:concert|live music|latin music|band|salsa|la[iï]ko|singer|pop-rock|rock|punk|orchestra|mariachi|bachata|merengue|cumbia)\b
+  include_in_description: true
+note: 'Squarespace events collection /events. Kept: listings whose title or text names live music (concert, band,
+  salsa, laïko, rock…) and doesn''t call itself comedy or a fan meeting. DJ-only parties are left out. No price
+  is read from the text (a ''$10 from every ticket supports…'' line is not a price). Ticket links on tickeri and
+  eventcartel are read (squarespace_events v18).'

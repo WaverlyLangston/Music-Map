@@ -1,0 +1,15 @@
+# City Winery (NYC, Pier 57): genre round 2026-12-23 (hip hop / soul / r&b list, volume 8). Accepted 2026-12-23 (checker, 51/51).
+venue_id: v_1e562402154d
+name: City Winery
+config_version: 4
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: citywinery_events
+    tier: 1
+    url_role: venue_calendar
+    location: New York City
+    rooms: '^(?:Main Stage|The Loft)\b'   # the two music rooms; The Winery (wine dinners) and City Vineyard (Pier 26, another venue) are dropped
+    exclude_genres: '^(?:comedy|magic|reality|wine|drag|spoken word|podcast|trivia|bingo|class|kids|family)$'   # the site's own genre and tags
+    exclude_title_all: '\bAdam Pally\b'   # checker: improvised musical comedy, tagged Comedy with a Rock primary genre
+    note: "The site's own events API (vivenu ticketing): rooms, genre tags, starting price, sale status."

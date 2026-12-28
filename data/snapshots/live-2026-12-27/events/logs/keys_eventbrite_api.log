@@ -1,0 +1,50 @@
+
+===== keys =====
+{
+ "TICKETMASTER_KEY": false,
+ "SEATGEEK_CLIENT_ID": false,
+ "EVENTBRITE_TOKEN": true,
+ "BANDSINTOWN_APP_ID": false,
+ "JAMBASE_KEY": false,
+ "SONGKICK_KEY": false,
+ "PRIVATE_DATA_TOKEN": true,
+ "private_repo_reachable": true,
+ "private_repo_has_commits": true,
+ "private_repo_error": null
+}
+----- keys done in 0s
+[commit] events: keys (run 47023337463)
+
+===== eventbrite_api =====
+{
+ "source": "eventbrite_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.eventbriteapi.com/v3/",
+ "found_how": "prompt list",
+ "method": "api (/v3/organizers/{id}/events/ December window, expand=venue,organizer,ticket_availability,music_properties,category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found",
+ "robots": {
+  "www.eventbriteapi.com": "allowed"
+ },
+ "key": "EVENTBRITE_TOKEN",
+ "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
+ "status": "empty",
+ "runtime_s": 203,
+ "notes": "",
+ "stats": {
+  "organizers": 102,
+  "requests": 102,
+  "org_http_400": 102
+ },
+ "fetch": {
+  "fetched": 102,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47023337463",
+ "finished_at": "2026-12-03T02:57:57+00:00"
+}
+----- eventbrite_api done in 203s
+[commit] events: eventbrite_api (run 47023337463)

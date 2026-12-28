@@ -1,0 +1,21 @@
+# St. Mazie: round 2 phase 2 batch 2 (group A)
+venue_id: v_5b220cc8140e
+name: St. Mazie
+config_version: 2
+status: accepted
+min_interval: 2
+sources:
+- adapter: eventbrite_org
+  tier: 2
+  url_role: third_party_listing
+  organizer_id: '5803675324'
+  organizer_url: https://www.eventbrite.com/o/st-mazie-5803675324
+  charge_from_page: true
+note: 'Eventbrite organizer behind the venue''s /live-music/ page. (round 2 phase 2 batch 2) Title pattern (contract v1.2, checker-verified): St. Mazie titles: ''<style> with Act'', ''... - Cellar series'',
+  ''NYE in the Cellar - Act'', or the act itself; the NYE bar-entry row not split.'
+title_performers:
+  patterns:
+  - ^new year's eve in the cellar - (?P<headliner>.+)$
+  - ^(?!new year)(?:.*?\s)?with (?:the )?(?P<headliner>.+?)(?:\s+-\s+cellar series)?$
+  - ^(?!.*\b(?:with|new year|nola|jazz)\b)(?P<headliner>.+)$
+  sep: \s*,\s*

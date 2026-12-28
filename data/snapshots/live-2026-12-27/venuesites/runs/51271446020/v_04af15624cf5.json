@@ -1,0 +1,73 @@
+{
+ "run_id": "51271446020",
+ "venue_id": "v_04af15624cf5",
+ "name": "Cassette",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-01-26",
+ "offline": false,
+ "finished_at": "2026-12-23T07:02:58.546226+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 25,
+  "pages_with_act_links": 4,
+  "act_link_kinds": {
+   "spotify.com": 3,
+   "instagram.com": 1,
+   "music.apple.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": [
+  "dice venue events: 30",
+  "dice section: {\"title\": \"Upcoming events\", \"items\": [30, {\"type\": \"str\", \"event\": {\"id\": \"str\", \"name\": \"str\", \"status\": \"str\", \"images\": \"dict\", \"dates\": \"dict\", \"venues\": \"list\", \"price\": \"dict\", \"impression_id\": \"str\", \"reasoning\": \"NoneType\", \"acquisition_type\": \"str\", \"event_tag\": \"NoneType\"}}], \"image\": \"NoneType\", \"key\": \"upcoming\", \"action\": null, \"subtitle\": \"NoneType\", \"section_type\": \"polymorphic_vertical\", \"suggestion_type\": \"NoneType\", \"suggestion_name\": \"NoneType\", \"load_more\": true, \"section_hash\": null, \"events\": [30, {\"id\": \"str\", \"name\": \"str\", \"status\": \"str\", \"images\": {\"square\": \"str\"},",
+  "dice lineup list: [1, {\"name\": \"str\", \"type\": \"str\", \"image\": \"NoneType\", \"following\": \"NoneType\", \"slug\": \"str\", \"artist_id\": \"str\", \"perm_name\": \"str\", \"is_headliner\": \"bool\", \"performing_time\": \"NoneType\"}]",
+  "dice initialState: {\"auth\": {\"isValidating\": \"bool\", \"isRestored\": \"bool\", \"isNewUser\": \"bool\"}, \"experiments\": {\"ready\": \"bool\"}, \"flow\": {\"loading\": \"bool\", \"channel\": \"str\", \"availableChannels\": [0], \"emailVerified\": \"bool\"}, \"invoice\": {\"data\": \"NoneType\", \"loading\": \"bool\", \"submitting\": \"bool\", \"submitted\": \"bool\", \"submitFailed\": \"bool\"}, \"artists\": {}, \"promoters\": {}, \"tickets\": {\"isLoading\": \"bool\", \"isPastFailed\": \"bool\", \"eventLookups\": {}}, \"event\": {\"event\": {\"is_ticket_available_at_door\": \"bool\", \"announcement_date_unix\": \"int\", \"venues\": \"list\", \"is_hidden_event\": \"bool\", \"offers_extras\": \"bool\", \"date_unix\": \"int\", \"billing_promoter\": \"dict\", \"tty_to_extras\": \"list\", \"faqs\": \"list\", \"has_multiple_ticket_types\": \"bool\", \"price\": \"dict\", \"images\": \"dict\", \"unicorn_extras\": \"bool\", \"name\": \"str\", \"seating\": \"NoneType\", \"is_fully_locked\": \"bool\", \"seats_io_public_key\": \"NoneType\", \"about\": \"dict\", \"marketeers\": \"list\", \"acquisition_type\": \"str\", \"shopping_cart_enabled\": \"bool\", \"streaming_options\": \"NoneType\", \"public_refund_policy\": \"NoneType\", \"perm_name\": \"str\", \"properties\": \"list\", \"donation\": \"NoneType\", \"attendance_type\": \"str\", \"presented_by\": \"str\", \"secondary_status\": \"NoneType\", \"seats_io_event_id\": \"NoneType\", \"previews\": \"list\", \"id\": \"str\", \"summary_lineup\": \"dict\", \"tags_types\": \"list\", \"waiting_list_accepts_multiple_ticket_types\": \"bool\", \"multi_step_extras\": \"bool\", \"unicorn\": \"bool\", \"dates\": \"dict\", \"max_tickets\": \"int\", \"status\": \"str\"}, \"lineup\": [1, \"dict\"], \"",
+  "dice event detail: {\"is_ticket_available_at_door\": \"bool\", \"announcement_date_unix\": \"int\", \"venues\": [1, {\"id\": \"str\", \"name\": \"str\", \"address\": \"str\", \"location\": \"dict\", \"image\": \"dict\", \"city\": \"dict\", \"profile_active\": \"bool\", \"perm_name\": \"str\", \"accessibility\": \"dict\", \"highlights\": \"list\", \"space_name\": \"NoneType\", \"doors_open_date\": \"str\", \"doors_close_date\": \"NoneType\"}], \"is_hidden_event\": \"bool\", \"offers_extras\": \"bool\", \"date_unix\": \"int\", \"billing_promoter\": {\"id\": \"str\", \"name\": \"str\", \"image\": {\"url\": \"NoneType\"}, \"profile_active\": \"bool\", \"perm_name\": \"str\"}, \"tty_to_extras\": [0], \"faqs\": [0], \"has_multiple_ticket_types\": \"bool\", \"price\": {\"currency\": \"str\", \"amount\": \"int\", \"sales_tax\": \"int\", \"amount_from\": \"NoneType\"}, \"images\": {\"square\": \"str\", \"landscape\": \"str\", \"portrait\": \"str\"}, \"unicorn_extras\": \"bool\", \"name\": \"str\", \"seating\": \"NoneType\", \"is_fully_locked\": \"bool\", \"seats_io_public_key\": \"NoneType\", \"about\": {\"description\": \"str\", \"one_liner\": \"NoneType\", \"highlights\": [2, \"dict\"]}, \"marketeers\": [0], \"acquisition_type\": \"str\", \"shopping_cart_enabled\": \"bool\", \"streaming_options\": \"NoneType\", \"public_refund_policy\": \"NoneType\", \"perm_name\": \"str\", \"properties\": [0], \"donation\": \"NoneType\", \"attendance_type\": \"str\", \"presented_by\": \"str\", \"secondary_status\": \"NoneType\", \"seats_io_event_id\": \"NoneType\", \"previews\": [0], \"id\": \"str\", \"summary_lineup\": {\"top_artists\": [1, \"dict\"], \"total_artists\": \"int\", \"total_free_texts\": \"int\"}, \"tags_types\": [1, {\"name\": \"str\", \"value\": \"str\", \"title\": \"str\"}], \"waiting_list_accepts_multiple_ticket_types\": \"bool\", \"multi_step_extras\": \"bool\", \"unicorn\": \"bool\", \"dates\": {\"timezone\": \"str\", \"announcement_date\": \"str\", \"sale_end_date\": \"str\", \"sale_start_date\": \"str\", \"event_start_date\": \"str\", \"event_end_date\": \"str\", \"pre_sale_start_date\": \"NoneType\", \"is_multi_days_event\": \"bool\"}, \"max_tickets\": \"int\", \"status\": \"str\"}",
+  "dice event page keys: {\"headerProps\": {\"theme\": \"str\", \"disableAutoHide\": \"bool\"}, \"loaded\": \"bool\", \"statusCode\": \"int\", \"_nextI18Next\": {\"initialI18nStore\": {\"en-US\": \"dict\", \"en\": \"dict\"}, \"initialLocale\": \"str\", \"ns\": [3, \"str\"], \"userConfig\": \"NoneType\"}, \"initialState\": \"str\"}"
+ ],
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 6,
+ "in_window": 6,
+ "per_source": [
+  {
+   "adapter": "dice_venue",
+   "items": 6,
+   "obs": 6,
+   "in_window": 6,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 1.0,
+  "price_min": 1.0,
+  "performers": 1.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 1.0
+ },
+ "fingerprint": [
+  "dice_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 25,
+ "bytes": 6921015,
+ "seconds": 49.2,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 25
+ },
+ "errors": [
+  "dice_venue: list cut at 30 events before the window ends (2027-02-06)"
+ ],
+ "health_flags": []
+}

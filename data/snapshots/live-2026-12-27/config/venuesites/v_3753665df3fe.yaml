@@ -1,0 +1,25 @@
+# ISSUE Project Room: accepted 2026-12-21 (genre round checker, re-check after fixes).
+venue_id: v_3753665df3fe
+name: ISSUE Project Room
+config_version: 3
+status: accepted
+min_interval: 2
+sources:
+- adapter: date_lines
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://issueprojectroom.org/events
+  date_line: ^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+(?P<date>(?:[a-z]+\s+\d{1,2}|\d{1,2}\s+[a-z]+),\s*\d{4})\s*[-–,]\s*(?P<time>\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)
+  title_offset: -1
+  start_after: ^upcoming events$
+  exclude_title_all: ^in conversation\b
+  card_rx: <article class="node[^"]*node--type-event        # v2: one card per show
+  ticket_link_rx: ticketspice\.com/
+  event_link_rx: issueprojectroom\.org/event/
+  exclude_card_rx: ^(?![\s\S]*\b22\s+Boerum)                 # v2: off-site shows (Brooklyn Music School, MITU580)
+  detail_price_rx: (\$\s?\d[\d.]*(?:\s*[-–/]\s*\$?\s?[1-9][\d.]*)?)   # v3: '$27 - 0' is $27
+note: 'Events page: upcoming shows ("Saturday, December 19, 2026 - 8:00 pm") and the season''s past shows ("Sat 12 Dec,
+  2026, 6pm", one line per set) under the year links; the title is the line above the date. "Sold Out!" stays in the
+  title for now. A few shows are off-site (MITU580, Brooklyn Music School); the location line is not checked yet.
+  Online talks ("In Conversation") are dropped. v2: cards read one at a time: TicketSpice link, event page, price from the event page; shows not at 22 Boerum Place dropped.'

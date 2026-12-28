@@ -1,0 +1,29 @@
+# Young Ethel's: side work (vet-venue-map-work), custom site (hand-built React page rendered on the server). Rough
+# draft; accepted 2026-12-20 (genre round checker). v5: stand-up / comedy lines dropped even when tagged (Music).
+venue_id: v_bc6ca0a06ebf
+name: Young Ethel's
+config_version: 5
+status: accepted
+min_interval: 2
+sources:
+- adapter: wp_cards
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://www.youngethels.com/events
+  html:
+    item: ul.list-none > li
+    title: span.block
+    time_text: time
+    date_ancestor: li:has(> time.font-black)
+    date_in_ancestor: time.font-black
+  range_ampm: true          # v2: '3-6pm' starts at 3pm
+  include_title: \(music\)\s*$
+  exclude_title_all: ^tba\b|\btrivia\b|\bkaraoke\b|open mic|\bstand-?up\b|\bcomedy\b
+  title_performers:
+    patterns: ['^(?:.*?\bfeat\.?\s+)?(?P<headliner>.+?//.+?)\s*(?:\(music\))?\s*$']
+    sep: \s*//\s*
+    strip: \s*\(music\)\s*$   # v2: the event name drops the site's category tag
+note: 'Events page: one block per day ("FRI 12/18"), then time and "TITLE (Category)" lines. The bar books comedy,
+  readings, drag, trivia and open mics too; only "(Music)" lines are kept, and "TBA" music slots are dropped. Acts in a
+  bill are separated by "//"; "feat" bills keep only the acts after "feat". v4: only "//" bills give performers; a single title (a show name such as "THE RESIDENCY" or a family sing-along) gives none. v2 (genre round): the "(Music)" tag is dropped from names; "3-6pm" ranges start at 3pm.'

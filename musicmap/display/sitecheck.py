@@ -27,6 +27,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qsl, urlencode
 
 import pandas as pd
 
+from ..gitbranch import run_branch
 from .common import OUT, ROOT
 
 CHECK_DIR = OUT / "site_checks"
@@ -220,8 +221,8 @@ def _commit(msg: str):
         return
     sh("git", "commit", "-qm", msg)
     for i in range(6):
-        if sh("git", "pull", "--rebase", "-X", "theirs", "origin", "main").returncode == 0 and \
-                sh("git", "push", "origin", "HEAD:main").returncode == 0:
+        if sh("git", "pull", "--rebase", "-X", "theirs", "origin", run_branch()).returncode == 0 and \
+                sh("git", "push", "origin", f"HEAD:refs/heads/{run_branch()}").returncode == 0:
             return
         time.sleep(5 * (i + 1))
 

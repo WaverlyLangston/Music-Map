@@ -1,0 +1,138 @@
+
+===== ticketmaster =====
+{
+ "source": "ticketmaster",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://app.ticketmaster.com/discovery/v2/events.json",
+ "found_how": "prompt list",
+ "method": "api (Discovery v2: classificationName=music, dmaId=345 New York, December window, paged by day)",
+ "robots": {},
+ "key": "TICKETMASTER_KEY",
+ "terms": "Discovery API: free key, 5000 calls/day, 5 req/s; attribution + link back to Ticketmaster required; cache allowed",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "TICKETMASTER_KEY secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:50+00:00"
+}
+----- ticketmaster done in 0s
+[commit] events: ticketmaster (run 47019647534)
+
+===== seatgeek =====
+{
+ "source": "seatgeek",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://api.seatgeek.com/2/events",
+ "found_how": "prompt list",
+ "method": "api (events: taxonomies.name=concert, venue.city per borough, December window)",
+ "robots": {},
+ "key": "SEATGEEK_CLIENT_ID",
+ "terms": "Platform API: free client_id; attribution/link to SeatGeek required; no resale of data",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "SEATGEEK_CLIENT_ID secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:26:58+00:00"
+}
+----- seatgeek done in 0s
+[commit] events: seatgeek (run 47019647534)
+
+===== eventbrite_api =====
+{
+ "source": "eventbrite_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.eventbriteapi.com/v3/",
+ "found_how": "prompt list",
+ "method": "api (/v3/organizers/{id}/events/, December, for organizers found by the eventbrite collector)",
+ "robots": {},
+ "key": "EVENTBRITE_TOKEN",
+ "terms": "Eventbrite API: free private token; organizer/venue-scoped endpoints only (public search removed 2020)",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "EVENTBRITE_TOKEN secret not set (organizer pages are collected without a key by `eventbrite`)",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:00+00:00"
+}
+----- eventbrite_api done in 0s
+[commit] events: eventbrite_api (run 47019647534)
+
+===== bandsintown_api =====
+{
+ "source": "bandsintown_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://rest.bandsintown.com/",
+ "found_how": "prompt list",
+ "method": "api",
+ "robots": {},
+ "key": "BANDSINTOWN_APP_ID",
+ "terms": "artist-scoped only (no city search); app_id by application; robots.txt disallows",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "BANDSINTOWN_APP_ID secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:01+00:00"
+}
+----- bandsintown_api done in 0s
+[commit] events: bandsintown_api (run 47019647534)
+
+===== jambase_api =====
+{
+ "source": "jambase_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.jambase.com/jb-api/",
+ "found_how": "prompt list",
+ "method": "api",
+ "robots": {},
+ "key": "JAMBASE_KEY",
+ "terms": "JamBase Data API: key by application, free tier limited",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "JAMBASE_KEY secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:02+00:00"
+}
+----- jambase_api done in 0s
+[commit] events: jambase_api (run 47019647534)
+
+===== songkick_api =====
+{
+ "source": "songkick_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://api.songkick.com/api/3.0/",
+ "found_how": "prompt list",
+ "method": "api",
+ "robots": {},
+ "key": "SONGKICK_KEY",
+ "terms": "Songkick API: keys no longer issued to new non-commercial projects",
+ "status": "needs_key",
+ "runtime_s": 0,
+ "notes": "SONGKICK_KEY secret not set",
+ "stats": {},
+ "fetch": {},
+ "run_id": "47019647534",
+ "finished_at": "2026-12-03T02:27:03+00:00"
+}
+----- songkick_api done in 0s
+[commit] events: songkick_api (run 47019647534)

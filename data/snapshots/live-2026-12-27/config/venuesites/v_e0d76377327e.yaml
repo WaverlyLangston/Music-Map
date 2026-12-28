@@ -1,0 +1,24 @@
+# The Broadway: round 2 phase 2 batch 1 (group A)
+venue_id: v_e0d76377327e
+name: The Broadway
+config_version: 4
+status: accepted
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.thebroadway.nyc/showcalendar
+  price_from:
+  - excerpt
+  - body
+  times_from_text: true
+note: 'Squarespace show calendar; tickets via TicketWeb / Eventbrite. (round 2 phase 2 batch 1) Title pattern (contract v1.2, checker-verified): The Broadway titles are the bill: ''A w/ B + C'', ''A, B,
+  C + D'', ''X Presents: A''; party nights not split.'
+title_performers:
+  sep: \s*(?:,|\+)\s*
+  patterns:
+  - ^.+? presents:\s*(?P<headliner>[^,+]+?)(?:\s+(?:w/|with)\s+(?P<support>.+))?$
+  - ^(?!.*\b(?:party|homecoming|camdemonium)\b)(?P<headliner>[^,+]+?)\s+(?:w/|with)\s+(?P<support>.+)$
+  - ^(?!.*\b(?:party|homecoming|camdemonium)\b)(?P<headliner>[^,+:]+?)\s*,\s*(?P<support>.+)$

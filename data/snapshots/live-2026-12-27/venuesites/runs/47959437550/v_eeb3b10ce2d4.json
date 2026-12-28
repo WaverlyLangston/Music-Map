@@ -1,0 +1,35 @@
+{
+ "run_id": "47959437550",
+ "venue_id": "v_eeb3b10ce2d4",
+ "offline": false,
+ "finished_at": "2026-12-08T01:05:48.467597+00:00",
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "bespoke",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 1,
+ "bytes": 52,
+ "seconds": 0.6,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "403": 1
+ },
+ "errors": [
+  "403 https://www.zincbar.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-01+00%3A00%3A00&end_date=20",
+  "zincbar: no JSON page 1"
+ ],
+ "health_flags": [
+  "no_in_window_events",
+  "http_non200 1"
+ ]
+}

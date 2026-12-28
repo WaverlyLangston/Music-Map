@@ -1,0 +1,70 @@
+{
+ "run_id": "51527983532",
+ "venue_id": "v_292d75df7d5e",
+ "name": "The Meadows",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-19",
+ "offline": false,
+ "finished_at": "2026-12-24T06:39:43.839113+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 42,
+  "pages_with_act_links": 35,
+  "act_link_kinds": {
+   "instagram.com": 101,
+   "spotify.com": 86,
+   "tiktok.com": 35,
+   "youtube.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 18,
+ "in_window": 10,
+ "per_source": [
+  {
+   "adapter": "aeg",
+   "items": 1,
+   "obs": 1,
+   "in_window": 1,
+   "error": null
+  },
+  {
+   "adapter": "kyd_org",
+   "items": 17,
+   "obs": 17,
+   "in_window": 9,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.1,
+  "price_min": 0.9,
+  "performers": 0.1,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.1,
+  "age_restriction": 0.1
+ },
+ "fingerprint": [
+  "jsonld_event"
+ ],
+ "requests": 43,
+ "bytes": 13550224,
+ "seconds": 89.0,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 43
+ },
+ "errors": [],
+ "health_flags": []
+}

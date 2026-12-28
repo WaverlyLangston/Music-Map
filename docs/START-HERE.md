@@ -37,7 +37,7 @@ order: **accuracy**, **little Claude usage**, **more coverage**.
 ## How to run
 All fetching runs in GitHub Actions, started by a session with the scripts below; nothing is
 scheduled (`change-monitor` and `eventchanges` are disabled in GitHub; leave them off unless Waverly says otherwise). `--wait` blocks
-until the run ends. Local setup: `pip install -r requirements.txt geopandas pyyaml pytest`, then `pytest tests/`.
+until the run ends. Local setup: `pip install -r requirements.txt pyyaml pytest`, then `pytest tests/`.
 
 | # | Step | Command |
 |---|---|---|

@@ -1,0 +1,67 @@
+{
+ "run_id": "51550817352",
+ "venue_id": "v_ffde622f68be",
+ "name": "Roulette",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-24T09:01:52.683737+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 29,
+  "pages_with_act_links": 19,
+  "act_link_kinds": {
+   "youtube.com": 14,
+   "bandcamp.com": 2
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 46,
+ "in_window": 21,
+ "per_source": [
+  {
+   "adapter": "roulette_events",
+   "items": 46,
+   "obs": 46,
+   "in_window": 21,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.952,
+  "price_min": 1.0,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "venuepilot_widget",
+  "wordpress"
+ ],
+ "requests": 29,
+ "bytes": 1854665,
+ "seconds": 58.0,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 28,
+  "404": 1
+ },
+ "errors": [
+  "404 https://roulette.org/calendar/page/6/"
+ ],
+ "health_flags": [
+  "http_non200 1"
+ ]
+}

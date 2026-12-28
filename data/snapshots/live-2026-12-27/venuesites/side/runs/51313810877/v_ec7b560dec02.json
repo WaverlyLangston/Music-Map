@@ -1,0 +1,65 @@
+{
+ "run_id": "51313810877",
+ "venue_id": "v_ec7b560dec02",
+ "name": "Baby's All Right",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-23T10:53:25.596443+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 45,
+  "pages_with_act_links": 2,
+  "act_link_kinds": {
+   "tiktok.com": 1,
+   "instagram.com": 1,
+   "twitter.com": 1,
+   "facebook.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 38,
+ "in_window": 38,
+ "per_source": [
+  {
+   "adapter": "seetickets_wl",
+   "items": 38,
+   "obs": 38,
+   "in_window": 38,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 1.0,
+  "price_min": 0.737,
+  "performers": 0.737,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.947
+ },
+ "fingerprint": [],
+ "requests": 45,
+ "bytes": 3610049,
+ "seconds": 89.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 45
+ },
+ "errors": [
+  "seetickets_wl: event page not read https://wl.seetickets.us/event/winter-jazzfest/706846?afflky=BabysAllRightBrooklyn",
+  "seetickets_wl: event page not read https://wl.seetickets.us/event/la-reezy/695821?afflky=BabysAllRightBrooklyn",
+  "seetickets_wl: event page not read https://wl.seetickets.us/event/quail/714569?afflky=BabysAllRightBrooklyn"
+ ],
+ "health_flags": []
+}
