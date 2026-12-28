@@ -1,0 +1,232 @@
+# refresh-2026-12-28: collector health
+
+Counts are January–February listings read (the live map's reads had no December in this window).
+
+## Sources
+
+| source | state | archive | new | status | note |
+|---|---|---|---|---|---|
+| eventbrite_api | limited | 2821 | 5529 | partial |  |
+| jambase | limited | 0 | 0 | done | only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each |
+| ticketweb_events | limited | 38 | 47 | partial | blocked: http_403 at https://ticketweb.com/event/daniel-donatos-cosmic-country-featuring-beacon-theatre-tickets/14391194 |
+| opendate | no shows listed | 0 | 0 | done |  |
+| posh | no shows listed | 0 | 0 | done |  |
+| venuepilot | no shows listed | 0 | 0 | done |  |
+| _keys | not working | 0 | 0 | not run |  |
+| allevents | working | 933 | 1412 | done |  |
+| amny_events | working | 13 | 33 | done |  |
+| brooklynpaper_events | working | 9 | 99 | done |  |
+| classicalvoice | working | 5 | 5 | done |  |
+| clubfreetime | working | 71 | 91 | done |  |
+| dice | working | 503 | 544 | done |  |
+| donyc | working | 1873 | 2263 | done |  |
+| eventbrite | working | 448 | 1996 | done | 378 new organizers queued for the next run |
+| humanitix_events | working | 1 | 5 | done |  |
+| nyc_permitted_events | working | 4 | 6 | done |  |
+| nycgovparks_events | working | 0 | 2 | done |  |
+| nycjazzrecord | working | 0 | 1170 | done |  |
+| nycnoise | working | 70 | 142 | done |  |
+| ohmyrockness | working | 560 | 626 | done |  |
+| partiful | working | 0 | 1 | done |  |
+| resident_advisor | working | 276 | 426 | done |  |
+| salsavida | working | 0 | 2 | done |  |
+| songkick | working | 1428 | 1752 | done |  |
+
+## Readers
+
+| reader | venues | working | limited | not_working | nothing_listed | archive | new |
+|---|---|---|---|---|---|---|---|
+| smallslive | 1 | 1 | 0 | 0 | 0 | 921 | 1114 |
+| smallslive_json | 1 | 1 | 0 | 0 | 0 | 921 | 1114 |
+| squarespace_events | 28 | 22 | 0 | 1 | 5 | 233 | 405 |
+| dice_venue | 30 | 24 | 4 | 0 | 2 | 314 | 346 |
+| tw_wp | 3 | 3 | 0 | 0 | 0 | 305 | 330 |
+| eventbrite_org | 10 | 6 | 0 | 2 | 2 | 267 | 269 |
+| viewcy | 3 | 3 | 0 | 0 | 0 | 203 | 238 |
+| tockify | 2 | 2 | 0 | 0 | 0 | 206 | 213 |
+| jalc | 1 | 1 | 0 | 0 | 0 | 131 | 133 |
+| html | 4 | 4 | 0 | 0 | 0 | 50 | 127 |
+| bluenote | 1 | 1 | 0 | 0 | 0 | 120 | 120 |
+| wp_cards_pages | 1 | 1 | 0 | 0 | 0 | 115 | 115 |
+| vanguard | 1 | 1 | 0 | 0 | 0 | 96 | 104 |
+| pocket | 1 | 1 | 0 | 0 | 0 | 53 | 93 |
+| turntable | 1 | 1 | 0 | 0 | 0 | 56 | 92 |
+| tw_list | 2 | 2 | 0 | 0 | 0 | 82 | 91 |
+| django | 1 | 1 | 0 | 0 | 0 | 74 | 90 |
+| petes_calendar | 1 | 1 | 0 | 0 | 0 | 88 | 90 |
+| venuepilot | 6 | 4 | 0 | 2 | 0 | 58 | 83 |
+| shrine_calendar | 1 | 1 | 0 | 0 | 0 | 79 | 79 |
+| aeg | 5 | 5 | 0 | 0 | 0 | 63 | 63 |
+| ical | 3 | 3 | 0 | 0 | 0 | 39 | 54 |
+| seetickets_wl | 2 | 2 | 0 | 0 | 0 | 51 | 52 |
+| citywinery_events | 1 | 1 | 0 | 0 | 0 | 51 | 51 |
+| inffuse | 1 | 0 | 1 | 0 | 0 | 47 | 48 |
+| jsonld | 2 | 2 | 0 | 0 | 0 | 0 | 47 |
+| kyd_org | 3 | 3 | 0 | 0 | 0 | 39 | 39 |
+| p13_shows | 1 | 1 | 0 | 0 | 0 | 36 | 36 |
+| lpr_events | 1 | 1 | 0 | 0 | 0 | 36 | 36 |
+| stone_calendar | 1 | 1 | 0 | 0 | 0 | 0 | 34 |
+| livenation | 2 | 2 | 0 | 0 | 0 | 0 | 29 |
+| roulette_events | 1 | 0 | 1 | 0 | 0 | 21 | 21 |
+| wix_warmup | 2 | 1 | 0 | 0 | 1 | 17 | 17 |
+| arena_events | 1 | 1 | 0 | 0 | 0 | 11 | 11 |
+| wp_rest | 1 | 1 | 0 | 0 | 0 | 11 | 11 |
+| wp_cards | 1 | 1 | 0 | 0 | 0 | 7 | 11 |
+| pacha_nyc | 1 | 1 | 0 | 0 | 0 | 11 | 11 |
+| nationalsawdust | 1 | 1 | 0 | 0 | 0 | 0 | 11 |
+| date_lines | 4 | 4 | 0 | 0 | 0 | 6 | 8 |
+| text_lines | 4 | 4 | 0 | 0 | 0 | 3 | 8 |
+| tribe | 2 | 1 | 0 | 1 | 0 | 3 | 3 |
+| eventbrite_music | 2 | 1 | 0 | 0 | 1 | 0 | 2 |
+| fivespot | 1 | 0 | 0 | 1 | 0 | 14 | 0 |
+| next_data | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| month_grid | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| zincbar | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+## Venues
+
+working: 114, no shows listed: 13, limited: 6, not working: 5, not read: 3
+
+| Venue | Reader | State | Archive | New | Note |
+|---|---|---|---|---|---|
+| Alphaville | dice_venue | limited | 10 | 10 | dice_venue: list cut at 30 events before the window ends (2027-01-19) |
+| Cassette | dice_venue | limited | 6 | 7 | dice_venue: list cut at 30 events before the window ends (2027-02-10) |
+| Public Records | dice_venue | limited | 25 | 27 | dice_venue: list cut at 30 events before the window ends (2027-02-10) |
+| Roulette | roulette_events | limited | 21 | 21 | 404 https://roulette.org/calendar/page/6/ |
+| Sour Mouse | inffuse | limited | 47 | 48 | 404 https://www.eventbrite.com/e/nyc-underground-live-art-battle-tickets-816502499957?aff=cal |
+| Xanadu | dice_venue | limited | 0 | 10 | dice_venue: list cut at 30 events before the window ends (2027-01-17) |
+| Bar Milagro | eventbrite_org | no shows listed | 0 | 0 |  |
+| Basement | dice_venue | no shows listed | 0 | 0 |  |
+| Cellar Dog | squarespace_events | no shows listed | 0 | 0 |  |
+| Common Ground Bar | wix_warmup | no shows listed | 0 | 0 |  |
+| Flower Cat | squarespace_events | no shows listed | 0 | 0 |  |
+| H0l0 | next_data | no shows listed | 0 | 0 |  |
+| Kato Sake Works | squarespace_events | no shows listed | 0 | 0 |  |
+| Kaufman Music Center | month_grid | no shows listed | 0 | 0 |  |
+| Madame X | dice_venue | no shows listed | 0 | 0 |  |
+| Sanger Hall | squarespace_events | no shows listed | 0 | 0 |  |
+| St. Mazie | eventbrite_org | no shows listed | 0 | 0 |  |
+| Starr Bar | squarespace_events | no shows listed | 0 | 0 |  |
+| Union Hall | eventbrite_music | no shows listed | 0 | 0 |  |
+| Gottscheer Hall | tribe | not read | 0 | 0 | 404 https://www.gottscheerhall.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2027-01-01+00%3A00%3A00&end_ |
+| Lucky 13 Saloon | eventbrite_org | not read | 7 | 0 |  |
+| Purgatory | eventbrite_org | not read | 0 | 0 |  |
+| Five Spot Jazz | fivespot | not working | 14 | 0 | 404 https://www.fivespotjazz.com/upcomingshows |
+| Good Room | venuepilot | not working | 0 | 0 | venuepilot: no accountIds on the page |
+| Roulette | venuepilot | not working | 0 | 0 | venuepilot: no accountIds on the page |
+| Talon Bar | squarespace_events | not working | 4 | 0 |  |
+| Zinc Bar | zincbar | not working | 0 | 0 | 403 https://www.zincbar.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-27+00%3A00%3A00&end_date=20; zincbar: no JSON page 1 |
+| (Le) Poisson Rouge | lpr_events | working | 36 | 36 |  |
+| 11th St. Bar | html | working | 23 | 24 |  |
+| 3 Dollar Bill | squarespace_events | working | 11 | 18 |  |
+| 54 Below | wp_cards_pages | working | 115 | 115 |  |
+| 99 Scott | dice_venue | working | 7 | 7 |  |
+| Advent Lutheran Church | text_lines | working | 0 | 2 |  |
+| An Beal Bocht Cafe | squarespace_events | working | 10 | 16 |  |
+| ArtSpace | dice_venue | working | 16 | 16 |  |
+| Arthur's Tavern | html | working | 0 | 67 |  |
+| B Scene | squarespace_events | working | 1 | 2 |  |
+| Baby's All Right | seetickets_wl | working | 36 | 37 |  |
+| Bar Bayeux | squarespace_events | working | 0 | 3 |  |
+| Bar LunAtico | squarespace_events | working | 0 | 46 |  |
+| Barbès | viewcy | working | 109 | 115 |  |
+| Barclays Center | arena_events | working | 11 | 11 |  |
+| Berlin | tw_wp | working | 19 | 37 |  |
+| Birdland (Jazz Club + Theater) | tw_wp | working | 251 | 256 |  |
+| Black Spectrum Theater Co. | date_lines | working | 0 | 1 |  |
+| Blue Note | bluenote | working | 120 | 120 |  |
+| Bowery Ballroom | tw_list | working | 31 | 33 |  |
+| Bowery Palace | tw_wp | working | 35 | 37 |  |
+| Branded Saloon | ical | working | 2 | 2 |  |
+| Bronx Music Hall | date_lines | working | 2 | 2 |  |
+| Brooklyn Art Haus | eventbrite_music | working | 0 | 2 |  |
+| Brooklyn Steel | aeg | working | 16 | 16 |  |
+| C'mon Everybody | dice_venue | working | 6 | 9 |  |
+| Cafe Wha? | eventbrite_org | working | 91 | 96 |  |
+| Chelsea Table & Stage | eventbrite_org | working | 32 | 32 |  |
+| Christ and St. Stephen's Church | date_lines | working | 0 | 1 |  |
+| City Winery | citywinery_events | working | 51 | 51 |  |
+| Close Up | viewcy | working | 65 | 75 |  |
+| Drom | dice_venue | working | 25 | 25 |  |
+| Elsewhere | eventbrite_org | working | 46 | 49 |  |
+| Empire Stage | dice_venue | working | 1 | 1 |  |
+| Flairmaison Bar and Lounge | html | working | 0 | 9 |  |
+| Freddy's Bar | squarespace_events | working | 34 | 42 |  |
+| Friends and Lovers | squarespace_events | working | 3 | 5 |  |
+| Gold Sounds | dice_venue | working | 9 | 9 |  |
+| Gramercy Theatre | livenation | working | 0 | 11 |  |
+| Groove | eventbrite_org | working | 77 | 77 |  |
+| Hart Bar | ical | working | 29 | 41 |  |
+| IBeam Brooklyn | squarespace_events | working | 5 | 5 |  |
+| ISSUE Project Room | date_lines | working | 4 | 4 |  |
+| Irving Plaza | livenation | working | 0 | 18 |  |
+| Jalopy Tavern | viewcy | working | 29 | 48 |  |
+| Jazz at Lincoln Center (+ Dizzy's Club) | jalc | working | 131 | 133 |  |
+| Judson Memorial Church | squarespace_events | working | 0 | 33 |  |
+| Knockdown Center | dice_venue | working | 14 | 14 |  |
+| Lincoln Center Presents | html | working | 27 | 27 |  |
+| Lowlands Bar | squarespace_events | working | 0 | 2 |  |
+| Mama Tried | squarespace_events | working | 0 | 6 |  |
+| Market Hotel | venuepilot | working | 1 | 5 |  |
+| Marquee New York | dice_venue | working | 16 | 16 |  |
+| Melrose Ballroom | squarespace_events | working | 5 | 5 |  |
+| Mercury Lounge | tw_list | working | 51 | 58 |  |
+| National Sawdust | nationalsawdust | working | 0 | 11 |  |
+| Nebula | dice_venue | working | 7 | 7 |  |
+| New York Irish Center | squarespace_events | working | 2 | 2 |  |
+| Night Club 101 | jsonld | working | 0 | 27 |  |
+| One Flight Up | squarespace_events | working | 1 | 46 |  |
+| Pacha New York | pacha_nyc | working | 11 | 11 |  |
+| Paragon | dice_venue | working | 6 | 6 |  |
+| Paramount Times Square in Generator Hotel | dice_venue | working | 3 | 3 |  |
+| Peck Slip Social | squarespace_events | working | 12 | 13 |  |
+| Pete's Candy Store | petes_calendar | working | 88 | 90 |  |
+| Pianos | dice_venue | working | 11 | 11 |  |
+| Racket | aeg | working | 12 | 12 |  |
+| Rough Trade NYC | dice_venue | working | 6 | 6 |  |
+| SILO Brooklyn | dice_venue | working | 22 | 22 |  |
+| SOB's | wp_rest | working | 11 | 11 |  |
+| Saint Vitus | dice_venue | working | 19 | 19 |  |
+| Shrine | shrine_calendar | working | 79 | 79 |  |
+| Sleepwalk | dice_venue | working | 19 | 19 |  |
+| SmallsLIVE (Smalls, Mezzrow, Jazzcultural) | smallslive, smallslive_json | working | 921 | 1114 |  |
+| Smoke | turntable | working | 56 | 92 |  |
+| Soho Live | venuepilot | working | 0 | 8 |  |
+| Somewhere Nowhere | dice_venue | working | 0 | 12 |  |
+| Sony Hall | p13_shows | working | 36 | 36 |  |
+| Soup and Sound | squarespace_events | working | 1 | 1 |  |
+| Stone Circle Theatre | ical | working | 8 | 11 |  |
+| Sunny's | tockify | working | 11 | 18 |  |
+| Superior Ingredients | squarespace_events | working | 5 | 5 |  |
+| TV Eye | seetickets_wl | working | 15 | 15 |  |
+| Terminal 5 | aeg | working | 10 | 10 |  |
+| Terra Blues | squarespace_events | working | 61 | 61 |  |
+| The Bitter End | venuepilot | working | 48 | 59 |  |
+| The Broadway | squarespace_events | working | 4 | 8 |  |
+| The Brooklyn Monarch | dice_venue, kyd_org | working | 11 | 12 |  |
+| The Church of Saint Mary the Virgin | text_lines | working | 0 | 2 |  |
+| The DL | jsonld | working | 0 | 20 |  |
+| The Delancey | dice_venue | working | 9 | 9 |  |
+| The DiMenna Center for Classical Music | tribe | working | 3 | 3 |  |
+| The Django | django | working | 74 | 90 |  |
+| The Gin Mill | dice_venue | working | 4 | 5 |  |
+| The Iridium | wix_warmup | working | 17 | 17 |  |
+| The Jazz Gallery | squarespace_events | working | 40 | 45 |  |
+| The Meadows | aeg, kyd_org | working | 10 | 10 |  |
+| The Pocket Jazz Club | pocket | working | 53 | 93 |  |
+| The Record Shop | text_lines | working | 3 | 3 |  |
+| The Red Lion | tockify | working | 195 | 195 |  |
+| The Stone | stone_calendar | working | 0 | 34 |  |
+| The Sultan Room | dice_venue | working | 19 | 18 |  |
+| The Wolfhound | squarespace_events | working | 19 | 19 |  |
+| The Wood Shop | dice_venue, kyd_org | working | 18 | 17 |  |
+| Trans-Pecos | venuepilot | working | 9 | 11 |  |
+| Trinity Lutheran Church | text_lines | working | 0 | 1 |  |
+| Union Pool | dice_venue | working | 25 | 25 |  |
+| Unveiled | dice_venue | working | 0 | 4 |  |
+| Village Vanguard | vanguard | working | 96 | 104 |  |
+| Webster Hall | aeg | working | 15 | 15 |  |
+| Williamsburg Music Center | eventbrite_org | working | 14 | 14 |  |
+| Wonderville | squarespace_events | working | 15 | 22 |  |
+| Young Ethel's | wp_cards | working | 7 | 11 |  |
+| pinkFROG cafe | eventbrite_org | working | 0 | 1 |  |
