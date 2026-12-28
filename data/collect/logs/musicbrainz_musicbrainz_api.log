@@ -1,0 +1,56 @@
+
+===== musicbrainz =====
+{
+ "source": "musicbrainz",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/",
+ "method": "JSON dump place.tar.xz (latest), NYC by coords/area/address",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 85718,
+ "observations": 2887,
+ "runtime_s": 169,
+ "notes": "dump 20261226-001001 place.tar.xz 155.7 MB; dump 20261226-001001",
+ "stats": {},
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:48+00:00"
+}
+----- musicbrainz done in 169s
+[commit] collect: musicbrainz (run 52194347388)
+
+===== musicbrainz_api =====
+{
+ "source": "musicbrainz_api",
+ "shard": null,
+ "source_type": "reference",
+ "group": "B",
+ "url": "https://musicbrainz.org/ws/2/place?query=area:Brooklyn&fmt=json",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "disallowed",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 7,
+ "notes": "robots.txt disallows",
+ "stats": {},
+ "fetch": {
+  "fetched": 0,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:57+00:00"
+}
+----- musicbrainz_api done in 7s
+[commit] collect: musicbrainz_api (run 52194347388)
