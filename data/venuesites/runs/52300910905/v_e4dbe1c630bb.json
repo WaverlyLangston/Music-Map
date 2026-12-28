@@ -1,0 +1,65 @@
+{
+ "run_id": "52300910905",
+ "venue_id": "v_e4dbe1c630bb",
+ "name": "Groove",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-27",
+ "offline": false,
+ "finished_at": "2026-12-28T13:14:32.155722+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 111,
+  "pages_with_act_links": 31,
+  "act_link_kinds": {
+   "spotify.com": 28,
+   "instagram.com": 15,
+   "youtube.com": 5,
+   "linktr.ee": 3
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 110,
+ "in_window": 85,
+ "per_source": [
+  {
+   "adapter": "eventbrite_org",
+   "items": 110,
+   "obs": 110,
+   "in_window": 85,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.247,
+  "price_min": 0.835,
+  "performers": 0.941,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 131,
+ "bytes": 23221918,
+ "seconds": 261.0,
+ "cache_hits": 24,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 155
+ },
+ "errors": [],
+ "health_flags": []
+}

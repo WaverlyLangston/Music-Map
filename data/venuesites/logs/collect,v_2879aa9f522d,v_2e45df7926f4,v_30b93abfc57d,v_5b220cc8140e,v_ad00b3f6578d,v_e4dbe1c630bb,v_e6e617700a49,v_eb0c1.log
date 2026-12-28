@@ -1,6 +1,6 @@
 == venuesite collect v_2879aa9f522d v_2e45df7926f4 v_30b93abfc57d v_5b220cc8140e v_ad00b3f6578d v_e4dbe1c630bb v_e6e617700a49 v_eb0c184e86fe v_f075173dd134 v_f19f4b8179a5
-v_2879aa9f522d pinkFROG cafe {'observations': 1, 'in_window': 1, 'requests': 12, 'bytes': 2311089, 'seconds': 23.2, 'health_flags': []}
-v_2e45df7926f4 Bar Milagro {'observations': 1, 'in_window': 1, 'requests': 2, 'bytes': 208173, 'seconds': 2.5, 'health_flags': []}
+v_2879aa9f522d pinkFROG cafe {'observations': 1, 'in_window': 1, 'requests': 12, 'bytes': 2312013, 'seconds': 22.7, 'health_flags': []}
+v_2e45df7926f4 Bar Milagro {'observations': 1, 'in_window': 1, 'requests': 2, 'bytes': 208173, 'seconds': 2.2, 'health_flags': []}
 /home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:81: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
 
 If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
@@ -13,13 +13,13 @@ However, if you want to parse some data that happens to look like a URL, then no
     warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
     
   el = BeautifulSoup(el, "lxml")
-v_30b93abfc57d Sour Mouse {'observations': 52, 'in_window': 52, 'requests': 25, 'bytes': 3828814, 'seconds': 40.4, 'health_flags': ['http_non200 1']}
-v_5b220cc8140e St. Mazie {'observations': 4, 'in_window': 4, 'requests': 5, 'bytes': 835195, 'seconds': 8.2, 'health_flags': []}
+v_30b93abfc57d Sour Mouse {'observations': 52, 'in_window': 52, 'requests': 25, 'bytes': 3829920, 'seconds': 40.2, 'health_flags': ['http_non200 1']}
+v_5b220cc8140e St. Mazie {'observations': 4, 'in_window': 4, 'requests': 5, 'bytes': 835447, 'seconds': 8.8, 'health_flags': []}
 v_ad00b3f6578d music_filter {"kept": 2, "dropped": 36}
-v_ad00b3f6578d Brooklyn Art Haus {'observations': 17, 'in_window': 2, 'requests': 91, 'bytes': 10178897, 'seconds': 180.5, 'health_flags': []}
-v_e4dbe1c630bb Groove {'observations': 111, 'in_window': 86, 'requests': 132, 'bytes': 23425991, 'seconds': 263.1, 'health_flags': []}
-v_e6e617700a49 Cafe Wha? {'observations': 150, 'in_window': 106, 'requests': 110, 'bytes': 23038743, 'seconds': 219.2, 'health_flags': []}
-v_eb0c184e86fe Elsewhere {'observations': 79, 'in_window': 51, 'requests': 59, 'bytes': 13049799, 'seconds': 116.4, 'health_flags': []}
-v_f075173dd134 Williamsburg Music Center {'observations': 53, 'in_window': 15, 'requests': 18, 'bytes': 3350196, 'seconds': 35.7, 'health_flags': []}
+v_ad00b3f6578d Brooklyn Art Haus {'observations': 17, 'in_window': 2, 'requests': 91, 'bytes': 10182509, 'seconds': 180.6, 'health_flags': []}
+v_e4dbe1c630bb Groove {'observations': 110, 'in_window': 85, 'requests': 131, 'bytes': 23221918, 'seconds': 261.0, 'health_flags': []}
+v_e6e617700a49 Cafe Wha? {'observations': 149, 'in_window': 105, 'requests': 109, 'bytes': 22841178, 'seconds': 217.4, 'health_flags': []}
+v_eb0c184e86fe Elsewhere {'observations': 79, 'in_window': 51, 'requests': 59, 'bytes': 13053258, 'seconds': 117.5, 'health_flags': []}
+v_f075173dd134 Williamsburg Music Center {'observations': 53, 'in_window': 15, 'requests': 18, 'bytes': 3351288, 'seconds': 34.8, 'health_flags': []}
 v_f19f4b8179a5 music_filter {"kept": 0, "dropped": 66}
-v_f19f4b8179a5 Union Hall {'observations': 10, 'in_window': 0, 'requests': 136, 'bytes': 14989435, 'seconds': 270.6, 'health_flags': ['no_in_window_events']}
+v_f19f4b8179a5 Union Hall {'observations': 10, 'in_window': 0, 'requests': 136, 'bytes': 14994727, 'seconds': 270.8, 'health_flags': ['no_in_window_events']}
