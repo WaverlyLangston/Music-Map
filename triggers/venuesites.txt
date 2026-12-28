@@ -1,2 +1,2 @@
-snap,rf_5spot|https://www.fivespotjazz.com/calendar|raw:<script|raw:fetch\(|raw:json|raw:iframe|raw:Turn\son
-(First line = jobs for the venuesites workflow. 2026-12-28T04:39:28Z)
+snap,rf_5s2|https://www.fivespotjazz.com/calendar|raw:<script\ssrc|raw:<script[^>]*vercel|raw:api\.|raw:FS_[A-Z]+|find:https://[a-z0-9.-]*(?:vercel\.app|squadup)[^"'\s<]* snap,rf_5s3|https://five-spot-jazz-squadup.vercel.app/|raw:fetch\(|find:https?://[a-z0-9.-]*squadup[^"'\s<]*|find:/api/[^"'\s<]*|find:src="[^"]*js[^"]*
+(First line = jobs for the venuesites workflow. 2026-12-28T04:41:13Z)
