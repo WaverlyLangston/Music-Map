@@ -21,7 +21,7 @@ import time
 import traceback
 from datetime import datetime, timezone
 
-from ..gitbranch import run_branch
+from ..gitbranch import run_branch, wait_for_run
 from . import schema
 from .registry import load_all
 from .util import Blocked, EvCtx
@@ -123,6 +123,8 @@ def main(argv):
                     out["private_repo_has_commits"] = bool(r.stdout.strip())
                     out["private_repo_error"] = r.stderr.replace(tok, "***")[:200] if r.returncode else None
                 (schema.STATS_DIR / "_keys.json").write_text(json.dumps({**out, "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1))
+            elif s.startswith("after:"):
+                out = wait_for_run(s[6:], DEADLINE)
             elif s.startswith("reset:"):
                 name, shard, _, _ = parse_shard(s[6:])
                 from .util import Checkpoint

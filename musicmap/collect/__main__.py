@@ -19,7 +19,7 @@ import time
 import traceback
 from datetime import datetime, timezone
 
-from ..gitbranch import run_branch
+from ..gitbranch import run_branch, wait_for_run
 from . import schema
 from .registry import load_all
 from .util import Blocked, Ctx
@@ -106,6 +106,8 @@ def main(argv):
                 out = run((schema.config.ROOT / fn).read_text().splitlines())
             elif s == "catalog":
                 from .catalog import run; out = run()
+            elif s.startswith("after:"):
+                out = wait_for_run(s[6:], DEADLINE)
             elif s.startswith("reset:"):
                 name, shard, _, _ = parse_shard(s[6:])
                 from .util import Checkpoint
