@@ -125,9 +125,17 @@ def constrained_cluster(recs: pd.DataFrame, edges: pd.DataFrame, cannot: set[tup
     return clusters, refused
 
 
+_FIRST_SEEN: dict | None = None
+
+
 def venue_id_for(members, R):
-    """stable id: hash of the earliest founding observation (fetched_at, then obs_id)."""
-    first = min(members, key=lambda o: (str(R[o]["fetched_at"] or "9"), o))
+    """stable id: hash of the earliest founding observation (first seen, then obs_id). Re-read records keep their
+    first-seen date (musicmap/collect/upsert.py), so a refresh doesn't rename venues."""
+    global _FIRST_SEEN
+    if _FIRST_SEEN is None:
+        from musicmap.collect.upsert import first_seen
+        _FIRST_SEEN = first_seen()
+    first = min(members, key=lambda o: (str(_FIRST_SEEN.get(o) or R[o]["fetched_at"] or "9"), o))
     return "v_" + hashlib.sha1(first.encode()).hexdigest()[:12], first
 
 
