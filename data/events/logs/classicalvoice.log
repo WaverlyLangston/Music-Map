@@ -7,7 +7,7 @@
  "tier": "1",
  "url": "https://classicalvoiceamerica.org/events/",
  "found_how": "web search (classical calendar)",
- "method": "api (The Events Calendar REST, December window, region category new-york-city)",
+ "method": "api (The Events Calendar REST, collection window, region category new-york-city)",
  "robots": {
   "classicalvoiceamerica.org": "allowed"
  },
@@ -18,20 +18,21 @@
  "notes": "",
  "stats": {
   "requests": 1,
-  "seen": 3,
-  "kept": 3,
-  "scope_keep": 2,
-  "scope_borderline": 1,
+  "seen": 6,
+  "kept": 6,
+  "scope_keep": 3,
+  "scope_borderline": 3,
   "pages": 1
  },
  "fetch": {
   "fetched": 1,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47020204217",
- "finished_at": "2026-12-03T02:30:59+00:00"
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:52:53+00:00"
 }
 ----- classicalvoice done in 1s
-[commit] events: classicalvoice (run 47020204217)
+[commit] events: classicalvoice (run 52197961021)
