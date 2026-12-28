@@ -52,10 +52,21 @@ def enabled() -> bool:
 WHITE_LABEL_RX = re.compile(r"^https?://wl\.(?:eventim|seetickets)\.us/event/([^/?#]+)/(\d+)", re.I)
 
 
+# LK5: DoNYC prints some ticket links without their subdomain, and the bare address is a 404. The full address is known from
+#      the other sources that link to the same pages (2026-12-28: 349 DICE, 90 Jazz at Lincoln Center, 57 VenuePilot links).
+BARE_HOSTS = ((re.compile(r"^https?://(?:www\.)?dice\.fm/(?=[A-Za-z]?[0-9a-f]{10,}(?:[?#]|$))", re.I), "https://link.dice.fm/"),
+              (re.compile(r"^https?://(?:www\.)?jazz\.org/(?=\d+/\d+(?:[/?#]|$))", re.I), "https://ticketing.jazz.org/"),
+              (re.compile(r"^https?://(?:www\.)?venuepilot\.com/(?=e/)", re.I), "https://tickets.venuepilot.com/"))
+
+
 def rewrite_link(u: str | None) -> str | None:
-    """LK1: a white-label Eventim / See Tickets event address -> the same event on www.eventim.us."""
+    """LK1: a white-label Eventim / See Tickets event address -> the same event on www.eventim.us. LK5: a ticket address
+    that lost its subdomain gets it back."""
     if not isinstance(u, str) or not enabled():
         return u
+    for rx, full in BARE_HOSTS:
+        if rx.match(u.strip()):
+            return rx.sub(full, u.strip())
     m = WHITE_LABEL_RX.match(u.strip())
     return f"https://www.eventim.us/event/{m.group(1)}/{m.group(2)}" if m else u
 

@@ -168,3 +168,12 @@ def test_rules_are_on_and_can_be_switched_off(monkeypatch):
     assert LI.rewrite_link("https://wl.seetickets.us/event/kiwi-jr/701691") == \
         "https://wl.seetickets.us/event/kiwi-jr/701691"
     assert LI.not_event_page("https://www.ticketweb.com/search?q=x") is None
+
+
+def test_lost_subdomain_is_restored():
+    f = LI.rewrite_link
+    assert f("https://dice.fm/b53e0b6954b8?pid=717f1d8a") == "https://link.dice.fm/b53e0b6954b8?pid=717f1d8a"
+    assert f("https://jazz.org/21967/21972") == "https://ticketing.jazz.org/21967/21972"
+    assert f("https://venuepilot.com/e/x-2027-01-01-bitter-end-1a2b") == "https://tickets.venuepilot.com/e/x-2027-01-01-bitter-end-1a2b"
+    for u in ("https://dice.fm/event/2ol37m-roger-eno-tickets", "https://jazz.org/concert/folk-blues", "https://dice.fm/venue/xanadu-5knl"):
+        assert f(u) == u
