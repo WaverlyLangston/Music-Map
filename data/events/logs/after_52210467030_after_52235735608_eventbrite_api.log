@@ -1,0 +1,70 @@
+
+===== after:52210467030 =====
+{
+ "after": "52210467030",
+ "status": "completed"
+}
+----- after:52210467030 done in 3063s
+
+===== after:52235735608 =====
+{
+ "after": "52235735608",
+ "status": "completed"
+}
+----- after:52235735608 done in 1s
+
+===== eventbrite_api =====
+[commit] events: eventbrite_api partial (400 kept, run 52247887365)
+[commit] events: eventbrite_api partial (800 kept, run 52247887365)
+[commit] events: eventbrite_api partial (1200 kept, run 52247887365)
+[commit] events: eventbrite_api partial (1400 kept, run 52247887365)
+[commit] events: eventbrite_api partial (1800 kept, run 52247887365)
+[commit] events: eventbrite_api partial (2000 kept, run 52247887365)
+[commit] events: eventbrite_api partial (2400 kept, run 52247887365)
+[commit] events: eventbrite_api partial (2800 kept, run 52247887365)
+[commit] events: eventbrite_api partial (3076 kept, run 52247887365)
+{
+ "source": "eventbrite_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.eventbriteapi.com/v3/",
+ "found_how": "prompt list",
+ "method": "api (/v3/organizers/{id}/events/ collection window, expand=venue,organizer,ticket_availability,music_properties,category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found",
+ "robots": {
+  "www.eventbriteapi.com": "allowed"
+ },
+ "key": "EVENTBRITE_TOKEN",
+ "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
+ "status": "partial",
+ "runtime_s": 17005,
+ "notes": "",
+ "stats": {
+  "organizers": 1010,
+  "requests": 8477,
+  "seen": 3835,
+  "dropped_scope": 604,
+  "dropped_scope_generic_dj_without_live_music": 365,
+  "kept": 3076,
+  "scope_keep": 1088,
+  "scope_borderline": 1988,
+  "dropped_scope_always_out_trivia": 4,
+  "dropped_other_state": 631,
+  "dropped_scope_exclusion_signals_without_music": 194,
+  "dropped_location_unknown": 136,
+  "dropped_scope_always_out_karaoke": 28,
+  "dropped_scope_always_out_dueling_pianos": 13,
+  "dropped_outside_nyc": 19
+ },
+ "fetch": {
+  "fetched": 8477,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52247887365",
+ "finished_at": "2026-12-28T13:03:28+00:00"
+}
+----- eventbrite_api done in 17005s
+[commit] events: eventbrite_api (run 52247887365)
