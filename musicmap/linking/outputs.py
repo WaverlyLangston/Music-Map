@@ -116,7 +116,7 @@ def build(t=None):
     slot = P[P._vs].groupby(["venue_id", "date", "start"]).size()
     sup = P[~P._vs & P.set_index(["venue_id", "date", "start"]).index.isin(slot.index)
             & P.start.notna()]
-    untimed = own_calendar_silent(P, dict(eo.groupby("event_id").source.nunique()))
+    untimed = own_calendar_silent(P, dict(eo.assign(s=eo.source.str.replace("_dir$", "", regex=True)).groupby("event_id").s.nunique()))
     print(f"VS8b: {len(untimed)} untimed single-source listings at venues whose own calendar covers that night without them")
     sup = pd.concat([sup, P[P.event_id.isin(untimed)]])
     if len(sup):
