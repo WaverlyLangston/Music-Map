@@ -1,0 +1,68 @@
+{
+ "run_id": "52229511193",
+ "venue_id": "v_30b93abfc57d",
+ "name": "Sour Mouse",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-28T05:13:20.131409+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 15,
+  "pages_with_act_links": 9,
+  "act_link_kinds": {
+   "instagram.com": 15,
+   "youtube.com": 2
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 52,
+ "in_window": 52,
+ "per_source": [
+  {
+   "adapter": "inffuse",
+   "items": 52,
+   "obs": 52,
+   "in_window": 52,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.981,
+  "performers": 0.654,
+  "ticket_url": 0.75,
+  "event_url": 0.0,
+  "title": 1.0,
+  "description_len": 0.923,
+  "age_restriction": 0.327
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 25,
+ "bytes": 3828814,
+ "seconds": 40.4,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 24,
+  "404": 1
+ },
+ "errors": [
+  "404 https://www.eventbrite.com/e/nyc-underground-live-art-battle-tickets-816502499957?aff=cal"
+ ],
+ "health_flags": [
+  "http_non200 1"
+ ]
+}
