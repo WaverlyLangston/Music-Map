@@ -22,7 +22,8 @@ class Ctx:
     def get(self, u, **k): return P(self.pages.get(u, next(iter(self.pages.values()))))
 
 
-def cfg(f): return yaml.safe_load((ROOT / "sidework" / f).read_text())["sources"][0]
+def cfg(f):
+    return yaml.safe_load((ROOT / "config/venuesites" / Path(f).name).read_text())["sources"][0]
 
 
 def test_trinity_reads_time_admission_link_and_the_second_section():
@@ -67,3 +68,15 @@ def test_weekly_nights_fill_the_window():
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True,
                          env={**os.environ, "MUSICMAP_START": "2026-12-27", "MUSICMAP_END": "2027-02-28"})
     assert out.stdout.split() == ["1", "True", "2027-02-22"], out.stderr
+
+
+def test_h0l0_lineup_lines_and_utc_start():
+    import json
+    from musicmap.venuesite.extract import parse_start
+    from musicmap.venuesite.plat import next_data
+    ev = lambda t, d, desc: {"id": "1", "attributes": {"Title": t, "EventDateTime": d, "Description": desc, "Link": "https://ra.co/events/1"}}
+    body = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps({"props": {"pageProps": {"data": [
+        ev("SHOCK VALUE", "2026-12-31T03:00:00.000Z", "SOLTERA\nLCN \nNick León"), ev("NYE", "2027-01-01T02:00:00.000Z", "A long blurb about the night.")]}}}) + "</script>"
+    a, b = next_data.collect(Ctx({"u": body}), {**cfg("v_5dc906215dc9.yaml"), "urls": ["u"]})
+    assert [p["name"] for p in a["performers"]] == ["SOLTERA", "LCN", "Nick León"] and "performers" not in b
+    assert str(parse_start(a["start"])[0]) == "2026-12-30" and parse_start(a["start"])[1] == "22:00"
