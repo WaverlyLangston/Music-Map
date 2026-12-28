@@ -2,7 +2,7 @@
 # Rough draft, not vetted. Kept out of config/venuesites until vetted.
 venue_id: v_a5f335684ccc
 name: The Church of Saint Mary the Virgin
-config_version: 2
+config_version: 3
 status: building
 min_interval: 2
 sources:
@@ -13,6 +13,8 @@ sources:
   - https://www.smokymarys.org/concerts
   date_line: ^(?P<date>[A-Z][a-z]{2,8}\.? \d{1,2},? \d{4})\s*[-–—]?\s*(?P<rest>.*)$
   near: {after: 0, link_rx: '^https?://(?!www\.smokymarys)'}
+  title_performers:
+    patterns: ['(?:^|/)(?P<headliner>[^/]*\b(?:Band|Quartet|Quintet|Trio|Duo|Ensemble|Orchestra|Choir|Singers|Chorus|Chorale)\b[^/]*)$']
   exclude_title_all: \bplay\b|^offerings$
 note: 'The 2026-2027 "Concerts & Events" page lists rental concerts as text: a "December 5, 2026 -" line, then the
   presenter or ensemble on the next line. No times or prices (they are on the presenters'' own sites); "Offerings" is a

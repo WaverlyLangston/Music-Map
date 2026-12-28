@@ -116,7 +116,7 @@ def _detail(ctx, cfg: dict, items: list[dict]) -> None:
         # the page also carries the other shows' links (a footer list): take a ticket link only when it is the only one
         tk = list(dict.fromkeys(urljoin(q.url, h) for h in HREF_RX.findall(q.body) if re.search(d["ticket_rx"], h, re.I))) \
             if d.get("ticket_rx") else []
-        if len(tk) == 1 and not it.get("ticket_url"):
+        if tk and (len(tk) == 1 or d.get("ticket_first")) and not it.get("ticket_url"):   # ticket_first: the page's own show comes first
             it["ticket_url"] = tk[0]
         elif len(tk) > 1:
             ctx.stats.setdefault("notes", []).append(f"date_lines: {len(tk)} ticket links on {it['event_url']}, none taken: {tk}")

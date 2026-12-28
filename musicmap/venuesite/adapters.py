@@ -669,6 +669,7 @@ def html(ctx: Ctx, cfg: dict) -> list[dict]:
     if cfg.get("performers_from_text"):     # opt-in: "DJ Lena & DJ Mary Mac" on the event page is the bill
         for it in items:
             if it.get("performers_text") and not it.get("performers"):
+                it["description"] = f"{it.get('description') or ''} Music by {it['performers_text']}".strip()   # for the music filter
                 it["performers"] = [{"name": x.strip()} for x in re.split(r"\s*(?:&|,|\band\b)\s*", it["performers_text"]) if x.strip()]
     return items
 
