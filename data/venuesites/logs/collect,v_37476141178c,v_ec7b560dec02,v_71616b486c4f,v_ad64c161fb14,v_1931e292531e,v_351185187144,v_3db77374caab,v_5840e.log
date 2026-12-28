@@ -1,9 +1,9 @@
 == venuesite collect v_37476141178c v_ec7b560dec02 v_71616b486c4f v_ad64c161fb14 v_1931e292531e v_351185187144 v_3db77374caab v_5840e2cb3396 v_6b0524b532a0 v_8983f4756a75 v_a6e6238f1ec0 v_de0cae92a0f8 v_f2847b0a29ca v_ffde622f68be
-v_37476141178c TV Eye {'observations': 18, 'in_window': 18, 'requests': 21, 'bytes': 1414258, 'seconds': 40.9, 'health_flags': []}
-v_ec7b560dec02 Baby's All Right {'observations': 38, 'in_window': 38, 'requests': 47, 'bytes': 3747714, 'seconds': 92.9, 'health_flags': []}
-v_71616b486c4f Mercury Lounge {'observations': 60, 'in_window': 60, 'requests': 64, 'bytes': 9071703, 'seconds': 634.7, 'health_flags': []}
-v_ad64c161fb14 Bowery Ballroom {'observations': 36, 'in_window': 36, 'requests': 39, 'bytes': 5534416, 'seconds': 384.1, 'health_flags': []}
-v_1931e292531e SOB's {'observations': 345, 'in_window': 15, 'requests': 8, 'bytes': 3242001, 'seconds': 17.5, 'health_flags': []}
+v_37476141178c TV Eye {'observations': 18, 'in_window': 18, 'requests': 21, 'bytes': 1414258, 'seconds': 41.0, 'health_flags': []}
+v_ec7b560dec02 Baby's All Right {'observations': 38, 'in_window': 38, 'requests': 47, 'bytes': 3747718, 'seconds': 97.0, 'health_flags': []}
+v_71616b486c4f Mercury Lounge {'observations': 60, 'in_window': 60, 'requests': 64, 'bytes': 9071703, 'seconds': 630.7, 'health_flags': []}
+v_ad64c161fb14 Bowery Ballroom {'observations': 36, 'in_window': 36, 'requests': 39, 'bytes': 5534416, 'seconds': 380.6, 'health_flags': []}
+v_1931e292531e SOB's {'observations': 345, 'in_window': 15, 'requests': 8, 'bytes': 3242001, 'seconds': 16.0, 'health_flags': []}
 /home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:81: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
 
 If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
@@ -16,12 +16,12 @@ However, if you want to parse some data that happens to look like a URL, then no
     warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
     
   el = BeautifulSoup(el, "lxml")
-v_351185187144 Hart Bar {'observations': 2041, 'in_window': 47, 'requests': 1, 'bytes': 1223570, 'seconds': 2.7, 'health_flags': []}
-v_3db77374caab Branded Saloon {'observations': 28, 'in_window': 2, 'requests': 1, 'bytes': 2990713, 'seconds': 4.0, 'health_flags': []}
-v_5840e2cb3396 Pete's Candy Store {'observations': 101, 'in_window': 101, 'requests': 1, 'bytes': 386708, 'seconds': 1.9, 'health_flags': []}
-v_6b0524b532a0 Starr Bar {'observations': 1, 'in_window': 1, 'requests': 2, 'bytes': 556020, 'seconds': 2.3, 'health_flags': []}
-v_8983f4756a75 Stone Circle Theatre {'observations': 12, 'in_window': 11, 'requests': 1, 'bytes': 5309, 'seconds': 1.0, 'health_flags': []}
+v_351185187144 Hart Bar {'observations': 2041, 'in_window': 47, 'requests': 1, 'bytes': 1223570, 'seconds': 4.5, 'health_flags': []}
+v_3db77374caab Branded Saloon {'observations': 28, 'in_window': 2, 'requests': 1, 'bytes': 2990713, 'seconds': 4.3, 'health_flags': []}
+v_5840e2cb3396 Pete's Candy Store {'observations': 100, 'in_window': 100, 'requests': 1, 'bytes': 381831, 'seconds': 1.5, 'health_flags': []}
+v_6b0524b532a0 Starr Bar {'observations': 1, 'in_window': 1, 'requests': 2, 'bytes': 556020, 'seconds': 2.4, 'health_flags': []}
+v_8983f4756a75 Stone Circle Theatre {'observations': 12, 'in_window': 11, 'requests': 1, 'bytes': 5309, 'seconds': 1.2, 'health_flags': []}
 v_a6e6238f1ec0 Advent Lutheran Church {'observations': 10, 'in_window': 2, 'requests': 1, 'bytes': 189327, 'seconds': 0.3, 'health_flags': []}
-v_de0cae92a0f8 The Django {'observations': 108, 'in_window': 108, 'requests': 56, 'bytes': 21462390, 'seconds': 165.7, 'health_flags': []}
-v_f2847b0a29ca Christ and St. Stephen's Church {'observations': 1, 'in_window': 1, 'requests': 1, 'bytes': 1025957, 'seconds': 0.7, 'health_flags': []}
+v_de0cae92a0f8 The Django {'observations': 108, 'in_window': 108, 'requests': 56, 'bytes': 21462390, 'seconds': 166.1, 'health_flags': []}
+v_f2847b0a29ca Christ and St. Stephen's Church {'observations': 1, 'in_window': 1, 'requests': 1, 'bytes': 1025957, 'seconds': 0.8, 'health_flags': []}
 v_ffde622f68be Roulette {'observations': 46, 'in_window': 21, 'requests': 29, 'bytes': 1854665, 'seconds': 58.2, 'health_flags': ['http_non200 1']}
