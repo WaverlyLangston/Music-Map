@@ -1163,7 +1163,7 @@ def seatgeek(ctx: EvCtx):
         ctx.notes.append("SEATGEEK_CLIENT_ID secret not set")
         return
     ctx.loc_required = True
-    page = 1
+    page, seen_ids = 1, set()
     while not ctx.out_of_time():
         p = ctx.get("https://api.seatgeek.com/2/events", params={
             "client_id": cid, "taxonomies.name": "concert", "lat": 40.7128, "lon": -74.0060, "range": "20mi",
