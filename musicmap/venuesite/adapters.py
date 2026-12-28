@@ -29,6 +29,15 @@ from .settings import PRIVATE, WINDOW_END, WINDOW_START
 ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 2, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
 
 
+VERIFY_RX = re.compile(r"being verified|one moment, please|checking your browser|verify(?:ing)? (?:that )?you are (?:a )?human|"
+                       r"cf-chl|challenge-platform|px-captcha|captcha-delivery|enable javascript and cookies to continue", re.I)
+
+
+def verification_page(body: str | None) -> bool:
+    """A short 200 page that asks the browser to prove itself instead of showing the calendar."""
+    return bool(body) and len(body) < 20000 and bool(VERIFY_RX.search(body))
+
+
 class Ctx:
     def __init__(self, venue_id: str, offline: bool = False, min_interval: float = 2.0):
         self.venue_id = venue_id
@@ -61,6 +70,9 @@ class Ctx:
         self.stats["statuses"][str(p.status)] = self.stats["statuses"].get(str(p.status), 0) + 1
         if not p.ok and len(self.stats["errors"]) < 10:
             self.stats["errors"].append(f"{p.status} {p.url[:120]}")
+        if p.ok and verification_page(p.body):      # "your request is being verified": a block, not an empty calendar
+            self.stats["verification_pages"] = self.stats.get("verification_pages", 0) + 1
+            self.stats["errors"].append(f"verification page (bot check) {p.url[:120]}")
         self.pages[p.url] = p.fetched_at
         return p
 
@@ -649,8 +661,16 @@ def html(ctx: Ctx, cfg: dict) -> list[dict]:
             if not pag.get("param") or len(items) == n0:
                 break
     if cfg.get("weekly"):
+        for it in items:        # some cards print the weekday where the others print the time
+            if WEEKLY_RX.search(it.get("time_text") or "") and not WEEKLY_RX.search(it.get("date") or ""):
+                it["date"], it["time_text"] = it["time_text"], it.get("date")
         items = expand_weekly(items)
-    return detail_pass(ctx, cfg, items)
+    items = detail_pass(ctx, cfg, items)
+    if cfg.get("performers_from_text"):     # opt-in: "DJ Lena & DJ Mary Mac" on the event page is the bill
+        for it in items:
+            if it.get("performers_text") and not it.get("performers"):
+                it["performers"] = [{"name": x.strip()} for x in re.split(r"\s*(?:&|,|\band\b)\s*", it["performers_text"]) if x.strip()]
+    return items
 
 
 WEEKLY_RX = re.compile(r"\bevery\s+(mon|tues|wednes|thurs|fri|satur|sun)day\b", re.I)

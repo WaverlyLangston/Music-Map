@@ -2,13 +2,15 @@
 # Kept out of config/venuesites until vetted.
 venue_id: v_ff395800e29b
 name: Hostos Center for the Arts & Culture
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2.0
 sources:
   - adapter: card_dates
     tier: 2
     url_role: venue_calendar
+    include_title: '\bmusic|\bconcert|\bjazz\b|\brecital\b|\bband\b|\borchestra\b|\bquartet\b|\btrio\b|\bsinger|\bsongs?\b|\bchoir\b|\bopera\b|\bsalsa\b|\bbomba\b|\bplena\b|\bbolero'
+    exclude_title_all: '\bpistachio\b|\bpuppet|\bcomedy\b'
     urls:
       - https://www.hostoscenter.org/events
     item: 'div[id^="comp-msrqse6s__item"]'

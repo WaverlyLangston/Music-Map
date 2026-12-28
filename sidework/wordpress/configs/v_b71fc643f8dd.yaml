@@ -16,8 +16,12 @@ sources:
     time_text: .sisf-e-info-category
     event_url: a.sisf-e-title-link
   weekly: true
+  performers_from_text: true
+  include_title: '\bjazz\b|\blive music\b|\blive band\b|\bdj\s+[A-Z]|music by'
+  include_in_description: true
   detail:
     fields: [price_text, performers_text, description]
+    jsonld_keys: [description]      # its JSON-LD labels local times as UTC and names the bar as performer
     regex:
       performers_text: 'Music By:?\s*(?:<[^>]+>\s*)*([^<]{3,120})'
       price_text: '(?:Advance )?Admission:?\s*(?:<[^>]+>\s*)*(\$\d+[^<]{0,40})'

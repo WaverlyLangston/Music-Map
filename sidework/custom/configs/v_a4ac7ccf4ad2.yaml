@@ -2,13 +2,15 @@
 # Kept out of config/venuesites until vetted.
 venue_id: v_a4ac7ccf4ad2
 name: The Urbane Arts Club
-config_version: 1
+config_version: 2
 status: building
 min_interval: 2.0
 sources:
   - adapter: wix_warmup
     tier: 2
     url_role: venue_calendar
+    include_title: '\bmusic|\bconcert|\bjazz\b|\brecital\b|\bband\b|\borchestra\b|\bquartet\b|\btrio\b|\bsinger|\bsongs?\b|\bchoir\b|\bopera\b'
+    exclude_title_all: '\bdate with\b|\bcomedy\b'
     mode: events
     urls:
       - https://www.urbanebrooklyn.com/upcoming-events
