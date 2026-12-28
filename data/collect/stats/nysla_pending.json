@@ -7,8 +7,8 @@
  "method": "Socrata SODA, NYC counties",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 1727,
- "observations": 1727,
+ "records_fetched": 1592,
+ "observations": 1592,
  "runtime_s": 4,
  "notes": "",
  "stats": {
@@ -37,10 +37,11 @@
   "fetched": 2,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786495426",
- "finished_at": "2026-12-02T01:22:18+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:24:21+00:00",
  "history": [
   {
    "run_id": "46786495426",
@@ -48,6 +49,13 @@
    "observations": 1727,
    "runtime_s": 4,
    "finished_at": "2026-12-02T01:22:18+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 1592,
+   "runtime_s": 4,
+   "finished_at": "2026-12-28T00:24:21+00:00"
   }
  ]
 }
