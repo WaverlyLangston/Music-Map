@@ -7,34 +7,33 @@
  "tier": "1",
  "url": "https://events.brooklynpaper.com/",
  "found_how": "prompt list",
- "method": "api (The Events Calendar REST: /wp-json/tribe/events/v1/events, December window)",
+ "method": "api (The Events Calendar REST: /wp-json/tribe/events/v1/events, collection window)",
  "robots": {
   "events.brooklynpaper.com": "allowed"
  },
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 3,
+ "runtime_s": 5,
  "notes": "",
  "stats": {
   "requests": 3,
   "seen": 32,
-  "kept": 16,
-  "scope_borderline": 10,
-  "scope_keep": 6,
-  "dropped_scope": 1,
-  "dropped_scope_exclusion_signals_without_music": 1,
+  "kept": 17,
+  "scope_borderline": 16,
+  "scope_keep": 1,
   "dup_in_run": 15,
   "pages": 3
  },
  "fetch": {
-  "fetched": 2,
-  "cache_hits": 1,
+  "fetched": 3,
+  "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47020974727",
- "finished_at": "2026-12-03T02:36:44+00:00"
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:53:01+00:00"
 }
------ brooklynpaper_events done in 3s
-[commit] events: brooklynpaper_events (run 47020974727)
+----- brooklynpaper_events done in 5s
+[commit] events: brooklynpaper_events (run 52197961021)
