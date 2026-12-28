@@ -1,0 +1,56 @@
+
+===== osm =====
+{
+ "source": "osm",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+ "method": "Geofabrik NY extract -> osmium extract (NYC bbox) + tags-filter -> geojsonseq; NYC by ZCTA polygon",
+ "robots": "n/a",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 1,
+ "notes": "blocked: robots at https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
+ "stats": {},
+ "fetch": {
+  "fetched": 0,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:07+00:00"
+}
+----- osm done in 1s
+[commit] FAILED to push: collect: osm (run 52194347388)
+
+===== overpass_api =====
+{
+ "source": "overpass_api",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://overpass-api.de/api/interpreter",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "disallowed",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "robots.txt disallows",
+ "stats": {},
+ "fetch": {
+  "fetched": 0,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:01+00:00"
+}
+----- overpass_api done in 0s
+[commit] collect: overpass_api (run 52194347388)
