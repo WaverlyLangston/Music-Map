@@ -36,3 +36,13 @@ the events run started last (eventbrite, eventbrite_api)
 
 ## Findings for the final report
 OpenStreetMap download now disallowed by Geofabrik's robots.txt: the December 2 records stay. The match on yesterday's data flags 28 date-conflict pairs.
+
+## Finished, 2026-12-28
+Stage 2: Eventbrite pages twice and API twice (stopped at its time limit with a few organizers left), venue readers twice, addresses looked up. Every blocked site was tried again once.
+Stage 3: 22,646 links checked (runs 52304662338, 52327897495). Four listings are gone and left out of matching.
+Stage 4: venue readers stable over two reads; 636 of 644 hand-checked shows found, 93% of core details right.
+Stage 5: matching, display and linking rebuilt; app file on the branch.
+Draft venues included in the end: 15 (the 12 above plus Xanadu, Somewhere Nowhere, Unveiled).
+
+### Rules added in this run (all in docs/rules.md or docs/events/link-rules.md, each with a test)
+VC1-VC4 keep confirmed venue details; LS1-LS3 listing link states; LK5 lost subdomains; ED9 dates must agree, runs of nights are not conflicts; CG1 comedians; L7 one wrong address; VS8b untimed listings the venue's own calendar does not show; Songkick entries at 2-7 am; genres never counted from two overlapping windows.

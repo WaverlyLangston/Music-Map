@@ -34,7 +34,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | NY State Open Data | `nysla_inactive` | venues | V: name, address+pin, BIN, music evidence | 30,213 · 27,597 (1,223/575) · 1,794 |  |  |  |
 | NY State Open Data | `nysla_pending` | venues | V: name, address+pin, BIN, music evidence | 1,830 · 1,775 (71/41) · 130 |  |  |  |
 | ny.com | `nycom` | venues | V: name, address+pin, BIN, phone, website, music evidence | 51 · 51 (51/29) · 121 |  |  |  |
-| NYC Jazz Record | `nycjazzrecord` | events,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, price | 150 · 145 (145/128) · 501 | 1,170 · 1,170 (48%) · 928 · 870 · 5,885 |  |  |
+| NYC Jazz Record | `nycjazzrecord` | events,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, price | 150 · 145 (145/128) · 501 | 1,170 · 1,170 (48%) · 928 · 832 · 5,885 |  |  |
 | NYC Noise | `nycnoise` | events | E: name, date, venue, start, performers, ticket link, description |  | 165 · 164 (54%) · 84 · 55 · 966 |  |  |
 | NYC Open Data | `dcla_cig` | venues | V: name, music evidence | 414 · 13 (1/0) · 20 |  |  |  |
 | NYC Open Data | `dcla_orgs` | venues | V: name, address+pin, BIN, phone, music evidence | 2,535 · 1,752 (649/0) · 1,935 |  |  |  |

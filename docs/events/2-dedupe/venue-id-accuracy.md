@@ -14,16 +14,16 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 | ra | 60 | 216 | 75 | 141 | 0 | 16 | 0 |
 | vs | 112 | 5142 | 5142 | 0 | 0 | 91 | 0 |
 
-## Which signals carried this run's 4553 high-confidence matches
+## Which signals carried this run's 4515 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
-| platform | 88.6% |
-| website | 69.0% |
-| phone | 21.9% |
-| ledger | 71.4% |
+| platform | 89.4% |
+| website | 68.9% |
+| phone | 21.3% |
+| ledger | 72.0% |
 
 ## Conflict ids (never used as a signal)
 

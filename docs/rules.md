@@ -90,6 +90,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | ED7 | D | An instrument is not an identity: two guitarists on one bill are two people. | `eventdedupe/prep.py` | 2026-12-18 |
 | ED8 | D | **A run of nights, duplicates:** when two sites' listings of a show were joined with confidence on one night, the same two listings (same venue, same titles) are joined on the run's other nights, if the starts are equal or one is missing. Pairs a rule has separated stay apart. | `eventdedupe/cluster.py` `run_twins()` | 2026-12-20 (Waverly) |
 | ED9 | D | **Dates must agree for a match (Waverly):** listings that name different nights are never one event, even with a shared link. Both sides are flagged and stay off the map unless a ticket page confirms the date. When one source lists both nights it is a run of two shows, not a disagreement. | `eventdedupe/cluster.py`, `merge.py`; `eventdisplay/build.py choose_date()` | 2026-12-28 |
+| ED9b | F | A show only Songkick lists, at 2-7 am, has no confirmed date. | `eventdisplay/build.py choose_date()` | 2026-12-28 |
 | ED10 | D | **Link check before matching (Waverly):** each listing is live, dead or unchecked (LS1–LS3, [link-rules.md](events/link-rules.md)); only live and unchecked listings count as support. Unchecked is unknown, not dead. | `eventdisplay/linkstate.py`, `eventdedupe/prep.py` | 2026-12-28 |
 
 ### Display ([3-display/methods.md](events/3-display/methods.md))
@@ -173,6 +174,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | VS12 | F | **Drag and burlesque nights (Waverly)** count as music when their own text bills a DJ or a dance party. Set per venue (`exclude_keep_text`). | `config/venuesites/` | 2026-12-12 |
 | VS13 | F | **Performers named only in running text (Waverly)** are not required for acceptance and are not guessed; the gap is noted. Lineups with a fixed form in a description are read where a venue uses them: "Name (Guitar & Vocals)" (Blue Note), "Name @handle" (Wonderville), "Pianist: Name" lines (Eventbrite). | `venuesite/bespoke/`, `plat/`, `events/schema.py` | 2026-12-12; forms 2026-12-17 |
 | VS14 | F | **The title is the act** at a venue whose feed has no performer field, only when the venue's own description says so ("Anbessa Orchestra is a seven piece group"). Barbès only. | `venuesite/plat/viewcy.py` `title_is_act()` | 2026-12-17 |
+| VS8b | F | A listing with no start time from a single source is left off when the venue's own collected calendar lists shows before and after that night but not this one. | `linking/outputs.py own_calendar_silent()` | 2026-12-28 |
 
 ## L — Linking ([docs/linking/](linking/README.md))
 
