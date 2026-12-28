@@ -93,7 +93,7 @@ Every listing site was asked again once on 2026-12-28 (run 52375561776). Still r
 | squarespace_events | 28 | 22 | 0 | 1 | 5 | 233 | 405 |
 | dice_venue | 30 | 24 | 4 | 0 | 2 | 314 | 346 |
 | tw_wp | 3 | 3 | 0 | 0 | 0 | 305 | 330 |
-| eventbrite_org | 10 | 6 | 0 | 2 | 2 | 267 | 269 |
+| eventbrite_org | 10 | 7 | 0 | 0 | 3 | 267 | 279 |
 | viewcy | 3 | 3 | 0 | 0 | 0 | 203 | 238 |
 | tockify | 2 | 2 | 0 | 0 | 0 | 206 | 213 |
 | jalc | 1 | 1 | 0 | 0 | 0 | 131 | 133 |
@@ -112,14 +112,14 @@ Every listing site was asked again once on 2026-12-28 (run 52375561776). Still r
 | ical | 3 | 3 | 0 | 0 | 0 | 39 | 54 |
 | seetickets_wl | 2 | 2 | 0 | 0 | 0 | 51 | 52 |
 | citywinery_events | 1 | 1 | 0 | 0 | 0 | 51 | 51 |
-| inffuse | 1 | 0 | 1 | 0 | 0 | 47 | 48 |
+| inffuse | 1 | 1 | 0 | 0 | 0 | 47 | 48 |
 | jsonld | 2 | 2 | 0 | 0 | 0 | 0 | 47 |
 | kyd_org | 3 | 3 | 0 | 0 | 0 | 39 | 39 |
 | p13_shows | 1 | 1 | 0 | 0 | 0 | 36 | 36 |
 | lpr_events | 1 | 1 | 0 | 0 | 0 | 36 | 36 |
 | stone_calendar | 1 | 1 | 0 | 0 | 0 | 0 | 34 |
 | livenation | 2 | 2 | 0 | 0 | 0 | 0 | 29 |
-| roulette_events | 1 | 0 | 1 | 0 | 0 | 21 | 21 |
+| roulette_events | 1 | 1 | 0 | 0 | 0 | 21 | 21 |
 | wix_warmup | 2 | 1 | 0 | 0 | 1 | 17 | 17 |
 | arena_events | 1 | 1 | 0 | 0 | 0 | 11 | 11 |
 | wp_rest | 1 | 1 | 0 | 0 | 0 | 11 | 11 |
@@ -137,15 +137,13 @@ Every listing site was asked again once on 2026-12-28 (run 52375561776). Still r
 
 ## Venues
 
-working: 114, no shows listed: 13, limited: 6, not working: 5, not read: 3
+working: 117, no shows listed: 14, not working: 6, limited: 4
 
 | Venue | Reader | State | Archive | New | Note |
 |---|---|---|---|---|---|
 | Alphaville | dice_venue | limited | 10 | 10 | dice_venue: list cut at 30 events before the window ends (2027-01-19) |
 | Cassette | dice_venue | limited | 6 | 7 | dice_venue: list cut at 30 events before the window ends (2027-02-10) |
 | Public Records | dice_venue | limited | 25 | 27 | dice_venue: list cut at 30 events before the window ends (2027-02-10) |
-| Roulette | roulette_events | limited | 21 | 21 | 404 https://roulette.org/calendar/page/6/ |
-| Sour Mouse | inffuse | limited | 47 | 48 | 404 https://www.eventbrite.com/e/nyc-underground-live-art-battle-tickets-816502499957?aff=cal |
 | Xanadu | dice_venue | limited | 0 | 10 | dice_venue: list cut at 30 events before the window ends (2027-01-17) |
 | Bar Milagro | eventbrite_org | no shows listed | 0 | 0 |  |
 | Basement | dice_venue | no shows listed | 0 | 0 |  |
@@ -156,15 +154,14 @@ working: 114, no shows listed: 13, limited: 6, not working: 5, not read: 3
 | Kato Sake Works | squarespace_events | no shows listed | 0 | 0 |  |
 | Kaufman Music Center | month_grid | no shows listed | 0 | 0 |  |
 | Madame X | dice_venue | no shows listed | 0 | 0 |  |
+| Purgatory | eventbrite_org | no shows listed | 0 | 0 |  |
 | Sanger Hall | squarespace_events | no shows listed | 0 | 0 |  |
 | St. Mazie | eventbrite_org | no shows listed | 0 | 0 |  |
 | Starr Bar | squarespace_events | no shows listed | 0 | 0 |  |
 | Union Hall | eventbrite_music | no shows listed | 0 | 0 |  |
-| Gottscheer Hall | tribe | not read | 0 | 0 | 404 https://www.gottscheerhall.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2027-01-01+00%3A00%3A00&end_ |
-| Lucky 13 Saloon | eventbrite_org | not read | 7 | 0 |  |
-| Purgatory | eventbrite_org | not read | 0 | 0 |  |
 | Five Spot Jazz | fivespot | not working | 14 | 0 | 404 https://www.fivespotjazz.com/upcomingshows |
 | Good Room | venuepilot | not working | 0 | 0 | venuepilot: no accountIds on the page |
+| Gottscheer Hall | tribe | not working | 0 | 0 | 404 https://www.gottscheerhall.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-27+00%3A00%3A00&end_ |
 | Roulette | venuepilot | not working | 0 | 0 | venuepilot: no accountIds on the page |
 | Talon Bar | squarespace_events | not working | 4 | 0 |  |
 | Zinc Bar | zincbar | not working | 0 | 0 | 403 https://www.zincbar.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-27+00%3A00%3A00&end_date=20; zincbar: no JSON page 1 |
@@ -218,6 +215,7 @@ working: 114, no shows listed: 13, limited: 6, not working: 5, not read: 3
 | Knockdown Center | dice_venue | working | 14 | 14 |  |
 | Lincoln Center Presents | html | working | 27 | 27 |  |
 | Lowlands Bar | squarespace_events | working | 0 | 2 |  |
+| Lucky 13 Saloon | eventbrite_org | working | 7 | 10 |  |
 | Mama Tried | squarespace_events | working | 0 | 6 |  |
 | Market Hotel | venuepilot | working | 1 | 5 |  |
 | Marquee New York | dice_venue | working | 16 | 16 |  |
@@ -236,6 +234,7 @@ working: 114, no shows listed: 13, limited: 6, not working: 5, not read: 3
 | Pianos | dice_venue | working | 11 | 11 |  |
 | Racket | aeg | working | 12 | 12 |  |
 | Rough Trade NYC | dice_venue | working | 6 | 6 |  |
+| Roulette | roulette_events | working | 21 | 21 | 404 https://roulette.org/calendar/page/6/ |
 | SILO Brooklyn | dice_venue | working | 22 | 22 |  |
 | SOB's | wp_rest | working | 11 | 11 |  |
 | Saint Vitus | dice_venue | working | 19 | 19 |  |
@@ -247,6 +246,7 @@ working: 114, no shows listed: 13, limited: 6, not working: 5, not read: 3
 | Somewhere Nowhere | dice_venue | working | 0 | 12 |  |
 | Sony Hall | p13_shows | working | 36 | 36 |  |
 | Soup and Sound | squarespace_events | working | 1 | 1 |  |
+| Sour Mouse | inffuse | working | 47 | 48 | 404 https://www.eventbrite.com/e/nyc-underground-live-art-battle-tickets-816502499957?aff=cal |
 | Stone Circle Theatre | ical | working | 8 | 11 |  |
 | Sunny's | tockify | working | 11 | 18 |  |
 | Superior Ingredients | squarespace_events | working | 5 | 5 |  |

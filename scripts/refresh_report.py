@@ -167,7 +167,7 @@ def health(snap, out):
         fresh = bool(r) and str(r.get("finished_at", ""))[:10] >= "2026-12-28"
         err = "; ".join(r.get("errors") or []); o, c = cnt(snap / "venuesites/observations"), cnt(ROOT / "data/venuesites/observations")
         blocked = re.search(r"\b(403|429|401)\b|verification page", err)
-        state = "not read" if not fresh else "not working" if c == 0 and (blocked or o > 0 or err) else "limited" if re.search(r"list cut|verification|\b4\d\d\b|\b5\d\d\b", err) or (o and c <= o / 2) else \
+        state = "not read" if not fresh else "not working" if c == 0 and (blocked or o > 0 or err) else "limited" if re.search(r"list cut|verification|\b(?:401|403|429)\b|\b5\d\d\b", err) or (o and c <= o / 2) else \
             "no shows listed" if c == 0 else "working"
         vr.append(dict(venue=cfg.get("name"), venue_id=vid, reader=", ".join(dict.fromkeys(s["adapter"] if s["adapter"] != "bespoke" else s.get("bespoke", "bespoke") for s in cfg.get("sources") or [])),
                        verdict=cfg.get("status"), state=state, archive=o, new=c, note=err[:200]))
