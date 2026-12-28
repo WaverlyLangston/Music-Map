@@ -12,7 +12,7 @@ import json
 import re
 from urllib.parse import urljoin
 
-VERSION = 1
+VERSION = 2
 
 
 def _dig(d, path):
@@ -41,9 +41,17 @@ def collect(ctx, cfg: dict) -> list[dict]:
         except json.JSONDecodeError:
             continue
         for e in _dig(data, cfg["list_path"]) or []:
+            if isinstance(e, dict) and cfg.get("item_path"):       # GraphQL rows keep their values one level down
+                e = _dig(e, cfg["item_path"])
             if not isinstance(e, dict) or not e.get(f.get("title", "title")):
                 continue
             it = {"title": str(e[f.get("title", "title")]).strip(), "source_url": p.url, "fetched_at": p.fetched_at}
+            if f.get("start"):
+                it["start"] = e.get(f["start"])
+            if f.get("lineup_lines"):       # one act per line; prose (a long line) or one or two lines is not a lineup
+                ls = [x.strip() for x in str(e.get(f["lineup_lines"]) or "").split("\n") if x.strip()]
+                if len(ls) >= 3 and all(len(x) <= 40 for x in ls):
+                    it["performers"], it["billing_rule"] = [{"name": x, "name_basis": "page_lineup"} for x in ls], False
             if f.get("date"):
                 it["date"] = e.get(f["date"])
             if f.get("time") and e.get(f["time"]):

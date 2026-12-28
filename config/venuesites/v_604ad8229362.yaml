@@ -1,20 +1,18 @@
-# side work (vet-venue-map-work), custom-collector branch. Rough draft, not vetted.
-# Kept out of config/venuesites until vetted.
-venue_id: v_ce9c59505972
-name: Irving Plaza
-config_version: 3
+# Moved from sidework 2026-12-28 (refresh-2026-12-28, approved by Waverly; checked against the venue site).
+venue_id: v_604ad8229362
+name: Gramercy Theatre
+config_version: 6
 status: building
 min_interval: 2.0
 sources:
   - adapter: livenation          # v2 (genre round): jsonld list + event pages
     tier: 2
+    title_support: true
     url_role: venue_calendar
     include_category: '\bMusic\b|page not read'   # Live Nation's own segment; comedy, talks, theatre are other segments
-    exclude_title_all: '\b\d[- ]day (?:ticket|pass)\b'   # multi-day passes are not shows
     urls:
-      - https://www.livenation.com/venue/KovZpaFPje/irving-plaza-powered-by-verizon-5g-events
+      - http://venue.thegramercytheatre.com/events/upcoming
     note: >-
-      Live Nation venue page on livenation.com (the venue.irvingplaza.com page draws its list in the browser and
-      has no JSON-LD). The page carries one schema.org MusicEvent JSON-LD block per show (name,
+      Live Nation venue site. The upcoming page carries one schema.org MusicEvent JSON-LD block per show (name,
       start with offset, performers, livenation.com event link), so the repo's jsonld reader is enough. Live Nation
       tags comedy nights as MusicEvent too; v2 keeps only the event page's segment "Music". Tickets are sold on Ticketmaster; no prices in the JSON-LD. v2: ticket link, doors and age from each event page (plat/livenation.py).

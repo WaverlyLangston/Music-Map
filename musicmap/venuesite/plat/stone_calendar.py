@@ -19,7 +19,7 @@ from bs4 import BeautifulSoup
 
 from .. import adapters as AD
 
-VERSION = 3
+VERSION = 4
 PLAYER = re.compile(r"\s*([^()]+?)\s*\(([^)]*)\)")
 
 
@@ -28,7 +28,7 @@ def players(text: str) -> list[dict]:
     out = []
     for m in PLAYER.finditer(text or ""):
         nm = re.sub(r"^(?:and|with|&|,)\s+", "", m.group(1).strip(" ,;&")).strip()
-        if nm and len(nm) < 80:
+        if nm and len(nm) < 80 and not re.fullmatch(r"every(?:body|one)|all|tba|special guests?", nm, re.I):
             out.append({"name": nm, "instrument": m.group(2).strip(), "role": "unknown", "name_basis": "page_lineup"})
     return out
 

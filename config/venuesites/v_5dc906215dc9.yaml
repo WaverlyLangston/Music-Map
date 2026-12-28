@@ -1,0 +1,18 @@
+# Moved from sidework 2026-12-28 (refresh-2026-12-28, approved by Waverly; checked against the venue site).
+# H0l0: the home page's own page data (Next.js); v2 2026-12-28 reads start (UTC) and the lineup lines.
+venue_id: v_5dc906215dc9
+name: H0l0
+config_version: 2
+status: building
+min_interval: 2
+sources:
+- adapter: next_data
+  tier: 2
+  url_role: venue_calendar
+  urls:
+  - https://h0l0.nyc
+  list_path: props.pageProps.data
+  item_path: attributes
+  fields: {title: Title, start: EventDateTime, lineup_lines: Description, ticket_url: Link}
+  exclude_title_all: \bclosed\b|\bprivate event\b
+note: 'Club nights (DJs): the map''s DJ rule is left to the event pipeline.'
