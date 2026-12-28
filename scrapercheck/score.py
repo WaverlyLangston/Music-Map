@@ -292,6 +292,20 @@ def compare(ev: dict, start: str, row) -> list[Result]:
 
 
 # ---------------------------------------------------------------- matching
+def read_short(ev: dict) -> dict:
+    """Samples since 2026-12-20 use the check agents' short field names (start, title, price_min / price_max / free)."""
+    if "starts" in ev or not ({"start", "title"} & set(ev)):
+        return ev
+    e = dict(ev)
+    e["starts"] = [e.pop("start")] if e.get("start") else []
+    e.setdefault("title_raw", e.pop("title", None))
+    if "price" not in e and {"price_min", "price_max", "free"} & set(e):
+        free = bool(e.get("free")) or (e.get("price_min") == 0 and not e.get("price_max"))
+        e["price"] = {"free": free, "min": None if free else e.get("price_min"), "max": None if free else e.get("price_max", e.get("price_min"))}
+    e["unsure"] = ["starts" if u == "start" else "price" if str(u).startswith("price") else u for u in (e.get("unsure") or [])]
+    return e
+
+
 def room_ok(ev_room, row) -> bool:
     if not ev_room:
         return True
@@ -393,7 +407,7 @@ def score_collector(path: Path, today: str) -> VenueReport:
     S = yaml.safe_load(path.read_text()) or {}
     cid = S.get("collector") or path.stem
     vr = VenueReport(cid, S.get("name", ""), str(S.get("checked_at", "")))
-    events = S.get("events") or []
+    events = [read_short(e) for e in S.get("events") or []]
     if not events:
         vr.status = "empty_sample"
         vr.warnings.append(S.get("notes", "sample has no events"))
