@@ -47,7 +47,9 @@ test('orbs: opens with one orb per venue, tap, third colour, reset, back', async
   expect(inView).toBeGreaterThanOrEqual(4);
   expect(await smallText(page, '.orb-view')).toEqual([]);
 
-  const a = freeOrb(await dbg(page), W(page)); // read again: the view has been drifting
+  // read again: the view has been drifting (wait for an orb to stand clear of the others)
+  await expect.poll(async () => !!freeOrb(await dbg(page), W(page)), { timeout: 30_000 }).toBe(true);
+  const a = freeOrb(await dbg(page), W(page));
   await tapAt(page, [a.at!.x, a.at!.y], isMobile);
   const card = page.locator('.orb-view .dcard');
   await expect(card).toBeVisible();
