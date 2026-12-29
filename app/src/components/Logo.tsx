@@ -2,8 +2,7 @@ import './shell.css';
 
 /**
  * The "waves" wordmark (Waverly, 2026-12-29; "Tuned In" before), at the top left of every page. The word is an outline
- * (Instrument Serif, cut to the letters' own height), so in the header row its letters are exactly as tall as the search
- * bar beside it. Its size is set by its height in shell.css.
+ * (Instrument Serif, cut to the letters' own height). Its size is set by its height in shell.css.
  */
 export function Logo({ class: cls = '' }: { class?: string }) {
   return (

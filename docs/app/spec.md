@@ -25,8 +25,8 @@ When a decision changes, update this file (and the Project doc) before building 
 ## Navigation
 - Bottom bar, three small emblems: **left = profile**, **centre = map (default page)**, **right = search**. They are
   grouped in the centre and spread well apart (the gap grows with the screen width).
-- **Header (Waverly, 2026-12-29):** the word "waves" (Instrument Serif, no dot) at the top left of every page, its letters as
-  tall as the search bar (44 px), which sits to its right on the map and search pages. On phones the bar takes the whole
+- **Header (Waverly, 2026-12-29):** the word "waves" (Instrument Serif, no dot) at the top left of every page, its letters
+  20 px tall, level with the search bar (44 px) to its right on the map and search pages. On phones the bar takes the whole
   row while someone types. The date control follows directly below. Desktop layout B shows the name in the top bar.
 - **Menu bar (Waverly, 2026-12-29):** 42 px (was 60), icons the same size.
 - Each page keeps its last state for the session (map camera and origin, open sheet, search text, filters, scroll

@@ -290,3 +290,5 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   card already had the address above walk and train, and keeps it there, since its times belong to single shows.
 - 2026-12-29 (second round) — **Waverly: the line between the venue and its first show is bolder and coral** (2 px); lines
   between shows unchanged.
+- 2026-12-29 (third round) — **Waverly: "waves" about half the size** (20 px letters, were 44), near the old "Tuned In". The search
+  bar keeps its size and place.

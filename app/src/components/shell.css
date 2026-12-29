@@ -175,11 +175,11 @@
   color: var(--ink-dim);
 }
 
-/* ---------- header row: the name, then the search bar, equally tall ---------- */
+/* ---------- header row: the small name, then the search bar ---------- */
 .logo {
   flex: none;
   display: block;
-  height: 44px;
+  height: 20px;
   width: auto;
   color: var(--ink);
   user-select: none;
@@ -188,6 +188,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+/* the search bar keeps the size and place it had beside the 44 px (167 px wide) name (Waverly, 2026-12-29) */
+.head-row .logo {
+  margin-right: 91px;
 }
 .head-row .searchbar {
   flex: 1;
