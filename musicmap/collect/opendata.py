@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 
 from . import schema
 from .geo import zcta_lookup
@@ -105,28 +106,56 @@ def overture(ctx: Ctx):
     ctx.stats["kept"] = kept
 
 
-# ---------------------------------------------------------------- OSM (Geofabrik extract) --
-# Overpass API robots.txt disallows automated clients, so OSM comes from the Geofabrik New York extract
-# (download allowed), filtered locally with osmium-tool.
-GEOFABRIK = "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf"
+# ---------------------------------------------------------------- OSM (OpenStreetMap's own planet file) --
+# Until 2026-12-28 this read Geofabrik's New York extract. Geofabrik's robots.txt keeps crawlers other than pyosmium off
+# its *.osm.pbf files (our robots reader only began to understand '*' rules on 2026-12-12), and Overpass refuses
+# automated clients. OpenStreetMap itself publishes the weekly planet file in open AWS buckets, no sign-in
+# (https://wiki.openstreetmap.org/wiki/Planet). It is ~90 GB, so it is never stored: the download is streamed through
+# osmium, which keeps New York City only.
+OSM_BUCKET = "osm-planet-us-west-2"
+OSM_BUCKET_URL = f"https://{OSM_BUCKET}.s3.dualstack.us-west-2.amazonaws.com"
+
+
+def latest_planet(listing_xml: str) -> str | None:
+    """Newest dated planet file in a bucket listing: planet/pbf/2026/planet-261221.osm.pbf."""
+    keys = re.findall(r"<Key>([^<]*/planet-(\d{6})\.osm\.pbf)</Key>", listing_xml)
+    return max(keys, key=lambda k: k[1])[0] if keys else None
+
+
+def stream_planet(ctx, out) -> str:
+    year = datetime.now(timezone.utc).year
+    for y in (year, year - 1):
+        for prefix in (f"planet/pbf/{y}/", f"pbf/{y}/", "planet/pbf/", "pbf/"):
+            p = ctx.get(f"{OSM_BUCKET_URL}/?list-type=2&prefix={prefix}", persist=False)
+            key = latest_planet(p.body or "") if p.ok else None
+            if key:
+                w, s_, e, n_ = NYC_BBOX
+                a = subprocess.Popen(["aws", "s3", "cp", "--no-sign-request", "--region", "us-west-2", "--only-show-errors",
+                                      f"s3://{OSM_BUCKET}/{key}", "-"], stdout=subprocess.PIPE)
+                b = subprocess.run(["osmium", "extract", "-s", "simple", "-F", "pbf", "-b", f"{w},{s_},{e},{n_}", "-",
+                                    "-o", str(out), "--overwrite"], stdin=a.stdout)
+                a.stdout.close()
+                if a.wait() or b.returncode:
+                    raise RuntimeError(f"planet stream stopped early (download {a.returncode}, osmium {b.returncode})")
+                return key
+    raise RuntimeError("no planet file found in OpenStreetMap's bucket")
+
+
 OSM_FILTERS = ["nwr/amenity=music_venue,nightclub,bar,pub,theatre,arts_centre,events_venue,community_centre,biergarten,"
                "social_centre,concert_hall,place_of_worship,library,cafe,stage,stripclub",
                "nwr/live_music", "nwr/leisure=bandstand,dance", "nwr/shop=music,musical_instrument,records",
                "nwr/theatre", "nwr/club", "nwr/music_venue", "nwr/music"]
 
 
-@source("osm", "open_data", url=GEOFABRIK,
-        method="Geofabrik NY extract -> osmium extract (NYC bbox) + tags-filter -> geojsonseq; NYC by ZCTA polygon", group="B")
+@source("osm", "open_data", url=OSM_BUCKET_URL,
+        method="OpenStreetMap planet file (its open AWS bucket), streamed -> osmium extract (NYC bbox) + tags-filter -> geojsonseq; NYC by ZCTA polygon", group="B")
 def osm(ctx: Ctx):
     from shapely.geometry import shape
     tmp = schema.config.DATA / "collect_tmp"
-    pbf = tmp / "new-york-latest.osm.pbf"
-    if not pbf.exists():
-        n = download(ctx, GEOFABRIK, pbf, timeout=1800)
-        ctx.notes.append(f"geofabrik extract {n/1e6:.0f} MB")
-    w, s_, e, n_ = NYC_BBOX
+    tmp.mkdir(parents=True, exist_ok=True)
     nyc = tmp / "nyc.osm.pbf"; flt = tmp / "nyc_music.osm.pbf"; gj = tmp / "nyc_music.geojsonseq"
-    subprocess.run(["osmium", "extract", "-b", f"{w},{s_},{e},{n_}", str(pbf), "-o", str(nyc), "--overwrite"], check=True)
+    if not nyc.exists():
+        ctx.notes.append(f"planet file {stream_planet(ctx, nyc)}, New York City part {nyc.stat().st_size/1e6:.0f} MB")
     subprocess.run(["osmium", "tags-filter", str(nyc), *OSM_FILTERS, "-o", str(flt), "--overwrite"], check=True)
     subprocess.run(["osmium", "export", str(flt), "-f", "geojsonseq", "-o", str(gj), "--overwrite",
                     "--geometry-types=point,polygon,linestring", "-a", "type,id"], check=True)
