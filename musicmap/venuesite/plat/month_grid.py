@@ -119,8 +119,8 @@ def _offers_pass(ctx, cfg: dict, items: list[dict]) -> list[dict]:
                 for ln in box.get_text("\n", strip=True).split("\n"):
                     m = _ROSTER.match(ln.strip())
                     if m:
-                        n = m.group(1).strip()
-                        ppl.append({"name": n, "role": "headliner" if n.lower() in low else "band",
+                        who = m.group(1).strip()
+                        ppl.append({"name": who, "role": "headliner" if who.lower() in low else "band",
                                     "instrument": m.group(2).lower()})
                 if ppl and not any(x["role"] == "headliner" for x in ppl):
                     for x in ppl:

@@ -52,6 +52,8 @@ until the run ends. Local setup: `pip install -r requirements.txt pyyaml pytest`
 Jobs that fetch the same site must not run side by side (Dice and Eventbrite appear in both steps 1 and 2). Pushing
 `app/**` to `main` redeploys the site.
 
+Collectors that need attention: [venuesites/collector-review.md](venuesites/collector-review.md).
+
 ## Rules in force
 - **Acceptance:** an agent that did not build the collector checks the live site: recall ≥98%, every checked field
   correct, stable across two runs. No pooling across venues. Report counts and the page formats covered.

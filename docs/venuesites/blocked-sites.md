@@ -12,6 +12,7 @@ Requests come from GitHub Actions runners. We never sign in, solve CAPTCHAs or g
 | 33 | Brooklyn Music Kitchen | v_6b21ab283597 | https://brooklynmusickitchen.com/ (also `/events/?ical=1`) | connection refused from Actions (HTTP 0) | 22 |
 | 35 | TV Eye | v_37476141178c | https://tveyenyc.com/ ; SeeTickets pages | HTTP 403 on both | 17 |
 | 39 | The Bell House | v_199419a931f0 | https://www.thebellhouseny.com/ | HTTP 429 rate limit | 14 |
+| 14 | Five Spot Jazz | v_08435fd0cd15 | https://www.fivespotjazz.com/calendar | 2026-12-29: site rebuilt; shows load by script from SquadUP, whose robots.txt disallows `/api` and which answered with a bot check. We did not call the API | 14 |
 
 Ticketmaster event pages (Brooklyn Bowl, The Bell House, Mercury Lounge) also refuse Actions (HTTP 0). Those events
 come through the event pipeline's Ticketmaster source instead, once its API key is set up.

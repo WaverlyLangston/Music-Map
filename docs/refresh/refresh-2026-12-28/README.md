@@ -20,13 +20,15 @@
 
 Artist cards: 198, up from 162 (57 new matches, each reviewed). The MusicBrainz name search ran out of time or was rate limited for about 510 more candidate artists, so they have no card yet; 64 of those lack only that check.
 
-## Decisions for Waverly
-1. **Go live?** Merging the branch to `main` deploys the new map.
-2. **Five Spot Jazz.** Its new calendar loads from SquadUP, whose robots rules refuse automated fetching, so the venue's own reader stays off. The monthly print listing covers its nights. Leave it, or ask the venue?
-3. **OpenStreetMap.** Its download host now disallows automated access. The December 2 records were kept. Find another allowed source?
-4. **TicketWeb.** Its search and venue pages answered again on the retest. Build a reader?
-5. **Possible duplicate venues.** 1,556 groups are listed in `data/dedupe/possible_duplicates.csv`; none were merged.
-6. **Link side effects** in `docs/events/link-rules.md`: some shows now link to the venue's page because their ticket site cannot be read.
+## Decisions (Waverly, 2026-12-29)
+1. **Go live?** Not yet.
+2. **Five Spot Jazz.** Cannot be repaired within the rules: its rebuilt site loads shows from SquadUP, which disallows automated reading and answered with a bot check. Reader off; the print listing covers its nights. Open: ask the venue.
+3. **OpenStreetMap.** Repaired. OpenStreetMap does not disallow us; Geofabrik, the separate company we downloaded from, does. We now use OpenStreetMap's own file. 94 new places wait for the next venue rebuild.
+4. **TicketWeb.** Reader built; quality check in [retest.md](retest.md).
+5. **Possible duplicate venues.** With Waverly: [Sheet](https://claude.ai/artifact/N1hYHcZuGNL68M6VPKTn3x). Nothing merged.
+6. **Links.** Venue pages are fine; ticket links when they work (`docs/events/link-rules.md`).
+
+Problem collectors: [collector review list](../../venuesites/collector-review.md).
 
 ## Known gaps
 - TBA-only and unnamed nights are left off. Five Kaufman Music Center shows are held because two names compete for the hall; five Smoke "Countdown" festival nights and a few Marilyn Maye shows at Birdland are held by the music filter.

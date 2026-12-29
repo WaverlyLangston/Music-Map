@@ -52,3 +52,8 @@ Order for every run from now on: collect → **link check** → matching → dis
 | LS3 | Matching leaves dead listings out, so support counts live and unchecked listings only (`data/eventdedupe/dead_listings.csv`). |
 
 LK1–LK4 were turned on for refresh-2026-12-28 on Waverly's instruction; the result waits for her review.
+
+## Waverly, 2026-12-29: venue pages are good links
+Confirmed for shows whose ticket site cannot be read: link to the venue's page. Venue sites are probably the best source
+of information and links; a working ticket link is still useful for convenience and is shown when there is one. ES4 and
+LK4 already do this, so no code changed.
