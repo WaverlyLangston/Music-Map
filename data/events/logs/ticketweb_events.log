@@ -1,7 +1,7 @@
 
 ===== ticketweb_events =====
-[commit] events: ticketweb_events partial (200 kept, run 52457370879)
-[commit] events: ticketweb_events partial (400 kept, run 52457370879)
+[commit] events: ticketweb_events partial (200 kept, run 52465728110)
+[commit] events: ticketweb_events partial (400 kept, run 52465728110)
 {
  "source": "ticketweb_events",
  "shard": null,
@@ -17,10 +17,10 @@
  "key": "",
  "terms": "robots.txt allows venue and event pages and asks for visits 09:00-13:00 UTC, which this reader keeps to",
  "status": "partial",
- "runtime_s": 16641,
- "notes": "14 venue pages show 20 shows and no next page: later shows may be missing; event pages refused (http_403) after 113; venue pages were read",
+ "runtime_s": 17204,
+ "notes": "14 venue pages show 20 shows and no next page: later shows may be missing; event pages refused (http_403) after 106; venue pages were read",
  "stats": {
-  "requests": 2119,
+  "requests": 2112,
   "sitemap_bytes": 2826296,
   "nyc_venues": 2004,
   "venue_pages": 2004,
@@ -41,28 +41,28 @@
    "https://www.ticketweb.com/venue/smalls-jazz-club-new-york-ny/802994",
    "https://www.ticketweb.com/venue/wild-horses-new-york-ny/740573"
   ],
-  "seen": 461,
-  "kept": 424,
-  "scope_keep": 189,
-  "scope_borderline": 235,
+  "seen": 454,
+  "kept": 417,
+  "scope_keep": 186,
+  "scope_borderline": 231,
   "dropped_date_outside_window": 19,
   "dropped_scope": 17,
   "dropped_scope_exclusion_signals_without_music": 1,
   "dropped_scope_always_out_karaoke": 14,
   "dropped_scope_generic_dj_without_live_music": 2,
-  "event_pages": 113,
+  "event_pages": 106,
   "dropped_outside_nyc": 1,
   "blocked_http_403": 1
  },
  "fetch": {
-  "fetched": 2119,
+  "fetched": 2110,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
-  "errors": 0
+  "errors": 2
  },
- "run_id": "52457370879",
- "finished_at": "2026-12-29T10:12:45+00:00"
+ "run_id": "52465728110",
+ "finished_at": "2026-12-29T11:25:25+00:00"
 }
------ ticketweb_events done in 16641s
-[commit] events: ticketweb_events (run 52457370879)
+----- ticketweb_events done in 17204s
+[commit] events: ticketweb_events (run 52465728110)
