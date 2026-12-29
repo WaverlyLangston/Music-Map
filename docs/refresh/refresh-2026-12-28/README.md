@@ -18,6 +18,8 @@
 - `held-date-conflicts.csv`: 59 shows held only because sources disagree on the date
 - [run-log.md](run-log.md): what ran, rules added
 
+Artist cards: 198, up from 162 (57 new matches, each reviewed). The MusicBrainz name search ran out of time or was rate limited for about 510 more candidate artists, so they have no card yet; 64 of those lack only that check.
+
 ## Decisions for Waverly
 1. **Go live?** Merging the branch to `main` deploys the new map.
 2. **Five Spot Jazz.** Its new calendar loads from SquadUP, whose robots rules refuse automated fetching, so the venue's own reader stays off. The monthly print listing covers its nights. Leave it, or ask the venue?

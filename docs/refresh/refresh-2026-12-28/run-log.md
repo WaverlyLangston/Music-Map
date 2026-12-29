@@ -46,3 +46,5 @@ Draft venues included in the end: 15 (the 12 above plus Xanadu, Somewhere Nowher
 
 ### Rules added in this run (all in docs/rules.md or docs/events/link-rules.md, each with a test)
 VC1-VC4 keep confirmed venue details; LS1-LS3 listing link states; LK5 lost subdomains; ED9 dates must agree, runs of nights are not conflicts; CG1 comedians; L7 one wrong address; VS8b untimed listings the venue's own calendar does not show; Songkick entries at 2-7 am; genres never counted from two overlapping windows.
+
+Performers: run 52360115488 (fetch, bios, MusicBrainz); 57 matches reviewed and accepted (batch r1228); linking and the app file rebuilt after. `mbretry` still to run for the rest.

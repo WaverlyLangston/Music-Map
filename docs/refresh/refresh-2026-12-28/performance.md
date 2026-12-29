@@ -41,23 +41,23 @@ Same show in both: 3275 · added 1236 · dropped 128 · changed in at least one 
 | JazzCultural | 172 | 208 | 37 | 1 |
 | One Flight Up | 4 | 38 | 34 | 0 |
 | The Fiction | 0 | 31 | 31 | 0 |
-| Zinc Bar | 6 | 35 | 35 | 6 |
 | Smoke | 65 | 94 | 40 | 11 |
+| Zinc Bar | 6 | 35 | 35 | 6 |
 | The Django | 76 | 102 | 26 | 0 |
-| The Bitter End | 35 | 55 | 21 | 1 |
 | City Winery | 13 | 33 | 20 | 0 |
+| The Bitter End | 35 | 55 | 21 | 1 |
 | Bar Bayeux | 3 | 22 | 19 | 0 |
-| Outer Heaven | 1 | 20 | 19 | 0 |
 | Jazz at Lincoln Center | | 0 | 19 | 19 | 0 |
+| Outer Heaven | 1 | 20 | 19 | 0 |
 | The Red Pavilion | 0 | 18 | 18 | 0 |
 | The Wood Shop | 0 | 17 | 17 | 0 |
 | Five Spot Jazz | 15 | 31 | 22 | 6 |
 | David Geffen Hall | 8 | 22 | 14 | 0 |
-| The Red Lion | 165 | 178 | 13 | 0 |
 | Jupiter Disco | 0 | 13 | 13 | 0 |
 | Kato Sake Works | 1 | 14 | 14 | 1 |
-| The Stone | 5 | 17 | 12 | 0 |
+| The Red Lion | 165 | 178 | 13 | 0 |
 | Brooklyn Music Kitchen | 22 | 34 | 12 | 0 |
-| LunÀtico | 3 | 14 | 12 | 1 |
+| The Stone | 5 | 17 | 12 | 0 |
+| Village Vanguard | 101 | 112 | 12 | 1 |
 
 Every show: `shows_changed.csv`. Every venue: `venues_changed.csv`.
