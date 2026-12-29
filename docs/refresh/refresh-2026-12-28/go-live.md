@@ -1,6 +1,6 @@
 # Going live with refresh-2026-12-28
 
-Checked 2026-12-29. Not live; waits for Waverly.
+**Live 2026-12-29.** Kept for the checks, the effects and the way back.
 
 ## What was tested
 - `main` moved once during the check (e7b3ebe, the orb view trial). A trial merge with it has no conflicts. Check again on the day.
@@ -8,7 +8,9 @@ Checked 2026-12-29. Not live; waits for Waverly.
 - Type check, 133 unit tests and the production build pass with the new data.
 - 134 browser checks on both versions: the same 5 fail on both (4 distinct old problems, queue d-17). Two more timed out with the new data while the machine was busy and passed when run alone. Load budget passes on both.
 
-## The trap: triggers
+## The trap: triggers (closed 2026-12-29)
+The jobs now start only on instruction ([processes.md](../../processes.md)), so a merge no longer starts them. What it was:
+
 `triggers/*.txt` differ from `main`. Merging them as they are would start six collection jobs on `main`, which would fetch sites again
 and commit new data there. Before merging, put `main`'s copies back:
 

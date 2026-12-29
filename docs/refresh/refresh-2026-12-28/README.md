@@ -1,6 +1,6 @@
 # refresh-2026-12-28: full pipeline refresh, December 27 – February 28
 
-**Nothing is live.** Everything is on branch `refresh-2026-12-28`; the new app file is `app/public/data/app/app.json` there. The live map's data is kept in `data/snapshots/live-2026-12-27/`.
+**Live since 2026-12-29** (Waverly). The map it replaced is kept in `data/snapshots/live-2026-12-27/` and at the tag `before-refresh-2026-12-28`.
 
 | | Live map | New run |
 |---|---|---|
@@ -21,7 +21,7 @@
 Artist cards: 198, up from 162 (57 new matches, each reviewed). The MusicBrainz name search ran out of time or was rate limited for about 510 more candidate artists, so they have no card yet; 64 of those lack only that check.
 
 ## Decisions (Waverly, 2026-12-29)
-1. **Go live?** Not yet.
+1. **Go live?** Yes, 2026-12-29, on her instruction.
 2. **Five Spot Jazz.** Cannot be repaired within the rules: its rebuilt site loads shows from SquadUP, which disallows automated reading and answered with a bot check. Reader off; the print listing covers its nights. Left as is for now (Waverly); on the collector review list for repair.
 3. **OpenStreetMap.** Repaired. OpenStreetMap does not disallow us; Geofabrik, the separate company we downloaded from, does. We now use OpenStreetMap's own file. 94 new places wait for the next venue rebuild.
 4. **TicketWeb.** Reader built; quality check in [retest.md](retest.md).
