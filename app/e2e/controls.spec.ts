@@ -123,6 +123,7 @@ test('header, card address, divider and menu bar (Waverly, 2026-12-29)', async (
   const logo = await box('#page-map .logo'), bar = await box('#page-map .searchbar'), night = await box('.night');
   expect(logo.height).toBeCloseTo(20, 0); expect(logo.y + logo.height / 2, 'level with the search bar').toBeCloseTo(bar.y + bar.height / 2, 0);
   expect(bar.height).toBeCloseTo(44, 0);
+  expect(bar.x - logo.x - logo.width, 'as far from the name as the name is from the edge').toBeCloseTo(16, 0);
   expect(bar.x, 'search right of the name').toBeGreaterThan(logo.x + logo.width);
   expect(bar.width).toBeGreaterThan(130);
   expect(night.y).toBeLessThan(80);

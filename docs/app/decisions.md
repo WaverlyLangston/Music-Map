@@ -292,3 +292,5 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   between shows unchanged.
 - 2026-12-29 (third round) — **Waverly: "waves" about half the size** (20 px letters, were 44), near the old "Tuned In". The search
   bar keeps its size and place.
+- 2026-12-29 (fourth round) — **Waverly: search bar wider, reaching left to 16 px from "waves"**, the same distance as from the
+  name to the left edge of the screen.

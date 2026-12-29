@@ -189,9 +189,9 @@
   align-items: center;
   gap: 12px;
 }
-/* the search bar keeps the size and place it had beside the 44 px (167 px wide) name (Waverly, 2026-12-29) */
+/* with the row's 12 px gap: as far from the search bar as from the screen's left edge, 16 px (Waverly, 2026-12-29) */
 .head-row .logo {
-  margin-right: 91px;
+  margin-right: 4px;
 }
 .head-row .searchbar {
   flex: 1;
