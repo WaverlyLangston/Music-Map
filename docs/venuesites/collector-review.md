@@ -24,7 +24,7 @@ Never fix a row by getting around a block. Sites that refuse us: [blocked-sites.
 | 1 | Public Records | v_b2857b248dec | Same 30-event cut | Same |
 | 1 | Cassette | v_04af15624cf5 | Same 30-event cut | Same |
 | 1 | Xanadu | v_90013d986e92 | Same 30-event cut. Kept on Waverly's instruction (DICE is the ticket seller) | Same |
-| 1 | TicketWeb (all venues) | ticketweb_events | Single event pages refuse us after a few dozen requests. New reader for its venue pages, 2026-12-29 | Quality check under way; result in [retest.md](../refresh/refresh-2026-12-28/retest.md) |
+| 1 | TicketWeb (all venues) | ticketweb_events | Single event pages refuse us after a few dozen requests. New reader for its venue pages failed its check on 2026-12-29: 14 venue pages stop at 20 shows, recall 26% | **Waverly to decide:** let the reader ask for `?page=2`, `3`, ..., then two passes and a new check ([retest.md](../refresh/refresh-2026-12-28/retest.md)) |
 | 2 | Eventbrite API | eventbrite_api | Time limit reached before the last few of about 950 organizers; 378 new organizers queued | Finish the queue next run |
 | 2 | JamBase | jambase | Only the first page of each list is served | Keep as a second source only |
 | 2 | ISSUE Project Room | — | The February 26 show on its site was not listed by the reader | Check why it was missed |
