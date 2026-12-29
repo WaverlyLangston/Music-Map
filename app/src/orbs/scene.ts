@@ -77,7 +77,7 @@ export class OrbScene {
 
   setOrbs(spots: OrbSpot[]): void {
     const old = new Map(this.orbs.map((o) => [o.id, o]));
-    const main: Orb = { id: '', pos: [0, 0, 0], r: MAIN_R, color: COLORS.main, ring: 0 };
+    const main: Orb = { id: '', pos: [0, 0, 0], r: MAIN_R, color: COLORS.main, ring: -1 };
     this.orbs = [main, ...spots.map((s) => ({ id: s.id, pos: s.pos, r: ORB_R, color: old.get(s.id)?.color ?? [...this.colorOf(s.id)] as Vec3, ring: 0 }))];
     this.maxR = Math.max(10, ...spots.map((s) => s.radius));
     this.geo.dispose(); // the instance buffer may change size
@@ -199,7 +199,7 @@ export class OrbScene {
     const k = this.calm ? 1 : 1 - Math.exp(-5 * dt);
     for (const o of this.orbs) {
       const c = this.colorOf(o.id);
-      const ring = o.id && o.id === this.selected ? 1 : 0;
+      const ring = !o.id ? -1 : o.id === this.selected ? 1 : 0; // -1: the main orb, drawn more defined
       const gap = Math.abs(c[0] - o.color[0]) + Math.abs(c[1] - o.color[1]) + Math.abs(c[2] - o.color[2]) + Math.abs(ring - o.ring);
       if (gap < 0.004) continue;
       o.color = o.color.map((x, i) => mix(x, c[i], k)) as Vec3;
@@ -443,15 +443,16 @@ export class OrbScene {
         void main() {
           float d = length(vP);
           // matte and misty: a wide soft edge (wider with distance), gentle light, no highlight
-          float blur = 0.36 + 0.22 * vHaze + vPx;
-          float body = (1.0 - smoothstep(1.0 - blur, 1.0 + blur, d)) * (0.92 - 0.3 * vHaze);
+          float main = max(0.0, -vRing);
+          float blur = mix(0.29 + 0.18 * vHaze, 0.18, main) + vPx;
+          float body = (1.0 - smoothstep(1.0 - blur, 1.0 + blur, d)) * (0.94 - 0.24 * vHaze + 0.05 * main);
           vec3 n = vec3(vP, sqrt(max(0.0, 1.0 - d * d)));
           float lit = 0.5 + 0.5 * dot(n, normalize(vec3(-0.4, 0.65, 0.65)));
-          vec3 col = vC * mix(vec3(0.60, 0.54, 0.64), vec3(0.96), smoothstep(0.15, 1.0, lit));
-          col = mix(col, vec3(0.33, 0.27, 0.38), vHaze * 0.55);
+          vec3 col = vC * mix(mix(vec3(0.60, 0.54, 0.64), vec3(0.50, 0.44, 0.58), main), vec3(0.96 + 0.1 * main), smoothstep(0.15, 1.0, lit));
+          col = mix(col, vec3(0.33, 0.27, 0.38), vHaze * 0.46 * (1.0 - main));
           float edge = 1.0 - smoothstep(2.0, ${HALO.toFixed(1)}, d);
           float halo = (0.34 * exp(-1.25 * max(0.0, d - 0.8)) + 0.045) * edge * (1.0 - 0.45 * vHaze);
-          float ring = vRing * 0.5 * (1.0 - smoothstep(0.0, 0.16, abs(d - 1.85)));
+          float ring = max(0.0, vRing) * 0.5 * (1.0 - smoothstep(0.0, 0.16, abs(d - 1.85)));
           vec3 glow = vC * (halo + ring) * (1.0 - body);
           gl_FragColor = vec4(col * body + glow, body) * vFade;
         }`,
@@ -541,7 +542,7 @@ function makeMist(): THREE.Mesh {
       void main() {
         float f = max(0.0, 1.0 - dot(vP, vP));
         float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
-        gl_FragColor = vec4(vC, 0.19 * f * f + (n - 0.5) / 90.0 * f);
+        gl_FragColor = vec4(vC, 0.155 * f * f + (n - 0.5) / 90.0 * f);
       }`,
   }));
   mesh.frustumCulled = false;

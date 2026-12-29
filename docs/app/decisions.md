@@ -259,3 +259,5 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
 - 2026-12-29 (later) — **Waverly: orb view whiter, hazier, more spread out, camera closer.** Events soft white, main orb misty
   purple (its ring dropped), touched orbs dusty rose (mauve was too near the purple). Nearest 8 reach 17 units (were 10),
   camera at 15 (was ~26 on a phone). Spacing tuned on 8 nights × 4 starting points by counting orbs in view.
+- 2026-12-29 (later still) — **Waverly: slightly less hazy, main orb a little more defined.** Mist, blur and distance haze down
+  about a fifth; the main orb has a crisper edge and a little more shading, still matte.

@@ -36,6 +36,7 @@
   right: 16px;
   margin: 0;
   text-align: center;
+  isolation: isolate; /* the shade below stays above the canvas */
   font-size: 12px;
   letter-spacing: 0.03em;
   text-shadow: 0 0 6px #15111c, 0 0 12px #15111c;
@@ -46,8 +47,8 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -40px -16px -26px;
-  background: linear-gradient(rgba(21, 17, 28, 0.88) 55%, rgba(21, 17, 28, 0));
+  inset: -40px -16px -72px;
+  background: linear-gradient(rgba(21, 17, 28, 0.72), rgba(21, 17, 28, 0.6) 38%, rgba(21, 17, 28, 0.22) 70%, rgba(21, 17, 28, 0));
 }
 .orb-caption span + span {
   margin-left: 6px;
