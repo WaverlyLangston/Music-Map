@@ -1,0 +1,37 @@
+{
+ "url": "https://www.fivespotjazz.com/calendar",
+ "status": 200,
+ "final_url": "https://www.fivespotjazz.com/calendar",
+ "robots_disallowed": false,
+ "raw": {
+  "bo-embed": [
+   "ass=\"bo-btn\" data-bo-continue disabled>Continue to payment \u2192</button></div> <p class=\"bo-note\">Secure checkout powered by SquadUP.</p></div> <div id=\"bo-embed\"></div> </section></div></div></div> </div> <script src=\"https://five-spot-jazz-squadup.vercel.app/venue.config.js\"></script> <script src=\"https://five-spot-jazz-squadup.vercel.app/past-shows.js\"></script> <script src=\"https://five-spot-jazz-squadup.vercel.app/past-map.js\"></script> <script src=\"https://five-spot-jazz-squadup.vercel.app/fs-seo.js\"></script> <script src=\"https://five-spot-jazz-squadup.vercel.app/fs.js\"></script> <script src=\"https://five-spot-jazz-squadup.vercel.app/schedule.js\"></script> <script src=\"https://five-spot-jazz-squadup.vercel.app/boxoffice.js\"></script> </div> <style class=\"transform-vars\"> .fe-block-yui_3_17_2_1_1797447720432_467 { --opacity: 100%; --translate-x: 0px; --translate-y: 0px; --rotation: 0deg; --scale-x: 100%; --scale-y: 100%; --skew-x: 0deg; --skew-y: 0deg; --origin-x: 50%; "
+  ]
+ },
+ "find": {
+  "squadup[^\"<\\s]*": [
+   "squadup.com/default/css/bootstrap-namespace.min.css",
+   "squadup.vercel.app/squarespace/fs-app.css",
+   "squadup.vercel.app/img/logo.png",
+   "squadup.vercel.app/img/store-crop.jpg",
+   "squadup.vercel.app/img/store-wide.jpg",
+   "squadup.vercel.app/venue.config.js",
+   "squadup.vercel.app/past-shows.js",
+   "squadup.vercel.app/past-map.js",
+   "squadup.vercel.app/fs-seo.js",
+   "squadup.vercel.app/fs.js",
+   "squadup.vercel.app/schedule.js",
+   "squadup.vercel.app/boxoffice.js"
+  ],
+  "application/ld.json": [
+   "application/ld+json"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "www.instagram.com/fivespotjazz",
+  "www.youtube.com/@FiveSpotJazzStreaming",
+  "www.facebook.com/people/Five-Spot-Jazz/61585092704391/"
+ ],
+ "iframes": []
+}
