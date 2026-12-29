@@ -14,6 +14,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    # Only on instruction: started by hand, or by a "trigger app-assets@<branch>:" commit pushed to that branch.
+    # A merge that merely carries triggers/app-assets.txt along is skipped (docs/processes.md).
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, format('trigger app-assets@{0}:', github.ref_name))
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:

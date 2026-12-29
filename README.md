@@ -38,7 +38,7 @@ Full event descriptions, bios and contacts live only in the private repo `Waverl
 ## How to run
 
 **Where things run.** Fetching runs in GitHub Actions (the Claude workspace can't reach most websites). A workflow
-starts when the first line of `triggers/<workflow>.txt` is pushed; `scripts/run_<workflow>.sh "<jobs>" --wait`
+starts only on instruction (a `trigger <workflow>@<branch>: …` commit; [docs/processes.md](docs/processes.md)); `scripts/run_<workflow>.sh "<jobs>" --wait`
 does that and waits, and the job commits its results to `main` (`git pull` after). Everything else runs locally
 (`pip install -r requirements.txt geopandas`; `pytest tests/` checks the install). Reviews and audits that need
 judgement are done by Claude in a chat, then saved as label files that rebuilds reuse.

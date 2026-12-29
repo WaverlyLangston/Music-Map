@@ -19,6 +19,9 @@ permissions:
 
 jobs:
   plan:
+    # Only on instruction: started by hand, or by a "trigger display@<branch>:" commit pushed to that branch.
+    # A merge that merely carries triggers/display.txt along is skipped (docs/processes.md).
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, format('trigger display@{0}:', github.ref_name))
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}

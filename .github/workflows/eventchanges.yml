@@ -3,11 +3,9 @@ name: eventchanges
 # commit to main, compares each newly finished run with the previous one per venue or source, and appends what changed
 # (time, date, price, performers, status, title, links, listings added or gone) to the eventchanges-data branch.
 # No site is fetched, no Claude is used, and nothing is written to main.
-# Runs every 3 hours (minute 23) and from the Actions tab. A push to sidework/eventchanges/run.txt on the
+# Runs only when started from the Actions tab (its 3-hourly schedule was removed 2026-12-29). A push to sidework/eventchanges/run.txt on the
 # eventchanges branch runs a test that writes to eventchanges-data-test instead.
 on:
-  schedule:
-    - cron: "23 */3 * * *"
   workflow_dispatch:
   push:
     branches: [eventchanges]

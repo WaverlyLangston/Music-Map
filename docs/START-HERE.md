@@ -55,6 +55,7 @@ Jobs that fetch the same site must not run side by side (Dice and Eventbrite app
 Collectors that need attention: [venuesites/collector-review.md](venuesites/collector-review.md).
 
 ## Rules in force
+- **Data processes run only when Waverly instructs it**, one by name or as a group; see [processes.md](processes.md).
 - **Acceptance:** an agent that did not build the collector checks the live site: recall ≥98%, every checked field
   correct, stable across two runs. No pooling across venues. Report counts and the page formats covered.
 - **Check cheaply:** scripts first. An agent sees a collector only when a script flags it or its code or config changed.

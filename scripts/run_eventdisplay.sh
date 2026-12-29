@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 BR=$(git rev-parse --abbrev-ref HEAD); [ "$BR" != HEAD ] || { echo "detached HEAD: check out main or the run branch"; exit 1; }   # jobs run on, and write to, this branch
 { echo "$1"; echo "(First line = jobs for the eventdisplay workflow; '+' joins steps in one job. $(date -u +%FT%TZ))"; } > triggers/eventdisplay.txt
 git add -A triggers/
-git commit -qm "trigger eventdisplay: $1" -- triggers/
+git commit -qm "trigger eventdisplay@$BR: $1" -- triggers/
 git pull -q --rebase --autostash -X theirs origin "$BR"
 git push -q origin "HEAD:$BR"      # set -e: a failed pull or push stops here instead of reporting "pushed"
 SHA=$(git rev-parse HEAD); echo "pushed $SHA"

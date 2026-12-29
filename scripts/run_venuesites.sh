@@ -13,7 +13,7 @@ if [ -z "$FORCE" ]; then
 fi
 { echo "$1"; echo "(First line = jobs for the venuesites workflow. $(date -u +%FT%TZ))"; } > triggers/venuesites.txt
 git add -A triggers/
-git commit -qm "trigger venuesites: $1" -- triggers/
+git commit -qm "trigger venuesites@$BR: $1" -- triggers/
 git pull -q --rebase --autostash -X theirs origin "$BR"
 git push -q origin "HEAD:$BR"      # set -e: a failed pull or push stops here instead of reporting "pushed"
 SHA=$(git rev-parse HEAD); echo "pushed $SHA"

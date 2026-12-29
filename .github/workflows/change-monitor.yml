@@ -1,13 +1,11 @@
 name: change-monitor
 # Side work (vet-venue-map-work): light monitor of how event listings change over time.
-# Once a day it re-collects the small venue panel in sidework/monitor/panel.txt (accepted collectors with light
+# When started by hand (no schedule since 2026-12-29) it re-collects the small venue panel in sidework/monitor/panel.txt (accepted collectors with light
 # feeds) for the next 60 days, inside this runner only, then compares the listings with the previous day's and appends
 # the edits it finds (shows added or dropped, moved nights, time, title, lineup, price, status, ticket-link changes)
 # to the change-monitor branch: snapshots/, changes.csv, runs.csv, summary.md. Nothing is committed to main, and the
 # project's own venuesites data is not touched (the runner's copy is thrown away).
 on:
-  schedule:
-    - cron: "17 14 * * *"        # 09:17 New York (winter)
   workflow_dispatch: {}
   push:                          # test runs from the side branch only
     branches: [vet-drafts]
