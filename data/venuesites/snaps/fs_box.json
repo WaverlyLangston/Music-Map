@@ -1,0 +1,15 @@
+{
+ "url": "https://five-spot-jazz-squadup.vercel.app/boxoffice.js",
+ "status": 200,
+ "final_url": "https://five-spot-jazz-squadup.vercel.app/boxoffice.js",
+ "robots_disallowed": false,
+ "raw": {
+  "fetch": [],
+  "squadup.com": [
+   "ent.createElement('script'); /* A repeat load needs a unique URL, or the embed won't start again for the new event. */ s.src = 'https://embed.squadup.com/main-v2.min.js' + (embedLoads++ ? '?v=' + Date.now() : ''); s.async = true; s.id = 'bo-embed-script'; s.onerror = function () { embedFailed(); }; document.body.appendChild(s); renderSkeleton(); clearTimeout(watchdog); watchdog = setTimeout(function () { if (!root.querySelector('.squadup-checkout-app')) embedFailed(); }, 8000); } /* The embed can fail to start (slow network, blocked script, page not fully loaded yet). Say so plainly and let people retry instead of leaving grey placeholders forever. */ function embedFailed() { els.tiers.innerHTML = '<li class=\"bo-fail\"><strong>Tickets didn\u2019t load.</strong> Check your connection, then try again.' + '<button type=\"button\" class=\"bo-btn\" data-bo-retry>Try again</button></li>'; els.cta.disabled = true; } function retryEmbed() { var old = document.getElementById('bo-embed-script'); i"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}
