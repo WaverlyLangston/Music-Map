@@ -18,3 +18,19 @@ def test_visiting_hours():
 def test_next_page():
     assert tw_next_page('<ul class="pagination"><li class="next"><a href="?page=2">Next</a></li></ul>', "https://www.ticketweb.com/venue/a/1").endswith("/venue/a/1?page=2")
     assert tw_next_page('<a href="/x">More</a>', "https://www.ticketweb.com/venue/a/1") is None
+
+
+def test_second_pass_waits_for_the_first(tmp_path, monkeypatch):
+    import io
+    import pytest
+    from musicmap.events import collectors as C
+    C.tw_after(str(tmp_path / "none"))                      # no file: no wait
+    f = tmp_path / "after.txt"; f.write_text("123\n")
+    states = iter(["in_progress", "completed"]); slept = []
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(b'{"status": "%s"}' % next(states).encode()))
+    monkeypatch.setattr(C.time, "sleep", slept.append)
+    C.tw_after(str(f))
+    assert slept == [300]
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(b'{"status": "in_progress"}'))
+    with pytest.raises(C.Blocked):
+        C.tw_after(str(f))

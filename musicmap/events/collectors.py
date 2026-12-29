@@ -738,11 +738,34 @@ def tw_wait(now: datetime) -> float:
     return ((t if now < t else t + timedelta(days=1)) - now).total_seconds()
 
 
+def tw_after(path: str = "triggers/ticketweb_after.txt", every: float = 300) -> None:
+    """Second pass: wait until the run named in this file is over, so two jobs never visit TicketWeb at once."""
+    import json
+    import os
+    import urllib.request
+    if not os.path.exists(path):
+        return
+    rid = open(path).read().split()[0]
+    if rid == os.environ.get("COLLECT_RUN_ID"):
+        return
+    api = f"https://api.github.com/repos/WaverlyLangston/Music-Map/actions/runs/{rid}"
+    for _ in range(int(5 * 3600 / every)):
+        try:
+            with urllib.request.urlopen(api, timeout=30) as r:
+                if json.load(r).get("status") == "completed":
+                    return
+        except OSError:
+            pass
+        time.sleep(every)
+    raise Blocked(f"TicketWeb run {rid} still going: second pass not started")
+
+
 @source("ticketweb_events", "ticketing", url=TW_SITEMAP, tier="2", found_how="its public sitemap; ticket links captured by other sources",
         terms="robots.txt allows venue and event pages and asks for visits 09:00-13:00 UTC, which this reader keeps to",
         method="jsonld on every New York City venue page in the sitemap; then event pages linked from other sources")
 def ticketweb_events(ctx: EvCtx):
     ctx.loc_required = True
+    tw_after()
     w = tw_wait(datetime.now(timezone.utc))
     if w > 4 * 3600:
         raise Blocked("outside TicketWeb's visiting hours (09:00-13:00 UTC): start this job after 05:00 UTC")
