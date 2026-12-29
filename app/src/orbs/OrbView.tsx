@@ -112,7 +112,7 @@ export default function OrbView(p: Props) {
     const W = root.current!.clientWidth, H = root.current!.clientHeight;
     const w = el.offsetWidth, h = el.offsetHeight;
     const x = o ? o.x : W / 2, y = o ? o.y : H / 2, gap = (o ? o.r * 1.8 : 0) + 12;
-    const TOP = 58, SIDE = 12, BOTTOM = 14;
+    const TOP = 42, SIDE = 12, BOTTOM = 14;
     const cx = (l: number) => Math.max(SIDE, Math.min(W - SIDE - w, l));
     const cy = (t: number) => Math.max(TOP, Math.min(H - BOTTOM - h, t));
     // the first spot that covers neither its orb, the main orb nor the buttons; else the one that covers least
@@ -123,6 +123,8 @@ export default function OrbView(p: Props) {
       [cx(x - w / 2), cy(y + gap)], [cx(x - w / 2), cy(y - gap - h)],
       [cx(x), cy(y + gap)], [cx(x - w), cy(y + gap)], [cx(x), cy(y - gap - h)], [cx(x - w), cy(y - gap - h)],
       [cx(x + gap), cy(y - h / 2)], [cx(x - gap - w), cy(y - h / 2)],
+      // a tall card on a small phone: along the bottom or the top
+      [cx(x - w / 2), cy(H)], [SIDE, cy(H)], [cx(x - w / 2), TOP], [SIDE, TOP],
     ];
     const covers = ([l, t]: number[]) => keep.reduce((n, [x0, y0, x1, y1, k]) => n + k * Math.max(0, Math.min(l + w, x1) - Math.max(l, x0)) * Math.max(0, Math.min(t + h, y1) - Math.max(t, y0)), 0);
     const [left, top] = spots.reduce((best, q) => (covers(q) < covers(best) - 1 ? q : best));

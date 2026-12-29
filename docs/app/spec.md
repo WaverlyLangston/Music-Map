@@ -91,17 +91,20 @@ origin, closes the dot sheet and redraws the composition with that night's shows
 
 ### Orb view (Waverly, 2026-12-29; on trial behind `?orbs=1`)
 An alternate, non-map view opened by a small button above the map's reset button (only with `?orbs=1` until Waverly
-publishes it). A coral main orb with a ring stands for the map's current origin (user location, fallback or searched
-address; a searched *venue* doesn't move the origin, as on the map). Around it, one honey orb per venue with a show still
+publishes it). A misty purple main orb stands for the map's current origin (user location, fallback or searched
+address; a searched *venue* doesn't move the origin, as on the map). Around it, one soft white orb per venue with a show still
 to come on the night the map is on.
 - **Distance** is straight-line and scaled: linear up to the 8th-nearest venue, logarithmic beyond (nearer is always
   nearer, far ones are pulled in). **Direction** is random but fixed per night and venue, with orbs kept apart.
-- **Look:** dark plum space with slow ember and rose haze, dust that drifts past, far orbs smaller and hazier.
+- **Look (Waverly, 2026-12-29):** hazy, soft and matte, never shiny: blurred edges, no highlights, banks of plum, rose and
+  ember mist hung through dark space, faint dust; far orbs smaller and mistier.
+- **Opening view:** close to the main orb with the events well spread out on every side, so turning around finds them
+  (about 6–7 orbs on a phone screen at a time).
 - **Moving:** one finger / left drag looks around; two fingers / right drag / shift drag / trackpad slide travels; pinch
   or wheel zooms; reset returns to the opening view. After a few idle seconds the space turns slowly (not with reduced
   motion, nor while a card is open).
 - **Cards** open only on a tap or click of an orb: the map's detail card for that venue plus "show route on map" (back to
-  the map with that route drawn). Tapping elsewhere or moving the view closes it, and the orb turns mauve for the rest of
+  the map with that route drawn). Tapping elsewhere or moving the view closes it, and the orb turns dusty rose for the rest of
   the session (per night); reset doesn't undo that.
 - The map button or the back gesture returns to the map as it was. Code `app/src/orbs/`, `app/src/logic/orbs.ts`;
   checks `e2e/orbs.spec.ts`.

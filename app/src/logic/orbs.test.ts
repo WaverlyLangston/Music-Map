@@ -15,7 +15,7 @@ describe('orb view placement', () => {
     const s = placeOrbs(O, venues, '2026-12-12');
     for (let i = 1; i < s.length; i++) expect(s[i].radius).toBeGreaterThanOrEqual(s[i - 1].radius);
     for (const x of s) expect(Math.hypot(...x.pos)).toBeCloseTo(x.radius, 6);
-    expect(orbRadius(20000, 1000)).toBeLessThan(35);
+    expect(orbRadius(20000, 1000)).toBeLessThan(60);
     expect(orbRadius(20000, 1000)).toBeGreaterThan(orbRadius(10000, 1000));
   });
   it('is linear up to the scale and has no jump there', () => {
@@ -30,12 +30,12 @@ describe('orb view placement', () => {
   it('keeps orbs from touching', () => {
     const s = placeOrbs(O, venues, '2026-12-12');
     for (let i = 0; i < s.length; i++) for (let j = 0; j < i; j++) {
-      expect(Math.hypot(s[i].pos[0] - s[j].pos[0], s[i].pos[1] - s[j].pos[1], s[i].pos[2] - s[j].pos[2])).toBeGreaterThan(1.6);
+      expect(Math.hypot(s[i].pos[0] - s[j].pos[0], s[i].pos[1] - s[j].pos[1], s[i].pos[2] - s[j].pos[2])).toBeGreaterThan(4);
     }
   });
   it('copes with none, one, and a venue at the origin', () => {
     expect(placeOrbs(O, [], 'n')).toEqual([]);
     expect(nearScale([])).toBeGreaterThan(0);
-    expect(placeOrbs(O, [{ id: 'a', lon: O[0], lat: O[1] }], 'n')[0].radius).toBe(3);
+    expect(placeOrbs(O, [{ id: 'a', lon: O[0], lat: O[1] }], 'n')[0].radius).toBe(5);
   });
 });

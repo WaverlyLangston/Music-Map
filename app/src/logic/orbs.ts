@@ -11,18 +11,19 @@ import { meters, type LonLat } from './geo';
 export type Vec3 = [number, number, number];
 export interface OrbSpot { id: string; meters: number; radius: number; pos: Vec3 }
 
-/** The opening view shows about this many of the nearest orbs. */
+/** The scale is set by this many of the nearest orbs. */
 export const NEAR_COUNT = 8;
-const R_MIN = 3; // clear of the main orb
-const R_NEAR = 10; // the NEAR_COUNT-th nearest
-const SLOPE = R_NEAR - R_MIN;
+const R_MIN = 5; // clear of the main orb
+const R_NEAR = 17; // the NEAR_COUNT-th nearest
+const FAR = 11; // how fast distance grows beyond it
 const MIN_SCALE_M = 400;
 const CANDIDATES = 60;
 
 /** Opening camera: where it looks from (yaw, pitch) and roughly how far out. */
 export const HOME_YAW = 0.55;
 export const HOME_PITCH = 0.3;
-const HOME_DIST = 25;
+/** Close to the main orb, with events on every side: turning around finds them. */
+export const HOME_DIST = 15;
 
 export function dirOf(yaw: number, pitch: number): Vec3 {
   return [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
@@ -35,10 +36,10 @@ export function nearScale(dist: number[]): number {
   return Math.max(MIN_SCALE_M, s[Math.min(NEAR_COUNT, s.length) - 1]);
 }
 
-/** Metres → distance in space. Strictly increasing; linear up to `scale`, logarithmic beyond (no kink between). */
+/** Metres → distance in space. Strictly increasing; linear up to `scale`, logarithmic beyond. */
 export function orbRadius(m: number, scale: number): number {
   const x = m / scale;
-  return x <= 1 ? R_MIN + SLOPE * x : R_NEAR + SLOPE * Math.log(x);
+  return x <= 1 ? R_MIN + (R_NEAR - R_MIN) * x : R_NEAR + FAR * Math.log(x);
 }
 
 function seeded(text: string): () => number {
@@ -89,7 +90,7 @@ export function placeOrbs(origin: LonLat, venues: { id: string; lon: number; lat
         if (view && w) screen = Math.min(screen, Math.hypot(view[0] - w[0], view[1] - w[1]));
       });
       const camera = Math.hypot(...([0, 1, 2].map((k) => p[k] - FWD[k] * HOME_DIST) as Vec3));
-      const score = Math.min(near / 5, 1) * 2 + Math.min(screen / 0.09, 1) + Math.min(camera / 9, 1);
+      const score = Math.min(near / 10, 1) * 2 + Math.min(screen / 0.12, 1) + Math.min(camera / 9, 1);
       if (score > bestScore + 1e-9) { bestScore = score; best = p; }
     }
     placed.push({ id, meters: m, radius, pos: best! });

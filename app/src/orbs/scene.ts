@@ -6,19 +6,19 @@
  * goes nearer or farther (past the pivot it flies on). A tap reports the orb under it.
  */
 import * as THREE from 'three';
-import { HOME_PITCH, HOME_YAW, NEAR_COUNT, dirOf, type OrbSpot, type Vec3 } from '../logic/orbs';
+import { HOME_DIST, HOME_PITCH, HOME_YAW, dirOf, type OrbSpot, type Vec3 } from '../logic/orbs';
 
 const rgb = (h: string): Vec3 => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as Vec3;
-export const COLORS = { main: rgb('#f2745f'), event: rgb('#f3cd8d'), touched: rgb('#9a78ab') };
+export const COLORS = { main: rgb('#ab9ac6'), event: rgb('#efe8e4'), touched: rgb('#d68e86') };
 
-const FOV = 62;
+const FOV = 66;
 const TAN = Math.tan((FOV / 2) * (Math.PI / 180));
-const MAIN_R = 0.85;
+const MAIN_R = 0.62;
 const ORB_R = 0.56;
-const HALO = 3.4; // billboard half-size in orb radii
-const NEAR_FADE = [3, 8]; // orbs this close to the camera fade out
+const HALO = 4.6; // billboard half-size in orb radii
+const NEAR_FADE = [2.5, 6]; // orbs this close to the camera fade out
 const DUST_BOX = 70;
-const MIN_DIST = 7;
+const MIN_DIST = 5;
 const IDLE_MS = 3500;
 const DRIFT = 0.03; // rad/s
 
@@ -69,7 +69,7 @@ export class OrbScene {
     this.sky = makeSky();
     const dust = makeDust(this.renderer.getPixelRatio());
     this.dust = dust.material as THREE.ShaderMaterial;
-    this.scene.add(this.sky, dust, this.makeOrbMesh());
+    this.scene.add(this.sky, makeMist(), dust, this.makeOrbMesh());
     this.listen();
   }
 
@@ -77,7 +77,7 @@ export class OrbScene {
 
   setOrbs(spots: OrbSpot[]): void {
     const old = new Map(this.orbs.map((o) => [o.id, o]));
-    const main: Orb = { id: '', pos: [0, 0, 0], r: MAIN_R, color: COLORS.main, ring: 1 };
+    const main: Orb = { id: '', pos: [0, 0, 0], r: MAIN_R, color: COLORS.main, ring: 0 };
     this.orbs = [main, ...spots.map((s) => ({ id: s.id, pos: s.pos, r: ORB_R, color: old.get(s.id)?.color ?? [...this.colorOf(s.id)] as Vec3, ring: 0 }))];
     this.maxR = Math.max(10, ...spots.map((s) => s.radius));
     this.geo.dispose(); // the instance buffer may change size
@@ -105,12 +105,9 @@ export class OrbScene {
     return this.touched.has(id) && id !== this.selected ? COLORS.touched : COLORS.event;
   }
 
-  /** The opening view: main orb in the middle, far enough out for the nearest few. */
+  /** The opening view: close to the main orb. */
   private home(): Cam {
-    const rs = this.orbs.slice(1).map((o) => Math.hypot(...o.pos)).sort((a, b) => a - b);
-    const near = rs.length ? rs[Math.min(NEAR_COUNT, rs.length) - 1] : 10;
-    const dist = clamp(Math.max((0.8 * near) / (TAN * this.camera.aspect), (1.15 * near) / TAN), 16, 40);
-    return { t: [0, 0, 0], yaw: HOME_YAW, pitch: HOME_PITCH, dist };
+    return { t: [0, 0, 0], yaw: HOME_YAW, pitch: HOME_PITCH, dist: HOME_DIST };
   }
 
   reset(opts: { intro?: boolean } = {}): void {
@@ -202,7 +199,7 @@ export class OrbScene {
     const k = this.calm ? 1 : 1 - Math.exp(-5 * dt);
     for (const o of this.orbs) {
       const c = this.colorOf(o.id);
-      const ring = !o.id ? 1 : o.id === this.selected ? 1.4 : 0;
+      const ring = o.id && o.id === this.selected ? 1 : 0;
       const gap = Math.abs(c[0] - o.color[0]) + Math.abs(c[1] - o.color[1]) + Math.abs(c[2] - o.color[2]) + Math.abs(ring - o.ring);
       if (gap < 0.004) continue;
       o.color = o.color.map((x, i) => mix(x, c[i], k)) as Vec3;
@@ -272,7 +269,7 @@ export class OrbScene {
   /** f < 1 goes nearer. Past the closest distance the pivot moves on, so one can fly through the orbs. */
   private zoom(f: number): void {
     const want = this.cam.dist * f;
-    const dist = clamp(want, MIN_DIST, 60);
+    const dist = clamp(want, MIN_DIST, 75);
     if (want < MIN_DIST) {
       const d = dirOf(this.cam.yaw, this.cam.pitch);
       this.moveTarget(d.map((x) => -x * (MIN_DIST - want) * 1.5) as Vec3);
@@ -435,7 +432,7 @@ export class OrbScene {
           float z = -c.z;
           vP = position.xy * ${HALO.toFixed(1)};
           vC = aColor; vRing = aRing; vFade = aGlow;
-          vHaze = clamp((z - 16.0) / 52.0, 0.0, 1.0);
+          vHaze = clamp((z - 9.0) / 52.0, 0.0, 1.0);
           c.xy += position.xy * aR * ${HALO.toFixed(1)};
           gl_Position = projectionMatrix * c;
           vPx = 0.75 * z / aR * ${(2 * TAN).toFixed(4)} / uH; // three quarters of a pixel, in orb radii
@@ -445,16 +442,16 @@ export class OrbScene {
         varying vec2 vP; varying vec3 vC; varying float vRing, vFade, vHaze, vPx;
         void main() {
           float d = length(vP);
-          float body = 1.0 - smoothstep(1.0 - vPx, 1.0 + vPx, d);
+          // matte and misty: a wide soft edge (wider with distance), gentle light, no highlight
+          float blur = 0.36 + 0.22 * vHaze + vPx;
+          float body = (1.0 - smoothstep(1.0 - blur, 1.0 + blur, d)) * (0.92 - 0.3 * vHaze);
           vec3 n = vec3(vP, sqrt(max(0.0, 1.0 - d * d)));
-          float lit = max(0.0, dot(n, normalize(vec3(-0.45, 0.6, 0.66))));
-          vec3 shade = vC * vec3(0.42, 0.34, 0.42);
-          vec3 col = mix(shade, vC, smoothstep(0.0, 0.85, lit)) + vec3(1.0, 0.93, 0.82) * 0.32 * pow(lit, 9.0);
-          col += vC * 0.18 * pow(1.0 - n.z, 2.0);
-          col = mix(col, vec3(0.20, 0.155, 0.25), vHaze * 0.62);
-          float edge = 1.0 - smoothstep(2.2, ${HALO.toFixed(1)}, d);
-          float halo = (0.42 * exp(-1.9 * max(0.0, d - 1.0)) + 0.05) * edge * (1.0 - 0.6 * vHaze);
-          float ring = vRing * 0.55 * (1.0 - smoothstep(0.05, 0.05 + 1.6 * vPx, abs(d - 1.75)));
+          float lit = 0.5 + 0.5 * dot(n, normalize(vec3(-0.4, 0.65, 0.65)));
+          vec3 col = vC * mix(vec3(0.60, 0.54, 0.64), vec3(0.96), smoothstep(0.15, 1.0, lit));
+          col = mix(col, vec3(0.33, 0.27, 0.38), vHaze * 0.55);
+          float edge = 1.0 - smoothstep(2.0, ${HALO.toFixed(1)}, d);
+          float halo = (0.34 * exp(-1.25 * max(0.0, d - 0.8)) + 0.045) * edge * (1.0 - 0.45 * vHaze);
+          float ring = vRing * 0.5 * (1.0 - smoothstep(0.0, 0.16, abs(d - 1.85)));
           vec3 glow = vC * (halo + ring) * (1.0 - body);
           gl_FragColor = vec4(col * body + glow, body) * vFade;
         }`,
@@ -506,6 +503,52 @@ function makeSky(): THREE.Mesh {
   return mesh;
 }
 
+/** Banks of mist hung through the space: very large, very faint, sliding past each other as the view moves. */
+function makeMist(): THREE.Mesh {
+  const N = 22;
+  const pos = new Float32Array(N * 4);
+  const col = new Float32Array(N * 3);
+  const tints = ['#6d5688', '#8a5a66', '#7d6a80', '#805c50'].map(rgb);
+  let s = 41;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++) {
+    const y = 2 * rnd() - 1, a = 2 * Math.PI * rnd(), r = 12 + 34 * rnd(), h = Math.sqrt(1 - y * y);
+    pos.set([r * h * Math.cos(a), r * y, r * h * Math.sin(a), 11 + 12 * rnd()], i * 4);
+    col.set(tints[i % tints.length], i * 3);
+  }
+  const geo = new THREE.InstancedBufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3));
+  geo.setIndex([0, 1, 2, 0, 2, 3]);
+  geo.setAttribute('aPos', new THREE.InstancedBufferAttribute(pos, 4));
+  geo.setAttribute('aColor', new THREE.InstancedBufferAttribute(col, 3));
+  geo.instanceCount = N;
+  const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute vec4 aPos; attribute vec3 aColor; varying vec2 vP; varying vec3 vC;
+      void main() {
+        vec4 c = modelViewMatrix * vec4(aPos.xyz, 1.0);
+        vP = position.xy;
+        vC = aColor * smoothstep(5.0, 18.0, -c.z);
+        c.xy += position.xy * aPos.w;
+        gl_Position = projectionMatrix * c;
+      }`,
+    fragmentShader: `
+      precision highp float; varying vec2 vP; varying vec3 vC;
+      void main() {
+        float f = max(0.0, 1.0 - dot(vP, vP));
+        float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+        gl_FragColor = vec4(vC, 0.19 * f * f + (n - 0.5) / 90.0 * f);
+      }`,
+  }));
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 1;
+  return mesh;
+}
+
 /** Dust that fills the space around the camera wherever it goes (each speck wraps to the other side of a box). */
 function makeDust(ratio: number): THREE.Points {
   const N = 1500;
@@ -532,7 +575,7 @@ function makeDust(ratio: number): THREE.Points {
         vec3 rel = mod(position - uCam, ${DUST_BOX.toFixed(1)}) - ${(DUST_BOX / 2).toFixed(1)};
         vec4 v = viewMatrix * vec4(uCam + rel, 1.0);
         float z = -v.z, r = length(rel);
-        vA = smoothstep(1.5, 5.0, z) * (1.0 - smoothstep(20.0, ${(DUST_BOX / 2).toFixed(1)}, r)) * 0.8;
+        vA = smoothstep(1.5, 5.0, z) * (1.0 - smoothstep(20.0, ${(DUST_BOX / 2).toFixed(1)}, r)) * 0.5;
         gl_PointSize = uRatio * clamp(aSize * 32.0 / max(z, 0.1), 1.2, 7.0);
         gl_Position = projectionMatrix * v;
       }`,
@@ -541,6 +584,6 @@ function makeDust(ratio: number): THREE.Points {
       void main() { float a = vA * (1.0 - smoothstep(0.15, 0.5, length(gl_PointCoord - 0.5))); gl_FragColor = vec4(vec3(0.95, 0.82, 0.72), a); }`,
   }));
   pts.frustumCulled = false;
-  pts.renderOrder = 1;
+  pts.renderOrder = 2;
   return pts;
 }

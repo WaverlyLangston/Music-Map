@@ -256,3 +256,6 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   `?orbs=1` (`ORBS` in `MapPage.tsx`) until Waverly has tried it. Orbs are shaded billboards in one instanced draw, sorted
   back to front; spots are worked out from the whole night, so they stay put as shows start. The view is a `panel` layer
   (`orbs`), loaded on demand (8 KB gz + the shared three.js).
+- 2026-12-29 (later) — **Waverly: orb view whiter, hazier, more spread out, camera closer.** Events soft white, main orb misty
+  purple (its ring dropped), touched orbs dusty rose (mauve was too near the purple). Nearest 8 reach 17 units (were 10),
+  camera at 15 (was ~26 on a phone). Spacing tuned on 8 nights × 4 starting points by counting orbs in view.

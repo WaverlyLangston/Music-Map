@@ -19,9 +19,10 @@ function freeOrb(d: Dbg, w: number, skip = '') {
     && d.orbs.every((q) => q === o || !q.at || Math.hypot(q.at.x - o.at!.x, q.at.y - o.at!.y) > 34))!;
 }
 async function drag(page: P, dx: number, dy: number, button: 'left' | 'right' = 'left') {
-  await page.mouse.move(200, 400);
+  const { x, y } = (await dbg(page)).orbs[0].at!; // from the main orb: no card covers it
+  await page.mouse.move(x, y);
   await page.mouse.down({ button });
-  for (let i = 1; i <= 10; i++) await page.mouse.move(200 + (dx * i) / 10, 400 + (dy * i) / 10);
+  for (let i = 1; i <= 10; i++) await page.mouse.move(x + (dx * i) / 10, y + (dy * i) / 10);
   await page.waitForTimeout(120);
   await page.mouse.up({ button });
 }
@@ -33,6 +34,7 @@ test.beforeEach(async ({ context, page }) => {
 });
 
 test('orbs: opens with one orb per venue, tap, third colour, reset, back', async ({ page, isMobile }, info) => {
+  test.slow(); // software drawing in CI
   const before = await snapshot(page);
   await openOrbs(page);
   const d = await dbg(page);
@@ -41,6 +43,8 @@ test('orbs: opens with one orb per venue, tap, third colour, reset, back', async
   const main = d.orbs[0].at!;
   expect(Math.abs(main.x - W(page) / 2)).toBeLessThan(3);
   await shot(page, info, 'orbs-open');
+  const inView = d.orbs.filter((o) => o.id && o.at && o.at.fade > 0.35 && o.at.x > 0 && o.at.x < W(page) && o.at.y > 0 && o.at.y < page.viewportSize()!.height - 60).length;
+  expect(inView).toBeGreaterThanOrEqual(4);
   expect(await smallText(page, '.orb-view')).toEqual([]);
 
   const a = freeOrb(await dbg(page), W(page)); // read again: the view has been drifting
@@ -57,14 +61,23 @@ test('orbs: opens with one orb per venue, tap, third colour, reset, back', async
   const axe = await new AxeBuilder({ page }).include('.orb-view').analyze();
   expect(axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
 
+  // a tap elsewhere closes it; the orb takes the third colour
+  await tapAt(page, [m.x, m.y], isMobile);
+  await expect(card).toHaveCount(0);
+  await page.waitForTimeout(1500);
+  await shot(page, info, 'orbs-touched');
+  const again = (await dbg(page)).orbs.find((o) => o.id === a.id)!.at!;
+  await tapAt(page, [again.x, again.y], isMobile);
+  await expect(card).toBeVisible();
+
   await drag(page, 90, 20);
   await expect(card).toHaveCount(0);
   await page.waitForTimeout(1500);
   const t = await dbg(page);
   const color = (x: Dbg, id: string) => x.orbs.find((o) => o.id === id)!.color;
   const other = t.orbs.find((o) => o.id && o.id !== a.id)!;
-  expect(color(t, a.id)[2]).toBeGreaterThan(color(t, a.id)[1]); // mauve, not honey
-  expect(other.color[0]).toBeGreaterThan(other.color[2]);
+  expect(color(t, a.id)[1]).toBeLessThan(0.6); // dusty rose, not white
+  expect(other.color[1]).toBeGreaterThan(0.85);
   expect(t.cam.yaw).not.toBeCloseTo(d.cam.yaw, 1);
   await shot(page, info, 'orbs-turned');
 
