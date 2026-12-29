@@ -8,7 +8,8 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import date, datetime, timedelta
+import time
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urljoin, urlsplit, quote
 
 from bs4 import BeautifulSoup
@@ -708,6 +709,90 @@ def _generic(name, url, how, stype):
     fn.__name__ = name
     return fn
 
+# ---------------------------------------------------------------- TicketWeb (venue pages from its sitemap, then event pages) --
+TW_SITEMAP = "https://www.ticketweb.com/sitemaps/sitemap_us_venues.xml"      # named in its robots.txt for automated visitors
+TW_NYC_RX = re.compile(r"/venue/[^/]*-(?:new-york|nyc|manhattan|brooklyn|bronx|the-bronx|queens|staten-island|astoria|long-island-city|"
+                       r"ridgewood|flushing|jamaica|maspeth|sunnyside|woodside|elmhurst|forest-hills|bushwick|harlem|rockaway-park|"
+                       r"rockaway-beach|far-rockaway|glendale|corona|jackson-heights|bayside)-ny/\d+", re.I)
+TW_HOURS = (9, 13)      # robots.txt: "Visit-time: 0900-1300" (UTC)
+
+
+def tw_nyc_venues(sitemap: str) -> list[str]:
+    urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap or "")
+    return sorted({u.split("?")[0] for u in urls if TW_NYC_RX.search(u)})
+
+
+def tw_next_page(html: str, url: str) -> str | None:
+    """Link to the next page of a venue's list, when the page has one."""
+    soup = BeautifulSoup(html, "lxml")
+    a = soup.select_one("a[rel=next][href], .pagination .next a[href], a.next[href], li.next a[href]")
+    return urljoin(url, a["href"]) if a and not a["href"].startswith(("#", "javascript")) else None
+
+
+def tw_wait(now: datetime) -> float:
+    """Seconds until TicketWeb's visiting hours (0 inside them)."""
+    a, b = TW_HOURS
+    if a <= now.hour < b:
+        return 0.0
+    t = now.replace(hour=a, minute=1, second=0, microsecond=0)
+    return ((t if now < t else t + timedelta(days=1)) - now).total_seconds()
+
+
+@source("ticketweb_events", "ticketing", url=TW_SITEMAP, tier="2", found_how="its public sitemap; ticket links captured by other sources",
+        terms="robots.txt allows venue and event pages and asks for visits 09:00-13:00 UTC, which this reader keeps to",
+        method="jsonld on every New York City venue page in the sitemap; then event pages linked from other sources")
+def ticketweb_events(ctx: EvCtx):
+    ctx.loc_required = True
+    w = tw_wait(datetime.now(timezone.utc))
+    if w > 4 * 3600:
+        raise Blocked("outside TicketWeb's visiting hours (09:00-13:00 UTC): start this job after 05:00 UTC")
+    time.sleep(w)
+    seen: set[str] = set()
+
+    def keep(nodes, page):
+        for n in nodes:
+            ev, perfs, venue = ld.to_ev(n, page)
+            m = re.search(r"/event/[^?#]*/(\d{5,})", ev.get("source_url") or "")
+            if not m or m.group(1) + str(ev.get("start")) in seen:
+                continue
+            seen.add(m.group(1) + str(ev.get("start")))
+            ev["source_url"] = ev["ticket_url"] = ev["source_event_id"] = ev["source_url"].split("?")[0]
+            ev["ticket_platform"], ev["ticket_platform_event_id"] = "ticketweb", m.group(1)
+            ev["title"] = clean_platform_title(ev.get("title"))
+            ctx.add(ev, perfs, venue, source_is_music=False)
+    p = ctx.get(TW_SITEMAP, max_age_h=24)
+    venues = tw_nyc_venues(p.body)
+    ctx.stats.update(sitemap_bytes=len(p.body or ""), nyc_venues=len(venues), venue_pages=0, venue_pages_with_shows=0, full_pages=[])
+    for u in venues:
+        page, k = u, 0
+        while page and k < 8 and not ctx.out_of_time() and not tw_wait(datetime.now(timezone.utc)):
+            q = ctx.get(page, max_age_h=12)
+            k += 1
+            nodes = ld.events_in(q.body) if q.ok else []
+            ctx.stats["venue_pages"] += 1
+            ctx.stats["venue_pages_with_shows"] += int(bool(nodes) and k == 1)
+            keep(nodes, page)
+            nxt = tw_next_page(q.body or "", page) if q.ok else None
+            if len(nodes) >= 20 and not nxt:
+                ctx.stats["full_pages"].append(u)       # the list may go on where we can't see it
+            page = nxt if nodes and nxt != page else None
+    if ctx.stats["full_pages"]:
+        ctx.notes.append(f"{len(ctx.stats['full_pages'])} venue pages show 20 shows and no next page: later shows may be missing")
+    for u in _collect_platform_urls(r"ticketweb\.com/event/"):
+        m = re.search(r"/event/[^?#]*/(\d{5,})", u)
+        if not m or any(s_.startswith(m.group(1)) for s_ in seen) or ctx.ckpt.done(u) or ctx.out_of_time() or tw_wait(datetime.now(timezone.utc)):
+            continue
+        q = ctx.get(u, max_age_h=24, raise_blocked=False)
+        if is_blocked(q):
+            ctx.notes.append(f"event pages refused ({is_blocked(q)}) after {ctx.stats.get('event_pages', 0)}; venue pages were read")
+            ctx.status = "partial"
+            break
+        ctx.stats["event_pages"] = ctx.stats.get("event_pages", 0) + 1
+        if q.ok:
+            keep(ld.events_in(q.body), u)
+        ctx.ckpt.mark(u)
+
+
 
 for _n, (_u, _h, _t) in GENERIC_LD.items():
     _generic(_n, _u, _h, _t)
@@ -1041,7 +1126,6 @@ PLATFORM_PAGES = {
     "posh": r"posh\.vip/e/",
     "partiful": r"partiful\.com/e/",
     "venuepilot": r"tickets\.venuepilot\.com/e/",
-    "ticketweb_events": r"ticketweb\.com/event/",   # its search/listing pages block us (HTTP 530); event pages open
 }
 
 
