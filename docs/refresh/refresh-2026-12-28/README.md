@@ -22,7 +22,7 @@ Artist cards: 198, up from 162 (57 new matches, each reviewed). The MusicBrainz 
 
 ## Decisions (Waverly, 2026-12-29)
 1. **Go live?** Not yet.
-2. **Five Spot Jazz.** Cannot be repaired within the rules: its rebuilt site loads shows from SquadUP, which disallows automated reading and answered with a bot check. Reader off; the print listing covers its nights. Open: ask the venue.
+2. **Five Spot Jazz.** Cannot be repaired within the rules: its rebuilt site loads shows from SquadUP, which disallows automated reading and answered with a bot check. Reader off; the print listing covers its nights. Left as is for now (Waverly); on the collector review list for repair.
 3. **OpenStreetMap.** Repaired. OpenStreetMap does not disallow us; Geofabrik, the separate company we downloaded from, does. We now use OpenStreetMap's own file. 94 new places wait for the next venue rebuild.
 4. **TicketWeb.** Reader built; quality check in [retest.md](retest.md).
 5. **Possible duplicate venues.** With Waverly: [Sheet](https://claude.ai/artifact/N1hYHcZuGNL68M6VPKTn3x). Nothing merged.
