@@ -19,12 +19,12 @@ and commit new data there. Before merging, put `main`'s copies back:
 
 ## Steps
 1. Finish: TicketWeb result in or out, no job running on the branch.
-2. Tag today's `main` (`before-refresh-2026-12-28`) as the way back.
+2. Note the commit `main` was at (0f03451): the way back. (Tags are refused from cloud sessions.)
 3. Restore the triggers as above, run the tests, merge, push. The site redeploys by itself in a few minutes.
 4. Run `app-checks` on the live site; look at tonight's shows.
 5. Release `lock-rebuild` in docs/QUEUE.md.
 
-**Way back:** `git checkout before-refresh-2026-12-28 -- app/public/data/app`, commit, push. The old map returns in one deploy; the rest of the merge can stay.
+**Way back:** `git checkout 0f03451 -- app/public/data/app`, commit, push. The old map returns in one deploy; the rest of the merge can stay.
 
 ## Known effects
 - 369 upcoming shows lose their id; 274 of those have the same show under a new id. A star keeps its own copy of the show in the profile, but the star no longer lights up on the map for those.
