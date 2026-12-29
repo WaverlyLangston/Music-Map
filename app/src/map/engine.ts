@@ -3,7 +3,7 @@
  * route/stub/dot/line-circle GeoJSON layers and a DOM overlay for the flat cards, leaders and street signs.
  *
  * The page (MapPage.tsx) decides *what* to show (origin, composition items, browse mode, selection); the engine
- * decides *how*: camera solving (tilted, north up, origin a third of the way down), fades, tube nudging and the
+ * decides *how*: camera solving (tilted, turned by BEARING, origin a third of the way down), fades, tube nudging and the
  * screen-space layout of signs and cards. Loaded with a dynamic import so MapLibre is its own chunk.
  */
 import { Map as MapLibreMap, Marker, MercatorCoordinate, addProtocol, setWorkerUrl, type GeoJSONSource, type Map as MLMap, type MapMouseEvent } from 'maplibre-gl';
@@ -12,6 +12,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { Protocol } from 'pmtiles';
 import { duskStyle } from './style';
 import { StaticLayer } from './staticLayer';
+import { BEARING, screenOffset } from './bearing';
 import { badgePx, openingPx, spreadBadges } from './badges';
 import { FIRM, Occupancy, placeCards, type Pt } from './layout';
 import type { TubesLayer, TubeSpec } from './tubes';
@@ -164,7 +165,7 @@ export class MapEngine {
       center: cam?.center ?? [-73.985, 40.735],
       zoom: cam?.zoom ?? 13.2,
       pitch: PITCH,
-      bearing: 0,
+      bearing: BEARING,
       maxPitch: 60,
       minZoom: 10.5,
       maxZoom: 18,
@@ -239,7 +240,7 @@ export class MapEngine {
 
   camera(): CameraState {
     const c = this.map.getCenter();
-    return { center: [c.lng, c.lat], zoom: this.map.getZoom(), bearing: 0, pitch: this.map.getPitch() };
+    return { center: [c.lng, c.lat], zoom: this.map.getZoom(), bearing: BEARING, pitch: this.map.getPitch() };
   }
 
   resize(): void {
@@ -319,7 +320,7 @@ export class MapEngine {
 
   /**
    * Solve and move to a camera that shows `points` (venues) and the origin inside the screen minus `insets`, tilted
-   * 52°, north up. `extra` (route vertices) must fit the same rectangle; `deep` (tube slices, drawn TUBE_DEPTH_PX
+   * 52°, turned by BEARING. `extra` (route vertices) must fit the same rectangle; `deep` (tube slices, drawn TUBE_DEPTH_PX
    * below the street) must fit the screen with their shafts. The origin starts about a third of the way down; once
    * the zoom is found the whole composition is centred in the free area (so a wide, flat composition sits in the
    * middle of the screen instead of leaving the bottom empty). `minSpan` metres across is the closest zoom.
@@ -328,12 +329,12 @@ export class MapEngine {
     const map = this.map;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     if (W < 10 || H < 10) return;
-    const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: 0 };
+    const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: BEARING };
     const minSpan = opts.minSpan ?? 450;
     // the closest zoom is set by two points minSpan apart, around the origin unless `spanAt` names another centre (a
     // span padded on one side of the origin pushes the drawn route off centre)
     const sc = opts.spanAt ?? origin;
-    const pts = [origin, ...points, ...(opts.extra ?? []), offset(sc, -minSpan / 2, 0), offset(sc, minSpan / 2, 0)];
+    const pts = [origin, ...points, ...(opts.extra ?? []), screenOffset(sc, -minSpan / 2, 0), screenOffset(sc, minSpan / 2, 0)];
     // tube points resampled every ~40 m; their ends are line circles at street level
     const deep: LonLat[] = [];
     for (const line of opts.deep ?? []) {
@@ -353,7 +354,7 @@ export class MapEngine {
     this.solving = true;
     const sinP = Math.sin((PITCH * Math.PI) / 180);
     const place = (z: number, ty: number, txf: number) => {
-      map.jumpTo({ center: origin, zoom: z, pitch: PITCH, bearing: 0 });
+      map.jumpTo({ center: origin, zoom: z, pitch: PITCH, bearing: BEARING });
       const tx = rect.l + txf * (rect.r - rect.l), tyPx = ty * H;
       for (let k = 0; k < 2; k++) {
         const s = map.project(origin);
@@ -422,8 +423,8 @@ export class MapEngine {
     this.solving = false;
     const moved = Math.abs(end.zoom - start.zoom) > 0.01 || meters([end.center.lng, end.center.lat], [start.center.lng, start.center.lat]) > 2;
     if (!moved) return;
-    if (opts.animate && !reduced()) map.easeTo({ ...end, pitch: PITCH, bearing: 0, duration: 700 });
-    else map.jumpTo({ ...end, pitch: PITCH, bearing: 0 });
+    if (opts.animate && !reduced()) map.easeTo({ ...end, pitch: PITCH, bearing: BEARING, duration: 700 });
+    else map.jumpTo({ ...end, pitch: PITCH, bearing: BEARING });
   }
 
   /**
@@ -435,7 +436,7 @@ export class MapEngine {
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     const rect = { l: insets.left, t: insets.top, r: W - insets.right, b: H - insets.bottom };
     if (rect.r - rect.l < 40 || rect.b - rect.t < 40) return;
-    const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: 0 };
+    const start = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: BEARING };
     const pts = [origin, venue, ...(opts.extra ?? [])];
     const deep = (opts.deep ?? []).flat();
     const drop = TUBE_DEPTH_PX * Math.sin((PITCH * Math.PI) / 180) + 8;
@@ -444,7 +445,7 @@ export class MapEngine {
     map.stop();
     // centre everything at zoom z; true when it fits
     const place = (z: number): boolean => {
-      map.jumpTo({ center: [(origin[0] + venue[0]) / 2, (origin[1] + venue[1]) / 2], zoom: z, pitch: PITCH, bearing: 0 });
+      map.jumpTo({ center: [(origin[0] + venue[0]) / 2, (origin[1] + venue[1]) / 2], zoom: z, pitch: PITCH, bearing: BEARING });
       let w = 0, h = 0;
       for (let k = 0; k < 4; k++) {
         let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
@@ -479,12 +480,12 @@ export class MapEngine {
     const end = { center: map.getCenter(), zoom: map.getZoom() };
     map.jumpTo(start);
     this.solving = false;
-    if (reduced()) map.jumpTo({ ...end, pitch: PITCH, bearing: 0 });
-    else map.easeTo({ ...end, pitch: PITCH, bearing: 0, duration: 600 });
+    if (reduced()) map.jumpTo({ ...end, pitch: PITCH, bearing: BEARING });
+    else map.easeTo({ ...end, pitch: PITCH, bearing: BEARING, duration: 600 });
   }
 
   jumpTo(c: CameraState): void {
-    this.map.jumpTo({ center: c.center, zoom: c.zoom, pitch: PITCH, bearing: 0 });
+    this.map.jumpTo({ center: c.center, zoom: c.zoom, pitch: PITCH, bearing: BEARING });
   }
 
   /** Is the point inside the screen minus insets? */
@@ -615,7 +616,7 @@ export class MapEngine {
   }
 
   private pxPerM(p: LonLat): number {
-    const a = this.project(p), b = this.project(offset(p, 10, 0));
+    const a = this.project(p), b = this.project(screenOffset(p, 10, 0));
     return Math.hypot(b[0] - a[0], b[1] - a[1]) / 10;
   }
 
@@ -628,8 +629,8 @@ export class MapEngine {
     ctx.lineJoin = 'round';
     if (this.origin) {
       const c = this.project(this.origin);
-      const ex0 = Math.abs(this.project(offset(this.origin, 300, 0))[0] - c[0]);
-      const ny0 = Math.abs(this.project(offset(this.origin, 0, 300))[1] - c[1]);
+      const ex0 = Math.abs(this.project(screenOffset(this.origin, 300, 0))[0] - c[0]);
+      const ny0 = Math.abs(this.project(screenOffset(this.origin, 0, 300))[1] - c[1]);
       const ex = Math.max(ex0, 80), ny = ny0 * (ex / Math.max(1, ex0));
       if (ex > 2 && ex < 5000) {
         ctx.save();

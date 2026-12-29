@@ -4,6 +4,7 @@
  * GeoSearch addresses) and "show on map". The map engine (MapLibre, three.js) is loaded lazily; the walk graph
  * loads in the routing worker after the first basemap paint.
  */
+import { isAbove } from '../map/bearing';
 import { render } from 'preact';
 import type { ComponentType } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -481,7 +482,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     if (!host.isConnected) document.body.appendChild(host); // measured off the map the first time (see .dcard-host)
     const room = host.offsetHeight + 26;
     if (host.parentNode === document.body) host.remove();
-    return v.lat >= o[1] ? { ...ins, top: ins.top + room } : { ...ins, bottom: ins.bottom + room };
+    return isAbove([v.lon, v.lat], o) ? { ...ins, top: ins.top + room } : { ...ins, bottom: ins.bottom + room };
   }
 
   /** Route vertices and tube slices of composition items, for framing. */

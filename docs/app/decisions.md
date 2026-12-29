@@ -271,3 +271,8 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
 - 2026-12-29 (map edits) — **Waverly: on a computer a double click is only a zoom.** The second click is ignored, and the
   first acts after 500 ms unless it is right on a dot (12 px): the old 350 ms was shorter than a computer's double-click
   time, and a double click within 22 px of any dot opened that venue. e2e `controls.spec.ts`.
+- 2026-12-29 (map edits, trial) — **Waverly: turn the view so Manhattan runs straight up and down.** She guessed about 15°; the
+  avenues run 29° east of north and still lean at 15, so the default is 29 (`DEFAULT_BEARING` in `app/src/map/bearing.ts`).
+  `?bearing=15` or `?bearing=0` compares other turns. **To go back to north up:** set `DEFAULT_BEARING` to 0, or revert this
+  one commit; branch `before-map-rotation` is the map just before it. Tube light, framing, card room and the glow at the
+  user's dot follow the bearing.

@@ -13,6 +13,7 @@
  */
 import * as THREE from 'three';
 import { MercatorCoordinate, type CustomLayerInterface, type CustomRenderMethodInput, type Map as MLMap } from 'maplibre-gl';
+import { BEARING_COS, BEARING_SIN } from './bearing';
 import { M_PER_DEG_LAT, mPerDegLon, type LonLat } from '../logic/geo';
 
 export interface TubeSpec {
@@ -39,16 +40,18 @@ const REBUILD = 1.3;
 const tubeVS = `
 uniform float uK;
 uniform float uR;
+uniform vec2 uTurn;
 varying vec3 vN;
 varying vec3 vP;
 void main() {
-  vN = normal;
+  // as seen: x right, y up the screen, so the light and highlights stay put however the map is turned
+  vN = vec3(normal.x * uTurn.x - normal.y * uTurn.y, normal.x * uTurn.y + normal.y * uTurn.x, normal.z);
   vec3 c = position - normal * uR;
   vP = vec3(c.xy, c.z * uK) + normal * uR * uK;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(vP, 1.0);
 }`;
 
-// Glossy shading along the tube: wrapped diffuse from a high north-west key light, a tight specular streak toward
+// Glossy shading along the tube: wrapped diffuse from a high key light at the upper left, a tight specular streak toward
 // the tilted camera, a soft rim in the line colour.
 // uColor: the colour at the middle of the tube; uEdge: at its silhouette, see `tone`.
 const tubeFS = `
@@ -288,7 +291,7 @@ export class TubesLayer implements CustomLayerInterface {
     const m = new THREE.ShaderMaterial({
       vertexShader: vs,
       fragmentShader: fs,
-      uniforms: { uOpacity: { value: this.opacity }, uK: { value: 1 }, uR: { value: 0 }, ...uniforms },
+      uniforms: { uOpacity: { value: this.opacity }, uK: { value: 1 }, uR: { value: 0 }, uTurn: { value: new THREE.Vector2(BEARING_COS, BEARING_SIN) }, ...uniforms },
       transparent: true,
       ...premulBlend,
       ...extra,

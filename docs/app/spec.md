@@ -43,7 +43,7 @@ When a decision changes, update this file (and the Project doc) before building 
    than 3 events fall inside the cap, widen just enough to include the nearest 3. Never zoom closer than a few blocks.
    (Was the nearest 5 until 2026-12-21; same on phone and desktop. Other venues with shows stay on the map as dots.)
 4. Draw the full **Dusk composition** for those events, as in `claude/tuned-in-dusk-map-prompt.md`: tilted plane,
-   north up, soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
+   turned 29° so Manhattan runs up the screen (trial, 2026-12-29; was north up), soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
    with line circles, small street labels, and one card per venue (see Map cards below).
    - **Street labels (2026-12-11, replacing the green NYC street signs):** the main streets of each route are named in
      small spaced capitals (DM Mono) after a small coral dot, set just beside the street, like a printed setlist.
