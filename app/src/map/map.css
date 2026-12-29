@@ -26,6 +26,17 @@
 .map-overlay.is-hidden .mcard {
   pointer-events: none;
 }
+/* train line labels: under the cards and street labels */
+.map-badges {
+  position: absolute;
+  inset: 0;
+}
+.map-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
 .map-leaders {
   position: absolute;
   inset: 0;

@@ -12,6 +12,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { Protocol } from 'pmtiles';
 import { duskStyle } from './style';
 import { StaticLayer } from './staticLayer';
+import { badgePx, openingPx, spreadBadges } from './badges';
 import { FIRM, Occupancy, placeCards, type Pt } from './layout';
 import type { TubesLayer, TubeSpec } from './tubes';
 import { meters, offset, type LonLat } from '../logic/geo';
@@ -80,8 +81,17 @@ const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-
 const FADE_MS = 320;
 /** A tap on empty map waits this long, so the first tap of a double-tap zoom is not taken for "close". */
 const EMPTY_TAP_MS = 350;
+/** The same for a mouse: computers accept a double click up to half a second apart. */
+const EMPTY_CLICK_MS = 500;
+/** How near a venue's dot a tap counts as that venue (CSS px), and how near a mouse click acts at once. */
+const TAP_R = 22;
+const CLICK_R = 12;
 /** A user zoom of at least this much lays cards and labels out again for the new scale. */
 const RELAYOUT_ZOOM = 0.08;
+
+/** Sizes the label and opening pictures are drawn for, CSS px; on screen they are scaled (badges.ts). */
+const BADGE_IMG_PX = 20;
+const OPENING_IMG_PX = 34;
 
 let protocolAdded = false;
 
@@ -131,6 +141,9 @@ export class MapEngine {
   private todayDots: DotVenue[] = [];
   private compIds = new Set<string>();
   private lcImages = new Set<string>();
+  /** The line labels (upright discs), kept apart and sized for the zoom on every frame. */
+  private badgeBox: HTMLDivElement;
+  private badges: { ref: string; at: LonLat; el: HTMLCanvasElement }[] = [];
   private quiet: HTMLElement | null = null;
   /** Number of completed composition layouts and when the first one finished (performance.now()); for tests. */
   layoutSeq = 0;
@@ -172,7 +185,10 @@ export class MapEngine {
     this.overlay.className = 'map-overlay';
     this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     this.svg.setAttribute('class', 'map-leaders');
-    this.overlay.appendChild(this.svg);
+    this.badgeBox = document.createElement('div');
+    this.badgeBox.className = 'map-badges';
+    this.badgeBox.setAttribute('aria-hidden', 'true');
+    this.overlay.append(this.badgeBox, this.svg);
     o.container.appendChild(this.overlay);
 
     const you = document.createElement('div');
@@ -546,7 +562,6 @@ export class MapEngine {
       ['route', 'line-opacity', 1],
       ['route-shadow', 'line-opacity', 0.75],
       ['stubs', 'line-opacity', 1],
-      ['line-circles', 'icon-opacity', 1],
       ['line-openings', 'icon-opacity', 1],
     ] as const) {
       this.map.setPaintProperty(id, `${prop}-transition`, { duration: ms, delay: 0 });
@@ -668,6 +683,7 @@ export class MapEngine {
     this.cards = [];
     this.signs = [];
     this.svg.innerHTML = '';
+    if (!keep) { this.badges = []; this.badgeBox.textContent = ''; }
     if (keep) return;
     this.overlay.classList.add('is-hidden');
     this.overlay.style.transitionDuration = '0ms';
@@ -729,6 +745,7 @@ export class MapEngine {
       this.tubeNudges.push(j >= 0 ? this.tubeNudges[j] : this.bestNudge(t, depth, routeOcc));
     });
     this.circles = [];
+    const hole = openingPx(map.getZoom(), this.tubeScale.zoom) / 2 + 1;
     const tubeScr: Pt[][] = [];
     this.tubeSpecs.forEach((t, i) => {
       const [dx, dy] = this.tubeNudges[i];
@@ -740,16 +757,17 @@ export class MapEngine {
       for (const end of [pts[0], pts[pts.length - 1]]) {
         const top = this.project(end), bottom = this.projectDeep(end, depth);
         occ.markLine([top, bottom], 9, FIRM);
-        occ.markCircle(top[0], top[1], 18, FIRM); // the opening
-        occ.markCircle(top[0], top[1] - 12, 14, FIRM); // the upright disc
+        occ.markCircle(top[0], top[1], hole, FIRM); // the opening
         signOcc.markLine([top, bottom], 9);
-        signOcc.markCircle(top[0], top[1], 18);
-        signOcc.markCircle(top[0], top[1] - 12, 14);
+        signOcc.markCircle(top[0], top[1], hole);
         if (!this.circles.some((c) => c.ref === t.ref && meters(c.at, end) < 40)) this.circles.push({ ref: t.ref, at: end });
       }
     });
     if (this.tubes) this.tubes.setTubes({ center, ...this.tubeScale }, this.tubeSpecs, this.tubeNudges);
     void this.setCircles();
+    this.setBadges();
+    const disc = badgePx(map.getZoom(), this.tubeScale.zoom) / 2 + 2;
+    for (const p of this.badgeSpots()) if (p) { occ.markCircle(p[0], p[1], disc, FIRM); signOcc.markCircle(p[0], p[1], disc, FIRM); }
 
     // dots (every venue with shows today in view), you, pin
     for (const v of this.todayDots) {
@@ -886,48 +904,90 @@ export class MapEngine {
     return best;
   }
 
-  private async setCircles(): Promise<void> {
-    for (const c of this.circles) if (!this.lcImages.has(c.ref)) await this.addCircleImage(c.ref);
+  private setCircles(): void {
+    for (const c of this.circles) if (!this.lcImages.has(c.ref)) this.addOpeningImage(c.ref);
+    // the openings shrink with the labels
+    const first = this.tubeScale!.zoom;
+    const stops = [10, 11, 12, 13, 14, 15, 16, 17, 18].flatMap((z) => [z, openingPx(z, first) / OPENING_IMG_PX]);
+    this.map.setLayoutProperty('line-openings', 'icon-size', ['interpolate', ['linear'], ['zoom'], ...stops]);
     (this.map.getSource('circles') as GeoJSONSource).setData({
       type: 'FeatureCollection',
       features: this.circles.map((c) => ({ type: 'Feature', properties: { ref: c.ref }, geometry: { type: 'Point', coordinates: c.at } })),
     });
   }
 
-  /** Line disc (upright, `lc-`) and the opening it stands in (flat on the street, `lo-`), drawn per line. */
-  private async addCircleImage(ref: string): Promise<void> {
-    this.lcImages.add(ref);
-    try { await document.fonts.load('700 20px Overpass'); } catch { /* fallback font */ }
-    const spec = this.tubeSpecs.find((t) => t.ref === ref);
-    const colour = spec?.color ?? '#9F9D9E';
-    // disc: 23 CSS px, Overpass 700, dark letter on the yellow lines
-    const S = 46, cv = document.createElement('canvas');
+  private lineColour(ref: string): string {
+    return this.tubeSpecs.find((t) => t.ref === ref)?.color ?? '#9F9D9E';
+  }
+
+  /** One label per line and station; labels already on screen are kept when the same routes are laid out again. */
+  private setBadges(): void {
+    const key = (b: { ref: string; at: LonLat }) => `${b.ref}|${b.at.join()}`;
+    const old = new Map(this.badges.map((b) => [key(b), b]));
+    this.badges = this.circles.map((c) => old.get(key(c)) ?? { ...c, el: this.badgeEl(c.ref) });
+    this.badgeBox.replaceChildren(...this.badges.map((b) => b.el));
+  }
+
+  /** Where each label goes now (null = the same line's label is already there). */
+  private badgeSpots(): (Pt | null)[] {
+    if (!this.badges.length || !this.tubeScale) return [];
+    const d = badgePx(this.map.getZoom(), this.tubeScale.zoom);
+    // a label stands in its opening, so its middle is a little above the station
+    const wanted = this.badges.map((b) => { const p = this.project(b.at); return { ref: b.ref, at: [p[0], p[1] - d * 0.2] as Pt }; });
+    const keepClear = this.items.map((i) => ({ at: this.project([i.lon, i.lat]), r: 8 }));
+    if (this.origin) keepClear.push({ at: this.project(this.origin), r: 9 });
+    return spreadBadges(wanted, d, keepClear);
+  }
+
+  private positionBadges(): void {
+    if (!this.badges.length || !this.tubeScale) return;
+    const k = badgePx(this.map.getZoom(), this.tubeScale.zoom) / BADGE_IMG_PX;
+    this.badgeSpots().forEach((p, i) => {
+      const st = this.badges[i].el.style;
+      st.visibility = p ? '' : 'hidden';
+      if (p) st.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) translate(-50%, -50%) scale(${k.toFixed(3)})`;
+    });
+  }
+
+  /** The label itself: a disc in the line colour with its letter (dark on the yellow lines). */
+  private badgeEl(ref: string): HTMLCanvasElement {
+    const S = BADGE_IMG_PX * 3, cv = document.createElement('canvas');
     cv.width = cv.height = S;
-    const x = cv.getContext('2d')!;
-    x.beginPath();
-    x.arc(S / 2, S / 2, S / 2 - 2.5, 0, Math.PI * 2);
-    x.fillStyle = colour;
-    x.fill();
-    x.lineWidth = 2.5;
-    x.strokeStyle = 'rgba(28,24,36,0.9)';
-    x.stroke();
-    // a soft top highlight so the disc reads as a glossy token like the tube
-    const hl = x.createLinearGradient(0, 0, 0, S);
-    hl.addColorStop(0, 'rgba(255,255,255,0.28)');
-    hl.addColorStop(0.5, 'rgba(255,255,255,0)');
-    x.fillStyle = hl;
-    x.beginPath();
-    x.arc(S / 2, S / 2, S / 2 - 4, 0, Math.PI * 2);
-    x.fill();
-    const yellow = /^[NQRW]$/.test(ref);
-    x.fillStyle = yellow ? '#1C1824' : '#FFFFFF';
-    x.font = `700 ${ref.length > 1 ? 16 : 26}px Overpass, Arial, sans-serif`;
-    x.textAlign = 'center';
-    x.textBaseline = 'middle';
-    x.fillText(ref, S / 2, S / 2 + 2);
-    if (!this.map.hasImage(`lc-${ref}`)) this.map.addImage(`lc-${ref}`, x.getImageData(0, 0, S, S), { pixelRatio: 2 });
-    // opening: a dark hole with a rim in the line colour, 34 CSS px across before perspective
-    const O = 68, ov = document.createElement('canvas');
+    cv.className = 'map-badge';
+    cv.style.width = cv.style.height = `${BADGE_IMG_PX}px`;
+    const draw = () => {
+      const x = cv.getContext('2d')!, c = S / 2;
+      x.clearRect(0, 0, S, S);
+      x.beginPath();
+      x.arc(c, c, c - 1.5, 0, Math.PI * 2);
+      x.fillStyle = this.lineColour(ref);
+      x.fill();
+      x.lineWidth = 3;
+      x.strokeStyle = 'rgba(28,24,36,0.9)';
+      x.stroke();
+      // a soft top highlight so the disc reads as a glossy token like the tube
+      const hl = x.createLinearGradient(0, 0, 0, S);
+      hl.addColorStop(0, 'rgba(255,255,255,0.28)');
+      hl.addColorStop(0.5, 'rgba(255,255,255,0)');
+      x.fillStyle = hl;
+      x.beginPath();
+      x.arc(c, c, c - 3, 0, Math.PI * 2);
+      x.fill();
+      x.fillStyle = /^[NQRW]$/.test(ref) ? '#1C1824' : '#FFFFFF';
+      x.font = `700 ${Math.round(S * (ref.length > 1 ? 0.42 : 0.66))}px Overpass, Arial, sans-serif`;
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.fillText(ref, c, c + S * 0.045);
+    };
+    draw();
+    document.fonts.load('700 20px Overpass').then(draw, () => { /* fallback font */ });
+    return cv;
+  }
+
+  /** The opening a label stands in (flat on the street, `lo-`), drawn per line: a dark hole with a rim in its colour. */
+  private addOpeningImage(ref: string): void {
+    this.lcImages.add(ref);
+    const O = OPENING_IMG_PX * 2, ov = document.createElement('canvas');
     ov.width = ov.height = O;
     const y = ov.getContext('2d')!;
     const g = y.createRadialGradient(O / 2, O / 2, 2, O / 2, O / 2, O / 2 - 4);
@@ -939,7 +999,7 @@ export class MapEngine {
     y.arc(O / 2, O / 2, O / 2 - 4, 0, Math.PI * 2);
     y.fill();
     y.lineWidth = 4;
-    y.strokeStyle = colour;
+    y.strokeStyle = this.lineColour(ref);
     y.stroke();
     y.lineWidth = 1.5;
     y.strokeStyle = 'rgba(239,230,218,0.55)';
@@ -1099,6 +1159,7 @@ export class MapEngine {
 
   /** Keep cards, leaders and signs attached to the map every frame. */
   private positionOverlay(): void {
+    this.positionBadges();
     const lines = this.svg.children;
     this.cards.forEach((c, i) => {
       const a = this.project(c.at);
@@ -1124,10 +1185,18 @@ export class MapEngine {
   // ------------------------------------------------------------------------------------------------------------
   // taps
 
+  /**
+   * A tap on (or near) a dot opens that venue, on empty map it closes the open one. A double click only zooms in
+   * (Waverly, 2026-12-29): its second click is ignored here, and what its first click would do waits until no second
+   * one can come, unless that click was right on a venue's dot.
+   */
   private onClick(e: MapMouseEvent): void {
+    const ev = e.originalEvent as MouseEvent & { pointerType?: string };
+    clearTimeout(this.emptyTap);
+    const mouse = ev.pointerType ? ev.pointerType === 'mouse' : matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (mouse && ev.detail > 1) return;
     const { x, y } = e.point;
-    const R = 22;
-    const feats = this.map.queryRenderedFeatures([[x - R, y - R], [x + R, y + R]], { layers: ['dots'] });
+    const feats = this.map.queryRenderedFeatures([[x - TAP_R, y - TAP_R], [x + TAP_R, y + TAP_R]], { layers: ['dots'] });
     let best: string | null = null, bd = Infinity;
     for (const f of feats) {
       const g = f.geometry as unknown as { coordinates: LonLat };
@@ -1135,9 +1204,8 @@ export class MapEngine {
       const d = Math.hypot(s[0] - x, s[1] - y);
       if (d < bd) { bd = d; best = String(f.properties?.id); }
     }
-    clearTimeout(this.emptyTap);
-    if (best) this.o.onTapVenue(best);
-    else this.emptyTap = setTimeout(() => this.o.onTapEmpty(), EMPTY_TAP_MS);
+    if (best && (!mouse || bd <= CLICK_R)) this.o.onTapVenue(best);
+    else this.emptyTap = setTimeout(() => (best ? this.o.onTapVenue(best) : this.o.onTapEmpty()), mouse ? EMPTY_CLICK_MS : EMPTY_TAP_MS);
   }
 
   /**
@@ -1172,6 +1240,7 @@ export class MapEngine {
       routes: this.items.filter((i) => i.route).map((i) => ({ id: i.id, line: pts(i.route!.coords), stubs: (i.route!.stubs ?? []).map(pts) })),
       tubes,
       tubePx: this.tubes?.diameterPx ?? 0,
+      badges: this.badges.filter((b) => b.el.style.visibility !== 'hidden').map((b) => ({ ref: b.ref, ...rect(b.el) })),
       cards: this.cards.map((c) => ({ id: c.id, ...rect(c.el) })),
       signs: this.signs.map((s) => ({ text: s.el.textContent, ...rect(s.el), center: this.project(s.at), angle: s.flat ? 0 : this.screenAngle(s.at, s.along), sw: s.el.offsetWidth, sh: s.el.offsetHeight })),
     };

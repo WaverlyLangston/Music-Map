@@ -71,12 +71,14 @@
   margin: 0 auto;
 }
 .night-row {
-  display: flex;
-  justify-content: center;
+  /* equal sides, so the date control keeps its place whether or not "back to tonight" is beside it */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 6px;
   margin-top: 6px;
 }
 .night {
+  grid-column: 2;
   display: flex;
   align-items: center;
 }
@@ -92,7 +94,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 96px;
+  width: 96px;
+  white-space: nowrap;
   min-height: 44px;
   font-size: 13px;
   cursor: pointer;
@@ -116,10 +119,13 @@
   color-scheme: dark;
 }
 .night-tonight {
+  grid-column: 3;
+  justify-self: start;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 6px;
   border: 0;
   font-size: 12px;
+  line-height: 1.2;
   color: var(--ink-dim);
 }
 .map-attrib {
@@ -540,4 +546,11 @@ button.menu-item:hover,
 }
 .account-error {
   color: var(--coral);
+}
+
+@media (min-width: 480px) {
+  .night-tonight {
+    padding: 0 12px;
+    white-space: nowrap;
+  }
 }

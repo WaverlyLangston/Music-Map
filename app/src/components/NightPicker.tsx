@@ -17,7 +17,9 @@ const Arrow = ({ d }: { d: string }) => (
   </svg>
 );
 
-/** The map's date control under the search bar: a day back, the night shown (opens the date picker), a day on. */
+/** The map's date control under the search bar: a day back, the night shown (opens the date picker), a day on.
+ * It stays in the middle on every night, so a second quick tap on an arrow lands on the arrow; "back to tonight" comes up
+ * at its right (Waverly, 2026-12-29). */
 export function NightPicker({ night, today, last, onPick, onStep }: NightPickerProps) {
   const input = useRef<HTMLInputElement>(null);
   const shown = night ?? today;
@@ -51,7 +53,7 @@ export function NightPicker({ night, today, last, onPick, onStep }: NightPickerP
       </div>
       {night && (
         <button type="button" class="night-tonight card" onClick={() => onPick(null)}>
-          tonight
+          back to tonight
         </button>
       )}
     </div>

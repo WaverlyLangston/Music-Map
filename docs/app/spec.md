@@ -52,6 +52,8 @@ When a decision changes, update this file (and the Project doc) before building 
    - **Venue street (Waverly, 2026-12-23):** the street each highlighted venue is on is always labelled, in the same style
      with the building number ("125 E 11 ST"), beside the street near the dot. Addresses that are not on a mapped street
      (Lincoln Center Plaza) get a level label at the dot.
+   - **Train line labels (Waverly, 2026-12-29):** 15 px when the route is first drawn, shrinking quickly on zooming in
+     (half the size two levels in, 8 px at least), and never on top of each other at any zoom.
    - **Tubes:** one size on screen at every zoom, the size they first have when the routes are drawn (Waverly, 2026-12-23).
      12 px across (was 16); drawn above water, parks and the static so each line keeps its colour along
      its whole length (it used to turn grey under rivers, parks and dense static).

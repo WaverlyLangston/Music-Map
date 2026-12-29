@@ -261,3 +261,13 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   camera at 15 (was ~26 on a phone). Spacing tuned on 8 nights × 4 starting points by counting orbs in view.
 - 2026-12-29 (later still) — **Waverly: slightly less hazy, main orb a little more defined.** Mist, blur and distance haze down
   about a fifth; the main orb has a crisper edge and a little more shading, still matte.
+- 2026-12-29 (map edits) — **Waverly: the date control stays in the middle; "back to tonight" at its right.** Three-column
+  grid with equal sides, so a second quick tap on the arrow hits the arrow. On phones the button's words take two lines.
+- 2026-12-29 (map edits) — **Waverly: train line labels smaller, shrinking faster with zoom, never overlapping.** 15 px when
+  the route is first drawn (was a fixed 23), halved every two zoom levels, 8 px at least; also small when a route is
+  first drawn closer than zoom 15. Station openings follow (22 → 13 px, were 34). The labels left the MapLibre symbol
+  layer for the overlay so `badges.ts` can keep them apart on every frame, also from the shown venues' dots and the user's
+  dot. Two of the same line that would touch become one. The pipes keep their size.
+- 2026-12-29 (map edits) — **Waverly: on a computer a double click is only a zoom.** The second click is ignored, and the
+  first acts after 500 ms unless it is right on a dot (12 px): the old 350 ms was shorter than a computer's double-click
+  time, and a double click within 22 px of any dot opened that venue. e2e `controls.spec.ts`.
