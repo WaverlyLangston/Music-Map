@@ -23,6 +23,11 @@ export function splitAddress(address: string): { number: string; street: string 
   return m ? { number: m[1], street: m[2].replace(/\s+(#|apt|fl|floor|suite|ste|unit|bsmt)\b.*$/i, '').trim() } : null;
 }
 
+/** The part of an address a small card shows: '125 E 11th St, New York, NY 10003' → '125 E 11th St'. */
+export function streetAddress(address: string): string {
+  return address.split(',')[0].trim();
+}
+
 /** Pins of the same address from two sources are at most this far apart (the same number and street exists in several
  * boroughs, e.g. 345 Grand St in Manhattan and in Brooklyn). */
 const SAME_ADDRESS_M = 400;

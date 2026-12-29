@@ -113,7 +113,7 @@ function PanelBody({ id }: { id: string }) {
   if (id === 'about')
     return (
       <div class="dim">
-        <p>Tuned in shows live music across New York City's five boroughs: the venues, the walk, the train.</p>
+        <p>waves shows live music across New York City's five boroughs: the venues, the walk, the train.</p>
         {data && (
           <p class="faint">
             Listings {formatDate(data.events.range.from)} – {formatDate(data.events.range.to)} · updated {data.events.generated_at.slice(0, 10)} ·{' '}

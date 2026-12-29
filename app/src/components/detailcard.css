@@ -43,7 +43,8 @@ body > .dcard-host {
   align-items: flex-start;
   gap: 4px;
   padding: 8px 0 7px 11px;
-  border-bottom: 1px solid var(--line);
+  /* the venue ends here, its shows begin: bolder and coral, unlike the lines between shows (Waverly, 2026-12-29) */
+  border-bottom: 2px solid rgba(242, 145, 126, 0.55);
 }
 .dcard-headtext {
   flex: 1;

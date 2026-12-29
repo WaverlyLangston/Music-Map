@@ -136,7 +136,7 @@ export function toICS(e: CalendarEntry, uid: string, stamp: Date = new Date()): 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Tuned In//NYC live music//EN',
+    'PRODID:-//waves//NYC live music//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

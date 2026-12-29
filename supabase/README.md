@@ -7,7 +7,7 @@ Takes about 10 minutes. Free plan is enough.
 
 ## 1. Create the project
 1. Go to https://supabase.com → **Start your project** → sign in (GitHub sign-in is fine).
-2. **New project**. Organization: your personal one. Name: `tuned-in`. Database password: generate one and keep it
+2. **New project**. Organization: your personal one. Name: `waves`. Database password: generate one and keep it
    in your password manager (the app never needs it). Region: **East US (North Virginia)**. Plan: **Free**.
 3. **Create new project** and wait until the dashboard says it is ready (1–2 minutes).
 

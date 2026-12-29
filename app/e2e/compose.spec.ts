@@ -53,10 +53,10 @@ for (const now of NIGHTS) {
       }
       for (const c of s.cards) for (const r of chrome) expect.soft(rectsIntersect(c, r), `card ${c.id} clear of the chrome`).toBe(false);
 
-      // card text: name, ≤ 2 acts, "8:00 PM | 4 min walk", "or (6) 9 min"
+      // card text: name, ≤ 2 acts, "8:00 PM", "4 min walk or (6) 9 min"
       for (const card of await page.locator('.mcard[data-id]').all()) {
         const meta = (await card.locator('.mcard-meta').textContent())!;
-        expect.soft(meta, 'card meta').toMatch(/^(\d{1,2}:\d{2} (AM|PM)|time not listed)( \| (\d+ min walk|here))?$/);
+        expect.soft(meta, 'card meta').toMatch(/^(\d{1,2}:\d{2} (AM|PM)|time not listed)$/);
         const acts = card.locator('.mcard-acts');
         if (await acts.count()) {
           const id = await card.getAttribute('data-id');
@@ -64,7 +64,7 @@ for (const now of NIGHTS) {
           expect.soft(it.acts.split(', ').length, 'at most two acts').toBeLessThanOrEqual(2);
         }
         const train = card.locator('.mcard-train');
-        if (await train.count()) expect.soft((await train.textContent())!.replace(/\s+/g, ' ').trim(), 'train line').toMatch(/^or \S+(?:→\S+)* \d+ min$/);
+        if (await train.count()) expect.soft((await train.textContent())!.replace(/\s+/g, ' ').trim(), 'walk and train line').toMatch(/^\d+ min walk( or \S+(?:→\S+)* \d+ min)?$/);
         const ff = await card.locator('.mcard-name').evaluate((e) => getComputedStyle(e).fontFamily);
         expect.soft(ff, 'venue name in Instrument Serif').toMatch(/Instrument Serif/);
       }

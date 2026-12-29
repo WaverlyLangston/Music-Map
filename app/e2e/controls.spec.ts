@@ -116,3 +116,38 @@ test('double click zooms in and keeps the route; clicking another venue changes 
   await page.mouse.click(...(await toPage(page, other.at)));
   await page.waitForFunction((id) => (window as any).__tunedin.snapshot().items[0]?.id === id, other.id);
 });
+
+test('header, card address, divider and menu bar (Waverly, 2026-12-29)', async ({ page, isMobile }, info) => {
+  await expect(page).toHaveTitle('waves');
+  const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+  const logo = await box('#page-map .logo'), bar = await box('#page-map .searchbar'), night = await box('.night');
+  expect(logo.height).toBeCloseTo(bar.height, 0); expect(logo.y).toBeCloseTo(bar.y, 0);
+  expect(bar.x, 'search right of the name').toBeGreaterThan(logo.x + logo.width);
+  expect(bar.width).toBeGreaterThan(130);
+  expect(night.y).toBeLessThan(80);
+  expect((await box('.navbar')).height).toBeLessThanOrEqual(43);
+  await shot(page, info, 'header');
+  // small cards: time, address, then the walk
+  const s = await snapshot(page);
+  for (const c of s.cards) {
+    const card = page.locator(`.mcard[data-id="${c.id}"]`);
+    const parts = await card.locator('> div').evaluateAll((l) => l.map((e) => [e.className, e.textContent]));
+    const at = (k: string) => parts.findIndex((p) => p[0] === k);
+    expect(parts[at('mcard-addr')][1]).toBe(VENUE.get(c.id)!.address.split(',')[0]);
+    expect(at('mcard-meta')).toBeLessThan(at('mcard-addr')); expect(at('mcard-addr')).toBeLessThan(at('mcard-train'));
+  }
+  if (isMobile) {
+    await page.locator('#page-map .searchbar input').focus();
+    await expect.poll(async () => (await box('#page-map .searchbar')).width, { message: 'typing gets the whole row' }).toBeGreaterThan(page.viewportSize()!.width - 40);
+    await page.locator('#page-map .searchbar input').blur();
+  }
+  await page.evaluate((id) => (window as any).__tunedin.engine.o.onTapVenue(id), s.items[0].id);
+  const style = (sel: string) => page.locator(sel).first().evaluate((e) => { const c = getComputedStyle(e); return [c.borderBottomWidth, c.borderBottomColor]; });
+  await expect(page.locator('.dcard-head')).toBeVisible();
+  expect(await style('.dcard-head')).toEqual(['2px', 'rgba(242, 145, 126, 0.55)']);
+  for (const p of ['Search', 'Profile']) {
+    await page.locator('nav.navbar').getByRole('button', { name: p, exact: true }).click();
+    await page.waitForTimeout(400);
+    await shot(page, info, `page-${p.toLowerCase()}`);
+  }
+});

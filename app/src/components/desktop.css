@@ -15,11 +15,6 @@
 }
 
 /* ================= provisional ================= */
-/* the search bar is centred, so the logo fits beside it at the top left */
-[data-layout='desktop'] .map-search-wrap,
-[data-layout='a'] .map-search-wrap {
-  top: calc(var(--safe-top) + 12px);
-}
 [data-layout='desktop'] .sheet {
   left: 16px;
   right: auto;
@@ -173,6 +168,7 @@
   --panel-w: 560px;
 }
 [data-layout='b'] .navbar {
+  align-items: center;
   order: -1;
   height: var(--top-h);
   grid-template-columns: 1fr repeat(3, auto);
@@ -181,12 +177,14 @@
   border-top: 0;
   border-bottom: 1px solid var(--line);
 }
-[data-layout='b'] .nav-brand {
-  display: inline-flex;
+[data-layout='b'] .navbar .nav-brand {
+  display: block;
+  height: 26px;
+  align-self: center;
   justify-self: start;
 }
 /* layout B: the logo lives in the top bar only */
-[data-layout='b'] .map-logo,
+[data-layout='b'] .map-page .logo,
 [data-layout='b'] .page-logo {
   display: none;
 }
@@ -296,7 +294,6 @@
 [data-layout='a'] .page-map[hidden] .map-search-wrap,
 [data-layout='a'] .page-map[hidden] .map-reset,
 [data-layout='b'] .page-map[hidden] .map-search-wrap,
-[data-layout='b'] .page-map[hidden] .map-reset,
-[data-layout='a'] .page-map[hidden] .map-logo {
+[data-layout='b'] .page-map[hidden] .map-reset {
   visibility: hidden;
 }

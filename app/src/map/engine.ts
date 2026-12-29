@@ -19,7 +19,6 @@ import type { TubesLayer, TubeSpec } from './tubes';
 import { meters, offset, type LonLat } from '../logic/geo';
 import type { TrainOption } from '../routing/train';
 import type { Street } from '../routing/astar';
-import type { VenueStreet } from '../routing/venueStreet';
 import './map.css';
 
 export const PITCH = 52;
@@ -36,8 +35,10 @@ export interface CompItem {
   acts: string;
   /** '8:00 PM' | 'time not listed' */
   time: string;
+  /** street address, '125 E 11th St' */
+  address: string;
   walkMin: number | null;
-  route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][]; venueStreet?: VenueStreet | null } | null;
+  route: { coords: LonLat[]; streets: Street[]; stubs?: LonLat[][] } | null;
   train: TrainOption | null;
   /** A card element made by the page (the tapped venue's detail card), used instead of the small flat card. */
   card?: HTMLElement;
@@ -107,7 +108,7 @@ const LABEL_STYLE = (() => {
   return v === 'ticket' || v === 'liner' ? v : 'setlist';
 })();
 
-interface PlacedSign { el: HTMLElement; at: LonLat; along: LonLat; w: number; lift: number; flat?: boolean }
+interface PlacedSign { el: HTMLElement; at: LonLat; along: LonLat; w: number; lift: number }
 /** Text-only labels sit just beside their street (CSS px between the line and the text); the ticket sits on it. */
 const LABEL_LIFT = LABEL_STYLE === 'ticket' ? 0 : 3;
 
@@ -785,23 +786,9 @@ export class MapEngine {
       signOcc.markCircle(s[0], s[1], 12, 2);
     }
 
-    // signs: first the street each venue is on, with its building number (always drawn); then each destination's two
-    // longest named stretches, a street shared by several routes signed once
+    // signs: each destination's two longest named stretches, a street shared by several routes signed once (venue
+    // addresses are on the cards since 2026-12-29)
     const signed = new Set<string>();
-    let tapped: { vs: VenueStreet; sign: PlacedSign; clear: Occupancy } | null = null;
-    for (const it of this.items) {
-      const vs = it.route?.venueStreet;
-      if (!vs) continue;
-      // these stand beside their street, so they also keep clear of the walking routes, tubes and the venue's ring
-      const clear = signOcc.clone();
-      for (const l of routeScr) clear.markLine(l, 2, FIRM);
-      for (const l of tubeScr) clear.markLine(l, 5, FIRM);
-      for (const x of this.items) { const p = this.project([x.lon, x.lat]); clear.markCircle(p[0], p[1], 14, 2); }
-      if (this.youMarker.getElement().isConnected) { const y = this.youMarker.getLngLat(), p = this.project([y.lng, y.lat]); clear.markCircle(p[0], p[1], 12, 2); }
-      const sign = this.placeVenueSign(vs, [it.lon, it.lat], clear, signOcc, occ);
-      if (it.card) tapped = { vs, sign, clear };
-      if (vs.sign) signed.add(vs.sign);
-    }
     for (const it of this.items) {
       const streets = (it.route?.streets ?? []).filter((s) => s.sign && s.meters >= 45 && s.coords.length > 1);
       const top = [...streets].sort((a, b) => b.meters - a.meters).slice(0, 2);
@@ -829,24 +816,6 @@ export class MapEngine {
       const d: Pt = k >= 0 ? [placed[k].x - anchors[i][0], placed[k].y - anchors[i][1]] : old ? [old.dx, old.dy] : [-w / 2, -h - dotR(it) - 12];
       this.cards.push({ id: it.id, el: els[i], w, h, dx: d[0], dy: d[1], dotR: dotR(it), at: [it.lon, it.lat] });
     });
-    // the detail card is large and may have had to cover its venue's label: the label then moves out from under it
-    const t = tapped as { vs: VenueStreet; sign: PlacedSign; clear: Occupancy } | null;
-    const c = this.cards.find((x) => x.el === this.items.find((i) => i.card)?.card);
-    if (t && c) {
-      const a = this.project(c.at), g = t.sign, q = this.project(g.at);
-      const ang = g.flat ? 0 : this.screenAngle(g.at, g.along);
-      const m: Pt = [q[0] + Math.sin(ang) * g.lift, q[1] - Math.cos(ang) * g.lift];
-      const under = [-0.5, -0.25, 0, 0.25, 0.5].some((f) => {
-        const x = m[0] + Math.cos(ang) * g.w * f, y = m[1] + Math.sin(ang) * g.w * f;
-        return x > a[0] + c.dx - 4 && x < a[0] + c.dx + c.w + 4 && y > a[1] + c.dy - 4 && y < a[1] + c.dy + c.h + 4;
-      });
-      if (under) {
-        g.el.remove();
-        this.signs.splice(this.signs.indexOf(g), 1);
-        t.clear.markRect(a[0] + c.dx - 4, a[1] + c.dy - 4, a[0] + c.dx + c.w + 4, a[1] + c.dy + c.h + 4, 2);
-        this.placeVenueSign(t.vs, [c.at[0], c.at[1]], t.clear, signOcc, occ);
-      }
-    }
     for (let i = 0; i < this.cards.length; i++) {
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       this.svg.appendChild(l);
@@ -1049,61 +1018,6 @@ export class MapEngine {
     return true;
   }
 
-  /** The label of a venue's street: along the street, as near the dot as it fits, on either side; never left out. */
-  private placeVenueSign(vs: VenueStreet, venue: LonLat, clear: Occupancy, signOcc: Occupancy, occ: Occupancy): PlacedSign {
-    const el = document.createElement('div');
-    el.className = `msign msign-${LABEL_STYLE} is-venue`;
-    el.textContent = vs.label;
-    this.overlay.appendChild(el);
-    const w = el.offsetWidth, h = el.offsetHeight;
-    const v = this.project(venue);
-    const others = this.items.map((x) => this.project([x.lon, x.lat])).filter((o) => Math.hypot(o[0] - v[0], o[1] - v[1]) > 1);
-    const half = h / 2 + 3;
-    const flat = vs.coords.length < 2; // the street is not on the map: level text at the dot
-    let best: { p: LonLat; q: LonLat; c: number; s: Pt; ang: number; lift: number } | null = null;
-    const consider = (p: LonLat, q: LonLat, lifts: number[]) => {
-      const s = this.project(p);
-      const ang = flat ? 0 : this.screenAngle(p, q);
-      for (const lift of lifts) {
-        const c0: Pt = [s[0] + Math.sin(ang) * lift, s[1] - Math.cos(ang) * lift];
-        const c = clear.costRotRect(c0[0], c0[1], w + 4, h + 4, ang) + Math.hypot(c0[0] - v[0], c0[1] - v[1]) * 0.5 + (Math.abs(lift) - half) * 1.5
-          + (others.some((o) => Math.hypot(c0[0] - o[0], c0[1] - o[1]) < Math.hypot(c0[0] - v[0], c0[1] - v[1])) ? 150 : 0); // not nearer another venue
-        if (!best || c < best.c) best = { p, q, c, s: c0, ang, lift };
-      }
-    };
-    if (flat) consider(venue, venue, [half + 16, -(half + 16)]);
-    else {
-      // every ~10 px of the street within reach of the dot
-      const L = vs.coords.map((p) => this.project(p));
-      for (let i = 1; i < L.length; i++) {
-        const n = Math.max(1, Math.ceil(Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]) / 10));
-        if (n > 400) continue;
-        for (let k = 0; k < n; k++) {
-          const f = k / n, a = vs.coords[i - 1], b = vs.coords[i];
-          const x = L[i - 1][0] + (L[i][0] - L[i - 1][0]) * f, y = L[i - 1][1] + (L[i][1] - L[i - 1][1]) * f;
-          if (Math.hypot(x - v[0], y - v[1]) > 170) continue;
-          consider([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], b, LABEL_LIFT ? [half, -half, half + 6, -half - 6, half + 12, -half - 12] : [0]);
-        }
-      }
-      // Seen from far away the mapped piece of street is only a few px long, so a label on it would lie across the dot:
-      // it may then stand further along the street's line, to either side.
-      const A = vs.coords[0], B = vs.coords[vs.coords.length - 1], a = L[0], b = L[L.length - 1];
-      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (len > 2 && len < w * 1.5) for (let m = -w; m <= len + w; m += 8) {
-        if (m >= 0 && m <= len) continue;
-        const pt = (t: number): LonLat => [A[0] + ((B[0] - A[0]) * t) / len, A[1] + ((B[1] - A[1]) * t) / len];
-        consider(pt(m), pt(m + 8), LABEL_LIFT ? [half, -half, half + 6, -half - 6] : [0]);
-      }
-      if (!best) consider(vs.coords[0], vs.coords[1], [half]);
-    }
-    const g = best!;
-    signOcc.markRotRect(g.s[0], g.s[1], w + 6, h + 6, g.ang, 2);
-    occ.markRotRect(g.s[0], g.s[1], w + 6, h + 6, g.ang, 2);
-    const sign: PlacedSign = { el, at: g.p, along: g.q, w, lift: g.lift, flat };
-    this.signs.push(sign);
-    return sign;
-  }
-
   /** On-screen angle of the street from p towards q, kept readable (−90°..90°). */
   private screenAngle(p: LonLat, q: LonLat): number {
     const a = this.project(p);
@@ -1124,7 +1038,7 @@ export class MapEngine {
     el.type = 'button';
     el.className = 'mcard';
     el.dataset.id = it.id;
-    // no aria-label: the visible text (name, acts, time | walk, train) is the accessible name (WCAG 2.5.3)
+    // no aria-label: the visible text (name, acts, time, address, walk, train) is the accessible name (WCAG 2.5.3)
     el.addEventListener('click', (e) => { e.stopPropagation(); this.o.onTapVenue(it.id); });
     const name = document.createElement('div');
     name.className = 'mcard-name';
@@ -1138,13 +1052,24 @@ export class MapEngine {
     }
     const meta = document.createElement('div');
     meta.className = 'mcard-meta';
-    const walk = it.walkMin != null ? `${Math.max(1, Math.round(it.walkMin))} min walk` : '';
-    meta.textContent = walk ? `${it.time} | ${walk}` : it.time;
+    meta.textContent = it.time;
     el.appendChild(meta);
+    if (it.address) {
+      const a = document.createElement('div');
+      a.className = 'mcard-addr';
+      a.textContent = it.address;
+      el.appendChild(a);
+    }
+    const t = document.createElement('div');
+    t.className = 'mcard-train';
+    if (it.walkMin != null) {
+      const w = document.createElement('span');
+      w.className = 'mcard-walk';
+      w.textContent = `${Math.max(1, Math.round(it.walkMin))} min walk`;
+      t.append(w);
+    }
     if (it.train) {
-      const t = document.createElement('div');
-      t.className = 'mcard-train';
-      t.append('or ');
+      t.append(it.walkMin != null ? ' or ' : 'or ');
       // one bullet per line ridden; a change of line shows as an arrow, "6→Q" (Waverly 2026-12-27)
       const legs = it.train.legs?.length ? it.train.legs : [it.train];
       legs.forEach((l, k) => {
@@ -1163,8 +1088,8 @@ export class MapEngine {
         t.append(b);
       });
       t.append(` ${Math.max(1, Math.round(it.train.minutes))} min`);
-      el.appendChild(t);
     }
+    if (t.childNodes.length) el.appendChild(t);
     return el;
   }
 
@@ -1188,7 +1113,7 @@ export class MapEngine {
     });
     for (const s of this.signs) {
       const p = this.project(s.at);
-      const ang = s.flat ? 0 : this.screenAngle(s.at, s.along);
+      const ang = this.screenAngle(s.at, s.along);
       s.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) rotate(${((ang * 180) / Math.PI).toFixed(2)}deg) translate(-50%, calc(-50% - ${s.lift.toFixed(1)}px))`;
     }
   }
@@ -1256,7 +1181,7 @@ export class MapEngine {
       tubePx: this.tubes?.diameterPx ?? 0,
       badges: this.badges.filter((b) => b.el.style.visibility !== 'hidden').map((b) => ({ ref: b.ref, ...rect(b.el) })),
       cards: this.cards.map((c) => ({ id: c.id, ...rect(c.el) })),
-      signs: this.signs.map((s) => ({ text: s.el.textContent, ...rect(s.el), center: this.project(s.at), angle: s.flat ? 0 : this.screenAngle(s.at, s.along), sw: s.el.offsetWidth, sh: s.el.offsetHeight })),
+      signs: this.signs.map((s) => ({ text: s.el.textContent, ...rect(s.el), center: this.project(s.at), angle: this.screenAngle(s.at, s.along), sw: s.el.offsetWidth, sh: s.el.offsetHeight })),
     };
   }
 

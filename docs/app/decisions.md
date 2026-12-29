@@ -278,3 +278,15 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   user's dot follow the bearing.
 - 2026-12-29 (map edits) — From far away a venue's street label no longer lies across its dot: it may stand further along the
   street's line. On phones a quick second tap at one spot is only the zoom gesture.
+- 2026-12-29 (second round) — **Waverly: 15° is the best turn; keep north up and 29° as backups.** `DEFAULT_BEARING` = 15 in
+  `app/src/map/bearing.ts`; the other two are that one number, or `?bearing=0` / `?bearing=29` to look at them.
+- 2026-12-29 (second round) — **Waverly: the working name is "waves".** Shown in the header, page title, home-screen name,
+  About text and calendar files. Left as they were, because changing them would lose people's saved shows or duplicate
+  calendar entries: storage keys (`tunedin.*`), calendar ids (`@tuned-in`); also the test hook and the web address.
+- 2026-12-29 (second round) — **Waverly: name and search bar in one row, equally tall; smaller menu bar.** The name is an outline
+  cut to the letters' height, so 44 px means the letters themselves. Icons keep their size in the 42 px menu bar.
+- 2026-12-29 (second round) — **Waverly: addresses move from the map to the cards**, after the time and before walk and train.
+  Replaces the venue street label of 2026-12-23 (`venueStreet.ts` removed; last in commit `48f033e`). The tapped
+  card already had the address above walk and train, and keeps it there, since its times belong to single shows.
+- 2026-12-29 (second round) — **Waverly: the line between the venue and its first show is bolder and coral** (2 px); lines
+  between shows unchanged.

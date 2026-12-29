@@ -1,11 +1,11 @@
 /**
- * Which way is up on the map, in one place. Manhattan's avenues run 29° east of north, so a view turned 29° clockwise
- * shows the island straight up and down (Waverly, 2026-12-29, a trial). **0 brings the north-up map back.**
- * `?bearing=15` in the address tries another turn without changing anything for others.
+ * Which way is up on the map, in one place. Waverly's pick (2026-12-29) is 15° clockwise. Kept for
+ * reference: 0 is the original north-up map, 29 has Manhattan's avenues straight up and down. Any of them is this one
+ * number; `?bearing=0` or `?bearing=29` in the address shows one without changing anything for others.
  */
 import { offset, type LonLat } from '../logic/geo';
 
-const DEFAULT_BEARING = 29;
+const DEFAULT_BEARING = 15;
 
 function fromAddress(): number | null {
   const v = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('bearing') : null;

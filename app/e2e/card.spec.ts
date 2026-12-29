@@ -1,6 +1,6 @@
 /**
  * A tapped venue (Waverly, 2026-12-23): its card on the map grows to show the details (no bottom sheet), the camera
- * centres and fits the entire route, the venue's own street is labelled with its number, and the highlighted route stays while the user pans and zooms.
+ * centres and fits the entire route, the address is on the card, and the highlighted route stays while the user pans and zooms.
  */
 import { test, expect, useLocation, url, waitComposed, settle, snapshot, toPage, tapAt, shot, cardOverlaps, chromeRects, rectsIntersect, metersBetween, todayIds, ASTOR, EVENTS, VENUE, type Snapshot } from './helpers';
 
@@ -43,23 +43,17 @@ function wholeRoutes(t: Snapshot, what: string) {
     expect.soft(out.length, `${what}: the entire route to ${VENUE.get(r.id)!.name} is shown`).toBe(0);
   }
 }
-/** Each highlighted route's venue has its street labelled with the building number, on screen. */
-function venueLabels(t: Snapshot) {
+/** Venue addresses are on the cards, not on the map (Waverly, 2026-12-29): no label carries a building number. */
+function noAddressLabels(t: Snapshot) {
   for (const r of t.routes) {
-    const v = VENUE.get(r.id)!, no = v.address.split(' ')[0];
-    const g = t.signs.find((x) => x.text.startsWith(`${no} `));
-    expect.soft(g, `${v.name}: street label with number ${no}`).toBeTruthy();
-    if (g) {
-      expect.soft(g.x >= -1 && g.x + g.w <= t.W + 1, `${v.name}: label "${g.text}" on screen`).toBe(true);
-      const at = t.items.find((i) => i.id === r.id)!.at;
-      expect.soft(Math.hypot(g.center[0] - at[0], g.center[1] - at[1]), `${v.name}: label near the dot`).toBeLessThan(190);
-    }
+    const no = VENUE.get(r.id)!.address.split(' ')[0];
+    expect.soft(t.signs.filter((x) => x.text.startsWith(`${no} `)).map((x) => x.text), 'no address label on the map').toEqual([]);
   }
 }
 
 const routeOpacity = (page: P) => page.evaluate(() => (window as any).__tunedin.engine.map.getPaintProperty('route', 'line-opacity'));
 
-test('tap a dot: details on the map card, no sheet, entire route in view, venue street labelled', async ({ page, isMobile }, info) => {
+test('tap a dot: details on the map card, no sheet, entire route in view', async ({ page, isMobile }, info) => {
   const s0 = await snapshot(page);
   await shot(page, info, 'card-composition');
   const ids = s0.items.map((i) => i.id);
@@ -77,7 +71,7 @@ test('tap a dot: details on the map card, no sheet, entire route in view, venue 
     await expect(page.locator('#page-map .sheet'), 'no bottom sheet').toHaveCount(0);
     const t = await snapshot(page);
     wholeRoutes(t, name);
-    venueLabels(t);
+    noAddressLabels(t);
     const c = t.cards[0];
     expect.soft(c.x >= 0 && c.y >= 0 && c.x + c.w <= t.W && c.y + c.h <= t.H, `${name}: card on screen`).toBe(true);
     expect.soft(c.w * c.h, `${name}: card under a quarter of the map`).toBeLessThan(t.W * t.H * 0.25);
@@ -167,7 +161,7 @@ test('subway tubes keep their size on screen while zooming', async ({ page }, in
   }
 });
 
-test('far venues and searches show entire routes with the venue streets labelled', async ({ page }, info) => {
+test('far venues and searches show entire routes', async ({ page }, info) => {
   test.setTimeout(240_000);
   const at = (id: string) => metersBetween([VENUE.get(id)!.lon, VENUE.get(id)!.lat], [ASTOR.longitude, ASTOR.latitude]);
   const ids = [...new Set(EVENTS.filter((e) => todayIds(NOW).has(e.id)).map((e) => e.v))].sort((a, b) => at(a) - at(b));
@@ -178,7 +172,7 @@ test('far venues and searches show entire routes with the venue streets labelled
     await page.waitForFunction(([id, seq]) => { const t = (window as any).__tunedin; const x = t.snapshot(); return x.layoutSeq > seq && x.items[0]?.id === id && x.routes.length === 1 && !t.engine.map.isMoving(); }, [id, seq] as const, { timeout: 30_000 });
     await settle(page);
     const t = await snapshot(page);
-    wholeRoutes(t, 'tap'); venueLabels(t);
+    wholeRoutes(t, 'tap'); noAddressLabels(t);
     await shot(page, info, `route-far-${k}`);
   }
   const input = page.getByRole('searchbox', { name: 'Search venues or NYC addresses' });
@@ -190,7 +184,7 @@ test('far venues and searches show entire routes with the venue streets labelled
     await waitComposed(page, seq);
     await page.waitForTimeout(1500);
     const t = await snapshot(page);
-    wholeRoutes(t, `search ${q}`); venueLabels(t);
+    wholeRoutes(t, `search ${q}`); noAddressLabels(t);
     await shot(page, info, `route-search-${k}`);
   }
 });

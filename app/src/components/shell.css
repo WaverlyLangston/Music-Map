@@ -33,9 +33,9 @@
   grid-template-columns: repeat(3, 64px);
   justify-content: center;
   column-gap: clamp(56px, calc(26vw - 30px), 160px);
-  align-items: center;
-  height: calc(var(--nav-h) + var(--safe-bottom));
-  padding: 0 calc(12px + var(--safe-right)) var(--safe-bottom) calc(12px + var(--safe-left));
+  align-items: stretch;
+  height: var(--nav-full);
+  padding: 0 calc(12px + var(--safe-right)) var(--nav-safe) calc(12px + var(--safe-left));
   background: rgba(28, 24, 36, 0.96);
   border-top: 1px solid var(--line);
   position: relative;
@@ -47,7 +47,7 @@
   display: grid;
   place-items: center;
   width: 64px;
-  height: 48px;
+  height: 100%;
   border: 0;
   border-radius: var(--radius);
   background: transparent;
@@ -63,7 +63,7 @@
 .nav-item.is-active::after {
   content: '';
   position: absolute;
-  bottom: 4px;
+  bottom: 2px;
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -175,30 +175,36 @@
   color: var(--ink-dim);
 }
 
-/* ---------- logo (top left of every page) ---------- */
+/* ---------- header row: the name, then the search bar, equally tall ---------- */
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 32px;
-  color: var(--coral);
+  flex: none;
+  display: block;
+  height: 44px;
+  width: auto;
+  color: var(--ink);
   user-select: none;
 }
-.logo-word {
-  color: var(--ink);
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-.map-logo {
-  position: absolute;
-  z-index: 10;
-  top: calc(var(--safe-top) + 12px);
-  left: calc(16px + var(--safe-left));
-  pointer-events: none;
-  text-shadow: 0 1px 8px rgba(28, 24, 36, 0.9);
-}
-.page-logo {
+.head-row {
   display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.head-row .searchbar {
+  flex: 1;
+  min-width: 0;
+}
+.map-page .logo {
+  filter: drop-shadow(0 1px 5px rgba(28, 24, 36, 0.9));
+}
+/* on phones the search bar takes the whole row while someone types in it */
+@media (max-width: 480px) {
+  .head-row .logo {
+    max-width: 180px;
+    transition: max-width var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease), margin var(--t-fast) var(--ease);
+  }
+  .head-row:has(.searchbar input:focus) .logo {
+    max-width: 0;
+    margin-right: -12px;
+    opacity: 0;
+  }
 }

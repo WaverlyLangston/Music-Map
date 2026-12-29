@@ -39,8 +39,8 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['icons/*.png', 'favicon.svg'],
       manifest: {
-        name: 'Tuned In',
-        short_name: 'Tuned In',
+        name: 'waves',
+        short_name: 'waves',
         description: 'Live music near you in New York City, tonight and this month.',
         lang: 'en-US',
         start_url: '.',

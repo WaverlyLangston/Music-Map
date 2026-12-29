@@ -1,6 +1,6 @@
-# Tuned in — web app
+# waves — web app
 
-Phone-first NYC live-music app (working name "Tuned in"). Spec: `docs/app/spec.md`; data files:
+Phone-first NYC live-music app (working name "waves"). Spec: `docs/app/spec.md`; data files:
 `docs/app/data-contract.md`. TypeScript + Vite + Preact (+ `@preact/signals`); MapLibre GL + PMTiles + three.js are
 installed for the map milestone. Live at https://waverlylangston.github.io/Music-Map/.
 

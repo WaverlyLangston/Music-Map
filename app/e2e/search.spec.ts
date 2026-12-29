@@ -22,9 +22,7 @@ async function shown(page: P, v: Venue) {
   const s = await snapshot(page);
   expect(metersBetween(s.camera.center, [v.lon, v.lat])).toBeLessThan(20_000);
   for (const p of s.routes[0].line) if (p[0] < 0 || p[0] > s.W || p[1] < 0 || p[1] > s.H) throw new Error(`${v.name}: route off screen`);
-  const g = s.signs.find((x) => x.text.startsWith(`${v.address.split(' ')[0]} `))!, c = s.cards[0];
-  expect(g, 'venue street labelled').toBeTruthy();
-  expect(g.center[0] > c.x && g.center[0] < c.x + c.w && g.center[1] > c.y && g.center[1] < c.y + c.h, `${g.text}: not under the card`).toBe(false);
+  await expect(page.locator('#page-map .dcard-addr')).toContainText(v.address);
   await expect(page.locator('#page-map .dcard h2')).toHaveText(v.name);
   await expect(page.locator('.you-dot')).toBeVisible();
   await expect(page.locator('.search-pin')).toHaveCount(0);

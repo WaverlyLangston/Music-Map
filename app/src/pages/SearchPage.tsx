@@ -211,16 +211,18 @@ export function SearchPage({ visible }: { visible: boolean }) {
   return (
     <Page id="search" visible={visible} label="Search">
       <div class="search-top">
-        <Logo class="page-logo" />
-        <SearchBar
-          label="Search venues, performers and events"
-          value={s.text}
-          onInput={(v) => {
-            setText(v);
-            scrollTop();
-          }}
-          onSubmit={() => (document.activeElement as HTMLElement | null)?.blur()}
-        />
+        <div class="head-row">
+          <Logo class="page-logo" />
+          <SearchBar
+            label="Search venues, performers and events"
+            value={s.text}
+            onInput={(v) => {
+              setText(v);
+              scrollTop();
+            }}
+            onSubmit={() => (document.activeElement as HTMLElement | null)?.blur()}
+          />
+        </div>
         <div class="filters" role="group" aria-label="Filters">
           {(['venue', 'performer', 'date', 'time'] as FilterId[]).map((id) => (
             <button

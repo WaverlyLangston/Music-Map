@@ -1,4 +1,4 @@
-# App — "Tuned in" (working name)
+# App — "waves" (working name; "Tuned In" until 2026-12-29)
 
 The phone-first web app (installable PWA) that shows live music near you in NYC. The native apps will later wrap
 this same build with Capacitor. Live: **https://waverlylangston.github.io/Music-Map/**

@@ -10,15 +10,15 @@
 .map-search-wrap {
   position: absolute;
   z-index: 10;
-  /* below the logo on phones */
-  top: calc(var(--safe-top) + 50px);
+  top: calc(var(--safe-top) + 12px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(calc(100% - 32px), 420px);
+  width: min(calc(100% - 32px), 600px);
   /* taps beside the date control belong to the map */
   pointer-events: none;
 }
-.map-search-wrap > :not(.night-row),
+.map-search-wrap > :not(.night-row):not(.head-row),
+.map-search-wrap .searchbar,
 .night-row > * {
   pointer-events: auto;
 }
@@ -66,7 +66,7 @@
   z-index: 10;
   left: 16px;
   right: 16px;
-  top: calc(var(--safe-top) + 108px);
+  top: calc(var(--safe-top) + 118px);
   max-width: 420px;
   margin: 0 auto;
 }
@@ -170,12 +170,9 @@
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
-.search-top .searchbar {
+.search-top .head-row {
   max-width: 960px;
   margin: 0 auto;
-}
-.search-top .page-logo {
-  margin: 0 0 8px;
 }
 .filters {
   display: flex;
@@ -232,7 +229,7 @@
   padding: 8px 8px 4px 16px;
 }
 .page-logo-row {
-  padding: 12px 16px 0;
+  margin: 12px 16px 4px;
 }
 .profile-head h1 {
   margin: 0;
@@ -424,13 +421,13 @@ button.menu-item:hover,
 .page-search .sheet,
 .page-profile .sheet {
   position: fixed;
-  bottom: calc(var(--nav-h) + var(--safe-bottom));
-  --sheet-half: calc((100% - var(--nav-h) - var(--safe-bottom)) * 0.55);
-  --sheet-full: calc(100% - var(--nav-h) - var(--safe-bottom) - var(--safe-top) - 8px);
+  bottom: calc(var(--nav-full));
+  --sheet-half: calc((100% - var(--nav-full)) * 0.55);
+  --sheet-full: calc(100% - var(--nav-full) - var(--safe-top) - 8px);
 }
 .page-profile .subpage {
   position: fixed;
-  bottom: calc(var(--nav-h) + var(--safe-bottom));
+  bottom: calc(var(--nav-full));
 }
 
 /* ---------- profile lists ---------- */

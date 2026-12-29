@@ -1,4 +1,4 @@
-# App UI spec — "Tuned In" (working name)
+# App UI spec — "waves" (working name; "Tuned In" until 2026-12-29)
 
 Repo copy of the Project doc `claude/app-ui-spec.md` (keep the two in sync). The single source of truth for the web
 build and the app wrap. Map look: Project doc `claude/tuned-in-dusk-map-prompt.md`. Updated 2026-12-11.
@@ -25,9 +25,10 @@ When a decision changes, update this file (and the Project doc) before building 
 ## Navigation
 - Bottom bar, three small emblems: **left = profile**, **centre = map (default page)**, **right = search**. They are
   grouped in the centre and spread well apart (the gap grows with the screen width).
-- **Logo:** a "Tuned In" wordmark (working name) (the coral "you" dot with its ring, then the name in Instrument Serif) at the top
-  left of every page. On the map and search pages the search bar sits below it on phones. Desktop layout B shows it
-  in the top bar instead.
+- **Header (Waverly, 2026-12-29):** the word "waves" (Instrument Serif, no dot) at the top left of every page, its letters as
+  tall as the search bar (44 px), which sits to its right on the map and search pages. On phones the bar takes the whole
+  row while someone types. The date control follows directly below. Desktop layout B shows the name in the top bar.
+- **Menu bar (Waverly, 2026-12-29):** 42 px (was 60), icons the same size.
 - Each page keeps its last state for the session (map camera and origin, open sheet, search text, filters, scroll
   position, open subpage). A new session (app closed or browser tab closed) opens every page at its default.
 - Subpages (full history lists, account panels) get browser history entries, so the device back gesture works.
@@ -43,15 +44,15 @@ When a decision changes, update this file (and the Project doc) before building 
    than 3 events fall inside the cap, widen just enough to include the nearest 3. Never zoom closer than a few blocks.
    (Was the nearest 5 until 2026-12-21; same on phone and desktop. Other venues with shows stay on the map as dots.)
 4. Draw the full **Dusk composition** for those events, as in `claude/tuned-in-dusk-map-prompt.md`: tilted plane,
-   turned 29° so Manhattan runs up the screen (trial, 2026-12-29; was north up), soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
+   turned 15° clockwise (Waverly, 2026-12-29; was north up), soft static cleared along the walking routes, route streets and cross-street stubs, glossy subway tubes
    with line circles, small street labels, and one card per venue (see Map cards below).
    - **Street labels (2026-12-11, replacing the green NYC street signs):** the main streets of each route are named in
      small spaced capitals (DM Mono) after a small coral dot, set just beside the street, like a printed setlist.
      Vertical streets read bottom to top. Two alternatives can be compared with a test-only switch:
      `?labels=ticket` (an outlined ticket stub on the street) and `?labels=liner` (Instrument Serif italic).
-   - **Venue street (Waverly, 2026-12-23):** the street each highlighted venue is on is always labelled, in the same style
-     with the building number ("125 E 11 ST"), beside the street near the dot. Addresses that are not on a mapped street
-     (Lincoln Center Plaza) get a level label at the dot.
+   - **Venue addresses (Waverly, 2026-12-29):** on the cards, not on the map (they were street labels with the building
+     number). Small cards: name, acts, time, street address, then walk and train on one line. Only street names are
+     labelled on the map.
    - **Train line labels (Waverly, 2026-12-29):** 15 px when the route is first drawn, shrinking quickly on zooming in
      (half the size two levels in, 8 px at least), and never on top of each other at any zoom.
    - **Tubes:** one size on screen at every zoom, the size they first have when the routes are drawn (Waverly, 2026-12-23).

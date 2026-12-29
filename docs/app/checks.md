@@ -1,4 +1,4 @@
-# App checks ("Tuned in")
+# App checks ("waves")
 
 Independent checks of the web app against `docs/app/spec.md` (and the Dusk brief, Project doc
 `claude/tuned-in-dusk-map-prompt.md`). Playwright end-to-end suite in `app/e2e/`, Vitest unit tests in `app/src/**`.

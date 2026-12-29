@@ -23,7 +23,7 @@ import { compareByStart, formatDate, nightOf, nyWallToInstant, todayDate } from 
 import { firstView, searchView, spanOf, type ZoomCandidate } from '../logic/zoom';
 import { fallbackPoint } from '../logic/fallback';
 import { inNYC, meters, type LonLat } from '../logic/geo';
-import { addressMatches, venuesAt } from '../logic/address';
+import { addressMatches, streetAddress, venuesAt } from '../logic/address';
 import { todayIndex, chosenNight, nightMoment, stepNight, cardActs, cardTime, venueMatches, exactVenue, type TodayIndex } from '../logic/mapdata';
 import { createRoutingClient, type RoutingClient } from '../routing/client';
 import type { RouteResult } from '../routing/worker';
@@ -320,8 +320,9 @@ export function MapPage({ visible }: { visible: boolean }) {
       name: v.name,
       acts: cardActs(e),
       time: cardTime(e),
+      address: streetAddress(v.address),
       walkMin: r ? r.minutes : opts.estimate ?? null,
-      route: r ? { coords: r.coords, streets: r.streets, stubs: r.stubs, venueStreet: r.venueStreet } : null,
+      route: r ? { coords: r.coords, streets: r.streets, stubs: r.stubs } : null,
       // the subway only when it is not slower than walking (Waverly, 2026-12-11; changes of line allowed)
       train: r?.train && !r.train.slower ? r.train : null,
       card: opts.card,
@@ -383,7 +384,7 @@ export function MapPage({ visible }: { visible: boolean }) {
 
     const routes = await Promise.all(view.ids.map((id) => {
       const v = d.venueById.get(id)!;
-      return walk ? r.route({ from: o, to: [v.lon, v.lat], stubs: true, address: v.address }).catch(() => null) : Promise.resolve(null);
+      return walk ? r.route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null) : Promise.resolve(null);
     }));
     if (my !== token.current) return;
     const items = view.ids.map((id, i) => {
@@ -427,7 +428,7 @@ export function MapPage({ visible }: { visible: boolean }) {
     };
 
     if (inCard) focusCard.current = id;
-    const route = getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true, address: v.address }).catch(() => null);
+    const route = getRouter().route({ from: o, to: [v.lon, v.lat], stubs: true }).catch(() => null);
     // usually the route is ready at once; while the walking network still loads, the card comes first
     const wait = setTimeout(() => { if (my === tapToken.current) void show(null); }, ROUTE_WAIT_MS);
     const r = await route;
@@ -731,16 +732,17 @@ export function MapPage({ visible }: { visible: boolean }) {
     <Page id="map" visible={visible} label="Map" class={`map-page${orbsOpen && OrbView ? ' orbs-open' : ''}`}>
       <div ref={rootRef} class="map-root" aria-label={night ? `Map of shows on ${formatDate(night)}` : "Map of tonight's shows"} role="region" />
 
-      <Logo class="map-logo" />
-
       <div ref={searchRef} class="map-search-wrap">
-        <SearchBar
-          class="map-search"
-          label="Search venues or NYC addresses"
-          value={m.searchText}
-          onInput={onSearchInput}
-          onSubmit={(v) => void onSearchSubmit(v)}
-        />
+        <div class="head-row">
+          <Logo />
+          <SearchBar
+            class="map-search"
+            label="Search venues or NYC addresses"
+            value={m.searchText}
+            onInput={onSearchInput}
+            onSubmit={(v) => void onSearchSubmit(v)}
+          />
+        </div>
         {suggestOpen && suggest.length > 0 && (
           <ul class="map-suggest card" role="listbox" aria-label="Suggestions">
             {suggest.map((sg, i) => (
