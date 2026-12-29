@@ -1,6 +1,6 @@
 # refresh-2026-12-28: full pipeline refresh, December 27 – February 28
 
-**Live since 2026-12-29** (Waverly). The map it replaced is kept in `data/snapshots/live-2026-12-27/` and at the tag `before-refresh-2026-12-28`.
+**Live since 2026-12-29** (Waverly). The map it replaced is kept in `data/snapshots/live-2026-12-27/` and at commit `0f03451` on `main`.
 
 | | Live map | New run |
 |---|---|---|
