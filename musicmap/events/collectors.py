@@ -722,11 +722,18 @@ def tw_nyc_venues(sitemap: str) -> list[str]:
     return sorted({u.split("?")[0] for u in urls if TW_NYC_RX.search(u)})
 
 
-def tw_next_page(html: str, url: str) -> str | None:
-    """Link to the next page of a venue's list, when the page has one."""
-    soup = BeautifulSoup(html, "lxml")
-    a = soup.select_one("a[rel=next][href], .pagination .next a[href], a.next[href], li.next a[href]")
-    return urljoin(url, a["href"]) if a and not a["href"].startswith(("#", "javascript")) else None
+TW_PAGE = 20            # shows on a full venue page; the page has no visible "next" link, but ?page=2, 3, ... are served
+TW_MAX_PAGES = 40
+
+
+def tw_more(nodes: list, known: set, window_end: str) -> bool:
+    """Ask for the venue's next page? A short first page is the whole list; after that, go on until a page adds nothing new or is
+    wholly past the window (the list runs in date order)."""
+    ids = {str(n.get("url") or "").split("?")[0] + str(n.get("startDate")) for n in nodes}
+    first, new = not known, ids - known
+    known |= ids
+    starts = [str(n.get("startDate") or "")[:10] for n in nodes]
+    return bool(new) and not (first and len(nodes) < TW_PAGE) and not (all(starts) and min(starts) > window_end)
 
 
 def tw_wait(now: datetime) -> float:
@@ -785,22 +792,29 @@ def ticketweb_events(ctx: EvCtx):
             ctx.add(ev, perfs, venue, source_is_music=False)
     p = ctx.get(TW_SITEMAP, max_age_h=24)
     venues = tw_nyc_venues(p.body)
-    ctx.stats.update(sitemap_bytes=len(p.body or ""), nyc_venues=len(venues), venue_pages=0, venue_pages_with_shows=0, full_pages=[])
+    ctx.stats.update(sitemap_bytes=len(p.body or ""), nyc_venues=len(venues), venue_pages=0, venue_pages_with_shows=0, later_pages=0, unread_pages=[])
     for u in venues:
-        page, k = u, 0
-        while page and k < 8 and not ctx.out_of_time() and not tw_wait(datetime.now(timezone.utc)):
+        listed: set[str] = set()
+        for k in range(1, TW_MAX_PAGES + 1):
+            if ctx.out_of_time() or tw_wait(datetime.now(timezone.utc)):
+                ctx.stats["unread_pages"].append(f"{u} page {k}")
+                break
+            page = u if k == 1 else f"{u}?page={k}"
             q = ctx.get(page, max_age_h=12)
-            k += 1
             nodes = ld.events_in(q.body) if q.ok else []
             ctx.stats["venue_pages"] += 1
             ctx.stats["venue_pages_with_shows"] += int(bool(nodes) and k == 1)
+            ctx.stats["later_pages"] += int(k > 1)
+            if not q.ok and k > 1:
+                ctx.stats["unread_pages"].append(f"{u} page {k}")
             keep(nodes, page)
-            nxt = tw_next_page(q.body or "", page) if q.ok else None
-            if len(nodes) >= 20 and not nxt:
-                ctx.stats["full_pages"].append(u)       # the list may go on where we can't see it
-            page = nxt if nodes and nxt != page else None
-    if ctx.stats["full_pages"]:
-        ctx.notes.append(f"{len(ctx.stats['full_pages'])} venue pages show 20 shows and no next page: later shows may be missing")
+            if not tw_more(nodes, listed, str(window.END)):
+                break
+        else:
+            ctx.stats["unread_pages"].append(f"{u} after page {TW_MAX_PAGES}")
+    if ctx.stats["unread_pages"]:
+        ctx.notes.append(f"{len(ctx.stats['unread_pages'])} venue pages could not be read: shows may be missing")
+        ctx.status = "partial"
     for u in _collect_platform_urls(r"ticketweb\.com/event/"):
         m = re.search(r"/event/[^?#]*/(\d{5,})", u)
         if not m or any(s_.startswith(m.group(1)) for s_ in seen) or ctx.ckpt.done(u) or ctx.out_of_time() or tw_wait(datetime.now(timezone.utc)):

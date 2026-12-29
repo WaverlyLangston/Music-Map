@@ -26,8 +26,8 @@ Right / checked: date 18/18, time 16/17, performer 18/18, address 19/19, price 2
 - Seven pages needed a web permission nobody was there to answer, among them brownstonejazz.org and nightclub101.com.
 
 **Likely cause:** the reader follows only a "next page" link, and these pages have none it can see. TicketWeb does serve later pages at `?page=2`
-(answered normally for Night Club 101 in run 52455231777). **Proposed fix, not made:** ask for `?page=2`, `3`, ... until a page adds nothing new,
-and visit only the venues that list shows most of the time. Then two passes and this check again.
+(answered normally for Night Club 101 in run 52455231777). **Fix, approved by Waverly and made after this check (2026-12-29):** the reader asks for `?page=2`, `3`, ... until a page adds nothing new
+or is past the window, and reports any page it could not read. Not yet run on the live site: two passes and this check again.
 
 **What it would add as it stands:** about 150 of its 414 upcoming rows were not matched to a show on the map (a rough count by name). Most are comedy, BrownstoneJAZZ (20),
 Lucinda's (17), Berlin (13), Hill Country (10), Wild Horses (9) and Birdland Theater nights our music filter holds.
