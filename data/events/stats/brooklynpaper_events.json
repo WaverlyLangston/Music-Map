@@ -12,36 +12,45 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 5,
+ "runtime_s": 227,
  "notes": "",
  "stats": {
-  "requests": 3,
-  "seen": 32,
-  "kept": 9,
-  "scope_borderline": 8,
-  "dropped_scope": 6,
-  "dropped_scope_always_out_karaoke": 4,
-  "scope_keep": 1,
-  "dup_in_run": 17,
-  "dropped_scope_exclusion_signals_without_music": 2,
-  "pages": 3
+  "requests": 114,
+  "seen": 173,
+  "kept": 129,
+  "scope_borderline": 75,
+  "scope_keep": 54,
+  "dup_in_run": 15,
+  "pages": 2,
+  "dropped_scope": 29,
+  "dropped_scope_exclusion_signals_without_music": 25,
+  "dropped_scope_always_out_karaoke": 2,
+  "dropped_scope_always_out_trivia": 1,
+  "dropped_scope_generic_dj_without_live_music": 1
  },
  "fetch": {
-  "fetched": 3,
+  "fetched": 114,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49732696356",
- "finished_at": "2026-12-16T06:13:05+00:00",
+ "run_id": "52198730921",
+ "finished_at": "2026-12-28T01:03:22+00:00",
  "history": [
   {
-   "run_id": "49732696356",
+   "run_id": "52197961021",
    "status": "done",
    "runtime_s": 5,
-   "finished_at": "2026-12-16T06:13:05+00:00",
-   "kept": 9
+   "finished_at": "2026-12-28T00:53:01+00:00",
+   "kept": 17
+  },
+  {
+   "run_id": "52198730921",
+   "status": "done",
+   "runtime_s": 227,
+   "finished_at": "2026-12-28T01:03:22+00:00",
+   "kept": 129
   }
  ]
 }

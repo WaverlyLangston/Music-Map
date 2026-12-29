@@ -36,6 +36,14 @@ DJ_ORDER = {"vinyl": 3, "composer": 3, "generic": 2, "none": 1, None: 0}
 SCOPE_ORDER = {"keep": 3, "borderline": 2, "drop": 1, None: 0}
 
 
+def night_sources(o: pd.DataFrame, ev_of: dict) -> dict[str, set]:
+    """event -> the sources that list it. Two events that share a source are two shows in that source's own words."""
+    out: dict[str, set] = {}
+    for ob, src in zip(o.obs_id, o.source):
+        out.setdefault(ev_of[ob], set()).add(src)
+    return out
+
+
 def rank(order, s):
     return order.index(s) if s in order else len(order)
 
@@ -161,12 +169,17 @@ def build():
                                           value_b=hhmm(xb[0]), gap=float(gp), type=typ,
                                           seller=ref["source"] if isinstance(ref["seller"], str) else None, seller_supports=sup))
     # cross-event date-conflict candidates (rules flagged, not merged)
+    oi = o.set_index("obs_id")
+    night_srcs = night_sources(o, ev_of)
     for r in d[d.decision == "date_conflict"].itertuples(index=False):
-        a, b = o.set_index("obs_id").loc[r.l], o.set_index("obs_id").loc[r.r]
-        conf_rows.append(dict(event_id=ev_of[r.l] if ev_of[r.l] == ev_of[r.r] else None, field="date",
-                              obs_a=r.l, obs_b=r.r, source_a=a.source, source_b=b.source, value_a=a.night,
-                              value_b=b.night, gap=float((pd.Timestamp(a.night) - pd.Timestamp(b.night)).days * 1440),
-                              type="unmerged_candidate", seller=None, seller_supports=None))
+        a, b = oi.loc[r.l], oi.loc[r.r]
+        if a.night != b.night and night_srcs[ev_of[r.l]] & night_srcs[ev_of[r.r]]:
+            continue        # ED9: one source lists both nights: a run of two shows, not a disagreement
+        for e in dict.fromkeys((ev_of[r.l], ev_of[r.r])):      # ED9: flag the event on each side
+            conf_rows.append(dict(event_id=e, field="date",
+                                  obs_a=r.l, obs_b=r.r, source_a=a.source, source_b=b.source, value_a=a.night,
+                                  value_b=b.night, gap=float((pd.Timestamp(a.night) - pd.Timestamp(b.night)).days * 1440),
+                                  type="unmerged_candidate", seller=None, seller_supports=None))
     conf = pd.DataFrame(conf_rows)
     conf.to_parquet(OUT / "date_conflicts.parquet", index=False)
 

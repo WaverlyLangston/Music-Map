@@ -19,6 +19,8 @@ import re
 
 from bs4 import BeautifulSoup
 
+from ..adapters import verification_page
+
 from .. import adapters as AD
 
 VERSION = 4
@@ -43,7 +45,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if not p.ok:
             continue
         soup = BeautifulSoup(p.body, "lxml")
-        if cfg.get("retry_empty") and not soup.select(h["item"]):
+        if cfg.get("retry_empty") and not soup.select(h["item"]) and not verification_page(p.body):
             # opt-in (Kaufman, 2026-12-21): the site sometimes answers 200 with a short page that has no events;
             # wait and fetch the month once more, uncached (a 200 page, not a block)
             import time
@@ -117,8 +119,8 @@ def _offers_pass(ctx, cfg: dict, items: list[dict]) -> list[dict]:
                 for ln in box.get_text("\n", strip=True).split("\n"):
                     m = _ROSTER.match(ln.strip())
                     if m:
-                        n = m.group(1).strip()
-                        ppl.append({"name": n, "role": "headliner" if n.lower() in low else "band",
+                        who = m.group(1).strip()
+                        ppl.append({"name": who, "role": "headliner" if who.lower() in low else "band",
                                     "instrument": m.group(2).lower()})
                 if ppl and not any(x["role"] == "headliner" for x in ppl):
                     for x in ppl:

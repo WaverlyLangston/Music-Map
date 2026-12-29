@@ -1,2 +1,6 @@
-shard 7/12: 48 URLs to check (918 done)
-done [('live', 758), ('redirected', 148), ('blocked', 27), ('dead', 25), ('error', 8)] blocked hosts: {}
+shard 7/12: 994 URLs to check (0 done)
+  100/994 [('live', 58), ('redirected', 25), ('blocked', 16), ('dead', 1)]
+  200/994 [('live', 100), ('redirected', 59), ('blocked', 40), ('dead', 1)]
+  300/994 [('live', 144), ('redirected', 84), ('blocked', 71), ('dead', 1)]
+  500/994 [('live', 202), ('redirected', 135), ('skipped_host_blocked', 87), ('blocked', 75), ('dead', 1)]
+done [('skipped_host_blocked', 574), ('live', 209), ('redirected', 135), ('blocked', 75), ('dead', 1)] blocked hosts: {'bklynlibrary.org': 3, 'greenlightbookstore.com': 1, 'ra.co': 25, 'seetickets.us': 25, 'shotgun.live': 21}

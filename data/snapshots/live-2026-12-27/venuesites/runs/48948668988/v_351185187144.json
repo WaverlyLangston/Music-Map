@@ -1,0 +1,50 @@
+{
+ "run_id": "48948668988",
+ "venue_id": "v_351185187144",
+ "offline": false,
+ "finished_at": "2026-12-12T07:46:52.497407+00:00",
+ "robots_disallowed_requests": 1,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 38,
+ "robots_disallowed_urls": [
+  "https://calendar.google.com/calendar/ical/qhsrkjv5s7mb4vidjem575jvt4%40group.calendar.google.com/public/basic.ics"
+ ],
+ "observations": 2023,
+ "in_window": 38,
+ "per_source": [
+  {
+   "adapter": "ical",
+   "items": 2023,
+   "obs": 2023,
+   "in_window": 38,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.763,
+  "performers": 0.211,
+  "ticket_url": 0.0,
+  "event_url": 0.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "seetickets_widget",
+  "ticketweb_widget"
+ ],
+ "requests": 1,
+ "bytes": 1213835,
+ "seconds": 3.1,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [],
+ "health_flags": []
+}

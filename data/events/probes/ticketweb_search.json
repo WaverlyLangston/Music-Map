@@ -1,29 +1,128 @@
 {
  "url": "https://www.ticketweb.com/search?q=brooklyn",
  "final_url": "https://www.ticketweb.com/search?q=brooklyn",
- "status": 530,
- "content_type": "",
- "bytes": 10797,
+ "status": 200,
+ "content_type": "text/html;charset=UTF-8",
+ "bytes": 215999,
  "blocked": null,
- "title": "TicketWeb",
- "jsonld_types": {},
- "jsonld_events": 0,
- "jsonld_sample": [],
- "markers": [],
+ "title": "Find tickets for 'brooklyn' at TicketWeb",
+ "jsonld_types": {
+  "TheaterEvent": 9,
+  "MusicEvent": 10,
+  "Event": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "Whiskey Wednesday with Intermediate Two-Step Lessons and Bro",
+  "image": "https://www.ticketweb.com//i/00/13/14/87/44_Listings.jpg?v=3",
+  "url": "https://www.ticketweb.com/event/whiskey-wednesday-with-inter",
+  "startDate": "2026-12-30T20:30",
+  "eventStatus": "",
+  "location": {
+   "@type": "Place",
+   "name": "Showdown Saloon",
+   "sameAs": "https://www.ticketweb.com/venue/showdown-saloon-portland-or/",
+   "address": "Portland, OR"
+  },
+  "performer": [
+   1,
+   {
+    "name": "Brooklyn Del &amp; The Revelators"
+   }
+  ],
+  "offers": {
+   "@type": "Offer",
+   "url": "https://www.ticketweb.com/event/whiskey-wednesday-with-inter",
+   "availability": "InStock"
+  }
+ },
+ "jsonld_events": 20,
+ "jsonld_sample": [
+  {
+   "name": "Usual Suspects ft. Reg Thomas, Shannon Fiedler, Tatiana Frank, Nico Carney, Neem",
+   "startDate": "2026-12-30T19:30",
+   "doorTime": null,
+   "venue": "Brooklyn Improv (The Main Room)",
+   "has_address": true,
+   "performers": 7,
+   "has_offers": true,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Afters with Zahid Dewji ft. Adam Gilbert, Caroline Hanes, Salma Zaky, Dan Davies",
+   "startDate": "2026-12-30T21:15",
+   "doorTime": null,
+   "venue": "Brooklyn Improv (The Lab)",
+   "has_address": true,
+   "performers": 7,
+   "has_offers": true,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Whiskey Wednesday with Intermediate Two-Step Lessons and Brooklyn Del and the Re",
+   "startDate": "2026-12-30T20:30",
+   "doorTime": null,
+   "venue": "Showdown Saloon",
+   "has_address": true,
+   "performers": 1,
+   "has_offers": true,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ticketmaster",
+  "ld+json"
+ ],
  "script_hosts": [
-  "cdnjs.cloudflare.com",
-  "code.jquery.com"
+  "i.ticketweb.com"
  ],
  "feeds": [],
  "links": {
-  "total": 0,
+  "total": 72,
   "eventish": 0,
   "eventish_sample": [],
   "ical": [],
   "pagination": []
  },
- "text_len": 217,
- "dec_dates_in_text": 0,
+ "text_len": 8772,
+ "dec_dates_in_text": 10,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:16:14+00:00"
+ "probed_at": "2026-12-28T20:10:42+00:00"
 }

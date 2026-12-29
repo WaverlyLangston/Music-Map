@@ -1,0 +1,18 @@
+# Sunny's: accepted 2026-12-21 (genre round checker, re-check after fixes).
+venue_id: v_e22744a95884
+name: Sunny's
+config_version: 3
+status: accepted
+min_interval: 2
+sources:
+- adapter: tockify
+  tier: 2
+  url_role: venue_calendar
+  page_url: https://www.sunnysredhook.com/calendar2/
+  calname: sunnysmusic
+  age_from_text: true   # v2: '21 and older' in the event text
+  title_performers:
+    sep: '\s*,\s*'
+    patterns:
+    - '^(?!.*(?:[,&+/:]|\b(?:and|with|w|x|vs|feat|featuring|ft|jam|jams|karaoke|open mic|closed|christmas|xmas|holiday|nye|new year|party|night|bash|tribute|presents|friends|roundup|brunch|dj|trivia|comedy|show|special|guests?)\b|[''’]s\b))(?P<headliner>.*[^.])$'
+note: 'Tockify calendar on the calendar page (calendar sunnysmusic). Title taken as the act only when it is a plain name (no and/&/featuring/friends, jam, bash, roundup or possessive); "A and B" left blank. Weekly jams have no performers. No price in the feed.'

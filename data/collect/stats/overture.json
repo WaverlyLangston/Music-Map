@@ -7,16 +7,16 @@
  "method": "overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 649860,
- "observations": 74620,
- "runtime_s": 83,
+ "records_fetched": 784066,
+ "observations": 85900,
+ "runtime_s": 80,
  "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']",
  "stats": {
-  "kept": 74620
+  "kept": 85900
  },
  "fetch": {},
- "run_id": "46785525489",
- "finished_at": "2026-12-02T01:15:54+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:13+00:00",
  "history": [
   {
    "run_id": "46784784771",
@@ -38,6 +38,13 @@
    "observations": 74620,
    "runtime_s": 83,
    "finished_at": "2026-12-02T01:15:54+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 85900,
+   "runtime_s": 80,
+   "finished_at": "2026-12-28T00:25:13+00:00"
   }
  ]
 }

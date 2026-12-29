@@ -12,22 +12,21 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 87,
+ "runtime_s": 133,
  "notes": "",
  "stats": {
-  "requests": 45,
-  "seen": 152,
-  "dropped_date_outside_window": 80,
-  "kept": 71,
-  "scope_keep": 58,
-  "scope_borderline": 13,
+  "requests": 68,
+  "seen": 107,
+  "kept": 106,
+  "scope_borderline": 18,
+  "scope_keep": 88,
   "dropped_scope": 1,
   "dropped_scope_always_out_karaoke": 1,
   "image_ocr": {
-   "queued": 71,
-   "processed": 37,
+   "queued": 106,
+   "processed": 60,
    "with_performers": 0,
-   "skipped_seen": 34,
+   "skipped_seen": 46,
    "errors": 0
   }
  },
@@ -38,15 +37,15 @@
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49732696356",
- "finished_at": "2026-12-16T06:14:16+00:00",
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:55:20+00:00",
  "history": [
   {
-   "run_id": "49732696356",
+   "run_id": "52197961021",
    "status": "done",
-   "runtime_s": 87,
-   "finished_at": "2026-12-16T06:14:16+00:00",
-   "kept": 71
+   "runtime_s": 133,
+   "finished_at": "2026-12-28T00:55:20+00:00",
+   "kept": 106
   }
  ]
 }

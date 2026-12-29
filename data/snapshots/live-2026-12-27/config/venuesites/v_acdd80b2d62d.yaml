@@ -1,0 +1,21 @@
+# The Brooklyn Monarch: genre round 2026-12-23 (rock / indie list, volume 9). Accepted 2026-12-23 (checker, 10/10).
+venue_id: v_acdd80b2d62d
+name: The Brooklyn Monarch
+config_version: 5
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: dice_venue
+    tier: 2
+    url_role: ticketing
+    dice_slug: the-brooklyn-monarch-nq69
+    detail: true
+    note: The Brooklyn Monarch sells on DICE (dice.fm/venue/the-brooklyn-monarch-nq69); dice_venue v8 rules.
+  - adapter: kyd_org
+    tier: 2
+    url_role: ticketing
+    urls:
+      - https://brooklynmonarch.kydlabs.com/
+    include_room: '^The Brooklyn Monarch$'
+    exclude_title_all: '\|\s*(?:The Meadows?|The Wood ?Shop|20 Meadow)\b|\bwrestling\b|\bCZW\b'
+    note: "The venue's own KYD ticketing page (shared with The Meadows and The Wood Shop): JSON-LD event list, Monarch rows only; tier prices and doors from each event page (checker: 7 Monarch shows sold here, not on DICE)."

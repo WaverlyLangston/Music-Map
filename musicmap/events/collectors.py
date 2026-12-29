@@ -8,7 +8,8 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import date, datetime, timedelta
+import time
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urljoin, urlsplit, quote
 
 from bs4 import BeautifulSoup
@@ -608,13 +609,24 @@ def nycjazzrecord(ctx: EvCtx):
 
 
 # ---------------------------------------------------------------- Brooklyn Paper / amNY events (The Events Calendar API) --
-def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=False):
+def _tribe_by_day(ctx: EvCtx, base: str, name: str):
+    """These two calendars repeat page 1 whatever page is asked for, so only the window's first day was ever read
+    (QUEUE jf-5). One request per day reads the rest."""
+    seen: set = set()
+    for d in DAYS:
+        if ctx.out_of_time():
+            break
+        _tribe(ctx, base, name, span=(d.isoformat(), d.isoformat()), seen_ids=seen)
+
+
+def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=False, span=None, seen_ids: set | None = None):
     ctx.source_is_music = music  # general events calendar: music evidence must come from the listing
     page = 1
-    seen_ids = set()
+    a, b = span or (window.START, window.END)
+    seen_ids = set() if seen_ids is None else seen_ids
     while not ctx.out_of_time() and page <= 120:
         p = ctx.get(f"{base}/wp-json/tribe/events/v1/events", params={"per_page": 50, "page": page,
-                    "start_date": f"{window.START} 00:00:00", "end_date": f"{window.END} 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
+                    "start_date": f"{a} 00:00:00", "end_date": f"{b} 23:59:59", **(extra or {})}, max_age_h=12, raise_blocked=False)
         if not p.ok:
             if p.status not in (400, 404):
                 ctx.notes.append(f"page {page} -> {p.status}")
@@ -623,8 +635,9 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
         ids = [e.get("id") for e in j.get("events", [])]
         if not ids or set(ids) <= seen_ids:
             break
+        fresh = [e for e in j["events"] if e.get("id") not in seen_ids]
         seen_ids |= set(ids)
-        for e in j.get("events", []):
+        for e in fresh:
             v = e.get("venue") or {}
             if isinstance(v, list):
                 v = v[0] if v else {}
@@ -660,13 +673,13 @@ def _tribe(ctx: EvCtx, base: str, name: str, extra: dict | None = None, music=Fa
 @source("brooklynpaper_events", "aggregator", url="https://events.brooklynpaper.com/", tier="1",
         method="api (The Events Calendar REST: /wp-json/tribe/events/v1/events, collection window)")
 def brooklynpaper_events(ctx: EvCtx):
-    _tribe(ctx, "https://events.brooklynpaper.com", "brooklynpaper")
+    _tribe_by_day(ctx, "https://events.brooklynpaper.com", "brooklynpaper")
 
 
 @source("amny_events", "aggregator", url="https://events.amny.com/", tier="1", found_how="link on events.brooklynpaper.com",
         method="api (The Events Calendar REST, collection window)")
 def amny_events(ctx: EvCtx):
-    _tribe(ctx, "https://events.amny.com", "amny")
+    _tribe_by_day(ctx, "https://events.amny.com", "amny")
 
 
 @source("classicalvoice", "editorial", url="https://classicalvoiceamerica.org/events/", tier="1", found_how="web search (classical calendar)",
@@ -695,6 +708,113 @@ def _generic(name, url, how, stype):
             ctx.add(ev, perfs, venue, source_is_music=(name != "humanitix"))
     fn.__name__ = name
     return fn
+
+# ---------------------------------------------------------------- TicketWeb (venue pages from its sitemap, then event pages) --
+TW_SITEMAP = "https://www.ticketweb.com/sitemaps/sitemap_us_venues.xml"      # named in its robots.txt for automated visitors
+TW_NYC_RX = re.compile(r"/venue/[^/]*-(?:new-york|nyc|manhattan|brooklyn|bronx|the-bronx|queens|staten-island|astoria|long-island-city|"
+                       r"ridgewood|flushing|jamaica|maspeth|sunnyside|woodside|elmhurst|forest-hills|bushwick|harlem|rockaway-park|"
+                       r"rockaway-beach|far-rockaway|glendale|corona|jackson-heights|bayside)-ny/\d+", re.I)
+TW_HOURS = (9, 13)      # robots.txt: "Visit-time: 0900-1300" (UTC)
+
+
+def tw_nyc_venues(sitemap: str) -> list[str]:
+    urls = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sitemap or "")
+    return sorted({u.split("?")[0] for u in urls if TW_NYC_RX.search(u)})
+
+
+def tw_next_page(html: str, url: str) -> str | None:
+    """Link to the next page of a venue's list, when the page has one."""
+    soup = BeautifulSoup(html, "lxml")
+    a = soup.select_one("a[rel=next][href], .pagination .next a[href], a.next[href], li.next a[href]")
+    return urljoin(url, a["href"]) if a and not a["href"].startswith(("#", "javascript")) else None
+
+
+def tw_wait(now: datetime) -> float:
+    """Seconds until TicketWeb's visiting hours (0 inside them)."""
+    a, b = TW_HOURS
+    if a <= now.hour < b:
+        return 0.0
+    t = now.replace(hour=a, minute=1, second=0, microsecond=0)
+    return ((t if now < t else t + timedelta(days=1)) - now).total_seconds()
+
+
+def tw_after(path: str = "triggers/ticketweb_after.txt", every: float = 300) -> None:
+    """Second pass: wait until the run named in this file is over, so two jobs never visit TicketWeb at once."""
+    import json
+    import os
+    import urllib.request
+    if not os.path.exists(path):
+        return
+    rid = open(path).read().split()[0]
+    if rid == os.environ.get("COLLECT_RUN_ID"):
+        return
+    api = f"https://api.github.com/repos/WaverlyLangston/Music-Map/actions/runs/{rid}"
+    for _ in range(int(5 * 3600 / every)):
+        try:
+            with urllib.request.urlopen(api, timeout=30) as r:
+                if json.load(r).get("status") == "completed":
+                    return
+        except OSError:
+            pass
+        time.sleep(every)
+    raise Blocked(f"TicketWeb run {rid} still going: second pass not started")
+
+
+@source("ticketweb_events", "ticketing", url=TW_SITEMAP, tier="2", found_how="its public sitemap; ticket links captured by other sources",
+        terms="robots.txt allows venue and event pages and asks for visits 09:00-13:00 UTC, which this reader keeps to",
+        method="jsonld on every New York City venue page in the sitemap; then event pages linked from other sources")
+def ticketweb_events(ctx: EvCtx):
+    ctx.loc_required = True
+    tw_after()
+    w = tw_wait(datetime.now(timezone.utc))
+    if w > 4 * 3600:
+        raise Blocked("outside TicketWeb's visiting hours (09:00-13:00 UTC): start this job after 05:00 UTC")
+    time.sleep(w)
+    seen: set[str] = set()
+
+    def keep(nodes, page):
+        for n in nodes:
+            ev, perfs, venue = ld.to_ev(n, page)
+            m = re.search(r"/event/[^?#]*/(\d{5,})", ev.get("source_url") or "")
+            if not m or m.group(1) + str(ev.get("start")) in seen:
+                continue
+            seen.add(m.group(1) + str(ev.get("start")))
+            ev["source_url"] = ev["ticket_url"] = ev["source_event_id"] = ev["source_url"].split("?")[0]
+            ev["ticket_platform"], ev["ticket_platform_event_id"] = "ticketweb", m.group(1)
+            ev["title"] = clean_platform_title(ev.get("title"))
+            ctx.add(ev, perfs, venue, source_is_music=False)
+    p = ctx.get(TW_SITEMAP, max_age_h=24)
+    venues = tw_nyc_venues(p.body)
+    ctx.stats.update(sitemap_bytes=len(p.body or ""), nyc_venues=len(venues), venue_pages=0, venue_pages_with_shows=0, full_pages=[])
+    for u in venues:
+        page, k = u, 0
+        while page and k < 8 and not ctx.out_of_time() and not tw_wait(datetime.now(timezone.utc)):
+            q = ctx.get(page, max_age_h=12)
+            k += 1
+            nodes = ld.events_in(q.body) if q.ok else []
+            ctx.stats["venue_pages"] += 1
+            ctx.stats["venue_pages_with_shows"] += int(bool(nodes) and k == 1)
+            keep(nodes, page)
+            nxt = tw_next_page(q.body or "", page) if q.ok else None
+            if len(nodes) >= 20 and not nxt:
+                ctx.stats["full_pages"].append(u)       # the list may go on where we can't see it
+            page = nxt if nodes and nxt != page else None
+    if ctx.stats["full_pages"]:
+        ctx.notes.append(f"{len(ctx.stats['full_pages'])} venue pages show 20 shows and no next page: later shows may be missing")
+    for u in _collect_platform_urls(r"ticketweb\.com/event/"):
+        m = re.search(r"/event/[^?#]*/(\d{5,})", u)
+        if not m or any(s_.startswith(m.group(1)) for s_ in seen) or ctx.ckpt.done(u) or ctx.out_of_time() or tw_wait(datetime.now(timezone.utc)):
+            continue
+        q = ctx.get(u, max_age_h=24, raise_blocked=False)
+        if is_blocked(q):
+            ctx.notes.append(f"event pages refused ({is_blocked(q)}) after {ctx.stats.get('event_pages', 0)}; venue pages were read")
+            ctx.status = "partial"
+            break
+        ctx.stats["event_pages"] = ctx.stats.get("event_pages", 0) + 1
+        if q.ok:
+            keep(ld.events_in(q.body), u)
+        ctx.ckpt.mark(u)
+
 
 
 for _n, (_u, _h, _t) in GENERIC_LD.items():
@@ -745,10 +865,11 @@ def _collect_platform_urls(rx: str, archived: bool = False) -> list[str]:
                 if x.get("url") and re.search(rx, x["url"]):
                     out.add(x["url"])
     tabs = [schema.read_table("events")]
-    # (c) `archived`: links from earlier months, for organizer pages only (an old event page is never in a new window)
+    # (c) `archived`: links from earlier months and runs (data/archive, data/snapshots), for organizer pages only (an old event page is never in a new window)
     if archived:
         tabs += [pd.read_parquet(f, columns=["ticket_url", "source_url", "organizer_url"]) for f in
-                 sorted(glob.glob(str(schema.config.DATA / "archive" / "*" / "events" / "observations" / "events" / "*.parquet")))]
+                 sorted(glob.glob(str(schema.config.DATA / "archive" / "*" / "events" / "observations" / "events" / "*.parquet")) +
+                        glob.glob(str(schema.config.DATA / "snapshots" / "*" / "events" / "observations" / "events" / "*.parquet")))]
     for ev in tabs:
         cols = ["ticket_url", "source_url"] + (["organizer_url"] if len(ev.columns) == 3 else [])
         for u in pd.concat([ev[c].dropna() for c in cols]):
@@ -1028,7 +1149,6 @@ PLATFORM_PAGES = {
     "posh": r"posh\.vip/e/",
     "partiful": r"partiful\.com/e/",
     "venuepilot": r"tickets\.venuepilot\.com/e/",
-    "ticketweb_events": r"ticketweb\.com/event/",   # its search/listing pages block us (HTTP 530); event pages open
 }
 
 
@@ -1162,7 +1282,7 @@ def seatgeek(ctx: EvCtx):
         ctx.notes.append("SEATGEEK_CLIENT_ID secret not set")
         return
     ctx.loc_required = True
-    page = 1
+    page, seen_ids = 1, set()
     while not ctx.out_of_time():
         p = ctx.get("https://api.seatgeek.com/2/events", params={
             "client_id": cid, "taxonomies.name": "concert", "lat": 40.7128, "lon": -74.0060, "range": "20mi",

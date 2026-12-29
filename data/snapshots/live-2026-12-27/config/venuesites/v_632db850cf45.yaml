@@ -1,0 +1,23 @@
+# Bronx Music Hall: accepted 2026-12-21 (genre round checker, re-check after fixes).
+venue_id: v_632db850cf45
+name: Bronx Music Hall
+config_version: 2
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: date_lines
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://bronxmusichall.org/
+    date_line: '^(?P<date>[A-Z][a-z]+ \d{1,2}, \d{4})\s*·\s*(?P<time>\d{1,2}:\d{2}\s*[AP]M)$'
+    title_offset: 1
+    start_after: '^upcoming events$'
+    card_rx: <li class=.bmh-card.>          # v2: one card per show
+    ticket_link_rx: ovationtix\.com/(?!trs/)
+    doors_rx: doors open (?:at )?(\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)
+    exclude_title_all: \bword on 163rd\b|\bpoetry\b|\bslam\b   # v2: spoken-word nights
+    note: >-
+      Home page "Upcoming Events" list: "December 18, 2026 · 7:45 PM", then the title. Tickets are sold through
+      OvationTix (no collector); prices are in the blurbs and not read. Poetry slams and family events are kept;
+      v2: cards read one at a time (OvationTix link, 'Doors open at' time); spoken-word nights dropped.

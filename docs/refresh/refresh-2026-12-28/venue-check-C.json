@@ -1,0 +1,66 @@
+{
+ "v_90013d986e92": {
+  "checked": 0,
+  "right": 0,
+  "wrong": [],
+  "missed": [],
+  "not_music": [],
+  "could_not_check": [
+   "All 11 rows (date, time, title, performers, status, price) and missed shows",
+   "dice.fm/venue/xanadu-5knl: fetch failed at the site (client_error); not retried",
+   "xanadu.nyc and /cal: opened, but the fetched text listed no events"
+  ],
+  "sources": [
+   "https://xanadu.nyc/",
+   "https://www.xanadu.nyc/cal",
+   "https://developer.songkick.com/venues/4598737-xanadu-roller-arts",
+   "https://bandsintown.com/v/10446779-xanadu-roller-arts"
+  ],
+  "verdict": "cannot confirm",
+  "notes": "Songkick lists 0 upcoming concerts (address 262 Starr St). Bandsintown shows only undated-year Apr/May dates. Neither confirms nor contradicts our rows."
+ },
+ "v_f083a72427a5": {
+  "checked": 1,
+  "right": 1,
+  "wrong": [],
+  "missed": [],
+  "not_music": [],
+  "could_not_check": [
+   "13 of 14 rows",
+   "Suave Saturdays Jan 2-23 versus Jan 30 only",
+   "Missed shows in window",
+   "Dec 30 sold_out status",
+   "dice.fm venue page: stored copy of unknown date listed no events"
+  ],
+  "sources": [
+   "https://dice.fm/venue/somewhere-nowhere-nyc-g2k2",
+   "https://donyc.com/events/2026/12/30/gotham-jazz-tickets",
+   "https://www.songkick.com/fr/venues/4518697-somewhere-nowhere-nyc",
+   "https://donyc.com/events/2026/12/19/suave-saturdays-latin-inspired-sunset-party-tickets",
+   "https://app.discotech.me/events/38235119-suave-saturdays-latin-inspired-sunset-party-at-somewhere-nowhere-rooftop"
+  ],
+  "verdict": "cannot confirm",
+  "notes": "Dec 30 Gotham Jazz: date, 17:00 start and The Hot Toddies (Jazz Band) match DoNYC, which says every Wednesday, free admission (our price is blank), band sets 7:15-11pm. DoNYC's page read 'On sale' for dice tickets (page age not shown), so sold_out is unconfirmed. DoNYC's lineup tag describes an Oakland indie rock Hot Toddies: do not link that act. Songkick (stored 2026-10-17) lists The Hot Toddies on Wednesdays Oct-Nov. Suave Saturdays: opened pages show only a Dec 19 and an Aug 29 date; nothing for January, so unresolved."
+ },
+ "v_638f327ae479": {
+  "checked": 4,
+  "right": 4,
+  "wrong": [],
+  "missed": [
+   "2026-12-31 21:00 'Unveiled' (Joonbug Presents), per DoNYC",
+   "2026-12-31 21:00 'All Access Williamsburg' (Joonbug Presents), per DoNYC; may be a multi-venue pass, not opened"
+  ],
+  "not_music": [],
+  "could_not_check": [
+   "price and status on all rows",
+   "4th performer on Jan 2 (Nico) and Jan 8 (Kirfeld): DoNYC truncates to '& More!'",
+   "dice.fm/venue/unveiled-bbbek: fetch failed at the site (client_error); not retried",
+   "venue's own site not opened"
+  ],
+  "sources": [
+   "https://donyc.com/venues/unveiled"
+  ],
+  "verdict": "fix",
+  "notes": "DoNYC (stored 2026-12-28 01:03 UTC): 94 N 13th Street, Brooklyn NY 11249, inside The William Vale; same as our venue record (94 N 13th St). It lists the same Jan 2, 8, 9 and 23 nights at the same times; Jan 23 is titled 'Kiko Franco' (Solara Sounds). 'Fix' refers only to the Dec 31 gap; check those two events before adding."
+ }
+}

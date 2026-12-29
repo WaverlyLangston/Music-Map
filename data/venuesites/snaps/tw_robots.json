@@ -1,0 +1,29 @@
+{
+ "url": "https://www.ticketweb.com/robots.txt",
+ "status": 200,
+ "final_url": "https://www.ticketweb.com/robots.txt",
+ "robots_disallowed": false,
+ "raw": {
+  "User-agent": [
+   "User-agent: * Disallow: /web-client/ Disallow: /home Disallow: /ecm Disallow: /twlogin Disallow: /myaccount Disallow: /check* Disallow: /purchase* Disallow: /emptycart* Disallow: */additional-offers* Disallow: /events/ Disallow: /events/org/ Noindex: /?q=* Noindex: /checkout/ Noindex: /events/ Noindex: /events/org/ Noindex: /twlogin Noindex: /myaccount Sitemap: https://www.ticketweb.com/sitemaps/sitemap_us_upcoming_events.xml Sitemap: https://www.ticketweb.com/sitemaps/sitemap_us_venues.xml Visit-time:0900-1300 "
+  ]
+ },
+ "find": {
+  "(?:Dis)?[Aa]llow:[^\\n]*": [
+   "Disallow: /web-client/\r",
+   "Disallow: /home\r",
+   "Disallow: /ecm\r",
+   "Disallow: /twlogin\r",
+   "Disallow: /myaccount\r",
+   "Disallow: /check*\r",
+   "Disallow: /purchase*\r",
+   "Disallow: /emptycart*\r",
+   "Disallow: */additional-offers*\r",
+   "Disallow: /events/\r",
+   "Disallow: /events/org/\r"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

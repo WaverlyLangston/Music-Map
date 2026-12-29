@@ -9,7 +9,7 @@
  "status": "done",
  "records_fetched": 74880,
  "observations": 4069,
- "runtime_s": 220,
+ "runtime_s": 75,
  "notes": "",
  "stats": {
   "locations": 4069
@@ -18,10 +18,11 @@
   "fetched": 10,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786060425",
- "finished_at": "2026-12-02T01:25:30+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:35:04+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -29,6 +30,13 @@
    "observations": 4069,
    "runtime_s": 220,
    "finished_at": "2026-12-02T01:25:30+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 4069,
+   "runtime_s": 75,
+   "finished_at": "2026-12-28T00:35:04+00:00"
   }
  ]
 }

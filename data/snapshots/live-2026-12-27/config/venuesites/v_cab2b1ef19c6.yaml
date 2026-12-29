@@ -1,0 +1,23 @@
+# Kato Sake Works: round 2 phase 2 batch 1 (group A)
+venue_id: v_cab2b1ef19c6
+name: Kato Sake Works
+config_version: 4
+status: accepted
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://katosakeworks.com/events
+  price_from:
+  - excerpt
+  - body
+  include_title: \b(?:jazz|live music|jam|trio|quartet|quintet|duo|band|concert|dj)\b
+  times_from_text: true
+note: 'Squarespace events collection (mixed: tastings, cocktail labs, music). (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude title filter, venue-specific). Title pattern
+  (contract v1.2, checker-verified): Kato Sake Works: ''Jazz Night w/ Act'', ''Live Music w/ Act''; jam sessions not split.'
+title_performers:
+  patterns:
+  - ^jazz night w/\s*(?P<headliner>.+)$
+  - ^live music w/\s*(?P<headliner>.+)$

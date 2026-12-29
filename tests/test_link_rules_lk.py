@@ -161,9 +161,19 @@ def test_untrusted_unread_ticket_does_not_count_as_working():
     assert tix[0]["works"] is False
 
 
-def test_rules_are_off_by_default(monkeypatch):
+def test_rules_are_on_and_can_be_switched_off(monkeypatch):
     monkeypatch.delenv("MUSICMAP_LINK_RULES", raising=False)
-    assert LI.enabled() is False                         # config/link_rules.json: off until reviewed
+    assert LI.enabled() is True                          # config/link_rules.json, on since refresh-2026-12-28
+    monkeypatch.setenv("MUSICMAP_LINK_RULES", "0")
     assert LI.rewrite_link("https://wl.seetickets.us/event/kiwi-jr/701691") == \
         "https://wl.seetickets.us/event/kiwi-jr/701691"
     assert LI.not_event_page("https://www.ticketweb.com/search?q=x") is None
+
+
+def test_lost_subdomain_is_restored():
+    f = LI.rewrite_link
+    assert f("https://dice.fm/b53e0b6954b8?pid=717f1d8a") == "https://link.dice.fm/b53e0b6954b8?pid=717f1d8a"
+    assert f("https://jazz.org/21967/21972") == "https://ticketing.jazz.org/21967/21972"
+    assert f("https://venuepilot.com/e/x-2027-01-01-bitter-end-1a2b") == "https://tickets.venuepilot.com/e/x-2027-01-01-bitter-end-1a2b"
+    for u in ("https://dice.fm/event/2ol37m-roger-eno-tickets", "https://jazz.org/concert/folk-blues", "https://dice.fm/venue/xanadu-5knl"):
+        assert f(u) == u

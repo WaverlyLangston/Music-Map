@@ -1,0 +1,181 @@
+
+===== nycnoise =====
+{
+ "source": "nycnoise",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://nyc-noise.com/",
+ "found_how": "web search (experimental/DIY calendar)",
+ "method": "html (month page: one div.event per show: time, artists, venue, area, notes, access, ticket link)",
+ "robots": {
+  "nyc-noise.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5,
+ "notes": "",
+ "stats": {
+  "requests": 3,
+  "seen": 483,
+  "dropped_date_outside_window": 318,
+  "kept": 165,
+  "scope_keep": 155,
+  "scope_borderline": 10
+ },
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:53:05+00:00"
+}
+----- nycnoise done in 5s
+[commit] events: nycnoise (run 52197961021)
+
+===== clubfreetime =====
+{
+ "source": "clubfreetime",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts",
+ "found_how": "web search",
+ "method": "jsonld (free-event category pages)",
+ "robots": {
+  "www.clubfreetime.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 133,
+ "notes": "",
+ "stats": {
+  "requests": 68,
+  "seen": 107,
+  "kept": 106,
+  "scope_borderline": 18,
+  "scope_keep": 88,
+  "dropped_scope": 1,
+  "dropped_scope_always_out_karaoke": 1,
+  "image_ocr": {
+   "queued": 106,
+   "processed": 60,
+   "with_performers": 0,
+   "skipped_seen": 46,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 8,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:55:20+00:00"
+}
+----- clubfreetime done in 133s
+[commit] events: clubfreetime (run 52197961021)
+
+===== salsavida =====
+{
+ "source": "salsavida",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.salsavida.com/guides/new-york/new-york-city/calendar/",
+ "found_how": "web search (Latin/salsa calendar)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "www.salsavida.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 16,
+ "notes": "",
+ "stats": {
+  "requests": 9,
+  "seen": 24,
+  "kept": 17,
+  "scope_keep": 16,
+  "scope_borderline": 1,
+  "dup_in_run": 7,
+  "image_ocr": {
+   "queued": 17,
+   "processed": 8,
+   "with_performers": 2,
+   "skipped_seen": 9,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:55:38+00:00"
+}
+----- salsavida done in 16s
+[commit] events: salsavida (run 52197961021)
+
+===== allevents =====
+{
+ "source": "allevents",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://allevents.in/new%20york/music",
+ "found_how": "web search (aggregators)",
+ "method": "jsonld (city music listing, 15 events per page, paged until empty; NYC kept by address)",
+ "robots": {
+  "allevents.in": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 1539,
+ "notes": "",
+ "stats": {
+  "requests": 783,
+  "seen": 2590,
+  "kept": 1867,
+  "scope_keep": 1825,
+  "scope_borderline": 42,
+  "pages": 183,
+  "dropped_scope": 57,
+  "dropped_scope_generic_dj_without_live_music": 22,
+  "dup_in_run": 15,
+  "dropped_scope_always_out_karaoke": 25,
+  "dropped_date_outside_window": 651,
+  "dropped_scope_exclusion_signals_without_live_music": 8,
+  "dropped_scope_always_out_dueling_pianos": 2,
+  "image_ocr": {
+   "queued": 1867,
+   "processed": 519,
+   "with_performers": 158,
+   "skipped_seen": 0,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 183,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T01:21:19+00:00"
+}
+----- allevents done in 1539s
+[commit] events: allevents (run 52197961021)

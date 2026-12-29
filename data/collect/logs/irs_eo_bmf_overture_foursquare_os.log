@@ -1,0 +1,82 @@
+
+===== irs_eo_bmf =====
+{
+ "source": "irs_eo_bmf",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://www.irs.gov/pub/irs-soi/eo_ny.csv",
+ "method": "IRS Exempt Organizations BMF (NY file), NYC ZIPs, NTEE A2x/A5x/A6x",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 125979,
+ "observations": 4280,
+ "runtime_s": 2,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:16+00:00"
+}
+----- irs_eo_bmf done in 2s
+[commit] collect: irs_eo_bmf (run 52194347388)
+
+===== overture =====
+Downloading: 0 rows [00:00, ? rows/s]Downloading: 1690 rows [00:00, 3395.16 rows/s]Downloading: 13699 rows [00:00, 29364.10 rows/s]Downloading: 48827 rows [00:00, 105218.45 rows/s]Downloading: 90160 rows [00:00, 179499.58 rows/s]Downloading: 132840 rows [00:00, 237436.23 rows/s]Downloading: 174307 rows [00:01, 281714.45 rows/s]Downloading: 219556 rows [00:01, 318647.42 rows/s]Downloading: 271479 rows [00:01, 347760.39 rows/s]Downloading: 319479 rows [00:01, 364399.03 rows/s]Downloading: 365010 rows [00:01, 374950.17 rows/s]Downloading: 408819 rows [00:01, 377508.65 rows/s]Downloading: 452817 rows [00:01, 381814.31 rows/s]Downloading: 509518 rows [00:01, 388373.50 rows/s]Downloading: 550194 rows [00:01, 391646.68 rows/s]Downloading: 598541 rows [00:02, 386828.17 rows/s]Downloading: 639271 rows [00:02, 389241.78 rows/s]Downloading: 682024 rows [00:02, 386032.30 rows/s]Downloading: 722824 rows [00:02, 388804.62 rows/s]Downloading: 768453 rows [00:02, 391940.05 rows/s]Downloading: 784066 rows [00:02, 302917.48 rows/s]
+State saved to /home/runner/work/Music-Map/Music-Map/data/collect_tmp/overture_nyc.parquet.state
+{
+ "source": "overture",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://docs.overturemaps.org/guides/places/",
+ "method": "overturemaps CLI download (NYC bbox, type=place), keep music-plausible categories",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 784066,
+ "observations": 85900,
+ "runtime_s": 80,
+ "notes": "overture columns: ['addresses', 'basic_category', 'bbox', 'brand', 'confidence', 'emails', 'geometry', 'id', 'names', 'operating_status', 'phones', 'socials', 'sources', 'taxonomy', 'version', 'websites']",
+ "stats": {
+  "kept": 85900
+ },
+ "fetch": {},
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:13+00:00"
+}
+----- overture done in 80s
+[commit] collect: overture (run 52194347388)
+
+===== foursquare_os =====
+{
+ "source": "foursquare_os",
+ "shard": null,
+ "source_type": "open_data",
+ "group": "B",
+ "url": "https://opensource.foursquare.com/os-places/",
+ "method": "anonymous S3 (public bucket) parquet via DuckDB httpfs; NYC bbox + NYC ZCTAs; music-plausible categories",
+ "robots": "n/a",
+ "status": "skipped",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "anonymous S3 bucket lists no releases (KeyCount 0); FSQ OS Places now needs a Hugging Face account (gated) -> skipped per no-account rule",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:25:24+00:00"
+}
+----- foursquare_os done in 0s
+[commit] collect: foursquare_os (run 52194347388)

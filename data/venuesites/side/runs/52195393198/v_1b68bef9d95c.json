@@ -1,0 +1,57 @@
+{
+ "run_id": "52195393198",
+ "venue_id": "v_1b68bef9d95c",
+ "name": "Apollo Theater",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-28T00:32:17.370507+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 2,
+  "pages_with_act_links": 2,
+  "act_link_kinds": {
+   "youtube.com": 3,
+   "twitter.com": 2,
+   "tiktok.com": 1,
+   "x.com": 1,
+   "facebook.com": 1,
+   "instagram.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": [
+  "apollo_events: run 2027-01-28..2027-02-06 left out ps://www.apollotheater.org/event/the-fire-this-time-festival"
+ ],
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "apollo_events",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 2,
+ "bytes": 312010,
+ "seconds": 2.3,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 2
+ },
+ "errors": [],
+ "health_flags": [
+  "no_in_window_events"
+ ]
+}

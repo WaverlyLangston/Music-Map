@@ -28,6 +28,7 @@ from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay.common import OBS, OUT
 
 LC_DIR = OUT / "link_checks"
+GONE = (404, 410)                  # the only answers that mean "this page is gone" (LS1)
 BLOCK_RX = re.compile(r"(cf-chl|challenge-platform|captcha|access denied|attention required|are you a robot|"
                       r"px-captcha|perimeterx|datadome|request unsuccessful|incapsula)", re.I)
 UA = config.USER_AGENT.replace("respects robots.txt", "light link check, 2 s per host")
@@ -87,9 +88,11 @@ def check(sess: requests.Session, url: str) -> dict:
     rec["content_type"] = r.headers.get("content-type", "")[:80]
     body = r.text if "html" in rec["content_type"] or "json" in rec["content_type"] or not rec["content_type"] else ""
     if r.status_code in (401, 403, 429, 503) or (body and r.status_code >= 400 and BLOCK_RX.search(body[:5000])):
-        rec["outcome"] = "blocked" if (r.status_code in (403, 429) or BLOCK_RX.search(body[:5000])) else "dead"
-    elif r.status_code >= 400:
+        rec["outcome"] = "blocked" if (r.status_code in (403, 429) or BLOCK_RX.search(body[:5000])) else "error"
+    elif r.status_code in GONE:
         rec["outcome"] = "dead"
+    elif r.status_code >= 400:        # LS1: a server error or a refusal says nothing about the show: unchecked, not dead
+        rec["outcome"] = "error"
     elif BLOCK_RX.search(body[:3000]) and len(body) < 20000:
         rec["outcome"] = "blocked"
     else:
@@ -132,6 +135,10 @@ def linkcheck(spec: str):
         prev = pd.read_parquet(out_p)
         rows = prev.to_dict("records")
         done = set(prev["canon"])
+    for q in LC_DIR.glob("part_*.parquet"):      # a link can sit in another shard's file from an earlier check of this run
+        if q != out_p:
+            c = pd.read_parquet(q, columns=["canon", "outcome"])
+            done |= set(c.canon[c.outcome.isin(["live", "redirected", "dead"])])
     deadline = float(os.environ.get("ED_DEADLINE", time.time() + 5 * 3600))
     sess = requests.Session()
     sess.headers.update({"User-Agent": UA, "Accept-Language": "en-US,en;q=0.8",

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event–venue check map</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: plain QA instrument. IDEA: a proofing sheet. PICTURE: the map itself. COLOUR: grey ZCTA base, 3 flag hues. TYPE: system sans. LAYOUT: bar on top, map fills. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f6,#15171a);--ink:light-dark(#15171a,#e9eaec);--mute:light-dark(#5d636b,#9aa1a9);--land:light-dark(#ffffff,#22262b);--edge:light-dark(#c9cdd2,#3a4047)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:12px max(3vw,14px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-bottom:1px solid var(--edge)}
+h1{font-size:19px;margin:0;font-weight:650}
+.k{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.k label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.k input{width:18px;height:18px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #0006}
+.note{color:var(--mute);font-size:13px;flex-basis:100%}
+#map{flex:1;min-height:420px;background:var(--bg)}
+.leaflet-container{background:var(--bg);font:inherit}
+.leaflet-popup-content{font-size:13px;line-height:1.4;max-width:300px}
+.leaflet-popup-content b{font-size:14px}
+.leaflet-popup-content ul{padding-left:16px;margin:4px 0}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--land);color:var(--ink)}
+</style>
+<header>
+<h1>Event–venue links, December 2026</h1>
+<div class="k" id="k">
+<label><input type="checkbox" data-l="clean" checked><span class="dot" style="background:#1f9d55"></span>Clean <span id="n-clean"></span></label>
+<label><input type="checkbox" data-l="distance" checked><span class="dot" style="background:#e5484d"></span>Distance flag <span id="n-distance"></span></label>
+<label><input type="checkbox" data-l="other" checked><span class="dot" style="background:#f5a524"></span>Other flag <span id="n-other"></span></label>
+<label><input type="checkbox" data-l="unmatched"><span class="dot" style="background:#7c66dc"></span>Unmatched: top candidate <span id="n-unmatched"></span></label>
+</div>
+<div class="note" id="status">Loading points…  Basemap is ZIP-code areas (no street tiles). Click a dot for event, venue, signals and distance.</div>
+</header>
+<div id="map"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const col={clean:'#1f9d55',distance:'#e5484d',other:'#f5a524',unmatched:'#7c66dc'};
+const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([40.72,-73.96],12);
+const layers={clean:L.layerGroup(),distance:L.layerGroup(),other:L.layerGroup(),unmatched:L.layerGroup()};
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+Promise.all([fetch('zcta.json').then(r=>r.json()),fetch('data.json').then(r=>r.json())]).then(([z,d])=>{
+  L.geoJSON(z,{style:()=>({color:dark()?'#3a4047':'#c9cdd2',weight:1,fillColor:dark()?'#22262b':'#ffffff',fillOpacity:1}),interactive:false}).addTo(map);
+  const cnt={clean:0,distance:0,other:0,unmatched:0};
+  // jitter points that share one pin so a venue's many events stay clickable
+  const seen={};
+  const jit=(la,lo)=>{const k=la+','+lo;const i=seen[k]=(seen[k]||0)+1;if(i===1)return[la,lo];const a=i*2.4,r=0.00004*Math.sqrt(i);return[la+r*Math.sin(a),lo+r*Math.cos(a)*1.3]};
+  for(const p of d.points){
+    const [la,lo,cls,ev,dt,vn,va,sig,dist,fl,eid,vid]=p;cnt[cls]++;
+    const m=L.circleMarker(jit(la,lo),{radius:5,color:'#0008',weight:.6,fillColor:col[cls],fillOpacity:.9});
+    m.bindPopup(`<b>${esc(ev)}</b><br>${esc(dt)}<br><br><b>${esc(vn)}</b><br>${esc(va)}<br>`+
+      `Distance from event geocode: ${dist==null?'no event geocode':esc(dist)+' m'}<br>${fl?'Flags: '+esc(fl)+'<br>':''}`+
+      `Signals:<ul>${sig.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul><small>${esc(eid)} → ${esc(vid)}</small>`);
+    m.addTo(layers[cls]);
+  }
+  for(const u of d.unmatched){
+    const [la,lo,ev,dt,vn,va,reason,det,names,sig,elig,eid]=u;cnt.unmatched++;
+    const m=L.circleMarker(jit(la,lo),{radius:5,color:'#0008',weight:.6,fillColor:col.unmatched,fillOpacity:.85});
+    m.bindPopup(`<b>${esc(ev)}</b><br>${esc(dt)}<br>Event says: ${esc(names.join(' / '))}<br><br>`+
+      `Top candidate: <b>${esc(vn)}</b><br>${esc(va)}<br>Eligible: ${elig?'yes':'no'} · signals: ${esc(sig||'none')}<br>`+
+      `Not mapped: <b>${esc(reason)}</b><br>${esc(det)}<br><small>${esc(eid)}</small>`);
+    m.addTo(layers.unmatched);
+  }
+  for(const k in cnt)document.getElementById('n-'+k).textContent='('+cnt[k]+')';
+  for(const k of ['clean','distance','other'])layers[k].addTo(map);
+  document.getElementById('status').textContent='Dots sharing one venue are fanned out slightly. "Other flag" is mostly NYC Jazz Record listings matched through its Club Directory (no event geocode). Basemap: ZIP-code areas.';
+}).catch(e=>{document.getElementById('status').textContent='Could not load data: '+e.message});
+document.getElementById('k').addEventListener('change',e=>{const l=layers[e.target.dataset.l];if(!l)return;e.target.checked?l.addTo(map):map.removeLayer(l)});
+}
+</script>
+</body></html>

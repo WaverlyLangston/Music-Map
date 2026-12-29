@@ -1,0 +1,44 @@
+{
+ "run_id": "50720525964",
+ "venue_id": "v_cfbe73ff4553",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-21T03:24:23.860226+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "tribe",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 1,
+ "bytes": 114,
+ "seconds": 1.1,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "404": 1
+ },
+ "errors": [
+  "404 https://www.gottscheerhall.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2027-01-01+00%3A00%3A00&end_"
+ ],
+ "health_flags": [
+  "no_in_window_events",
+  "http_non200 1"
+ ]
+}

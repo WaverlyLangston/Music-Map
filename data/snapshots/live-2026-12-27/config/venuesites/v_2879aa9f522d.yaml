@@ -1,0 +1,16 @@
+# pinkFROG cafe: round 2 phase 2 batch 2 (group A)
+venue_id: v_2879aa9f522d
+name: pinkFROG cafe
+config_version: 2
+status: deferred
+min_interval: 2
+sources:
+- adapter: eventbrite_org
+  tier: 2
+  url_role: third_party_listing
+  organizer_id: '82146497283'
+  organizer_url: https://www.eventbrite.com/o/pinkfrog-cafe-82146497283
+  charge_from_page: true
+  include_title: \b(?:jam|live music|concert|jazz|open mic|band)\b
+note: 'Eventbrite organizer linked from the venue site. (round 2 phase 2 batch 2) Mixed programming (meetups, games): music nights kept by title. Deferred: the venue''s own events page lists music not on
+  its Eventbrite organizer (checker 2026-12-11).'

@@ -1,0 +1,23 @@
+# Freddy's Bar: round 2 phase 2 batch 1 (group A)
+venue_id: v_ee9d98a75ed1
+name: Freddy's Bar
+config_version: 5     # v5: 'Nose - Music' is the act Nose (Waverly, 2026-12-17)
+status: accepted
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://freddysbar.com/events
+  price_from:
+  - excerpt
+  - body
+  exclude_title_all: \b(?:promo|paint|private party|comedy|movie|burlesque|laughs|pole before dark|karaoke|film screening|cinema|writers studio|reading series|game night|happiness exchange|parties in front|party
+    in the frontroom|paintings|new material night|solstice holiday)\b
+  times_from_text: true
+note: 'Squarespace events collection. (round 2 phase 2 batch 1) Mixed programming: only music nights kept (include/exclude title filter, venue-specific).'
+title_performers:
+  patterns:
+  - ^(?P<headliner>.+?)\s+[-–—]\s+music$
+  sep: \s*(?:,|\s/\s)\s*

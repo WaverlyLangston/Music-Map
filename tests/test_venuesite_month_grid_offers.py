@@ -50,3 +50,10 @@ def test_offers_roster_lines():
     assert [(p["name"], p["role"]) for p in out["performers"]] == [
         ("Benjamin Pawlak", "headliner"), ("Julian Gonzalez", "band"), ("Hava Polinsky", "band")]
     assert out["price_min"] == 35
+
+
+def test_roster_and_age_together():
+    """A roster line must not overwrite the event the age text is read from (Kaufman, 2026-12-28)."""
+    cfg = {"offers": {"roster": True, "age": r"for ages \d+"}}
+    it = {"title": "Benjamin Pawlak Three Sonatas", "date": AD.WINDOW_START.isoformat(), "event_url": "https://e/1"}
+    assert MG._offers_pass(_CtxR(), cfg, [it])[0]["performers"]

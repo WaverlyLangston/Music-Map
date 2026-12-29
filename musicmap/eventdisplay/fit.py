@@ -318,16 +318,20 @@ def title_head(t: str) -> str:
 
 
 def comedy_names(obs: pd.DataFrame, perf: pd.DataFrame) -> set:
-    """CG1: names on comedy-flagged listings (an exclusion signal, or a comedy category / genre / tag)."""
+    """CG1: names whose listings are mostly comedy-flagged (an exclusion signal, or a comedy category / genre / tag)."""
     from musicmap.eventdisplay.text import key as _key
     blob = (obs["category_raw"].fillna("").astype(str) + " " + obs["genre_raw"].fillna("").astype(str) + " "
             + obs["tags_raw"].fillna("").astype(str))
     flag = obs["exclusion_signals"].astype(str).str.contains("comedy") | blob.str.contains(r"\bcomedy\b", case=False)
-    ids = set(obs.loc[flag, "obs_id"])
-    names = {title_head(t) for t in obs.loc[flag, "title"].dropna()}
+    # a listing's names: its title head and its acts. A musician whose show once mentions improv or comedy is not a
+    # comedian: most of the listings that name the act must be comedy (2026-12-28: Wendy Eisenberg, Nate Wooley)
+    pairs = [(o, title_head(t)) for o, t in zip(obs["obs_id"], obs["title"]) if isinstance(t, str)]
     if len(perf):
-        names |= {_key(n) for n in perf.loc[perf["obs_id"].isin(ids), "name_raw"].dropna()}
-    return {n for n in names if len(n) >= 5}
+        pairs += [(o, _key(n)) for o, n in zip(perf["obs_id"], perf["name_raw"]) if isinstance(n, str)]
+    d = pd.DataFrame(pairs, columns=["obs_id", "name"]).drop_duplicates()
+    d["comedy"] = d.obs_id.isin(set(obs.loc[flag, "obs_id"]))
+    share = d[d.name.str.len() >= 5].groupby("name").comedy.mean()
+    return set(share.index[share > 0.5])
 
 
 def comedy_guard(g, pf) -> str | None:

@@ -3,7 +3,7 @@
  "final_url": "https://ra.co/graphql#{\"operationName\": \"GET_EVENT_LISTINGS\", \"query\": \"query GET_EVENT_LISTINGS($filters: FilterInputDtoInput, $pageSize: Int, $page: Int) { eventListings(filters: $filters, pageSize: $pageSize, page: $page) { data { id listingDate event { id title date startTime } } totalResults } }\", \"variables\": {\"filters\": {\"areas\": {\"eq\": 8}, \"listingDate\": {\"gte\": \"2026-12-03\", \"lte\": \"2026-12-10\"}}, \"page\": 1, \"pageSize\": 20}}",
  "status": 200,
  "content_type": "application/json; charset=utf-8",
- "bytes": 4084,
+ "bytes": 4094,
  "blocked": null,
  "json_shape": {
   "data": {
@@ -12,10 +12,10 @@
      20,
      "dict"
     ],
-    "totalResults": 250
+    "totalResults": 271
    }
   }
  },
  "robots": "allowed",
- "probed_at": "2026-12-03T02:15:33+00:00"
+ "probed_at": "2026-12-28T20:09:22+00:00"
 }

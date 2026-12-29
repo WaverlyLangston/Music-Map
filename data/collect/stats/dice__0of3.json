@@ -7,22 +7,23 @@
  "method": "browse page __NEXT_DATA__ + every venue page in the venue sitemap, NYC kept by city/address/coords",
  "robots": "allowed",
  "status": "done",
- "records_fetched": 2150,
- "observations": 232,
- "runtime_s": 4370,
+ "records_fetched": 2229,
+ "observations": 233,
+ "runtime_s": 4533,
  "notes": "",
  "stats": {
-  "sitemap_venues": 6450,
-  "nyc_venues_kept": 231
+  "sitemap_venues": 6687,
+  "nyc_venues_kept": 232
  },
  "fetch": {
-  "fetched": 2185,
+  "fetched": 2265,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46784784771",
- "finished_at": "2026-12-02T02:21:55+00:00",
+ "run_id": "52210558443",
+ "finished_at": "2026-12-28T04:15:09+00:00",
  "history": [
   {
    "run_id": "46784784771",
@@ -30,6 +31,20 @@
    "observations": 232,
    "runtime_s": 4370,
    "finished_at": "2026-12-02T02:21:55+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "error",
+   "observations": 0,
+   "runtime_s": 0,
+   "finished_at": "2026-12-28T00:22:58+00:00"
+  },
+  {
+   "run_id": "52210558443",
+   "status": "done",
+   "observations": 233,
+   "runtime_s": 4533,
+   "finished_at": "2026-12-28T04:15:09+00:00"
   }
  ]
 }

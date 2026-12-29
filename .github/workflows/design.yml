@@ -12,6 +12,9 @@ permissions:
   contents: write
 jobs:
   osm:
+    # Only on instruction: started by hand, or by a "trigger design@<branch>:" commit pushed to that branch.
+    # A merge that merely carries triggers/design.txt along is skipped (docs/processes.md).
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, format('trigger design@{0}:', github.ref_name))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

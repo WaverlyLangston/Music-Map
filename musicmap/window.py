@@ -48,3 +48,24 @@ def label() -> str:
     """'2026-12' for one whole month, else '2027-01_2027-02'."""
     m = [f"{y}-{mo:02d}" for y, mo in months()]
     return m[0] if len(m) == 1 else f"{m[0]}_{m[-1]}"
+
+
+_WD = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+
+
+def year_for(month: int, day: int, weekday: str | None = None) -> int:
+    """The year of a date printed without one ("Fri Jan 15"). The window can span New Year, so its first year is not
+    always right: a year whose date falls on the printed weekday wins; then a date inside the window; then the one
+    nearest to the window (November before a window starting December 27 is the past one)."""
+    c = []
+    for y in range(START.year - 1, END.year + 1):
+        try:
+            c.append(date(y, month, day))
+        except ValueError:      # February 29
+            continue
+    if not c:
+        return START.year
+    wd = _WD.get((weekday or "")[:3].lower())
+    fit = [d for d in c if wd is not None and d.weekday() == wd] or c
+    gap = lambda d: 0 if contains(d) else min(abs((d - START).days), abs((d - END).days))
+    return min(fit, key=gap).year

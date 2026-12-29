@@ -89,7 +89,9 @@ def items_events(j, page_url: str, fetched_at: str | None) -> list[dict]:
         en = _local(c.get("endDate"), c.get("timeZoneId"))
         hidden = (e.get("eventDisplaySettings") or {}).get("hideEventDetailsPage")
         url = None if hidden or not e.get("slug") else urljoin(page_url, f"/event-details/{e['slug']}")
-        out.append(_item(_txt(e.get("title")), st, en, e["id"], url or page_url, None,
+        ext = ((e.get("registration") or {}).get("external") or {}).get("registration")   # tickets sold elsewhere
+        out.append(_item(_txt(e.get("title")), st, en, e["id"], url or page_url,
+                         ext if isinstance(ext, str) and ext.startswith("http") else None,
                          _txt(e.get("description"))[:600], "cancelled" if e.get("status") == 3 else None,
                          page_url, fetched_at, {"wix_event_slug": e.get("slug")}))
     return out

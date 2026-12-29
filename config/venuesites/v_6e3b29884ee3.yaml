@@ -1,0 +1,21 @@
+# Moved from sidework 2026-12-28 (refresh-2026-12-28, approved by Waverly; checked against the venue site).
+venue_id: v_6e3b29884ee3
+name: Trinity Lutheran Church
+config_version: 3
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: text_lines
+    tier: 2
+    url_role: venue_calendar
+    urls:
+      - https://www.trinitylutheransi.org/music-and-arts
+    date_line: '^(?P<rest>.+?)\s+[–—-]\s+(?P<date>(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,\s+[a-z]+,?\s+\d{1,2})\s+at\s+(?P<time>\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?)$'
+    near: {after: 5, price_rx: '((?:admission|tickets? from|donation|free\b).*\$?\d*.*|\$\d+ admission)', link_rx: 'eventbrite\.com/e/|5bmf\.org'}
+    start_after: '^concerts at trinity'
+    title_performers:
+      patterns: ['(?:^|/)(?P<headliner>[^/]*\b(?:Band|Quartet|Quintet|Trio|Duo|Ensemble|Orchestra|Choir|Singers|Chorus|Chorale)\b[^/]*)$']
+    note: >-
+      Wix site (Staten Island); the "Concerts at Trinity" season is plain text, one line per concert ("Wonder & Light -
+      Saturday, December 19 at 4pm"), not the Wix Events app. v2: time, admission line and ticket link; also reads
+      "Other great music opportunities" ("New Amsterdam String Band - Sunday, February, 7 at 4pm").

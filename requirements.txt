@@ -1,3 +1,6 @@
 # Local stages (dedupe, display) on top of what the Actions collectors need.
 -r requirements-collect.txt
-splink>=4.0
+splink>=5.0
+jellyfish>=1.0
+scikit-learn>=1.5
+geopandas>=1.0

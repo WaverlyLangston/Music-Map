@@ -1,0 +1,35 @@
+
+===== posh =====
+{
+ "source": "posh",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "posh\\.vip/e/",
+ "found_how": "ticket links captured by other sources and the venue crawl",
+ "method": "jsonld / embedded_json on event pages linked from other sources",
+ "robots": {
+  "posh.vip": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 59,
+ "notes": "",
+ "stats": {
+  "urls": 30,
+  "requests": 30,
+  "seen": 30,
+  "dropped_no_date": 30
+ },
+ "fetch": {
+  "fetched": 30,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47031342595",
+ "finished_at": "2026-12-03T03:57:06+00:00"
+}
+----- posh done in 59s
+[commit] events: posh (run 47031342595)

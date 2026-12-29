@@ -1,0 +1,17 @@
+# vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
+venue_id: v_f075173dd134
+name: Williamsburg Music Center
+config_version: 2
+status: accepted
+min_interval: 2
+sources:
+- adapter: eventbrite_org
+  tier: 2
+  url_role: third_party_listing
+  organizer_id: '31132968871'
+  organizer_url: https://www.eventbrite.com/o/31132968871
+  charge_from_page: true
+  series: true
+note: 'The venue''s own page (wmcjazz.com/buy-tickets, GoDaddy) lists its shows with Eventbrite links sold by this
+  organizer (Williamsburg Music Center). Accepted 2026-12-21 after Waverly''s rule: a multi-venue festival pass
+  sold elsewhere (Jan 16 NYC Winter Jazzfest on VenuePilot) is not a venue event and doesn''t count for recall.'

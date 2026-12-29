@@ -4,6 +4,7 @@
 #   jobs are space-separated (run in parallel); steps inside a job joined by '+'; words inside a step by ','
 set -e
 cd "$(dirname "$0")/.."
+BR=$(git rev-parse --abbrev-ref HEAD); [ "$BR" != HEAD ] || { echo "detached HEAD: check out main or the run branch"; exit 1; }   # jobs run on, and write to, this branch
 # Two runs that collect the same venue overwrite each other's rows (each commits its own copy of the venue's file;
 # happened 2026-12-16). Stop while another run is going; FORCE=1 when the venue ids don't overlap.
 if [ -z "$FORCE" ]; then
@@ -12,9 +13,9 @@ if [ -z "$FORCE" ]; then
 fi
 { echo "$1"; echo "(First line = jobs for the venuesites workflow. $(date -u +%FT%TZ))"; } > triggers/venuesites.txt
 git add -A triggers/
-git commit -qm "trigger venuesites: $1" -- triggers/
-git pull -q --rebase --autostash -X theirs origin main
-git push -q origin HEAD:main      # set -e: a failed pull or push stops here instead of reporting "pushed"
+git commit -qm "trigger venuesites@$BR: $1" -- triggers/
+git pull -q --rebase --autostash -X theirs origin "$BR"
+git push -q origin "HEAD:$BR"      # set -e: a failed pull or push stops here instead of reporting "pushed"
 SHA=$(git rev-parse HEAD); echo "pushed $SHA"
 [ "$2" = "--wait" ] || exit 0
 API=https://api.github.com/repos/WaverlyLangston/Music-Map/actions/runs
@@ -24,4 +25,4 @@ for i in $(seq 1 240); do
   echo "$(date +%T) $L"
   case "$L" in completed*) break;; esac
 done
-git pull -q --rebase --autostash -X theirs origin main
+git pull -q --rebase --autostash -X theirs origin "$BR"

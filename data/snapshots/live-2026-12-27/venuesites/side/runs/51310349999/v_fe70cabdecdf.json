@@ -1,0 +1,48 @@
+{
+ "run_id": "51310349999",
+ "venue_id": "v_fe70cabdecdf",
+ "name": "The Stone",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-23T10:33:44.132388+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 0,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "stone_calendar",
+   "items": 0,
+   "obs": 0,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [],
+ "requests": 2,
+ "bytes": 4830,
+ "seconds": 2.5,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "429": 2
+ },
+ "errors": [
+  "stone_calendar: no page month=1",
+  "stone_calendar: no page month=2"
+ ],
+ "health_flags": [
+  "count_drop 33->0",
+  "alarm_zero 33->0",
+  "no_in_window_events",
+  "http_non200 2"
+ ]
+}

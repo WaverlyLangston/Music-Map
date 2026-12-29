@@ -2,7 +2,7 @@
 venue_id: v_08435fd0cd15
 name: Five Spot Jazz
 config_version: 4
-status: accepted
+status: failed          # 2026-12-29: site rebuilt, shows now load from SquadUP (robots disallows, bot check); docs/venuesites/collector-review.md
 min_interval: 2
 poster_ocr: true          # weekly show poster -> music cover by weekday (tesseract in Actions)
 expected_cover: {mon: 0, tue: 20, wed: 20, thu: 20, fri: 30, sat: 30, sun: 30}   # Waverly's pattern: cross-check only

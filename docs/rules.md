@@ -55,6 +55,10 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | V8 | T | Show thresholds: name 0.68, address 0.70, phone 0.75, website 0.75, pin 0.70. | `data/display/review/thresholds.json` | 2026-12-03 |
 | V9 | F | Privacy: a DIY "DM for address" withholds the address (borough only, no pin). Organisation-only venues whose only addresses come from registries are not shown. Person names are not shown as venue names. | `musicmap/display/` | 2026-12-03 |
 | V10 | D | Core venue = open music candidate with a confident name, address and pin. | `musicmap/core.py` | 2026-12-05 |
+| VC1 | F | A shown name, address (with its pin), phone or website stays when a rebuild shows nothing or something it trusts less. A value the rebuild trusts at least as much replaces it. | `musicmap/display/carry.py` | 2026-12-28 |
+| VC2 | F | A venue whose name and address were shown before stays a music venue and stays in the display table. | `musicmap/display/carry.py` | 2026-12-28 |
+| VC3 | F | A venue with upcoming shows is open: its accepted reader lists some, or two or more listing sites do. | `musicmap/display/carry.py` | 2026-12-28 |
+| VC4 | F | The word "closed" on a page or in an article does not close a venue by itself; lapsed licences and "permanently closed" records do. Changes under VC1-VC4 are listed in `data/display/review/carried.csv`. | `musicmap/display/carry.py` | 2026-12-28 |
 
 ## E — Events ([docs/events/](events/README.md))
 
@@ -63,6 +67,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | Id | Kind | Rule | Where | Since |
 |---|---|---|---|---|
 | M1–M10 | D/F | **What counts as a music event**: live music of any genre or size is in (M1); karaoke, dueling pianos and trivia are always out (M2); comedy is out (M3); theatre is out (M4); DJs count only if vinyl or composer DJs, or with live music (M5); classes, talks, screenings and markets are out (M6); five boroughs only (M7); grey areas such as Nutcracker, opera and carol sings are borderline, kept but not shown (M8); collect broadly (M9); the map shows `fit` (≥0.95) and `likely_fit` (≥0.86) events with a confident date, venue name, event name and performers (M10). M10's exceptions are ES10–ES12. Open mics and jam sessions count as music (M1). The full table is in [events/music-scope.md](events/music-scope.md). | `musicmap/eventscope.py` | v2 2026-12-03 |
+| CG1 | F | An act counts as a comedian only when most of the listings that name it are comedy; one mention of improv or comedy in a musician's listing does not hold back their other shows. | `eventdisplay/fit.py comedy_names()` | 2026-12-28 |
 | E1 | F | Aggregators, ticketing platforms, editorial calendars, government permit data and, since 2026-12-08, accepted venue websites (VS0). Each source's records are kept separately. | `musicmap/events/collectors.py` | 2026-12-02 |
 | E2 | D | Ticket sellers ("selling platforms"): Dice, Eventbrite (site and API), Resident Advisor, Humanitix, Partiful and TicketWeb event pages (`ticketweb_events`), plus any fetched page whose host is a primary seller (Ticketmaster, AXS, SeeTickets, Etix, Tixr, KYD, VenuePilot …). | `musicmap/eventdisplay/common.py` `SELLERS`, `linkinfo.py` `tier()` | 2026-12-04; TicketWeb 2026-12-07 |
 | E3 | F | TicketWeb's search and venue pages block us (HTTP 530), so TicketWeb is collected by opening every TicketWeb event link that other sources give (the same as Opendate, Posh, Partiful, VenuePilot and Humanitix pages). Page-title boilerplate ("Tickets for X \| TicketWeb - Venue …") is stripped from the name. | `collectors.py` `PLATFORM_PAGES` | 2026-12-07 |
@@ -84,6 +89,9 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | ED5 | D | After-midnight starts belong to the previous night: before 5 am when events are merged, before 6 am in the app's file and on the map. No show has started between 5 and 6 am so far. An exact 00:00 is date-only. | `eventdedupe/prep.py`, `eventdisplay/linkinfo.py` `night_of` | 2026-12-03 |
 | ED7 | D | An instrument is not an identity: two guitarists on one bill are two people. | `eventdedupe/prep.py` | 2026-12-18 |
 | ED8 | D | **A run of nights, duplicates:** when two sites' listings of a show were joined with confidence on one night, the same two listings (same venue, same titles) are joined on the run's other nights, if the starts are equal or one is missing. Pairs a rule has separated stay apart. | `eventdedupe/cluster.py` `run_twins()` | 2026-12-20 (Waverly) |
+| ED9 | D | **Dates must agree for a match (Waverly):** listings that name different nights are never one event, even with a shared link. Both sides are flagged and stay off the map unless a ticket page confirms the date. When one source lists both nights it is a run of two shows, not a disagreement. | `eventdedupe/cluster.py`, `merge.py`; `eventdisplay/build.py choose_date()` | 2026-12-28 |
+| ED9b | F | A show only Songkick lists, at 2-7 am, has no confirmed date. | `eventdisplay/build.py choose_date()` | 2026-12-28 |
+| ED10 | D | **Link check before matching (Waverly):** each listing is live, dead or unchecked (LS1–LS3, [link-rules.md](events/link-rules.md)); only live and unchecked listings count as support. Unchecked is unknown, not dead. | `eventdisplay/linkstate.py`, `eventdedupe/prep.py` | 2026-12-28 |
 
 ### Display ([3-display/methods.md](events/3-display/methods.md))
 
@@ -106,7 +114,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | P5 | F | **Price disagreement** (sellers disagree with each other, or non-seller prices that don't agree under P3): no price is shown and the event goes on the review list. "Free" next to another source's price is shown as Free and listed for review. | `_price_rule()`, `build.py` main | 2026-12-07 |
 | P6 | S | Price display: "$15", "$15–20", "$15+", "$15 adv / $20 door", "Free". | `price.display()` | 2026-12-07 |
 | ES4 | P | Ticket link: primary sellers 1.0 > venue box office 0.8–0.9 > aggregator 0.4 > resale 0.25, × page alive × same event. Info link: venue's own site > seller > other > aggregator. An Eventbrite API record's own event address that no link check has opened yet counts as live and the same event (the API returned it for this event); a check that found it dead or another event still wins. | `build.py` `choose_links()` | 2026-12-20 |
-| ES4b | P | **DRAFT, not vetted, off until reviewed (2026-12-27, `config/link_rules.json`):** link rules LK1–LK4 — white-label Eventim rewrite, no search/calendar-file/widget/festival-wide pages, soft-404 pages count as dead, and links that work come first ([link-rules.md](events/link-rules.md)). | `linkinfo.py`, `build.py` `choose_links()` | 2026-12-27 |
+| ES4b | P | **On since refresh-2026-12-28 (Waverly reviews before it goes live; `config/link_rules.json`):** link rules LK1–LK5 — white-label Eventim rewrite, no search/calendar-file/widget/festival-wide pages, soft-404 pages count as dead, and links that work come first ([link-rules.md](events/link-rules.md)). | `linkinfo.py`, `build.py` `choose_links()` | 2026-12-27 |
 | ES5 | P | Event name: title variants are cleaned and grouped; the group with the most trusted support wins and its shortest variant is shown. Generic or venue-only titles ×0.45. No constructed names, except the lineup under ES10. | `build.py` `choose_name()` | 2026-12-03 |
 | ES6 | P | Performers: performer keys from dedupe, support from distinct sources plus a link bonus; image-OCR-only names are weak unless corroborated; order follows the titles, then billing. | `build.py` `choose_performers()` | 2026-12-03 |
 | ES7 | S | Status is shown only when atypical (sold out, cancelled, postponed, low tickets), with the date seen. No source description text is shown. | `build.py` | 2026-12-03 |
@@ -166,6 +174,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | VS12 | F | **Drag and burlesque nights (Waverly)** count as music when their own text bills a DJ or a dance party. Set per venue (`exclude_keep_text`). | `config/venuesites/` | 2026-12-12 |
 | VS13 | F | **Performers named only in running text (Waverly)** are not required for acceptance and are not guessed; the gap is noted. Lineups with a fixed form in a description are read where a venue uses them: "Name (Guitar & Vocals)" (Blue Note), "Name @handle" (Wonderville), "Pianist: Name" lines (Eventbrite). | `venuesite/bespoke/`, `plat/`, `events/schema.py` | 2026-12-12; forms 2026-12-17 |
 | VS14 | F | **The title is the act** at a venue whose feed has no performer field, only when the venue's own description says so ("Anbessa Orchestra is a seven piece group"). Barbès only. | `venuesite/plat/viewcy.py` `title_is_act()` | 2026-12-17 |
+| VS8b | F | A listing with no start time from a single source is left off when the venue's own collected calendar lists shows before and after that night but not this one. | `linking/outputs.py own_calendar_silent()` | 2026-12-28 |
 
 ## L — Linking ([docs/linking/](linking/README.md))
 
@@ -177,6 +186,7 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | L4 | D | Rooms/aliases: 1–4 tiers by distinct events, confirmed at 4+ events from 2+ sources. The map shows the venue only, never the room. | `data/linking/ledger/` | 2026-12-05 |
 | L5 | D | Event-site venue ids earn 1–4 confidence from repeated high-confidence matches (ledger in `data/eventdedupe/venue_id_ledger/`). | `linking/` | 2026-12-05 |
 | L6 | D | The final dataset (map points) is the high-confidence overlap of the event, venue and performer processes. | `data/linking/event_points.parquet` | 2026-12-04 |
+| L7 | F | When two or more sources place a show at one address and a single other source gives the same venue name another address, that one address is ignored (Brooklyn Paper prints Brooklyn Steel in Salem, Illinois). A different name, or no majority, still holds the show for review. | `linking/match.py lone_bad_address()` | 2026-12-28 |
 
 ## A — The app's data file ([docs/app/data-contract.md](app/data-contract.md))
 

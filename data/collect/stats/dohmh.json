@@ -7,19 +7,20 @@
  "method": "Socrata; one row per CAMIS (latest inspection), all boroughs",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 31486,
- "observations": 31486,
- "runtime_s": 22,
+ "records_fetched": 31522,
+ "observations": 31522,
+ "runtime_s": 8,
  "notes": "",
  "stats": {},
  "fetch": {
   "fetched": 2,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786060425",
- "finished_at": "2026-12-02T01:18:41+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:04+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -27,6 +28,13 @@
    "observations": 31486,
    "runtime_s": 22,
    "finished_at": "2026-12-02T01:18:41+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 31522,
+   "runtime_s": 8,
+   "finished_at": "2026-12-28T00:23:04+00:00"
   }
  ]
 }

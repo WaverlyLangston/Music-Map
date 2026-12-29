@@ -7,9 +7,9 @@
  "method": "Socrata; DOB (BIS) job filings with assembly occupancy (A-*) or job type PA (place of assembly)",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 54132,
- "observations": 54132,
- "runtime_s": 98,
+ "records_fetched": 54131,
+ "observations": 54131,
+ "runtime_s": 55,
  "notes": "BIS: where on ['existing_occupancy', 'proposed_occupancy'] + job_type PA",
  "stats": {
   "columns": {
@@ -116,10 +116,11 @@
   "fetched": 3,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46796008213",
- "finished_at": "2026-12-02T02:36:39+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:36:37+00:00",
  "history": [
   {
    "run_id": "46796008213",
@@ -127,6 +128,13 @@
    "observations": 54132,
    "runtime_s": 98,
    "finished_at": "2026-12-02T02:36:39+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 54131,
+   "runtime_s": 55,
+   "finished_at": "2026-12-28T00:36:37+00:00"
   }
  ]
 }

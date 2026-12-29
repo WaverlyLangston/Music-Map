@@ -19,6 +19,7 @@ import time
 import traceback
 from datetime import datetime, timezone
 
+from ..gitbranch import run_branch, wait_for_run
 from . import schema
 from .registry import load_all
 from .util import Blocked, Ctx
@@ -38,10 +39,10 @@ def git_commit(msg: str):
         return
     sh("git", "commit", "-qm", msg)
     for i in range(6):
-        r = sh("git", "pull", "--rebase", "-X", "theirs", "origin", "main")
+        r = sh("git", "pull", "--rebase", "-X", "theirs", "origin", run_branch())
         if r.returncode != 0:
             sh("git", "rebase", "--abort")
-        if sh("git", "push", "origin", "HEAD:main").returncode == 0:
+        if sh("git", "push", "origin", f"HEAD:refs/heads/{run_branch()}").returncode == 0:
             print(f"[commit] {msg}", flush=True)
             return
         time.sleep(5 + 5 * i)
@@ -105,6 +106,8 @@ def main(argv):
                 out = run((schema.config.ROOT / fn).read_text().splitlines())
             elif s == "catalog":
                 from .catalog import run; out = run()
+            elif s.startswith("after:"):
+                out = wait_for_run(s[6:], DEADLINE)
             elif s.startswith("reset:"):
                 name, shard, _, _ = parse_shard(s[6:])
                 from .util import Checkpoint

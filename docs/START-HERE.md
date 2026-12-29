@@ -3,8 +3,9 @@
 Read this page and [QUEUE.md](QUEUE.md), nothing else, then open a document only when your task needs it. Priorities, in
 order: **accuracy**, **little Claude usage**, **more coverage**.
 
-## Where things stand (2026-12-16)
-- **January–February 2027 is live:** 2,175 shows at 108 venues. The app holds 3,903 shows including the December nights still to come.
+## Where things stand (2026-12-29)
+- **2026-12-29: refresh-2026-12-28 is live.** 4,511 shows from December 27 to February 28 at 242 venues; the app file holds 6,289 with earlier nights. [Report](refresh/refresh-2026-12-28/README.md). TicketWeb is not in it yet: its reader is still being checked on the branch. Older notes follow.
+- **January–February 2027, first run:** 2,175 shows at 108 venues. The app holds 3,903 shows including the December nights still to come.
   Details, thin sources and what broke: [janfeb-2027-report.md](janfeb-2027-report.md).
 - **Accepted venue-site collectors:** 48 venue ids. Seven changed this session: six pass a live check; Mercury Lounge has two fixes waiting for a look (QUEUE jf-2).
 - **Drafts:** 46 side collectors, not vetted; another session is hand-checking 41 of them on branch `vet-drafts`.
@@ -37,7 +38,7 @@ order: **accuracy**, **little Claude usage**, **more coverage**.
 ## How to run
 All fetching runs in GitHub Actions, started by a session with the scripts below; nothing is
 scheduled (`change-monitor` and `eventchanges` are disabled in GitHub; leave them off unless Waverly says otherwise). `--wait` blocks
-until the run ends. Local setup: `pip install -r requirements.txt geopandas pyyaml pytest`, then `pytest tests/`.
+until the run ends. Local setup: `pip install -r requirements.txt pyyaml pytest`, then `pytest tests/`.
 
 | # | Step | Command |
 |---|---|---|
@@ -52,7 +53,10 @@ until the run ends. Local setup: `pip install -r requirements.txt geopandas pyya
 Jobs that fetch the same site must not run side by side (Dice and Eventbrite appear in both steps 1 and 2). Pushing
 `app/**` to `main` redeploys the site.
 
+Collectors that need attention: [venuesites/collector-review.md](venuesites/collector-review.md).
+
 ## Rules in force
+- **Data processes run only when Waverly instructs it**, one by name or as a group; see [processes.md](processes.md).
 - **Acceptance:** an agent that did not build the collector checks the live site: recall ≥98%, every checked field
   correct, stable across two runs. No pooling across venues. Report counts and the page formats covered.
 - **Check cheaply:** scripts first. An agent sees a collector only when a script flags it or its code or config changed.

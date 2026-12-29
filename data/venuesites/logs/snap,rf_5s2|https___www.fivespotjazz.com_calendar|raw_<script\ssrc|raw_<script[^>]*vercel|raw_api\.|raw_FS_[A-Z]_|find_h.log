@@ -1,0 +1,3 @@
+== venuesite snap rf_5s2|https://www.fivespotjazz.com/calendar|raw:<script\ssrc|raw:<script[^>]*vercel|raw:api\.|raw:FS_[A-Z]
+== venuesite |find:https://[a-z0-9.-]*(?:vercel\.app|squadup)[^"'\s<]* 
+unknown step |find:https://[a-z0-9.-]*(?:vercel\.app|squadup)[^"'\s<]*

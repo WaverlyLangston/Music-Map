@@ -12,33 +12,35 @@
  "key": "",
  "terms": "",
  "status": "partial",
- "runtime_s": 77,
- "notes": "blocked: http_403 at https://ticketweb.com/event/daniel-donatos-cosmic-country-beacon-theatre-tickets/14391194",
+ "runtime_s": 116,
+ "notes": "blocked: http_403 at https://ticketweb.com/event/daniel-donatos-cosmic-country-featuring-beacon-theatre-tickets/14391194",
  "stats": {
-  "urls": 255,
-  "requests": 39,
-  "seen": 38,
-  "kept": 38,
-  "scope_borderline": 25,
-  "scope_keep": 13,
+  "urls": 290,
+  "requests": 58,
+  "seen": 57,
+  "kept": 56,
+  "scope_borderline": 30,
+  "scope_keep": 26,
+  "dropped_scope": 1,
+  "dropped_scope_generic_dj_without_live_music": 1,
   "blocked_http_403": 1
  },
  "fetch": {
-  "fetched": 39,
+  "fetched": 58,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49750832361",
- "finished_at": "2026-12-16T08:14:46+00:00",
+ "run_id": "52233321956",
+ "finished_at": "2026-12-28T05:43:09+00:00",
  "history": [
   {
-   "run_id": "49750832361",
+   "run_id": "52233321956",
    "status": "partial",
-   "runtime_s": 77,
-   "finished_at": "2026-12-16T08:14:46+00:00",
-   "kept": 38
+   "runtime_s": 116,
+   "finished_at": "2026-12-28T05:43:09+00:00",
+   "kept": 56
   }
  ]
 }

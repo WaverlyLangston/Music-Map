@@ -1,0 +1,24 @@
+# Superior Ingredients: round 2 phase 2 batch 3 (group A)
+venue_id: v_a5a25d02ae0e
+name: Superior Ingredients
+config_version: 3
+status: accepted
+min_interval: 2
+sources:
+- adapter: squarespace_events
+  tier: 2
+  url_role: venue_calendar
+  list_urls:
+  - https://www.si-bk.com/shows
+  price_from:
+  - excerpt
+  - body
+  times_from_text: true
+  detail: true
+note: 'Squarespace shows collection (rooms: The Room, The Roof). (round 2 phase 2 batch 3) Title pattern (contract v1.2, checker-verified): Superior Ingredients titles: the DJ/act, ''Doubleheader: A x B'',
+  ''Apres Ski: Act''; NYE packages not split.'
+title_performers:
+  sep: \s+x\s+|\s*,\s*
+  patterns:
+  - ^(?:apres ski|doubleheader):\s*(?P<headliner>.+)$
+  - ^(?!.*\b(?:nye|joonbug|party)\b)(?P<headliner>[^:()]+)$

@@ -1,0 +1,16 @@
+{
+ "url": "https://five-spot-jazz-squadup.vercel.app/fs-seo.js",
+ "status": 200,
+ "final_url": "https://five-spot-jazz-squadup.vercel.app/fs-seo.js",
+ "robots_disallowed": false,
+ "raw": {
+  "Event": [
+   "oon' ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock'; } function eventLd(e, url) { var o = { '@type': V.eventType || 'MusicEvent', name: e.title, startDate: e.start.toISOString(), endDate: e.end.toISOString(), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'MusicVenue', name: NAME, address: addr() }, organizer: { '@type': 'Organization', name: NAME, url: SITE }, description: (e.blurb || '').slice(0, 300) || e.title + ' live at ' + NAME, url: url || pageUrl('show', e.id) }; if (e.image) o.image = [e.image]; if (e.from != null) o.offers = { '@type': 'Offer', price: e.from, priceCurrency: 'USD', availability: avail(e), url: url || pageUrl('show', e.id) }; return o; } function menuLd() { var secs = [].slice.call(document.querySelectorAll('#menu-page .mn-sec')).map(function (s) { var h = s.querySelector('h3, h2'), items = [].slice.call(s.querySelectorAll('.mi li')).map(function ",
+   "|| 'MusicEvent', name: e.title, startDate: e.start.toISOString(), endDate: e.end.toISOString(), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'MusicVenue', name: NAME, address: addr() }, organizer: { '@type': 'Organization', name: NAME, url: SITE }, description: (e.blurb || '').slice(0, 300) || e.title + ' live at ' + NAME, url: url || pageUrl('show', e.id) }; if (e.image) o.image = [e.image]; if (e.from != null) o.offers = { '@type': 'Offer', price: e.from, priceCurrency: 'USD', availability: avail(e), url: url || pageUrl('show', e.id) }; return o; } function menuLd() { var secs = [].slice.call(document.querySelectorAll('#menu-page .mn-sec')).map(function (s) { var h = s.querySelector('h3, h2'), items = [].slice.call(s.querySelectorAll('.mi li')).map(function (li) { var it = { '@type': 'MenuItem', name: li.querySelector('b').textContent.trim() }; var p = li.querySelector('p'); if (p"
+  ],
+  "squadup": []
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

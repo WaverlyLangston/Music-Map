@@ -14,6 +14,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
+from ..eventdisplay import linkinfo as LI
 from . import norm as N
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,6 +50,15 @@ def load():
     ev = con.sql(f"select * from read_parquet('{EV}/events/*.parquet', union_by_name=true)").df()
     pf = con.sql(f"select * from read_parquet('{EV}/performers/*.parquet', union_by_name=true)").df()
     vn = con.sql(f"select * from read_parquet('{EV}/venues/*.parquet', union_by_name=true)").df()
+    # LS3: a listing whose own page is gone is no support for a show; live and unchecked ones are
+    from ..eventdisplay.linkstate import dead_listings
+    dead = dead_listings()
+    gone = ev.event_obs_id.isin(dead)
+    if gone.any():
+        ev.loc[gone, ["event_obs_id", "source", "date", "title", "source_url", "ticket_url"]].to_csv(OUT / "dead_listings.csv", index=False)
+        print("dead listings left out of matching:", int(gone.sum()), ev.source[gone].value_counts().head(8).to_dict())
+        ev = ev[~gone]
+        pf, vn = pf[pf.event_obs_id.isin(set(ev.event_obs_id))], vn[vn.event_obs_id.isin(set(ev.event_obs_id))]
     return ev, pf, vn
 
 
@@ -189,7 +199,7 @@ def build():
         links = []
         for u in (r.source_url, r.ticket_url):
             links += N.platform_keys(u)
-            cu = N.canon_url(u)
+            cu = N.canon_url(LI.rewrite_link(N.unwrap(u)) if isinstance(u, str) else u)
             if cu and not N.url_is_generic(cu) and not cu.endswith(".pdf"):
                 links.append("u:" + cu)
         if isinstance(r.ticket_platform_event_id, str) and r.ticket_platform_event_id and isinstance(r.ticket_platform, str):

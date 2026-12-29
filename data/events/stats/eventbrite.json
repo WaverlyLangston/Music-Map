@@ -8,63 +8,65 @@
  "method": "embedded_json (organizer pages: upcomingEvents) -> event pages (jsonld); organizers from the venue crawl, from event pages and from ticket links in other sources; search pages return 405",
  "robots": {
   "www.eventbrite.com": "allowed",
-  "eventbrite.com": "allowed",
-  "www.eventbrite.ca": "allowed"
+  "eventbrite.com": "allowed"
  },
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 1620,
- "notes": "1 new organizers queued for the next run",
+ "runtime_s": 6151,
+ "notes": "378 new organizers queued for the next run",
  "stats": {
-  "requests": 768,
-  "organizers_with_more_upcoming": 12,
-  "organizers": 699,
-  "event_urls": 2803,
-  "seen": 337,
-  "dropped_date_outside_window": 17,
-  "kept": 207,
-  "scope_borderline": 71,
-  "scope_keep": 136,
-  "dropped_scope": 18,
-  "dropped_scope_exclusion_signals_without_music": 15,
-  "dropped_scope_generic_dj_without_live_music": 3,
-  "event_page_fail": 1,
-  "dropped_outside_nyc": 64,
-  "dup_in_run": 28,
-  "dropped_no_date": 3,
-  "organizers_found_on_event_pages": 1,
+  "requests": 3076,
+  "organizers_with_more_upcoming": 39,
+  "organizers": 591,
+  "event_urls": 4002,
+  "seen": 2602,
+  "kept": 1504,
+  "scope_borderline": 1169,
+  "event_page_fail": 8,
+  "dropped_date_outside_window": 662,
+  "scope_keep": 335,
+  "dropped_scope": 228,
+  "dropped_scope_exclusion_signals_without_music": 177,
+  "dropped_scope_generic_dj_without_live_music": 43,
+  "dropped_outside_nyc": 149,
+  "dropped_location_unknown": 28,
+  "dropped_no_date": 14,
+  "dup_in_run": 17,
+  "dropped_scope_always_out_karaoke": 7,
+  "dropped_scope_always_out_trivia": 1,
+  "organizers_found_on_event_pages": 378,
   "image_ocr": {
-   "queued": 138,
-   "processed": 53,
-   "with_performers": 15,
-   "skipped_seen": 85,
+   "queued": 1325,
+   "processed": 186,
+   "with_performers": 72,
+   "skipped_seen": 405,
    "errors": 0
   }
  },
  "fetch": {
-  "fetched": 715,
+  "fetched": 2881,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49750832361",
- "finished_at": "2026-12-16T08:40:05+00:00",
+ "run_id": "52235735608",
+ "finished_at": "2026-12-28T07:43:16+00:00",
  "history": [
   {
-   "run_id": "49735155551",
+   "run_id": "52210467030",
    "status": "done",
-   "runtime_s": 6070,
-   "finished_at": "2026-12-16T08:10:44+00:00",
-   "kept": 241
+   "runtime_s": 4496,
+   "finished_at": "2026-12-28T03:52:29+00:00",
+   "kept": 897
   },
   {
-   "run_id": "49750832361",
+   "run_id": "52235735608",
    "status": "done",
-   "runtime_s": 1620,
-   "finished_at": "2026-12-16T08:40:05+00:00",
-   "kept": 207
+   "runtime_s": 6151,
+   "finished_at": "2026-12-28T07:43:16+00:00",
+   "kept": 1504
   }
  ]
 }

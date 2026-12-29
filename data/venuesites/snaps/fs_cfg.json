@@ -1,0 +1,15 @@
+{
+ "url": "https://five-spot-jazz-squadup.vercel.app/venue.config.js",
+ "status": 200,
+ "final_url": "https://five-spot-jazz-squadup.vercel.app/venue.config.js",
+ "robots_disallowed": false,
+ "raw": {
+  "squadup": [
+   "chema.org type for SEO pages venueAddress: { street: '231 E 9th St', city: 'New York', region: 'NY', postal: '10003' }, name: 'Five Spot Jazz', squadupUserId: 10976009, // Five Spot Jazz SquadUp account defaultEventId: 149568, // used only if the box office is opened with nothing selected maxPerTier: 10, stripePublicKey: 'pk_live_FCmnh7mXhdAAyINo1ZyPjkTy', // Five Spot's Stripe publishable key (public by design) passed to the SquadUp checkout stripeJsVersion: 'v3', showEventImages: true, inlineCheckout: false, // Squarespace Code Injection runs in the page itself, so the full-screen box office works. Set true to dock it under the calendar instead. homeLimit: 9, // nights shown on the home page; the Calendar page shows everything includePrivateEvents: true, // demo events may be Private in SquadUp; remove for production sampleMode: false, // true = ignore the live feed and show only fs-lineup.j"
+  ],
+  "user": []
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

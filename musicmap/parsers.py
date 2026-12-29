@@ -266,6 +266,9 @@ def price_from_text(text: str) -> dict:
 
 
 # ---- moved from the LES pilot's sources/leads.py (used by collect/listings.py) ----
+ZIP_RX = re.compile(r"\b(1[01]\d{3})(?:-\d{4})?\b")      # New York City ZIP codes
+
+
 def _zip(s: str | None) -> str | None:
     m = ZIP_RX.search(s or "")
     return m.group(1) if m else None

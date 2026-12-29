@@ -1,0 +1,60 @@
+{
+ "run_id": "50719943518",
+ "venue_id": "v_d85aa9a10a2c",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-21T03:17:07.144412+00:00",
+ "robots_disallowed_requests": 4,
+ "link_census": {
+  "pages": 3,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [
+  "https://system.spektrix.com/irishrep/api/v3/instances?startFrom=2027-01-01&startTo=2027-03-01",
+  "https://system.spektrix.com/irishrep/api/v3/events/36201ASKGPVLCNJNCMBLVSLJHKQPCHTRV",
+  "https://system.spektrix.com/irishrep/api/v3/events/38401ANGTJSBMBHBQLHQPNRBLQSPPBRDN",
+  "https://system.spektrix.com/irishrep/api/v3/events/38601APMJBSGHLBVKJDHHGBQTTKBBSMSJ"
+ ],
+ "observations": 73,
+ "in_window": 73,
+ "per_source": [
+  {
+   "adapter": "spektrix",
+   "items": 73,
+   "obs": 73,
+   "in_window": 73,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.0,
+  "performers": 0.0,
+  "ticket_url": 0.0,
+  "event_url": 0.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [],
+ "requests": 4,
+ "bytes": 82131,
+ "seconds": 6.8,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 4
+ },
+ "errors": [],
+ "health_flags": []
+}

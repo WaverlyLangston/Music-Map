@@ -7,18 +7,20 @@
  "method": "Socrata; NYC Parks public events (next 14 days), aggregated per location",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 617,
- "observations": 203,
- "runtime_s": 6,
+ "records_fetched": 482,
+ "observations": 180,
+ "runtime_s": 3,
  "notes": "",
  "stats": {
   "columns": {
    "w3wp-dpdi": [
     "title",
+    "instructor",
     "guid",
     "link",
     "description",
     "registration_url",
+    "registration_description",
     "parkids",
     "parknames",
     "starttime",
@@ -30,16 +32,17 @@
     "image"
    ]
   },
-  "locations": 203
+  "locations": 180
  },
  "fetch": {
   "fetched": 2,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786060425",
- "finished_at": "2026-12-02T01:21:48+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:33:47+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -47,6 +50,13 @@
    "observations": 203,
    "runtime_s": 6,
    "finished_at": "2026-12-02T01:21:48+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 180,
+   "runtime_s": 3,
+   "finished_at": "2026-12-28T00:33:47+00:00"
   }
  ]
 }

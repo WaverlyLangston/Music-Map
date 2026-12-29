@@ -1,0 +1,16 @@
+# Somewhere Nowhere: DICE draft (batch D3, genre round 2026-12-22). Accepted 2026-12-28.
+venue_id: v_f083a72427a5
+name: "Somewhere Nowhere"
+config_version: 2
+status: accepted
+min_interval: 2
+sources:
+- adapter: dice_venue
+  tier: 2
+  url_role: venue_ticketing
+  dice_slug: somewhere-nowhere-nyc-g2k2
+  exclude_title_all: '^(?:tba|loco carnaval:\s*tba)$'
+  drop_performers: '^swing dj$'
+  detail: true
+note: 'DICE venue page dice.fm/venue/somewhere-nowhere-nyc-g2k2; events from the page''s Next.js data, lineup/doors/age/price from each event page. Batch D3.'
+# 2026-12-28: nights still announced as TBA are left out until a name is posted.

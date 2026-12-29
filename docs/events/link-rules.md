@@ -27,6 +27,7 @@ show broken ones.
 | LK2 | Never a candidate: search results (`/search`, `?q=`), calendar files (`.ics`, `/calendar/ical/`), Wix embed files (`filesusr.com`), festival-wide pages (Winter Jazzfest `marathon` pages; Waverly 2026-12-21: events at venues, not festivals). One show's page on a festival site is kept. |
 | LK3 | A page that answered but says it is gone counts as dead: a title or og:title with "page not found", "404", "does not exist", "no longer available", "has not launched" and similar; a Viewcy page titled only "Viewcy". A page read with no title and no event data, on a host whose pages normally show both, counts as `empty` (not working). `check()` now records soft 404s as dead for future runs. |
 | LK4 | A link "works" when it was read and is not gone, or when it wasn't read (refused, skipped, never fetched) and its host is trusted: at least 5 pages read, at least 90% working. Order is unchanged (ES4 scores first); among equal scores a working link goes first, and a working ticket link that clears the bar (0.70) is chosen over a higher one that doesn't work. A ticket link that doesn't work gives way to a working page for the same show on the venue's own site or a box office, never to an aggregator listing. A link known to be broken is never shown; when nothing working is left and nothing unknown clears the bar, the show has no link. |
+| LK5 | A ticket address that lost its subdomain gets it back before checking and choosing: `dice.fm/<code>` → `link.dice.fm`, `jazz.org/<n>/<n>` → `ticketing.jazz.org`, `venuepilot.com/e/…` → `tickets.venuepilot.com`. DoNYC prints them bare, and the bare address is a 404 (2026-12-28: 496 links). |
 
 ## Effect with the rules on (local run of `eventdisplay.build` on main 13cd0e5 data, 2026-12-27; not pushed)
 - 263 shows (Dec 26–Feb 28) change link. 74 of the 76 bad links are gone: 58 now show a working or more direct link
@@ -40,3 +41,19 @@ show broken ones.
   own page can — Ticketmaster → Mercury Lounge / Bowery Ballroom pages (81), OvationTix → Jazz Gallery / Roulette
   pages (45), AXS → Webster Hall / Racket pages (26); the rest are same-site ties (KYD short link → its event page 14,
   TicketWeb 8, Ticketmaster 5, Jazz at Lincoln Center 5).
+
+## LS1–LS3: the link check right after collection (added 2026-12-28, refresh-2026-12-28)
+Order for every run from now on: collect → **link check** → matching → display. Code `musicmap/eventdisplay/linkstate.py`,
+`targets.py obs`, `actions.py check()`, `eventdedupe/prep.py load()`; tests `tests/test_link_state.py`. Same switch as LK1–LK4.
+| id | Rule |
+|---|---|
+| LS1 | Each page is `live` (read, shows something), `dead` (404, 410, or it says it is gone, LK3) or `unchecked` (refused, server error, timeout, not opened). Unchecked is unknown, not dead. Before 2026-12-28 every 4xx/5xx counted as dead. A host with 10+ pages read and over half gone is answering our checker, so its dead pages count as unchecked. |
+| LS2 | A listing is dead when its own page is dead; a dead ticket link alone only removes the link. A venue's own calendar entry stays (the calendar was read minutes earlier). |
+| LS3 | Matching leaves dead listings out, so support counts live and unchecked listings only (`data/eventdedupe/dead_listings.csv`). |
+
+LK1–LK4 were turned on for refresh-2026-12-28 on Waverly's instruction; the result waits for her review.
+
+## Waverly, 2026-12-29: venue pages are good links
+Confirmed for shows whose ticket site cannot be read: link to the venue's page. Venue sites are probably the best source
+of information and links; a working ticket link is still useful for convenience and is shown when there is one. ES4 and
+LK4 already do this, so no code changed.

@@ -1,0 +1,400 @@
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:23+00:00"
+}
+----- nyc_cecm_pages done in 0s
+[commit] collect: nyc_cecm_pages (run 52194347388)
+
+===== night_after_night =====
+{
+ "source": "night_after_night",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://nightafternight.substack.com/p/the-night-after-night-watch",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "disallowed",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "robots.txt disallows",
+ "stats": {},
+ "fetch": {
+  "fetched": 0,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:25+00:00"
+}
+----- night_after_night done in 0s
+[commit] collect: night_after_night (run 52194347388)
+
+===== bushwickdaily_events =====
+{
+ "source": "bushwickdaily_events",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://bushwickdaily.com/wp-json/tribe/events/v1/venues?per_page=50",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "blocked",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "re-probe 2026-12-28: http_403",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:26+00:00"
+}
+----- bushwickdaily_events done in 0s
+[commit] collect: bushwickdaily_events (run 52194347388)
+
+===== hothousejazz =====
+{
+ "source": "hothousejazz",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.hothousejazz.com/venue",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "re-probe: HTTP 200 but listings are JavaScript-rendered / no parseable records",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:28+00:00"
+}
+----- hothousejazz done in 0s
+[commit] collect: hothousejazz (run 52194347388)
+
+===== wbgo_calendar =====
+{
+ "source": "wbgo_calendar",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.wbgo.org/jazz-calendar",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 1,
+ "notes": "re-probe: HTTP 200 but listings are JavaScript-rendered / no parseable records",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:30+00:00"
+}
+----- wbgo_calendar done in 1s
+[commit] collect: wbgo_calendar (run 52194347388)
+
+===== nypl_events =====
+{
+ "source": "nypl_events",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://www.nypl.org/events/calendar?keyword=concert",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "re-probe: HTTP 200 but listings are JavaScript-rendered / no parseable records",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:32+00:00"
+}
+----- nypl_events done in 0s
+[commit] collect: nypl_events (run 52194347388)
+
+===== ticketweb_venues =====
+{
+ "source": "ticketweb_venues",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.ticketweb.com/venue/",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 1,
+ "notes": "re-probe: 404 (route not available)",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:34+00:00"
+}
+----- ticketweb_venues done in 1s
+[commit] collect: ticketweb_venues (run 52194347388)
+
+===== universe_explore =====
+{
+ "source": "universe_explore",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.universe.com/explore/new-york-ny",
+ "method": "re-probe only (status recorded; no collection)",
+ "robots": "allowed",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 0,
+ "notes": "re-probe: HTTP 200 but listings are JavaScript-rendered / no parseable records",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:36+00:00"
+}
+----- universe_explore done in 0s
+[commit] collect: universe_explore (run 52194347388)
+
+===== nycjazzrecord =====
+{
+ "source": "nycjazzrecord",
+ "shard": null,
+ "source_type": "directory",
+ "group": "C",
+ "url": "https://nycjazzrecord.com/",
+ "method": "current issue 'Club Directory' PDF (linked from homepage), parsed with pypdf",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 110,
+ "observations": 110,
+ "runtime_s": 8,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:45+00:00"
+}
+----- nycjazzrecord done in 8s
+[commit] collect: nycjazzrecord (run 52194347388)
+
+===== bigapplejazz =====
+{
+ "source": "bigapplejazz",
+ "shard": null,
+ "source_type": "directory",
+ "group": "C",
+ "url": "https://bigapplejazz.com/nyc-jazz-clubs/",
+ "method": "club directory pages (all + by area): name / phone / address blocks",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 97,
+ "observations": 97,
+ "runtime_s": 9,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 5,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:23:56+00:00"
+}
+----- bigapplejazz done in 9s
+[commit] collect: bigapplejazz (run 52194347388)
+
+===== timeout =====
+{
+ "source": "timeout",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://www.timeout.com/newyork/music",
+ "method": "Time Out New York venue listicles (live music, jazz, DIY, clubs, piano bars, record stores)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 49,
+ "observations": 49,
+ "runtime_s": 23,
+ "notes": "best-jazz-clubs-in-nyc -> 404; best-bars-with-live-music-in-nyc -> 404; best-diy-venues-in-nyc -> 404; the-best-small-music-venues-in-nyc -> 404; best-classical-music-venues-in-nyc -> 404; best-concert-venues-in-nyc -> 404; best-nyc-clubs -> 404; best-dance-clubs-in-nyc -> 404; best-piano-bars-in-nyc -> 404",
+ "stats": {},
+ "fetch": {
+  "fetched": 12,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:24:26+00:00"
+}
+----- timeout done in 23s
+[commit] collect: timeout (run 52194347388)
+
+===== cityparks_foundation =====
+{
+ "source": "cityparks_foundation",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://cityparksfoundation.org/wp-json/tribe/events/v1/venues",
+ "method": "The Events Calendar REST API: venues (+ SummerStage/CPF events for music evidence)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 8,
+ "observations": 8,
+ "runtime_s": 79,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 40,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:26:35+00:00"
+}
+----- cityparks_foundation done in 79s
+[commit] collect: cityparks_foundation (run 52194347388)
+
+===== humanitix =====
+{
+ "source": "humanitix",
+ "shard": null,
+ "source_type": "listing",
+ "group": "C",
+ "url": "https://events.humanitix.com/us/events/us--ny--new-york/music",
+ "method": "city music listing pages: schema.org ItemList of Events with locations",
+ "robots": "n/a",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 4,
+ "notes": "https://events.humanitix.com/us/events/us--ny--new-york/music -> 404; https://events.humanitix.com/us/events/us--ny--brooklyn/music -> 404; https://events.humanitix.com/us/events/us--ny--new-york/nightlife -> 404",
+ "stats": {},
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:26:41+00:00"
+}
+----- humanitix done in 4s
+[commit] collect: humanitix (run 52194347388)
+
+===== nycom =====
+{
+ "source": "nycom",
+ "shard": null,
+ "source_type": "directory",
+ "group": "C",
+ "url": "https://ny.com/music/",
+ "method": "ny.com classical / popular / jazz venue directory pages (name, italic address, phone)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 51,
+ "observations": 51,
+ "runtime_s": 4,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:26:47+00:00"
+}
+----- nycom done in 4s
+[commit] collect: nycom (run 52194347388)
+
+===== dodiy =====
+{
+ "source": "dodiy",
+ "shard": null,
+ "source_type": "directory",
+ "group": "C",
+ "url": "https://dodiy.org/usa/ny",
+ "method": "DoDIY New York page: entries under NYC city headings (h4); names + city + short excerpt; personal contacts not stored",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 9,
+ "observations": 9,
+ "runtime_s": 0,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:26:49+00:00"
+}
+----- dodiy done in 0s
+[commit] collect: dodiy (run 52194347388)

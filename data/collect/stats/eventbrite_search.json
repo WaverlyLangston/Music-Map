@@ -6,22 +6,24 @@
  "url": "https://www.eventbrite.com/d/ny--new-york/music--events/",
  "method": "NYC music search pages (schema.org JSON-LD event list), paged until empty",
  "robots": "allowed",
- "status": "blocked",
- "records_fetched": 0,
- "observations": 0,
- "runtime_s": 8,
- "notes": "ny--new-york p1: http_405; ny--brooklyn p1: http_405; ny--queens p1: http_405; ny--bronx p1: http_405; ny--staten-island p1: http_405",
+ "status": "partial",
+ "records_fetched": 3340,
+ "observations": 360,
+ "runtime_s": 407,
+ "notes": "ny--bronx p18: http_429; ny--staten-island p1: http_429",
  "stats": {
-  "blocked_http_405": 5
+  "pages": 167,
+  "blocked_http_429": 2
  },
  "fetch": {
-  "fetched": 5,
+  "fetched": 172,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46787462985",
- "finished_at": "2026-12-02T01:28:53+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:30:36+00:00",
  "history": [
   {
    "run_id": "46787462985",
@@ -29,6 +31,13 @@
    "observations": 0,
    "runtime_s": 8,
    "finished_at": "2026-12-02T01:28:53+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "partial",
+   "observations": 360,
+   "runtime_s": 407,
+   "finished_at": "2026-12-28T00:30:36+00:00"
   }
  ]
 }

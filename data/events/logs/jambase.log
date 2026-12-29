@@ -14,24 +14,25 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 2,
+ "runtime_s": 3,
  "notes": "only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each",
  "stats": {
   "requests": 2,
   "seen": 80,
-  "kept": 36,
-  "scope_keep": 36,
-  "dropped_outside_nyc": 11,
-  "dup_in_run": 33
+  "kept": 30,
+  "scope_keep": 30,
+  "dropped_outside_nyc": 20,
+  "dup_in_run": 30
  },
  "fetch": {
   "fetched": 2,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "47019647534",
- "finished_at": "2026-12-03T02:26:50+00:00"
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:52:54+00:00"
 }
------ jambase done in 2s
-[commit] events: jambase (run 47019647534)
+----- jambase done in 3s
+[commit] events: jambase (run 52197961021)

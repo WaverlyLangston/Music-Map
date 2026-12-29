@@ -57,6 +57,14 @@ def zcta_lookup(points: gpd.GeoDataFrame) -> pd.Series:
     return j[~j.index.duplicated()].zcta
 
 
+def own_calendar_silent(P: pd.DataFrame, n_src: dict) -> set:
+    """VS8b: one source, no start time, at a venue whose own collected calendar lists shows both before and after that
+    night but not this one (a monthly print listing from weeks earlier, or one act of a longer bill)."""
+    own = P[P._vs].groupby("venue_id").date.agg(["min", "max"])
+    x = P[~P._vs & P.start.isna() & P.venue_id.isin(own.index)]
+    return {r.event_id for r in x.itertuples() if n_src.get(r.event_id, 1) == 1 and own.at[r.venue_id, "min"] <= r.date <= own.at[r.venue_id, "max"]}
+
+
 def build(t=None):
     t = t or M.thresholds()
     ev = pd.read_parquet(WORK / "events.parquet")
@@ -108,6 +116,9 @@ def build(t=None):
     slot = P[P._vs].groupby(["venue_id", "date", "start"]).size()
     sup = P[~P._vs & P.set_index(["venue_id", "date", "start"]).index.isin(slot.index)
             & P.start.notna()]
+    untimed = own_calendar_silent(P, dict(eo.assign(s=eo.source.str.replace("_dir$", "", regex=True)).groupby("event_id").s.nunique()))
+    print(f"VS8b: {len(untimed)} untimed single-source listings at venues whose own calendar covers that night without them")
+    sup = pd.concat([sup, P[P.event_id.isin(untimed)]])
     if len(sup):
         (OUT / "review").mkdir(parents=True, exist_ok=True)
         sup[["event_id", "venue_id", "venue_name", "date", "start", "event_name"]].to_csv(

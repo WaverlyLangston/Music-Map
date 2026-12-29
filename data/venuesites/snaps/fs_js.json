@@ -1,0 +1,18 @@
+{
+ "url": "https://five-spot-jazz-squadup.vercel.app/fs.js",
+ "status": 200,
+ "final_url": "https://five-spot-jazz-squadup.vercel.app/fs.js",
+ "robots_disallowed": false,
+ "raw": {
+  "fetch": [
+   "he page */ } })(); /* ---------- sample feed ---------- */ if ((V.sampleMode || V.sampleFill) && window.FS_LINEUP) { var realFetch = window.fetch; var reply = function (events, meta) { return new Response(JSON.stringify({ events: events, meta: meta || { paging: { total_pages: 1 } } }), { status: 200, headers: { 'Content-Type': 'application/json' } }); }; var dayOf = function (e) { try { return new Date(e.start_at).toLocaleDateString('en-CA', { timeZone: e.timezone_name || 'America/New_York' }); } catch (x) { return e.start_at.slice(0, 10); } }; window.fetch = function (u, o) { if (/squadup\\.com\\/api\\/v3\\/events/.test(String(u))) { if (V.sampleMode) return Promise.resolve(reply(window.FS_LINEUP)); if (/page_number=([2-9])/.test(String(u))) return realFetch.apply(this, arguments); return realFetch.apply(this, arguments).then(function (r) { return r.ok ? r.json() : { events: [] }; }, function () { return { events: [] }; }).then(function (j) { var live = j.events || [], taken = {}; ",
+   "t_at).toLocaleDateString('en-CA', { timeZone: e.timezone_name || 'America/New_York' }); } catch (x) { return e.start_at.slice(0, 10); } }; window.fetch = function (u, o) { if (/squadup\\.com\\/api\\/v3\\/events/.test(String(u))) { if (V.sampleMode) return Promise.resolve(reply(window.FS_LINEUP)); if (/page_number=([2-9])/.test(String(u))) return realFetch.apply(this, arguments); return realFetch.apply(this, arguments).then(function (r) { return r.ok ? r.json() : { events: [] }; }, function () { return { events: [] }; }).then(function (j) { var live = j.events || [], taken = {}; live.forEach(function (e) { taken[dayOf(e)] = 1; }); return reply(live.concat(window.FS_LINEUP.filter(function (e) { return !taken[dayOf(e)]; })), j.meta); }); } return realFetch.apply(this, arguments); }; } function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); } function m"
+  ],
+  "api/v3": [
+   ".getElementById('live-rows'); if (!body) return; var u = document.getElementById('live-url'); if (u) u.textContent = 'GET https://www.squadup.com/api/v3/events?user_ids=' + V.squadupUserId + '&include=price_tiers&page_size=100'; var evs = api().events || []; body.innerHTML = evs.length ? evs.map(function (x) { return '<tr><td>' + esc(x.id) + '</td><td>' + esc(nice(x.title)) + '</td><td>' + esc(x.dateLine + ' \u00b7 ' + x.timeLine) + '</td><td>' + (x.from === 0 ? 'Free' : x.from != null ? '$' + x.from : '') + '</td><td class=\"src\">' + (isDemo(x) ? '<i>sample</i>' : '<b>live</b>') + '</td></tr>'; }).join('') : '<tr><td colspan=\"5\">No events returned.</td></tr>'; } /* ---------- sample nights explain themselves instead of opening checkout ---------- */ var demoDlg = document.getElementById('demo-dlg'); document.addEventListener('click', function (e) { var b = e.target.closest('[data-event]'); if (!b || +b.dataset.event < DEMO_MIN) return; e.preventDefault(); e.stopImmediatePropagation(); var ev = api().get(b.dataset"
+  ]
+ },
+ "matches": {},
+ "external_links": [],
+ "iframes": []
+}

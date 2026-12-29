@@ -1,0 +1,33 @@
+{
+ "url": "https://five-spot-jazz-squadup.vercel.app/",
+ "status": 200,
+ "final_url": "https://five-spot-jazz-squadup.vercel.app/",
+ "robots_disallowed": false,
+ "raw": {
+  "fetch\\(": []
+ },
+ "find": {
+  "https?://[a-z0-9.-]*squadup[^\"'\\s<]*": [
+   "https://embed.squadup.com/default/css/bootstrap-namespace.min.css",
+   "https://www.squadup.com/api/v3/events?user_ids=10976009&amp;include=price_tiers&amp;page_size=100"
+  ],
+  "/api/[^\"'\\s<]*": [
+   "/api/v3/events?user_ids=10976009&amp;include=price_tiers&amp;page_size=100"
+  ],
+  "src=\"[^\"]*js[^\"]*": [
+   "src=\"venue.config.js",
+   "src=\"past-shows.js",
+   "src=\"past-map.js",
+   "src=\"fs-seo.js",
+   "src=\"fs.js",
+   "src=\"schedule.js",
+   "src=\"boxoffice.js"
+  ]
+ },
+ "matches": {},
+ "external_links": [
+  "www.fivespotjazz.com/s/FSJ-Dinner-Menu_FOOD.pdf",
+  "www.fivespotjazz.com/s/FSJ-Dinner-Menu_DRINK-C.pdf"
+ ],
+ "iframes": []
+}

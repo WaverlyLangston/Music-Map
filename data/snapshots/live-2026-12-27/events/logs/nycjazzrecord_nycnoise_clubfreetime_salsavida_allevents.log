@@ -1,0 +1,208 @@
+
+===== nycjazzrecord =====
+{
+ "source": "nycjazzrecord",
+ "shard": null,
+ "source_type": "editorial",
+ "tier": "1",
+ "url": "https://nycjazzrecord.com/",
+ "found_how": "prompt list",
+ "method": "pdf (monthly print 'Event Calendar' linked from the homepage menu; text parsed line by line)",
+ "robots": {
+  "nycjazzrecord.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 3,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "calendar_pdf": "https://nycjazzrecord.com/wp-content/uploads/2026/11/34-43.pdf",
+  "directory_venues": 196,
+  "seen": 989,
+  "dropped_date_outside_window": 989,
+  "pdf_pages": 10
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:12:42+00:00"
+}
+----- nycjazzrecord done in 3s
+[commit] events: nycjazzrecord (run 49732696356)
+
+===== nycnoise =====
+{
+ "source": "nycnoise",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://nyc-noise.com/",
+ "found_how": "web search (experimental/DIY calendar)",
+ "method": "html (month page: one div.event per show: time, artists, venue, area, notes, access, ticket link)",
+ "robots": {
+  "nyc-noise.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 2,
+ "notes": "",
+ "stats": {
+  "requests": 2,
+  "seen": 70,
+  "kept": 70,
+  "scope_keep": 66,
+  "scope_borderline": 4
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:12:47+00:00"
+}
+----- nycnoise done in 2s
+[commit] events: nycnoise (run 49732696356)
+
+===== clubfreetime =====
+{
+ "source": "clubfreetime",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.clubfreetime.com/new-york-city-nyc/free-classical-music-jazz-blues-concerts",
+ "found_how": "web search",
+ "method": "jsonld (free-event category pages)",
+ "robots": {
+  "www.clubfreetime.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 87,
+ "notes": "",
+ "stats": {
+  "requests": 45,
+  "seen": 152,
+  "dropped_date_outside_window": 80,
+  "kept": 71,
+  "scope_keep": 58,
+  "scope_borderline": 13,
+  "dropped_scope": 1,
+  "dropped_scope_always_out_karaoke": 1,
+  "image_ocr": {
+   "queued": 71,
+   "processed": 37,
+   "with_performers": 0,
+   "skipped_seen": 34,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 8,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:14:16+00:00"
+}
+----- clubfreetime done in 87s
+[commit] events: clubfreetime (run 49732696356)
+
+===== salsavida =====
+{
+ "source": "salsavida",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.salsavida.com/guides/new-york/new-york-city/calendar/",
+ "found_how": "web search (Latin/salsa calendar)",
+ "method": "jsonld (listing page Event nodes; NYC kept by address)",
+ "robots": {
+  "www.salsavida.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 0,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "seen": 24,
+  "dropped_date_outside_window": 24
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:14:18+00:00"
+}
+----- salsavida done in 0s
+[commit] events: salsavida (run 49732696356)
+
+===== allevents =====
+{
+ "source": "allevents",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://allevents.in/new%20york/music",
+ "found_how": "web search (aggregators)",
+ "method": "jsonld (city music listing, 15 events per page, paged until empty; NYC kept by address)",
+ "robots": {
+  "allevents.in": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 175,
+ "notes": "",
+ "stats": {
+  "requests": 90,
+  "seen": 322,
+  "dropped_date_outside_window": 254,
+  "pages": 27,
+  "kept": 63,
+  "scope_keep": 61,
+  "scope_borderline": 2,
+  "dropped_scope": 4,
+  "dropped_scope_generic_dj_without_live_music": 2,
+  "dup_in_run": 1,
+  "dropped_scope_always_out_dueling_pianos": 1,
+  "dropped_scope_exclusion_signals_without_live_music": 1,
+  "image_ocr": {
+   "queued": 63,
+   "processed": 63,
+   "with_performers": 16,
+   "skipped_seen": 0,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 27,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "49732696356",
+ "finished_at": "2026-12-16T06:17:14+00:00"
+}
+----- allevents done in 175s
+[commit] events: allevents (run 49732696356)

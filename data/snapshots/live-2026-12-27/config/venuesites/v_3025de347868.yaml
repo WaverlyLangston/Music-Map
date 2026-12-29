@@ -1,0 +1,22 @@
+# vet-venue-map-work (2026-12-21): Brooklyn/Queens config-only batch. Draft, not accepted.
+venue_id: v_3025de347868
+name: Jalopy Tavern
+config_version: 3
+status: accepted
+min_interval: 2
+sources:
+- adapter: viewcy
+  tier: 2
+  url_role: venue_calendar
+  org: jalopytheatre
+  exclude_title_all: \bclass\b|^jalopy jr\b
+  lineup_from_description: false
+note: 'Jalopy''s performances calendar (jalopytheatre.netlify.app/performances) is fed by Viewcy (org jalopytheatre).
+  Classes, workshops and the Jalopy Jr. kids'' clubs/string bands are dropped (titles say ''Class'' or start ''Jalopy
+  Jr.''). Bills written ''A / B / C'' are split, first act as headliner; other titles are not split. Lineups are
+  not read from the descriptions (their ''Featuring''/''Band Members'' lists are partial; viewcy v6 lineup_from_description:
+  false).'
+title_performers:
+  sep: \s*/\s*
+  patterns:
+  - ^(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$

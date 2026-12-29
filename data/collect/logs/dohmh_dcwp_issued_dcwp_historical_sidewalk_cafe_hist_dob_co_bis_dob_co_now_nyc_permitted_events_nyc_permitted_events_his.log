@@ -1,0 +1,400 @@
+ "finished_at": "2026-12-28T00:35:25+00:00"
+}
+----- dcla_cig done in 16s
+[commit] collect: dcla_cig (run 52194347388)
+
+===== dcla_programs =====
+{
+ "source": "dcla_programs",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/y6fv-k6p7",
+ "method": "Socrata; DCLA program funding grantees",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 14473,
+ "observations": 14473,
+ "runtime_s": 2,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:35:29+00:00"
+}
+----- dcla_programs done in 2s
+[commit] collect: dcla_programs (run 52194347388)
+
+===== queens_library =====
+{
+ "source": "queens_library",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/kh3d-xhq7",
+ "method": "Socrata; Queens Library branches",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 66,
+ "observations": 66,
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:35:31+00:00"
+}
+----- queens_library done in 1s
+[commit] collect: queens_library (run 52194347388)
+
+===== library_computer_centers =====
+{
+ "source": "library_computer_centers",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/sejx-2gn3",
+ "method": "Socrata; citywide public computer centers \u2014 NYPL/BPL/QPL branches (address source for all three systems)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 965,
+ "observations": 411,
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:35:34+00:00"
+}
+----- library_computer_centers done in 1s
+[commit] collect: library_computer_centers (run 52194347388)
+
+===== nycha_facilities =====
+{
+ "source": "nycha_facilities",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/crns-fw6u",
+ "method": "Socrata; NYCHA community facilities",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 441,
+ "observations": 441,
+ "runtime_s": 1,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:35:36+00:00"
+}
+----- nycha_facilities done in 1s
+[commit] collect: nycha_facilities (run 52194347388)
+
+===== march_inspections =====
+{
+ "source": "march_inspections",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/b84a-xy2t",
+ "method": "Socrata; MARCH (nightlife hotspot) inspections \u2014 establishment names/addresses",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 55,
+ "observations": 55,
+ "runtime_s": 3,
+ "notes": "",
+ "stats": {},
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:35:41+00:00"
+}
+----- march_inspections done in 3s
+[commit] collect: march_inspections (run 52194347388)
+
+===== dob_jobs_bis =====
+{
+ "source": "dob_jobs_bis",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+ "method": "Socrata; DOB (BIS) job filings with assembly occupancy (A-*) or job type PA (place of assembly)",
+ "robots": "n/a",
+ "status": "done",
+ "records_fetched": 54131,
+ "observations": 54131,
+ "runtime_s": 55,
+ "notes": "BIS: where on ['existing_occupancy', 'proposed_occupancy'] + job_type PA",
+ "stats": {
+  "columns": {
+   "ic3t-wcy2": [
+    "job_s1_no",
+    "job__",
+    "doc__",
+    "borough",
+    "house__",
+    "street_name",
+    "block",
+    "lot",
+    "bin__",
+    "total_construction_floor_area",
+    "job_type",
+    "job_status",
+    "job_status_descrp",
+    "latest_action_date",
+    "building_type",
+    "community___board",
+    "cluster",
+    "landmarked",
+    "adult_estab",
+    "loft_board",
+    "city_owned",
+    "little_e",
+    "pc_filed",
+    "efiling_filed",
+    "plumbing",
+    "mechanical",
+    "boiler",
+    "fuel_burning",
+    "fuel_storage",
+    "standpipe",
+    "sprinkler",
+    "fire_alarm",
+    "equipment",
+    "fire_suppression",
+    "curb_cut",
+    "other",
+    "other_description",
+    "withdrawal_flag",
+    "applicant_s_first_name",
+    "applicant_s_last_name",
+    "applicant_professional_title",
+    "applicant_license__",
+    "professional_cert",
+    "pre__filing_date",
+    "paid",
+    "fully_paid",
+    "assigned",
+    "approved",
+    "fully_permitted",
+    "signoff_date",
+    "special_action_status",
+    "special_action_date",
+    "initial_cost",
+    "total_est__fee",
+    "fee_status",
+    "existing_zoning_sqft",
+    "proposed_zoning_sqft",
+    "horizontal_enlrgmt",
+    "vertical_enlrgmt",
+    "enlargement_sq_footage",
+    "street_frontage",
+    "existingno_of_stories",
+    "proposed_no_of_stories",
+    "existing_height",
+    "proposed_height",
+    "existing_dwelling_units",
+    "proposed_dwelling_units",
+    "existing_occupancy",
+    "proposed_occupancy",
+    "site_fill",
+    "zoning_dist1",
+    "zoning_dist2",
+    "zoning_dist3",
+    "special_district_1",
+    "special_district_2",
+    "owner_type",
+    "non_profit",
+    "owner_s_first_name",
+    "owner_s_last_name",
+    "owner_s_business_name",
+    "owner_s_house_number",
+    "owner_shouse_street_name",
+    "city_",
+    "state",
+    "zip",
+    "building_class",
+    "job_description",
+    "job_no_good_count",
+    "gis_latitude",
+    "gis_longitude",
+    "gis_council_district",
+    "gis_census_tract",
+    "gis_nta_name",
+    "bbl",
+    "dobrundate"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 3,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:36:37+00:00"
+}
+----- dob_jobs_bis done in 55s
+[commit] collect: dob_jobs_bis (run 52194347388)
+
+===== dob_jobs_now =====
+{
+ "source": "dob_jobs_now",
+ "shard": null,
+ "source_type": "gov",
+ "group": "A",
+ "url": "https://data.cityofnewyork.us/d/w9ak-ipjd",
+ "method": "Socrata; DOB NOW Build job filings with assembly occupancy",
+ "robots": "n/a",
+ "status": "empty",
+ "records_fetched": 0,
+ "observations": 0,
+ "runtime_s": 3,
+ "notes": "DOB NOW: where on [] + job_type PA",
+ "stats": {
+  "columns": {
+   "w9ak-ipjd": [
+    "job_filing_number",
+    "filing_status",
+    "house_no",
+    "street_name",
+    "borough",
+    "block",
+    "lot",
+    "bin",
+    "commmunity_board",
+    "work_on_floor",
+    "apt_condo_no_s",
+    "applicant_professional_title",
+    "applicant_license",
+    "applicant_first_name",
+    "applicants_middle_initial",
+    "applicant_last_name",
+    "owner_s_business_name",
+    "applicant_street_name",
+    "city",
+    "state",
+    "zip",
+    "filing_representative_first_name",
+    "filing_representative_middle_initial",
+    "filing_representative_last_name",
+    "filing_representative_business_name",
+    "filing_representative_street_name",
+    "filing_representative_city",
+    "filing_representative_state",
+    "filing_representative_zip",
+    "sprinkler_work_type",
+    "plumbing_work_type",
+    "standpipe",
+    "antenna",
+    "sign",
+    "curb_cut",
+    "fence",
+    "scaffold",
+    "shed",
+    "initial_cost",
+    "total_construction_floor_area",
+    "review_building_code",
+    "little_e",
+    "unmapped_cco_street",
+    "request_legalization",
+    "includes_permanent_removal",
+    "in_compliance_with_nycecc",
+    "exempt_from_nycecc",
+    "building_type",
+    "existing_stories",
+    "existing_height",
+    "existing_dwelling_units",
+    "proposed_no_of_stories",
+    "proposed_height",
+    "proposed_dwelling_units",
+    "specialinspectionrequirement",
+    "special_inspection_agency_number",
+    "progressinspectionrequirement",
+    "built_1_information_value",
+    "built_2_information_value",
+    "built_2_a_information_value",
+    "built_2_b_information_value",
+    "filing_date",
+    "current_status_date",
+    "first_permit_date",
+    "boiler_equipment_work_type_",
+    "earth_work_work_type_",
+    "foundation_work_type_",
+    "general_construction_work_type_",
+    "mechanical_systems_work_type_",
+    "place_of_assembly_work_type_",
+    "protection_mechanical_methods_work_type_",
+    "sidewalk_shed_work_type_",
+    "structural_work_type_",
+    "support_of_excavation_work_type_",
+    "temporary_place_of_assembly_work_type_",
+    "green_roof_work_type_",
+    "solar_work_type_",
+    "full_demolition_work_type_",
+    "suspended_scaffold_work_type_",
+    "job_type",
+    "latitude",
+    "longitude",
+    "postcode",
+    "council_district",
+    "census_tract",
+    "bbl",
+    "nta",
+    "approved_date",
+    "signoff_date",
+    "applicant_business_name",
+    "owner_first_name",
+    "owner_last_name",
+    "owner_type",
+    "job_description",
+    "filing_review_type"
+   ]
+  }
+ },
+ "fetch": {
+  "fetched": 2,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:36:42+00:00"
+}
+----- dob_jobs_now done in 3s
+[commit] collect: dob_jobs_now (run 52194347388)

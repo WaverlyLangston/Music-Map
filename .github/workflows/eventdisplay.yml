@@ -12,7 +12,7 @@ on:
         required: true
         default: "descscore"
   push:
-    branches: [main]
+    branches: [main, "refresh-*"]
     paths: ["triggers/eventdisplay.txt"]
 
 permissions:
@@ -20,6 +20,9 @@ permissions:
 
 jobs:
   plan:
+    # Only on instruction: started by hand, or by a "trigger eventdisplay@<branch>:" commit pushed to that branch.
+    # A merge that merely carries triggers/eventdisplay.txt along is skipped (docs/processes.md).
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, format('trigger eventdisplay@{0}:', github.ref_name))
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
@@ -55,7 +58,7 @@ jobs:
         if: contains(matrix.job, 'descscore') || contains(matrix.job, 'vsgenres')
         run: |
           if [ -z "$PRIVATE_DATA_TOKEN" ]; then echo "PRIVATE_DATA_TOKEN not set"; exit 1; fi
-          git clone -q --depth 1 "https://x-access-token:${PRIVATE_DATA_TOKEN}@github.com/WaverlyLangston/Music-Map-private.git" priv
+          bash "$GITHUB_WORKSPACE/scripts/ci_git.sh" private-clone priv
           ls priv/events | head
       - name: Run
         run: |
@@ -72,4 +75,4 @@ jobs:
           tail -n 200 ed_job.log > "data/eventdisplay/logs/$(echo "$JOB" | tr '/@:+' '____').log" || true
           for d in data/eventdisplay/link_checks data/eventdisplay/desc_features.parquet data/eventdisplay/venue_site_genres.parquet data/eventdisplay/logs; do [ -e "$d" ] && git add -A "$d"; done
           git diff --cached --quiet || git commit -qm "eventdisplay: $JOB (run ${{ github.run_id }})"
-          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*9)); done
+          bash scripts/ci_git.sh push

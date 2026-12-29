@@ -17,7 +17,7 @@ import json
 import re
 import html as _html
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from urllib.parse import urljoin, urlencode, urlsplit, parse_qsl, urlunsplit
 
 from bs4 import BeautifulSoup
@@ -27,6 +27,15 @@ from ..fetch import Fetcher
 from .settings import PRIVATE, WINDOW_END, WINDOW_START
 
 ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 2, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
+
+
+VERIFY_RX = re.compile(r"being verified|one moment, please|checking your browser|verify(?:ing)? (?:that )?you are (?:a )?human|"
+                       r"cf-chl|challenge-platform|px-captcha|captcha-delivery|enable javascript and cookies to continue", re.I)
+
+
+def verification_page(body: str | None) -> bool:
+    """A short 200 page that asks the browser to prove itself instead of showing the calendar."""
+    return bool(body) and len(body) < 20000 and bool(VERIFY_RX.search(body))
 
 
 class Ctx:
@@ -61,6 +70,9 @@ class Ctx:
         self.stats["statuses"][str(p.status)] = self.stats["statuses"].get(str(p.status), 0) + 1
         if not p.ok and len(self.stats["errors"]) < 10:
             self.stats["errors"].append(f"{p.status} {p.url[:120]}")
+        if p.ok and verification_page(p.body):      # "your request is being verified": a block, not an empty calendar
+            self.stats["verification_pages"] = self.stats.get("verification_pages", 0) + 1
+            self.stats["errors"].append(f"verification page (bot check) {p.url[:120]}")
         self.pages[p.url] = p.fetched_at
         return p
 
@@ -616,6 +628,11 @@ def _item_from(el, page_url: str, h: dict) -> dict:
         it["performers"] = [{"name": x.get_text(" ", strip=True),
                              "links": {"website": urljoin(page_url, x["href"])} if x.name == "a" and x.get("href") else None}
                             for x in el.select(sel) if x.get_text(strip=True)]
+    if h.get("start_from_url"):             # opt-in: the event link carries the night and start (date=2027-01-16&begin=14:30)
+        m = re.search(h["start_from_url"], it.get("event_url") or "")
+        if m:
+            it["start"] = f"{m.group('date')}T{m.group('time')}"
+            it.pop("date", None)
     if h.get("date_regex") and it.get("date"):
         m = re.search(h["date_regex"], it["date"])
         it["date"] = m.group(0) if m else it["date"]
@@ -648,7 +665,40 @@ def html(ctx: Ctx, cfg: dict) -> list[dict]:
                 items.append(it)
             if not pag.get("param") or len(items) == n0:
                 break
-    return detail_pass(ctx, cfg, items)
+    if cfg.get("weekly"):
+        for it in items:        # some cards print the weekday where the others print the time
+            if WEEKLY_RX.search(it.get("time_text") or "") and not WEEKLY_RX.search(it.get("date") or ""):
+                it["date"], it["time_text"] = it["time_text"], it.get("date")
+        items = expand_weekly(items)
+    items = detail_pass(ctx, cfg, items)
+    if cfg.get("performers_from_text"):     # opt-in: "DJ Lena & DJ Mary Mac" on the event page is the bill
+        for it in items:
+            if it.get("performers_text") and not it.get("performers"):
+                it["description"] = f"{it.get('description') or ''} Music by {it['performers_text']}".strip()   # for the music filter
+                it["performers"] = [{"name": x.strip()} for x in re.split(r"\s*(?:&|,|\band\b)\s*", it["performers_text"]) if x.strip()]
+    return items
+
+
+WEEKLY_RX = re.compile(r"\bevery\s+(mon|tues|wednes|thurs|fri|satur|sun)day\b", re.I)
+
+
+def expand_weekly(items: list[dict]) -> list[dict]:
+    """Opt-in (`weekly: true`): a card dated "Every Monday" becomes one item per Monday left in the window."""
+    days = ["mon", "tues", "wednes", "thurs", "fri", "satur", "sun"]
+    out = []
+    for it in items:
+        m = WEEKLY_RX.search(it.get("date") or "")
+        if not m:
+            out.append(it)
+            continue
+        wd = days.index(m.group(1).lower())
+        d = max(WINDOW_START, date.today())
+        d += timedelta(days=(wd - d.weekday()) % 7)
+        while d <= WINDOW_END:
+            out.append({**it, "date": d.isoformat(), "source_event_id": f"{it.get('event_url') or it.get('title')}|{d}",
+                        "extras": {**(it.get("extras") or {}), "series": m.group(0)}})
+            d += timedelta(days=7)
+    return out
 
 
 # ------------------------------------------------------------------ tier 4 ---------

@@ -12,53 +12,46 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 1503,
+ "runtime_s": 1539,
  "notes": "",
  "stats": {
-  "requests": 772,
-  "seen": 2478,
-  "dropped_date_outside_window": 1539,
-  "pages": 177,
-  "kept": 870,
-  "scope_keep": 851,
-  "scope_borderline": 19,
-  "dup_in_run": 47,
-  "dropped_scope": 22,
-  "dropped_scope_always_out_karaoke": 8,
-  "dropped_scope_generic_dj_without_live_music": 9,
-  "dropped_scope_exclusion_signals_without_live_music": 4,
-  "dropped_scope_always_out_dueling_pianos": 1,
+  "requests": 783,
+  "seen": 2590,
+  "kept": 1867,
+  "scope_keep": 1825,
+  "scope_borderline": 42,
+  "pages": 183,
+  "dropped_scope": 57,
+  "dropped_scope_generic_dj_without_live_music": 22,
+  "dup_in_run": 15,
+  "dropped_scope_always_out_karaoke": 25,
+  "dropped_date_outside_window": 651,
+  "dropped_scope_exclusion_signals_without_live_music": 8,
+  "dropped_scope_always_out_dueling_pianos": 2,
   "image_ocr": {
-   "queued": 870,
-   "processed": 484,
-   "with_performers": 138,
-   "skipped_seen": 5,
+   "queued": 1867,
+   "processed": 519,
+   "with_performers": 158,
+   "skipped_seen": 0,
    "errors": 0
   }
  },
  "fetch": {
-  "fetched": 177,
+  "fetched": 183,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49750832361",
- "finished_at": "2026-12-16T08:38:16+00:00",
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T01:21:19+00:00",
  "history": [
   {
-   "run_id": "49732696356",
+   "run_id": "52197961021",
    "status": "done",
-   "runtime_s": 175,
-   "finished_at": "2026-12-16T06:17:14+00:00",
-   "kept": 63
-  },
-  {
-   "run_id": "49750832361",
-   "status": "done",
-   "runtime_s": 1503,
-   "finished_at": "2026-12-16T08:38:16+00:00",
-   "kept": 870
+   "runtime_s": 1539,
+   "finished_at": "2026-12-28T01:21:19+00:00",
+   "kept": 1867
   }
  ]
 }

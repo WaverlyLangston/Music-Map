@@ -21,10 +21,17 @@ import re
 
 from .. import adapters as AD
 
-VERSION = 5
+VERSION = 6
 DOORS_RX = re.compile(r"\bdoors?(?:\s+open)?(?:\s+at)?\s*[-:]?\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
 SHOW_RX = re.compile(r"\bshow(?:\s*time)?\s*[-:]\s*(\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)", re.I)
 AGE_RX = re.compile(r"age restriction:\s*(all ages|\d{2}\s*\+|\d{2} and (?:over|up))", re.I)
+
+
+TITLE_SUPPORT_RX = re.compile(r"\b(?:w/|with special guests?:?)\s+(.+)$", re.I)
+
+
+def _nm(x) -> str:
+    return x if isinstance(x, str) else str((x or {}).get("name") or "")
 
 
 def _field(block: str, key: str) -> str | None:
@@ -57,6 +64,12 @@ def event_facts(body: str, discovery_id: str) -> dict:
 
 def collect(ctx, cfg: dict) -> list[dict]:
     items = AD.jsonld(ctx, cfg)
+    for it in items:
+        if cfg.get("drop_performers"):          # a theme party tied to an unrelated artist page ("Y2k")
+            it["performers"] = [x for x in it.get("performers") or [] if not re.search(cfg["drop_performers"], _nm(x), re.I)]
+        m = TITLE_SUPPORT_RX.search(it.get("title") or "") if cfg.get("title_support") else None
+        if m and not any(m.group(1).strip().lower() == _nm(x).lower() for x in it.get("performers") or []):
+            it["performers"] = [*(it.get("performers") or []), {"name": m.group(1).strip(), "role": "support", "name_basis": "title_support"}]
     for it in items:
         u = it.get("event_url") or ""
         m = re.search(r"/event/([A-Za-z0-9_-]+)", u)

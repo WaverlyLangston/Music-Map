@@ -1,0 +1,59 @@
+{
+ "run_id": "51521298196",
+ "venue_id": "v_abb027405ec9",
+ "name": "The New York Public Library for the Performing Arts",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": "2027-01-29",
+ "offline": false,
+ "finished_at": "2026-12-24T05:52:55.361338+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {
+  "pages": 2,
+  "pages_with_act_links": 0,
+  "act_link_kinds": {},
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 2,
+ "in_window": 2,
+ "per_source": [
+  {
+   "adapter": "eventbrite_music",
+   "items": 2,
+   "obs": 2,
+   "in_window": 2,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 0.5,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 0.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "nextjs"
+ ],
+ "requests": 3,
+ "bytes": 440587,
+ "seconds": 5.5,
+ "cache_hits": 2,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 5
+ },
+ "errors": [],
+ "health_flags": []
+}

@@ -1,0 +1,462 @@
+[
+ {
+  "id": "e_f42c0048f8e1a9e0",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-13 (Wed)",
+    "url": "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "10:30 PM show (doors 10:00 PM)",
+    "url": "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Mezzrow, 163 W 10th St",
+    "url": "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Felix Lemerle Trio",
+    "url": "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "Tickets from $43.70 (TicketWeb, likely incl. fees)",
+    "url": "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale (Buy Tickets shown)",
+    "url": "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "TicketWeb page for this event",
+    "url": "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+   }
+  },
+  "sources_used": [
+   "https://www.viagogo.com/Concert-Tickets/E-162678609",
+   "https://www.ticketweb.com/event/felix-lemerle-trio-mezzrow-tickets/14437594"
+  ],
+  "notes": "Mezzrow site unreachable (robots); smallslive calendar didn't render. Independent find limited to viagogo resale listing; details from TicketWeb."
+ },
+ {
+  "id": "e_606fd4b704bb9aba",
+  "event_type": "rock/indie show",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-02-24 (from venue Tockify calendar event timestamp)",
+    "url": "https://tockify.com/redlionnyc/detail/7383/1803524400000"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "10:00 PM (Tockify timestamp 1803524400000 = Wed Feb 24 2027 22:00 ET)",
+    "url": "https://tockify.com/redlionnyc/detail/7383/1803524400000"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "The Red Lion, 151 Bleecker St",
+    "url": "https://v2-redlionnyc.getbento.com/live-music"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Izzy Durso (Tockify event title)",
+    "url": "https://tockify.com/redlionnyc/detail/7383/1803524400000"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "No cover (venue states no cover Mon–Thu; Feb 24 is a Wednesday)",
+    "url": "https://v2-redlionnyc.getbento.com/live-music"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Venue's Tockify detail page for this event (titled Izzy Durso; details render client-side)",
+    "url": "https://tockify.com/redlionnyc/detail/7383/1803524400000"
+   }
+  },
+  "sources_used": [
+   "https://tockify.com/redlionnyc/detail/7383/1803524400000",
+   "https://v2-redlionnyc.getbento.com/live-music",
+   "https://bandsintown.com/v/10007369-the-red-lion"
+  ],
+  "notes": "Red Lion calendar is Tockify; event body did not render for fetcher, only title. Date/time inferred from the event URL's epoch timestamp. Event type guessed (bar live band/singer-songwriter); genre not verified. Price 'missing' is based on the venue's general no-cover policy, not an event-specific statement."
+ },
+ {
+  "id": "e_90a0f958ed935230",
+  "event_type": "jazz (school concert)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-31 (Sun)",
+    "url": "https://www.juilliard.edu/event/186116/juilliard-jazz-piano-studio"
+   },
+   "start_time": {
+    "verdict": "wrong",
+    "found": "3:00 PM",
+    "url": "https://www.juilliard.edu/event/186116/juilliard-jazz-piano-studio"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Paul Hall, The Juilliard School, 155 W 65th St (same building as 60 Lincoln Center Plaza)",
+    "url": "https://www.juilliard.edu/event/186116/juilliard-jazz-piano-studio"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Juilliard Jazz Piano Studio (pianists Brandon Goldberg, Roman Goron, Spyros Goulielmos, William Hill III, José André Montaño, William Schwartzman)",
+    "url": "https://www.juilliard.edu/event/186116/juilliard-jazz-piano-studio"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "$30; $15 members",
+    "url": "https://www.juilliard.edu/event/186116/juilliard-jazz-piano-studio"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale (Get Tickets)",
+    "url": "https://www.juilliard.edu/event/186116/juilliard-jazz-piano-studio"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "DoNYC listing for this event (but it shows 4 pm, which conflicts with Juilliard's 3:00 PM)",
+    "url": "https://donyc.com/events/2027/1/31/juilliard-jazz-piano-studio-tickets"
+   }
+  },
+  "sources_used": [
+   "https://www.juilliard.edu/stage-beyond/performance/calendar?end_date=2027-01-31&start_date=2027-01-31&page=5",
+   "https://www.juilliard.edu/event/186116/juilliard-jazz-piano-studio",
+   "https://donyc.com/events/2027/1/31/juilliard-jazz-piano-studio-tickets"
+  ],
+  "notes": "Juilliard calendar listing and event page both say 3:00 PM; DoNYC (the map's link) says 4 pm — map likely took DoNYC's time. Juilliard event page fetch was a stored copy from 2026-10-07; calendar listing also 3:00 PM."
+ },
+ {
+  "id": "e_aa9064102bcfacf7",
+  "event_type": "cabaret/musical theatre",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-20 (Wed)",
+    "url": "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM show (doors 5:30 PM)",
+    "url": "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "54 Below",
+    "url": "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Ari Axelrod",
+    "url": "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+   },
+   "price": {
+    "verdict": "correct",
+    "found": "General $30.50–$69 incl. fees; VIP $96.50, Premium $107.50; $25 F&B minimum",
+    "url": "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale",
+    "url": "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "54 Below event page",
+    "url": "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+   }
+  },
+  "sources_used": [
+   "https://54below.org/events/ari-axelrod-lchaim-to-life-to-love-to-you"
+  ],
+  "notes": "Map range covers general seating only; VIP/premium tiers and $25 food & beverage minimum not shown. Also livestreamed."
+ },
+ {
+  "id": "e_18a4f5bc357f4214",
+  "event_type": "rock/indie show (fundraiser concert)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-05 (Tue)",
+    "url": "https://www.wonderville.nyc/events"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "8:00 PM show (doors 7 PM)",
+    "url": "https://partiful.com/e/69VvlubWdg16Xiw4vqVu"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Wonderville, 1186 Broadway, Brooklyn",
+    "url": "https://www.wonderville.nyc/events"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Lexaverse, Schrodinger's Cats, NFG Collective, Tevin Williams, Blxck Moon",
+    "url": "https://www.wonderville.nyc/events"
+   },
+   "price": {
+    "verdict": "wrong",
+    "found": "Free with RSVP; $10 suggested donation (half to PCRF)",
+    "url": "https://partiful.com/e/69VvlubWdg16Xiw4vqVu"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "RSVP open, 48 of 100 spots left",
+    "url": "https://partiful.com/e/69VvlubWdg16Xiw4vqVu"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Partiful RSVP page for this event",
+    "url": "https://partiful.com/e/69VvlubWdg16Xiw4vqVu"
+   }
+  },
+  "sources_used": [
+   "https://www.wonderville.nyc/events",
+   "https://partiful.com/e/69VvlubWdg16Xiw4vqVu"
+  ],
+  "notes": "Map shows '$10' as a price; both venue and Partiful describe it as free/RSVP with a suggested donation. 21+. '+2 more' = Tevin Williams, Blxck Moon."
+ },
+ {
+  "id": "e_4b3d9aab2325b9f2",
+  "event_type": "rock/indie show",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-02-10 (Wed)",
+    "url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM show (doors 6:30 PM)",
+    "url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Arlene's Grocery",
+    "url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Bottlerocket, Yocto & Yotta, Cheap Steak (+ Alligator Noise in the TBD slot)",
+    "url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "$10 advance ($12.98 w/ fees); $15 day-of ($18.64 w/ fees)",
+    "url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale",
+    "url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Afton Tickets page for this event",
+    "url": "https://aftontickets.com/event/buyticket/57jml1mr9v"
+   }
+  },
+  "sources_used": [
+   "https://aftontickets.com/event/buyticket/57jml1mr9v",
+   "https://www.arlenesgrocery.net/"
+  ],
+  "notes": "arlenesgrocery.net now serves an unrelated casino page, so no venue-site confirmation; web search found nothing independent. Afton lists a 4th act, Alligator Noise."
+ },
+ {
+  "id": "e_585a89c252213f02",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-11 (Mon)",
+    "url": "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "6:00 PM show (doors 5:30 PM)",
+    "url": "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "Smalls Jazz Club, 183 W 10th St",
+    "url": "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Jerome Jennings Quintet",
+    "url": "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+   },
+   "price": {
+    "verdict": "missing",
+    "found": "Tickets from $43.70 (TicketWeb, likely incl. fees)",
+    "url": "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale",
+    "url": "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "TicketWeb page for this event (URL slug says 'quartet', page title says Quintet)",
+    "url": "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+   }
+  },
+  "sources_used": [
+   "https://www.ticketweb.com/event/jerome-jennings-quartet-smalls-jazz-club-tickets/14417174"
+  ],
+  "notes": "Smalls calendar (smallslive.com) didn't render; search found no independent listing. Verified via TicketWeb only."
+ },
+ {
+  "id": "e_b6e116ac828a95ca",
+  "event_type": "jazz club set",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-11 (Mon)",
+    "url": "https://thepocketnyc.com/event/mingus-big-band-33"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM set (doors 6:00 PM); second set 9:00 PM",
+    "url": "https://thepocketnyc.com/event/mingus-big-band-33"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "The Pocket, 130 W 46th St",
+    "url": "https://thepocketnyc.com/event/mingus-big-band-33"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Mingus Big Band",
+    "url": "https://thepocketnyc.com/event/mingus-big-band-33"
+   },
+   "price": {
+    "verdict": "wrong",
+    "found": "$25 rail / $30 table / $40 VIP (2-item minimum per person per set)",
+    "url": "https://thepocketnyc.com/event/mingus-big-band-33"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "On sale (Add to Cart)",
+    "url": "https://thepocketnyc.com/event/mingus-big-band-33"
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "The Pocket event page",
+    "url": "https://thepocketnyc.com/event/mingus-big-band-33"
+   }
+  },
+  "sources_used": [
+   "https://thepocketnyc.com/event/mingus-big-band-33",
+   "https://www.charlesmingus.com/events-all/mingus-big-band-at-the-pocket-aug-31"
+  ],
+  "notes": "Map range $25–35 doesn't match the tiers: there's no $35 tier and the top tier is $40 VIP. Map omits the 9 PM set. Mingus Big Band has a recurring Monday residency at The Pocket (charlesmingus.com)."
+ },
+ {
+  "id": "e_fcaedc1d6d94a0b6",
+  "event_type": "DJ/club night",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-23 (Sat)",
+    "url": "https://ra.co/events/2519990"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "10:00 PM (to 4 AM)",
+    "url": "https://ra.co/events/2519990"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "SILO, 90 Scott Ave, Brooklyn",
+    "url": "https://ra.co/events/2519990"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "TeeDee (all night long)",
+    "url": "https://ra.co/events/2519990"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "RA lists 30.5 (no tier detail); couldn't open DICE to check $43.01",
+    "url": "https://ra.co/events/2519990"
+   },
+   "status": {
+    "verdict": "correct",
+    "found": "Sold out (RA resale queue active)",
+    "url": "https://ra.co/events/2519990"
+   },
+   "link": {
+    "verdict": "unverifiable",
+    "found": "dice.fm wouldn't load (client error) on two tries",
+    "url": "https://dice.fm/event/6a8b9b4dc398370001756076"
+   }
+  },
+  "sources_used": [
+   "https://app.discotech.me/events/38264980-teedee-presents-hyperactive-all-night-long-at-silo-new-york",
+   "https://ra.co/events/2519990"
+  ],
+  "notes": "Tech house/minimal, 21+. RA sells it through RA Tickets at 30.5 and shows it sold out. The map's $43.01 may be a DICE fee-inclusive or later tier, but I couldn't confirm that."
+ },
+ {
+  "id": "e_d00066a407cb3bd0",
+  "event_type": "rock/indie show (bar cover band)",
+  "fields": {
+   "date": {
+    "verdict": "correct",
+    "found": "2027-01-23 (from venue Tockify event timestamp)",
+    "url": "https://tockify.com/redlionnyc/detail/7177/1800748800000"
+   },
+   "start_time": {
+    "verdict": "correct",
+    "found": "7:00 PM (Tockify timestamp 1800748800000 = Sat Jan 23 2027 19:00 ET)",
+    "url": "https://tockify.com/redlionnyc/detail/7177/1800748800000"
+   },
+   "venue": {
+    "verdict": "correct",
+    "found": "The Red Lion, 151 Bleecker St",
+    "url": "https://v2-redlionnyc.getbento.com/live-music"
+   },
+   "performers": {
+    "verdict": "correct",
+    "found": "Groove RX (Tockify event title)",
+    "url": "https://tockify.com/redlionnyc/detail/7177/1800748800000"
+   },
+   "price": {
+    "verdict": "unverifiable",
+    "found": "Venue says a cover applies Fri/Sat; amount not published",
+    "url": "https://v2-redlionnyc.getbento.com/live-music"
+   },
+   "status": {
+    "verdict": "unverifiable",
+    "found": null,
+    "url": null
+   },
+   "link": {
+    "verdict": "correct",
+    "found": "Venue's Tockify detail page titled Groove RX",
+    "url": "https://tockify.com/redlionnyc/detail/7177/1800748800000"
+   }
+  },
+  "sources_used": [
+   "https://tockify.com/redlionnyc/detail/7177/1800748800000",
+   "https://v2-redlionnyc.getbento.com/live-music"
+  ],
+  "notes": "Tockify body didn't render; date/time come from the URL epoch. It's a Saturday, so the venue's weekend cover likely applies, but no amount is listed. Event type is a guess."
+ }
+]

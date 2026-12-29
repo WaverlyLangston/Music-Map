@@ -3,7 +3,7 @@
  "final_url": "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig?cursor=SFMyNTY.g2gDdAAAAAJ3BHBhZ2V3A25pbHcWbmV4dF9wYWdlX2ZpcnN0X2Vu",
  "status": 200,
  "content_type": "text/html; charset=utf-8",
- "bytes": 489947,
+ "bytes": 494957,
  "blocked": null,
  "title": "Concerts and Live Music in New York | DICE",
  "jsonld_types": {
@@ -26,7 +26,7 @@
    "_nextI18Next",
    "initialState"
   ],
-  "buildId": "8rDbz5Imsr3c1jbxTQSZ0",
+  "buildId": "7Bui8L_Z2irtANZQNN1Ca",
   "eventish_dicts": 24,
   "shape": {
    "currency": "USD",
@@ -59,28 +59,28 @@
    "events": [
     24,
     {
-     "id": "6ad7c8ed9dbbd900017c1944",
-     "name": "Breaking Sound NYC at pinkFROG cafe 12/02",
+     "id": "6b174d16c75247000156ec2a",
+     "name": "MamajoeVramajoe 4th Annual Holiday Party w/ Ben Hosie & Stev",
      "status": "on-sale",
      "images": {
-      "square": "https://dice-media.imgix.net/attachments/2026-10-02/b8969aed"
+      "square": "https://dice-media.imgix.net/attachments/2026-12-16/c6591ba4"
      },
      "dates": {
       "timezone": "America/New_York",
-      "announcement_date": "2026-09-09T00:00:00-04:00",
-      "sale_end_date": "2026-12-02T22:30:00-05:00",
-      "sale_start_date": "2026-10-02T00:00:00-04:00",
-      "event_start_date": "2026-12-02T18:30:00-05:00",
-      "event_end_date": "2026-12-02T22:30:00-05:00",
+      "announcement_date": "2026-12-06T00:00:00-05:00",
+      "sale_end_date": "2026-12-28T17:00:00-05:00",
+      "sale_start_date": "2026-12-06T00:00:00-05:00",
+      "event_start_date": "2026-12-28T19:00:00-05:00",
+      "event_end_date": "2026-12-28T22:00:00-05:00",
       "pre_sale_start_date": null,
       "is_multi_days_event": false
      },
      "venues": [
       1,
       {
-       "id": "20050",
-       "name": "pinkFROG cafe",
-       "address": "221 North 9th Street, Brooklyn, New York 11211, United State",
+       "id": "9220",
+       "name": "Sleepwalk",
+       "address": "251 Bushwick Avenue, Brooklyn, New York 11206, United States",
        "city": {
         "id": "str",
         "name": "str",
@@ -94,10 +94,10 @@
      ],
      "price": {
       "currency": "USD",
-      "amount": null,
-      "amount_from": 2808
+      "amount": 1473,
+      "amount_from": null
      },
-     "impression_id": "65400e698d8343ec:0",
+     "impression_id": "6f290837bee606ac:0",
      "reasoning": null,
      "acquisition_type": "purchase",
      "event_tag": null
@@ -114,11 +114,11 @@
     }
    ],
    "secondaryFilters": [
-    158,
+    152,
     {
-     "id": "gig:acoustic",
-     "name": "Acoustic",
-     "activateLink": "/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/acoustic",
+     "id": "gig:acid",
+     "name": "Acid",
+     "activateLink": "/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/acid",
      "clearLink": "/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig",
      "active": false
     }
@@ -182,12 +182,16 @@
       "common": {
        "a11y_decrease_items": "Decrease number of items.",
        "a11y_decrease_tickets": "Decrease number of tickets",
+       "a11y_event_details_close_share": "Close share options",
+       "a11y_event_details_headline": "Headliner",
+       "a11y_event_details_venue_map": "Map of %s",
        "a11y_extra_options_label": "This extra has different options",
        "a11y_image_gallery_counter_label": "Image %d of %d",
        "a11y_image_gallery_single_subject_label": "%s image",
        "a11y_image_gallery_subject_label": "%s image gallery",
        "a11y_increase_items": "Increase number of items.",
        "a11y_increase_tickets": "Increase number of tickets",
+       "a11y_opens_in_new_tab": "Opens in new tab",
        "a11y_promoter_profiles": {
         "next_month": "str",
         "previous_month": "str"
@@ -203,11 +207,7 @@
        "addon_selection_multi_variant_tooltip_title": "Max amount added for this extra",
        "addon_selection_single_variant_tooltip_title": "Max amount added",
        "addon_selection_variant_cart_quantity": "(%d in cart)",
-       "address_collection_prompt": "Add your address",
-       "address_collection_title": "Your address",
-       "add_payment_method_card_unsupported": "Sorry, we don't take %s",
-       "artists_hub_page_description": "Follow your favourites and never miss a show.",
-       "artist_bio_posted_by_dice": "Posted by DICE"
+       "address_collection_prompt": "Add your address"
       },
       "tags": {
        "tags_hierarchy": {
@@ -429,10 +429,12 @@
  "script_hosts": [],
  "feeds": [],
  "links": {
-  "total": 234,
-  "eventish": 181,
+  "total": 228,
+  "eventish": 175,
   "eventish_sample": [
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/acid?lng=en-US",
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/acoustic?lng=en-US",
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afro_brazilian?lng=en-US",
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afro_caribbean?lng=en-US",
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afrobeat?lng=en-US",
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/afrobeats?lng=en-US",
@@ -441,9 +443,7 @@
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/alt-rnb?lng=en-US",
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/alt_rock?lng=en-US",
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/altcountry?lng=en-US",
-   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/alternative?lng=en-US",
-   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/altpop?lng=en-US",
-   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/amapiano?lng=en-US"
+   "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/alternative?lng=en-US"
   ],
   "ical": [
    "https://dice.fm/browse/new_york-5bbf4db0f06331478e9b2c59/music/gig/classical?lng=en-US",
@@ -452,8 +452,8 @@
   ],
   "pagination": []
  },
- "text_len": 3912,
+ "text_len": 4228,
  "dec_dates_in_text": 26,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:23:09+00:00"
+ "probed_at": "2026-12-28T20:11:56+00:00"
 }

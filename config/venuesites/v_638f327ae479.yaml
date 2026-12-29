@@ -1,0 +1,18 @@
+# Unveiled: venue-specific round 2026-12-24 (DICE). Accepted 2026-12-28.
+venue_id: v_638f327ae479
+name: Unveiled
+config_version: 2
+status: accepted
+min_interval: 2.0
+sources:
+  - adapter: dice_venue
+    tier: 2
+    url_role: ticketing
+    dice_slug: unveiled-bbbek
+    exclude_title_all: 'club crawl|^unveiled$'
+    detail: true
+    note: Unveiled sells on DICE (dice.fm/venue/unveiled-bbbek); dice_venue v9 rules.
+title_performers:
+  sep: '\s*,\s*'
+  patterns:
+  - '^unveiled:\s*(?P<headliner>[^,]+)(?:,\s*(?P<support>.+))?$'

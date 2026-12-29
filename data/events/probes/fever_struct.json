@@ -3,11 +3,11 @@
  "final_url": "https://feverup.com/en/new-york/candlelight",
  "status": 200,
  "content_type": "text/html;charset=UTF-8",
- "bytes": 1144210,
+ "bytes": 1078440,
  "blocked": null,
  "title": "\ud83c\udfbb Candlelight Concerts in New York: Official Tickets 2026 | Fever",
  "jsonld_types": {
-  "None": 45,
+  "None": 43,
   "ItemList": 1,
   "BreadcrumbList": 1
  },
@@ -20,24 +20,24 @@
  "script_hosts": [],
  "feeds": [],
  "links": {
-  "total": 181,
+  "total": 171,
   "eventish": 1,
   "eventish_sample": [
    "https://feverup.com/es/nueva-york/candlelight"
   ],
   "ical": [
-   "http://feverup.com/en/new-york/musicals"
+   "https://feverup.com/en/new-york/musicals"
   ],
   "pagination": []
  },
- "text_len": 12115,
- "dec_dates_in_text": 5,
+ "text_len": 10513,
+ "dec_dates_in_text": 0,
  "skeleton": [
   {
-   "a[class=fv-wpf-session-plan-card-group-header href=https://feverup.com/m/747920]": [
+   "a[class=fv-wpf-session-plan-card-group-header href=https://feverup.com/m/812602]": [
     {
      "p[class=fv-wpf-session-plan-card-title]": [
-      "'Candlelight: Tribute to Juan Luis Guerra'"
+      "'Candlelight: Tribute to Michael Jackson'"
      ]
     },
     {
@@ -47,58 +47,7 @@
         "fv-fa-icon[class=fv-plan-location__icon]",
         {
          "span[class=fv-plan-location__name text-ellipsis]": [
-          "'Church of the Heavenly Rest'"
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "div[class=fv-wpf-session-plan-card-rating]": [
-      {
-       "fv-plan-review-stars": [
-        {
-         "div[class=fv-rating-plan]": [
-          {
-           "div[class=fw-bold]": [
-            "'4.7'"
-           ]
-          },
-          {
-           "div[class=fv-rating-plan__stars]": [
-            "fv-rating"
-           ]
-          },
-          {
-           "div[class=fv-rating-plan__num]": [
-            "'(42)'"
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "div[class=fv-wpf-session-plan-card-labels]"
-   ]
-  },
-  {
-   "a[class=fv-wpf-session-plan-card-group-header href=https://feverup.com/m/137167]": [
-    {
-     "p[class=fv-wpf-session-plan-card-title]": [
-      "'Candlelight: Featuring Vivaldi's Four Se'"
-     ]
-    },
-    {
-     "fv-plan-location": [
-      {
-       "div[class=fv-plan-location fv-plan-location--dark fv-plan-location--large]": [
-        "fv-fa-icon[class=fv-plan-location__icon]",
-        {
-         "span[class=fv-plan-location__name text-ellipsis]": [
-          "'Archdiocesan Cathedral of the Holy Trini'"
+          "'Marble Collegiate Church'"
          ]
         }
        ]
@@ -123,7 +72,7 @@
           },
           {
            "div[class=fv-rating-plan__num]": [
-            "'(1144)'"
+            "'(142)'"
            ]
           }
          ]
@@ -134,8 +83,137 @@
     },
     "div[class=fv-wpf-session-plan-card-labels]"
    ]
+  },
+  {
+   "div[class=fv-wpf-session-plan-card-content]": [
+    {
+     "div[class=fv-wpf-session-plan-card-group]": [
+      {
+       "a[class=fv-wpf-session-plan-card-group-header href=https://feverup.com/m/776741]": [
+        {
+         "p[class=fv-wpf-session-plan-card-title]": [
+          "'Candlelight: Sezen Aksu'"
+         ]
+        },
+        {
+         "fv-plan-location": [
+          {
+           "div[class=fv-plan-location fv-plan-location--dark fv-plan-location--large]": [
+            "fv-fa-icon[class=fv-plan-location__icon]",
+            {
+             "span[class=fv-plan-location__name text-ellipsis]": [
+              "'Marble Collegiate Church'"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "div[class=fv-wpf-session-plan-card-rating]": [
+          {
+           "fv-plan-review-stars": [
+            {
+             "div[class=fv-rating-plan]": [
+              {
+               "div[class=fw-bold]": [
+                "'4.8'"
+               ]
+              },
+              {
+               "div[class=fv-rating-plan__stars]": [
+                "fv-rating"
+               ]
+              },
+              {
+               "div[class=fv-rating-plan__num]": [
+                "'(142)'"
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "div[class=fv-wpf-session-plan-card-labels]"
+       ]
+      },
+      {
+       "div[class=fv-wpf-session-plan-card-ctas]": [
+        {
+         "app-favorites-plan-icon": [
+          {
+           "button[class=fv-favorite-plan-icon__button fv-favorite-plan-icon__card]": [
+            "fv-fa-icon[class=fv-favorite-plan-icon__icon-stroke]",
+            "fv-fa-icon[class=fv-favorite-plan-icon__icon-fill]"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=fv-wpf-session-plan-card-group bottom]": [
+      {
+       "div": [
+        {
+         "div[class=fv-wpf-session-plan-card-sessions]": [
+          {
+           "button[class=fv-wpf-session-plan-card-session-button id=637453999]": [
+            "'8:30\u202fPM'"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "div[class=fv-wpf-session-plan-card-price]": [
+        {
+         "p[class=fv-wpf-session-plan-card-price-title]": [
+          "'From'"
+         ]
+        },
+        {
+         "div[class=fv-wpf-session-plan-card-price-group]": [
+          {
+           "p[class=fv-wpf-session-plan-card-price-amount]": [
+            "'$29.16'"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "div[class=fv-wpf-session-plan-card-also-happening-on]": [
+      "div[class=fv-wpf-session-plan-card-also-happening-on-divider]",
+      {
+       "p[class=fv-wpf-session-plan-card-also-happening-on-section]": [
+        {
+         "span[class=fv-wpf-session-plan-card-also-happening-on-section-title]": [
+          "'Also on:'"
+         ]
+        },
+        {
+         "button[class=fv-wpf-session-plan-card-also-happening-on-section-date]": [
+          "'Fri, 12 Feb'"
+         ]
+        },
+        "span[class=gradient-overlay left]",
+        "span[class=gradient-overlay right]"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "robots": "allowed",
- "probed_at": "2026-12-03T02:23:15+00:00"
+ "probed_at": "2026-12-28T20:12:01+00:00"
 }

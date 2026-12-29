@@ -3,7 +3,7 @@
  "final_url": "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
  "status": 200,
  "content_type": "text/html; charset=utf-8",
- "bytes": 205903,
+ "bytes": 180183,
  "blocked": null,
  "title": "THAT SHOW: December 4, 2026 Tickets, Friday, December 4 \u00a0\u2022\u00a0 7 PM - 10 PM | Eventbrite",
  "jsonld_types": {
@@ -38,19 +38,7 @@
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "inLanguage": "en-US",
   "startDate": "2026-12-04T19:00:00-05:00",
-  "endDate": "2026-12-04T22:00:00-05:00",
-  "offers": [
-   1,
-   {
-    "@type": "AggregateOffer",
-    "lowPrice": "12.51",
-    "highPrice": "33.85",
-    "url": "https://www.eventbrite.com/e/that-show-december-4-2026-ticke",
-    "availability": "SoldOut",
-    "availabilityEnds": "2026-12-05T03:00:00Z",
-    "priceCurrency": "USD"
-   }
-  ]
+  "endDate": "2026-12-04T22:00:00-05:00"
  },
  "jsonld_events": 1,
  "jsonld_sample": [
@@ -61,7 +49,7 @@
    "venue": "The Gym at Judson",
    "has_address": true,
    "performers": 0,
-   "has_offers": true,
+   "has_offers": false,
    "has_description": true,
    "keys": [
     "@context",
@@ -74,7 +62,6 @@
     "inLanguage",
     "location",
     "name",
-    "offers",
     "organizer",
     "startDate",
     "url"
@@ -99,7 +86,7 @@
    "stage",
    "serverUrl"
   ],
-  "buildId": "f419d3d41a0a5cda0ce12041abb66e5ceef8b039",
+  "buildId": "758f8e4761a5e60e90ab14ef29621ffdfa1bcca6",
   "eventish_dicts": 4,
   "shape": {
    "context": {
@@ -126,7 +113,7 @@
      "isParentEvent": false,
      "ticketsBy": "Eventbrite",
      "url": "https://www.eventbrite.com/e/that-show-december-4-2026-ticke",
-     "status": "live",
+     "status": "completed",
      "organizer": {
       "id": "106607719571",
       "image": null,
@@ -140,7 +127,7 @@
       "ultimateOrganizer": false,
       "numEvents": 16,
       "hostingSince": 1,
-      "totalAttendees": 494
+      "totalAttendees": 600
      },
      "hideStartDate": false,
      "hideEndDate": false,
@@ -234,11 +221,11 @@
      0
     ],
     "salesStatus": {
-     "salesStatus": "sold_out",
+     "salesStatus": "sales_ended",
      "startSalesDate": null,
-     "messageCode": "tickets_sold_out",
+     "messageCode": "tickets_with_sales_ended",
      "messageType": "default",
-     "message": "Sold Out"
+     "message": "Sales Ended"
     },
     "salesEndedMessageData": null,
     "goodToKnow": {
@@ -260,18 +247,7 @@
     "seo": {
      "isIndexable": true,
      "offersSchema": [
-      1,
-      {
-       "schemaType": "AggregateOffer",
-       "priceCurrency": "USD",
-       "lowPrice": "12.51",
-       "highPrice": "33.85",
-       "url": "https://www.eventbrite.com/e/that-show-december-4-2026-ticke",
-       "availability": "SoldOut",
-       "availabilityStarts": null,
-       "availabilityEnds": "2026-12-05T03:00:00Z",
-       "validFrom": null
-      }
+      0
      ]
     }
    },
@@ -380,7 +356,7 @@
  ],
  "feeds": [],
  "links": {
-  "total": 106,
+  "total": 101,
   "eventish": 3,
   "eventish_sample": [
    "https://www.eventbrite.com/e/that-show-december-4-2026-tickets-2004232222530",
@@ -390,8 +366,8 @@
   "ical": [],
   "pagination": []
  },
- "text_len": 3981,
+ "text_len": 2666,
  "dec_dates_in_text": 5,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:23:06+00:00"
+ "probed_at": "2026-12-28T20:11:52+00:00"
 }

@@ -1,0 +1,12 @@
+== venuesite snap rf_bsec|https://bsec.org/events/|raw:load_more|raw:admin-ajax|find:mec-load-more[^>]{0 200}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/__main__.py", line 87, in <module>
+    main(sys.argv[1:])
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/__main__.py", line 78, in main
+    snap(a)
+  File "/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/snap.py", line 23, in snap
+    name, url, *rxs = spec.split("|")
+    ^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected at least 2, got 1)

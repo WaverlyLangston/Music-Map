@@ -12,15 +12,17 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 3,
+ "runtime_s": 4,
  "notes": "",
  "stats": {
   "requests": 1,
-  "calendar_pdf": "https://nycjazzrecord.com/wp-content/uploads/2026/11/34-43.pdf",
-  "directory_venues": 196,
-  "seen": 989,
-  "dropped_date_outside_window": 989,
-  "pdf_pages": 10
+  "calendar_pdf": "https://nycjazzrecord.com/wp-content/uploads/2026/12/36-43.pdf",
+  "directory_venues": 191,
+  "seen": 1170,
+  "kept": 1170,
+  "scope_keep": 1158,
+  "scope_borderline": 12,
+  "pdf_pages": 8
  },
  "fetch": {
   "fetched": 1,
@@ -29,15 +31,15 @@
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49732696356",
- "finished_at": "2026-12-16T06:12:42+00:00",
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:53:20+00:00",
  "history": [
   {
-   "run_id": "49732696356",
+   "run_id": "52197961021",
    "status": "done",
-   "runtime_s": 3,
-   "finished_at": "2026-12-16T06:12:42+00:00",
-   "kept": 0
+   "runtime_s": 4,
+   "finished_at": "2026-12-28T00:53:20+00:00",
+   "kept": 1170
   }
  ]
 }

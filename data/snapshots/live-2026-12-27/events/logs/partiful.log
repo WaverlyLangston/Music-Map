@@ -1,0 +1,43 @@
+
+===== partiful =====
+{
+ "source": "partiful",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "partiful\\.com/e/",
+ "found_how": "ticket links captured by other sources and the venue crawl",
+ "method": "jsonld / embedded_json on event pages linked from other sources",
+ "robots": {
+  "partiful.com": "allowed",
+  "www.xroads.cafe": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 112,
+ "notes": "",
+ "stats": {
+  "urls": 57,
+  "requests": 57,
+  "seen": 56,
+  "dropped_date_outside_window": 38,
+  "dropped_location_unknown": 9,
+  "kept": 7,
+  "scope_borderline": 6,
+  "dropped_scope": 1,
+  "dropped_scope_exclusion_signals_without_music": 1,
+  "scope_keep": 1,
+  "dropped_no_date": 1
+ },
+ "fetch": {
+  "fetched": 57,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "errors": 0
+ },
+ "run_id": "47031342595",
+ "finished_at": "2026-12-03T03:58:13+00:00"
+}
+----- partiful done in 112s
+[commit] events: partiful (run 47031342595)

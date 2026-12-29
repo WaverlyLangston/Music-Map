@@ -13,31 +13,42 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 109,
+ "runtime_s": 111,
  "notes": "",
  "stats": {
-  "urls": 56,
-  "requests": 56,
-  "seen": 55,
-  "dropped_date_outside_window": 54,
-  "dropped_no_date": 1
+  "urls": 53,
+  "requests": 57,
+  "seen": 52,
+  "dropped_date_outside_window": 43,
+  "dropped_scope": 1,
+  "dropped_scope_exclusion_signals_without_music": 1,
+  "dropped_location_unknown": 4,
+  "kept": 4,
+  "scope_borderline": 4,
+  "image_ocr": {
+   "queued": 4,
+   "processed": 4,
+   "with_performers": 2,
+   "skipped_seen": 0,
+   "errors": 0
+  }
  },
  "fetch": {
-  "fetched": 56,
+  "fetched": 53,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49750832361",
- "finished_at": "2026-12-16T08:17:11+00:00",
+ "run_id": "52233321956",
+ "finished_at": "2026-12-28T05:43:10+00:00",
  "history": [
   {
-   "run_id": "49750832361",
+   "run_id": "52233321956",
    "status": "done",
-   "runtime_s": 109,
-   "finished_at": "2026-12-16T08:17:11+00:00",
-   "kept": 0
+   "runtime_s": 111,
+   "finished_at": "2026-12-28T05:43:10+00:00",
+   "kept": 4
   }
  ]
 }

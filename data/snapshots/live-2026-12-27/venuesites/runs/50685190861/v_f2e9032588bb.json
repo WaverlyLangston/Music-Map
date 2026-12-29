@@ -1,0 +1,56 @@
+{
+ "run_id": "50685190861",
+ "venue_id": "v_f2e9032588bb",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-20T21:58:55.875670+00:00",
+ "robots_disallowed_requests": 2,
+ "link_census": {
+  "pages": 2,
+  "pages_with_act_links": 2,
+  "act_link_kinds": {
+   "instagram.com": 3,
+   "facebook.com": 3
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [
+  "https://www.barlunatico.com/api/open/GetItemsByMonth?month=01-2027&collectionId=56ef53ec8259b5336168ca8c",
+  "https://www.barlunatico.com/api/open/GetItemsByMonth?month=02-2027&collectionId=56ef53ec8259b5336168ca8c"
+ ],
+ "observations": 1,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "squarespace_events",
+   "items": 1,
+   "obs": 1,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "squarespace",
+  "squarespace_events"
+ ],
+ "requests": 4,
+ "bytes": 319683,
+ "seconds": 6.5,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 4
+ },
+ "errors": [],
+ "health_flags": [
+  "no_in_window_events"
+ ]
+}

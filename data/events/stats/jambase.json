@@ -17,7 +17,10 @@
  "stats": {
   "requests": 2,
   "seen": 80,
-  "dropped_date_outside_window": 80
+  "kept": 30,
+  "scope_keep": 30,
+  "dropped_outside_nyc": 20,
+  "dup_in_run": 30
  },
  "fetch": {
   "fetched": 2,
@@ -26,15 +29,15 @@
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "49732696356",
- "finished_at": "2026-12-16T06:12:51+00:00",
+ "run_id": "52197961021",
+ "finished_at": "2026-12-28T00:52:54+00:00",
  "history": [
   {
-   "run_id": "49732696356",
+   "run_id": "52197961021",
    "status": "done",
    "runtime_s": 3,
-   "finished_at": "2026-12-16T06:12:51+00:00",
-   "kept": 0
+   "finished_at": "2026-12-28T00:52:54+00:00",
+   "kept": 30
   }
  ]
 }

@@ -1,0 +1,43 @@
+{
+ "run_id": "49732690310",
+ "venue_id": "v_53d7d10bdd6a",
+ "window": [
+  "2027-01-01",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-16T06:12:45.141213+00:00",
+ "robots_disallowed_requests": 0,
+ "link_census": {},
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [],
+ "observations": 3,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "wp_rest",
+   "items": 3,
+   "obs": 3,
+   "in_window": 0,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "wordpress"
+ ],
+ "requests": 1,
+ "bytes": 50331,
+ "seconds": 1.8,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [],
+ "health_flags": [
+  "no_in_window_events"
+ ]
+}

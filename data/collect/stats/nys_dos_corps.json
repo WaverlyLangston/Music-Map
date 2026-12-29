@@ -7,9 +7,9 @@
  "method": "Socrata; Active Corporations, NYC counties, name keyword filter (music/venue words) \u2014 approach: keyword filter",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 95656,
- "observations": 95656,
- "runtime_s": 195,
+ "records_fetched": 95874,
+ "observations": 95874,
+ "runtime_s": 299,
  "notes": "approach=keyword filter on current_entity_name (county column county); 54 keywords",
  "stats": {
   "columns": {
@@ -51,10 +51,11 @@
   "fetched": 6,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786495426",
- "finished_at": "2026-12-02T01:25:35+00:00",
+ "run_id": "52194347388",
+ "finished_at": "2026-12-28T00:29:29+00:00",
  "history": [
   {
    "run_id": "46786060425",
@@ -69,6 +70,13 @@
    "observations": 95656,
    "runtime_s": 195,
    "finished_at": "2026-12-02T01:25:35+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "done",
+   "observations": 95874,
+   "runtime_s": 299,
+   "finished_at": "2026-12-28T00:29:29+00:00"
   }
  ]
 }

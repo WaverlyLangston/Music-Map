@@ -19,6 +19,7 @@ from dateutil import parser as dp
 
 from ..events import price as PR
 from ..events.schema import excerpt, text_hash, clean_text
+from .. import window
 from .settings import NIGHT_CUTOFF_HOUR, TZ, WINDOW_END, WINDOW_START
 
 CONTRACT_VERSION = 1.2
@@ -33,7 +34,9 @@ OBS_COLS = ["obs_id", "run_id", "fetched_at", "venue_id", "room", "source_url", 
             "contract_version"]
 
 TIME_RX = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b|\b(\d{1,2}):(\d{2})\b|\b(noon|midnight)\b", re.I)
-STATUS_MAP = [("cancel", "cancelled"), ("postpon", "postponed"), ("sold out", "sold_out"), ("soldout", "sold_out"),
+# schema.org's EventRescheduled marks the entry for the new date, which is the date we store: the show is on as listed.
+# (Irving Plaza, Jan 15 2027.) The words "postponed" and "rescheduled" typed by a venue still mean postponed.
+STATUS_MAP = [("eventrescheduled", "scheduled"), ("cancel", "cancelled"), ("postpon", "postponed"), ("sold out", "sold_out"), ("soldout", "sold_out"),
               ("rescheduled", "postponed"), ("moved", "moved"), ("eventscheduled", "scheduled")]
 AGE_RX = re.compile(r"(?<![$\d.])\b(all ages|\d{1,2}\s?\+|(?:16|18|21) (?:and|&) (?:over|up))", re.I)
 
@@ -253,8 +256,11 @@ def parse_start(v, default_year: int | None = None) -> tuple[date | None, str | 
     s = str(v).strip()
     has_time = bool(re.search(r"\d{1,2}:\d{2}|T\d{2}|\d\s*[ap]\.?m", s, re.I))
     try:
-        dflt = datetime(default_year or WINDOW_START.year, 1, 1)
-        d = dp.parse(s, default=dflt, fuzzy=True)
+        d = dp.parse(s, default=datetime(default_year or WINDOW_START.year, 1, 1), fuzzy=True)
+        if default_year is None and dp.parse(s, default=datetime(WINDOW_START.year - 4, 1, 1), fuzzy=True).year != d.year:
+            # no year printed: the window can span New Year, so take the year that fits it (window.year_for)
+            wd = re.search(r"\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b", s, re.I)
+            d = d.replace(year=window.year_for(d.month, d.day, wd.group(1) if wd else None))
     except (ValueError, OverflowError):
         return None, None
     if d.tzinfo is not None:

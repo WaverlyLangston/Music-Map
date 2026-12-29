@@ -11,7 +11,7 @@ on:
         required: true
         default: "sitecheck@0/1"
   push:
-    branches: [main]
+    branches: [main, "refresh-*"]
     paths: ["triggers/display.txt"]
 
 permissions:
@@ -19,6 +19,9 @@ permissions:
 
 jobs:
   plan:
+    # Only on instruction: started by hand, or by a "trigger display@<branch>:" commit pushed to that branch.
+    # A merge that merely carries triggers/display.txt along is skipped (docs/processes.md).
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, format('trigger display@{0}:', github.ref_name))
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
@@ -64,4 +67,4 @@ jobs:
           tail -n 200 display_job.log > "data/display/logs/$(echo "$JOB" | tr '/@:+' '____').log" || true
           for d in data/display/site_checks data/display/logs; do [ -e "$d" ] && git add -A "$d"; done
           git diff --cached --quiet || git commit -qm "display: final ($JOB, run ${{ github.run_id }})"
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep $((i*7)); done
+          bash scripts/ci_git.sh push

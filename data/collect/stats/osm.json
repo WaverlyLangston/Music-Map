@@ -3,23 +3,24 @@
  "shard": null,
  "source_type": "open_data",
  "group": "B",
- "url": "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf",
- "method": "Geofabrik NY extract -> osmium extract (NYC bbox) + tags-filter -> geojsonseq; NYC by ZCTA polygon",
+ "url": "https://osm-planet-us-west-2.s3.dualstack.us-west-2.amazonaws.com",
+ "method": "OpenStreetMap planet file (its open AWS bucket), streamed -> osmium extract (NYC bbox) + tags-filter -> geojsonseq; NYC by ZCTA polygon",
  "robots": "n/a",
  "status": "done",
- "records_fetched": 8711,
- "observations": 8711,
- "runtime_s": 329,
- "notes": "geofabrik extract 500 MB",
+ "records_fetched": 8763,
+ "observations": 8763,
+ "runtime_s": 1204,
+ "notes": "planet file planet/pbf/2026/planet-261221.osm.pbf, New York City part 131 MB",
  "stats": {},
  "fetch": {
   "fetched": 1,
   "cache_hits": 0,
   "robots_blocked": 0,
+  "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "46786495426",
- "finished_at": "2026-12-02T01:27:15+00:00",
+ "run_id": "52455690013",
+ "finished_at": "2026-12-29T05:42:41+00:00",
  "history": [
   {
    "run_id": "46786495426",
@@ -27,6 +28,20 @@
    "observations": 8711,
    "runtime_s": 329,
    "finished_at": "2026-12-02T01:27:15+00:00"
+  },
+  {
+   "run_id": "52194347388",
+   "status": "blocked",
+   "observations": 0,
+   "runtime_s": 1,
+   "finished_at": "2026-12-28T00:23:07+00:00"
+  },
+  {
+   "run_id": "52455690013",
+   "status": "done",
+   "observations": 8763,
+   "runtime_s": 1204,
+   "finished_at": "2026-12-29T05:42:41+00:00"
   }
  ]
 }

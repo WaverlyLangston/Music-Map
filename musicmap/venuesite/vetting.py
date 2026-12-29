@@ -20,7 +20,7 @@ import pandas as pd
 import yaml
 
 from .accept import wilson
-from .settings import CONFIG, DATA
+from .settings import CONFIG, DATA, WINDOW_END, WINDOW_START
 
 OUT = DATA / "vetting"
 FIELDS = ["date", "time", "price", "performers", "ticket", "name"]

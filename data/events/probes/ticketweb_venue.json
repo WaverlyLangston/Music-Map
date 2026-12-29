@@ -1,29 +1,134 @@
 {
  "url": "https://www.ticketweb.com/venue/iridium-new-york-ny/10153",
  "final_url": "https://www.ticketweb.com/venue/iridium-new-york-ny/10153",
- "status": 530,
- "content_type": "",
- "bytes": 10795,
+ "status": 200,
+ "content_type": "text/html;charset=UTF-8",
+ "bytes": 191212,
  "blocked": null,
- "title": "TicketWeb",
- "jsonld_types": {},
- "jsonld_events": 0,
- "jsonld_sample": [],
- "markers": [],
+ "title": "Iridium New York, NY  Tickets | Iridium Event Schedule at TicketWeb 11",
+ "jsonld_types": {
+  "MusicEvent": 20,
+  "EventVenue": 1
+ },
+ "jsonld_first_shape": {
+  "@context": "http://schema.org",
+  "@type": "MusicEvent",
+  "name": "Mark Lettieri Group",
+  "image": "https://www.ticketweb.com//i/00/13/01/19/64_Listings.jpg?v=5",
+  "url": "https://www.ticketweb.com/event/mark-lettieri-group-iridium-",
+  "startDate": "2027-01-07T20:30",
+  "eventStatus": "",
+  "location": {
+   "@type": "Place",
+   "name": "Iridium",
+   "sameAs": "https://www.ticketweb.com/venue/Iridium/10153",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1650 Broadway",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "postalCode": "10019",
+    "addressCountry": "US"
+   }
+  },
+  "performer": [
+   1,
+   {
+    "name": "Mark Lettieri"
+   }
+  ],
+  "offers": {
+   "@type": "Offer",
+   "url": "https://www.ticketweb.com/event/mark-lettieri-group-iridium-",
+   "availability": "InStock"
+  }
+ },
+ "jsonld_events": 20,
+ "jsonld_sample": [
+  {
+   "name": "Mark Lettieri Group",
+   "startDate": "2027-01-07T20:30",
+   "doorTime": null,
+   "venue": "Iridium",
+   "has_address": true,
+   "performers": 1,
+   "has_offers": true,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Mark Lettieri Group",
+   "startDate": "2027-01-08T20:30",
+   "doorTime": null,
+   "venue": "Iridium",
+   "has_address": true,
+   "performers": 1,
+   "has_offers": true,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  },
+  {
+   "name": "Bria Skonberg - Celebrating Rosemary Clooney",
+   "startDate": "2027-01-15T20:30",
+   "doorTime": null,
+   "venue": "Iridium",
+   "has_address": true,
+   "performers": 1,
+   "has_offers": true,
+   "has_description": false,
+   "keys": [
+    "@context",
+    "@type",
+    "eventStatus",
+    "image",
+    "location",
+    "name",
+    "offers",
+    "performer",
+    "startDate",
+    "url"
+   ]
+  }
+ ],
+ "markers": [
+  "ticketmaster",
+  "ld+json"
+ ],
  "script_hosts": [
-  "cdnjs.cloudflare.com",
-  "code.jquery.com"
+  "i.ticketweb.com"
  ],
  "feeds": [],
  "links": {
-  "total": 0,
+  "total": 60,
   "eventish": 0,
   "eventish_sample": [],
   "ical": [],
   "pagination": []
  },
- "text_len": 217,
+ "text_len": 5358,
  "dec_dates_in_text": 0,
  "robots": "allowed",
- "probed_at": "2026-12-03T02:18:43+00:00"
+ "probed_at": "2026-12-28T20:11:24+00:00"
 }

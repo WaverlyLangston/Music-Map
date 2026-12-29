@@ -1,0 +1,417 @@
+[
+ {
+  "venue_id": "v_fe70cabdecdf",
+  "name": "The Stone",
+  "site_shows": null,
+  "captured": 34,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "could_not_check",
+  "note": "January, default and https calendar pages would not open (robots.txt unreachable). The month=2 page came only as a stored copy from April 2025, so it says nothing about 2027. None of the 34 rows was checked."
+ },
+ {
+  "venue_id": "v_604ad8229362",
+  "name": "Gramercy Theatre",
+  "site_shows": 11,
+  "captured": 11,
+  "missing": [],
+  "rows_checked": 11,
+  "fields_checked": 50,
+  "field_errors": [
+   {
+    "date": "2027-01-15",
+    "title": "Almost Queen: A tribute to Queen w/ The Super 70's Rock Show",
+    "field": "performers",
+    "ours": [
+     "Almost Queen"
+    ],
+    "site": "title also bills The Super 70's Rock Show"
+   },
+   {
+    "date": "2027-02-06",
+    "title": "BRASS AGAINST With Special Guest Morgan James",
+    "field": "performers",
+    "ours": [
+     "Brass Against"
+    ],
+    "site": "title also bills special guest Morgan James"
+   }
+  ],
+  "blanks_site_has": [],
+  "verdict": "fix",
+  "note": "The site address would not open (robots.txt unreachable); compared with the venue's Live Nation page (stored 2026-12-27) and 6 event pages. Recall 11 of 11: the other listings are labelled comedy, theatre or multimedia. All dates, titles and ticket links agree. START TIMES UNCONFIRMED: Live Nation's time equals our 'doors' on all 11 rows and is earlier than our 'start' on 10 (all but Jan 8). A second Live Nation listing at 8 PM supports our start on Jan 15, Jan 17, Feb 6 and Feb 26; for Jan 2, Jan 16, Jan 22, Feb 10, Feb 13 and Feb 23 nothing I could open confirms it. No page read labels a doors time."
+ },
+ {
+  "venue_id": "v_ce9c59505972",
+  "name": "Irving Plaza",
+  "site_shows": 18,
+  "captured": 18,
+  "missing": [],
+  "rows_checked": 18,
+  "fields_checked": 79,
+  "field_errors": [
+   {
+    "date": "2027-02-24",
+    "title": "Blameless: The Tour with Jackie Hill Perry",
+    "field": "start",
+    "ours": "19:30",
+    "site": "7 PM on both the venue page and the event page (event page stored 2026-12-21)"
+   }
+  ],
+  "blanks_site_has": [],
+  "verdict": "fix",
+  "note": "Recall 18 of 18; the Flaming Lips 2-day ticket is rightly left out. Date, start, title and ticket link compared on all 18 rows, performers on the 7 event pages opened. Blameless is the only conflict; our 19:30 may be the real show time (our doors is 17:45), but the site does not show it. The site also doesn't say whether that night is music or speaking. Reggaeton Y2K: performer 'Y2k' matches Live Nation's artist link but looks like a false match for a themed party. Doors times are not shown on the pages read, so not confirmed."
+ },
+ {
+  "venue_id": "v_37ed6b24d697",
+  "name": "Arthur's Tavern",
+  "site_shows": 77,
+  "captured": 77,
+  "missing": [],
+  "rows_checked": 12,
+  "fields_checked": 48,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "accept",
+  "note": "Date, start and title agree on all 77 rows; 12 counted in full (date, start, title, performers). Site lists nothing after 2027-01-31. The site contradicts itself on four rows we show at 19:00 (Jan 1 Organ Monk Trio, Jan 8 Rich Townsend, Jan 14 and Jan 27 John Benitez Quintet): displayed 7 pm, but the event link says 22:00 and the end is 12:30 am, so 22:00 is probably right. We match the displayed time. The page says there is never a cover, with a $15 minimum per person per set; we hold no price."
+ },
+ {
+  "venue_id": "v_628ed7ce8d0e",
+  "name": "Moondog HiFi",
+  "site_shows": 2,
+  "captured": 3,
+  "missing": [],
+  "rows_checked": 3,
+  "fields_checked": 8,
+  "field_errors": [
+   {
+    "date": "2026-12-29",
+    "title": "Deep Listening @ Moondog HiFi",
+    "field": "date",
+    "ours": "2026-12-29",
+    "site": "not on the site copy stored 2026-12-27 20:09 UTC; may have been added or removed since"
+   }
+  ],
+  "blanks_site_has": [
+   "2026-12-27: start (Shotgun event page 5:00 PM; the site itself shows 12:00 PM)",
+   "2026-12-27: event/ticket link https://shotgun.live/en/events/deep-listening-moondog-hi-fi-35",
+   "2026-12-31: start (Shotgun event page 8:00 PM; the site itself shows 4:00 PM)",
+   "2026-12-31: doors 5 PM",
+   "2026-12-31: price $15 after 8 PM",
+   "2026-12-31: performers Kanze (live), Baumb, Elon (Shotgun also names Hilu, Caju Jambu)",
+   "2026-12-31: event/ticket link https://shotgun.live/events/nye-under-the-moondog-light"
+  ],
+  "verdict": "fix",
+  "note": "Both listed nights in the window were captured, but with only date and title. The site's own times disagree with the Shotgun pages it links to and with its own descriptions, so take times from Shotgun. Deep Listening is an album-listening night with no DJs or performers: arguably not a live-music show."
+ },
+ {
+  "venue_id": "v_6a42bf3b431b",
+  "name": "Common Ground Bar",
+  "site_shows": 1,
+  "captured": 1,
+  "missing": [],
+  "rows_checked": 1,
+  "fields_checked": 5,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "accept",
+  "note": "Date, start, title, ticket link and event link match. The site shows no performer or price, and does not describe the music, so whether this New Year party counts as live music is unknown."
+ },
+ {
+  "venue_id": "v_e67827c3d5df",
+  "name": "Crown Hill Theatre",
+  "site_shows": 2,
+  "captured": 1,
+  "missing": [
+   {
+    "date": "2026-12-28",
+    "start": null,
+    "title": "R.A.S. Holiday 100% Afrobeat Soca"
+   }
+  ],
+  "rows_checked": 1,
+  "fields_checked": 6,
+  "field_errors": [
+   {
+    "date": "2026-12-27",
+    "title": "Unruly Concert After Party",
+    "field": "start",
+    "ours": "22:00",
+    "site": "only \"Doors 10 PM\"; no show time shown"
+   },
+   {
+    "date": "2026-12-27",
+    "title": "Unruly Concert After Party",
+    "field": "performers",
+    "ours": [
+     "Unruly"
+    ],
+    "site": "no performer named; \"Unruly\" is part of the event title"
+   }
+  ],
+  "blanks_site_has": [],
+  "verdict": "fix",
+  "note": "Site address found: https://crownhilltheatre.com/ (links to /calendar, not opened). See Tickets links now redirect to wl.eventim.us, and that page also shows a 'does not exist' error, so the ticket link may be dead. The missing show's own ticket page would not open, so its time is unknown. The pop up, MLK social and comedy listings are rightly left out by the filters."
+ },
+ {
+  "venue_id": "v_5dc906215dc9",
+  "name": "H0l0",
+  "site_shows": 2,
+  "captured": 2,
+  "missing": [],
+  "rows_checked": 2,
+  "fields_checked": 10,
+  "field_errors": [],
+  "blanks_site_has": [
+   "2026-12-30: performers SOLTERA, LCN, Fakethias, Nick León, LOKA (US), Neon Christina, sydfalls, DICAP, Via App, Juliana Huxtable"
+  ],
+  "verdict": "fix",
+  "note": "Recall 2 of 2; date, start, title and ticket link match. The Dec 31 lineup is only in an image, so that blank is fair."
+ },
+ {
+  "venue_id": "v_53d7d10bdd6a",
+  "name": "The Gallery at Dream Downtown",
+  "site_shows": null,
+  "captured": 1,
+  "missing": [],
+  "rows_checked": 1,
+  "fields_checked": 6,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "could_not_check",
+  "note": "The one row matches its event page (date, start, title, performer, ticket link, event link). The venue's event list page was blocked, so recall could not be checked."
+ },
+ {
+  "venue_id": "v_628781ca0031",
+  "name": "First Unitarian Congregational Society",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "No concert in the feed, which ends 2027-01-11. Near misses: Sunday worship on Jan 10 is a 'Jazz Sunday' with a jazz band (a service), and children's theatre musicals run Jan 3 to 11."
+ },
+ {
+  "venue_id": "v_2e999167f9b4",
+  "name": "Ace Hotel Brooklyn",
+  "site_shows": 6,
+  "captured": 0,
+  "missing": [
+   {
+    "date": "2026-12-31",
+    "start": "20:00",
+    "title": "AÑO NUEVO CON WOOF (live: Fabio y su Tremendo Lío; percussion: Spuddy Roots; DJs)"
+   },
+   {
+    "date": "2027-01-08",
+    "start": "20:30",
+    "title": "Friday Nights with DJ9AM"
+   },
+   {
+    "date": "2027-01-15",
+    "start": "20:30",
+    "title": "Friday Nights with DJ9AM"
+   },
+   {
+    "date": "2027-01-16",
+    "start": "20:30",
+    "title": "In Service Of with MUENFUA"
+   },
+   {
+    "date": "2027-01-22",
+    "start": "20:30",
+    "title": "Friday Nights with DJ9AM"
+   },
+   {
+    "date": "2027-01-29",
+    "start": "20:30",
+    "title": "Friday Nights with DJ9AM"
+   }
+  ],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "fix",
+  "note": "Calendar page: https://acehotel.com/brooklyn/goings-on/ (stored 2026-12-27). Dec 31 has a live band; the other five are DJ nights. All free. The two art-exhibition items are not counted."
+ },
+ {
+  "venue_id": "v_b45201d93c5f",
+  "name": "St. Frances Cabrini Shrine",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "The events page says 'No Record Found'. A blog post about a 'Guadalupe From the Aztec' premiere gives no date on the page read; a search result's address points to a December 6, so it is probably past."
+ },
+ {
+  "venue_id": "v_918e3aa1bee8",
+  "name": "Kaufman Music Center",
+  "site_shows": 24,
+  "captured": 0,
+  "missing": [
+   {
+    "date": "2027-01-12",
+    "start": "14:00",
+    "title": "Julian Rhee, violin"
+   },
+   {
+    "date": "2027-01-14",
+    "start": "19:30",
+    "title": "Stand Up, Sit Down: The Westerlies Play Bill Frisell Album Release Show"
+   },
+   {
+    "date": "2027-01-16",
+    "start": "17:30",
+    "title": "VIVO International Music Competition Winners' Concert"
+   },
+   {
+    "date": "2027-01-17",
+    "start": "15:00",
+    "title": "NY Phil Ensembles at Merkin Hall"
+   },
+   {
+    "date": "2027-01-18",
+    "start": "19:30",
+    "title": "Benjamin Pawlak, Three Sonatas"
+   },
+   {
+    "date": "2027-01-20",
+    "start": "13:00",
+    "title": "Special Music School Winter Choral Concert"
+   },
+   {
+    "date": "2027-01-24",
+    "start": "13:00",
+    "title": "VIVO First Prize Winners' Concert"
+   },
+   {
+    "date": "2027-01-24",
+    "start": "17:30",
+    "title": "VIVO First Prize Winners' Concert"
+   },
+   {
+    "date": "2027-01-31",
+    "start": "11:00",
+    "title": "Broadway Playhouse: Rodgers & Hammerstein"
+   },
+   {
+    "date": "2027-02-06",
+    "start": "12:00",
+    "title": "Very Young People's Concerts: Games and Toys"
+   },
+   {
+    "date": "2027-02-06",
+    "start": "15:00",
+    "title": "Very Young People's Concerts: Games and Toys"
+   },
+   {
+    "date": "2027-02-06",
+    "start": "20:00",
+    "title": "Basel, 1947: Stravinsky, Martinu, and Honegger"
+   },
+   {
+    "date": "2027-02-07",
+    "start": "16:30",
+    "title": "2027 Concerto Competition Winners' Concert"
+   },
+   {
+    "date": "2027-02-09",
+    "start": "14:00",
+    "title": "Trio Azura"
+   },
+   {
+    "date": "2027-02-10",
+    "start": "20:00",
+    "title": "New York Festival of Song: United We Stand"
+   },
+   {
+    "date": "2027-02-11",
+    "start": "18:00",
+    "title": "Lucy Moses School Faculty in Concert"
+   },
+   {
+    "date": "2027-02-13",
+    "start": "19:30",
+    "title": "Chloe Flower"
+   },
+   {
+    "date": "2027-02-18",
+    "start": "19:30",
+    "title": "Katarina String Quartet & Carter Johnson, piano"
+   },
+   {
+    "date": "2027-02-19",
+    "start": "19:30",
+    "title": "Parlando: Zappa Files His Taxes"
+   },
+   {
+    "date": "2027-02-21",
+    "start": "15:00",
+    "title": "NY Phil Ensembles at Merkin Hall"
+   },
+   {
+    "date": "2027-02-22",
+    "start": "19:30",
+    "title": "What Makes It Great? John Adams's Shaker Loops"
+   },
+   {
+    "date": "2027-02-26",
+    "start": "19:30",
+    "title": "Kantuta Concerts, Opus 4: Camila Meneses de Pamorskis, soprano"
+   },
+   {
+    "date": "2027-02-28",
+    "start": "11:00",
+    "title": "Broadway Playhouse: Stephen Sondheim"
+   },
+   {
+    "date": "2027-02-28",
+    "start": "16:00",
+    "title": "2027 George & Nora London Foundation Vocal Competition"
+   }
+  ],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "fix",
+  "note": "Both given calendar pages open and list these. Dates come from the Merkin Hall grid (/mch/calendar/2027/02/); Feb 6 (Basel) and Feb 7 were confirmed on event pages, and the Feb 21 event address carries that date. My reading of the /kc/ February page put events a day later, so when parsing, watch for edge cells from the neighbouring month. The Very Young People's Concerts appeared only on the /mch/ page. Event pages show price and ticket link (Basel: $30, seniors and students $25). Filtered items (Mentor Sessions, Selected Shorts, comedy, Fred Astaire) are not counted."
+ },
+ {
+  "venue_id": "v_9108599545d3",
+  "name": "Seeds",
+  "site_shows": null,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "could_not_check",
+  "note": "The calendar page opens, but the copy read (2026-12-27) shows an empty calendar. The schedule may load by script, so this does not prove there are no shows."
+ },
+ {
+  "venue_id": "v_1b68bef9d95c",
+  "name": "Apollo Theater",
+  "site_shows": 0,
+  "captured": 0,
+  "missing": [],
+  "rows_checked": 0,
+  "fields_checked": 0,
+  "field_errors": [],
+  "blanks_site_has": [],
+  "verdict": "nothing_listed",
+  "note": "Both list pages read: a play festival, a comedy club and school/youth programmes. Judgement calls: 'School Day Live: Hero the Boy from Troy' (Feb 2 to 4) is a children's musical; 'MLK Young Changemakers' (Jan 18, 3 PM) is a panel whose page carries a concert tag and names Bebe Winans, with no clear live music."
+ }
+]
