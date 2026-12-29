@@ -3,8 +3,8 @@
 Checked 2026-12-29. Not live; waits for Waverly.
 
 ## What was tested
-- `main` has no commits that this branch lacks, so there is nothing to conflict. Check again on the day.
-- The app's code is identical on both; only its data differs. Same fields; no show points to a missing venue or performer.
+- `main` moved once during the check (e7b3ebe, the orb view trial). A trial merge with it has no conflicts. Check again on the day.
+- This branch changes only the app's data, not its code. Same fields; no show points to a missing venue or performer.
 - Type check, 133 unit tests and the production build pass with the new data.
 - 134 browser checks on both versions: the same 5 fail on both (4 distinct old problems, queue d-17). Two more timed out with the new data while the machine was busy and passed when run alone. Load budget passes on both.
 
