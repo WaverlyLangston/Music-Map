@@ -5,6 +5,7 @@
  * loads in the routing worker after the first basemap paint.
  */
 import { render } from 'preact';
+import type { ComponentType } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Page } from './Page';
 import { SearchBar } from '../components/SearchBar';
@@ -17,7 +18,7 @@ import { openLayer, closeLayer, patchTopLayer } from '../state/history';
 import { consumeMapFocus, requestMapFocus } from '../state/mapFocus';
 import { appData, appDataError, ensureAppData } from '../data/store';
 import { dataUrl, releaseBackground, type AppEvent, type Venue } from '../data/load';
-import { compareByStart, formatDate, nightOf, todayDate } from '../logic/time';
+import { compareByStart, formatDate, nightOf, nyWallToInstant, todayDate } from '../logic/time';
 import { firstView, searchView, spanOf, type ZoomCandidate } from '../logic/zoom';
 import { fallbackPoint } from '../logic/fallback';
 import { inNYC, meters, type LonLat } from '../logic/geo';
@@ -47,6 +48,10 @@ const DEBUG = typeof location !== 'undefined' && new URLSearchParams(location.se
 let firstPaintAt: number | null = null;
 /** Last zoom-rule result (debug hook): kind, origin, chosen venue ids with walking metres, today's venue count. */
 let lastView: { kind: string; origin: LonLat; ids: string[]; meters: (number | null)[]; all: [string, number | null][]; todayVenues: number; todayEvents: string[] } | null = null;
+
+/** The orb view is being tried out: its button shows only with ?orbs=1 (Waverly, 2026-12-29). */
+const ORBS = typeof location !== 'undefined' && new URLSearchParams(location.search).get('orbs') === '1';
+type OrbViewType = typeof import('../orbs/OrbView').default;
 
 const DEFAULT_HOME: LonLat = [-73.9903, 40.7359]; // Union Square, if there is nothing at all to go on
 
@@ -104,6 +109,12 @@ export function MapPage({ visible }: { visible: boolean }) {
   const tonightChanged = useRef(true);
   const searchRef = useRef<HTMLDivElement>(null);
   const resetRef = useRef<HTMLButtonElement>(null);
+  const orbsRef = useRef<HTMLButtonElement>(null);
+  // the orb view, over the map; its layer gives it the back gesture
+  const orbsOpen = ORBS && s.layers.map.some((l) => l.id === 'orbs');
+  const [OrbView, setOrbView] = useState<ComponentType<Parameters<OrbViewType>[0]> | null>(null);
+  /** the venue whose route is drawn once the orb view has closed */
+  const routeAfterOrbs = useRef<string | null>(null);
   const [ready, setReady] = useState(!!engine);
   // desktop layouts A/B keep the map on screen beside the other pages
   const drawn = visible || mapAlwaysShown(layout.value);
@@ -145,7 +156,7 @@ export function MapPage({ visible }: { visible: boolean }) {
           getCardHost().querySelector<HTMLElement>('.dcard')?.focus({ preventScroll: true });
         },
         onCamera: (c) => updatePage('map', { camera: c }),
-        chrome: () => [searchRef.current, resetRef.current, root.parentElement?.querySelector('.sheet')].filter(Boolean) as Element[],
+        chrome: () => [searchRef.current, resetRef.current, orbsRef.current, root.parentElement?.querySelector('.sheet')].filter(Boolean) as Element[],
         onFirstPaint: () => {
           getRouter(); // start loading the walk graph once the basemap is drawing
           firstPaintAt = performance.now();
@@ -239,6 +250,27 @@ export function MapPage({ visible }: { visible: boolean }) {
   useEffect(() => {
     if (!m.selectedVenue) engine?.setDestination(null);
   }, [m.selectedVenue]);
+
+  // ---- the orb view: loaded when first opened; on closing, the map is as it was (or draws the route asked for)
+  useEffect(() => {
+    if (!orbsOpen || OrbView) return;
+    import('../orbs/OrbView').then((mod) => setOrbView(() => mod.default), () => {
+      say("Couldn't load the orb view. Check your connection and try again.");
+      closeLayer('map');
+    });
+  }, [orbsOpen]);
+  const orbsWereOpen = useRef(false);
+  useEffect(() => {
+    const closed = orbsWereOpen.current && !orbsOpen;
+    orbsWereOpen.current = orbsOpen;
+    if (!closed) return;
+    const id = routeAfterOrbs.current;
+    routeAfterOrbs.current = null;
+    if (id) {
+      updatePage('map', { searchVenue: null });
+      void selectVenue(id, { fit: true });
+    } else orbsRef.current?.focus({ preventScroll: true });
+  }, [orbsOpen]);
 
   // ---- keep the map sized when the page becomes visible again
   useEffect(() => {
@@ -543,6 +575,39 @@ export function MapPage({ visible }: { visible: boolean }) {
     msgTimer.current = setTimeout(() => setMessage(null), 4500);
   }
 
+  /** The orb view: tonight's (or the chosen night's) venues around the map's origin. */
+  function orbView() {
+    if (!orbsOpen || !OrbView || !data || !m.origin) return null;
+    const shown = tonightOr(data);
+    const date = night ?? todayDate();
+    const all = night ? shown : todayIndex(data.events.events, data.venueById, nyWallToInstant(date, '00:00'));
+    const touched = m.orbsTouched ?? [];
+    const o = lonlat(m.origin);
+    return (
+      <OrbView
+        visible={visible}
+        origin={m.origin}
+        allVenues={all.venues}
+        venues={shown.venues}
+        night={date}
+        nightLabel={night ? formatDate(night) : 'tonight'}
+        touched={touched.filter((k) => k.startsWith(`${date}|`)).map((k) => k.slice(date.length + 1))}
+        onTouched={(id) => {
+          const list = session.value.map.orbsTouched ?? [];
+          const k = `${date}|${id}`;
+          if (!list.includes(k)) updatePage('map', { orbsTouched: [...list, k] });
+        }}
+        showsAt={(v) => showsAt(v, null)}
+        routeTo={async (v) => {
+          const r = await getRouter().route({ from: o, to: [v.lon, v.lat] });
+          return r && { walkMin: r.minutes, train: r.train && !r.train.slower ? r.train : null };
+        }}
+        onRoute={(id) => { routeAfterOrbs.current = id; closeLayer('map'); }}
+        onClose={() => closeLayer('map')}
+      />
+    );
+  }
+
   function onSearchInput(text: string) {
     updatePage('map', { searchText: text });
     setMessage(null);
@@ -662,7 +727,7 @@ export function MapPage({ visible }: { visible: boolean }) {
   const sheetEvents = selected ? eventsAt(selected, focusEvent) : [];
 
   return (
-    <Page id="map" visible={visible} label="Map" class="map-page">
+    <Page id="map" visible={visible} label="Map" class={`map-page${orbsOpen && OrbView ? ' orbs-open' : ''}`}>
       <div ref={rootRef} class="map-root" aria-label={night ? `Map of shows on ${formatDate(night)}` : "Map of tonight's shows"} role="region" />
 
       <Logo class="map-logo" />
@@ -718,6 +783,18 @@ export function MapPage({ visible }: { visible: boolean }) {
           <circle cx="12" cy="12" r="7" />
         </svg>
       </button>
+
+      {ORBS && (
+        <button ref={orbsRef} class="icon-btn card map-orbs" aria-label="See the shows as orbs in space" disabled={!data || !m.origin} onClick={() => openLayer({ kind: 'panel', id: 'orbs' }, 'map')}>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <circle cx="11" cy="13" r="4" />
+            <circle cx="19" cy="6.5" r="2.1" opacity=".8" />
+            <circle cx="4.5" cy="5.5" r="1.4" opacity=".6" />
+            <circle cx="19.5" cy="18.5" r="1.3" opacity=".55" />
+          </svg>
+        </button>
+      )}
+      {orbView()}
 
       <VenueSheet
         open={!cardMode && !!sheet && !!selected}

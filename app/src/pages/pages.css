@@ -139,6 +139,22 @@
   color: var(--ink-dim);
 }
 
+.map-orbs {
+  position: absolute;
+  z-index: 10;
+  right: calc(16px + var(--safe-right));
+  bottom: 70px;
+  color: var(--ink-dim);
+}
+[data-layout='b'] .map-orbs {
+  right: auto;
+  left: calc(16px + var(--safe-left));
+}
+/* the orb view covers the map: what lies under it is neither drawn nor reachable */
+.orbs-open > .page-inner > :not(.orb-view) {
+  visibility: hidden;
+}
+
 /* ---------- search ---------- */
 .search-top {
   position: sticky;

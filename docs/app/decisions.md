@@ -251,3 +251,8 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   Only two pairs share a pin (Sony Hall / Paramount Times Square, DiMenna / Baryshnikov). `quiet` list: 276 venues; the
   other ~4,800 core venues rest on one weak music signal (mostly their own site) and would turn ordinary address searches
   into venue cards, so they stay out (rule A11).
+- 2026-12-29 — **Waverly: an orb view beside the map** (spec "Orb view"). All of the night's venues with far ones pulled in;
+  one orb per venue; the card closes on a tap elsewhere or any movement; slow idle drift and "show route on map". Behind
+  `?orbs=1` (`ORBS` in `MapPage.tsx`) until Waverly has tried it. Orbs are shaded billboards in one instanced draw, sorted
+  back to front; spots are worked out from the whole night, so they stay put as shows start. The view is a `panel` layer
+  (`orbs`), loaded on demand (8 KB gz + the shared three.js).

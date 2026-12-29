@@ -35,6 +35,8 @@ interface Props {
   info: DetailInfo;
   onNight: (venueId: string, night: string) => void;
   onClose: () => void;
+  /** The orb view's card: a link back to the map with this venue's route. */
+  onRoute?: () => void;
 }
 
 function TrainLine({ train }: { train: TrainOption }) {
@@ -65,7 +67,7 @@ const Out = () => (
   </svg>
 );
 
-export function DetailCard({ venues, info, onNight, onClose }: Props) {
+export function DetailCard({ venues, info, onNight, onClose, onRoute }: Props) {
   const { venue } = venues[0];
   const walk = info.walkMin != null ? `${Math.max(1, Math.round(info.walkMin))} min walk` : null;
   return (
@@ -97,6 +99,11 @@ export function DetailCard({ venues, info, onNight, onClose }: Props) {
               {walk && <span>{walk}</span>}
               {info.train && <TrainLine train={info.train} />}
             </p>
+          )}
+          {onRoute && (
+            <button type="button" class="dcard-next dcard-route" onClick={onRoute}>
+              show route on map ›
+            </button>
           )}
         </div>
         <button class="icon-btn dcard-close" aria-label="Close" onClick={onClose}>

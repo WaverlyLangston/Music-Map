@@ -56,6 +56,8 @@ export interface MapPageState {
   searchVenue: string | null;
   /** The search was for the building's address: every venue in it is on the card, with or without shows. */
   searchBuilding?: boolean;
+  /** Orbs touched this session, as '<night>|<venue id>' (the orb view's third colour). */
+  orbsTouched?: string[];
 }
 
 export interface MapFocusRequest {
