@@ -136,6 +136,7 @@ export class MapEngine {
   private tubeScale: { mPerPx: number; zoom: number } | null = null;
   private layoutQueued: 'idle' | 'soon' | null = null;
   private layoutZoom = 0;
+  private lastClick = { t: -Infinity, x: 0, y: 0 };
   private emptyTap: ReturnType<typeof setTimeout> | undefined;
   private solving = false;
   private styleReady: Promise<void>;
@@ -1084,6 +1085,15 @@ export class MapEngine {
           consider([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], b, LABEL_LIFT ? [half, -half, half + 6, -half - 6, half + 12, -half - 12] : [0]);
         }
       }
+      // Seen from far away the mapped piece of street is only a few px long, so a label on it would lie across the dot:
+      // it may then stand further along the street's line, to either side.
+      const A = vs.coords[0], B = vs.coords[vs.coords.length - 1], a = L[0], b = L[L.length - 1];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len > 2 && len < w * 1.5) for (let m = -w; m <= len + w; m += 8) {
+        if (m >= 0 && m <= len) continue;
+        const pt = (t: number): LonLat => [A[0] + ((B[0] - A[0]) * t) / len, A[1] + ((B[1] - A[1]) * t) / len];
+        consider(pt(m), pt(m + 8), LABEL_LIFT ? [half, -half, half + 6, -half - 6] : [0]);
+      }
       if (!best) consider(vs.coords[0], vs.coords[1], [half]);
     }
     const g = best!;
@@ -1195,8 +1205,11 @@ export class MapEngine {
     const ev = e.originalEvent as MouseEvent & { pointerType?: string };
     clearTimeout(this.emptyTap);
     const mouse = ev.pointerType ? ev.pointerType === 'mouse' : matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (mouse && ev.detail > 1) return;
-    const { x, y } = e.point;
+    const { x, y } = e.point, last = this.lastClick;
+    // on touch screens a quick second tap is the zoom gesture too
+    const second = mouse ? ev.detail > 1 : ev.timeStamp - last.t < EMPTY_TAP_MS && Math.hypot(x - last.x, y - last.y) < 30;
+    this.lastClick = { t: ev.timeStamp, x, y };
+    if (second) return;
     const feats = this.map.queryRenderedFeatures([[x - TAP_R, y - TAP_R], [x + TAP_R, y + TAP_R]], { layers: ['dots'] });
     let best: string | null = null, bd = Infinity;
     for (const f of feats) {

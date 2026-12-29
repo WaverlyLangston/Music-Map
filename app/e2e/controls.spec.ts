@@ -81,13 +81,16 @@ test('double click zooms in and keeps the route; clicking another venue changes 
   await page.evaluate((id) => (window as any).__tunedin.engine.o.onTapVenue(id), id);
   await expect(page.locator('#page-map .dcard')).toBeVisible();
   await settle(page);
+  // far enough out that other venues' dots are in view
+  await page.evaluate(() => (window as any).__tunedin.engine.map.jumpTo({ zoom: 13.4 }));
+  await settle(page);
   for (const delay of [60, 420]) {
     const s = await snapshot(page);
     // empty map near a venue's dot (15–21 px away): one click there would open that venue
     let spot: [number, number] | null = null;
     for (const d of s.dots) for (const [dx, dy] of [[17, 0], [-17, 0], [0, 17], [0, -17]] as const) {
       const p: [number, number] = [d.at[0] + dx, d.at[1] + dy];
-      if (spot || d.id === id || p[0] < 500 || p[0] > s.W - 60 || p[1] < 200 || p[1] > s.H - 120) continue;
+      if (spot || d.id === id || p[0] < 60 || p[0] > s.W - 60 || p[1] < 200 || p[1] > s.H - 120) continue;
       if (s.dots.some((o) => Math.hypot(o.at[0] - p[0], o.at[1] - p[1]) < 14)) continue;
       if (s.cards.some((c) => p[0] > c.x - 5 && p[0] < c.x + c.w + 5 && p[1] > c.y - 5 && p[1] < c.y + c.h + 5)) continue;
       spot = p;
@@ -107,7 +110,7 @@ test('double click zooms in and keeps the route; clicking another venue changes 
   }
   // one click right on another venue's dot opens it
   const s = await snapshot(page);
-  const other = s.dots.find((d) => d.id !== id && d.at[0] > 500 && d.at[0] < s.W - 60 && d.at[1] > 200 && d.at[1] < s.H - 120
+  const other = s.dots.find((d) => d.id !== id && d.at[0] > 60 && d.at[0] < s.W - 60 && d.at[1] > 200 && d.at[1] < s.H - 120
     && !s.dots.some((o) => o !== d && Math.hypot(o.at[0] - d.at[0], o.at[1] - d.at[1]) < 14)
     && !s.cards.some((c) => d.at[0] > c.x - 5 && d.at[0] < c.x + c.w + 5 && d.at[1] > c.y - 5 && d.at[1] < c.y + c.h + 5))!;
   await page.mouse.click(...(await toPage(page, other.at)));

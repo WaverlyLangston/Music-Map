@@ -276,3 +276,5 @@ Short dated bullets; newest at the bottom. Details live in `app/README.md` and `
   `?bearing=15` or `?bearing=0` compares other turns. **To go back to north up:** set `DEFAULT_BEARING` to 0, or revert this
   one commit; branch `before-map-rotation` is the map just before it. Tube light, framing, card room and the glow at the
   user's dot follow the bearing.
+- 2026-12-29 (map edits) — From far away a venue's street label no longer lies across its dot: it may stand further along the
+  street's line. On phones a quick second tap at one spot is only the zoom gesture.
