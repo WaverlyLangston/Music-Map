@@ -28,6 +28,7 @@ PLATFORM_RX = re.compile(r"(songkick\.com/artists|dice\.fm/artist|bandcamp\.com|
 BOILER_RX = re.compile(r"(tickets, set times, lineup and more nyc shows on donyc\.?|set times, lineup and venue info,? "
                        r"(plus more nyc shows )?on donyc\.?|tickets, daily lineups, set times and venue info on donyc\.?|"
                        r"free — set times, lineup and venue info on donyc\.?)", re.I)
+MUSIC_ACTS: set = set()     # act keys that a music-only source lists; set by build (CG3)
 COMEDY_NAMES: set = set()   # act / title-head keys seen on comedy-flagged listings in the pool; set by build (CG1)
 VSTATS: dict = {}
 VSTATS_DJ: dict = {}   # venue key -> (events with RA listing or DJ wording, events)   # venue key -> (events with music-only source or linked performers, events); set by build
@@ -90,6 +91,30 @@ def model():
     return W0, {"fit": 0.9, "likely_fit": 0.7, "borderline": 0.4, "unlikely_fit": 0.15}
 
 
+COMIC_RX = re.compile(r"\b(?:comedian\w*|comic\w*|stand[- ]?up|improv|comedy (?:show|night|hour|club|special|tour|central)|"
+                      r"sketch|roast)\b", re.I)
+
+
+def comedy_only_in_bio(g, pf, music_share: float) -> bool:
+    """CG3: the word comedy stands only in the act's biography ("great music, great theater, and great comedy": Marilyn
+    Maye), at a room where nearly everything is music, for an act that a music-only source lists too. Nothing in the
+    titles, categories or excerpts may call the act a comedian."""
+    from musicmap.eventdisplay.text import key as _key
+    if music_share < 0.9 or not len(g) or pf is None or not len(pf):
+        return False
+    head = " ".join(str(x) for c in ("title", "subtitle", "genre_raw", "tags_raw", "category_raw") for x in g[c].dropna())
+    if re.search(r"\bcomed", head, re.I) or COMIC_RX.search(head + " " + " ".join(str(x) for x in g["description_excerpt"].dropna())):
+        return False
+    return bool({_key(n) for n in pf["name_raw"].dropna()} & MUSIC_ACTS)
+
+
+def venue_share(vnames) -> float:
+    from musicmap.eventdisplay.text import clean_venue, key as _key
+    vs = [x for x in (VSTATS.get(_key(clean_venue(v) or "")) for v in vnames) if x and x[1] >= 3]
+    k, n = max(vs, key=lambda x: x[1]) if vs else (0, 1)
+    return k / n
+
+
 def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
     sig = []
     f = {k: 0.0 for k in W0 if k != "bias"}
@@ -104,6 +129,7 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
     neg_counts: dict[str, int] = {}
     pos = set()
     vnames = [str(v) for v in g["venue_raw"].dropna().unique()] if len(g) else []
+    bio_comedy = comedy_only_in_bio(g, pf, venue_share(vnames))                      # CG3
     for r in g.itertuples():
         blob = " ".join(x for x in (r.title, r.subtitle, r.genre_raw, r.tags_raw, r.category_raw,
                                     r.description_excerpt) if isinstance(x, str))
@@ -115,6 +141,8 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
         fd = dfeat.get(r.obs_id)
         if fd and isinstance(fd.get("signals"), str):
             ss |= set(json.loads(fd["signals"]))
+        if bio_comedy:
+            ss -= {"comedy"}
         for s in ss & POS_TEXT:
             pos.add(s)
         for s in ss:
@@ -137,6 +165,8 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
         except json.JSONDecodeError:
             ex = []
         for x in ex:
+            if x == "comedy" and bio_comedy:
+                continue
             k = {"comedy": "excl_comedy", "karaoke": "excl_karaoke", "theatre": "excl_theatre",
                  "trivia": "excl_trivia", "dueling_pianos": "excl_dueling", "drag": "excl_drag"}.get(x)
             if k:
@@ -345,6 +375,8 @@ def comedy_guard(g, pf) -> str | None:
     heads = {title_head(t) for t in titles}
     acts = {_key(n) for n in pf["name_raw"].dropna()} if pf is not None and len(pf) else set()
     hit = (heads | acts) & COMEDY_NAMES
+    if hit and comedy_only_in_bio(g, pf, venue_share([str(v) for v in g["venue_raw"].dropna().unique()])):     # CG3
+        return None
     return f"act on comedy listings: {sorted(hit)[0]}" if hit else None
 
 

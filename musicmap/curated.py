@@ -2,7 +2,7 @@
 
 Inputs (one reviewed decision per row; columns `id, action, …, reason, evidence, decided, by`), all in data/curated/:
 
-  venues.csv            applied by musicmap.venuefix (merge, relink_obs, successor, set_status, set_field, vetted)
+  venues.csv            applied by musicmap.venuefix (merge, relink_obs, successor, set_status, set_field, add, vetted)
   events.csv            event_id, action, field, value      applied in place after every event display build
                           set     show `value` for `field` (a column of event_display: name, performers, date, start,
                                   doors, end, venue_name, room, ticket_url, info_url, price, age_policy, status)
@@ -35,7 +35,7 @@ EVD = ROOT / "data/eventdisplay/event_display.parquet"
 
 ACTIONS = {"events": {"set", "hide", "vetted"}, "performers": {"set", "hide", "vetted"},
            "aliases": {"add", "reject"}, "source_venue_ids": {"confirm", "reject"},
-           "venues": {"merge", "relink_obs", "successor", "set_status", "set_field", "vetted"}}
+           "venues": {"merge", "relink_obs", "successor", "set_status", "set_field", "vetted", "add"}}
 
 
 def read(name: str) -> pd.DataFrame:

@@ -1,28 +1,26 @@
 # Unmatched displayable performances — review list (2026-12-30)
 
-170 of 4682 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+130 of 4711 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
 | one_signal_only | 41 |
-| no_candidate | 39 |
-| constraint_conflict | 36 |
 | venue_ineligible | 36 |
+| constraint_conflict | 31 |
 | ambiguous | 11 |
 | sibling_disagreement | 7 |
+| no_candidate | 4 |
 
 ## Recurring event-side venues (likely missing from or weak in the venue dataset)
 
 | event-side venue | events | reason(s) | top candidate | eligible | candidate signals |
 |---|---|---|---|---|---|
-| BrownstoneJAZZ | 35 | no_candidate | — | None | nan |
 | The Roxy Lounge at Roxy Hotel | 13 | constraint_conflict | The Django | True | name,directory |
 | Chamber Music Society of Lincoln Center | 10 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
 | Refuge | 7 | constraint_conflict | Refuge | True | name,location,platform |
 | judgy baby | 6 | one_signal_only | Judgy Baby | False | name |
-| Berlin | 5 | constraint_conflict | Berlin | True | name,location,platform,website |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
 | Hart Bar | 3 | ambiguous | Union Pool | True | name,location |
 | Jamaica Performing Arts Center | 3 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
@@ -37,15 +35,15 @@
 | Westbeth Community Room | 2 | one_signal_only | Westbeth Community Room | False | name |
 | feedbk | 2 | constraint_conflict | feedbk | False | name,location |
 | Christ Church Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
-| Brooklyn Peace Center | 1 | one_signal_only | Brooklyn Peace Center | True | name |
-| Appel Room at Lincoln Center | 1 | constraint_conflict | Jazz at Lincoln Center | | True | name,location,platform |
 | Aura Cocina | 1 | venue_ineligible | Aura Cocina | False | name,location |
+| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
+| Amaya NYC | 1 | one_signal_only | Iraq And Afghanistan Veterans Of America | False | location |
 | 1 Hotel Brooklyn Bridge | 1 | one_signal_only | 1 Hotel Brooklyn Bridge | True | name,location,platform |
 | 314 Scholes | 1 | ambiguous | 314 Scholes | True | name,location |
 | Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
+| Brooklyn Peace Center | 1 | one_signal_only | Brooklyn Peace Center | True | name |
+| Appel Room at Lincoln Center | 1 | constraint_conflict | Jazz at Lincoln Center | | True | name,location,platform |
 | 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
-| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
-| Amaya NYC | 1 | one_signal_only | Iraq And Afghanistan Veterans Of America | False | location |
 | El Cartel | 1 | venue_ineligible | EL CARTEL | False | name,location |
 | Church St School For Music and Art | 1 | venue_ineligible | Church Street School for Music and Art | False | name,location |
 | Kaye Playhouse at Hunter College | 1 | one_signal_only | Kaye Playhouse at Hunter College | True | name |
@@ -116,7 +114,6 @@
 | 2026-12-28 | The Cafe Wha? House Band | Cafe Wha? | constraint_conflict | sources name two venues: v_e4dbe1c630bb (name,location) also matches by its shown name | Cafe Wha? |
 | 2026-12-28 | The Cafe Wha? House Band | Cafe Wha? | constraint_conflict | sources name two venues: v_e4dbe1c630bb (name,location) also matches by its shown name | Cafe Wha? |
 | 2027-01-02 | ETERNIA Afterglow: Lee Burridge, Pan-Pot, Niki Sadeki, Antho | Refuge | constraint_conflict | event sources disagree on venue: eventbrite:Refuge @ 366 Ten Eyck, Brooklyn, NY 11206, Brooklyn, NY; eventbrite_api:Refu | Refuge |
-| 2027-01-03 | Arklight / Deep Fake / Lather! | Berlin | constraint_conflict | event sources disagree on venue: ticketweb_events:Berlin @ The Lower-Level of 2A Bar, New York, NY 10009 / venue_site:Be | Berlin |
 | 2027-01-03 | ETERNIA Carry On: Deep Dish | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite:Refuge @ 366 Ten Eyck, Brookl | Refuge |
 | 2027-01-03 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-04 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
@@ -129,7 +126,6 @@
 | 2027-01-15 | Refuge Friday: ÄGAPĒ w/ DJ Rush, Deas, Henry Chow | Refuge | constraint_conflict | event sources disagree on venue: eventbrite_api:Refuge @ 366 Ten Eyck, Brooklyn, NY 11206; resident_advisor:Refuge @ 366 | Refuge |
 | 2027-01-16 | Detroit In Effect, Black Rave Culture, lady lavender + LISAS | Paragon | constraint_conflict | borough Manhattan vs Brooklyn | Paragon |
 | 2027-01-17 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
-| 2027-01-17 | STARLET Before Dark | Berlin | constraint_conflict | event sources disagree on venue: ticketweb_events:Berlin @ The Lower-Level of 2A Bar, New York, NY 10009 / venue_site:Be | Berlin |
 | 2027-01-17 | globalFEST | David Geffen Hall | constraint_conflict | sources name two venues: v_8516db36f2c9 (name,location) also matches by its shown name | David Geffen Hall |
 | 2027-01-18 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-21 | Jon Regen Quartet | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
@@ -137,56 +133,18 @@
 | 2027-01-24 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-24 | Sunday Selectors: Kervyn Mark, Kevin Hedge (Blaze) & Jellybe | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; resident_advisor:Refuge @ 366 Ten Eyck S | Refuge |
 | 2027-01-25 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
-| 2027-01-26 | January Jam | Berlin | constraint_conflict | event sources disagree on venue: ticketweb_events:Berlin @ The Lower-Level of 2A Bar, New York, NY 10009 / venue_site:Be | Berlin |
-| 2027-01-27 | Francesca Cinelli | Berlin | constraint_conflict | event sources disagree on venue: ticketweb_events:Berlin @ The Lower-Level of 2A Bar, New York, NY 10009 / venue_site:Be | Berlin |
 | 2027-01-28 | Jon Regen Quartet | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-29 | Refuge Friday: Simon Doty & Andrew Azara | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite_api:Refuge @ 366 Ten Eyck, Br | Refuge |
 | 2027-01-29 | Introspekt, Dee Diggs, Lezzie + Katie Rex & CSILLA | Paragon | constraint_conflict | borough Manhattan vs Brooklyn | Paragon |
 | 2027-01-31 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
-| 2027-01-31 | Charlie Lunsford / Camden Morris | Berlin | constraint_conflict | event sources disagree on venue: ticketweb_events:Berlin @ The Lower-Level of 2A Bar, New York, NY 10009 / venue_site:Be | Berlin |
 | 2027-02-11 | Pablo Alboran | Radio City Music Hall | constraint_conflict | event sources disagree on venue: allevents:Radio City Music Hall - New York, NY @ 2 Penn Plz, New York, NY 10121-0001, U | Radio City Music Hall |
 | 2027-02-13 | feedbk x Honey Trap 3rd Anniversary | feedbk | constraint_conflict | borough Manhattan vs Brooklyn | feedbk |
 | 2027-02-25 | Dame Atlas | The Sultan Room | constraint_conflict | sources name two venues: v_90013d986e92 (name,location,platform) also matches by its shown name | The Sultan Room |
 | 2027-02-26 | Emmet Cohen | Appel Room at Lincoln Center | constraint_conflict | event sources disagree on venue: allevents:Appel Room at Lincoln Center @ 10 Lincoln Center Plaza, New York, NY / donyc: | Jazz at Lincoln Center | |
-| 2027-01-01 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-01 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-02 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-02 | Perfect Nails, Noise Nomads, Charmaine Lee | p.i.t. (property is theft) | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-02 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-08 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-09 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-09 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-13 | Aaron Pond, Nick Dunston, Sunjay Jayaram & Jeremiah Cossa | bellcave | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-15 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-15 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-15 | Winter Jazzfest Manhattan Marathon | Various Locations | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-16 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-16 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-22 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-22 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-23 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-23 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-25 | Martita Abril, Megan Mazarick, Zhana Pencheva, Tina Valentan | movement research at judson | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-29 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-29 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-30 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-01-30 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-05 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-05 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-06 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-06 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-12 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-12 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-13 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-13 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-19 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-19 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-20 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-20 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-26 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-26 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-27 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
-| 2027-02-27 | BrownstoneJAZZ FEST CONCERT SERIES | BrownstoneJAZZ | no_candidate | no venue shares a key or sits nearby | nan |
 | 2026-12-27 | Ben Sherman, Night #2/2 | close up jazz | one_signal_only | best has name only | Close Up |
 | 2026-12-27 | Arturo O’Farrill + Adam O’Farrill:') | judgy baby | one_signal_only | best has name only | Judgy Baby |
 | 2026-12-27 | Popcaan Need Love Too / Popcaan Concert Afterparty | Scales | one_signal_only | best has name only | SCALES |

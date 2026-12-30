@@ -13,6 +13,7 @@ are the most authoritative values in the venue data:
               `closed`; `open` also clears the display stage's possibly_closed flag
   set_field   target_id is a display field (name, address, phone, website, coords) and `value` the value to show
               (coords as "lat,lon"); shown with confidence 1.0, method `curated`
+  add         a venue no collected source has as a venue record: venue_id is a new id, `value` its JSON fields
   vetted      a person checked this venue's shown values; sets `vetted` in venue_display (used by data/core/)
 
 Venue ids never change: merged records keep their id with merged_into, so anything that referenced them still
@@ -20,6 +21,7 @@ resolves. Writes data/venuefix/venue_id_crosswalk.parquet (old id -> kept id) an
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -116,6 +118,22 @@ def apply():
                            reason=c.reason))
             log.append(dict(id=c.id, action=c.action, obs_moved=int(m.sum()), venue_rows=len(new_rows),
                             display_rows=0))
+        elif c.action == "add":                       # a venue no collected source has as a venue record; value = JSON
+            a = json.loads(c.value)
+            now = dict(venue_id=c.venue_id, entity_kind="business", status="open", name=a["name"], address=a["address"],
+                       borough=a["borough"], lat=a["lat"], lon=a["lon"])
+            V = pd.concat([V[V.venue_id != c.venue_id], pd.DataFrame([{**now, "zip": a.get("zip"), "bin": a.get("bin"),
+                "music_evidence_n": 1, "n_obs": 0, "n_members": 0, "n_sources": 0, "music_candidate": True,
+                "review": "curated"}])], ignore_index=True)
+            V = V.astype({"music_candidate": bool, "music_evidence_n": int, "n_obs": int, "n_members": int, "n_sources": int})
+            row = {k: None for k in D.columns} | now | dict(possibly_closed=False, address_withheld=False, needs_review=False,
+                person_named=False, flags=[], name_confidence=1.0, address_confidence=1.0, vetted=False)
+            D = pd.concat([D[D.venue_id != c.venue_id], pd.DataFrame([row])[list(D.columns)]], ignore_index=True)
+            D = D.astype({k: bool for k in ("possibly_closed", "address_withheld", "needs_review", "person_named", "vetted")})
+            F = pd.concat([F[F.venue_id != c.venue_id], pd.DataFrame([dict(venue_id=c.venue_id, field=f, value=v, display_value=v,
+                confidence=1.0, show=True, method="curated", reason=f"curated {c.id} ({c.by}): {c.reason}"[:200], alternatives_n=0)
+                for f, v in (("name", a["name"]), ("address", a["address"]), ("coords", f"{a['lat']},{a['lon']}"))])], ignore_index=True)
+            log.append(dict(id=c.id, action=c.action, obs_moved=0, venue_rows=1, display_rows=1))
         elif c.action == "set_status":                # outcome of a closed-venue review: target_id holds open|closed
             st = c.target_id.strip().lower()
             V.loc[V.venue_id == c.venue_id, "status"] = st

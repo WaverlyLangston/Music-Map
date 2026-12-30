@@ -63,3 +63,18 @@ Matched by venue, date, time and name, 35 shows go and 34 come. **Why the 35 go:
 
 New: Lucinda's 15 (open mics and a bluegrass jam), Smoke 5, Night Club 101 4, others 10. **BrownstoneJAZZ (36 shows ready) is not on the map** because our venue list does not have it.
 Link check: the 797 unopened links are all TicketWeb pages and were left alone, outside its hours. Every other link had been checked.
+
+### Fixes and second rebuild, 2026-12-30 (approved by Waverly; this branch only, NOT live)
+| | Live | First rebuild | After the fixes |
+|---|---|---|---|
+| Shows, December 27 - February 28 | 4,511 | 4,507 | **4,576** |
+| Venues | 242 | 241 | **242** |
+| Shows with 2+ agreeing sources | 2,416 | 2,795 | 2,815 |
+| Shows with a price | 2,418 | 2,402 | 2,436 |
+
+- **Berlin:** the geocoder had guessed "2A Grove Street" for "The Lower-Level of 2A Bar". Such guesses are now ignored (rule L8). All 5 shows are back.
+- **Birdland and Mezzrow:** correction to the note above. TicketWeb's wording was not the cause. Its copies of a venue's own calendar lowered the room's "mostly music" score (rule VS11b), and biographies on Birdland's site use words like "great comedy" (rule CG3). Kurt Elling, Max Pollak and 8 more Marilyn Maye sets are in, at the right times. The 16 "Vinyl After Hours" nights are back too: vinyl DJs are in under rule M5.
+- **BrownstoneJAZZ** added to the venue list (vf035; 107 Macon St, from NYC Tourism, TicketWeb and Songkick): 35 shows. TicketWeb names no acts, so they all read "BrownstoneJAZZ FEST CONCERT SERIES".
+- **Against the live map:** 76 shows new, 8 gone. Five of the 8 are not losses: Ryo Kamibayashi is cancelled, Bronwyn was listed twice, two Birdland Latin Jazz sets are still shown under the act's other name, and Smoke's December 27 set changed time.
+- **Still lost (3), held for a missing performer:** the Phish after-party at (Le) Poisson Rouge (December 30), Lovesong at Drom (February 19), Motion Ward at Night Club 101 (January 13). Not fixed.
+- No more repeated shows than on the live map. Tests: 422 pass.

@@ -64,22 +64,22 @@ Generated from `data/eventdisplay/event_display.parquet` (15,456 events). Shown 
 
 | fit_class | events |
 |---|---|
-| fit | 2914 |
-| likely_fit | 3363 |
-| borderline | 1172 |
-| unlikely_fit | 4974 |
-| out | 3033 |
+| fit | 3066 |
+| likely_fit | 3241 |
+| borderline | 1174 |
+| unlikely_fit | 4944 |
+| out | 3031 |
 
 Out / unlikely_fit by category:
 
 | fit_category | events |
 |---|---|
-| other | 3197 |
+| other | 3178 |
 | DJ non-vinyl | 1051 |
-| comedy | 967 |
+| comedy | 957 |
 | class/workshop | 897 |
 | social/networking | 688 |
-| theatre | 482 |
+| theatre | 479 |
 | talk/screening | 373 |
 | exhibition/tour | 96 |
 | market | 94 |
@@ -92,8 +92,8 @@ Out / unlikely_fit by category:
 
 | why | events |
 |---|---|
-| displayable | 4804 |
-| fit | 1675 |
+| displayable | 4833 |
+| fit | 1646 |
 | missing fields | 1450 |
 | missing fields + fit | 7527 |
 
@@ -101,7 +101,7 @@ Out / unlikely_fit by category:
 
 | event_kind | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| performance | 14167 | 4766 | 1650 | 1400 | 6351 |
+| performance | 14167 | 4795 | 1621 | 1400 | 6351 |
 | parent_series | 894 | 0 | 0 | 0 | 894 |
 | listing_only | 243 | 0 | 2 | 28 | 213 |
 | parent_festival | 152 | 38 | 23 | 22 | 69 |
@@ -113,21 +113,21 @@ Fit class by event kind:
 | listing_only | 36 | 15 | 13 | 131 | 48 |
 | parent_festival | 6 | 19 | 42 | 41 | 44 |
 | parent_series | 0 | 0 | 0 | 0 | 894 |
-| performance | 1130 | 2880 | 3308 | 2861 | 3988 |
+| performance | 1132 | 3032 | 3186 | 2859 | 3958 |
 
 ### By source mix
 
 | multi | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| single-source | 10149 | 1919 | 1071 | 1196 | 5963 |
-| multi-source | 5307 | 2885 | 604 | 254 | 1564 |
+| single-source | 10149 | 1934 | 1056 | 1196 | 5963 |
+| multi-source | 5307 | 2899 | 590 | 254 | 1564 |
 
 Fit class by source mix:
 
 | multi | borderline | fit | likely_fit | out | unlikely_fit |
 |---|---|---|---|---|---|
-| multi-source | 282 | 1960 | 1188 | 1078 | 799 |
-| single-source | 890 | 954 | 2175 | 1955 | 4175 |
+| multi-source | 282 | 2102 | 1059 | 1078 | 786 |
+| single-source | 892 | 964 | 2182 | 1953 | 4158 |
 
 ### By first source
 
@@ -135,13 +135,13 @@ Fit class by source mix:
 |---|---|---|---|---|---|
 | eventbrite_api | 3766 | 88 | 126 | 63 | 3489 |
 | donyc | 1897 | 919 | 662 | 120 | 196 |
-| allevents | 1793 | 503 | 127 | 183 | 980 |
+| allevents | 1793 | 505 | 125 | 183 | 980 |
 | eventbrite | 1761 | 37 | 319 | 35 | 1370 |
-| venue_site | 1622 | 1092 | 116 | 221 | 193 |
+| venue_site | 1622 | 1108 | 100 | 221 | 193 |
 | nycjazzrecord | 1013 | 793 | 5 | 208 | 7 |
-| songkick | 789 | 355 | 31 | 347 | 56 |
+| songkick | 789 | 359 | 27 | 347 | 56 |
 | dice | 594 | 313 | 104 | 34 | 143 |
-| ticketweb_events | 526 | 417 | 99 | 0 | 10 |
+| ticketweb_events | 526 | 424 | 92 | 0 | 10 |
 | resident_advisor | 237 | 115 | 43 | 51 | 28 |
 | ohmyrockness | 153 | 99 | 25 | 28 | 1 |
 | brooklynpaper_events | 107 | 22 | 10 | 13 | 62 |
@@ -160,7 +160,7 @@ Fit class by first source:
 
 | first_source | borderline | fit | likely_fit | out | unlikely_fit |
 |---|---|---|---|---|---|
-| allevents | 160 | 413 | 274 | 298 | 648 |
+| allevents | 159 | 425 | 264 | 298 | 647 |
 | amny_events | 8 | 1 | 1 | 5 | 28 |
 | brooklynpaper_events | 7 | 22 | 13 | 4 | 61 |
 | classicalvoice | 0 | 5 | 1 | 0 | 0 |
@@ -179,15 +179,15 @@ Fit class by first source:
 | partiful | 0 | 0 | 1 | 0 | 3 |
 | resident_advisor | 2 | 0 | 168 | 53 | 14 |
 | salsavida | 11 | 0 | 4 | 1 | 1 |
-| songkick | 58 | 265 | 451 | 4 | 11 |
-| ticketweb_events | 29 | 171 | 247 | 3 | 76 |
-| venue_site | 86 | 462 | 846 | 54 | 174 |
+| songkick | 59 | 265 | 456 | 4 | 5 |
+| ticketweb_events | 31 | 304 | 121 | 1 | 69 |
+| venue_site | 86 | 469 | 855 | 54 | 158 |
 
 ### By borough (dedupe stage; known to be unreliable outside NYC)
 
 | borough | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| Manhattan | 9480 | 3812 | 1082 | 949 | 3637 |
+| Manhattan | 9480 | 3841 | 1053 | 949 | 3637 |
 | Brooklyn | 3380 | 897 | 483 | 367 | 1633 |
 | Queens | 1457 | 90 | 96 | 93 | 1178 |
 | unknown | 910 | 1 | 4 | 7 | 898 |
@@ -198,13 +198,13 @@ Fit class by first source:
 
 | week | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| W53 | 2619 | 578 | 371 | 195 | 1475 |
-| W02 | 2152 | 766 | 264 | 297 | 825 |
-| W01 | 1864 | 624 | 242 | 178 | 820 |
-| W03 | 1817 | 663 | 178 | 205 | 771 |
-| W04 | 1615 | 607 | 176 | 172 | 660 |
-| W06 | 1116 | 395 | 107 | 105 | 509 |
-| W05 | 1095 | 387 | 110 | 97 | 501 |
+| W53 | 2619 | 587 | 362 | 195 | 1475 |
+| W02 | 2152 | 772 | 258 | 297 | 825 |
+| W01 | 1864 | 628 | 238 | 178 | 820 |
+| W03 | 1817 | 667 | 174 | 205 | 771 |
+| W04 | 1615 | 611 | 172 | 172 | 660 |
+| W06 | 1116 | 396 | 106 | 105 | 509 |
+| W05 | 1095 | 388 | 109 | 97 | 501 |
 | W07 | 1024 | 367 | 98 | 88 | 471 |
 | W08 | 973 | 336 | 107 | 85 | 445 |
 | no date | 894 | 0 | 0 | 0 | 894 |

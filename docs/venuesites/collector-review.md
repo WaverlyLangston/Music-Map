@@ -51,9 +51,8 @@ No error; the calendar may simply be empty. Look once at each site.
 ## Wrong or untidy details
 | P | Collector | What happened | Next step |
 |---|---|---|---|
-| 1 | Berlin (linking, not the reader) | TicketWeb writes "The Lower-Level of 2A Bar 25 Avenue A"; linking reads another venue and drops 5 shows | Accept that address for Berlin |
-| 1 | BrownstoneJAZZ (venue list) | 36 shows ready, but the venue is not in our list | Add 107 Macon Street, Brooklyn |
-| 1 | Smoke, Birdland (music filter, not the readers) | Five Smoke "Countdown" nights, some Marilyn Maye shows and, with TicketWeb in, two Kurt Elling sets and Max Pollak at Birdland are held as not music | Correct the filter |
+| 1 | Smoke, Birdland (music filter, not the readers) | Five Smoke "Countdown" nights were held as not music; the Marilyn Maye and Kurt Elling shows at Birdland are fixed (2026-12-30) | Correct the filter |
+| 2 | Drom, Night Club 101, (Le) Poisson Rouge | With TicketWeb in, three shows are held for a missing performer (Lovesong, Motion Ward, a Phish after-party) | Read the act from the title |
 | 2 | IBeam | The January 2 title does not separate the performers | Add a title pattern |
 | 2 | Songkick | Some entries carry 2–7 am times; now treated as untimed | Watch |
 | 2 | Brooklyn Paper | Wrong address for Brooklyn Steel; the odd address is now ignored | Watch |
@@ -65,3 +64,4 @@ No error; the calendar may simply be empty. Look once at each site.
 |---|---|---|
 | 2026-12-29 | OpenStreetMap places | Geofabrik, a separate company whose copy we used, disallows automated downloads in robots.txt. We now read OpenStreetMap's own file from its open AWS copy: 8,763 places, against 8,711 on December 2 |
 | 2026-12-30 | TicketWeb (all venues) | Reads every page of each venue list. Passed: 1,369 shows in both passes, recall 99.7%, no wrong field ([retest.md](../refresh/refresh-2026-12-28/retest.md)). Not live yet |
+| 2026-12-30 | Berlin, Birdland, BrownstoneJAZZ | Address guess ignored (L8), music filter corrected (VS11b, CG3), venue added (vf035). On the refresh branch, not live |

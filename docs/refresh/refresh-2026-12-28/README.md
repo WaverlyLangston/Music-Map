@@ -24,7 +24,7 @@ Artist cards: 198, up from 162 (57 new matches, each reviewed). The MusicBrainz 
 1. **Go live?** Yes, 2026-12-29, on her instruction.
 2. **Five Spot Jazz.** Cannot be repaired within the rules: its rebuilt site loads shows from SquadUP, which disallows automated reading and answered with a bot check. Reader off; the print listing covers its nights. Left as is for now (Waverly); on the collector review list for repair.
 3. **OpenStreetMap.** Repaired. OpenStreetMap does not disallow us; Geofabrik, the separate company we downloaded from, does. We now use OpenStreetMap's own file. 94 new places wait for the next venue rebuild.
-4. **TicketWeb.** Reader passed its second check on 2026-12-30 (recall 99.7%, stable, no wrong field; [retest.md](retest.md)). The map rebuilt with it is on this branch only, **not live**: 4,507 shows at 241 venues. It loses a few real shows at Berlin and Birdland, so fixes are proposed first; **waiting for Waverly**. The table above is the live map; `performance.md`, `collector-health.md` and the CSV files now describe this rebuild.
+4. **TicketWeb.** Reader passed its second check on 2026-12-30 (recall 99.7%, stable, no wrong field). The map rebuilt with it, after fixes for Berlin, Birdland and BrownstoneJAZZ, has 4,576 shows at 242 venues. It is on this branch only, **not live; waiting for Waverly** ([retest.md](retest.md)). The table above is the live map; `performance.md`, `collector-health.md` and the CSV files describe the rebuild.
 5. **Possible duplicate venues.** With Waverly: [Sheet](https://claude.ai/artifact/N1hYHcZuGNL68M6VPKTn3x). Nothing merged.
 6. **Links.** Venue pages are fine; ticket links when they work (`docs/events/link-rules.md`).
 
