@@ -1,41 +1,68 @@
 
 ===== ticketweb_events =====
+[commit] events: ticketweb_events partial (200 kept, run 52465728110)
+[commit] events: ticketweb_events partial (400 kept, run 52465728110)
 {
  "source": "ticketweb_events",
  "shard": null,
  "source_type": "ticketing",
  "tier": "2",
- "url": "ticketweb\\.com/event/",
- "found_how": "ticket links captured by other sources and the venue crawl",
- "method": "jsonld / embedded_json on event pages linked from other sources",
+ "url": "https://www.ticketweb.com/sitemaps/sitemap_us_venues.xml",
+ "found_how": "its public sitemap; ticket links captured by other sources",
+ "method": "jsonld on every New York City venue page in the sitemap; then event pages linked from other sources",
  "robots": {
+  "www.ticketweb.com": "allowed",
   "ticketweb.com": "allowed"
  },
  "key": "",
- "terms": "",
+ "terms": "robots.txt allows venue and event pages and asks for visits 09:00-13:00 UTC, which this reader keeps to",
  "status": "partial",
- "runtime_s": 116,
- "notes": "blocked: http_403 at https://ticketweb.com/event/daniel-donatos-cosmic-country-featuring-beacon-theatre-tickets/14391194",
+ "runtime_s": 17204,
+ "notes": "14 venue pages show 20 shows and no next page: later shows may be missing; event pages refused (http_403) after 106; venue pages were read",
  "stats": {
-  "urls": 290,
-  "requests": 58,
-  "seen": 57,
-  "kept": 56,
-  "scope_borderline": 30,
-  "scope_keep": 26,
-  "dropped_scope": 1,
-  "dropped_scope_generic_dj_without_live_music": 1,
+  "requests": 2112,
+  "sitemap_bytes": 2826296,
+  "nyc_venues": 2004,
+  "venue_pages": 2004,
+  "venue_pages_with_shows": 38,
+  "full_pages": [
+   "https://www.ticketweb.com/venue/berlin-new-york-ny/435925",
+   "https://www.ticketweb.com/venue/birdland-jazz-club-new-york-ny/426135",
+   "https://www.ticketweb.com/venue/birdland-theater-new-york-ny/553788",
+   "https://www.ticketweb.com/venue/blue-note-jazz-club-new-york-ny/23798",
+   "https://www.ticketweb.com/venue/bowery-palace-new-york-ny/97554",
+   "https://www.ticketweb.com/venue/brooklyn-improv-the-main-room-brooklyn-ny/786184",
+   "https://www.ticketweb.com/venue/brownstonejazz-brooklyn-ny/417015",
+   "https://www.ticketweb.com/venue/iridium-new-york-ny/10153",
+   "https://www.ticketweb.com/venue/jazzcultural-new-york-ny/802984",
+   "https://www.ticketweb.com/venue/lucinda-s-new-york-ny/455825",
+   "https://www.ticketweb.com/venue/mezzrow-new-york-ny/802974",
+   "https://www.ticketweb.com/venue/night-club-101-new-york-ny/686683",
+   "https://www.ticketweb.com/venue/smalls-jazz-club-new-york-ny/802994",
+   "https://www.ticketweb.com/venue/wild-horses-new-york-ny/740573"
+  ],
+  "seen": 454,
+  "kept": 417,
+  "scope_keep": 186,
+  "scope_borderline": 231,
+  "dropped_date_outside_window": 19,
+  "dropped_scope": 17,
+  "dropped_scope_exclusion_signals_without_music": 1,
+  "dropped_scope_always_out_karaoke": 14,
+  "dropped_scope_generic_dj_without_live_music": 2,
+  "event_pages": 106,
+  "dropped_outside_nyc": 1,
   "blocked_http_403": 1
  },
  "fetch": {
-  "fetched": 58,
+  "fetched": 2110,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
-  "errors": 0
+  "errors": 2
  },
- "run_id": "52233321956",
- "finished_at": "2026-12-28T05:43:09+00:00"
+ "run_id": "52465728110",
+ "finished_at": "2026-12-29T11:25:25+00:00"
 }
------ ticketweb_events done in 116s
-[commit] events: ticketweb_events (run 52233321956)
+----- ticketweb_events done in 17204s
+[commit] events: ticketweb_events (run 52465728110)

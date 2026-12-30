@@ -1,12 +1,12 @@
-# Unmatched displayable performances — review list (2026-12-28)
+# Unmatched displayable performances — review list (2026-12-30)
 
-128 of 4643 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+130 of 4711 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| one_signal_only | 39 |
+| one_signal_only | 41 |
 | venue_ineligible | 36 |
 | constraint_conflict | 31 |
 | ambiguous | 11 |
@@ -23,64 +23,66 @@
 | judgy baby | 6 | one_signal_only | Judgy Baby | False | name |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
 | Hart Bar | 3 | ambiguous | Union Pool | True | name,location |
-| Paragon | 3 | constraint_conflict | Paragon | True | name,location,platform |
 | Jamaica Performing Arts Center | 3 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
 | Dizzy's Club | 3 | sibling_disagreement | Dizzy's Club | True | name,location,platform |
+| Paragon | 3 | constraint_conflict | Paragon | True | name,location,platform |
 | the stone | 3 | one_signal_only | The Stone | False | name |
 | the laundromat | 3 | one_signal_only | The Laundromat | False | name |
-| Mezzrow | 2 | sibling_disagreement | Mezzrow | True | name,location,platform |
 | Cafe Wha? | 2 | constraint_conflict | Cafe Wha? | True | name,location,platform |
+| Christ Church, Cobble Hill | 2 | venue_ineligible | Christ Church | False | name,location |
+| Mezzrow | 2 | sibling_disagreement | Mezzrow | True | name,location,platform |
+| OPERA America's National Opera Center | 2 | venue_ineligible | OPERA America's National Opera Center | False | name,location |
 | Westbeth Community Room | 2 | one_signal_only | Westbeth Community Room | False | name |
 | feedbk | 2 | constraint_conflict | feedbk | False | name,location |
-| Christ Church, Cobble Hill | 2 | venue_ineligible | Christ Church | False | name,location |
-| OPERA America's National Opera Center | 2 | venue_ineligible | OPERA America's National Opera Center | False | name,location |
-| Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
-| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
+| Christ Church Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
+| Aura Cocina | 1 | venue_ineligible | Aura Cocina | False | name,location |
+| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
+| Amaya NYC | 1 | one_signal_only | Iraq And Afghanistan Veterans Of America | False | location |
 | 1 Hotel Brooklyn Bridge | 1 | one_signal_only | 1 Hotel Brooklyn Bridge | True | name,location,platform |
+| 314 Scholes | 1 | ambiguous | 314 Scholes | True | name,location |
+| Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
 | Brooklyn Peace Center | 1 | one_signal_only | Brooklyn Peace Center | True | name |
 | Appel Room at Lincoln Center | 1 | constraint_conflict | Jazz at Lincoln Center | | True | name,location,platform |
-| Aura Cocina | 1 | venue_ineligible | Aura Cocina | False | name,location |
-| Amaya NYC | 1 | one_signal_only | Iraq And Afghanistan Veterans Of America | False | location |
-| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
-| 314 Scholes | 1 | ambiguous | 314 Scholes | True | name,location |
-| David Geffen Hall | 1 | constraint_conflict | David Geffen Hall | True | name,location,platform,website |
+| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
+| El Cartel | 1 | venue_ineligible | EL CARTEL | False | name,location |
+| Church St School For Music and Art | 1 | venue_ineligible | Church Street School for Music and Art | False | name,location |
+| Kaye Playhouse at Hunter College | 1 | one_signal_only | Kaye Playhouse at Hunter College | True | name |
+| JazzCultural | 1 | ambiguous | Smalls Jazz Club | True | name,location,platform,phone |
 | Jazz at Lincoln Center | 1 | sibling_disagreement | Jazz at Lincoln Center | | True | name,location |
 | Fama New York | 1 | venue_ineligible | FAMA NEW YORK | False | name,location |
-| Elsewhere | 1 | ambiguous | Pioneer Works | True | name,location,platform,phone |
-| Eve Ultra Lounge | 1 | venue_ineligible | Eve Ultra Lounge | False | name,location,website |
 | Madison Square Garden | 1 | ambiguous | Madison Square Garden | True | name,location |
 | Lehman College Art Gallery | 1 | ambiguous | Lehman Center for the Performing Arts | True | name,location |
-| Klein Memorial Auditorium | 1 | venue_ineligible | The Klein Memorial Auditorium | False | name,platform |
-| JazzCultural | 1 | ambiguous | Smalls Jazz Club | True | name,location,platform,phone |
 | Radio City Music Hall | 1 | constraint_conflict | Radio City Music Hall | True | name,location,platform |
-| DIMES | 1 | venue_ineligible | Dimes | False | name,location,platform |
+| Klein Memorial Auditorium | 1 | venue_ineligible | The Klein Memorial Auditorium | False | name,platform |
+| Rebecca's | 1 | venue_ineligible | Rebecca's | False | name,location |
+| David Geffen Hall | 1 | constraint_conflict | David Geffen Hall | True | name,location,platform,website |
+| Eve Ultra Lounge | 1 | venue_ineligible | Eve Ultra Lounge | False | name,location,website |
+| Elsewhere | 1 | ambiguous | Pioneer Works | True | name,location,platform,phone |
 | D'Antigua | 1 | venue_ineligible | D'Antigua | False | name,location |
-| El Cartel | 1 | venue_ineligible | EL CARTEL | False | name,location |
+| DIMES | 1 | venue_ineligible | Dimes | False | name,location,platform |
 | Club Rawhide | 1 | venue_ineligible | RAWHIDE | False | name,location |
-| Christ Church Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
-| Church St School For Music and Art | 1 | venue_ineligible | Church Street School for Music and Art | False | name,location |
 | Club 47 LIC | 1 | one_signal_only | USCIS Queens Field Office | False | location |
+| Sculpturecenter | 1 | venue_ineligible | SculptureCenter | False | name,location |
 | Scales | 1 | one_signal_only | SCALES | False | name |
 | Saint Vitus Bar | 1 | ambiguous | TV Eye | True | name,location,platform |
 | SPACS | 1 | one_signal_only | Spacs | False | name |
 | Ressona | 1 | venue_ineligible | Ressona | False | name,location |
 | Recital Hall at Saint Michael's Church | 1 | venue_ineligible | Recital Hall at Saint Michael's Church | False | name,location |
 | Recirculation | 1 | one_signal_only | Recirculation | False | name |
-| Rebecca's | 1 | venue_ineligible | Rebecca's | False | name,location |
-| Smalls | 1 | sibling_disagreement | Smalls Jazz Club | True | name,location,platform,phone |
-| The Green Room 42 | 1 | venue_ineligible | The Green Room 42 | False | name,directory |
-| The Rutherford | 1 | one_signal_only | The Rutherford | False | name |
-| Town & Village Synagogue | 1 | venue_ineligible | Town & Village Synagogue | False | name,location |
-| Sculpturecenter | 1 | venue_ineligible | SculptureCenter | False | name,location |
 | Stern Auditorium, Carnegie Hall | 1 | one_signal_only | Carnegie Hall | True | name |
+| The Rutherford | 1 | one_signal_only | The Rutherford | False | name |
+| The Sultan Room | 1 | constraint_conflict | The Sultan Room | True | name,location,platform,website |
+| Various Locations | 1 | no_candidate | — | None | nan |
+| Signal | 1 | ambiguous | Signal | True | name,location,platform |
 | The BLANC | 1 | one_signal_only | TheBlanc | True | name |
 | The Exley | 1 | venue_ineligible | THE EXLEY | False | name,location |
-| Signal | 1 | ambiguous | Signal | False | name,location,platform |
+| The Green Room 42 | 1 | venue_ineligible | The Green Room 42 | False | name,directory |
+| Smalls | 1 | sibling_disagreement | Smalls Jazz Club | True | name,location,platform,phone |
 | Zankel Hall | 1 | ambiguous | Zankel Hall | True | name,location |
 | Washington Irving Auditorium | 1 | venue_ineligible | Washington Irving Auditorium | False | name,location,platform |
 | WSA | 1 | one_signal_only | Water Street Cafe; Associate Services | False | location |
-| Various Locations | 1 | no_candidate | — | None | nan |
-| The Sultan Room | 1 | constraint_conflict | The Sultan Room | True | name,location,platform,website |
+| Vinyl + Thread | 1 | one_signal_only | Baci | True | location |
+| Town & Village Synagogue | 1 | venue_ineligible | Town & Village Synagogue | False | name,location |
 | brooklyn music school | 1 | one_signal_only | Brooklyn Music School | True | name |
 | bellcave | 1 | no_candidate | — | None | nan |
 | barzakh café | 1 | one_signal_only | Barzakh•Café | False | name |
@@ -102,7 +104,7 @@
 | 2026-12-30 | Phish | Madison Square Garden | ambiguous | next v_c9cfc6b42392 name,location score 5.0 | Madison Square Garden |
 | 2027-01-01 | Resonance NYD: Oscil / Uttaraa / Alter | Hart Bar | ambiguous | next v_351185187144 name,location score 6.0 | Union Pool |
 | 2027-01-03 | The Carry Nation: They Went On Forever | 314 Scholes | ambiguous | next v_1fe938d5dfe8 name,location score 5.0 | 314 Scholes |
-| 2027-01-09 | Eli Escobar | Signal | ambiguous | next v_0b16b0dacfe7 name,location,website score 8.5 | Signal |
+| 2027-01-09 | Eli Escobar | Signal | ambiguous | next v_05c0aa6befdf name,location,platform score 10.0 | Signal |
 | 2027-01-09 | Otay:Onii & HIRS + Fed Ash | Saint Vitus Bar | ambiguous | next v_e13234d876be name,location,platform score 11.5 | TV Eye |
 | 2027-01-14 | With Friends (folk night + early am DJ sets) | Hart Bar | ambiguous | next v_351185187144 name,location score 6.0 | Union Pool |
 | 2027-01-21 | When Ravel Meets Gershwin in Manhattan | Zankel Hall | ambiguous | next v_b819e3111e96 name,location score 6.0 | Zankel Hall |
@@ -154,6 +156,7 @@
 | 2027-01-02 | Iihf World Junior Championship Live Streaming TV Channel | Club 47 LIC | one_signal_only | best has location only; borough Manhattan vs Queens | USCIS Queens Field Office |
 | 2027-01-03 | Matthew Shipp + Daniel Carter | judgy baby | one_signal_only | best has name only | Judgy Baby |
 | 2027-01-03 | Eyal Maoz Band | big bar | one_signal_only | best has name only | BIG BAR |
+| 2027-01-06 | ONEWE 6th Live Concert 'O! NEW E!volution VI' IN USA Live in | Kaye Playhouse at Hunter College | one_signal_only | best has name only; zip 10021 vs 10065 | Kaye Playhouse at Hunter College |
 | 2027-01-06 | Law Noise, Kwami Winfield, Stone English, medium., Jacob Win | the living gallery | one_signal_only | best has name only | Living Gallery |
 | 2027-01-08 | Veronica Parrales solo | Westbeth Community Room | one_signal_only | best has name only | Westbeth Community Room |
 | 2027-01-08 | Jason Mathena Percussion Ensemble | Westbeth Community Room | one_signal_only | best has name only | Westbeth Community Room |
@@ -179,6 +182,7 @@
 | 2027-02-05 | Marc Edwards & Slipstream Time Travel, Dylan DelGiudice, Aar | the laundromat | one_signal_only | best has name only | The Laundromat |
 | 2027-02-07 | James Carney + Michaël Attias | judgy baby | one_signal_only | best has name only | Judgy Baby |
 | 2027-02-07 | Peter Evans, Aaron Dugan Trio (w/ Reid Taylor, Mike Pride) | big bar | one_signal_only | best has name only | BIG BAR |
+| 2027-02-14 | Amy + Ella - A Live Jazz Tribute to Amy Winehouse and Ella F | Vinyl + Thread | one_signal_only | best has location only | Baci |
 | 2027-02-25 | Musica Sinfonica Dominicana | Aaron Davis Hall, Marian Anderson Theater, The City College of New York | one_signal_only | best has location only | Aaron Davis Hall |
 | 2027-02-26 | Living Sound Lab (Album Release) | brooklyn music school | one_signal_only | best has name only | Brooklyn Music School |
 | 2027-02-27 | 1 Hotel NYC Apres Ski: JOEZI | 1 Hotel Brooklyn Bridge | one_signal_only | best has name,location,platform only | 1 Hotel Brooklyn Bridge |

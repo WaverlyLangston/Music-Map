@@ -93,6 +93,16 @@ def addr_key(raw) -> str | None:
     return canon_key(hn.replace("-", "") + " " + st)
 
 
+def guessed_geocode(street, address_raw, geo_label) -> bool:
+    """L8: the listing gives no usable street address and the geocoder answered with a street the listing never names
+    ("The Lower-Level of 2A Bar" -> 2A Grove Street): a guess, which must not count as a second place."""
+    if not isinstance(geo_label, str) or addr_key(street):
+        return False
+    k = addr_key(geo_label.split(",")[0])
+    said = N.norm_name(f"{address_raw or ''} {street or ''}") or ""
+    return bool(k) and not re.search(r"\b" + re.escape(k.split(" ")[1]), said)
+
+
 def bin_ok(b) -> str | None:
     if not isinstance(b, str):
         b = None if b is None or (isinstance(b, float) and np.isnan(b)) else str(b)
@@ -148,6 +158,8 @@ def build_events(con) -> tuple[pd.DataFrame, pd.DataFrame]:
         nn = N.norm_name(r.name_raw)
         street = r.street if isinstance(r.street, str) and r.street.strip() else r.address_raw
         ak = None if r.address_withheld is True else addr_key(street)
+        if guessed_geocode(street, r.address_raw, r.geo_label):                       # L8
+            r = r._replace(geo_label=None, geo_lat=None, geo_lon=None, bin=None)
         ak_geo = addr_key(r.geo_label.split(",")[0]) if isinstance(r.geo_label, str) else None
         pids = []
         sid = r.source_venue_id if isinstance(r.source_venue_id, str) and r.source_venue_id.strip() else None

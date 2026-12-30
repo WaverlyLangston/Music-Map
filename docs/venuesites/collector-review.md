@@ -24,7 +24,6 @@ Never fix a row by getting around a block. Sites that refuse us: [blocked-sites.
 | 1 | Public Records | v_b2857b248dec | Same 30-event cut | Same |
 | 1 | Cassette | v_04af15624cf5 | Same 30-event cut | Same |
 | 1 | Xanadu | v_90013d986e92 | Same 30-event cut. Kept on Waverly's instruction (DICE is the ticket seller) | Same |
-| 1 | TicketWeb (all venues) | ticketweb_events | Single event pages refuse us after a few dozen requests. New reader for its venue pages, 2026-12-29 | Quality check under way; result in [retest.md](../refresh/refresh-2026-12-28/retest.md) |
 | 2 | Eventbrite API | eventbrite_api | Time limit reached before the last few of about 950 organizers; 378 new organizers queued | Finish the queue next run |
 | 2 | JamBase | jambase | Only the first page of each list is served | Keep as a second source only |
 | 2 | ISSUE Project Room | — | The February 26 show on its site was not listed by the reader | Check why it was missed |
@@ -52,7 +51,8 @@ No error; the calendar may simply be empty. Look once at each site.
 ## Wrong or untidy details
 | P | Collector | What happened | Next step |
 |---|---|---|---|
-| 1 | Smoke, Birdland (music filter, not the readers) | Five Smoke "Countdown" nights and some Marilyn Maye shows at Birdland are held as not music | Correct the filter |
+| 1 | Smoke, Birdland (music filter, not the readers) | Five Smoke "Countdown" nights were held as not music; the Marilyn Maye and Kurt Elling shows at Birdland are fixed (2026-12-30) | Correct the filter |
+| 2 | Drom, Night Club 101, (Le) Poisson Rouge | With TicketWeb in, three shows are held for a missing performer (Lovesong, Motion Ward, a Phish after-party) | Read the act from the title |
 | 2 | IBeam | The January 2 title does not separate the performers | Add a title pattern |
 | 2 | Songkick | Some entries carry 2–7 am times; now treated as untimed | Watch |
 | 2 | Brooklyn Paper | Wrong address for Brooklyn Steel; the odd address is now ignored | Watch |
@@ -63,3 +63,5 @@ No error; the calendar may simply be empty. Look once at each site.
 | Date | Collector | Outcome |
 |---|---|---|
 | 2026-12-29 | OpenStreetMap places | Geofabrik, a separate company whose copy we used, disallows automated downloads in robots.txt. We now read OpenStreetMap's own file from its open AWS copy: 8,763 places, against 8,711 on December 2 |
+| 2026-12-30 | TicketWeb (all venues) | Reads every page of each venue list. Passed: 1,369 shows in both passes, recall 99.7%, no wrong field ([retest.md](../refresh/refresh-2026-12-28/retest.md)). Live 2026-12-30 |
+| 2026-12-30 | Berlin, Birdland, BrownstoneJAZZ | Address guess ignored (L8), music filter corrected (VS11b, CG3), venue added (vf035). Live 2026-12-30 |

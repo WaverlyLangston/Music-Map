@@ -20,7 +20,7 @@ from musicmap.eventdisplay import runs as RUNS
 from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay import title_rules as TR
 from musicmap.events import price as PR
-from musicmap.eventdisplay.common import AGGREGATORS, CURATED, OUT, REVIEW, SELLERS, VENUE_SITE, WORK, con, trust
+from musicmap.eventdisplay.common import AGGREGATORS, CURATED, MUSIC_ONLY, OUT, REVIEW, SELLERS, VENUE_SITE, WORK, con, trust
 from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar, ENSEMBLE_RX)
 
 FIELDS = ["name", "performers", "date", "start", "doors", "end", "venue_name", "room", "ticket_url", "info_url",
@@ -1342,6 +1342,9 @@ def main():
     FIT.VSTATS.update(music)
     FIT.COMEDY_NAMES.clear()
     FIT.COMEDY_NAMES.update(FIT.comedy_names(obs, perf))
+    music_obs = set(obs.loc[obs["source"].isin(MUSIC_ONLY - {"resident_advisor"}), "obs_id"])
+    FIT.MUSIC_ACTS.clear()
+    FIT.MUSIC_ACTS.update({key(n) for n in perf.loc[perf["obs_id"].isin(music_obs), "name_raw"].dropna()} - {""})
     perf_by_obs = {k: v for k, v in perf.groupby("obs_id")}
     fields_rows, ev_rows, fit_rows, link_choice, status_rows = [], [], [], [], []
     # ES15-ES17: runs of nights, and the pages that cover them

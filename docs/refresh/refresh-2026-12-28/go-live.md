@@ -31,3 +31,6 @@ and commit new data there. Before merging, put `main`'s copies back:
 - 66 of 1,906 upcoming venue nights on the live map are missing from the new data, and 786 are added.
 - Zinc Bar December 29 to 31 is lost: queue row jf-6.
 - One act name is a sentence: "Mary Lee Kortes is a songwriter" (Cafe Wha?, December 29); queue row jf-7.
+
+## Second release, 2026-12-30 (TicketWeb)
+Way back to the map before it: `git checkout 96ca949a -- app/public/data/app`, commit, push.

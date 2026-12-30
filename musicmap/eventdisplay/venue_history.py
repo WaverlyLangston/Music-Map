@@ -2,8 +2,9 @@
 
 A venue's own listing history is the best evidence of whether its shows are live music, and curated sources list a new
 month late. So finished windows keep their counts in data/eventdisplay/venue_history/<window>.json and are added to the
-current window's (2026-12-16). Events that only the venue's own site lists are left out of the music share: they say
-nothing about whether curated music sources list the place.
+current window's (2026-12-16). Events that only the venue's own site or its ticket page lists are left out of the music
+share: they say nothing about whether curated music sources list the place (TicketWeb added 2026-12-30: its copies of
+Birdland's and Mezzrow's own calendars had pulled rooms full of music below the bar).
 
   python -m musicmap.eventdisplay.venue_history     # write the counts of the window being built (run when it is final)
 """
@@ -13,6 +14,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+OWN_LISTING = {"venue_site", "ticketweb_events"}      # the venue's own calendar, or the same calendar on its ticket seller
 DIR = Path(__file__).resolve().parents[2] / "data/eventdisplay/venue_history"
 
 
@@ -27,7 +29,7 @@ def counts(obs) -> dict:
         mus = bool(srcs & (MUSIC_ONLY - {"resident_advisor"}))
         djish = "resident_advisor" in srcs or bool(FIT.DJ_WORD.search(" ".join(gg["title"].dropna())))
         for vk in {key(clean_venue(v) or "") for v in gg["venue_raw"].dropna()} - {""}:
-            if srcs != {"venue_site"}:
+            if not srcs <= OWN_LISTING:
                 music[vk][1] += 1
                 music[vk][0] += int(mus)
             dj[vk][1] += 1

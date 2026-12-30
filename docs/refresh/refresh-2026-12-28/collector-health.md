@@ -8,7 +8,6 @@ Counts are January–February listings read (the live map's reads had no Decembe
 |---|---|---|---|---|---|
 | eventbrite_api | limited | 2821 | 5529 | partial | all but the last few of about 950 organizers read before the job's time limit |
 | jambase | limited | 0 | 0 | done | only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each |
-| ticketweb_events | limited | 38 | 47 | partial | blocked: http_403 at https://ticketweb.com/event/daniel-donatos-cosmic-country-featuring-beacon-theatre-tickets/14391194 |
 | opendate | no shows listed | 0 | 0 | done |  |
 | posh | no shows listed | 0 | 0 | done |  |
 | venuepilot | no shows listed | 0 | 0 | done |  |
@@ -30,12 +29,75 @@ Counts are January–February listings read (the live map's reads had no Decembe
 | resident_advisor | working | 276 | 426 | done |  |
 | salsavida | working | 0 | 2 | done |  |
 | songkick | working | 1428 | 1752 | done |  |
+| ticketweb_events | working | 38 | 1263 | done |  |
 
 ## Sites not collected
 
 Every listing site was asked again once on 2026-12-28 (run 52375561776). Still refused: AXS, Bachtrack, Bandsintown, See Tickets' main site, Tixr, OvationTix, Shotgun, Jazz Near You, Music of Our Desire, two Substack newsletters, Eventbrite's search page (organizer pages work) and Resident Advisor's web pages (its public endpoint works). BrooklynVegan's show list did not answer.
 
 **Newly open:** TicketWeb's search and venue pages answered normally with show data (on December 3 they returned an error). There is no reader for them yet; single TicketWeb event pages are still refused after a while.
+
+## TicketWeb reader: quality check, 2026-12-29 — FAILED, not used
+**It misses most shows at the busy venues.** Nothing was fixed or rebuilt. TicketWeb is not on the live map.
+
+| Check | Result |
+|---|---|
+| Runs | Pass 1 (52457370879) and pass 2 (52465728110) both finished, one after the other, inside 09:00-13:00 UTC |
+| Shows kept | 424, then 417. Before: 38 in the archive, 47 in this refresh (the stored file also holds 56 rows from the first refresh read, 25 of them repeats) |
+| Venue pages | 2,004 of 2,004 read in each pass; 38 list shows |
+| **Recall** | Our other sources link to 1,170 separate TicketWeb shows for Dec 29 - Feb 28. The reader has **308 (26%)**; the bar is 98% |
+| Cut off | 14 venue pages stop at 20 shows. Birdland ends Jan 5, Birdland Theater Jan 7, Mezzrow Jan 2, BrownstoneJAZZ Jan 22 |
+| Stability | Same on every venue-page show. 7 event-page shows are only in pass 1 (6 at Smalls, one already past): event pages answered 403 after 113 and 106 pages |
+| Same show id in other sources (308) | Date agrees on 307 (Lez Zeppelin, Gramercy: Jan 16 here, Jan 27 there). Time agrees on 276 of the 293 that have one; the rest are partly doors against show time |
+| Price | 98 of 417 have one: venue pages carry none, only event pages do |
+| Wrong city, repeats | None in the wrong city. 3 pairs share a venue and start time; 2 look like two ticket types for one night |
+| Not music | 32 rows are from Brooklyn Improv (comedy); the music filter would have to hold them |
+
+**Independent agent** (random 25, Brooklyn Improv left out of the draw; [rows](ticketweb-check.json)): 15 right, 2 partly right, 0 wrong, 8 unknown.
+Right / checked: date 18/18, time 16/17, performer 18/18, address 19/19, price 2/4.
+- John Dorney, Bowery Palace, January 2: we have 19:30 and no price; the venue says doors 7, show 8, $12.44.
+- Marilyn Maye, Birdland Theater, January 3: price blank; the venue shows $45.76-$66.36.
+- Confirmed missed: Bill Charlap Quartet and the Birdland Big Band (Birdland, January 6-8), David Kikoski Trio (Mezzrow, January 27).
+- Seven pages needed a web permission nobody was there to answer, among them brownstonejazz.org and nightclub101.com.
+
+**Likely cause:** the reader follows only a "next page" link, and these pages have none it can see. TicketWeb does serve later pages at `?page=2`
+(answered normally for Night Club 101 in run 52455231777). **Fix, approved by Waverly and made after this check (2026-12-29):** the reader asks for `?page=2`, `3`, ... until a page adds nothing new
+or is past the window, and reports any page it could not read. Not yet run on the live site: two passes and this check again.
+
+**What it would add as it stands:** about 150 of its 414 upcoming rows were not matched to a show on the map (a rough count by name). Most are comedy, BrownstoneJAZZ (20),
+Lucinda's (17), Berlin (13), Hill Country (10), Wild Horses (9) and Birdland Theater nights our music filter holds.
+
+## TicketWeb reader: second check, 2026-12-30 — PASSED
+The reader now asks for each venue's later pages. **Nothing from this is live:** the rebuilt map is only on this branch.
+
+| Check | Result |
+|---|---|
+| Runs | Pass 1 (52695257726), pass 2 (52695292675), one after the other, inside 09:00-13:00 UTC. No refusals, no unread pages; 71 later pages read in each |
+| Shows kept | **1,369 in each pass** (yesterday 424 and 417) |
+| Recall | **1,145 of 1,148** TicketWeb shows our other sources link to (99.7%; bar 98%). Not found: Nappy Roots, Blue Note, January 13 and 14 (no longer on the venue's own list); Been Catcher, Night Club 101, December 31 (venue page could not be opened) |
+| Stability | The same shows in both passes, with the same title, time, price, venue and address |
+| Independent agent | Random 25 (Brooklyn Improv left out of the draw): **16 right, 0 wrong, 9 unknown**; date, time, performer 16/16, address 19/19. Twelve more picked because their time or date looked doubtful: 8 right, 0 wrong, 4 unknown. All 20 shows it read on venue calendars are in our data. [Rows](ticketweb-check-2.json) |
+| Other sources | Date agrees on 1,144 of 1,145 (Lez Zeppelin, Gramercy, still open). Time agrees on 991 of 1,032; most others print doors or a rounded time |
+| Not covered | No agent-checked show at BrownstoneJAZZ, Berlin, Lucinda's, Night Club 101, Iridium or Wild Horses: those pages could not be opened or were not tried. Prices: venue pages carry none |
+
+### What it does to the map (rebuilt on this branch)
+| | Before (live) | With TicketWeb |
+|---|---|---|
+| Shows, December 27 - February 28 | 4,511 | 4,507 |
+| Venues | 242 | 241 |
+| Shows with 2+ agreeing sources | 2,416 | 2,795 |
+| Shows with a price | 2,418 | 2,402 |
+
+Matched by venue, date, time and name, 35 shows go and 34 come. **Why the 35 go:**
+- 16 "Vinyl After Hours" at Mezzrow: the music filter now scores them as not music. They are record nights, so probably right.
+- 5 at Berlin (January 3, 17, 26, 27, 31): **wrongly lost.** TicketWeb writes the address as "The Lower-Level of 2A Bar 25 Avenue A" and linking reads that as another venue.
+- Several at Birdland: **wrongly lost.** The music filter takes TicketWeb's wording for theatre or comedy (Kurt Elling January 15 and 16 at 8:30, Max Pollak February 1, Marilyn Maye).
+- Marilyn Maye, January 1 and 2, late set: the map would show Songkick's 9:00 instead of the right 9:30.
+- Ryo Kamibayashi, Birdland, January 25: TicketWeb marks it cancelled, so this one is a correction.
+- Motion Ward, Night Club 101, January 13, is held for a missing performer. The other few were not traced one by one.
+
+New: Lucinda's 15 (open mics and a bluegrass jam), Smoke 5, Night Club 101 4, others 10. **BrownstoneJAZZ (36 shows ready) is not on the map** because our venue list does not have it.
+Link check: the 797 unopened links are all TicketWeb pages and were left alone, outside its hours. Every other link had been checked.
 
 | Site | State | Why |
 |---|---|---|
@@ -132,12 +194,12 @@ Every listing site was asked again once on 2026-12-28 (run 52375561776). Still r
 | eventbrite_music | 2 | 1 | 0 | 0 | 1 | 0 | 2 |
 | fivespot | 1 | 0 | 0 | 1 | 0 | 14 | 0 |
 | next_data | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| month_grid | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| month_grid | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 | zincbar | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 ## Venues
 
-working: 117, no shows listed: 14, not working: 6, limited: 4
+working: 117, no shows listed: 13, not working: 7, limited: 4
 
 | Venue | Reader | State | Archive | New | Note |
 |---|---|---|---|---|---|
@@ -152,7 +214,6 @@ working: 117, no shows listed: 14, not working: 6, limited: 4
 | Flower Cat | squarespace_events | no shows listed | 0 | 0 |  |
 | H0l0 | next_data | no shows listed | 0 | 0 |  |
 | Kato Sake Works | squarespace_events | no shows listed | 0 | 0 |  |
-| Kaufman Music Center | month_grid | no shows listed | 0 | 0 |  |
 | Madame X | dice_venue | no shows listed | 0 | 0 |  |
 | Purgatory | eventbrite_org | no shows listed | 0 | 0 |  |
 | Sanger Hall | squarespace_events | no shows listed | 0 | 0 |  |
@@ -162,6 +223,7 @@ working: 117, no shows listed: 14, not working: 6, limited: 4
 | Five Spot Jazz | fivespot | not working | 14 | 0 | 404 https://www.fivespotjazz.com/upcomingshows |
 | Good Room | venuepilot | not working | 0 | 0 | venuepilot: no accountIds on the page |
 | Gottscheer Hall | tribe | not working | 0 | 0 | 404 https://www.gottscheerhall.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-27+00%3A00%3A00&end_ |
+| Kaufman Music Center | month_grid | not working | 0 | 0 | verification page (bot check) https://www.kaufmanmusiccenter.org/kc/calendar/2026/12/; verification page (bot check) https://www.kaufmanmusiccenter.org/kc/calendar/2027/01/; verification page (bot che |
 | Roulette | venuepilot | not working | 0 | 0 | venuepilot: no accountIds on the page |
 | Talon Bar | squarespace_events | not working | 4 | 0 |  |
 | Zinc Bar | zincbar | not working | 0 | 0 | 403 https://www.zincbar.com/wp-json/tribe/events/v1/events?per_page=50&page=1&start_date=2026-12-27+00%3A00%3A00&end_date=20; zincbar: no JSON page 1 |

@@ -50,3 +50,11 @@ VC1-VC4 keep confirmed venue details; LS1-LS3 listing link states; LK5 lost subd
 Performers: run 52360115488 (fetch, bios, MusicBrainz); 57 matches reviewed and accepted (batch r1228); linking and the app file rebuilt after. `mbretry` still to run for the rest.
 
 2026-12-29: OpenStreetMap moved to its own AWS copy (run 52455690013, 8,763 places); TicketWeb venue-page reader (run 52457370879); Five Spot reader off; Kaufman reader bug fixed; collector review list started.
+
+2026-12-29, 8 am check of TicketWeb: both passes finished (52457370879, 52465728110); the reader failed (recall 26%, [retest.md](retest.md)). Stopped there: no emit, matching, link check or rebuild, app file unchanged. The branch holds the new TicketWeb observations, so a rebuild from this branch would pick them up; `main` does not have them.
+
+2026-12-30: TicketWeb passes 52695257726 and 52695292675 with later pages: passed ([retest.md](retest.md)). Older TicketWeb rows removed, geocode+summary (run 52757662948), emit, matching, display, linking and this report rebuilt on this branch; tests pass (419). App file 4,507 shows, 241 venues. Not live; no link check of TicketWeb pages (outside its hours).
+
+2026-12-30, later: fixes L8, VS11b, CG3 and venue vf035; display, linking and report rebuilt on this branch. App file 4,576 shows, 242 venues; 422 tests pass. Not live.
+
+2026-12-30: merged to `main` on Waverly's instruction and live. Before it: 422 pipeline tests, type check, 142 app unit tests and the build pass; 159 browser checks give 2 failures (New Year's Eve 11:30 pm fallback point) that the live data gives too; load time equal within noise (3.1–3.3 s, both over the 3 s goal). Way back: `git checkout 96ca949a -- app/public/data/app`, commit, push. Branch archived.
