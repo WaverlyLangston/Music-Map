@@ -1,6 +1,6 @@
 # Master source list
 
-_Generated 2026-12-29 by `python -m musicmap.sources` from each stage's run table and outputs; data: `data/sources/master_sources.parquet`. Edit sources in code (collectors), not here._
+_Generated 2026-12-30 by `python -m musicmap.sources` from each stage's run table and outputs; data: `data/sources/master_sources.parquet`. Edit sources in code (collectors), not here._
 
 **64 sources in use** on 37 sites; 74 more were tried and are blocked, skipped, empty or waiting for a key (last section). Performer identity links are counted per site (performer websites, Spotify, …), not per performer; the links themselves live in the performer datasets.
 
@@ -65,7 +65,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | Songkick | `songkick` | events,performers,venues | V: name, address+pin, BIN, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue address, ticket link, description; P: performer names, performer links | 239 · 206 (206/153) · 429 | 1,930 · 1,889 (76%) · 1,343 · 1,300 · 9,444 | 13,456 sightings |  |
 | SoundCloud | `soundcloud` | performers | P: identity link, name styling, platform id |  |  | 1 anchors · 2 cards |  |
 | Spotify | `spotify` | performers | P: identity link, name styling, platform id |  |  | 16 anchors · 16 cards |  |
-| TicketWeb | `ticketweb_events` | events | E: name, date, venue, start, performers, venue id, venue address, ticket link, price, description |  | 56 · 55 (100%) · 49 · 49 · 451 |  |  |
+| TicketWeb | `ticketweb_events` | events | E: name, date, venue, start, performers, venue id, venue address, ticket link, price, description |  | 1,369 ·  () ·  ·  · 451 |  |  |
 | Time Out | `timeout` | venues | V: name, address+pin, BIN, music evidence | 49 · 48 (48/27) · 66 |  |  |  |
 | Venue websites | `venue_sites` | venues | V: name, address+pin, BIN, phone, website, music evidence | 46,104 · 43,176 (16,034/5,415) · 20,482 |  |  |  |
 | Venue websites (accepted collectors, docs/venuesites) | `venue_site` | performers | P: performer names, performer links |  |  | 333 sightings |  |
