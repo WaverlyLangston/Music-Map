@@ -1,0 +1,675 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/22.24.0/x64/bin/node",
+      "/home/runner/work/Music-Map/Music-Map/app/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "e2e",
+      "load",
+      "--workers=1"
+    ],
+    "configFile": "/home/runner/work/Music-Map/Music-Map/app/e2e/playwright.config.ts",
+    "rootDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+        "commitHash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+        "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/52836518825"
+      },
+      "gitCommit": {
+        "shortHash": "3239076",
+        "hash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+        "subject": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)",
+        "body": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)\n\n4,576 shows at 242 venues (before: 4,511). Triggers kept as on main.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01ELkjHfKn8jCbmfkgMwVamC\n",
+        "author": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "time": 1798663390000
+        },
+        "committer": {
+          "name": "Claude",
+          "email": "noreply@anthropic.com",
+          "time": 1798663390000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "commitHash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/52836518825"
+          },
+          "gitCommit": {
+            "shortHash": "3239076",
+            "hash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "subject": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)",
+            "body": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)\n\n4,576 shows at 242 venues (before: 4,511). Triggers kept as on main.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01ELkjHfKn8jCbmfkgMwVamC\n",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1798663390000
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1798663390000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "phone-390",
+        "name": "phone-390",
+        "testDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "commitHash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/52836518825"
+          },
+          "gitCommit": {
+            "shortHash": "3239076",
+            "hash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "subject": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)",
+            "body": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)\n\n4,576 shows at 242 venues (before: 4,511). Triggers kept as on main.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01ELkjHfKn8jCbmfkgMwVamC\n",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1798663390000
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1798663390000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "phone-360",
+        "name": "phone-360",
+        "testDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/runner/work/Music-Map/Music-Map/app/e2e/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/WaverlyLangston/Music-Map/commit/3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "commitHash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "buildHref": "https://github.com/WaverlyLangston/Music-Map/actions/runs/52836518825"
+          },
+          "gitCommit": {
+            "shortHash": "3239076",
+            "hash": "3239076ff0d580a25f76a8c0c5407eec4efb49c6",
+            "subject": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)",
+            "body": "Merge refresh-2026-12-28: TicketWeb goes live (Waverly, 2026-12-30)\n\n4,576 shows at 242 venues (before: 4,511). Triggers kept as on main.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01ELkjHfKn8jCbmfkgMwVamC\n",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1798663390000
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "time": 1798663390000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "desktop-1440",
+        "name": "desktop-1440",
+        "testDir": "/home/runner/work/Music-Map/Music-Map/app/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./results/results-load.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "load.spec.ts",
+      "file": "load.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "load budget (4G + 4x CPU)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "load",
+                  "description": "{\"mode\":\"4G + 4x CPU\",\"near\":\"default\",\"firstDataMs\":1010,\"allDataMs\":3592,\"date\":\"2026-12-30T21:14:00.973Z\",\"firstMapPaintMs\":2149,\"fullCompositionMs\":7715,\"maplibreFirstRenderMs\":1568,\"kbAtFirstPaint\":{\"other\":19,\"js\":349,\"fonts\":50,\"app-data\":78,\"tiles\":82},\"kbTotal\":{\"other\":19,\"js\":486,\"fonts\":50,\"app-data\":771,\"tiles\":82},\"waterfall\":[\"209-410 assets/index-D-JJ8PTH.js\",\"210-384 assets/index-DeuoBTlV.css\",\"210-372 registerSW.js\",\"475-715 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"477-741 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"477-722 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"511-775 data/app/core.json\",\"515-1072 assets/engine-dxRNn1kh.js\",\"516-733 assets/engine-ELlGES1-.css\",\"791-995 data/app/days/2026-12-11.json\",\"791-1001 data/app/days/2026-12-12.json\",\"791-994 data/app/days/2026-12-13.json\",\"792-977 data/app/days/2026-12-14.json\",\"1277-1470 data/tiles/nyc.pmtiles\",\"1588-1523 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"1818-2014 data/tiles/nyc.pmtiles\",\"1819-2007 data/tiles/nyc.pmtiles\",\"1819-2015 data/tiles/nyc.pmtiles\",\"1820-2021 data/tiles/nyc.pmtiles\",\"1820-2012 data/tiles/nyc.pmtiles\",\"1820-1996 data/tiles/nyc.pmtiles\",\"1823-1729 assets/worker-DYXdXxbO.js\",\"1861-2037 data/tiles/nyc.pmtiles\",\"1863-2038 data/tiles/nyc.pmtiles\",\"1865-2054 data/tiles/nyc.pmtiles\"]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "phone-390",
+              "projectName": "phone-390",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11874,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "LOAD {\"mode\":\"4G + 4x CPU\",\"near\":\"default\",\"firstDataMs\":1010,\"allDataMs\":3592,\"date\":\"2026-12-30T21:14:00.973Z\",\"firstMapPaintMs\":2149,\"fullCompositionMs\":7715,\"maplibreFirstRenderMs\":1568,\"kbAtFirstPaint\":{\"other\":19,\"js\":349,\"fonts\":50,\"app-data\":78,\"tiles\":82},\"kbTotal\":{\"other\":19,\"js\":486,\"fonts\":50,\"app-data\":771,\"tiles\":82},\"waterfall\":[\"209-410 assets/index-D-JJ8PTH.js\",\"210-384 assets/index-DeuoBTlV.css\",\"210-372 registerSW.js\",\"475-715 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"477-741 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"477-722 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"511-775 data/app/core.json\",\"515-1072 assets/engine-dxRNn1kh.js\",\"516-733 assets/engine-ELlGES1-.css\",\"791-995 data/app/days/2026-12-11.json\",\"791-1001 data/app/days/2026-12-12.json\",\"791-994 data/app/days/2026-12-13.json\",\"792-977 data/app/days/2026-12-14.json\",\"1277-1470 data/tiles/nyc.pmtiles\",\"1588-1523 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"1818-2014 data/tiles/nyc.pmtiles\",\"1819-2007 data/tiles/nyc.pmtiles\",\"1819-2015 data/tiles/nyc.pmtiles\",\"1820-2021 data/tiles/nyc.pmtiles\",\"1820-2012 data/tiles/nyc.pmtiles\",\"1820-1996 data/tiles/nyc.pmtiles\",\"1823-1729 assets/worker-DYXdXxbO.js\",\"1861-2037 data/tiles/nyc.pmtiles\",\"1863-2038 data/tiles/nyc.pmtiles\",\"1865-2054 data/tiles/nyc.pmtiles\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:13:53.106Z",
+                  "annotations": [
+                    {
+                      "type": "load",
+                      "description": "{\"mode\":\"4G + 4x CPU\",\"near\":\"default\",\"firstDataMs\":1010,\"allDataMs\":3592,\"date\":\"2026-12-30T21:14:00.973Z\",\"firstMapPaintMs\":2149,\"fullCompositionMs\":7715,\"maplibreFirstRenderMs\":1568,\"kbAtFirstPaint\":{\"other\":19,\"js\":349,\"fonts\":50,\"app-data\":78,\"tiles\":82},\"kbTotal\":{\"other\":19,\"js\":486,\"fonts\":50,\"app-data\":771,\"tiles\":82},\"waterfall\":[\"209-410 assets/index-D-JJ8PTH.js\",\"210-384 assets/index-DeuoBTlV.css\",\"210-372 registerSW.js\",\"475-715 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"477-741 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"477-722 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"511-775 data/app/core.json\",\"515-1072 assets/engine-dxRNn1kh.js\",\"516-733 assets/engine-ELlGES1-.css\",\"791-995 data/app/days/2026-12-11.json\",\"791-1001 data/app/days/2026-12-12.json\",\"791-994 data/app/days/2026-12-13.json\",\"792-977 data/app/days/2026-12-14.json\",\"1277-1470 data/tiles/nyc.pmtiles\",\"1588-1523 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"1818-2014 data/tiles/nyc.pmtiles\",\"1819-2007 data/tiles/nyc.pmtiles\",\"1819-2015 data/tiles/nyc.pmtiles\",\"1820-2021 data/tiles/nyc.pmtiles\",\"1820-2012 data/tiles/nyc.pmtiles\",\"1820-1996 data/tiles/nyc.pmtiles\",\"1823-1729 assets/worker-DYXdXxbO.js\",\"1861-2037 data/tiles/nyc.pmtiles\",\"1863-2038 data/tiles/nyc.pmtiles\",\"1865-2054 data/tiles/nyc.pmtiles\"]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-dde1288912d300649e22",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (unthrottled)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "load",
+                  "description": "{\"mode\":\"unthrottled\",\"near\":\"default\",\"firstDataMs\":201,\"allDataMs\":742,\"date\":\"2026-12-30T21:14:07.615Z\",\"firstMapPaintMs\":493,\"fullCompositionMs\":2504,\"maplibreFirstRenderMs\":191,\"kbAtFirstPaint\":{\"other\":19,\"js\":349,\"fonts\":50,\"app-data\":128,\"tiles\":356},\"kbTotal\":{\"other\":19,\"js\":486,\"fonts\":50,\"app-data\":771,\"tiles\":356},\"waterfall\":[\"41-65 assets/index-D-JJ8PTH.js\",\"41-57 assets/index-DeuoBTlV.css\",\"41-65 registerSW.js\",\"81-101 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"82-99 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"82-100 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"90-108 data/app/core.json\",\"91-118 assets/engine-dxRNn1kh.js\",\"91-107 assets/engine-ELlGES1-.css\",\"112-193 data/app/days/2026-12-11.json\",\"112-123 data/app/days/2026-12-12.json\",\"112-125 data/app/days/2026-12-13.json\",\"112-124 data/app/days/2026-12-14.json\",\"177-195 data/tiles/nyc.pmtiles\",\"198-175 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"238-209 assets/worker-DYXdXxbO.js\",\"254-309 data/tiles/nyc.pmtiles\",\"254-310 data/tiles/nyc.pmtiles\",\"255-310 data/tiles/nyc.pmtiles\",\"255-311 data/tiles/nyc.pmtiles\",\"256-311 data/tiles/nyc.pmtiles\",\"256-313 data/tiles/nyc.pmtiles\",\"256-314 data/tiles/nyc.pmtiles\",\"350-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"358-383 data/tiles/nyc.pmtiles\",\"358-393 data/tiles/nyc.pmtiles\",\"362-390 data/tiles/nyc.pmtiles\",\"363-393 data/tiles/nyc.pmtiles\",\"533-560 data/app/days/2026-12-08.json\",\"533-561 data/app/days/2026-12-09.json\",\"534-558 data/app/days/2026-12-15.json\",\"534-560 data/app/days/2026-12-10.json\",\"536-561 data/app/days/2026-12-16.json\",\"563-592 data/app/days/2026-12-17.json\"]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "phone-390",
+              "projectName": "phone-390",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5287,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "LOAD {\"mode\":\"unthrottled\",\"near\":\"default\",\"firstDataMs\":201,\"allDataMs\":742,\"date\":\"2026-12-30T21:14:07.615Z\",\"firstMapPaintMs\":493,\"fullCompositionMs\":2504,\"maplibreFirstRenderMs\":191,\"kbAtFirstPaint\":{\"other\":19,\"js\":349,\"fonts\":50,\"app-data\":128,\"tiles\":356},\"kbTotal\":{\"other\":19,\"js\":486,\"fonts\":50,\"app-data\":771,\"tiles\":356},\"waterfall\":[\"41-65 assets/index-D-JJ8PTH.js\",\"41-57 assets/index-DeuoBTlV.css\",\"41-65 registerSW.js\",\"81-101 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"82-99 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"82-100 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"90-108 data/app/core.json\",\"91-118 assets/engine-dxRNn1kh.js\",\"91-107 assets/engine-ELlGES1-.css\",\"112-193 data/app/days/2026-12-11.json\",\"112-123 data/app/days/2026-12-12.json\",\"112-125 data/app/days/2026-12-13.json\",\"112-124 data/app/days/2026-12-14.json\",\"177-195 data/tiles/nyc.pmtiles\",\"198-175 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"238-209 assets/worker-DYXdXxbO.js\",\"254-309 data/tiles/nyc.pmtiles\",\"254-310 data/tiles/nyc.pmtiles\",\"255-310 data/tiles/nyc.pmtiles\",\"255-311 data/tiles/nyc.pmtiles\",\"256-311 data/tiles/nyc.pmtiles\",\"256-313 data/tiles/nyc.pmtiles\",\"256-314 data/tiles/nyc.pmtiles\",\"350-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"358-383 data/tiles/nyc.pmtiles\",\"358-393 data/tiles/nyc.pmtiles\",\"362-390 data/tiles/nyc.pmtiles\",\"363-393 data/tiles/nyc.pmtiles\",\"533-560 data/app/days/2026-12-08.json\",\"533-561 data/app/days/2026-12-09.json\",\"534-558 data/app/days/2026-12-15.json\",\"534-560 data/app/days/2026-12-10.json\",\"536-561 data/app/days/2026-12-16.json\",\"563-592 data/app/days/2026-12-17.json\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:05.085Z",
+                  "annotations": [
+                    {
+                      "type": "load",
+                      "description": "{\"mode\":\"unthrottled\",\"near\":\"default\",\"firstDataMs\":201,\"allDataMs\":742,\"date\":\"2026-12-30T21:14:07.615Z\",\"firstMapPaintMs\":493,\"fullCompositionMs\":2504,\"maplibreFirstRenderMs\":191,\"kbAtFirstPaint\":{\"other\":19,\"js\":349,\"fonts\":50,\"app-data\":128,\"tiles\":356},\"kbTotal\":{\"other\":19,\"js\":486,\"fonts\":50,\"app-data\":771,\"tiles\":356},\"waterfall\":[\"41-65 assets/index-D-JJ8PTH.js\",\"41-57 assets/index-DeuoBTlV.css\",\"41-65 registerSW.js\",\"81-101 assets/dm-mono-latin-400-normal-4GdczIuU.woff2\",\"82-99 assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2\",\"82-100 assets/dm-mono-latin-500-normal-DRMDZjhP.woff2\",\"90-108 data/app/core.json\",\"91-118 assets/engine-dxRNn1kh.js\",\"91-107 assets/engine-ELlGES1-.css\",\"112-193 data/app/days/2026-12-11.json\",\"112-123 data/app/days/2026-12-12.json\",\"112-125 data/app/days/2026-12-13.json\",\"112-124 data/app/days/2026-12-14.json\",\"177-195 data/tiles/nyc.pmtiles\",\"198-175 assets/maplibre-gl-worker-BIfDCW5g.mjs\",\"238-209 assets/worker-DYXdXxbO.js\",\"254-309 data/tiles/nyc.pmtiles\",\"254-310 data/tiles/nyc.pmtiles\",\"255-310 data/tiles/nyc.pmtiles\",\"255-311 data/tiles/nyc.pmtiles\",\"256-311 data/tiles/nyc.pmtiles\",\"256-313 data/tiles/nyc.pmtiles\",\"256-314 data/tiles/nyc.pmtiles\",\"350-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"351-376 data/tiles/nyc.pmtiles\",\"358-383 data/tiles/nyc.pmtiles\",\"358-393 data/tiles/nyc.pmtiles\",\"362-390 data/tiles/nyc.pmtiles\",\"363-393 data/tiles/nyc.pmtiles\",\"533-560 data/app/days/2026-12-08.json\",\"533-561 data/app/days/2026-12-09.json\",\"534-558 data/app/days/2026-12-15.json\",\"534-560 data/app/days/2026-12-10.json\",\"536-561 data/app/days/2026-12-16.json\",\"563-592 data/app/days/2026-12-17.json\"]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-c230845df9819a752898",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (4G + 4x CPU)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone-360",
+              "projectName": "phone-360",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 124,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:13.453Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-dc885da7b921a6d13d74",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (unthrottled)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone-360",
+              "projectName": "phone-360",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 92,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:13.670Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-b0314ef287e5f946b9af",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (4G + 4x CPU)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-1440",
+              "projectName": "desktop-1440",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 101,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:14.184Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-98efb61882714c6fee03",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "load budget (unthrottled)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "measured on the phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                    "line": 36,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-1440",
+              "projectName": "desktop-1440",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 94,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:14.373Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "measured on the phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/load.spec.ts",
+                        "line": 36,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "6c11b6bd77859154ad3f-1b48f7d7c8b091203c99",
+          "file": "load.spec.ts",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "searchload.spec.ts",
+      "file": "searchload.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "search finds a far-off show soon after load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "phone-390",
+              "projectName": "phone-390",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2315,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SEARCH {\"near\":\"default\",\"typedAt\":1786,\"foundAt\":1808,\"waitMs\":22}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:10.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c3b86d742e57fad37411-100c0806cef25863b42c",
+          "file": "searchload.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "search finds a far-off show soon after load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/searchload.spec.ts",
+                    "line": 9,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "phone-360",
+              "projectName": "phone-360",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 74,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:13.776Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/searchload.spec.ts",
+                        "line": 9,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "c3b86d742e57fad37411-89e2a7b4ad4d5adee99e",
+          "file": "searchload.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "search finds a far-off show soon after load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "phone profile",
+                  "location": {
+                    "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/searchload.spec.ts",
+                    "line": 9,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "desktop-1440",
+              "projectName": "desktop-1440",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 66,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T21:14:14.483Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "phone profile",
+                      "location": {
+                        "file": "/home/runner/work/Music-Map/Music-Map/app/e2e/searchload.spec.ts",
+                        "line": 9,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "c3b86d742e57fad37411-00c90679230f892dfe1d",
+          "file": "searchload.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T21:13:52.715Z",
+    "duration": 21887.051000000003,
+    "expected": 3,
+    "skipped": 6,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
