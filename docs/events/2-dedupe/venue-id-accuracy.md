@@ -1,4 +1,4 @@
-# Event-source venue ids — accuracy ledger (2026-12-28)
+# Event-source venue ids — accuracy ledger (2026-12-30)
 
 Built only from high-confidence matches (mapped events). `agree`: the venue dataset already carries the id for the same venue; `unlinked`: the venue dataset doesn't carry it (confidence comes from matches alone); `disagree`: the venue dataset carries it for another venue. Tiers by distinct events: 1 single, 2 probable, 3 very likely, 4+ highly certain; an id seen with two venues is `conflict` and never counts.
 
@@ -8,22 +8,22 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 |---|---|---|---|---|---|---|---|
 | brooklynpaper_events | 13 | 28 | 0 | 28 | 0 | 2 | 0 |
 | dice | 61 | 523 | 515 | 7 | 1 | 31 | 1 |
-| donyc | 120 | 2002 | 1956 | 2 | 71 | 78 | 6 |
-| ebv | 308 | 410 | 9 | 401 | 0 | 15 | 0 |
+| donyc | 120 | 2006 | 1960 | 2 | 71 | 78 | 6 |
+| ebv | 308 | 411 | 10 | 401 | 0 | 15 | 0 |
 | omr | 88 | 894 | 890 | 1 | 3 | 53 | 2 |
 | ra | 60 | 216 | 75 | 141 | 0 | 16 | 0 |
-| vs | 112 | 5142 | 5142 | 0 | 0 | 91 | 0 |
+| vs | 112 | 5184 | 5184 | 0 | 0 | 91 | 0 |
 
-## Which signals carried this run's 4515 high-confidence matches
+## Which signals carried this run's 4512 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
-| platform | 89.4% |
+| platform | 89.6% |
 | website | 68.9% |
 | phone | 21.3% |
-| ledger | 72.0% |
+| ledger | 77.5% |
 
 ## Conflict ids (never used as a signal)
 

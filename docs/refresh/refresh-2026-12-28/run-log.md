@@ -52,3 +52,5 @@ Performers: run 52360115488 (fetch, bios, MusicBrainz); 57 matches reviewed and 
 2026-12-29: OpenStreetMap moved to its own AWS copy (run 52455690013, 8,763 places); TicketWeb venue-page reader (run 52457370879); Five Spot reader off; Kaufman reader bug fixed; collector review list started.
 
 2026-12-29, 8 am check of TicketWeb: both passes finished (52457370879, 52465728110); the reader failed (recall 26%, [retest.md](retest.md)). Stopped there: no emit, matching, link check or rebuild, app file unchanged. The branch holds the new TicketWeb observations, so a rebuild from this branch would pick them up; `main` does not have them.
+
+2026-12-30: TicketWeb passes 52695257726 and 52695292675 with later pages: passed ([retest.md](retest.md)). Older TicketWeb rows removed, geocode+summary (run 52757662948), emit, matching, display, linking and this report rebuilt on this branch; tests pass (419). App file 4,507 shows, 241 venues. Not live; no link check of TicketWeb pages (outside its hours).

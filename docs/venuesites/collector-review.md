@@ -24,7 +24,6 @@ Never fix a row by getting around a block. Sites that refuse us: [blocked-sites.
 | 1 | Public Records | v_b2857b248dec | Same 30-event cut | Same |
 | 1 | Cassette | v_04af15624cf5 | Same 30-event cut | Same |
 | 1 | Xanadu | v_90013d986e92 | Same 30-event cut. Kept on Waverly's instruction (DICE is the ticket seller) | Same |
-| 1 | TicketWeb (all venues) | ticketweb_events | Single event pages refuse us after a few dozen requests. New reader for its venue pages failed its check on 2026-12-29: 14 venue pages stop at 20 shows, recall 26% | Fix approved by Waverly and made 2026-12-29 (asks for `?page=2`, `3`, ...). Next: two passes and a new check ([retest.md](../refresh/refresh-2026-12-28/retest.md)) |
 | 2 | Eventbrite API | eventbrite_api | Time limit reached before the last few of about 950 organizers; 378 new organizers queued | Finish the queue next run |
 | 2 | JamBase | jambase | Only the first page of each list is served | Keep as a second source only |
 | 2 | ISSUE Project Room | — | The February 26 show on its site was not listed by the reader | Check why it was missed |
@@ -52,7 +51,9 @@ No error; the calendar may simply be empty. Look once at each site.
 ## Wrong or untidy details
 | P | Collector | What happened | Next step |
 |---|---|---|---|
-| 1 | Smoke, Birdland (music filter, not the readers) | Five Smoke "Countdown" nights and some Marilyn Maye shows at Birdland are held as not music | Correct the filter |
+| 1 | Berlin (linking, not the reader) | TicketWeb writes "The Lower-Level of 2A Bar 25 Avenue A"; linking reads another venue and drops 5 shows | Accept that address for Berlin |
+| 1 | BrownstoneJAZZ (venue list) | 36 shows ready, but the venue is not in our list | Add 107 Macon Street, Brooklyn |
+| 1 | Smoke, Birdland (music filter, not the readers) | Five Smoke "Countdown" nights, some Marilyn Maye shows and, with TicketWeb in, two Kurt Elling sets and Max Pollak at Birdland are held as not music | Correct the filter |
 | 2 | IBeam | The January 2 title does not separate the performers | Add a title pattern |
 | 2 | Songkick | Some entries carry 2–7 am times; now treated as untimed | Watch |
 | 2 | Brooklyn Paper | Wrong address for Brooklyn Steel; the odd address is now ignored | Watch |
@@ -63,3 +64,4 @@ No error; the calendar may simply be empty. Look once at each site.
 | Date | Collector | Outcome |
 |---|---|---|
 | 2026-12-29 | OpenStreetMap places | Geofabrik, a separate company whose copy we used, disallows automated downloads in robots.txt. We now read OpenStreetMap's own file from its open AWS copy: 8,763 places, against 8,711 on December 2 |
+| 2026-12-30 | TicketWeb (all venues) | Reads every page of each venue list. Passed: 1,369 shows in both passes, recall 99.7%, no wrong field ([retest.md](../refresh/refresh-2026-12-28/retest.md)). Not live yet |
