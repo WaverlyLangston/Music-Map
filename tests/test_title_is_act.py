@@ -46,3 +46,10 @@ def test_measure_ignores_names_a_source_took_from_the_title():
     perf = pd.DataFrame([dict(obs_id="0", name_raw="Ann Lee", name_basis="performer_field"), dict(obs_id="1", name_raw="Bo Ray", name_basis="title_split"),
                          dict(obs_id="2", name_raw="Someone Else", name_basis="venue_site_lineup")])
     assert T.measure_formats(obs, perf)[T.key("Room")] == {"tested": 2, "right": 1, "wrong": ["Dark Moon"]}
+
+
+def test_surname_groups_stay_one_name_and_dated_answers_win():
+    assert T.bare_title("Allison, Cardenas, Nash & Mednard") == ["Allison, Cardenas, Nash & Mednard"]
+    assert T.bare_title("Chamaera, G.O.M.A., & nocturnal.you") == ["Chamaera", "G.O.M.A.", "nocturnal.you"]
+    assert T.answer_for(["TBA (🌀 notaflof)"], "2027-02-12")["performers"] == "Luke Stewart"
+    assert T.answer_for(["TBA (🌀 notaflof)"], "2027-03-01") is None

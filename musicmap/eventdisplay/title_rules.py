@@ -262,7 +262,14 @@ def answers() -> dict[str, dict]:
     if not f.exists():
         return {}
     with open(f, encoding="utf-8") as fh:
-        return {series_key(r["title"]): r for r in csv.DictReader(fh) if r.get("decision")}
+        return {series_key(r["title"]) + ("@" + r["date"] if r.get("date") else ""): r for r in csv.DictReader(fh) if r.get("decision")}
+
+
+def answer_for(titles, night: str | None = None) -> dict | None:
+    """The answer for any of these titles; one given for this night only ("Breaking Sound NYC", a new bill each time) comes first."""
+    ks = [series_key(t) for t in titles if isinstance(t, str) and t]
+    return next((a for k in ks for a in [answers().get(f"{k}@{night}")] if a), None) or \
+        next((a for k in ks for a in [answers().get(k)] if a), None)
 
 
 # ------------------------------------------------------- performers as name ----
@@ -406,7 +413,7 @@ def title_review(ed: pd.DataFrame, fd: pd.DataFrame, obs: pd.DataFrame) -> pd.Da
     rows = []
     for (_, v), g in q.groupby([q.name.map(series_key), "venue_name"]):
         n = g.name.iloc[0]
-        if series_key(n) in answers():
+        if all(answer_for([n], d) for d in set(g.date)):
             continue
         a = title_acts(n, [v])
         gr = genre_reading(n, [v])
@@ -512,6 +519,9 @@ def bare_title(title: str | None, venues=()) -> list[str]:
         prev, t = t, re.sub(r"\s*\+\s*more\W*$|\s*(?:[-–—|:]\s*)?\blive\W*$", "", t, flags=re.I).strip(" -–—|:,")
     if not t or re.search(r":\s|\s[-–—]\s|\(", t):       # a second part: which side is the act is a guess
         return []
+    pieces = [x.strip() for x in re.split(r",\s*(?:&|and\s)?|\s(?:&|and)\s", t) if x.strip()]
+    if len(pieces) >= 3 and all(len(x.split()) == 1 for x in pieces) and re.search(r"[^,\s]\s+(?:&|and)\s+\S+$", t):
+        return [t]                                      # "Allison, Cardenas, Nash & Mednard": one group named by surnames
     names = [x.strip(" ,") for x in BILL_RX.split(t) if x and x.strip(" ,")]
     for n in names:
         if (len(key(n)) < 2 or not key(GROUP_RX.sub("", " " + n)) or len(n.split()) > 7 or STRICT_EVENT_WORDS.search(n) or FORMAT_EVENT_WORDS.search(n) or PROGRAM_RX.search(n)
@@ -540,7 +550,7 @@ def format_register() -> dict[str, dict]:
 
 def measure_formats(obs: pd.DataFrame, perf: pd.DataFrame) -> dict[str, dict]:
     """Per venue: of the different titles that read as names and whose performers a source lists separately, how many agree."""
-    p = perf[~perf.name_basis.fillna("").astype(str).str.contains("title")]
+    p = perf[~perf.name_basis.fillna("").astype(str).str.contains("title|image_ocr")]
     listed = p.assign(event_id=p.obs_id.map(dict(zip(obs.obs_id, obs.event_id)))).groupby("event_id").name_raw.agg(list)
     seen, out = set(), {}
     for r in obs[obs.event_id.isin(listed.index)].itertuples():

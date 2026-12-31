@@ -1261,7 +1261,7 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
     if fr["fit_class"] not in ("fit", "likely_fit") or not (shown.get("date") and shown.get("venue_name") and shown.get("start")):
         return basis
     title = rec["name"]["value"] if rec.get("name") else None
-    ans = next((a for a in (TR.answers().get(TR.series_key(x)) for x in [title, *g["title"].dropna()] if x) if a), None)
+    ans = TR.answer_for([title, *g["title"].dropna()], (rec.get("date") or {}).get("value"))
 
     def put(field, value, text, conf, method, reason):
         rec[field] = dict(value=value, display_value=text, confidence=conf, sources=sorted(set(g["source"])),
