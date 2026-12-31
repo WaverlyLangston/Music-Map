@@ -128,3 +128,5 @@ def test_a_party_name_is_not_an_act():
     have = {key("hazzi"), key("Tagof")}
     assert after_party_name("Ear, Nose, & Throat: hazzi, Tagof, bsm", have) == "hazzi, Tagof, bsm"
     assert after_party_name("Hazzi: an evening of songs, Tagof", have).startswith("Hazzi")
+    assert after_party_name("NYD: Ritual: Hazzi, Tagof", have) == "Hazzi, Tagof"
+    assert after_party_name('NYE: "Fabulous Apocalypse" ft. Hazzi, Tagof', have) == "Hazzi, Tagof"
