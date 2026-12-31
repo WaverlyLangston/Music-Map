@@ -239,3 +239,11 @@ def test_soho_live_act_introduced_in_the_text():
            "announceArtists": [{"name": "Tyler Miller"}, {"name": "Lolly"}]}]
     assert names(items_from(ev, {"lineup_bio": True}, "u")[0]["performers"]) == ["Tyler Miller", "Lolly", "Lavelle"]
     assert len(items_from(ev, {}, "u")[0]["performers"]) == 2
+
+
+def test_time_machine_appetizer_is_a_band():        # Waverly, 2026-12-31
+    import yaml
+    from musicmap.venuesite.extract import title_split
+    c = yaml.safe_load(open("config/venuesites/v_5a9f408a5be4.yaml"))
+    assert names(title_split("Time Machine Appetizer", c["title_performers"])) == ["Time Machine Appetizer"]
+    assert not re.search(c["sources"][0]["exclude_title_all"], "Time Machine Appetizer", re.I)

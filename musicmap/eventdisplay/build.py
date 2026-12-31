@@ -1246,7 +1246,13 @@ def choose_links(cands, matched_by_canon, ck, vweb: set, free: bool, event_id=No
     return tix, info
 
 
+FORMATS: dict[str, dict] = {}   # venue -> how often its titles matched the listed performers (ES12c), filled in main()
 BILLED: dict[str, set] = {}     # performer name -> events that list it (ES12b), filled in main()
+
+
+def shown_venue(rec) -> str | None:
+    v = rec.get("venue_name") or {}
+    return v.get("display_value") or v.get("value")
 
 
 def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
@@ -1255,7 +1261,7 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
     if fr["fit_class"] not in ("fit", "likely_fit") or not (shown.get("date") and shown.get("venue_name") and shown.get("start")):
         return basis
     title = rec["name"]["value"] if rec.get("name") else None
-    ans = next((a for a in (TR.answers().get(TR.series_key(x)) for x in [title, *g["title"].dropna()] if x) if a), None)
+    ans = TR.answer_for([title, *g["title"].dropna()], (rec.get("date") or {}).get("value"))
 
     def put(field, value, text, conf, method, reason):
         rec[field] = dict(value=value, display_value=text, confidence=conf, sources=sorted(set(g["source"])),
@@ -1281,6 +1287,11 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
                 st = TR.strict_title_act(title, venues, BILLED, set(g["event_id"]))
                 if st:
                     put_acts([st["act"]], "strict title reading", f"{st['act']}: {st['how']}"[:200])
+                else:
+                    # ES12c (Waverly 2026-12-31): everything else is trusted and this venue titles its shows with the act
+                    ti = TR.title_is_act(title, shown_venue(rec), venues, g["source"], FORMATS, independent_sources)
+                    if ti:
+                        put_acts(ti["acts"], "title is the act", f"{'; '.join(ti['acts'])}: {ti['how']}"[:200])
     if ans and ans["decision"] in ("genre", "name") and shown.get("name") and not shown.get("performers"):
         basis["performers"] = "genre title" if ans["decision"] == "genre" else "title only"     # a person said so
         return basis
@@ -1314,6 +1325,8 @@ def main():
     ev, obs, perf, vkeys, dcon = load()
     BILLED.clear()
     BILLED.update(TR.billed_index(perf, obs))
+    FORMATS.clear()
+    FORMATS.update(TR.measure_formats(obs, perf))
     ck = checks_by_canon()
     dfeat_df = pd.read_parquet(OUT / "desc_features.parquet") if (OUT / "desc_features.parquet").exists() else None
     dfeat = {}
@@ -1572,6 +1585,9 @@ def main():
     write_status_evidence(status_rows, ed)
     TR.group_sizes(obs, ed).to_csv(REVIEW / "group_size_conflicts.csv", index=False)
     TR.title_review(ed, fd, obs).to_csv(REVIEW / "title_review.csv", index=False)
+    TR.format_watch(ed, FORMATS).to_csv(REVIEW / "title_formats_watch.csv", index=False)      # ES12c, read by quality check Q9
+    ed[ed.displayable & ed.performers_basis.eq("title is the act")][["event_id", "date", "venue_name", "name", "performers", "sources"]] \
+        .sort_values(["venue_name", "name", "date"]).to_csv(REVIEW / "title_is_act.csv", index=False)
     pd.DataFrame(link_choice).to_parquet(WORK / "link_choice.parquet", index=False)
     write_desc_choice(ev, obs, dfeat_df, ck)
     write_link_checks(ck)
