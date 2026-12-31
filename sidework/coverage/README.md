@@ -36,6 +36,9 @@ in `checks/*_overlap.csv`. Time agreement = for shows we already hold, the draft
   browser (`route: render`). A direct request sending the page's Origin (`route: api_origin`) is lighter but is a
   request the API refuses without it, so it is off.
 - Radegast's site now shows a bot check to GitHub's runners. A browser session (duet) can read it; no workaround here.
+- jazz.report's 139 generic nightly rows (`jr_kind: residency_pattern`: Bemelmans, Tomi Jazz, Five Spot, Cellar Dog,
+  Bill's Place) are a candidate input for the repeat-nights system (branch `repeat-nights`), not something to show as
+  they are.
 - KEYED UP! shows one week ahead, so it needs a weekly read to stay full. Rows are KEYED UP!'s own listings, not
   projected forward.
 - Folk Music Society repeating sessions are a standing list the venues did not confirm (`extras.recurrence_basis`);
