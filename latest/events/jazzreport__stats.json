@@ -16,19 +16,19 @@
  "notes": "",
  "stats": {
   "requests": 1,
-  "api_rows": 1721,
+  "api_rows": 1776,
   "api_capped": false,
   "api_rows_by_source": {
    "bluenote": 86,
-   "smalls": 430,
+   "smalls": 431,
    "one-flight-up": 49,
    "arthurs-tavern": 1,
-   "residencies": 139,
-   "roxy-bar": 95,
+   "residencies": 143,
    "ornithology": 35,
    "jazz-nyc": 28,
-   "birdland": 130,
+   "birdland": 180,
    "close-up": 81,
+   "roxy-bar": 95,
    "smoke": 94,
    "st-mazie": 3,
    "the-pocket": 56,
@@ -56,10 +56,11 @@
    "soup-and-sound": 2
   },
   "skipped_nycjr_copy": 88,
-  "seen": 1630,
-  "kept": 1630,
-  "scope_keep": 1459,
-  "scope_borderline": 171
+  "skipped_residency_rows": 143,
+  "seen": 1542,
+  "kept": 1542,
+  "scope_keep": 1347,
+  "scope_borderline": 195
  },
  "fetch": {
   "fetched": 1,
@@ -68,15 +69,15 @@
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "local-20261231T074834",
- "finished_at": "2026-12-31T07:49:41+00:00",
+ "run_id": "local-20261231T141930",
+ "finished_at": "2026-12-31T14:19:34+00:00",
  "history": [
   {
-   "run_id": "local-20261231T074834",
+   "run_id": "local-20261231T141930",
    "status": "done",
    "runtime_s": 4,
-   "finished_at": "2026-12-31T07:49:41+00:00",
-   "kept": 1630
+   "finished_at": "2026-12-31T14:19:34+00:00",
+   "kept": 1542
   }
  ]
 }
