@@ -88,3 +88,62 @@ issue, NoMAA later weeks.
 - New shows are at Arturo's, Roxy Bar and Ai Fiori (not in our data), Saint Tuesday (dataset only), Café Ornithology (1 show collected), Cellar Dog and the Django (after our data for them ends).
 - **Verdict:** a general performer-site reader isn't worth building. At most a short allow-list of 10-20 NYC jazz players on Bandzoogle, Wix or WordPress; adding Arturo's and Saint Tuesday as venues is probably cheaper. jazz.report already reads Roxy Bar and Café Ornithology.
 - lipcritic.com looks hijacked (torrent links, crypto addresses); not read.
+
+## 2026-12-31, steps 6 and 7
+
+### Step 6: thin areas and scenes
+| Area or scene | Best find | Dated shows seen | New | Sure? |
+|---|---|---|---|---|
+| Listening bars | Kissa Kissa, kissakissa.us/upcoming (plain HTML; CORE venue, nothing collected) | 29 | 29 | High. Recorded music: mark dj; guest selectors mostly named |
+| Upper East Side | 92NY concerts, bigseason.92ny.org/concerts | 5 | 4 | High. Our data has Denk Jan 30; 92NY says Feb 13. Bemelmans: nightly pianist and trio, no dates |
+| Tango (dj) | danceus.org NYC tango calendar | 7 (Dec 31-Jan 5) | 7 (est. ~55 in window) | Medium: looks only ~6 days ahead. No live-orchestra milonga found |
+| Flamenco | Flamenco Vivo calendar (iCal) | 3 ("Brujas", Baruch PAC, Jan 22-24) | 3 | High |
+| Gospel | Fever "Gospel Wednesday", 420 W 145th (Convent Ave Baptist in our data) | 1 (est. 9) | 1 | Medium |
+| Canarsie | Bethesda Healing Center Praise Fest, Jan 30 | 1 | 1 | Low: aggregator only |
+| Staten Island, Washington Heights/Inwood | St. George and uptown shows | 9 | 1 | Already covered |
+| Southern Brooklyn, East Flatbush, Chinatown, East Harlem, Wakefield, City Island, Parkchester | nothing dated and new | - | 0 | Venues there don't post dated listings (Instagram/MATO only); City Island looks seasonal; Camaradas El Barrio site stale |
+| African, Brazilian, reggae/dub, Greek, Russian, Chinese, hip hop open mics | Afropop calendar (row 229) still best for African; Bar Goyana samba Jan 23 (1 new) | few | 2 | Little found. Master Theater (Brighton Beach) site now a domain-sale page; venue not confirmed closed. Flushing Town Hall: 4 new, none Chinese |
+- Off-scene: Orquesta Broadway (salsa, band + DJ) at Empire Mambo, Jan 9, new. dice.fm refused the Shyboy Hi-Fi page.
+- known.py matched "249 City Island Ave" to Rumpus Room on Eldridge St by mistake; The Artist recorded as ABSENT.
+
+### Step 7: newsletters (16 newsletters, 22 rows; duplicates set to 0)
+84 shows in the window across them, **11 new** after a hand check (known.py overcounts multi-night New Year's events and renamed venues).
+- Bklyn Sounds / Dada Strain: weekly, newest Dec 26 (WebFetch had served stale copies); 33 rows in window, ~90% held or mapped, 1 new. Good second source.
+- The Skint (3 new of 14), menna (3 of 11), Astoria Live (2 of 5). Cordial, Good Time Mystery Vision, Night After Night (copies The Stone): 0 new.
+- GUNK: ~200 shows a month, but only as images; January list not out. Needs Waverly: image reading or ask the editors for text.
+- Dormant: Heads Know (Nov 20), The Shell (Oct 25), Tri-State Cheat Sheet (Jun 2026), ListenUpNYC, Researching Ridgewood (2025).
+- Email only: Nonsense NYC (archive needs a subscriber login; not subscribed).
+- Not opened yet (named on Night After Night): All Ears, Concert Net, Lament for a Straight Line, New Music Calendar, ODEA.
+
+## Final ranking (2026-12-31)
+
+**New venues or shows**
+| # | Lead | Real new shows (window) | How sure | Effort to read |
+|---|---|---|---|---|
+| 1 | jazz.report API | est. ~440 (42 of 160 sampled), mostly Roxy Bar, Winnie's, Tomi Jazz, Club Room, Café Carlyle | High: 12/15 right, 0 wrong | Low (open JSON). Ask permission first |
+| 2 | Green Room 42 (venuetix) | 26 seen to Jan 17; est. ~95 | High | Medium (browser) |
+| 3 | KEYED UP! weekly jazz | 12 seen; est. ~178 | Medium: projected; 4/4 checkable right | Medium; robots blocks month view |
+| 4 | Folk Music Society sessions | est. ~180 | Medium: 1 wrong of 5 checkable; standing list | Low (monthly PDF) |
+| 5 | Radegast Hall | 31 | High | Medium (browser) |
+| 6 | Kissa Kissa (dj) | 29 | High | Low |
+| 7 | Barzakh Café (Viewcy JSON) | 16 | High | Low: existing adapter |
+| 8 | NY Classical Review | 54 (24 staged Met operas, mostly held) | High: 7/7 checkable | Low; all rights reserved |
+| 9 | Tango calendar (dj) | 7 seen; est. ~55 | Medium | Low, but needs frequent reads |
+| 10 | Café Carlyle Feb runs | est. ~19 nights | Medium | Low |
+| 11 | Confirmed weekly bar nights | 56 confirmed, 30 by newsletter only | Medium | Hand entries, not a reader |
+| 12 | Brooklyn PL "live music" tag | 13 (10 for kids) | High | Medium |
+| 13 | 92NY | 4 | High | Low |
+| - | Performer sites | 11 from 25 performers | High | Not worth a general reader |
+
+**Second sources that confirm shows we already hold**
+Boletos Express (110 held; terms forbid copying: manual only), Hypebot/Bandsintown (39 held or mapped; terms forbid scraping), Bklyn Sounds (~90% held), Ckord (7/7 checkable right; links to venue pages), Refuge's own site (17 of 18 held), Basement (RA is better), The Skint, Cordial.
+
+**Needs Waverly**
+- Permission or feed requests: jazz.report (no terms; "please be gentle"), Ckord (terms page didn't load), GUNK (text copy of its image list).
+- Instagram-only bars (southern Brooklyn, Rockaway): reading them needs a signed-in account.
+- Newsletter inbox: Nonsense NYC is email only.
+- Decisions: nightly rooms with no named act (Tomi Jazz, Prohibition, Bemelmans); weekly nights confirmed only by the Folk Music Society newsletter; listening-bar and tango DJ nights under the new DJ rule.
+- Data fixes seen: Refuge address (site 366 Ten Eyck vs our 55 Meadow St); 92NY Denk date; Skinny Dennis domain may have lapsed; lipcritic.com looks hijacked.
+
+**Left for later**
+Refused in the cloud browser: Duane Park, Red Rooster, Freddy's, Café Erzulie, Freehold, Sisters, Duplex pages; Queens Library (blocked) and NYPL (no results). Green Room 42 after Jan 17, Radegast Feb, exact Carlyle nights, Folk Music Society January issue, NoMAA later weeks, KEYED UP! weekly re-reads, 40 unconfirmed weekly nights, the five newsletters named above.
