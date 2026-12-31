@@ -1,5 +1,5 @@
 == venuesite collect v_eb0c184e86fe v_f2e9032588bb v_351185187144
-v_eb0c184e86fe Elsewhere {'observations': 79, 'in_window': 51, 'requests': 54, 'bytes': 3603172, 'seconds': 106.7, 'health_flags': []}
+v_eb0c184e86fe Elsewhere {'observations': 79, 'in_window': 51, 'requests': 54, 'bytes': 3603172, 'seconds': 107.1, 'health_flags': []}
 v_f2e9032588bb Bar LunAtico {'observations': 72, 'in_window': 70, 'requests': 41, 'bytes': 3642155, 'seconds': 80.7, 'health_flags': []}
 /home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:81: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
 
@@ -13,4 +13,4 @@ However, if you want to parse some data that happens to look like a URL, then no
     warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
     
   el = BeautifulSoup(el, "lxml")
-v_351185187144 Hart Bar {'observations': 2053, 'in_window': 57, 'requests': 1, 'bytes': 1230616, 'seconds': 6.1, 'health_flags': []}
+v_351185187144 Hart Bar {'observations': 2053, 'in_window': 57, 'requests': 1, 'bytes': 1230616, 'seconds': 6.4, 'health_flags': []}
