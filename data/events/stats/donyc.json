@@ -12,40 +12,42 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 6588,
+ "runtime_s": 6262,
  "notes": "",
  "stats": {
-  "requests": 3293,
-  "listing_cards": 2963,
-  "detail_ok": 2941,
-  "seen": 2942,
-  "kept": 2617,
-  "scope_keep": 2454,
-  "dropped_date_outside_window": 5,
-  "scope_borderline": 163,
-  "dropped_outside_nyc": 243,
-  "dropped_scope": 77,
-  "dropped_scope_generic_dj_without_live_music": 41,
-  "dropped_scope_always_out_karaoke": 19,
-  "dropped_scope_exclusion_signals_without_live_music": 17,
-  "detail_fail": 1,
+  "requests": 3130,
+  "listing_cards": 2898,
+  "detail_ok": 2872,
+  "seen": 2872,
+  "dropped_date_outside_window": 3,
+  "kept": 2634,
+  "scope_keep": 2509,
+  "dropped_outside_nyc": 235,
+  "scope_borderline": 125,
+  "tagged_M5_dj_generic": 66,
+  "tagged_old_dropped_before": 85,
+  "tagged_M2_trivia": 1,
+  "tagged_M8_drag": 7,
+  "tagged_M3_comedy": 26,
+  "tagged_M2_karaoke": 17,
+  "tagged_M4_theatre": 8,
   "image_ocr": {
-   "queued": 102,
-   "processed": 90,
-   "with_performers": 23,
-   "skipped_seen": 0,
+   "queued": 112,
+   "processed": 11,
+   "with_performers": 3,
+   "skipped_seen": 93,
    "errors": 0
   }
  },
  "fetch": {
-  "fetched": 3187,
-  "cache_hits": 4,
+  "fetched": 3110,
+  "cache_hits": 1,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52203929228",
- "finished_at": "2026-12-28T03:31:49+00:00",
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T07:36:41+00:00",
  "history": [
   {
    "run_id": "52203929228",
@@ -53,6 +55,13 @@
    "runtime_s": 6588,
    "finished_at": "2026-12-28T03:31:49+00:00",
    "kept": 2617
+  },
+  {
+   "run_id": "52911394557",
+   "status": "done",
+   "runtime_s": 6262,
+   "finished_at": "2026-12-31T07:36:41+00:00",
+   "kept": 2634
   }
  ]
 }
