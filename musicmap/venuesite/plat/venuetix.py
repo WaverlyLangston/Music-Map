@@ -22,7 +22,7 @@ import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-VERSION = 1
+VERSION = 2   # v2: a superTitle ending in ":" leads the title, as the page shows it
 API = "https://us-east1-venuetixprod.cloudfunctions.net/clientApi/client/calendar-and-carousel"
 NY = ZoneInfo("America/New_York")
 
@@ -36,8 +36,11 @@ def items_of(j: dict, site: str) -> list[dict]:
         acts = [{"name": a["name"].strip(), "role": "headliner" if i == 0 else "support", "act_list": True}
                 for i, a in enumerate(e.get("artists") or []) if isinstance(a, dict) and (a.get("name") or "").strip()]
         face, fees = e.get("lowestFace"), e.get("lowestFees")
-        out.append({"title": e["title"].strip(), "start": d.strftime("%Y-%m-%dT%H:%M:%S"),
-                    "description": " · ".join(x.strip() for x in (e.get("superTitle"), e.get("subTitle")) if x and x.strip()) or None,
+        sup = (e.get("superTitle") or "").strip()
+        # a superTitle ending in ':' is the name the page prints before the title ('Francesca Litterio: Identity Crisis')
+        title = f"{sup} {e['title'].strip()}" if sup.endswith(":") else e["title"].strip()
+        out.append({"title": title, "start": d.strftime("%Y-%m-%dT%H:%M:%S"),
+                    "description": " · ".join(x.strip() for x in (None if sup.endswith(":") else sup, e.get("subTitle")) if x and x.strip()) or None,
                     "performers": acts or None,
                     "price_min": face if isinstance(face, (int, float)) and face > 0 else None,
                     "currency": "USD" if isinstance(face, (int, float)) and face > 0 else None,
