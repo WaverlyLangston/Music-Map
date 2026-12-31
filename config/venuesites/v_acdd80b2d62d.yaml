@@ -17,5 +17,6 @@ sources:
     urls:
       - https://brooklynmonarch.kydlabs.com/
     include_room: '^The Brooklyn Monarch$'
-    exclude_title_all: '\|\s*(?:The Meadows?|The Wood ?Shop|20 Meadow)\b|\bwrestling\b|\bCZW\b'
+    exclude_title_place: '\|\s*(?:The Meadows?|The Wood ?Shop|20 Meadow)\b'
+    exclude_title_all: '\bwrestling\b|\bCZW\b'
     note: "The venue's own KYD ticketing page (shared with The Meadows and The Wood Shop): JSON-LD event list, Monarch rows only; tier prices and doors from each event page (checker: 7 Monarch shows sold here, not on DICE)."

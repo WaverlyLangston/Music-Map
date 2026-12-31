@@ -32,6 +32,7 @@ from datetime import datetime
 
 from bs4 import BeautifulSoup
 
+from ..tagging import set_aside
 from ..extract import WINDOW_END, WINDOW_START
 
 VERSION = 6
@@ -254,8 +255,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if it and cfg.get("exclude_ticket_rx") and q.ok:
             tt = BeautifulSoup(q.body, "lxml").get_text(" ", strip=True)
             if re.search(cfg["exclude_ticket_rx"], tt, re.I):
-                ctx.stats.setdefault("notes", []).append(f"seetickets_wl: dropped by ticket types {c['url'][:90]}")
-                continue
+                set_aside(it, "exclude_ticket_rx", re.search(cfg["exclude_ticket_rx"], tt, re.I).group(0))
         if it is None:
             ctx.stats["errors"].append(f"seetickets_wl: event page not read {c['url'][:90]}")
             continue

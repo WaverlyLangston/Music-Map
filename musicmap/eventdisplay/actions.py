@@ -134,10 +134,12 @@ def linkcheck(spec: str):
     if out_p.exists():
         prev = pd.read_parquet(out_p)
         rows = prev.to_dict("records")
-        done = set(prev["canon"])
+        done = set(prev["canon"]) if "canon" in prev else set()
     for q in LC_DIR.glob("part_*.parquet"):      # a link can sit in another shard's file from an earlier check of this run
         if q != out_p:
-            c = pd.read_parquet(q, columns=["canon", "outcome"])
+            c = pd.read_parquet(q)
+            if "canon" not in c:                 # a shard that had nothing to open left an empty file
+                continue
             done |= set(c.canon[c.outcome.isin(["live", "redirected", "dead"])])
     deadline = float(os.environ.get("ED_DEADLINE", time.time() + 5 * 3600))
     sess = requests.Session()
@@ -169,6 +171,9 @@ def linkcheck(spec: str):
         if k % 100 == 0:
             pd.DataFrame(rows).astype({"status": "Int64"}, errors="ignore").to_parquet(out_p, index=False)
             print(f"  {k}/{len(todo)} {Counter(r.get('outcome') for r in rows).most_common()}", flush=True)
+    if not rows:                                 # an empty file would stop the next check
+        print("nothing to open", flush=True)
+        return
     df = pd.DataFrame(rows)
     if "status" in df:
         df["status"] = pd.to_numeric(df["status"], errors="coerce").astype("Int64")

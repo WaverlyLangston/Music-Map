@@ -77,7 +77,7 @@ def load():
              o.start_local, o.doors_local, o.end_local, o.status_raw, o.price_min, o.price_max, o.free, o.price_text,
              o.age_policy, o.ticket_url, o.source_url, o.genre_raw, o.tags_raw, o.category_raw, o.music_evidence,
              o.dj_evidence, o.exclusion_signals, o.scope, o.borough, o.fetched_at, o.description_excerpt,
-             o.organizer_name, o.extras, v.name_raw venue_raw, v.room_raw, v.website venue_web, v.city, v.lat, v.lon
+             o.organizer_name, o.extras, o.filter_tags, v.name_raw venue_raw, v.room_raw, v.website venue_web, v.city, v.lat, v.lon
       from lk l join o on o.event_obs_id = l.event_obs_id
       left join (select event_obs_id, any_value(name_raw) name_raw, any_value(room_raw) room_raw,
                         any_value(website) website, any_value(city) city, any_value(lat) lat,
@@ -209,8 +209,12 @@ BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano
                           r"more tba|tba|doors?|adv|dos)\W*$", re.I)
 
 
+# what a party package offers, never an act: "5 Hour Premium Open Bar", "Sony Hall NYE 2027 Party"
+PACKAGE_RX = re.compile(r"\bopen bar\b|\bbottle service\b|\bchampagne toast\b|\b(?:nye|new year'?s?(?: eve)?)\b.*\bparty$", re.I)
+
+
 def valid_perf(name: str | None, venues: list[str]) -> bool:
-    if not isinstance(name, str) or len(name.strip()) < 2 or len(name) > 70:
+    if not isinstance(name, str) or len(name.strip()) < 2 or len(name) > 70 or PACKAGE_RX.search(name.strip()):
         return False
     if NOT_PERF_RX.search(name.strip()) or ENSEMBLE_RX.match(name.strip()) or BILL_TEXT_RX.search(name):
         return False
@@ -291,6 +295,17 @@ def drop_title_scraps(out: list[dict], thr: float) -> list[dict]:
 # a nickname in quotes inside a person's name (David "Doc" French) is not a quoted title
 NICK_IN_RX = re.compile(r"(?<=\w )[\"“”‘’'](\w+)[\"“”‘’'](?= \w)")
 NICKNAME_RX = re.compile(r"(?<=\w )[\"“”‘’']\w+[\"“”‘’'](?= \w)")
+
+
+def after_party_name(title: str, have: set) -> str:
+    """'Ear, Nose, & Throat: hazzi, Tagof, bsm' -> 'hazzi, Tagof, bsm': the words before the colon (or 'ft.') name the party when
+    an act we already have stands after it and none stands before it. Twice for 'NYD: Ritual: The Illustrious Blacks, Kim Anh'."""
+    acts = [k for k in have if len(k) >= 3]
+    while m := re.match(r"(.*?)(?::| ft\.?| feat\.?| featuring)\s+(.+)$", title, re.I | re.S):
+        if not any(k in key(m[2]) for k in acts) or any(k in key(m[1]) for k in acts):
+            break
+        title = m[2]
+    return title
 
 
 def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], title: str | None,
@@ -427,7 +442,8 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
     for p in out:
         p["order"] = (0 if tpos(p["name"]) < 10 ** 6 else 1, tpos(p["name"]), p["order"])
     if title and out:
-        parts = [x.strip(" .!&+") for x in re.split(r"\s*(?:,|//|•|\|| / | w/ | with | & more)\s*", title) if x.strip()]
+        lineup = after_party_name(title, {key(p["name"]) for p in out})
+        parts = [x.strip(" .!&+") for x in re.split(r"\s*(?:,|//|•|\|| / | w/ | with | & more)\s*", lineup) if x.strip()]
         parts = [x for x in parts if 1 <= len(x.split()) <= 5 and valid_perf(x, venues) and not EVENT_WORDS.search(x)
                  and not INSTRUMENT_RX.fullmatch(x.strip())]
         parts = [y for x in parts if (y := TR.clean_billing(re.sub(r"^and\s+(?=[A-ZÀ-Þ])", "", x)))]
@@ -1348,7 +1364,21 @@ def main():
     obs_g = {k: v for k, v in obs.groupby("event_id")}
     # venue music / DJ shares for map fit, this window plus earlier ones
     from musicmap.eventdisplay.venue_history import with_history
-    music, dj = with_history(obs)
+    # the filter stage's record: every listing's tags and verdict (rule FT1); set-aside listings don't count for a room
+    from musicmap.eventdisplay import filters as FL
+    tagl = [FL.tags_of(r) for r in obs.itertuples()]
+    verd = FL.verdicts(obs, tagl)
+    FL.log_frame(obs, tagl, verd).to_parquet(OUT / "filter_log.parquet", index=False)
+    # bare DJ mentions are left out too, as they were before they were collected: a room's share of music listings keeps
+    # its meaning and its 0.7 / 0.9 limits
+    music, dj = with_history(obs[[v is None and not FL.silent(t) for v, t in zip(verd, tagl)]])
+    left = pd.Series([not FL.lends_nothing(v) for v in verd], index=obs.index)
+    FIT.READER_DOUBT.clear()
+    FIT.READER_DOUBT.update(obs.loc[[bool(v) and v["rule"] == "VF" for v in verd], "event_id"])
+    out = ~left & left.groupby(obs["event_id"]).transform("any")            # shows with no other listing keep theirs: they are out anyway
+    print(f"filter stage: {int((~left).sum())} listings set aside, {int(out.sum())} of them beside other listings of the show")
+    gone = set(obs.loc[out, "obs_id"])
+    obs, perf = obs[~out], perf[~perf["obs_id"].isin(gone)]                  # FT12
     FIT.VSTATS_DJ.clear()
     FIT.VSTATS_DJ.update(dj)
     FIT.VSTATS.clear()

@@ -17,6 +17,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
+from ..tagging import set_aside
 from ..extract import WINDOW_END, WINDOW_START
 
 VERSION = 1
@@ -76,8 +77,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
         if c["url"] in seen or c["to"] < WINDOW_START.isoformat() or c["from"] > WINDOW_END.isoformat():
             continue
         seen.add(c["url"])
-        if rx and any(re.search(rx, x, re.I) for x in c["categories"]):
-            continue
+        hit = next((x for x in c["categories"] if rx and re.search(rx, x, re.I)), None)
         if c["from"] != c["to"]:
             ctx.stats.setdefault("notes", []).append(f"apollo_events: run {c['from']}..{c['to']} left out {c['url'][-60:]}")
             continue
@@ -101,4 +101,6 @@ def collect(ctx, cfg: dict) -> list[dict]:
                       "ticket_platform": "ticketmaster" if info.get("_ticket") and "ticketmaster" in info["_ticket"] else None,
                       "event_url": c["url"], "source_url": c["url"], "fetched_at": q.fetched_at, "performers": [],
                       "extras": {"apollo_categories": c["categories"]}})
+        if hit:
+            set_aside(items[-1], "exclude_categories", hit)
     return items

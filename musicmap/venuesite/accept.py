@@ -19,6 +19,7 @@ from datetime import date
 
 import pandas as pd
 
+from .tagging import untagged
 from .settings import DATA, WINDOW_END, WINDOW_START
 
 ACC_COLS = ["venue_id", "collector", "verdict", "recall", "recall_ci", "recall_n", "precision", "precision_ci",
@@ -45,7 +46,7 @@ def runs(cid: str, check_only: bool = False) -> pd.DataFrame:
     for f in FIELDS:
         if f not in O:
             O[f] = None
-    return O[co] if check_only else O[~co]
+    return O[co] if check_only else untagged(O[~co])      # listings tagged "not music" are not shows to check (FT3)
 
 
 def agree(cid: str) -> dict:
