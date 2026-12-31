@@ -12,3 +12,8 @@ sources:
   url_role: venue_calendar
   url: https://www.elsewhere.club/events
 note: "Reads the page data of elsewhere.club/events, every page to the end of the window: full lineups, rooms, age, sold out, Eventbrite ticket links. The event page labels the time 'Doors', so it is stored as doors and no start is claimed. 'Elsewhere presents' shows at other addresses are left out. Earlier (config v2) it read the Eventbrite organizer 105655500371, deferred 2026-12-12 because titles miss most acts and the door time was read as the start."
+title_performers:      # adds acts the artist list lacks ('boolymon, Perubaby' with only boolymon tagged)
+  sep: \s*,\s*
+  drop: \([^)]*\)|\s*\+\s*more\b.*$
+  patterns:
+  - ^(?!.*(?:["“]|\s-\s|\bw/))(?P<headliner>[^:,]+?),\s*(?P<support>[^:]+)$

@@ -18,3 +18,8 @@ sources:
     sets_words: true        # "TWO SHOWS" / "TWO SEPARATE PERFORMANCES" nights
     drop_performers: ^IYKYK$
 note: "v2: every December item from /api/open/GetItemsByMonth (robots-disallowed; flagged), event pages as before. Summary blocks list only the next ~15 nights, so past December nights survive only from earlier runs. Event pages (older template) give date/time via Event JSON-LD; TWO SETS 9PM & 10:15PM gives two rows; lineup from 'Name ~ Instrument' lines; price is the suggested-donation line. Event URL paths carry the creation date, not the show date."
+
+title_performers:      # only used when the page gives no lineup
+  sep: \s*\|\s*
+  patterns:
+  - ^(?P<headliner>[^|:]+?\b(?:Trio|Quartet|Quintet|Sextet))\s+ft\.\s+(?P<support>.+)$

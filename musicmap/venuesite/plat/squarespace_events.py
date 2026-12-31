@@ -47,7 +47,7 @@ INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|s
          r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
          r"zither|kanun|qanun|uke|ukulele|harp|accordion|tuba|congas?|synths?|electronics|banjo|mandolin|harmonica|"
          r"compositions?|composer|bandoneon|horn|cornet|steel pan|tabla|sitar|cuatro|tres|timbales|bongos|"
-         r"turntables|reeds|winds|strings|cajon|melodica|euphonium|bassoon|oboe|fiddle|lap steel|pedal steel|gt|"
+         r"n['’]?goni|kora|zabumba|talking drum|guembri|qu?ar[kq][ae]bs?|turntables|reeds|winds|strings|cajon|melodica|euphonium|bassoon|oboe|fiddle|lap steel|pedal steel|gt|"
          r"flugelhorn|rhodes|wurlitzer|moog|sampler|mc|dj|spoken word|poetry|tap|dance|conductor|director")
 INSTR_RX = re.compile(rf"\b(?:{INSTR})\b", re.I)
 GROUP_HEADER_RX = re.compile(rf"^(?:featuring|feat\.?|with|w/|vocalists?|singers?|composers?|special guests?|"

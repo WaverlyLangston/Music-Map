@@ -101,3 +101,20 @@ def test_title_rules():
     assert n(hb, "Liam Guttman + More!") == ["Liam Guttman"] and n(hb, "Pink Alligator Disco!") == []
     assert n(sl, "Copper Cross + Friends") == ["Copper Cross"] and n(sl, "At Risk + The Realm of Possibility") == ["At Risk", "The Realm of Possibility"] and n(sl, "Breaking Sound Presents") == []
     assert n(mt, "Grand Gesture, Alex Pastel Hell, Flight Feathers") == ["Grand Gesture", "Alex Pastel Hell", "Flight Feathers"] and n(mt, "Mardi Gras Party") == []
+
+
+def test_review_of_the_first_run():
+    acts, _, _ = timed_lineup(["7:30 pm - Michael Rider", "8:30 pm - Urban Orangutan", "9:30 pm - The Road to Ruin", "10:30 pm - The Veligers", "11pm Already Late"])
+    assert names(acts) == ["Michael Rider", "Urban Orangutan", "The Road to Ruin", "The Veligers", "Already Late"]
+    assert timed_lineup(["12:20AM Drag Performance by Corma", "1AM Live Set by Cori Bratz", "1:30AM DJ Nu Dez"])[0] == []
+    ics = ("BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20270110T043000Z\nUID:x\nSUMMARY:Late one\n"
+           "DESCRIPTION:$10 advance / $15 day of show<br>12:20am A Band<br>1am B Band\nEND:VEVENT\nEND:VCALENDAR")
+    from types import SimpleNamespace as NS
+    it = AD.ical(NS(get=lambda u: NS(ok=True, body=ics, url=u, fetched_at=None)), {"urls": ["https://x/basic.ics"], "lineup_slots": True, "price_from_description": True})[0]
+    assert it["doors"] == "2027-01-09T23:30:00" and it["start"] == "2027-01-10T00:20:00"
+    assert it["price_text"] == "$10 advance / $15 day of show"
+    assert split("v_351185187144", "Celebrating 30 Years of Elliott Smith's Either/Or") == []
+    e = "v_eb0c184e86fe"
+    assert [x[0] for x in split(e, "Talon (EP Release Party), Stupid Lucky, Mareko and the Slore")] == ["Talon", "Stupid Lucky", "Mareko and the Slore"]
+    assert split(e, 'hellotones "El Hijo de PueblaYork" - Gio Sandz, Marvelito') == [] and split(e, "Marian Hill ACT TWO: THE TOUR, Terror Jr") == []
+    assert [x[0] for x in split("v_f2e9032588bb", "Seth Trachy Quartet ft. Gabriel Guerrero | Jay Sawyer | Tim Norton")] == ["Seth Trachy Quartet", "Gabriel Guerrero", "Jay Sawyer", "Tim Norton"]

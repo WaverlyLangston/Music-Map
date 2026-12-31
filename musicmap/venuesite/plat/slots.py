@@ -10,8 +10,8 @@ T = r"\d{1,2}(?::?\d{2})?\s*(?:[ap]\.?m\.?)?"
 SLOT_RX = re.compile(rf"^\s*(?P<t>{T})(?:\s*[-–—]\s*(?P<t2>{T})(?=\s*[-–—:]|\s+\D))?\s*(?:[-–—:]+\s*)?(?P<act>\D.*)$", re.I)
 DOORS_RX = re.compile(r"\bdoors?\b", re.I)
 NOT_ACT = re.compile(r"\b(?:doors?|pending|tb[ad]|tba|will update|closing|intermission|change ?over|soundcheck|music starts?|"
-                     r"show(?:time)?s? starts?|start|end|until|till|late|adv(?:ance)?|presale|day of show|at the door|cover|"
-                     r"donation|dollars?|tickets?|years?|bday)\b|\$|https?://\S+$|^(?:in|at|to|of|the|and|for|with|on)\b", re.I)
+                     r"show(?:time)?s? starts?|starts? at|until|till|adv(?:ance)?|(?:performance|set|hosted|sounds) by|presale|day of show|at the door|cover|"
+                     r"donation|dollars?|tickets?|years?|bday)\b|\$|https?://\S+$|^(?:in|at|to|of|and|for|with|on)\b", re.I)
 HANDLE_RX = re.compile(r"\(?\s*(?:https?://)?(?:www\.)?instagram\.com/\s*([\w.]+)/?\s*\)?|\(?\s*@\s?([\w.]+)\s*\)?", re.I)
 
 

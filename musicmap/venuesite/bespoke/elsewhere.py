@@ -43,7 +43,7 @@ def items_from(events: list[dict], page_url: str, fetched_at: str | None = None)
             "title": (e.get("name") or "").strip(), "date": night, "doors": t.strftime("%Y-%m-%dT%H:%M:%S"),
             "source_event_id": str(e.get("id")), "event_url": f"{URL}/{e.get('slug') or e.get('id')}",
             "ticket_url": e.get("ticket_url"), "ticket_platform": e.get("provider"),
-            "performers": [{"name": a} for a in arts], "age_text": e.get("age_restriction"),
+            "performers": [{"name": a, "act_list": True} for a in arts], "age_text": e.get("age_restriction"),
             "status_text": "sold out" if e.get("sold_out") else None, "room": " / ".join(rooms) or None,
             "source_url": page_url, "fetched_at": fetched_at,
             "extras": {k: v for k, v in {"type": e.get("type"), "representative_ticket_price": cents,

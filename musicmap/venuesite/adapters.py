@@ -418,7 +418,7 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
                 pl = price_line([ln for ln in [it.get("title") or ""] if re.search(r"no cover|\$\d", ln, re.I)]
                                 + html_lines(it.get("description") or ""))
                 if pl:
-                    it["price_text"] = re.sub(r"^.*?(?=no cover|\$)", "", pl, flags=re.I) if re.search(
+                    it["price_text"] = re.sub(r"^.*?(?=no cover|\$)", "", pl, count=1, flags=re.I) if re.search(
                         r"no cover|\$", pl, re.I) else pl
                     if re.search(r"\bno cover\b", pl, re.I) and not re.search(r"\$\s?\d", pl):
                         it["free"] = True
@@ -435,7 +435,8 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
                         h0 = int(st[11:13]) * 60 + int(st[14:16])
                         gap = (int(first[:2]) * 60 + int(first[3:]) - h0) % 1440
                         if 0 < gap <= 180:
-                            it["doors"], it["start"] = st, st[:11] + first + ":00"
+                            it["doors"] = st
+                            it["start"] = (datetime.fromisoformat(st) + timedelta(minutes=gap)).strftime("%Y-%m-%dT%H:%M:%S")
                             it["extras"] = {**(it.get("extras") or {}), "calendar_start": st[11:16]}
         items += got
     return items

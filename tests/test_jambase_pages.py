@@ -1,4 +1,4 @@
-"""JamBase: every page of each borough list, as /page/N, up to the window's end."""
+"""JamBase: every page of the list, as /page/N, up to the window's end."""
 from types import SimpleNamespace as NS
 
 from musicmap.events import collectors as C
@@ -10,7 +10,7 @@ def _run(monkeypatch, pages):
     def get(u, **k):
         asked.append(u)
         return NS(ok=u in pages, status=200 if u in pages else 404, body=u)
-    ctx = NS(notes=[], get=get, out_of_time=lambda: False, add=lambda ev, *a, **k: kept.append(ev["source_event_id"]))
+    ctx = NS(notes=[], status="done", get=get, out_of_time=lambda: False, add=lambda ev, *a, **k: kept.append(ev["source_event_id"]))
     monkeypatch.setattr(C.schema, "WINDOW", ("2026-12-27", "2027-02-28"))
     monkeypatch.setattr(C, "JAMBASE_LISTS", ["concerts-in-brooklyn"])
     monkeypatch.setattr(C.ld, "events_in", lambda body: pages[body])
@@ -40,3 +40,18 @@ def test_stops_at_a_missing_or_repeated_page(monkeypatch):
     assert _run(monkeypatch, pages)[0] == ["", "/page/2"]
     asked, kept, notes = _run(monkeypatch, {B: _nodes(0, "2026-12-30", 4)})
     assert asked == ["", "/page/2"] and len(kept) == 4 and "404" in notes[0]
+
+
+def test_a_refusal_midway_keeps_what_was_read(monkeypatch):
+    calls = []
+
+    def get(u, raise_blocked=True, **k):
+        calls.append((u, raise_blocked))
+        return NS(ok=len(calls) < 2, status=200 if len(calls) < 2 else 403, body=B)
+    kept = []
+    ctx = NS(notes=[], status="done", get=get, out_of_time=lambda: False, add=lambda ev, *a, **k: kept.append(1))
+    monkeypatch.setattr(C, "JAMBASE_LISTS", ["concerts-in-brooklyn"])
+    monkeypatch.setattr(C.ld, "events_in", lambda body: _nodes(0, "2026-12-30"))
+    monkeypatch.setattr(C.ld, "to_ev", lambda n, u: ({"source_url": n["url"], "extras": {}}, [], {}))
+    C.jambase(ctx)
+    assert len(calls) == 2 and calls[0][1] and not calls[1][1] and len(kept) == 40 and ctx.status == "partial"
