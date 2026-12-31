@@ -30,3 +30,4 @@ Old flow for comparison: the same new listings without the ones the old rules dr
 - 06:37 ET: eventbrite_api finished (3,763 kept; 1,010 organizers). Found and fixed a fault that is also on `main`: an empty link-check part file (part_13_of_14, left by the last refresh) made every later link check stop with an error.
   Links opened: 3,245. Running geocode for eventbrite_api, the last 1,597 links (Eventbrite) and descscore; done about 07:45 ET. next: pass m3 + linking, read results, report.
 - 06:45 ET: geocode done; pass m3 dedupe running in both copies; display + linking follow when the Eventbrite link check ends.
+- 07:44 ET: all link checks done. Display + linking of m3 running in both copies, then a third copy with the lost-shows branch added.
