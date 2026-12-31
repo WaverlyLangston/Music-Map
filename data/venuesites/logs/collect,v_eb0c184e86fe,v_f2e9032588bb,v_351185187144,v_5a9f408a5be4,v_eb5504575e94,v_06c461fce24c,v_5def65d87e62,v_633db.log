@@ -1,5 +1,5 @@
 == venuesite collect v_eb0c184e86fe v_f2e9032588bb v_351185187144 v_5a9f408a5be4 v_eb5504575e94 v_06c461fce24c v_5def65d87e62 v_633db87e6a46
-v_eb0c184e86fe Elsewhere {'observations': 79, 'in_window': 51, 'requests': 3, 'bytes': 539062, 'seconds': 4.9, 'health_flags': []}
+v_eb0c184e86fe Elsewhere {'observations': 79, 'in_window': 51, 'requests': 3, 'bytes': 539062, 'seconds': 4.8, 'health_flags': []}
 v_f2e9032588bb Bar LunAtico {'observations': 71, 'in_window': 69, 'requests': 41, 'bytes': 3642155, 'seconds': 80.6, 'health_flags': []}
 /home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:81: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
 
@@ -13,9 +13,9 @@ However, if you want to parse some data that happens to look like a URL, then no
     warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
     
   el = BeautifulSoup(el, "lxml")
-v_351185187144 Hart Bar {'observations': 2053, 'in_window': 57, 'requests': 1, 'bytes': 1230616, 'seconds': 6.9, 'health_flags': []}
-v_5a9f408a5be4 An Beal Bocht Cafe {'observations': 38, 'in_window': 36, 'requests': 1, 'bytes': 576180, 'seconds': 0.9, 'health_flags': []}
-v_eb5504575e94 Trans-Pecos {'observations': 15, 'in_window': 15, 'requests': 2, 'bytes': 151437, 'seconds': 1.0, 'health_flags': []}
-v_06c461fce24c Market Hotel {'observations': 7, 'in_window': 7, 'requests': 2, 'bytes': 140676, 'seconds': 0.6, 'health_flags': []}
-v_5def65d87e62 Soho Live {'observations': 11, 'in_window': 11, 'requests': 2, 'bytes': 141286, 'seconds': 0.8, 'health_flags': []}
+v_351185187144 Hart Bar {'observations': 2053, 'in_window': 57, 'requests': 1, 'bytes': 1230616, 'seconds': 4.8, 'health_flags': []}
+v_5a9f408a5be4 An Beal Bocht Cafe {'observations': 38, 'in_window': 36, 'requests': 1, 'bytes': 576180, 'seconds': 0.8, 'health_flags': []}
+v_eb5504575e94 Trans-Pecos {'observations': 15, 'in_window': 15, 'requests': 2, 'bytes': 151437, 'seconds': 1.2, 'health_flags': []}
+v_06c461fce24c Market Hotel {'observations': 7, 'in_window': 7, 'requests': 2, 'bytes': 140676, 'seconds': 0.9, 'health_flags': []}
+v_5def65d87e62 Soho Live {'observations': 11, 'in_window': 11, 'requests': 2, 'bytes': 140287, 'seconds': 1.0, 'health_flags': []}
 v_633db87e6a46 Mama Tried {'observations': 6, 'in_window': 6, 'requests': 12, 'bytes': 1803735, 'seconds': 22.6, 'health_flags': []}
