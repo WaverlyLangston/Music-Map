@@ -1338,7 +1338,7 @@ def main():
     # the filter stage's record: every listing's tags and verdict (rule FT1); set-aside listings don't count for a room
     from musicmap.eventdisplay import filters as FL
     tagl = [FL.tags_of(r) for r in obs.itertuples()]
-    verd = [FL.listing_verdict(t) for t in tagl]
+    verd = FL.verdicts(obs, tagl)
     FL.log_frame(obs, tagl, verd).to_parquet(OUT / "filter_log.parquet", index=False)
     music, dj = with_history(obs[[v is None for v in verd]])
     FIT.VSTATS_DJ.clear()

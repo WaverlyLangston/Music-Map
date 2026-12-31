@@ -102,7 +102,8 @@ def classify(title: str, desc: str, tags: dict) -> tuple[str, str, list[str]]:
         billed = bool(acts) and (len(strong_live) >= 2 or music_cat)
     # the organizer filed it as theatre or dance: songs or a singer in the credits make a musical, not a concert (M4);
     # kept only when the title or the organizer's tags themselves bill music
-    if re.search(r"\b(theatre|theater|dance|musical|opera)\b", sub, re.I) and not ACT.search(f"{title} {otags}"):
+    # (not "Music / DJ/Dance", which is Eventbrite's name for club nights)
+    if not music_cat and re.search(r"\b(theatre|theater|dance|musical|opera)\b", sub, re.I) and not ACT.search(f"{title} {otags}"):
         return "drop", f"M4_filed_as_{sub.lower().replace(' ', '_')}", ev(THEATRE) + ev(DANCE) + ev(ACT)[:2]
     if other_head and not billed:
         return "drop", "M4_M6_not_music:" + (_words(THEATRE, head) + _words(DANCE, head) + _words(OTHER, head)

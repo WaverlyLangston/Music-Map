@@ -24,7 +24,8 @@ from musicmap.eventscope import text_tags
 
 HEAD = {"title", "category"}
 ALWAYS = {"karaoke", "trivia", "dueling_pianos"}
-EB_OUT = re.compile(r"^(M2_|M3_comedy$|M4_filed_as_|M4_M6_|by_hand$)")
+# "Musical" and "Opera" hold open mics and concerts as well as shows, so those filings alone set nothing aside
+EB_OUT = re.compile(r"^(M2_|M3_comedy$|M4_filed_as_(?!musical|opera)|M4_M6_|by_hand$)")
 CATEGORY = {"karaoke": "karaoke", "trivia": "trivia", "dueling_pianos": "dueling pianos", "comedy": "comedy",
             "theatre": "theatre", "drag": "other"}
 
@@ -59,7 +60,8 @@ def tags_of(r) -> list[dict]:
         t.setdefault("music_source", True)
     if _s(r.source).startswith("eventbrite"):
         f = of_category(_s(r.category_raw))
-        if re.search(r"\b(theatre|theater|dance|musical|opera|comedy)\b", f["subcategory"], re.I) and not ACT.search(_s(r.title)):
+        if f["category"].lower() != "music" and \
+                re.search(r"\b(theatre|theater|dance|comedy)\b", f["subcategory"], re.I) and not ACT.search(_s(r.title)):
             tags.append({"rule": "EB", "tag": "M4_filed_as_" + f["subcategory"].lower().replace(" ", "_"),
                          "where": "category", "verdict": "drop", "match": f["subcategory"]})
     return tags
@@ -81,6 +83,31 @@ def listing_verdict(tags: list[dict]) -> dict | None:
                 (t["tag"] == "comedy" or not t.get("music_source")):
             return t                                                         # FT6
     return None
+
+
+def silent(tags: list[dict]) -> bool:
+    """No live-music word, and a comedy mention or a bare DJ mention: this listing alone says nothing for or against a
+    show that other listings describe."""
+    return any(not t.get("live", True) and (t["tag"] == "dj_generic" or (t["tag"] == "comedy" and t.get("where") == "description"))
+               for t in tags)
+
+
+def decide(tags: list[list[dict]], sources: list[str]) -> tuple[list[bool], dict | None]:
+    """One show's listings -> (which ones it is judged on, the reason when none is left)."""
+    named = [next((t for t in tt if t["tag"] in ALWAYS and t.get("where") in HEAD), None) for tt in tags]
+    n = sum(t is not None for t in named)
+    # FT5: the venue's own title, or at least half of the listings, say karaoke / trivia / dueling pianos
+    if n and (2 * n >= len(tags) or any(t and s == "venue_site" for t, s in zip(named, sources))):
+        return [False] * len(tags), next((t for t, s in zip(named, sources) if t and s == "venue_site"),
+                                         next(t for t in named if t))
+    verd = [listing_verdict(t) for t in tags]
+    if verd and all(verd):
+        return [False] * len(tags), verd[0]
+    # FT4: Eventbrite's filing decides only for shows no other site lists; beside others it stays as evidence
+    keep = [v is None or (v["rule"] == "EB" and s != "venue_site") for v, s in zip(verd, sources)]
+    if any(k and not silent(t) for k, t in zip(keep, tags)):                 # FT6b
+        keep = [k and not silent(t) for k, t in zip(keep, tags)]
+    return keep, None
 
 
 def untrusted(tags: list[dict]) -> bool:
@@ -108,6 +135,24 @@ def set_aside_result(t: dict) -> dict:
 
 
 # -------------------------------------------------------------------- report --
+def verdicts(obs: pd.DataFrame, tagl: list) -> list[dict | None]:
+    """Per listing, the tag that set it aside in its show (decide), or None."""
+    out: list = [None] * len(obs)
+    by: dict = {}
+    for i, e in enumerate(obs.event_id):
+        by.setdefault(e, []).append(i)
+    src = list(obs.source)
+    for ii in by.values():
+        tt = [tagl[i] for i in ii]
+        if not any(tt):
+            continue
+        keep, why = decide(tt, [src[i] for i in ii])
+        for i, k, t in zip(ii, keep, tt):
+            if not k:
+                out[i] = why or listing_verdict(t) or {"rule": "FT6b", "tag": "silent_beside_others"}
+    return out
+
+
 def log_frame(obs: pd.DataFrame, tags: pd.Series, verdicts: pd.Series) -> pd.DataFrame:
     return pd.DataFrame({"obs_id": obs.obs_id.values, "event_id": obs.event_id.values, "source": obs.source.values,
                          "date": obs.date.values, "title": obs.title.values, "venue": obs.venue_raw.values,

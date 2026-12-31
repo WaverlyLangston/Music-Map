@@ -14,7 +14,7 @@ import pandas as pd
 
 from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay.common import MUSIC_ONLY, REVIEW
-from musicmap.eventdisplay.filters import listing_verdict, set_aside_result, tags_of, untrusted
+from musicmap.eventdisplay.filters import decide, set_aside_result, tags_of, untrusted
 
 POS_TEXT = {"live_band", "ensemble", "instrument", "genre_word", "music_open_mic"}
 NEG_CAT = {"comedy": "comedy", "karaoke": "karaoke", "broadway_musical": "musical", "theatre_play": "theatre",
@@ -351,10 +351,14 @@ def comedy_names(obs: pd.DataFrame, perf: pd.DataFrame) -> set:
     from musicmap.eventdisplay.text import key as _key
     blob = (obs["category_raw"].fillna("").astype(str) + " " + obs["genre_raw"].fillna("").astype(str) + " "
             + obs["tags_raw"].fillna("").astype(str))
-    # the word comedy counts in a title or category, or beside "comedian", "stand-up" ...; not anywhere in a biography (FT8)
-    text = obs["title"].fillna("").astype(str) + " " + obs["description_excerpt"].fillna("").astype(str)
+    # the word comedy counts in a title or category, or beside "comedian", "stand-up" ...; not in a description (FT8)
+    # when the text also has music words
+    text = obs["title"].fillna("").astype(str)
+    if "description_excerpt" in obs:
+        text = text + " " + obs["description_excerpt"].fillna("").astype(str)
     flag = blob.str.contains(r"\bcomedy\b", case=False) | obs["title"].astype(str).str.contains(r"\bcomedy\b", case=False) \
-        | (obs["exclusion_signals"].astype(str).str.contains("comedy") & text.str.contains(COMIC_RX))
+        | (obs["exclusion_signals"].astype(str).str.contains("comedy")
+           & (text.str.contains(COMIC_RX) | ~text.map(lambda t: bool(set(S.fit_signals(t)) & POS_TEXT))))
     # a listing's names: its title head and its acts. A musician whose show once mentions improv or comedy is not a
     # comedian: most of the listings that name the act must be comedy (2026-12-28: Wendy Eisenberg, Nate Wooley)
     pairs = [(o, title_head(t)) for o, t in zip(obs["obs_id"], obs["title"]) if isinstance(t, str)]
@@ -437,10 +441,9 @@ def mentions(g, pf, matched, dfeat, ltags, music_share: float) -> set:
 def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     # FT2-FT6: listings that are not music shows are set aside first; the show is judged on the rest
     if len(g):
-        verdicts = [listing_verdict(tags_of(r)) for r in g.itertuples()]
-        keep = [v is None for v in verdicts]
-        if not any(keep):
-            return set_aside_result(verdicts[0])
+        keep, why = decide([tags_of(r) for r in g.itertuples()], list(g["source"]))
+        if why:
+            return set_aside_result(why)
         if not all(keep):
             g = g[keep]
             pf = pf[pf["obs_id"].isin(set(g["obs_id"]))] if len(pf) else pf

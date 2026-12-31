@@ -154,6 +154,8 @@ class EvCtx:
         self._seen.add(e["event_obs_id"])
         self.bump("kept")
         self.bump("scope_" + e["scope"])
+        for t in json.loads(e["filter_tags"] or "[]"):      # rule FT1: what was tagged, for the source's statistics
+            self.bump(f"tagged_{t['rule']}_{t['tag'].split(':')[0]}")
         self._buf["events"].append(e)
         self._buf["performers"] += ps
         from .images import image_url_of, is_thin

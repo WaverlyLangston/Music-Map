@@ -51,7 +51,8 @@ def test_m8_grey_areas():
 
 def test_m2_karaoke_dropped_at_collection():
     from musicmap.events.schema import scope_tag
-    assert scope_tag("Live band karaoke night", None, None, 0, True)["scope"] == "drop"
+    r = scope_tag("Live band karaoke night", None, None, 0, True)      # tagged since 2026-12-30, no longer dropped (FT1)
+    assert r["scope"] == "borderline" and r["old_drop"] == "always_out:karaoke" and r["tags"][0]["where"] == "title"
     assert scope_tag("Jazz trio at the bar", None, None, 1, True)["scope"] == "keep"
 
 

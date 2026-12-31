@@ -526,10 +526,10 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     if dropped:
         extras["non_performer_names"] = dropped
     if not plist:  # free text tier before any image work: an explicit line-up block in the listing text
-        for raw, basis in ((ev.get("lineup_text"), "lineup_field"), (ev.get("description"), "description_lineup")):
+        for raw, nb in ((ev.get("lineup_text"), "lineup_field"), (ev.get("description"), "description_lineup")):
             got = lineup_from_text(raw)
             if got:
-                plist = [{"name": n, "name_basis": basis} for n in got]
+                plist = [{"name": n, "name_basis": nb} for n in got]
                 break
     if not plist:
         got = title_list_confirmed(ev.get("title"), " ".join(str(ev.get(k) or "") for k in ("subtitle", "description")))
