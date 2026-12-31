@@ -19,6 +19,7 @@ from musicmap.eventdisplay import linkinfo as LI
 from musicmap.eventdisplay import runs as RUNS
 from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay import title_rules as TR
+from musicmap.eventdisplay.single_shows import promote
 from musicmap.events import price as PR
 from musicmap.eventdisplay.common import AGGREGATORS, CURATED, MUSIC_ONLY, OUT, REVIEW, SELLERS, VENUE_SITE, WORK, con, trust
 from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar, ENSEMBLE_RX)
@@ -194,8 +195,14 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
         conf *= 0.45
         reason += "; generic or venue-only title"
     if len(disp) > 90:
-        conf *= 0.8
-        reason += "; long title"
+        if "venue_site" in srcs:                # ES5b: length is a doubt about listing sites, not about the venue's own title
+            head, _, rest = disp.partition(": ")
+            if len(head.split()) >= 3 and rest.count(",") + rest.count(" / ") >= 3:
+                disp = head                     # "X's 75th Birthday Celebration: A, B / C & D / E": the bill is the performers line
+            reason += "; long title, the venue's own"
+        else:
+            conf *= 0.8
+            reason += "; long title"
     obs_ids = [o for k in grp for o in variants[k]["obs"]]
     return dict(value=disp, display_value=disp, confidence=round(conf, 3), sources=sorted(srcs), obs_ids=obs_ids,
                 method="fetch_confirmed" if any(o.startswith("fetch:") for o in obs_ids) and len(srcs) > 1 else "rule",
@@ -338,6 +345,8 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         if not valid_perf(nm0, venues) or nm0.startswith("["):
             continue
         if key(nm0) in ruled:
+            continue
+        if TR.is_series_billing(nm0, g["title"].dropna()):       # ES21: the series is not an act
             continue
         nm0 = TR.clean_billing(nm0)
         if nm0 and r.name_basis == "title_split":
@@ -1302,6 +1311,10 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
     if shown.get("name") and not shown.get("performers") and not ans and TR.OPEN_STAGE_RX.search(title or ""):
         basis["performers"] = "title only"
         return basis
+    # ES21: a showcase series with no lineup given is still a show; it stands under its own name, with no performers
+    if shown.get("name") and not shown.get("performers") and not ans and (TR.series_of([title]) or {}).get("shown_without_names") == "yes":
+        basis["performers"] = "title only"
+        return basis
     # ES10: no event name, but the lineup is confident and seen repeatedly -> the performers are the name
     if not shown.get("name") and shown.get("performers") and "RA club listing" not in (fr["fit_reasons"] or ""):  # M5
         acts = rec["performers"]["display_value"].split(" · ")
@@ -1558,7 +1571,8 @@ def main():
         if not ed.at[j, "performers"] or ed.at[j, "performers"] != ed.at[j, "performers"]:
             ed.at[j, "performers"], ed.at[j, "performers_basis"] = ed.at[o, "performers"], "other set"
         ed.at[j, "displayable"], ed.at[j, "not_displayable_reasons"] = True, "[]"
-    for eid, other in TR.hold_duplicates(ed).items():
+    single = promote(ed)                    # L1b: "festivals" that are one show
+    for eid, other in TR.hold_duplicates(ed[ed.event_kind.eq("performance")]).items():
         j = ed.index[ed.event_id == eid]
         ed.loc[j, "displayable"] = False
         ed.loc[j, "not_displayable_reasons"] = json.dumps([f"duplicate_of:{other}"])
@@ -1579,6 +1593,8 @@ def main():
     REVIEW.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows, columns=["event_id", "date", "venue", "name", "field", "reason", "sources", "values"]) \
         .sort_values(["field", "date", "venue"]).to_csv(REVIEW / "time_price_conflicts.csv", index=False)
+    single.sort_values(["did", "date", "venue"]).to_csv(REVIEW / "single_shows.csv", index=False)
+    print("L1b", single.did.value_counts().to_dict())
     fm.to_parquet(OUT / "map_fit.parquet", index=False)
     pd.DataFrame(run_log, columns=["event_id", "date", "field", "value", "from_event", "from_date", "own_confidence",
                                    "nights"]).to_csv(REVIEW / "run_carried.csv", index=False)

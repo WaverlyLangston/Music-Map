@@ -178,6 +178,10 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
             f["grey"] = 1
             for s in sorted(ss & {"drag", "dance_party", "nye_package", "worship", "dance_performance", "poetry"}):
                 sig.append({"signal": f"grey:{s}", "source": r.source, "direction": "0"})
+    # FT9: "Countdown 2027" or New Year wording is no doubt at a room where nearly everything is music and acts are billed
+    if f["grey"] and len(pf) and venue_share(vnames) >= 0.9 and \
+            {s["signal"] for s in sig if s["signal"].startswith("grey:")} == {"grey:nye_package"}:
+        f["grey"] = 0
     f["pos_text"] = min(3, len(pos))
     sig += [{"signal": f"text:{s}", "source": "titles/descriptions", "direction": "+"} for s in sorted(pos)]
     if f["dj_generic"] and not (pos or f["vinyl"] or f["composer"] or f["music_src"] >= 1 and pos):
@@ -205,6 +209,12 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
         if lk:
             sig.append({"signal": f"{lk} performer(s) with music-platform link", "source": "performers",
                         "direction": "+"})
+    # FT10: "film", "reading", "panel" ... in the text of a night that bills two or more acts with music pages, at a music room or
+    # on a music calendar, says nothing about the show ("Film Benefit Show" with four bands; the band Film and Gender)
+    if neg_counts and set(neg_counts) <= {"talk_screening"} and f["perf_link"] >= 2 and pf["performer_key"].nunique() >= 2 \
+            and (venue_share(vnames) >= 0.85 or f["music_src"] >= 1):
+        f["neg_text"] = 0
+        sig = [s for s in sig if s["signal"] != "text:talk_screening"]
     # fetched page types
     for u, tr, node, verdict, rr in matched:
         if verdict != "same" or not node:
